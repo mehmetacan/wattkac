@@ -1,7 +1,7 @@
 {
   "donem": "Kasım 2026",
-  "guncelleme": "2026-11-27",
-  "son_kontrol": "2026-11-24",
+  "guncelleme": "2026-11-30",
+  "son_kontrol": "2026-11-30",
   "genel_kartlar": "Paraf Doğal · QNB · ON",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)"
@@ -761,12 +761,12 @@
         {
           "big": "DC 10,90 TL/kWh",
           "kisa": "Güncel uygulamada",
-          "det": "AC 8,99 TL/kWh · uygulamayı güncelleyen kullanıcılara, Kasım boyunca",
-          "son": "30 Kasım",
+          "det": "AC 8,99 TL/kWh · uygulamayı güncelleyen kullanıcılara, 31 Aralık'a kadar",
+          "son": "31 Aralık",
           "link": "https://www.instagram.com/astorsarj/",
           "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Astor Şarj mobil uygulamasının güncel sürümüyle başlatılan şarjlarda AC 8,99 / DC 10,90 TL/kWh (liste fiyatı AC 9,89 / DC 13,99); Kasım ayı boyunca. Kaynak: Astor Şarj resmi Instagram duyurusu (6 Kasım 2026), astorsarj.com.tr fiyatlandırma bölümü ve Astor uygulaması (kullanıcı teyidi, 15 Kasım 2026).",
+          "bit": "2026-12-31",
+          "kosul": "Astor Şarj mobil uygulamasının güncel sürümüyle başlatılan şarjlarda AC 8,99 / DC 10,90 TL/kWh (liste fiyatı AC 9,89 / DC 13,99); 1 Kasım – 31 Aralık 2026. Kaynak: Astor Şarj resmi Instagram duyurusu (6 Kasım 2026), astorsarj.com.tr fiyatlandırma bölümü ve Astor uygulaması (kullanıcı teyidi, 15 Kasım 2026); 31 Aralık'a uzatma kullanıcı bildirimi (30 Kasım 2026).",
           "herkese": true
         }
       ],
@@ -777,23 +777,9 @@
         ]
       ],
       "cover": {
-        "big": "DC 8,72 TL",
-        "sub": "Kasım fiyatı + kart puanıyla efektif · AC 7,19",
-        "son": "30 Kasım"
-      },
-      "birlesik": {
-        "baslik": "Kartla efektif fiyat (1 kWh)",
-        "satirlar": [
-          [
-            "Ziraat Bankkart · %20 Jest Lira",
-            "DC 8,72 · AC 7,19 TL"
-          ],
-          [
-            "ON Kredi Kartı · %20 iade",
-            "DC 8,72 · AC 7,19 TL"
-          ]
-        ],
-        "not": "Her satır tek bir kartla hesaplandı; puan/iade sonradan hesaba yansır; bankaya katılım ve limitler geçerli."
+        "big": "DC 10,90 TL/kWh",
+        "sub": "AC 8,99 · liste fiyatı DC 13,99 / AC 9,89",
+        "son": "31 Aralık"
       }
     },
     {
@@ -1720,19 +1706,6 @@
           "bit": "2027-04-30",
           "kosul": "\"Şarj Ettikçe Yıldız Kazan\": 1 Kasım 2026 – 30 Nisan 2027 arasında En Yakıt'ta 200 kWh şarjı tamamlayana 15 Starbucks yıldızı. Kaynak En Yakıt'ın duyuru görseli; katılım ve yıldız tanımlama koşulları resmi sayfada doğrulanamadı.",
           "eklendi": "2026-11-20"
-        },
-        {
-          "big": "1.500 kWh paket 17.400 TL",
-          "kisa": "Black Friday paketi",
-          "herkese": false,
-          "kontrol": true,
-          "det": "Black Friday Paketi: 1.500 kWh 22.350 TL yerine 17.400 TL (kWh başına 11,60 TL; liste fiyatı 14,90 TL/kWh)",
-          "son": "29 Kasım",
-          "link": "https://www.instagram.com/en_yakit/",
-          "bas": "2026-11-27",
-          "bit": "2026-11-29",
-          "kosul": "Black Friday Paketi 27–29 Kasım 2026 arasında satın alınabilir: 1.500 kWh şarj 22.350 TL yerine 17.400 TL. Kaynak En Yakıt'ın resmi Instagram duyurusu; resmi sitede (ücretlendirme sayfası) yer almıyor. Paketin kullanım süresi, geçerli istasyonlar ve satın alma kanalı doğrulanamadı.",
-          "eklendi": "2026-11-27"
         }
       ]
     },

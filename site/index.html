@@ -1546,6 +1546,9 @@ function cardPrice(s, c, r) {
 // (kampanya metni açıkça "birleşir" derse ağ indiriminin üzerine).
 const birlesir = c => /\bbirleşir\b|birlikte (de )?(kullanılabilir|geçerli)/i.test([c.det, c.kosul].join(" "));
 function appPrice(s, c, r) {
+  // tarifeler.json'da ağın fiyatına bu uygulamanın indirimi zaten işlenmişse (ör. salı günü Rotawatt %20, "uyg_dahil": "rotawatt") yeniden uygulanmaz
+  const td = tarOf(s.brand);
+  if (td && td.uyg_dahil === c.kid) return { v: s.price.v, ek: false };
   const ek = !!(s.net && birlesir(c));
   return { v: (ek ? s.net.v : s.price.v) * (1 - r), ek };
 }

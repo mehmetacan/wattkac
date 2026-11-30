@@ -28,7 +28,7 @@
       "kaynak": "https://astorsarj.com.tr/",
       "kontrol": "2026-11-15",
       "gecerlilik": null,
-      "not": "Liste fiyatı AC 9,89 / DC 13,99 TL/kWh (kullanıcı Astor uygulamasından bildirdi, 15 Kasım 2026). DİKKAT: astorsarj.com.tr 'Fiyatlandırma' bölümündeki AC 8,99 / DC 10,90, uygulamayı güncelleyenlere Kasım kampanyası fiyatıdır (kampanyalar.json → astor own); 30 Kasım'a kadar liste fiyatı olarak yazılmaz. Aralık'ta sayfa yeniden kontrol edilir."
+      "not": "Liste fiyatı AC 9,89 / DC 13,99 TL/kWh (kullanıcı Astor uygulamasından bildirdi, 15 Kasım 2026). DİKKAT: astorsarj.com.tr 'Fiyatlandırma' bölümündeki AC 8,99 / DC 10,90, uygulamayı güncelleyenlere kampanya fiyatıdır (kampanyalar.json → astor own, 31 Aralık 2026'ya uzatıldı); liste fiyatı olarak yazılmaz."
     },
     "Trugo": {
       "ac": {

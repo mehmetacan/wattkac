@@ -7,6 +7,8 @@ Bu depo @wattkac Instagram sayfasının kampanya verisini, görsellerini ve payl
 - Derleme siteleri (sarjkampanya, sarjharitasi, sarjevi, hangikredi vb.) yalnızca kampanyayı fark etmek için kullanılır, kaynak olarak gösterilmez.
 - Resmi sayfa açılamadıysa teklife `"kontrol": true` eklenir. Panel bunu "RESMİ · KONTROL ET" olarak gösterir.
 - Tarama raporu (26 Kasım 2026, kullanıcı kararı): Sayfaları ayrı bir tarama aracı açar; Claude raporu işler. Raporda kurumun kendi alan adındaki resmi sayfa bağlantısı ve o sayfadan birebir alıntı (tarih ve oran) varsa kampanya resmi sayfada doğrulanmış sayılır ve `kontrol` eklenmez. Kanıtı olmayan ya da derleme/haber sitesine dayanan kalem eklenmez. Rapor biçimi ve işleme adımları: proje belgesi `claude/rapor-isleme.md`.
+- İstisna (30 Kasım 2026, kullanıcı kararı): Astor Şarj'ın "AC 8,99 / DC 10,90 TL/kWh" kampanyasının 31 Aralık 2026'ya uzatılması kullanıcı bildirimiyle doğrulanmış sayılır; tarama bu kayda `kontrol` eklemez.
+- Salı fiyatı (30 Kasım 2026, kullanıcı kararı): Rotawatt salı %20 indirimi salı günleri haritadaki istasyon fiyatına doğrudan işlenir (`tools/ozel/sali_fiyat.py uygula` salı 00:01, `geri` çarşamba 00:01). İşlenen ağların `tarifeler.json` kaydında `uyg_dahil: "rotawatt"` ve `sali_liste` bulunur; site bu ağlarda uygulama indirimini ikinci kez uygulamaz. WAT'ın salı %10'u (`herkese: true`, `gunler: ["sali"]`) site tarafından kendiliğinden uygulanır, `tarifeler.json`'a işlenmez.
 - İstisna (20 Kasım 2026, kullanıcı kararı): En Yakıt'ın 20–30 Kasım "seçili istasyonlarda DC 10,90 TL/kWh" kampanyası ağın resmi Instagram duyurusuyla doğrulanmış sayılır; tarama bu kayda `kontrol` eklemez. İstasyon listesi `data/secili_istasyonlar.json` → `enyakit` (elle girildi).
 
 ## İstasyon verisi (13 Kasım 2026)
