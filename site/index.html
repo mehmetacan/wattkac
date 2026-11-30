@@ -451,6 +451,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .fb .ctx{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px}
 .seolinks{margin-top:10px;font-size:12.5px;line-height:1.9}.seolinks a{color:var(--mut)}
 .linkbtn{background:none;border:0;padding:8px 0 0;font:700 13px var(--font);color:var(--txt);text-decoration:underline;text-underline-offset:3px}
+.gbk{position:fixed;left:12px;right:12px;top:calc(var(--top) + 10px);z-index:1450;max-width:460px;margin:0 auto;background:var(--pop);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px 16px;display:flex;gap:10px;align-items:flex-start;box-shadow:var(--sh-pop)}
+.gbk[hidden]{display:none}.gbk .gi{font-size:24px;line-height:1}.gbk p{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.4}.gbk p b{display:block;font-size:15px;margin-bottom:2px}.gbk small{display:block;color:var(--mut);margin-top:4px}
+.gbk .x{background:none;border:0;color:var(--mut);width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;margin:-8px -4px 0 0}.gbk .x svg{width:18px;height:18px}
 .fbmsg{margin-top:12px;font-weight:700}.fbmsg.ok{color:var(--g)}.fbmsg.err{color:var(--r)}
 
 @media(min-width:900px){
@@ -810,11 +813,12 @@ a{color:var(--pri)}
       <textarea id="fb-m" maxlength="2000" required placeholder="Ne gördün, ne olmalıydı?"></textarea>
       <label for="fb-c">E-posta <small style="color:var(--mut);font-weight:500">(isteğe bağlı, yanıt istersen)</small></label>
       <input type="email" id="fb-c" maxlength="120" autocomplete="email" inputmode="email">
+      <label class="chk" id="fb-pl" hidden><input type="checkbox" id="fb-p"> Çözülünce bildirim gönder</label>
       <div class="hp" aria-hidden="true"><input type="text" id="fb-w" tabindex="-1" autocomplete="off"></div>
       <div class="row"><button class="btn primary" id="fb-go" type="submit">Gönder</button></div>
       <div class="fbmsg" id="fb-msg" role="status" aria-live="polite"></div>
     </form>
-    <p class="note">Ad, plaka, kart numarası gibi kişisel bilgi yazma.</p>
+    <p class="note">Ad, plaka, kart numarası gibi kişisel bilgi yazma. Bildirdiğin sorun çözülünce siteyi bu cihazda açtığında sana haber veririz.</p>
   </section>
 
   <!-- PROFİL -->
@@ -909,7 +913,7 @@ a{color:var(--pri)}
     </ul>
     <ul class="guide" data-help="profil">
       <li><span class="gi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kart"/></svg></span></span><span><b>Kartların ve uygulamaların</b>Seçtiklerine göre kampanyalar ve harita sana göre süzülür.</span></li>
-      <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kilit"/></svg></span></span><span><b>Gizlilik</b>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. Kişisel bilgi gönderilmez.</span></li>
+      <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kilit"/></svg></span></span><span><b>Gizlilik</b>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır. Geri bildirim gönderirsen, çözüldüğünde sana haber verebilmemiz için bu cihazda rastgele bir takip kodu tutulur. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. Kişisel bilgi gönderilmez.</span></li>
     </ul>
     <h3>Alt çubuk</h3>
     <ul class="guide">
@@ -926,6 +930,13 @@ a{color:var(--pri)}
   <div class="fs-h"><span id="ob-t"></span><button id="ob-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
   <div class="fs-b"><p class="ob-s" id="ob-s"></p><div class="chips" id="ob-c"></div></div>
   <div class="fs-f ob-f"><button class="btn" id="ob-skip">Atla</button><span class="ob-d" id="ob-d" aria-hidden="true"></span><button class="btn primary" id="ob-next">İleri</button></div>
+</div>
+
+<!-- Geri bildirim çözüldü kartı (gbKontrol) -->
+<div class="gbk" id="gbk" role="status" aria-live="polite" hidden>
+  <span class="gi" aria-hidden="true">✅</span>
+  <p><b>Geri bildirimin çözüldü</b><span id="gbk-t"></span><small id="gbk-m"></small></p>
+  <button class="x" id="gbk-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button>
 </div>
 
 <!-- Harita filtre çekmecesi -->
@@ -1353,6 +1364,9 @@ const FB = { tur: "", ctx: "", t0: 0 };
 function drawFbTur() { document.querySelectorAll("[data-fbt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fbt === FB.tur))); }
 function openFeedback() {
   FB.t0 = Date.now(); drawFbTur();
+  // "Çözülünce bildirim gönder": tarayıcı destekliyorsa ve bildirim zaten açık değilse sorulur
+  const izin = PUSH_OK ? Notification.permission : "denied";
+  $("fb-pl").hidden = !PUSH_OK || izin === "denied" || (pushOn() && izin === "granted") || location.protocol !== "https:";
   const c = $("fb-ctx"); c.hidden = !FB.ctx; c.textContent = FB.ctx ? "İstasyon: " + FB.ctx : "";
   $("fb-msg").textContent = ""; $("fb-msg").className = "fbmsg";
 }
@@ -1361,16 +1375,46 @@ async function sendFeedback(e) {
   const msg = $("fb-msg"), m = $("fb-m").value.trim(), btn = $("fb-go");
   if (m.length < 5) { msg.className = "fbmsg err"; msg.textContent = "Lütfen birkaç kelimeyle anlat."; $("fb-m").focus(); return; }
   btn.disabled = true; msg.className = "fbmsg"; msg.textContent = "Gönderiliyor…";
+  // Takip kodu: çözülünce bu cihazda teşekkür kartı göstermek için (gbKontrol). Bildirim aboneliği varsa adresi de gönderilir.
+  const kod = gbKodUret();
+  let endpoint = "";
+  if (!$("fb-pl").hidden && $("fb-p").checked) { const s = await pushAbonelik().catch(() => null); endpoint = s ? s.endpoint : ""; }
+  else if (PUSH_OK && Notification.permission === "granted" && location.protocol === "https:") { const s = await pushSub(); endpoint = s ? s.endpoint : ""; }
   try {
     const r = await fetch("/api/geri-bildirim", { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ tur: FB.tur || "diger", mesaj: m, iletisim: $("fb-c").value.trim(), istasyon: FB.ctx ? FB.ctx + (FB.sid ? " [" + FB.sid + "]" : "") + (FB.ll ? " @" + FB.ll : "") : "", sayfa: location.pathname, web: $("fb-w").value, sure: Date.now() - FB.t0 }) });
+      body: JSON.stringify({ kod, endpoint, tur: FB.tur || "diger", mesaj: m, iletisim: $("fb-c").value.trim(), istasyon: FB.ctx ? FB.ctx + (FB.sid ? " [" + FB.sid + "]" : "") + (FB.ll ? " @" + FB.ll : "") : "", sayfa: location.pathname, web: $("fb-w").value, sure: Date.now() - FB.t0 }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.hata || r.status);
-    msg.className = "fbmsg ok"; msg.textContent = "Teşekkürler, aldık!"; an("geri_bildirim", FB.tur || "diger");
+    if (j.id) gbKaydet({ id: j.id, kod, m: m.slice(0, 80), t: Date.now() });
+    msg.className = "fbmsg ok"; msg.textContent = endpoint ? "Teşekkürler, aldık! Çözülünce bildirim göndereceğiz." : "Teşekkürler, aldık! Çözülünce burada haber vereceğiz.";
+    an("geri_bildirim", FB.tur || "diger"); $("fb-p").checked = false;
     $("fb-m").value = ""; FB.ctx = ""; FB.ll = ""; FB.tur = ""; drawFbTur(); $("fb-ctx").hidden = true;
   } catch {
     msg.className = "fbmsg err"; msg.textContent = "Gönderilemedi. Biraz sonra tekrar dene.";
   } finally { btn.disabled = false; }
+}
+
+/* Geri bildirim takibi: gönderilenler bu cihazda {id, kod, m (mesajın başı), t} olarak tutulur (en çok 10, 90 gün).
+   Site açılınca sunucuya yalnızca id + kod sorulur; panelde "Çözüldü" yapılmışsa yanıt metniyle teşekkür kartı çıkar ve kayıt silinir. */
+const GB_LS = "wk.gb";
+const gbListe = () => { try { const a = JSON.parse(lsGet(GB_LS) || "[]"); return Array.isArray(a) ? a.filter(x => x && x.id && x.kod && Date.now() - x.t < 90 * 864e5) : []; } catch { return []; } };
+const gbYaz = a => lsSet(GB_LS, JSON.stringify(a.slice(-10)));
+const gbKaydet = x => gbYaz([...gbListe(), x]);
+function gbKodUret() { const b = crypto.getRandomValues(new Uint8Array(24)); return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+async function gbKontrol() {
+  const a = gbListe();
+  if (!a.length) { if (lsGet(GB_LS)) gbYaz([]); return; }
+  try {
+    const r = await fetch("/api/geri-bildirim/durum", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ liste: a.map(x => ({ id: x.id, kod: x.kod })) }) });
+    const j = await r.json(); if (!j.ok) return;
+    const coz = a.filter(x => j.sonuc[x.id] && j.sonuc[x.id].durum === "cozuldu");
+    gbYaz(a.filter(x => !j.sonuc[x.id] || j.sonuc[x.id].durum === "acik"));
+    if (!coz.length) return;
+    const x = coz[coz.length - 1];
+    $("gbk-t").textContent = j.sonuc[x.id].yanit;
+    $("gbk-m").textContent = (coz.length > 1 ? `${coz.length} geri bildirimin çözüldü. Son: ` : "Bildirimin: ") + "“" + x.m + (x.m.length >= 80 ? "…" : "") + "”";
+    $("gbk").hidden = false; an("geri_bildirim", "yanıt görüldü");
+  } catch {}
 }
 
 /* ---------- Harita ---------- */
@@ -2811,6 +2855,7 @@ function bindEvents() {
     // bağlantıdaki kampanya filtresi (geri / ileri, elle yazılan adres); haritaya kampanyasız dönülürse filtre kalkar
     if (S.kamp ? kampBul(S.kamp) !== kampSecili() : S.view === "harita" && M.f.kamp) kampUygula(S.kamp);
     if (S.ist && M.byId && M.byId.has(S.ist) && M.sel !== S.ist) selectStation(S.ist);
+    if (/(^#|&)gb=/.test(location.hash)) gbKontrol(); // açık sitedeyken geri bildirim yanıtı bildirimine dokunuldu
   });
 }
 const currentView = () => ["kamp", "harita", "profil"].find(v => !$("v-" + v).hidden);
@@ -2876,6 +2921,15 @@ function updatePushUi(msg) {
     : on ? "Bildirimler açık. Sana uyan yeni kampanyada haber veririz; günde en fazla bir bildirim."
     : "Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim.");
 }
+// İzin ister ve push aboneliğini döndürür (izin verilmezse null). Kampanya bildirimleri ve geri bildirim formu ortak kullanır.
+async function pushAbonelik() {
+  if ((await Notification.requestPermission()) !== "granted") return null;
+  const reg = await navigator.serviceWorker.ready, eski = await reg.pushManager.getSubscription();
+  if (eski) return eski;
+  const k = await (await fetch("/api/bildirim/anahtar")).json(); if (!k.ok) throw new Error("anahtar");
+  const raw = atob(k.anahtar.replace(/-/g, "+").replace(/_/g, "/")), key = Uint8Array.from(raw, c => c.charCodeAt(0));
+  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+}
 async function pushToggle() {
   const b = $("p-bil-b"); b.disabled = true;
   try {
@@ -2885,11 +2939,8 @@ async function pushToggle() {
       lsSet("wk.bildirim", "0"); an("filtre", "bildirim kapat"); return updatePushUi();
     }
     if (profileEmpty() && !P.arac) return updatePushUi("Önce yukarıdan kartını, şarj uygulamanı ya da aracını seç; bildirimler bu seçimlere göre gelir.");
-    if ((await Notification.requestPermission()) !== "granted") return updatePushUi("Bildirim izni verilmedi. Tarayıcı ayarlarından WattKaç için bildirimlere izin verebilirsin.");
-    const k = await (await fetch("/api/bildirim/anahtar")).json(); if (!k.ok) throw new Error("anahtar");
-    const raw = atob(k.anahtar.replace(/-/g, "+").replace(/_/g, "/")), key = Uint8Array.from(raw, c => c.charCodeAt(0));
-    const reg = await navigator.serviceWorker.ready;
-    const s = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const s = await pushAbonelik();
+    if (!s) return updatePushUi("Bildirim izni verilmedi. Tarayıcı ayarlarından WattKaç için bildirimlere izin verebilirsin.");
     const r = await (await pushPost("abone", pushBody(s))).json(); if (!r.ok) throw new Error(r.hata || "kayıt");
     lsSet("wk.bildirim", "1"); an("filtre", "bildirim aç"); updatePushUi();
   } catch { updatePushUi("Bildirimler açılamadı. Biraz sonra tekrar dene."); }
@@ -2926,6 +2977,8 @@ async function init() {
   updateUnseen();
   show(S.view);
   initPwa(); updatePushUi();
+  $("gbk-x").onclick = () => { $("gbk").hidden = true; };
+  gbKontrol();
   setTimeout(maybeOb, 1200);
 }
 // Yol tarifi: uygulama seçimi. Android'de "geo:" bağlantısı telefondaki navigasyon uygulamalarını listeler (Trumore vb. kabul ediyorsa orada çıkar)

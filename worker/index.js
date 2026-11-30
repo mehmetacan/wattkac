@@ -2,13 +2,14 @@
 // Ücretsiz plan için: worker yalnızca /api/* isteklerinde çalışır (wrangler.jsonc → run_worker_first). Diğer her şey
 // doğrudan statik dosyadır ve worker isteği sayılmaz. www → wattkac.com yönlendirmesi Cloudflare yönlendirme kuralıyla yapılır.
 //
-//   POST /api/geri-bildirim      → geri_bildirim tablosu
+//   POST /api/geri-bildirim      → geri_bildirim tablosu (+ gb_takip: çözülünce kişiye haber vermek için, aşağıda)
+//   POST /api/geri-bildirim/durum {liste:[{id,kod}]} → kişinin kendi geri bildirimleri çözüldü mü (sitede teşekkür kartı)
 //   POST /api/olay               → analiz tablosu (çerezsiz, kişisel veri yok; gün + olay + değer başına sayaç)
 //   POST /api/panel/giris        → PANEL_SIFRE ile giriş, imzalı çerez
 //   POST /api/panel/cikis
 //   GET  /api/panel/ozet?gun=30  → analiz özetleri
 //   GET  /api/panel/geri-bildirim?durum=yeni|tum
-//   POST /api/panel/geri-bildirim {id, durum}
+//   POST /api/panel/geri-bildirim {id, durum, yanit?} → "cozuldu"da yanıt metni kaydedilir, kişi bildirime açıksa push gider
 //   /api/bildirim/*              → web push aboneliği (aşağıda "Bildirimler")
 //   GET  /api/durum/bigstation?c=95,96 → BIG Station cihazlarının anlık boş / şarjda durumu (aşağıda "Anlık durum")
 //   GET  /api/durum/acropol?c=59,60   → Acropol Şarj soketlerinin anlık boş / şarjda durumu (aynı bölüm)
@@ -53,10 +54,68 @@ async function geriBildirim(request, env) {
   const son = await env.DB.prepare("SELECT COUNT(*) AS n FROM geri_bildirim WHERE zaman > ?")
     .bind(new Date(Date.now() - 600e3).toISOString()).first();
   if (son && son.n > 60) return json({ ok: false, hata: "yoğun" }, 429);
-  await env.DB.prepare("INSERT INTO geri_bildirim (zaman, tur, mesaj, iletisim, istasyon, sayfa) VALUES (?, ?, ?, ?, ?, ?)")
+  const r = await env.DB.prepare("INSERT INTO geri_bildirim (zaman, tur, mesaj, iletisim, istasyon, sayfa) VALUES (?, ?, ?, ?, ?, ?)")
     .bind(new Date().toISOString(), tur, mesaj, temiz(b.iletisim, 120) || null, temiz(b.istasyon, 300) || null, temiz(b.sayfa, 200) || null)
     .run();
+  const id = r.meta && r.meta.last_row_id;
+  // Takip: tarayıcı rastgele bir kod üretir; sunucu yalnızca özetini saklar. Kod yalnızca o tarayıcıda durur (hesap / kişisel veri yok).
+  const kod = String(b.kod || "");
+  if (id && KOD.test(kod)) {
+    await gbTablo(env);
+    const endpoint = endpointGecerli(String(b.endpoint || "")) ? String(b.endpoint) : null;
+    await env.DB.prepare("INSERT OR REPLACE INTO gb_takip (gb_id, kod, endpoint) VALUES (?, ?, ?)").bind(id, await ozetle(kod), endpoint).run();
+    return json({ ok: true, id });
+  }
   return json({ ok: true });
+}
+
+/* ---------- Geri bildirim yanıtı ----------
+   Geri bildirim panelde "Çözüldü" yapılınca gönderen kişiye haber verilir; hesap ya da e-posta gerekmez:
+   - Sitede: form gönderilirken tarayıcı rastgele bir kod üretip kendi depolamasında saklar (sunucuda yalnızca SHA-256 özeti durur).
+     Site açılınca /api/geri-bildirim/durum'a {id, kod} sorulur; çözüldüyse yanıt metniyle teşekkür kartı gösterilir.
+   - Bildirimle: kişinin tarayıcısında push aboneliği varsa (kampanya bildirimleri açık ya da formda "çözülünce haber ver" seçili)
+     adresi gb_takip'e yazılır; "Çözüldü"de bir kez içeriksiz push gider, metni service worker /api/bildirim/icerik'ten alır.
+   gb_takip.push: null (gönderilmedi) | "gonderildi" (metin bekliyor) | "okundu" (metin alındı) | "yok" (abonelik geçersiz) */
+const KOD = /^[A-Za-z0-9_-]{20,64}$/;
+const GB_YANIT = "Geri bildirimin için teşekkürler! Kontrol ettik, sorun çözüldü.";
+let gbHazir = false;
+async function gbTablo(env) {
+  if (gbHazir) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS gb_takip (gb_id INTEGER PRIMARY KEY, kod TEXT NOT NULL, endpoint TEXT, yanit TEXT, cozuldu TEXT, push TEXT)").run();
+  gbHazir = true;
+}
+const ozetle = async v => b64u(await crypto.subtle.digest("SHA-256", enc.encode(v)));
+async function gbDurum(request, env) {
+  if (request.method !== "POST") return json({ ok: false }, 405);
+  let b;
+  try { b = await govde(request, 3000); } catch { return json({ ok: false }, 400); }
+  const istek = (Array.isArray(b.liste) ? b.liste : []).slice(0, 10).filter(x => x && Number.isInteger(x.id) && KOD.test(String(x.kod || "")));
+  if (!istek.length) return json({ ok: true, sonuc: {} });
+  await gbTablo(env);
+  const satir = (await env.DB.prepare(`SELECT t.gb_id, t.kod, t.yanit, g.durum FROM gb_takip t LEFT JOIN geri_bildirim g ON g.id = t.gb_id WHERE t.gb_id IN (${istek.map(() => "?").join(",")})`)
+    .bind(...istek.map(x => x.id)).all()).results;
+  const sonuc = {};
+  for (const x of istek) {
+    const r = satir.find(s => s.gb_id === x.id);
+    if (!r || !esit(r.kod, await ozetle(String(x.kod)))) { sonuc[x.id] = { durum: "yok" }; continue; }
+    sonuc[x.id] = r.durum === "cozuldu" ? { durum: "cozuldu", yanit: r.yanit || GB_YANIT } : { durum: !r.durum || r.durum === "cop" ? "yok" : "acik" };
+  }
+  return json({ ok: true, sonuc });
+}
+// Panelde "Çözüldü": yanıtı kaydeder, kişinin push aboneliği varsa bir kez bildirim gönderir. Dönen: "gonderildi" | "yok" | "hata" | "takip yok"
+async function gbCozuldu(env, id, yanit, gonder = fetch) {
+  await gbTablo(env);
+  const t = await env.DB.prepare("SELECT endpoint, push FROM gb_takip WHERE gb_id = ?").bind(id).first();
+  if (!t) return "takip yok";
+  await env.DB.prepare("UPDATE gb_takip SET yanit = ?, cozuldu = ? WHERE gb_id = ?").bind(temiz(yanit, 300) || GB_YANIT, gunTR(), id).run();
+  if (!t.endpoint) return "yok";
+  if (t.push === "gonderildi" || t.push === "okundu") return t.push;
+  await bildirimTablo(env);
+  let durum = 0;
+  try { durum = (await gonder(t.endpoint, { method: "POST", headers: { authorization: await vapidBaslik(await vapid(env), t.endpoint), ttl: String(7 * 86400), urgency: "normal", "content-length": "0" } })).status; } catch {}
+  const sonuc = durum >= 200 && durum < 300 ? "gonderildi" : durum === 404 || durum === 410 ? "yok" : "hata";
+  if (sonuc !== "hata") await env.DB.prepare("UPDATE gb_takip SET push = ? WHERE gb_id = ?").bind(sonuc, id).run();
+  return sonuc;
 }
 
 /* ---------- Kullanım analizi ---------- */
@@ -143,14 +202,18 @@ async function ozet(url, env) {
 async function panelGeriBildirim(request, url, env) {
   if (request.method === "POST") {
     let b;
-    try { b = await govde(request, 1000); } catch { return json({ ok: false }, 400); }
+    try { b = await govde(request, 2000); } catch { return json({ ok: false }, 400); }
     if (!DURUMLAR.has(b.durum) || !Number.isInteger(b.id)) return json({ ok: false }, 400);
     await env.DB.prepare("UPDATE geri_bildirim SET durum = ? WHERE id = ?").bind(b.durum, b.id).run();
+    if (b.durum === "cozuldu") return json({ ok: true, push: await gbCozuldu(env, b.id, b.yanit) });
     return json({ ok: true });
   }
+  await gbTablo(env);
   const durum = url.searchParams.get("durum") || "acik";
-  const q = durum === "tum" ? "SELECT * FROM geri_bildirim WHERE durum != 'cop' ORDER BY id DESC LIMIT 200"
-    : "SELECT * FROM geri_bildirim WHERE durum IN ('yeni','okundu') ORDER BY id DESC LIMIT 200";
+  // takip: 0 = kişiye haber verilemez, 1 = sitede kart, 2 = sitede kart + bildirim
+  const sec = "SELECT g.*, CASE WHEN t.gb_id IS NULL THEN 0 WHEN t.endpoint IS NULL THEN 1 ELSE 2 END AS takip, t.yanit, t.push FROM geri_bildirim g LEFT JOIN gb_takip t ON t.gb_id = g.id";
+  const q = durum === "tum" ? sec + " WHERE g.durum != 'cop' ORDER BY g.id DESC LIMIT 200"
+    : sec + " WHERE g.durum IN ('yeni','okundu') ORDER BY g.id DESC LIMIT 200";
   const r = await env.DB.prepare(q).all();
   return json({ ok: true, liste: r.results });
 }
@@ -214,6 +277,13 @@ async function bildirim(request, url, env) {
   if (!endpointGecerli(endpoint)) return json({ ok: false, hata: "abonelik" }, 400);
   if (yol === "cik") { await env.DB.prepare("DELETE FROM gonderim WHERE abone_id IN (SELECT id FROM abone WHERE endpoint = ?)").bind(endpoint).run(); await env.DB.prepare("DELETE FROM abone WHERE endpoint = ?").bind(endpoint).run(); return json({ ok: true }); }
   if (yol === "icerik") {
+    // önce bekleyen geri bildirim yanıtı (bu abonelik formda kullanıldıysa), sonra kampanya bildirimi
+    await gbTablo(env);
+    const y = await env.DB.prepare("SELECT gb_id, yanit FROM gb_takip WHERE endpoint = ? AND push = 'gonderildi' ORDER BY gb_id LIMIT 1").bind(endpoint).first();
+    if (y) {
+      await env.DB.prepare("UPDATE gb_takip SET push = 'okundu' WHERE gb_id = ?").bind(y.gb_id).run();
+      return json({ ok: true, baslik: "WattKaç: geri bildirimin çözüldü ✅", metin: temiz(y.yanit || GB_YANIT, 140), url: "./#gb=" + y.gb_id, tag: "wk-gb" });
+    }
     const r = await env.DB.prepare("SELECT bekleyen FROM abone WHERE endpoint = ?").bind(endpoint).first();
     let d = null; try { d = r && r.bekleyen ? JSON.parse(r.bekleyen) : null; } catch {}
     return json(d ? { ok: true, ...d } : { ok: false });
@@ -583,6 +653,7 @@ export default {
       if (!env.DB) return json({ ok: false, hata: "veritabanı yok" }, 503);
       try {
         if (url.pathname === "/api/geri-bildirim") return await geriBildirim(request, env);
+        if (url.pathname === "/api/geri-bildirim/durum") return await gbDurum(request, env);
         if (url.pathname === "/api/olay") return await olay(request, env);
         if (url.pathname.startsWith("/api/panel/")) return await panel(request, url, env);
         if (url.pathname.startsWith("/api/bildirim/")) return await bildirim(request, url, env);
