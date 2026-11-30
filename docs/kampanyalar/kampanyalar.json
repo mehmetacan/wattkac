@@ -1,122 +1,21 @@
 {
   "donem": "Kasım 2026",
-  "guncelleme": "2026-11-30",
+  "guncelleme": "2026-12-01",
   "son_kontrol": "2026-11-30",
-  "genel_kartlar": "Paraf Doğal · QNB · ON",
+  "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
-    "Akbank (Axess · Wings · Free)"
+    "Akbank (Axess · Wings · Free)",
+    "Garanti BBVA (Bonus kredi kartları)",
+    "Ziraat Bankası (Bankkart kredi kartları)",
+    "Yapı Kredi (World kredi kartları · TLcard)",
+    "QNB (Kredi kartları · Miles&Smiles QNB)",
+    "ON Dijital (ON Kredi Kartı)",
+    "VakıfBank (Kredi kartları · Recycle Card)",
+    "DenizBank (Bireysel kredi kartları)",
+    "Kuveyt Türk (Bireysel kredi kartları)",
+    "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
   ],
   "bankalar": [
-    {
-      "id": "garanti",
-      "name": "Garanti BBVA",
-      "sub": "Bonus kredi kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%50'ye varan bonus",
-        "sub": "Shell Recharge · Ovolt · Varr",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "75 TL bonus",
-          "det": "Tek seferde 350 TL+ şarjda · toplam 750 TL",
-          "st": [
-            "Ovolt"
-          ],
-          "son": "30 Kasım",
-          "join": "BonusFlaş'tan Hemen Katıl",
-          "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyalari",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Bonus, Bonus Genç, Money Bonus, Bonus Business (şahıs), Paracard, sanal ve ek kartlar; Altın Bonus ve Bonus Flexi hariç; günde 1 bonus; Garanti BBVA POS; bonus 5 Ara 2026–5 Oca 2027 arası kullanılır"
-        },
-        {
-          "big": "100 TL bonus",
-          "det": "Tek seferde 400 TL+ şarjda · en fazla 4 kez, toplam 400 TL",
-          "st": [
-            "Varr"
-          ],
-          "son": "30 Kasım",
-          "join": "BonusFlaş'tan Hemen Katıl",
-          "link": "https://www.bonus.com.tr/kampanyalar/varr-sarj-istasyonlari-kampanya",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Tüm Varr istasyonlarında Garanti BBVA POS ile tek seferde 400 TL ve üzeri peşin/taksitli ödemeye 100 TL bonus; aynı gün aynı iş yerinde yalnızca ilk harcama; Bonus, Bonus Genç, Money Bonus, Troy logolu Bonus American Express bireysel, sanal, ek ve personel kartları; Paracard, Altın Bonus, Bonus Flexi ve ticari kartlar hariç; bonus 3 Ara 2026–3 Oca 2027 arası kullanılır"
-        }
-      ]
-    },
-    {
-      "id": "ziraat",
-      "name": "Ziraat Bankası",
-      "sub": "Bankkart kredi kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%20 Jest Lira",
-        "sub": "20 şarj ağında · Trugo, Eşarj, Voltrun...",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%20 Jest Lira",
-          "det": "Anlaşmalı ağlarda her şarj ödemesinde · toplam 750 TL",
-          "st": [
-            "Trugo",
-            "WAT Mobilite",
-            "Eşarj",
-            "ASTOR Şarj",
-            "Petrol Ofisi e-POWER",
-            "Voltrun",
-            "Otopriz",
-            "otojet",
-            "EPSIS Emobility",
-            "En Yakıt",
-            "EFISH",
-            "Porty Tech",
-            "Zeplin",
-            "Tunçmatik",
-            "Migen Enerji (Mig-Go)",
-            "Wattarya",
-            "Mercury Şarj",
-            "K-Şarj",
-            "RHG Enertürk",
-            "Konya Elektrikli Araçlar"
-          ],
-          "son": "30 Kasım",
-          "join": "Ödemeden önce Bankkart Mobil veya bankkart.com.tr'den katıl",
-          "link": "https://www.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Bireysel Bankkart kredi kartı özelliği (Jest, Prestij, Genç); Başak, Ticari, Business ve Jest Ücretsiz hariç; yalnızca asıl kart sahibi katılır. Anlaşmalı ağ listesi: bankkart.com.tr/medium/document-file-193.vsf"
-        }
-      ]
-    },
-    {
-      "id": "yapikredi",
-      "name": "Yapı Kredi",
-      "sub": "World kredi kartları · TLcard",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "435 TL Worldpuan",
-        "sub": "WAT Mobilite istasyonlarında",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "435 TL Worldpuan",
-          "det": "Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 135 TL",
-          "st": [
-            "WAT Mobilite"
-          ],
-          "son": "30 Kasım",
-          "join": "World Mobil'den Hemen Katıl (harcamadan önce)",
-          "link": "https://www.worldcard.com.tr/kampanyalar/worldun-35-yilina-ozel-wat-mobilitede-400-tl-ve-uzeri-harcamaya-435-tlye-varan-worldpuan",
-          "bas": "2026-10-15",
-          "bit": "2026-11-30",
-          "kosul": "Yapı Kredi bireysel kredi kartı ve TLcard; VakıfBank/Albaraka/Anadolubank Worldcard, Business, Eko hariç; Yapı Kredi POS; puan 7 Aralık'ta yüklenir"
-        }
-      ]
-    },
     {
       "id": "halkbank",
       "name": "Halkbank",
@@ -140,239 +39,6 @@
           "bas": "",
           "bit": "",
           "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
-        },
-        {
-          "big": "75 TL ParafPara",
-          "det": "Tek seferde 350 TL+ şarjda · toplam 450 TL",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "Harcamadan önce Paraf Mobil / Halkbank Mobil'den HEMEN KATIL",
-          "link": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara1.html",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Paraf, Parafly, sanal ve ek kartlar; aynı gün aynı iş yerinde yalnızca ilk 350 TL+ harcama; Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard, ParafPara ile ödemeler hariç."
-        }
-      ]
-    },
-    {
-      "id": "qnb",
-      "name": "QNB",
-      "sub": "Kredi kartları · Miles&Smiles QNB",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "500 TL ParaPuan",
-        "sub": "+ 1.250 mil · tüm istasyonlarda",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "50 TL ParaPuan",
-          "det": "Her 750 TL+ şarjda · toplam 500 TL",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "SARJ yazıp 2273'e SMS veya QNB Mobil (harcamadan önce)",
-          "link": "https://www.qnbcard.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-parapuan-kazanin-43443",
-          "bas": "2026-10-15",
-          "bit": "2026-11-30",
-          "kosul": "QNB bireysel kredi kartları (Xtra, GO, Trendyol, First vb.); Miles&Smiles, Fix, Ticari, GSPara, Fenerpara hariç; günde aynı işyerinde 1 ödül; ParaPuan 31.12.2026'ya kadar"
-        },
-        {
-          "big": "125 mil",
-          "det": "Miles&Smiles QNB ile her 750 TL+ şarjda · toplam 1.250 mil",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "MSSARJ yazıp 2273'e SMS veya QNB Mobil",
-          "link": "https://milesandsmilesqnb.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-1250ye-varan-mil-2044",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Miles&Smiles QNB kredi kartı; günde aynı işyerinde 1 işlem; mil ilk hesap kesiminde aktarılır"
-        }
-      ]
-    },
-    {
-      "id": "on",
-      "name": "ON Dijital",
-      "sub": "ON Kredi Kartı",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%20 iade",
-        "sub": "Tüm şarj istasyonlarında",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%20 iade",
-          "det": "Şarj harcamalarında · toplam 500 TL",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "ON Dijital'den Hemen Katıl (harcamadan önce)",
-          "link": "https://on.com.tr/on-kredi-karti-elektrikli-arac-sarj-kampanyasi",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Fiziki ve sanal ON Kredi Kartı; cüzdan yükleme/ödemeleri hariç; iade 5 iş gününde"
-        }
-      ]
-    },
-    {
-      "id": "vakifbank",
-      "name": "VakıfBank",
-      "sub": "Kredi kartları · Recycle Card",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%20 indirim",
-        "sub": "Trugo, ZES, Voltrun, En Yakıt...",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%20 indirim",
-          "det": "Kredi kartlarıyla seçili ağlarda · toplam 300 TL",
-          "st": [
-            "Trugo",
-            "ZES",
-            "CTG Elektrik",
-            "En Yakıt",
-            "MyCharge",
-            "Voltrun"
-          ],
-          "son": "30 Kasım",
-          "join": "VakıfBank Mobil › Kartınla Kazan › Hemen Katıl (harcamadan önce veya sonra)",
-          "link": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41122",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "İndirim 3 Aralık'ta ekstreye yansır; 5.000 TL+ işlemler, ticari kart, Bankomat, Recycle Card, mobil temassız ödeme hariç; Express Card katılım bedeli 9,99 TL."
-        },
-        {
-          "big": "%20 indirim",
-          "det": "Recycle Card ile 12 ağda · ayda 500 TL'ye kadar",
-          "st": [
-            "Trugo",
-            "ZES",
-            "Eşarj",
-            "Voltrun",
-            "Ovolt",
-            "Tesla",
-            "En Yakıt",
-            "CTG Elektrik",
-            "MyCharge",
-            "Solargize",
-            "RHG Enertürk",
-            "Sharz.net"
-          ],
-          "son": "30 Kasım",
-          "join": "VakıfBank Mobil › Kartınla Kazan › Hemen Katıl",
-          "link": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41128",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Yalnızca Recycle Card (ek ve sanal dahil); 5.000 TL+ işlemler ve mobil temassız ödeme hariç; indirim 3 Aralık'ta ekstreye yansır."
-        }
-      ]
-    },
-    {
-      "id": "denizbank",
-      "name": "DenizBank",
-      "sub": "Bireysel kredi kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%10 indirim",
-        "sub": "Tüm şarj istasyonlarında · 500 TL+",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%10 indirim",
-          "det": "500 TL+ şarj harcamalarında · toplam 500 TL",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "Harcamadan önce DenizKartım / MobilDeniz'den Hemen Katıl ya da SARJ yazıp 3280'e SMS",
-          "link": "https://www.denizkartim.com/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-indirim",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Bireysel, Net, sanal ve ek kartlar; Business/İşletme/Üretici kart, DenizPay, dijital cüzdan yüklemeleri ve ödeme kuruluşu işlemleri hariç."
-        }
-      ]
-    },
-    {
-      "id": "kuveytturk",
-      "name": "Kuveyt Türk",
-      "sub": "Bireysel kredi kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%10 indirim",
-        "sub": "Tüm şarj istasyonlarında · 300 TL+",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%10 indirim",
-          "det": "300 TL+ şarj harcamalarında · toplam 750 TL",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "30 Kasım",
-          "join": "Harcamadan önce Kuveyt Türk Mobil Şube'den katıl (ilk 50.000 müşteri)",
-          "link": "https://www.kuveytturk.com.tr/kampanyalar/kendim-icin/kart-kampanyalari/elektrikli-arac-sarjiniza-ozel-750-tlye-varan-indirim",
-          "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Bireysel, ek ve sanal kartlar (Miles&Smiles, Sağlam Kart, Özel Bankacılık World Elite dahil); katılım 50.000 müşteriyle sınırlı; diğer kampanyalarla birleşmez."
-        }
-      ]
-    },
-    {
-      "id": "isbank",
-      "name": "İş Bankası",
-      "sub": "Maximum kredi kartları · Bankamatik Kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "500 TL'ye varan MaxiPuan",
-        "sub": "%20 · 300 TL ve üzeri şarj harcamasına",
-        "son": "30 Kasım"
-      },
-      "offers": [
-        {
-          "big": "%20 MaxiPuan",
-          "det": "300 TL–3.000 TL altı her şarj ödemesinde · işlem başına en fazla 100 TL, toplam 500 TL",
-          "st": [
-            "ZES",
-            "Eşarj",
-            "Trugo",
-            "Voltrun",
-            "Ovolt",
-            "WAT Mobilite",
-            "Beefull",
-            "Zeplin",
-            "ASTOR Şarj",
-            "Oncharge",
-            "5 Şarj",
-            "360 Enerji",
-            "EPSIS Emobility",
-            "G-Charge",
-            "RHG Enertürk",
-            "Uşarj",
-            "VEC",
-            "Voltla",
-            "WattReise",
-            "En Yakıt",
-            "Tesla"
-          ],
-          "son": "30 Kasım",
-          "join": "İşCep / Maximum Mobil › Kampanyalar › Hemen Katıl",
-          "link": "https://www.maximum.com.tr/kampanyalar/elektrikli-sarj-istasyonlari-harcamalariniza-maxipuan-kampanyasi",
-          "bas": "2026-10-20",
-          "bit": "2026-11-30",
-          "kosul": "İş Bankası bireysel kredi kartları ve Bankamatik Kartları; ticari kredi kartları, aidatsız kartlar, Nays ve MaxiPara hariç. Kampanyaya katılım gerekir; alışverişten önce veya sonra İşCep / Maximum Mobil üzerinden katılınabilir. Yalnızca kampanyaya dahil listeli şarj firmalarında, 300 TL ve üzeri ve 3.000 TL altı her şarj harcamasının %20'si kadar MaxiPuan kazanılır; işlem başına en fazla 100 TL, kampanya süresince toplam en fazla 500 TL. Zeplin işlemleri yalnızca 1–30 Kasım 2026 arasında geçerlidir. Ek kartlarla puan kazanılır; katılım asıl kart sahibi tarafından yapılmalıdır. MaxiPuan'lar kampanya bitiminden sonra 10 iş günü içinde yüklenir ve 31 Ocak 2027'ye kadar kullanılabilir.",
-          "eklendi": "2026-11-24",
-          "kontrol": true
         }
       ]
     }
@@ -697,28 +363,6 @@
           "id": "rotawatt-sali"
         }
       ]
-    },
-    {
-      "id": "shellrecharge",
-      "name": "Shell Recharge",
-      "sub": "Shell Recharge uygulaması",
-      "offers": [
-        {
-          "big": "%50 bonus",
-          "kisa": "Garanti kartıyla",
-          "det": "Shell Recharge uygulamasıyla 500 TL+ şarjda",
-          "st": [
-            "Shell Recharge"
-          ],
-          "kart": "garanti",
-          "son": "30 Kasım",
-          "join": "BonusFlaş'tan katıl + Shell Recharge uygulamasına kayıt",
-          "link": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-ozel-garanti-bbva-kredi-kartlari-ile-yaptiklari-sarjlamalarda-50-bonus-firsati.html",
-          "bas": "2026-10-23",
-          "bit": "2026-11-30",
-          "kosul": "Garanti BBVA kredi kartlarıyla, Shell Recharge uygulaması üzerinden tek seferde 500 TL ve üzeri şarj; günde 1 kez, müşteri başına toplam en fazla 750 TL bonus. Altın Bonus, Paracard ve Bonus Flexi dahil değil."
-        }
-      ]
     }
   ],
   "istasyonlar": [
@@ -738,20 +382,11 @@
           "herkese": false
         }
       ],
-      "banks": [
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ],
-        [
-          "VakıfBank Recycle Card",
-          "%20 indirim"
-        ]
-      ],
+      "banks": [],
       "cover": {
-        "big": "%20'ye varan",
-        "sub": "Ziraat · Allianz kasko",
-        "son": "30 Kasım"
+        "big": "%10 Eşarj Puan",
+        "sub": "Allianz kasko sahiplerine",
+        "son": "31 Aralık"
       }
     },
     {
@@ -770,12 +405,7 @@
           "herkese": true
         }
       ],
-      "banks": [
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ]
-      ],
+      "banks": [],
       "cover": {
         "big": "DC 10,90 TL/kWh",
         "sub": "AC 8,99 · liste fiyatı DC 13,99 / AC 9,89",
@@ -785,62 +415,8 @@
     {
       "id": "trugo",
       "name": "Trugo",
-      "own": [
-        {
-          "big": "Togg'a %20 indirim",
-          "kisa": "Togg'a",
-          "arac": [
-            "Togg"
-          ],
-          "det": "Trugo DC'de · Autocharge ya da uygulamadan mobil ödemeyle",
-          "son": "30 Kasım",
-          "link": "https://trugo.com.tr/individual/news/togg-sahiplerine-ozel-trugo-dc-sarj-istasyonlarinda-percent20-indirim",
-          "bas": "2026-08-07",
-          "bit": "2026-11-30",
-          "kosul": "Togg araç Trugo uygulamasında tanımlı olmalı; kupon ve diğer indirimlerle birleşmez. Bitiş tarihi Trugo uygulamasındaki duyuruya göre (Kasım sonu); resmi web sayfasında tarih yok."
-        }
-      ],
-      "banks": [
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ],
-        [
-          "VakıfBank kredi kartları",
-          "%20 indirim"
-        ],
-        [
-          "VakıfBank Recycle Card",
-          "%20 indirim"
-        ]
-      ],
-      "cover": {
-        "big": "Togg'a %20",
-        "sub": "Trugo DC · kartla 100 TL'lik şarj 64 TL",
-        "son": "30 Kasım"
-      },
-      "birlesik": {
-        "baslik": "100 TL'lik şarjda net maliyet",
-        "satirlar": [
-          [
-            "Sadece Togg indirimi",
-            "80 TL"
-          ],
-          [
-            "+ Ziraat Bankkart %20 Jest Lira",
-            "64 TL"
-          ],
-          [
-            "+ VakıfBank %20 indirim",
-            "64 TL"
-          ],
-          [
-            "+ ON Kredi Kartı %20 iade",
-            "64 TL"
-          ]
-        ],
-        "not": "Her satır tek bir kartla hesaplandı; puan/iade sonradan hesaba yansır; bankaya katılım ve limitler geçerli."
-      }
+      "own": [],
+      "banks": []
     },
     {
       "id": "zes",
@@ -915,59 +491,18 @@
           "herkese": false
         }
       ],
-      "banks": [
-        [
-          "VakıfBank kredi kartları",
-          "%20 indirim"
-        ],
-        [
-          "VakıfBank Recycle Card",
-          "%20 indirim"
-        ]
-      ],
+      "banks": [],
       "cover": {
         "big": "%15 indirim",
-        "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel · ON kartla 100 TL'lik şarj 68 TL",
+        "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel",
         "son": "31 Aralık"
-      },
-      "birlesik": {
-        "baslik": "100 TL'lik şarjda net maliyet",
-        "satirlar": [
-          [
-            "Sadece %15 kodla (Vodafone Red / TAV)",
-            "85 TL"
-          ],
-          [
-            "+ ON Kredi Kartı %20 iade",
-            "68 TL"
-          ]
-        ],
-        "not": "Tek kartla; ON iadesi 30 Kasım'a kadar, 500 TL tavan. Kodlar birleşmez."
       }
     },
     {
       "id": "voltrun",
       "name": "Voltrun",
       "own": [],
-      "banks": [
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ],
-        [
-          "VakıfBank kredi kartları",
-          "%20 indirim"
-        ],
-        [
-          "VakıfBank Recycle Card",
-          "%20 indirim"
-        ]
-      ],
-      "cover": {
-        "big": "%20 Jest Lira",
-        "sub": "Ziraat Bankkart ile",
-        "son": "30 Kasım"
-      }
+      "banks": []
     },
     {
       "id": "otopriz",
@@ -976,12 +511,12 @@
         {
           "big": "%30 indirim",
           "kisa": "Seçili istasyonlarda",
-          "det": "36 ilde 73 istasyonda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
-          "son": "30 Kasım",
+          "det": "Seçili istasyonlarda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
+          "son": "31 Aralık",
           "link": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
           "bas": "2026-11-01",
-          "bit": "2026-11-30",
-          "kosul": "Yalnızca listedeki istasyonlarda; bireysel ve kurumsal işlemler; 30 Kasım 23:59'a kadar, sonra standart tarife. Otopriz'e göre diğer kampanya ve indirimlerle birleştirilemez.",
+          "bit": "2026-12-31",
+          "kosul": "Yalnızca Otopriz'in listesindeki istasyonlarda; bireysel ve kurumsal işlemler; 31 Aralık 2026 23:59'a kadar (resmi sayfada Aralık'a uzatıldı, 30 Kasım 2026'da görüldü), sonra standart tarife. Otopriz'e göre diğer kampanya ve indirimlerle birleştirilemez. Aralık istasyon listesi (45 il) data/secili_istasyonlar.json'a henüz işlenmedi.",
           "herkese": true
         },
         {
@@ -1025,34 +560,11 @@
           "herkese": false
         }
       ],
-      "banks": [
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ]
-      ],
+      "banks": [],
       "cover": {
         "big": "%30 indirim",
-        "sub": "36 ilde 73 istasyon · liste içeride",
-        "son": "30 Kasım"
-      },
-      "birlesik": {
-        "baslik": "100 TL'lik şarjda net maliyet",
-        "satirlar": [
-          [
-            "Sadece Otopriz %30",
-            "70 TL"
-          ],
-          [
-            "+ Ziraat Bankkart %20 Jest Lira",
-            "56 TL"
-          ],
-          [
-            "+ ON Kredi Kartı %20 iade",
-            "56 TL"
-          ]
-        ],
-        "not": "Her satır tek bir kartla hesaplandı. Otopriz, indirimin diğer kampanyalarla birleşmediğini belirtiyor; banka puanı/iadesi bankanın kendi kampanyası olduğu için kartın koşullarını kontrol et."
+        "sub": "Seçili istasyonlarda · liste içeride",
+        "son": "31 Aralık"
       },
       "istasyon_listesi": [
         {
@@ -1547,16 +1059,7 @@
           "herkese": false
         }
       ],
-      "banks": [
-        [
-          "Garanti BBVA Bonus",
-          "350 TL+ şarja 75 TL bonus"
-        ],
-        [
-          "VakıfBank Recycle Card",
-          "%20 indirim"
-        ]
-      ],
+      "banks": [],
       "cover": {
         "big": "50 TL VoltPuan",
         "sub": "Ovolt uygulamasına ilk kez üye olanlara",
@@ -1567,33 +1070,13 @@
       "id": "shell",
       "name": "Shell Recharge",
       "own": [],
-      "banks": [
-        [
-          "Garanti BBVA",
-          "500 TL+ şarjda %50 bonus"
-        ]
-      ],
-      "cover": {
-        "big": "%50 bonus",
-        "sub": "Garanti BBVA kartlarıyla",
-        "son": "30 Kasım"
-      }
+      "banks": []
     },
     {
       "id": "varr",
       "name": "Varr",
       "own": [],
-      "banks": [
-        [
-          "Garanti BBVA Bonus",
-          "400 TL+ şarja 100 TL bonus"
-        ]
-      ],
-      "cover": {
-        "big": "100 TL bonus",
-        "sub": "Garanti Bonus ile",
-        "son": "30 Kasım"
-      }
+      "banks": []
     },
     {
       "id": "wat",
@@ -1629,16 +1112,7 @@
           "eklendi": "2026-11-11"
         }
       ],
-      "banks": [
-        [
-          "Yapı Kredi World",
-          "435 TL'ye varan Worldpuan"
-        ],
-        [
-          "Ziraat Bankkart",
-          "%20 Jest Lira"
-        ]
-      ],
+      "banks": [],
       "cover": {
         "big": "Her salı %10",
         "sub": "WAT istasyonlarında AC ve DC · Ford'a ayrıca %4",
@@ -1678,23 +1152,11 @@
       "name": "Enyakıt",
       "banks": [],
       "cover": {
-        "big": "DC 10,90 TL/kWh",
-        "sub": "27 seçili En Yakıt istasyonunda · liste fiyatı 14,90 TL/kWh",
-        "son": "30 Kasım"
+        "big": "15 Starbucks yıldızı",
+        "sub": "200 kWh şarja · liste fiyatı DC 14,90 TL/kWh",
+        "son": "30 Nisan"
       },
       "own": [
-        {
-          "big": "DC 10,90 TL/kWh",
-          "kisa": "Seçili istasyonlarda",
-          "herkese": true,
-          "det": "Seçili En Yakıt noktalarında DC şarj 10,90 TL/kWh (liste fiyatı 14,90 TL/kWh)",
-          "son": "30 Kasım",
-          "link": "https://www.instagram.com/p/Df7rKDtxSmT/",
-          "bas": "2026-11-20",
-          "bit": "2026-11-30",
-          "kosul": "Seçili En Yakıt istasyonlarında geçerli; uygulamadan başlatılan şarjlarda otomatik uygulanır. Kampanya dahil istasyonlar: Kuzey Marmara Otoyolu (Bi Mola Çiftalan, Fenertepe, Işıklar, Odayeri, Çekmeköy 1-2, Poyrazköy Güney/Kuzey, Reşadiye, Ömerli — İstanbul), Ankara (Rota İncek AVM, Podium AVM, Mamak Beykoz Petrol), Denizli (Rindera), Aydın (Yalçınlar Cam Söke), Muğla (Keller Williams Bodrum), Antalya (Fame Beach Hotel Kemer, Kaia Coracesium Alanya), Amasya (Ens Park Merzifon), Yozgat (Sorgun Safa Termal Hotel), Adana (Taşpınar Pozantı), Rize (Timya Outlet AVM), Erzurum (Polat Palandöken Hotel), Diyarbakır (Akcan Otomotiv Volvo), Şanlıurfa (Park Hayat Güney/Kuzey), Gaziantep (Teymur Continental Hotel).",
-          "eklendi": "2026-11-20"
-        },
         {
           "big": "200 kWh'ye 15 Starbucks yıldızı",
           "kisa": "Starbucks yıldızı",
