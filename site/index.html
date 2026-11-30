@@ -1557,10 +1557,11 @@ const bankCond = c => (c.arac && c.arac.length && !c.arac.includes(P.arac)) || C
 // Shell akaryakıt istasyonlarındaki Trugo şarj cihazları (Trugo–Shell iş birliği) Shell Recharge uygulamasıyla da kullanılabilir.
 // Bu istasyonlara Shell Recharge kampanyaları "uygulama üzerinden" notuyla eklenir; liste fiyatı bilinmediği için sıralamaya katılmaz.
 // Ağın "seçili istasyonlarda" geçerli kendi kampanyası (ör. Otopriz %30) yalnızca resmi listedeki istasyonlarda gösterilir
-// Ağın resmi "kampanyaya dahil istasyonlar" listesi varsa (istasyonlar.json → secili_aglar), o ağın kendi kampanyası
-// yalnızca listedeki istasyonlarda geçerlidir. Liste yoksa metindeki "seçili/listedeki istasyon" ifadesine bakılır.
+// Kampanyanın kendi metni "seçili/listedeki istasyon" diyorsa seçili istasyon kampanyasıdır. Ağın resmi "kampanyaya dahil istasyonlar"
+// listesi varsa (istasyonlar.json → secili_aglar) bu kampanya yalnızca listedeki istasyonlarda geçerlidir. Aynı ağın diğer kampanyaları
+// (ör. Otopriz'in tüm DC'lerde geçerli "ayın son günü" indirimi) listeye bağlanmaz.
 const kampKey = c => fold(c.kurum).replace(/[^a-z0-9]/g, "");
-const seciliKamp = c => c.tip === "ag" && ((STATIC && (STATIC.secili_aglar || []).includes(kampKey(c))) || /seçili|listedeki istasyon/i.test([c.det, c.kosul, c.join, c.big].join(" ")));
+const seciliKamp = c => c.tip === "ag" && /seçili|listedeki istasyon/i.test([c.det, c.kosul, c.join, c.big, c.kisa].join(" "));
 function enrich(s) {
   s.sk = s.sk || [];
   // Haritada yalnızca resmi sayfası doğrulanmış kampanyalar kullanılır ("kontrol": true olanlar Kampanyalar sekmesinde "Doğrulanıyor" etiketiyle durur)
