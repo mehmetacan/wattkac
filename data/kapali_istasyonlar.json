@@ -3,6 +3,9 @@
   "istasyonlar": [
     {"i": "wat4163234", "a": 40.80392, "o": 29.37907, "b": "WAT Mobilite", "n": "Bizim Toptan Gebze",
      "neden": "Bizim Toptan Gebze şubesi kalıcı olarak kapandı; WAT uygulamasında yok, yalnızca watmobilite.com haritasında duruyor (güncellenmemiş).",
-     "kaynak": "Kullanıcı geri bildirimi + WAT Mobilite uygulaması + Google Haritalar 'Kalıcı olarak kapalı'", "tarih": "2026-11-16"}
+     "kaynak": "Kullanıcı geri bildirimi + WAT Mobilite uygulaması + Google Haritalar 'Kalıcı olarak kapalı'", "tarih": "2026-11-16"},
+    {"i": "bigstation287", "a": 37.07046, "o": 30.63024, "b": "BIG Station", "n": "AOSB Naturmed",
+     "neden": "Halka açık değil: Antalya OSB'de bir tesisin kendi istasyonu; BIG Station listesinde ve EPDK'da hâlâ görünüyor.",
+     "kaynak": "Kullanıcı geri bildirimi (30 Kasım 2026), kullanıcı kararıyla kaldırıldı", "tarih": "2026-11-30"}
   ]
 }
