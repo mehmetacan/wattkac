@@ -26,6 +26,8 @@ GUN_AD = {"pazartesi": "pazartesi", "sali": "salı", "carsamba": "çarşamba", "
 
 
 def gun_txt(o):
+    if o.get("ayin_son_gunu") is True:
+        return "Her ayın son günü"
     g = [GUN_AD[x] for x in GUN_AD if x in (o.get("gunler") or [])]
     if not g or len(g) == 7:
         return ""

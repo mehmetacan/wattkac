@@ -70,7 +70,7 @@ def teklif_denetle(yer, o, bugun, banka):
             hata(f"{yer}: süresi dolmuş ({bit}); veriden çıkarılmalı")
         if bas and TARIH.match(bas) and bas > bit:
             hata(f"{yer}: başlangıç ({bas}) bitişten ({bit}) sonra")
-    if not bit and o.get("son") != "Süreli değil":
+    if not bit and o.get("son") != ("Her ayın son günü" if o.get("ayin_son_gunu") is True else "Süreli değil"):
         uyari(f"{yer}: bitiş tarihi yok ama 'son' alanı \"Süreli değil\" değil ({o.get('son')!r})")
     ek = o.get("eklendi")
     if ek and not TARIH.match(ek):
@@ -80,6 +80,12 @@ def teklif_denetle(yer, o, bugun, banka):
     if o.get("kontrol"):
         uyari(f"{yer}: resmi sayfası açılamamış (\"kontrol\": true); sitede 'Doğrulanıyor' etiketiyle görünür")
     # isteğe bağlı: yalnızca haftanın belli günlerinde geçerli (sitede bugün listede değilse haritada uygulanmaz)
+    # isteğe bağlı: yalnızca her ayın son günü geçerli (ör. Otopriz Günü); bas/bit kampanyanın genel süresidir
+    if "ayin_son_gunu" in o:
+        if o.get("ayin_son_gunu") is not True:
+            hata(f"{yer}: 'ayin_son_gunu' yalnızca true olabilir (gerekmiyorsa alanı sil)")
+        if "gunler" in o:
+            hata(f"{yer}: 'ayin_son_gunu' ile 'gunler' birlikte kullanılamaz")
     if "gunler" in o:
         g = o.get("gunler")
         if not isinstance(g, list) or not g or not all(isinstance(x, str) for x in g):

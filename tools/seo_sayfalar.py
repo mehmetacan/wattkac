@@ -128,7 +128,9 @@ def main():
         parca = ["Uygulama kampanyası"]
         if o.get("kart"):
             parca.append(f"{bankalar.get(o['kart'], o['kart'])} kartıyla")
-        if gunler and len(gunler) < 7:
+        if o.get("ayin_son_gunu") is True:
+            parca.append("Her ayın son günü")
+        elif gunler and len(gunler) < 7:
             parca.append("Her " + " ve ".join(gunler))
         if aglar_yaz:
             parca.append("Geçerli ağlar: " + ", ".join(o.get("st", [])))

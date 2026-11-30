@@ -997,9 +997,12 @@ let P = { banka: [], ag: [], uyg: [], arac: "", il: "" };
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"];
 const GUN_AD = { pazar: "pazar", pazartesi: "pazartesi", sali: "salı", carsamba: "çarşamba", persembe: "perşembe", cuma: "cuma", cumartesi: "cumartesi" };
 const bugunGun = () => GUNLER[new Date(todayIst() + "T00:00:00Z").getUTCDay()];
-const gunlu = c => Array.isArray(c.gunler) && c.gunler.length > 0 && c.gunler.length < 7;
-const gunOk = c => !gunlu(c) || c.gunler.includes(bugunGun());
-const gunTxt = c => { if (!gunlu(c)) return ""; const g = GUNLER.filter(x => c.gunler.includes(x)).map(x => GUN_AD[x]);
+// Her ayın son günü geçerli kampanya ("ayin_son_gunu": true, ör. Otopriz Günü): bugün (Türkiye saati) ayın son günü değilse haritada
+// uygulanmaz, detayda "Her ayın son günü" bilgisiyle durur. bas/bit kampanyanın genel süresidir (süresizse bit boş).
+const ayinSonGunu = () => { const t = new Date(todayIst() + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.getUTCDate() === 1; };
+const gunlu = c => c.ayin_son_gunu === true || (Array.isArray(c.gunler) && c.gunler.length > 0 && c.gunler.length < 7);
+const gunOk = c => !gunlu(c) || (c.ayin_son_gunu === true ? ayinSonGunu() : c.gunler.includes(bugunGun()));
+const gunTxt = c => { if (!gunlu(c)) return ""; if (c.ayin_son_gunu === true) return "Her ayın son günü"; const g = GUNLER.filter(x => c.gunler.includes(x)).map(x => GUN_AD[x]);
   return "Her " + (g.length > 1 ? g.slice(0, -1).join(", ") + " ve " + g[g.length - 1] : g[0]); };
 const bankName = id => (D && D.bankalar.find(b => b.id === id) || {}).name || id;
 // Profilde seçilen şarj ağları + seçilen uygulamalardan adı bir şarj ağı olanlar (ör. Shell Recharge hem uygulama hem ağ)
