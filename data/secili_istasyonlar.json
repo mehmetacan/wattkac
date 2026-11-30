@@ -3,7 +3,7 @@
   "ag": "Otopriz",
   "kaynak": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
   "baslik": "Seçili istasyonlarda %30 indirim",
-  "bitis": "30 Kasım 2026",
+  "bitis": "31 Aralık 2026",
   "istasyonlar": [
    {
     "il": "Adana",
@@ -13,12 +13,12 @@
    {
     "il": "Adana",
     "ilce": "Pozantı",
-    "ad": "Akün Dinlenme Tesisi"
+    "ad": "Eroğlu Petrol"
    },
    {
     "il": "Adana",
     "ilce": "Pozantı",
-    "ad": "Eroğlu Petrol"
+    "ad": "Akün Dinlenme Tesisi"
    },
    {
     "il": "Adana",
@@ -38,12 +38,12 @@
    {
     "il": "Adana",
     "ilce": "Yüreğir",
-    "ad": "Girne Bulvarı"
+    "ad": "Hamay Tarım"
    },
    {
     "il": "Adana",
     "ilce": "Yüreğir",
-    "ad": "Hamay Tarım"
+    "ad": "Girne Bulvarı"
    },
    {
     "il": "Adıyaman",
@@ -51,9 +51,19 @@
     "ad": "Aryon Altınşehir AVM"
    },
    {
+    "il": "Adıyaman",
+    "ilce": "Gölbaşı",
+    "ad": "OMS Collection"
+   },
+   {
     "il": "Aksaray",
     "ilce": "Aksaray",
     "ad": "Eraltınlar Petrol TP"
+   },
+   {
+    "il": "Aksaray",
+    "ilce": "Aksaray Merkez",
+    "ad": "3. Bulvar Yolu Üzeri"
    },
    {
     "il": "Amasya",
@@ -82,18 +92,23 @@
    },
    {
     "il": "Ankara",
+    "ilce": "Gölbaşı",
+    "ad": "Plus 30 İncek"
+   },
+   {
+    "il": "Ankara",
     "ilce": "Yenimahalle",
     "ad": "Çıtır Simit"
    },
    {
     "il": "Ankara",
     "ilce": "Yenimahalle",
-    "ad": "Mega Bulvar İş Merkezi"
+    "ad": "Başakşehir Sitesi"
    },
    {
     "il": "Ankara",
     "ilce": "Yenimahalle",
-    "ad": "Vega Cadde AVM"
+    "ad": "Bulvar Yaşam Sitesi"
    },
    {
     "il": "Antalya",
@@ -122,8 +137,13 @@
    },
    {
     "il": "Balıkesir",
-    "ilce": "Karesi",
-    "ad": "Tellioğlu Dinlenme Tesisleri"
+    "ilce": "Edremit",
+    "ad": "Güre Termal Resort"
+   },
+   {
+    "il": "Bartın",
+    "ilce": "Merkez",
+    "ad": "Bartın Belediyesi"
    },
    {
     "il": "Batman",
@@ -142,6 +162,11 @@
    },
    {
     "il": "Bitlis",
+    "ilce": "Bitlis Merkez",
+    "ad": "Yeşilırmak Otel"
+   },
+   {
+    "il": "Bitlis",
     "ilce": "Güroymak",
     "ad": "Doğu Pasifik"
    },
@@ -151,9 +176,9 @@
     "ad": "NGS Dinlenme Tesisi"
    },
    {
-    "il": "Bursa",
-    "ilce": "Nilüfer",
-    "ad": "Bulvar Özlüce AVM"
+    "il": "Çanakkale",
+    "ilce": "Ayvacık",
+    "ad": "Alis Farm Hotel"
    },
    {
     "il": "Diyarbakır",
@@ -166,6 +191,11 @@
     "ad": "Eryıl Akaryakıt"
    },
    {
+    "il": "Diyarbakır",
+    "ilce": "Yenişehir",
+    "ad": "Wyndham Garden"
+   },
+   {
     "il": "Düzce",
     "ilce": "Düzce",
     "ad": "Özenler Otomotiv"
@@ -174,6 +204,11 @@
     "il": "Edirne",
     "ilce": "Keşan",
     "ad": "Bendis AVM"
+   },
+   {
+    "il": "Elazığ",
+    "ilce": "Elazığ Merkez",
+    "ad": "Atlas Food"
    },
    {
     "il": "Erzurum",
@@ -187,8 +222,13 @@
    },
    {
     "il": "Isparta",
-    "ilce": "Isparta Merkez",
-    "ad": "İyaş Bulvar AVM"
+    "ilce": "Isparta",
+    "ad": "Barida Hotels"
+   },
+   {
+    "il": "İstanbul",
+    "ilce": "Bağcılar",
+    "ad": "Autogross"
    },
    {
     "il": "İstanbul",
@@ -199,6 +239,11 @@
     "il": "İstanbul",
     "ilce": "Çekmeköy",
     "ad": "Közkanat"
+   },
+   {
+    "il": "İstanbul",
+    "ilce": "Çekmeköy",
+    "ad": "Ömerli Çarşı"
    },
    {
     "il": "İstanbul",
@@ -216,6 +261,26 @@
     "ad": "Chekich Ayakkabı"
    },
    {
+    "il": "İzmir",
+    "ilce": "Konak",
+    "ad": "Efe Otopark"
+   },
+   {
+    "il": "Kırıkkale",
+    "ilce": "Delice",
+    "ad": "Uğur Petrol"
+   },
+   {
+    "il": "Kırıkkale",
+    "ilce": "Kırıkkale Merkez",
+    "ad": "Üçyıldız Kardeşler"
+   },
+   {
+    "il": "Kırklareli",
+    "ilce": "Kırklareli Merkez",
+    "ad": "Şahinler Petrol"
+   },
+   {
     "il": "Kırşehir",
     "ilce": "Kırşehir Merkez",
     "ad": "Doğan Buyruk"
@@ -231,9 +296,14 @@
     "ad": "AKF Sosyal Tesisleri"
    },
    {
-    "il": "Konya",
-    "ilce": "Karatay",
-    "ad": "Konya Ticaret Merkezi"
+    "il": "Kütahya",
+    "ilce": "Gediz",
+    "ad": "Gediz Belediyesi Akaryakıt"
+   },
+   {
+    "il": "Mersin",
+    "ilce": "Akdeniz",
+    "ad": "Noax Hotel"
    },
    {
     "il": "Mersin",
@@ -242,13 +312,23 @@
    },
    {
     "il": "Mersin",
-    "ilce": "Tarsus",
-    "ad": "Akdemirler Petrol"
+    "ilce": "Silifke",
+    "ad": "Elite World Resort"
    },
    {
     "il": "Mersin",
     "ilce": "Tarsus",
     "ad": "Şahin Otomotiv"
+   },
+   {
+    "il": "Mersin",
+    "ilce": "Tarsus",
+    "ad": "Akdemirler Petrol"
+   },
+   {
+    "il": "Mersin",
+    "ilce": "Toroslar",
+    "ad": "Naia Restoran"
    },
    {
     "il": "Muğla",
@@ -271,6 +351,16 @@
     "ad": "Global Otel"
    },
    {
+    "il": "Ordu",
+    "ilce": "Altınordu",
+    "ad": "Akademikent Sitesi"
+   },
+   {
+    "il": "Osmaniye",
+    "ilce": "Osmaniye Merkez",
+    "ad": "Sincer"
+   },
+   {
     "il": "Samsun",
     "ilce": "Terme",
     "ad": "Gönül Bahçem"
@@ -284,11 +374,6 @@
     "il": "Siirt",
     "ilce": "Kurtalan",
     "ad": "Otogar"
-   },
-   {
-    "il": "Siirt",
-    "ilce": "Siirt Merkez",
-    "ad": "Andera Park AVM"
    },
    {
     "il": "Siirt",
@@ -316,6 +401,11 @@
     "ad": "Eriş Un Dinlenme Tesisleri"
    },
    {
+    "il": "Tekirdağ",
+    "ilce": "Çorlu",
+    "ad": "Grand Life Hotel"
+   },
+   {
     "il": "Tokat",
     "ilce": "Pazar",
     "ad": "Müşüroğlu Petrol"
@@ -332,18 +422,23 @@
    },
    {
     "il": "Van",
+    "ilce": "Edremit",
+    "ad": "Edens Otel"
+   },
+   {
+    "il": "Van",
     "ilce": "Erciş",
     "ad": "7 Kıta Yanar Petrol"
    },
    {
     "il": "Van",
     "ilce": "Gevaş",
-    "ad": "Akdamar Restaurant"
+    "ad": "Gözegir Petrol"
    },
    {
     "il": "Van",
     "ilce": "Gevaş",
-    "ad": "Gözegir Petrol"
+    "ad": "Akdamar Restaurant"
    },
    {
     "il": "Van",
@@ -361,6 +456,16 @@
     "ad": "Castrol"
    },
    {
+    "il": "Yalova",
+    "ilce": "Yalova",
+    "ad": "Grand Termal Otel"
+   },
+   {
+    "il": "Yozgat",
+    "ilce": "Şefaatli",
+    "ad": "Ulusoy"
+   },
+   {
     "il": "Yozgat",
     "ilce": "Yerköy",
     "ad": "Şahan Petrol"
@@ -371,7 +476,7 @@
     "ad": "Coşkunoğlu Kasap"
    }
   ],
-  "cekildi": "2026-11-29"
+  "cekildi": "2026-11-30"
  },
  "enyakit": {
   "ag": "Enyakıt",
@@ -740,6 +845,6 @@
     "ad": "Zafer Otoparkı"
    }
   ],
-  "cekildi": "2026-11-29"
+  "cekildi": "2026-11-30"
  }
 }
