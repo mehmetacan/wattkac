@@ -2,7 +2,7 @@
 /* Depolama notu: başka alan adından "no-cors" ile alınan yanıtlar (opak yanıt) önbellekte saklanırsa tarayıcı her birini
    kota hesabında birkaç MB sayar. Eskiden harita karoları böyle saklandığı için uygulama telefonda GB'larca yer gösteriyordu.
    Artık harita karoları önbelleğe alınmaz (tarayıcının kendi HTTP önbelleği yeterli) ve kütüphaneler CORS ile, gerçek boyutlarıyla saklanır. */
-const SURUM = "wk-v50";
+const SURUM = "wk-v51";
 const KABUK = ["./", "./index.html", "./manifest.webmanifest", "./logo.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
 const VERI = /\/(kampanyalar|istasyonlar|tarifeler|uygulamalar|yerler)\.json$/;
@@ -45,7 +45,8 @@ self.addEventListener("fetch", e => {
     return e.respondWith(onbellekOnce(req, SURUM));
 });
 
-/* Bildirimler: sunucu içeriksiz bir "uyandırma" gönderir; gösterilecek metin /api/bildirim/icerik'ten alınır. */
+/* Bildirimler: sunucu içeriksiz bir "uyandırma" gönderir; gösterilecek metin /api/bildirim/icerik'ten alınır
+   (kampanya bildirimi ya da geri bildirim yanıtı; yanıt "wk-gb" etiketiyle ayrı gösterilir). */
 self.addEventListener("push", e => e.waitUntil((async () => {
   let d = { baslik: "WattKaç", metin: "Sana uyan yeni bir kampanya var.", url: "./#g=kamp&bana=1" };
   try {
@@ -55,7 +56,7 @@ self.addEventListener("push", e => e.waitUntil((async () => {
       const j = await r.json(); if (j.ok && j.baslik) d = { ...d, ...j };
     }
   } catch {}
-  await self.registration.showNotification(d.baslik, { body: d.metin, icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "wk-kampanya", data: { url: d.url } });
+  await self.registration.showNotification(d.baslik, { body: d.metin, icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: d.tag || "wk-kampanya", data: { url: d.url } });
 })()));
 self.addEventListener("notificationclick", e => {
   e.notification.close();

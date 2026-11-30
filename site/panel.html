@@ -55,6 +55,7 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;c
 .tag.yeni{background:var(--abg);color:var(--amb)}.tag.okundu{background:var(--line);color:var(--mut)}.tag.cozuldu{background:var(--gbg);color:var(--g)}
 .fb a.konum{display:inline-block;margin-top:4px;padding:4px 9px;font-size:12.5px;color:var(--txt,inherit);text-decoration:none}
 .fb .act{display:flex;gap:6px;margin-top:6px}.fb .act .btn{padding:4px 9px;font-size:12.5px}
+.fb .yanit{margin-top:6px}.fb .yanit textarea{width:100%;min-height:64px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit}
 .login{max-width:360px;margin:12vh auto 0}
 .login input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0}
 .err{color:var(--r);font-weight:600;font-size:13px;margin-top:6px}
@@ -218,22 +219,37 @@ async function konumDoldur() {
 async function loadFb() {
   try {
     const { liste } = await api("geri-bildirim?durum=" + ST.f);
-    $("fb").innerHTML = liste.length ? liste.map(f => `<li data-id="${f.id}">
+    $("fb").innerHTML = liste.length ? liste.map(f => `<li data-id="${f.id}" data-takip="${f.takip || 0}">
       <div class="meta"><span class="tag ${esc(f.durum)}">${esc({ yeni: "Yeni", okundu: "Okundu", cozuldu: "Çözüldü" }[f.durum] || f.durum)}</span><b>${esc(FBTUR[f.tur] || f.tur)}</b>
         <span>${esc(new Date(f.zaman).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Istanbul" }))}</span>
-        ${f.iletisim ? `<span>✉️ ${esc(f.iletisim)}</span>` : ""}</div>
+        ${f.iletisim ? `<span>✉️ ${esc(f.iletisim)}</span>` : ""}${TAKIP[f.takip] ? `<span title="Çözüldü yapılınca kişiye nasıl haber gider">${TAKIP[f.takip]}</span>` : ""}</div>
       <div class="m">${esc(f.mesaj)}</div>
       ${f.istasyon ? istSatiri(f.istasyon) : ""}
+      ${f.durum === "cozuldu" && f.yanit ? `<div class="meta">💬 ${esc(f.yanit)}${f.push === "okundu" ? " · bildirim görüldü" : f.push === "gonderildi" ? " · bildirim gönderildi" : ""}</div>` : ""}
+      <div class="yanit" hidden><textarea maxlength="300" aria-label="Kişiye gidecek yanıt">${esc(GB_YANIT)}</textarea>
+        <div class="act"><button class="btn" data-y="gonder">Çözüldü olarak işaretle ve gönder</button><button class="btn" data-y="vazgec">Vazgeç</button></div></div>
       <div class="act">${f.durum !== "okundu" ? `<button class="btn" data-d="okundu">Okundu</button>` : ""}${f.durum !== "cozuldu" ? `<button class="btn" data-d="cozuldu">Çözüldü</button>` : ""}<button class="btn" data-d="cop">Sil</button></div></li>`).join("")
       : `<li class="empty">${ST.f === "acik" ? "Açık geri bildirim yok." : "Henüz geri bildirim yok."}</li>`;
     konumDoldur();
   } catch {}
 }
+// Çözüldü: kişiye haber verilebiliyorsa (takip 1 / 2) önce yanıt metni düzenlenir; sitede teşekkür kartında ve bildirimde bu metin görünür
+const GB_YANIT = "Geri bildirimin için teşekkürler! Kontrol ettik, sorun çözüldü.";
+const TAKIP = { 1: "📲 Sitede haber verilir", 2: "🔔 Bildirim + sitede haber verilir" };
+const PUSH_SONUC = { gonderildi: "Bildirim gönderildi.", yok: "Kişinin bildirim aboneliği yok; teşekkürü siteyi açınca görecek.", hata: "Bildirim gönderilemedi; teşekkürü siteyi açınca görecek." };
 $("fb").onclick = async e => {
-  const b = e.target.closest("button[data-d]"); if (!b) return;
-  const id = +b.closest("li").dataset.id;
-  b.disabled = true;
-  try { await api("geri-bildirim", { method: "POST", body: JSON.stringify({ id, durum: b.dataset.d }) }); loadFb(); load(); } catch { b.disabled = false; }
+  const li = e.target.closest("li[data-id]"); if (!li) return;
+  const y = e.target.closest("button[data-y]"), b = e.target.closest("button[data-d]"), kutu = li.querySelector(".yanit");
+  if (y && y.dataset.y === "vazgec") { kutu.hidden = true; return; }
+  if (b && b.dataset.d === "cozuldu" && li.dataset.takip !== "0") { kutu.hidden = false; kutu.querySelector("textarea").focus(); return; }
+  const btn = y || b; if (!btn) return;
+  const id = +li.dataset.id, durum = y ? "cozuldu" : b.dataset.d;
+  btn.disabled = true;
+  try {
+    const r = await api("geri-bildirim", { method: "POST", body: JSON.stringify({ id, durum, ...(y ? { yanit: kutu.querySelector("textarea").value.trim() } : {}) }) });
+    if (r && PUSH_SONUC[r.push]) alert(PUSH_SONUC[r.push]);
+    loadFb(); load();
+  } catch { btn.disabled = false; }
 };
 load();
 </script>
