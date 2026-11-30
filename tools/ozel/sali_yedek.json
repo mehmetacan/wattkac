@@ -1,0 +1,472 @@
+{
+  "Acropol Şarj": {
+    "ac": {
+      "min": 11.21,
+      "max": 11.21
+    },
+    "dc": {
+      "min": 13.88,
+      "max": 13.88
+    },
+    "kaynak": "https://acropolsarj.com/",
+    "kontrol": "2026-11-13",
+    "gecerlilik": null,
+    "adlar": [
+      "ACROPOL",
+      "Acropol EV Şarj Sistemleri",
+      "Greenleaf Yenilenebilir Enerji"
+    ],
+    "not": "KDV dahil (ana sayfadaki AC-DC şarj tarifeleri tablosu): AC 22 kW ve altı 11,21; DC 100 kW altı ve üstü 13,88 TL/kWh. Sayfaya göre tarife ve işgaliye istasyon konumu ve soket tipine göre farklılık gösterebilir; ağın haritasında istasyon bazlı fiyat yok."
+  },
+  "As Plus Şarj": {
+    "ac": {
+      "min": 9.49,
+      "max": 9.49
+    },
+    "dc": {
+      "min": 12.49,
+      "max": 12.49
+    },
+    "kaynak": "https://asplussarj.com/fiyatlar",
+    "kontrol": "2026-11-20",
+    "gecerlilik": null,
+    "adlar": [
+      "ASPLUS",
+      "AS PLUS"
+    ]
+  },
+  "Bölgem Mobilite": {
+    "ac": {
+      "min": 9.59,
+      "max": 9.59
+    },
+    "dc": {
+      "min": 12.39,
+      "max": 12.39
+    },
+    "kaynak": "https://www.bolgem.com.tr/fiyat-tarifesi/",
+    "kontrol": "2026-11-20",
+    "gecerlilik": null,
+    "adlar": [
+      "BÖLGEM mobilite"
+    ],
+    "not": "AC 9,59, DC 12,39 TL/kWh. Lokasyon/saate göre indirim ve sadakat tarifeleri olabilir. KDV belirtilmemiş."
+  },
+  "Checkpoint": {
+    "ac": {
+      "min": 7.89,
+      "max": 7.89
+    },
+    "dc": {
+      "min": 9.49,
+      "max": 9.49
+    },
+    "kaynak": "https://checkpointsarj.com.tr/fiyatlandirma",
+    "kontrol": "2026-11-20",
+    "gecerlilik": "2026-03-01",
+    "adlar": [
+      "CheckPoint"
+    ],
+    "not": "KDV dahil, tüm istasyonlarda geçerli. AC 11–22 kW, DC 120–240 kW."
+  },
+  "Çelikler Enerji": {
+    "ac": {
+      "min": 9.99,
+      "max": 9.99
+    },
+    "dc": {
+      "min": 12.79,
+      "max": 12.79
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "ÇELİKLER ENERJİ",
+      "Çelikler"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Econ": {
+    "ac": {
+      "min": 9.99,
+      "max": 9.99
+    },
+    "dc": {
+      "min": 12.49,
+      "max": 12.49
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "ECON",
+      "Energy Charging Operator Network"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "EvSolt": {
+    "ac": {
+      "min": 8.99,
+      "max": 8.99
+    },
+    "dc": {
+      "min": 11.99,
+      "max": 11.99
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "EVSolt",
+      "EVSOLT"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Greendrive": {
+    "ac": {
+      "min": 8.7,
+      "max": 8.7
+    },
+    "dc": {
+      "min": 12.7,
+      "max": 12.7
+    },
+    "kaynak": "https://greendrive.com.tr/tarifeler",
+    "kontrol": "2026-11-24",
+    "gecerlilik": null,
+    "adlar": [
+      "Greendrive"
+    ],
+    "not": "Akköprülü Otomotiv. AC 8,70, DC 12,70 TL/kWh, KDV dahil."
+  },
+  "i-Şarj": {
+    "ac": {
+      "min": 9.98,
+      "max": 9.98
+    },
+    "dc": {
+      "min": 13.49,
+      "max": 13.49
+    },
+    "kaynak": "https://www.isarj.com/tarifeler/",
+    "kontrol": "2026-11-24",
+    "gecerlilik": null,
+    "adlar": [
+      "i-şarj"
+    ],
+    "not": "KDV dahil üyeliksiz liste fiyatı; üyelere avantajlı fiyat uygulamada."
+  },
+  "KES": {
+    "ac": {
+      "min": 11,
+      "max": 11
+    },
+    "dc": {
+      "min": 13,
+      "max": 13
+    },
+    "kaynak": "https://kessarj.com/fiyat-ve-tarifeler",
+    "kontrol": "2026-11-20",
+    "gecerlilik": null,
+    "adlar": [
+      "KES",
+      "KES Şarj"
+    ],
+    "not": "KDV dahil."
+  },
+  "Meis Charge": {
+    "ac": {
+      "min": 9.5,
+      "max": 9.5
+    },
+    "dc": {
+      "min": 12.9,
+      "max": 12.9
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "MEIS CHARGE",
+      "Meis"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Mercury Şarj": {
+    "ac": null,
+    "dc": {
+      "min": 13.49,
+      "max": 13.49
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "MERCURY",
+      "Mercury"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Mithra Pod": {
+    "ac": {
+      "min": 10.99,
+      "max": 10.99
+    },
+    "dc": {
+      "min": 15.59,
+      "max": 15.59
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "MITHRA POD",
+      "MithraPOD",
+      "Mithrapod"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "MyCharge": {
+    "ac": {
+      "min": 9.81,
+      "max": 9.81
+    },
+    "dc": {
+      "min": 13,
+      "max": 13
+    },
+    "kaynak": "https://mycharge.com.tr/tarifeler/",
+    "kontrol": "2026-11-24",
+    "gecerlilik": "2026-11-01",
+    "adlar": [
+      "MyCharge"
+    ],
+    "not": "Sayfada 01.11.2026 güncel fiyatlandırma; üyelere avantajlı fiyat uygulanabiliyor, bu liste fiyatı."
+  },
+  "MyPower": {
+    "ac": {
+      "min": 11.5,
+      "max": 11.5,
+      "saatli_liste": "mypower",
+      "saatli": [
+        {
+          "bas": "07:00",
+          "bit": "16:59",
+          "etiket": "16:58",
+          "v": 9.99
+        },
+        {
+          "bas": "16:59",
+          "bit": "07:00",
+          "etiket": "06:59",
+          "v": 11.5
+        }
+      ]
+    },
+    "dc": {
+      "min": 13.6,
+      "max": 13.6,
+      "saatli_liste": "mypower",
+      "saatli": [
+        {
+          "bas": "07:00",
+          "bit": "16:59",
+          "etiket": "16:58",
+          "v": 10.99
+        },
+        {
+          "bas": "16:59",
+          "bit": "07:00",
+          "etiket": "06:59",
+          "v": 13.6
+        }
+      ]
+    },
+    "kaynak": "https://www.mypower.net.tr/",
+    "kontrol": "2026-11-24",
+    "gecerlilik": "2026-04-15",
+    "adlar": [
+      "MYPOWER",
+      "Mypower Şarj"
+    ],
+    "not": "AC 11,50, DC 13,60 TL/kWh (15.04.2026), KDV dahil. Listedeki 9 istasyonda saatli tarife (data/saatli_tarife.json → mypower): 07:00–16:58 AC 9,99 / DC 10,99, 16:59–06:59 AC 11,50 / DC 13,60 (Rotawatt uygulaması, 15 Kasım 2026)."
+  },
+  "Promaster": {
+    "ac": {
+      "min": 8.5,
+      "max": 8.5
+    },
+    "dc": {
+      "min": 11.5,
+      "max": 11.5
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "PROMASTER",
+      "Promaster Şarj"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Royal Şarj": {
+    "ac": {
+      "min": 9.9,
+      "max": 9.9
+    },
+    "dc": {
+      "min": 13.75,
+      "max": 13.75
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "ROYAL",
+      "Royal",
+      "Federal Elektrik"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Spectrum": {
+    "ac": {
+      "min": 9.89,
+      "max": 9.89
+    },
+    "dc": {
+      "min": 12.96,
+      "max": 12.96
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "SPECTRUM"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Swapp": {
+    "ac": {
+      "min": 8,
+      "max": 8
+    },
+    "dc": {
+      "min": 10,
+      "max": 10
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "SWAPP",
+      "Swapp Şarjpark"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "ŞarjPlus": {
+    "ac": {
+      "min": 9.9,
+      "max": 9.9
+    },
+    "dc": {
+      "min": 12.9,
+      "max": 12.9
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "ŞARJPLUS",
+      "Şarj Plus",
+      "SarjPlus"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Tam Şarj": {
+    "ac": {
+      "min": 10.49,
+      "max": 10.49
+    },
+    "dc": {
+      "min": 13.99,
+      "max": 13.99
+    },
+    "kaynak": "https://tam-sarj.com/tarifeler/",
+    "kontrol": "2026-11-19",
+    "gecerlilik": null,
+    "adlar": [
+      "TAMŞARJ",
+      "Tam Şarj"
+    ],
+    "not": "Tekno Metal. AC Tip 2 10,49, DC CCS 13,99 TL/kWh (sayfada birim 'TL/kw' yazıyor). Lokasyon bazlı değişebilir. KDV belirtilmemiş."
+  },
+  "TR Charge": {
+    "ac": null,
+    "dc": {
+      "min": 13.5,
+      "max": 13.5
+    },
+    "kaynak": "https://www.rotawatt.com/",
+    "kontrol": "2026-11-15",
+    "gecerlilik": null,
+    "adlar": [
+      "TRCHARGE",
+      "TR CHARGE"
+    ],
+    "not": "Rotawatt uygulamasındaki liste fiyatı (15 Kasım 2026, kullanıcı uygulamadan aldı); ağın kendi sitesinde fiyat yok. Rotawatt'taki fiyatlar diğer ağlarda ağın kendi tarifesiyle birebir aynı."
+  },
+  "Tripy": {
+    "ac": {
+      "min": 9.5,
+      "max": 9.5
+    },
+    "dc": {
+      "min": 12.99,
+      "max": 12.99
+    },
+    "kaynak": "https://tripy.mobi/sarj-istasyonlari/",
+    "kontrol": "2026-11-20",
+    "gecerlilik": null,
+    "adlar": [
+      "Tripy",
+      "Tripy Charge"
+    ],
+    "not": "AC 9,50, DC 12,99 TL/kWh: Rotawatt uygulamasındaki güncel fiyat (15 Kasım 2026). tripy.mobi'deki 7,8 / 11 eski."
+  },
+  "Voltgo": {
+    "ac": {
+      "min": 9.5,
+      "max": 9.5
+    },
+    "dc": {
+      "min": 12.4,
+      "max": 12.4
+    },
+    "kaynak": "https://voltgo.com.tr/voltgo-tarife/",
+    "kontrol": "2026-11-20",
+    "gecerlilik": null,
+    "adlar": [
+      "Voltgo",
+      "VOLTGO",
+      "Voltgo Şarj"
+    ],
+    "not": "AC Tip 2 9,5, DC CCS2 12,4 TL/kWh. Sayfada KDV durumu belirtilmiyor."
+  },
+  "Zeplin": {
+    "ac": {
+      "min": 9.5,
+      "max": 9.5
+    },
+    "dc": {
+      "min": 12,
+      "max": 12
+    },
+    "kaynak": "https://www.zeplinenerji.com",
+    "kontrol": "2026-11-24",
+    "gecerlilik": null,
+    "adlar": [
+      "ZEPLİN CAR rental"
+    ]
+  }
+}
