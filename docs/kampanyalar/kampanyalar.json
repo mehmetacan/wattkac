@@ -1,5 +1,5 @@
 {
-  "donem": "Kasım 2026",
+  "donem": "Aralık 2026",
   "guncelleme": "2026-12-01",
   "son_kontrol": "2026-11-30",
   "genel_kartlar": "Paraf Doğal",
@@ -7,7 +7,6 @@
     "Akbank (Axess · Wings · Free)",
     "Garanti BBVA (Bonus kredi kartları)",
     "Ziraat Bankası (Bankkart kredi kartları)",
-    "Yapı Kredi (World kredi kartları · TLcard)",
     "QNB (Kredi kartları · Miles&Smiles QNB)",
     "ON Dijital (ON Kredi Kartı)",
     "VakıfBank (Kredi kartları · Recycle Card)",
@@ -16,6 +15,33 @@
     "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
   ],
   "bankalar": [
+    {
+      "id": "yapikredi",
+      "name": "Yapı Kredi",
+      "sub": "World kredi kartları · TLcard",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "435 TL Worldpuan",
+        "sub": "WAT Mobilite istasyonlarında",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "435 TL Worldpuan",
+          "det": "Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 135 TL",
+          "st": [
+            "WAT Mobilite"
+          ],
+          "son": "31 Aralık",
+          "join": "World Mobil'den Hemen Katıl (harcamadan önce)",
+          "link": "https://www.watmobilite.com/kampanyalar/worldun-35-yilina-ozel-wat-mobilitede-400-tl-ve-uzeri-harcamaya-435-tlye-varan-worldpuan",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; aynı gün aynı işyerinde yalnızca ilk 400 TL+ harcama sayılır; Yapı Kredi bireysel kredi kartı ve TLcard; VakıfBank/Albaraka/Anadolubank Worldcard, Business, Eko hariç; WAT uygulamasıyla şarj dahil, Yapı Kredi POS; puan 7 Ocak 2027'de yüklenir",
+          "eklendi": "2026-12-01"
+        }
+      ]
+    },
     {
       "id": "halkbank",
       "name": "Halkbank",
@@ -1112,7 +1138,12 @@
           "eklendi": "2026-11-11"
         }
       ],
-      "banks": [],
+      "banks": [
+        [
+          "Yapı Kredi World",
+          "435 TL'ye varan Worldpuan"
+        ]
+      ],
       "cover": {
         "big": "Her salı %10",
         "sub": "WAT istasyonlarında AC ve DC · Ford'a ayrıca %4",
