@@ -75,7 +75,7 @@
       "cover": {
         "big": "75 TL ParafPara",
         "sub": "350 TL+ şarjda · + Paraf Doğal %10",
-        "son": "30 Kasım"
+        "son": "31 Aralık"
       },
       "offers": [
         {
@@ -90,6 +90,20 @@
           "bas": "",
           "bit": "",
           "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
+        },
+        {
+          "big": "75 TL ParafPara",
+          "det": "Tek seferde 350 TL+ şarjda · toplam 450 TL",
+          "st": [
+            "Tüm şarj istasyonları"
+          ],
+          "son": "31 Aralık",
+          "join": "Harcamadan önce Paraf Mobil / Halkbank Mobil'den HEMEN KATIL",
+          "link": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; Paraf, Parafly, sanal ve ek kartlar; yurt içi elektrikli araç şarj istasyonları; aynı gün aynı iş yerinde yalnızca ilk 350 TL+ harcama; müşteri başına en fazla 450 TL ParafPara; ParafPara işlemin bankaya ulaşmasından bir gün sonra yüklenir; Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard hariç.",
+          "eklendi": "2026-12-01"
         }
       ]
     },

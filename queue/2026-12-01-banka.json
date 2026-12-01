@@ -167,5 +167,54 @@
   "deneme": 0,
   "ig_media_id": null,
   "hata": null
+ },
+ {
+  "id": "halkbank_aralik_post",
+  "grup": "2026-12-01-banka__banka_halkbank",
+  "tip": "karusel",
+  "tur": "banka",
+  "zaman": "2026-12-02T09:30:00+03:00",
+  "baslik": "Halkbank Paraf · şarjda 450 TL ParafPara (Aralık)",
+  "kaynaklar": [
+   {
+    "ad": "Paraf: Elektrikli araç şarj istasyonu harcamalarınıza 450 TL ParafPara (1–31 Aralık 2026)",
+    "url": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-01-banka/halkbank/post.jpg"
+  ],
+  "alt": [
+   "WattKaç: Paraf ile 1–31 Aralık'ta tüm şarj istasyonlarında tek seferde 350 TL ve üzeri her harcamaya 75 TL, toplam 450 TL ParafPara."
+  ],
+  "aciklama": "⚡ Paraf'la tüm şarj istasyonlarında 450 TL ParafPara!\n\n1–31 Aralık 2026 arasında yurt içi elektrikli araç şarj istasyonlarında tek seferde 350 TL ve üzeri her harcamaya 75 TL, toplamda 450 TL ParafPara 🎉\n\n📝 Katılım: Harcamadan önce Paraf Mobil ya da Halkbank Mobil'den \"Hemen Katıl\"\n💳 Paraf, Parafly, sanal ve ek kartlar (Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard hariç)\n📌 Aynı gün aynı iş yerinde yalnızca ilk 350 TL+ harcama sayılır\n⚡ ParafPara, işlem bankaya ulaştıktan bir gün sonra yüklenir\n\n🗺️ Şarj istasyonlarını haritada gör: wattkac.com\n\nKoşullar değişebilir; katılmadan önce bankanın resmi kanallarından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#halkbank #paraf #parafpara #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "halkbank_aralik_hikaye",
+  "grup": "2026-12-01-banka__banka_halkbank",
+  "tip": "hikaye",
+  "tur": "banka",
+  "zaman": "2026-12-02T10:30:00+03:00",
+  "baslik": "Halkbank Paraf · şarjda 450 TL ParafPara (Aralık)",
+  "kaynaklar": [
+   {
+    "ad": "Paraf: Elektrikli araç şarj istasyonu harcamalarınıza 450 TL ParafPara (1–31 Aralık 2026)",
+    "url": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-01-banka/halkbank/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Paraf'la tüm şarj istasyonlarında 450 TL ParafPara!\n\n1–31 Aralık 2026 arasında yurt içi elektrikli araç şarj istasyonlarında tek seferde 350 TL ve üzeri her harcamaya 75 TL, toplamda 450 TL ParafPara 🎉\n\n📝 Katılım: Harcamadan önce Paraf Mobil ya da Halkbank Mobil'den \"Hemen Katıl\"\n💳 Paraf, Parafly, sanal ve ek kartlar (Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard hariç)\n📌 Aynı gün aynı iş yerinde yalnızca ilk 350 TL+ harcama sayılır\n⚡ ParafPara, işlem bankaya ulaştıktan bir gün sonra yüklenir\n\n🗺️ Şarj istasyonlarını haritada gör: wattkac.com\n\nKoşullar değişebilir; katılmadan önce bankanın resmi kanallarından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#halkbank #paraf #parafpara #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
  }
 ]
