@@ -1340,8 +1340,26 @@
     {
       "id": "varr",
       "name": "Varr",
-      "own": [],
-      "banks": []
+      "own": [
+        {
+          "big": "DC 9,90 TL/kWh",
+          "kisa": "Seçili istasyonlarda",
+          "herkese": true,
+          "det": "Seçili 8 istasyonda DC şarj AC fiyatına · Aralık boyunca (liste DC 14,90)",
+          "son": "31 Aralık",
+          "link": "https://varr.com.tr/tr/kampanyaniz-varr-92",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "Aralık 2026 boyunca yalnızca listedeki istasyonlarda DC şarj 9,90 TL/kWh (AC fiyatı): Çetin ve Akifoğulları Tarım (Niğde), Karabelen - Fettahoğlu Ulu Zeytin (Manavgat), Büyüksoylu Otomotiv (Menemen), Hampton By Hilton Denizli, L'aura Garden İAOSB (Çiğli), ALOSBİ Otel Bölgesi (Aliağa), Bod-Room Petrol Akhisar, Aytemiz Merpez Petrol (Köyceğiz). Kaynak: varr.com.tr 'Kampanyanız varr!' duyurusu ve kampanya görseli (1 Aralık 2026).",
+          "eklendi": "2026-12-01"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 9,90 TL/kWh",
+        "sub": "Seçili 8 istasyonda AC fiyatına DC",
+        "son": "31 Aralık"
+      }
     },
     {
       "id": "wat",
