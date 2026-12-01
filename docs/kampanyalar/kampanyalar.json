@@ -5,7 +5,6 @@
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
-    "Garanti BBVA (Bonus kredi kartları)",
     "Ziraat Bankası (Bankkart kredi kartları)",
     "QNB (Kredi kartları · Miles&Smiles QNB)",
     "ON Dijital (ON Kredi Kartı)",
@@ -15,6 +14,33 @@
     "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
   ],
   "bankalar": [
+    {
+      "id": "garanti",
+      "name": "Garanti BBVA",
+      "sub": "Bonus kredi kartları",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "%50'ye varan bonus",
+        "sub": "Ovolt · Shell Recharge",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "75 TL bonus",
+          "det": "Tek seferde 350 TL+ şarjda, günde 1 kez · toplam 750 TL",
+          "st": [
+            "Ovolt"
+          ],
+          "son": "31 Aralık",
+          "join": "BonusFlaş'tan Hemen Katıl",
+          "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; Bonus, Bonus Genç, Money Bonus, Bonus Business (şahıs), Paracard, sanal ve ek kartlar; Altın Bonus ve Bonus Flexi hariç; günde 1 bonus; Garanti BBVA POS; bonus 5 Oca–5 Şub 2027 arası kullanılır",
+          "eklendi": "2026-12-01"
+        }
+      ]
+    },
     {
       "id": "yapikredi",
       "name": "Yapı Kredi",
@@ -387,6 +413,29 @@
             ]
           },
           "id": "rotawatt-sali"
+        }
+      ]
+    },
+    {
+      "id": "shellrecharge",
+      "name": "Shell Recharge",
+      "sub": "Shell Recharge uygulaması",
+      "offers": [
+        {
+          "big": "%50 bonus",
+          "kisa": "Garanti kartıyla",
+          "det": "Shell Recharge uygulamasıyla 500 TL+ şarjda",
+          "st": [
+            "Shell Recharge"
+          ],
+          "kart": "garanti",
+          "son": "31 Aralık",
+          "join": "BonusFlaş'tan katıl + Shell Recharge uygulamasına kayıt",
+          "link": "https://www.bonus.com.tr/kampanyalar/shell-recharge-bonus-kampanyasi",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "Garanti BBVA kredi kartlarıyla (Bonus, Bonus Flexi, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar; Altın Bonus ve Paracard hariç), Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden tek seferde 500 TL ve üzeri şarj; Garanti BBVA POS; müşteri başına toplam en fazla 750 TL bonus. 31 Aralık'a uzatma kullanıcı bildirimi (1 Aralık 2026); Bonus kampanya sayfası 1 Aralık'ta listede aktif görünüyor ama sayfa metni eski tarihleri (15 Temmuz–15 Ağustos) gösteriyor.",
+          "kontrol": true
         }
       ]
     }
@@ -1085,7 +1134,12 @@
           "herkese": false
         }
       ],
-      "banks": [],
+      "banks": [
+        [
+          "Garanti BBVA Bonus",
+          "350 TL+ şarja 75 TL bonus"
+        ]
+      ],
       "cover": {
         "big": "50 TL VoltPuan",
         "sub": "Ovolt uygulamasına ilk kez üye olanlara",
@@ -1096,7 +1150,17 @@
       "id": "shell",
       "name": "Shell Recharge",
       "own": [],
-      "banks": []
+      "banks": [
+        [
+          "Garanti BBVA",
+          "500 TL+ şarjda %50 bonus"
+        ]
+      ],
+      "cover": {
+        "big": "%50 bonus",
+        "sub": "Garanti BBVA kartlarıyla",
+        "son": "31 Aralık"
+      }
     },
     {
       "id": "varr",
