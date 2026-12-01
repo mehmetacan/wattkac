@@ -93,6 +93,55 @@
           "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
         }
       ]
+    },
+    {
+      "id": "ziraatkatilim",
+      "name": "Ziraat Katılım",
+      "sub": "Bireysel Bankkart kredi kartı",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "%20 Bankkart Lira",
+        "sub": "23 şarj ağında · toplam 750 TL",
+        "son": "7 Aralık"
+      },
+      "offers": [
+        {
+          "big": "%20 Bankkart Lira",
+          "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
+          "st": [
+            "Trugo",
+            "Eşarj",
+            "WAT Mobilite",
+            "ASTOR Şarj",
+            "Petrol Ofisi e-POWER",
+            "Voltrun",
+            "Otopriz",
+            "otojet",
+            "EPSIS Emobility",
+            "Neva Şarj",
+            "En Yakıt",
+            "EFISH",
+            "Beefull",
+            "Porty Tech",
+            "Zeplin",
+            "Tunçmatik",
+            "Checkpoint",
+            "Migen Enerji (Mig-Go)",
+            "Wattarya",
+            "Mercury Şarj",
+            "K-Şarj",
+            "RHG Enertürk",
+            "Konya Elektrikli Araçlar"
+          ],
+          "son": "7 Aralık",
+          "join": "Ziraat Katılım Mobil, internet sitesi ya da İnternet Şubesi'nden katıl (harcamadan önce)",
+          "link": "https://www.ziraatkatilim.com.tr/kart-kampanyalari/elektrikli-arac-sarj-istasyonlarinda-750-tl-bankkart-lira-4",
+          "bas": "2026-11-08",
+          "bit": "2026-12-07",
+          "eklendi": "2026-12-01",
+          "kosul": "Yalnızca Ziraat Katılım Bireysel Bankkart kredi kartı (asıl kart sahibi); ticari ve ücretsiz kartlar hariç; Ziraat Bankası kartları dahil değil. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Bankkart Lira; anında yüklenir. İstasyon listesi bankanın anlaşmalı istasyonlar belgesinden (1 Aralık 2026)."
+        }
+      ]
     }
   ],
   "uygulamalar": [
@@ -457,7 +506,12 @@
           "herkese": false
         }
       ],
-      "banks": [],
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ],
       "cover": {
         "big": "%10 Eşarj Puan",
         "sub": "Allianz kasko sahiplerine",
@@ -480,7 +534,12 @@
           "herkese": true
         }
       ],
-      "banks": [],
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ],
       "cover": {
         "big": "DC 10,90 TL/kWh",
         "sub": "AC 8,99 · liste fiyatı DC 13,99 / AC 9,89",
@@ -491,7 +550,12 @@
       "id": "trugo",
       "name": "Trugo",
       "own": [],
-      "banks": []
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ]
     },
     {
       "id": "zes",
@@ -577,7 +641,12 @@
       "id": "voltrun",
       "name": "Voltrun",
       "own": [],
-      "banks": []
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ]
     },
     {
       "id": "otopriz",
@@ -635,7 +704,12 @@
           "herkese": false
         }
       ],
-      "banks": [],
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ],
       "cover": {
         "big": "%30 indirim",
         "sub": "Seçili istasyonlarda · liste içeride",
@@ -1206,6 +1280,10 @@
         [
           "Yapı Kredi World",
           "435 TL'ye varan Worldpuan"
+        ],
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
         ]
       ],
       "cover": {
@@ -1245,7 +1323,12 @@
     {
       "id": "enyakit",
       "name": "Enyakıt",
-      "banks": [],
+      "banks": [
+        [
+          "Ziraat Katılım Bankkart",
+          "%20 Bankkart Lira"
+        ]
+      ],
       "cover": {
         "big": "15 Starbucks yıldızı",
         "sub": "200 kWh şarja · liste fiyatı DC 14,90 TL/kWh",
