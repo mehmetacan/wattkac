@@ -5,7 +5,6 @@
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
-    "Ziraat Bankası (Bankkart kredi kartları)",
     "QNB (Kredi kartları · Miles&Smiles QNB)",
     "ON Dijital (ON Kredi Kartı)",
     "VakıfBank (Kredi kartları · Recycle Card)",
@@ -91,6 +90,55 @@
           "bas": "",
           "bit": "",
           "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
+        }
+      ]
+    },
+    {
+      "id": "ziraat",
+      "name": "Ziraat Bankası",
+      "sub": "Bankkart kredi kartları",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "%20 Jest Lira",
+        "sub": "23 şarj ağında · toplam 750 TL",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "%20 Jest Lira",
+          "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
+          "st": [
+            "Trugo",
+            "Eşarj",
+            "WAT Mobilite",
+            "ASTOR Şarj",
+            "Petrol Ofisi e-POWER",
+            "Voltrun",
+            "Otopriz",
+            "otojet",
+            "EPSIS Emobility",
+            "Neva Şarj",
+            "En Yakıt",
+            "EFISH",
+            "Beefull",
+            "Porty Tech",
+            "Zeplin",
+            "Tunçmatik",
+            "Checkpoint",
+            "Migen Enerji (Mig-Go)",
+            "Wattarya",
+            "Mercury Şarj",
+            "K-Şarj",
+            "RHG Enertürk",
+            "Konya Elektrikli Araçlar"
+          ],
+          "son": "31 Aralık",
+          "join": "Bankkart Mobil'den ya da bankkart.com.tr'den katıl (ödemeden önce)",
+          "link": "https://www.bankkart.com.tr/kampanyalar/market-ve-gida/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; Bankkart Jest, Bankkart Prestij ve Bankkart Genç kredi kartları (asıl kart sahibi); Bankkart Başak, Ticari, Business ve Jest Ücretsiz hariç. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Jest Lira; anında yüklenir. Anlaşmalı istasyonlar Ziraat Katılım listesiyle aynı (kullanıcı bildirimi, 1 Aralık 2026).",
+          "eklendi": "2026-12-01"
         }
       ]
     },
@@ -510,6 +558,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ],
       "cover": {
@@ -538,6 +590,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ],
       "cover": {
@@ -554,6 +610,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ]
     },
@@ -645,6 +705,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ]
     },
@@ -708,6 +772,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ],
       "cover": {
@@ -1284,6 +1352,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ],
       "cover": {
@@ -1327,6 +1399,10 @@
         [
           "Ziraat Katılım Bankkart",
           "%20 Bankkart Lira"
+        ],
+        [
+          "Ziraat Bankkart",
+          "%20 Jest Lira"
         ]
       ],
       "cover": {
