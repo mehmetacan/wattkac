@@ -1,0 +1,46 @@
+[
+ {
+  "id": "banka_yapikredi_post",
+  "grup": "2026-12-01__banka_yapikredi",
+  "tip": "karusel",
+  "zaman": "2026-12-01T15:30:00+03:00",
+  "baslik": "Yapı Kredi",
+  "tur": "banka",
+  "kaynaklar": [
+   {
+    "ad": "Yapı Kredi: 435 TL Worldpuan (WAT Mobilite)",
+    "url": "https://www.watmobilite.com/kampanyalar/worldun-35-yilina-ozel-wat-mobilitede-400-tl-ve-uzeri-harcamaya-435-tlye-varan-worldpuan",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-01/banka_yapikredi/1_kapak.jpg",
+   "media/2026-12-01/banka_yapikredi/2_detay.jpg"
+  ],
+  "alt": [
+   "WattKaç: Yapı Kredi şarj kampanyası (Kasım 2026): 435 TL Worldpuan!",
+   "Yapı Kredi şarj kampanyası ayrıntıları, 2. görsel"
+  ],
+  "aciklama": "⚡ Yapı Kredi şarj kampanyası (Aralık 2026): 435 TL Worldpuan!\n\n✅ 435 TL Worldpuan: Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 135 TL\n📍 WAT Mobilite\n📝 Katılım: World Mobil'den Hemen Katıl (harcamadan önce)\n⏱ Son gün: 31 Aralık\n\nKoşullar değişebilir; katılmadan önce bankanın resmi kanallarından kontrol edin.\n\n🔎 Tüm şarj kampanyaları ve geçerli istasyonlar: wattkac.com/kampanyalar\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #elektriklioto #şarj #şarjistasyonu #kampanya #kredikartı #wattkac #yapıkredi",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "banka_yapikredi_hikaye",
+  "grup": "2026-12-01__banka_yapikredi",
+  "baslik": "Yapı Kredi",
+  "tur": "banka",
+  "tip": "hikaye",
+  "zaman": "2026-12-01T16:30:00+03:00",
+  "gorseller": [
+   "media/2026-12-01/banka_yapikredi/hikaye.jpg"
+  ],
+  "aciklama": "",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]
