@@ -1,0 +1,57 @@
+[
+  {
+    "id": "otopriz_aralik_post",
+    "grup": "2026-12-02-otopriz__istasyon_otopriz",
+    "tip": "karusel",
+    "tur": "istasyon",
+    "zaman": "2026-12-02T16:00:00+03:00",
+    "baslik": "Otopriz · 94 seçili istasyonda %30 (Aralık)",
+    "kaynaklar": [
+      {
+        "ad": "Otopriz: Seçili İstasyonlarda %30 İndirim Aralık'ta da Devam Ediyor",
+        "url": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-02-otopriz/otopriz/post1.jpg",
+      "media/2026-12-02-otopriz/otopriz/post2.jpg",
+      "media/2026-12-02-otopriz/otopriz/post3.jpg",
+      "media/2026-12-02-otopriz/otopriz/post4.jpg"
+    ],
+    "alt": [
+      "WattKaç: Otopriz'de Aralık boyunca 45 ilde 94 seçili istasyonda AC ve DC şarjda %30 indirim, 31 Aralık'a kadar. Kod gerekmez, indirim faturaya otomatik yansır.",
+      "Otopriz %30 indirimli seçili istasyon listesi, sayfa 1/3: Adana'dan Bursa'a illere göre istasyon adları ve ilçeleri.",
+      "Otopriz %30 indirimli seçili istasyon listesi, sayfa 2/3: Çanakkale'dan Mersin'a illere göre istasyon adları ve ilçeleri.",
+      "Otopriz %30 indirimli seçili istasyon listesi, sayfa 3/3: Muğla'dan Zonguldak'a illere göre istasyon adları ve ilçeleri."
+    ],
+    "aciklama": "⚡ Otopriz'de %30 indirim Aralık'ta da devam ediyor!\n\n31 Aralık'a kadar 45 ilde 94 seçili Otopriz istasyonunda AC ve DC şarjda %30 indirim 🔋 Kod gerekmiyor, indirim faturaya otomatik yansıyor.\n\n🆕 Listeye 28 istasyon eklendi, 7 istasyon çıktı. Bartın, Çanakkale, Elazığ, Kırıkkale, Kırklareli, Kütahya, Ordu, Osmaniye ve Yalova bu ay listede.\n\n📋 Tüm istasyonlar illere göre gönderide, kaydırarak bak 👉\n🗺️ Haritada “seçili” etiketiyle: wattkac.com\n\nYakınında hangisi var? Yorumlara yaz 👇 Kaydet 🔖\n\nDiğer kampanya ve indirimlerle birleşmez. Koşullar değişebilir; şarjdan önce Otopriz uygulamasından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #dcşarj #indirim #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  },
+  {
+    "id": "otopriz_aralik_hikaye",
+    "grup": "2026-12-02-otopriz__istasyon_otopriz",
+    "tip": "hikaye",
+    "tur": "istasyon",
+    "zaman": "2026-12-02T17:00:00+03:00",
+    "baslik": "Otopriz · 94 seçili istasyonda %30 (hikâye)",
+    "kaynaklar": [
+      {
+        "ad": "Otopriz: Seçili İstasyonlarda %30 İndirim Aralık'ta da Devam Ediyor",
+        "url": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-02-otopriz/otopriz/hikaye.jpg"
+    ],
+    "aciklama": "⚡ Otopriz'de %30 indirim Aralık'ta da devam ediyor!\n\n31 Aralık'a kadar 45 ilde 94 seçili Otopriz istasyonunda AC ve DC şarjda %30 indirim 🔋 Kod gerekmiyor, indirim faturaya otomatik yansıyor.\n\n🆕 Listeye 28 istasyon eklendi, 7 istasyon çıktı. Bartın, Çanakkale, Elazığ, Kırıkkale, Kırklareli, Kütahya, Ordu, Osmaniye ve Yalova bu ay listede.\n\n📋 Tüm istasyonlar illere göre gönderide, kaydırarak bak 👉\n🗺️ Haritada “seçili” etiketiyle: wattkac.com\n\nYakınında hangisi var? Yorumlara yaz 👇 Kaydet 🔖\n\nDiğer kampanya ve indirimlerle birleşmez. Koşullar değişebilir; şarjdan önce Otopriz uygulamasından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #dcşarj #indirim #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  }
+]
