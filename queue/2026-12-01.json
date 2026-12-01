@@ -22,10 +22,10 @@
    "Yapı Kredi şarj kampanyası ayrıntıları, 2. görsel"
   ],
   "aciklama": "⚡ Yapı Kredi şarj kampanyası (Aralık 2026): 435 TL Worldpuan!\n\n✅ 435 TL Worldpuan: Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 135 TL\n📍 WAT Mobilite\n📝 Katılım: World Mobil'den Hemen Katıl (harcamadan önce)\n⏱ Son gün: 31 Aralık\n\nKoşullar değişebilir; katılmadan önce bankanın resmi kanallarından kontrol edin.\n\n🔎 Tüm şarj kampanyaları ve geçerli istasyonlar: wattkac.com/kampanyalar\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #elektriklioto #şarj #şarjistasyonu #kampanya #kredikartı #wattkac #yapıkredi",
-  "durum": "bekliyor",
+  "durum": "iptal",
   "deneme": 0,
   "ig_media_id": null,
-  "hata": null
+  "hata": "Kullanıcı isteğiyle logolu beyaz temalı gönderiyle değiştirildi (queue/2026-12-01-banka.json)"
  },
  {
   "id": "banka_yapikredi_hikaye",
@@ -38,9 +38,9 @@
    "media/2026-12-01/banka_yapikredi/hikaye.jpg"
   ],
   "aciklama": "",
-  "durum": "bekliyor",
+  "durum": "iptal",
   "deneme": 0,
   "ig_media_id": null,
-  "hata": null
+  "hata": "Kullanıcı isteğiyle logolu beyaz temalı gönderiyle değiştirildi (queue/2026-12-01-banka.json)"
  }
 ]
