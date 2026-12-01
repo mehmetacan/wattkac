@@ -57,6 +57,7 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 
 ## Görsel tema (19 Kasım 2026)
 - Instagram gönderileri, hikâyeler ve videolar açık (beyaz/açık gri) temayla hazırlanır; koyu lacivert tema kullanılmaz. Örnek: geri bildirim teşekkür videosu (açık zemin, koyu lacivert yazı kartları, sarı ve turkuaz marka renkleri, Plus Jakarta Sans).
+- Logo (1 Aralık 2026, kullanıcı kararı): Kampanya sahibinin logosu kapakta büyük ve sayfanın ortasında olur; köşeye konmaz (köşedeki logo Instagram profil ızgarasında görünmüyor). Örnek: `tools/ozel/aralik_2026_12_otopriz.mjs`.
 
 ## Açıklama metni
 - Her gönderi ve Reels açıklamasında hashtag'lerden önce şu satır bulunur: "ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz."
