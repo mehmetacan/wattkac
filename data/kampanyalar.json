@@ -752,12 +752,12 @@
         {
           "big": "%30 indirim",
           "kisa": "Seçili istasyonlarda",
-          "det": "Seçili istasyonlarda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
+          "det": "45 ilde 94 seçili istasyonda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
           "son": "31 Aralık",
           "link": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
           "bas": "2026-11-01",
           "bit": "2026-12-31",
-          "kosul": "Yalnızca Otopriz'in listesindeki istasyonlarda; bireysel ve kurumsal işlemler; 31 Aralık 2026 23:59'a kadar (resmi sayfada Aralık'a uzatıldı, 30 Kasım 2026'da görüldü), sonra standart tarife. Otopriz'e göre diğer kampanya ve indirimlerle birleştirilemez. Aralık istasyon listesi (45 il) data/secili_istasyonlar.json'a henüz işlenmedi.",
+          "kosul": "Yalnızca Otopriz'in listesindeki 94 istasyonda (45 il); AC ve DC; bireysel ve kurumsal işlemler; 31 Aralık 2026 23:59'a kadar, sonra standart tarife. Otopriz'e göre diğer kampanya ve indirimlerle birleştirilemez. Aralık listesi data/secili_istasyonlar.json'da (1 Aralık 2026'da resmi sayfayla karşılaştırıldı).",
           "herkese": true
         },
         {
@@ -813,7 +813,7 @@
       ],
       "cover": {
         "big": "%30 indirim",
-        "sub": "Seçili istasyonlarda · liste içeride",
+        "sub": "45 ilde 94 seçili istasyonda",
         "son": "31 Aralık"
       },
       "istasyon_listesi": [
