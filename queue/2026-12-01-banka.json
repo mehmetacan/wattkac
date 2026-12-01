@@ -220,5 +220,54 @@
   "deneme": 0,
   "ig_media_id": null,
   "hata": null
+ },
+ {
+  "id": "varr_aralik_post",
+  "grup": "2026-12-01-banka__istasyon_varr",
+  "tip": "karusel",
+  "tur": "istasyon",
+  "zaman": "2026-12-02T13:00:00+03:00",
+  "baslik": "Varr · seçili 8 istasyonda DC 9,90 (Aralık)",
+  "kaynaklar": [
+   {
+    "ad": "Varr: Kampanyanız varr! Aralık ayı boyunca belirli lokasyonlarda AC fiyatına DC şarj",
+    "url": "https://varr.com.tr/tr/kampanyaniz-varr-92",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-01-banka/varr/post.jpg"
+  ],
+  "alt": [
+   "WattKaç: Varr'da Aralık boyunca seçili 8 istasyonda DC şarj 14,90 yerine 9,90 TL/kWh. İstasyonlar: Çetin ve Akifoğulları Tarım Niğde, Karabelen Fettahoğlu Ulu Zeytin Manavgat, Büyüksoylu Otomotiv Menemen, Hampton By Hilton Denizli, L'aura Garden İAOSB Çiğli, ALOSBİ Otel Bölgesi Aliağa, Bod-Room Petrol Akhisar, Aytemiz Merpez Petrol Köyceğiz."
+  ],
+  "aciklama": "⚡ Varr'da AC fiyatına DC şarj!\n\nAralık ayı boyunca seçili 8 Varr istasyonunda DC hızlı şarj 14,90 yerine 9,90 TL/kWh 🔋\n\n📍 Geçerli istasyonlar:\n• Çetin ve Akifoğulları Tarım (Niğde)\n• Karabelen - Fettahoğlu Ulu Zeytin (Manavgat)\n• Büyüksoylu Otomotiv (Menemen, İzmir)\n• Hampton By Hilton (Denizli)\n• L'aura Garden İAOSB (Çiğli, İzmir)\n• ALOSBİ Otel Bölgesi (Aliağa, İzmir)\n• Bod-Room Petrol (Akhisar, Manisa)\n• Aytemiz Merpez Petrol (Köyceğiz, Muğla)\n\n🗺️ İstasyonları haritada gör: wattkac.com\n\nYakınında hangisi var? Yorumlara yaz 👇 Kaydet 🔖\n\nKoşullar değişebilir; şarjdan önce Varr uygulamasından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #şarjkampanyası #dcşarj #elektrikliaraç #şarj #şarjistasyonu #izmir #manisa #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "varr_aralik_hikaye",
+  "grup": "2026-12-01-banka__istasyon_varr",
+  "tip": "hikaye",
+  "tur": "istasyon",
+  "zaman": "2026-12-02T14:00:00+03:00",
+  "baslik": "Varr · seçili 8 istasyonda DC 9,90 (Aralık)",
+  "kaynaklar": [
+   {
+    "ad": "Varr: Kampanyanız varr! Aralık ayı boyunca belirli lokasyonlarda AC fiyatına DC şarj",
+    "url": "https://varr.com.tr/tr/kampanyaniz-varr-92",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-01-banka/varr/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Varr'da AC fiyatına DC şarj!\n\nAralık ayı boyunca seçili 8 Varr istasyonunda DC hızlı şarj 14,90 yerine 9,90 TL/kWh 🔋\n\n📍 Geçerli istasyonlar:\n• Çetin ve Akifoğulları Tarım (Niğde)\n• Karabelen - Fettahoğlu Ulu Zeytin (Manavgat)\n• Büyüksoylu Otomotiv (Menemen, İzmir)\n• Hampton By Hilton (Denizli)\n• L'aura Garden İAOSB (Çiğli, İzmir)\n• ALOSBİ Otel Bölgesi (Aliağa, İzmir)\n• Bod-Room Petrol (Akhisar, Manisa)\n• Aytemiz Merpez Petrol (Köyceğiz, Muğla)\n\n🗺️ İstasyonları haritada gör: wattkac.com\n\nYakınında hangisi var? Yorumlara yaz 👇 Kaydet 🔖\n\nKoşullar değişebilir; şarjdan önce Varr uygulamasından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #şarjkampanyası #dcşarj #elektrikliaraç #şarj #şarjistasyonu #izmir #manisa #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
  }
 ]
