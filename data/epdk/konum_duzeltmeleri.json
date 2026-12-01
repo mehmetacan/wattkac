@@ -1,15 +1,15 @@
 {
-"guncelleme": "2026-11-30",
+"guncelleme": "2026-12-01",
 "ozet": {
 "denetlenen": {
-"e": 13311,
-"r": 6430,
+"e": 13312,
+"r": 6431,
 "o": 774,
 "c": 2257
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 128,
+"ilce_uyumsuz": 129,
 "il_uyumsuz": 15,
 "il_uzak": 28,
 "turkiye_disi": 2
@@ -36,7 +36,7 @@
 "birakildi": 6
 },
 "korunan": {
-"ilce_uyumsuz": 115,
+"ilce_uyumsuz": 116,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
 "diger_kaynak_il": 80
