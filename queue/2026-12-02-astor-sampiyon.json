@@ -1,0 +1,58 @@
+[
+  {
+    "id": "astor_kasim_sampiyon_post",
+    "grup": "2026-12-02-astor-sampiyon",
+    "tip": "karusel",
+    "tur": "istasyon",
+    "zaman": "2026-12-02T19:00:00+03:00",
+    "baslik": "Kasım şampiyonu: Astor Şarj (@astorsarj etiketli)",
+    "kaynaklar": [
+      {
+        "ad": "Astor Şarj resmi Instagram duyurusu (fiyat)",
+        "url": "https://www.instagram.com/astorsarj/",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-02-astor-sampiyon/astor_sampiyon/post.jpg"
+    ],
+    "alt": [
+      "WattKaç Kasım 2026 şarj ağı kampanya şampiyonu: Astor Şarj. Gece çekilmiş bir Astor Şarj DC istasyonunda şarj olan elektrikli araç; altında DC 10,90 ve AC 8,99 TL/kWh fiyatları, şart, kupon ve seçili istasyon olmadan, 31 Aralık'a kadar."
+    ],
+    "etiketler": [
+      {
+        "kullanici": "astorsarj",
+        "x": 0.64,
+        "y": 0.3
+      }
+    ],
+    "aciklama": "🏆 Kasım'ın şarj ağı kampanya şampiyonu: @astorsarj!\n\nKasım'da en çok biz de Astor Şarj'ı seçtik. Kod yok, kupon yok, banka kartı ya da seçili istasyon şartı yok. Güncel Astor uygulamasıyla şarjı başlatıyorsun, DC 10,90 · AC 8,99 TL/kWh oluyor ⚡ (liste fiyatı DC 13,99 / AC 9,89)\n\nŞarj ettiğimiz istasyonlar yeniydi ve beklediğimiz güçte şarj etti. Fiyat 31 Aralık'a kadar böyle devam ediyor.\n\nSenin Kasım şampiyonun hangisiydi? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#astorşarj #kasımşampiyonu #şarjkampanyası #elektrikliaraç #dcşarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  },
+  {
+    "id": "astor_kasim_sampiyon_hikaye",
+    "grup": "2026-12-02-astor-sampiyon",
+    "tip": "hikaye",
+    "tur": "istasyon",
+    "zaman": "2026-12-02T20:00:00+03:00",
+    "baslik": "Kasım şampiyonu: Astor Şarj (hikâye)",
+    "kaynaklar": [
+      {
+        "ad": "Astor Şarj resmi Instagram duyurusu (fiyat)",
+        "url": "https://www.instagram.com/astorsarj/",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-02-astor-sampiyon/astor_sampiyon/hikaye.jpg"
+    ],
+    "aciklama": "🏆 Kasım'ın şarj ağı kampanya şampiyonu: @astorsarj!\n\nKasım'da en çok biz de Astor Şarj'ı seçtik. Kod yok, kupon yok, banka kartı ya da seçili istasyon şartı yok. Güncel Astor uygulamasıyla şarjı başlatıyorsun, DC 10,90 · AC 8,99 TL/kWh oluyor ⚡ (liste fiyatı DC 13,99 / AC 9,89)\n\nŞarj ettiğimiz istasyonlar yeniydi ve beklediğimiz güçte şarj etti. Fiyat 31 Aralık'a kadar böyle devam ediyor.\n\nSenin Kasım şampiyonun hangisiydi? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#astorşarj #kasımşampiyonu #şarjkampanyası #elektrikliaraç #dcşarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  }
+]

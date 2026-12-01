@@ -63,6 +63,9 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 ## Açıklama metni
 - Her gönderi ve Reels açıklamasında hashtag'lerden önce şu satır bulunur: "ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz."
 
+## Hesap etiketi (1 Aralık 2026)
+- Gönderide bir hesabı fotoğrafa etiketlemek için kuyruk öğesine `"etiketler": [{"kullanici": "astorsarj", "x": 0.64, "y": 0.3}]` yazılır (x/y görselde 0–1 konum; karuselde ilk görsele konur). `scripts/publish.py` bunu Instagram `user_tags` olarak gönderir; reddedilirse etiketsiz paylaşır. Hikâyede API etiket desteklemez; açıklamada @hesap yazılır.
+
 ## Bildirimler
 - Site, profiline uyan yeni kampanyada aboneye web push bildirimi gönderir (`worker/index.js` → "Bildirimler"): kampanya başına bir kez, kişi başına günde en fazla bir, yalnızca doğrulanmış ve abonelikten sonra eklenmiş kampanyalar.
 - Bildirim gönderimi tümüyle otomatiktir; tarama oturumu bildirim göndermez, yalnızca veriyi doğru doldurur (`eklendi`, `arac`, `iller`, `kontrol`).

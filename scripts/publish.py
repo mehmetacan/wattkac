@@ -79,6 +79,19 @@ def gorsel(uid, alt_text, **p):
     return api("POST", f"{uid}/media", **p)["id"]
 
 
+def etiketli(uid, item, alt_text, **p):
+    """Görsel kapsayıcısı + kuyruktaki "etiketler" ([{"kullanici", "x", "y"}], x/y 0–1) → Instagram fotoğraf etiketi (user_tags).
+    Etiket reddedilirse (ör. kullanıcı adı yanlış) etiketsiz yeniden denenir, paylaşım aksamaz. Hikâyede API etiket desteklemez."""
+    et = item.get("etiketler") or []
+    if et:
+        tags = json.dumps([{"username": e["kullanici"].lstrip("@"), "x": float(e.get("x", 0.5)), "y": float(e.get("y", 0.5))} for e in et])
+        try:
+            return gorsel(uid, alt_text, user_tags=tags, **p)
+        except RuntimeError as e:
+            log(f"  etiket kabul edilmedi, etiketsiz deneniyor: {e}")
+    return gorsel(uid, alt_text, **p)
+
+
 def publish(item, uid):
     urls = [public_url(p) for p in item["gorseller"]]
     if DRY:
@@ -93,11 +106,12 @@ def publish(item, uid):
     if item["tip"] == "hikaye":
         c = api("POST", f"{uid}/media", image_url=urls[0], media_type="STORIES")["id"]
     elif len(urls) == 1:
-        c = gorsel(uid, alt.get(0), image_url=urls[0], caption=item["aciklama"])
+        c = etiketli(uid, item, alt.get(0), image_url=urls[0], caption=item["aciklama"])
     else:
         kids = []
         for i, u in enumerate(urls):
-            k = gorsel(uid, alt.get(i), image_url=u, is_carousel_item="true")
+            k = (etiketli(uid, item, alt.get(i), image_url=u, is_carousel_item="true") if i == 0
+                 else gorsel(uid, alt.get(i), image_url=u, is_carousel_item="true"))
             wait_ready(k)
             kids.append(k)
         c = api("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(kids), caption=item["aciklama"])["id"]
