@@ -714,7 +714,21 @@
     {
       "id": "voltrun",
       "name": "Voltrun",
-      "own": [],
+      "own": [
+        {
+          "big": "3.000 TL şarj kuponu",
+          "kisa": "Hankook lastiğe",
+          "herkese": false,
+          "det": "Tek seferde 4 adet Hankook iON ya da Ventus S1 evo3 EV lastik alana · Voltrun istasyonlarında",
+          "son": "15 Aralık",
+          "link": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
+          "bas": "2026-10-01",
+          "bit": "2026-12-15",
+          "join": "Faturayla birlikte kampanya sayfasındaki formu fatura tarihinden itibaren 30 gün içinde doldur; kod SMS ile gelir, Voltrun uygulamasında 'Puanlarım&İndirimlerim'e tanımlanır",
+          "kosul": "01.10.2026–15.12.2026 arasında tek seferde 4 adet Hankook iON veya Ventus S1 evo3 EV lastik alımına 3.000 TL şarj kuponu. Kupon yalnızca Voltrun'a ait istasyonlarda geçerli (roaming hariç), son kullanma 31.12.2026. Yalnızca son kullanıcılar; stoklarla sınırlı; nakde çevrilemez, başka promosyonla birleşmez.",
+          "eklendi": "2026-12-01"
+        }
+      ],
       "banks": [
         [
           "Ziraat Katılım Bankkart",
@@ -724,7 +738,12 @@
           "Ziraat Bankkart",
           "%20 Jest Lira"
         ]
-      ]
+      ],
+      "cover": {
+        "big": "3.000 TL şarj kuponu",
+        "sub": "4 Hankook EV lastiği alana",
+        "son": "15 Aralık"
+      }
     },
     {
       "id": "otopriz",
@@ -1429,14 +1448,14 @@
           "big": "200 kWh'ye 15 Starbucks yıldızı",
           "kisa": "Starbucks yıldızı",
           "herkese": false,
-          "kontrol": true,
-          "det": "En Yakıt'ta 200 kWh şarjı tamamlayana 15 Starbucks yıldızı",
+          "det": "Aynı plakayla ayda her 200 kWh şarja 1 Stars Code (15 yıldız) · ayda en fazla 10 kod",
           "son": "30 Nisan",
-          "link": "https://www.instagram.com/en_yakit/",
+          "link": "https://www.enyakit.com.tr/starbucks",
           "bas": "2026-11-01",
           "bit": "2027-04-30",
-          "kosul": "\"Şarj Ettikçe Yıldız Kazan\": 1 Kasım 2026 – 30 Nisan 2027 arasında En Yakıt'ta 200 kWh şarjı tamamlayana 15 Starbucks yıldızı. Kaynak En Yakıt'ın duyuru görseli; katılım ve yıldız tanımlama koşulları resmi sayfada doğrulanamadı.",
-          "eklendi": "2026-11-20"
+          "kosul": "Aynı plakaya ait her 200 kWh şarja 1 Starbucks Stars Code (15 yıldız, 30 gün geçerli); plaka başına ayda en fazla 10 kod; hesap dönemi takvim ayı. En Yakıt ve Starbucks üyeliği gerekir; katılımdan önceki ve ödemesi tamamlanmayan şarjlar sayılmaz. Tüm En Yakıt istasyonlarında. Resmi sayfada bitiş tarihi yok; 30 Nisan 2027 En Yakıt'ın duyuru görselinden.",
+          "eklendi": "2026-11-20",
+          "join": "Şarjdan önce En Yakıt uygulamasında Starbucks sekmesinden 'Kampanyaya Katıl'"
         }
       ]
     },
@@ -1462,6 +1481,34 @@
         "big": "%25 indirim",
         "sub": "45 seçili otoWATT istasyonunda · 25 Kasım – 24 Aralık",
         "son": "24 Aralık"
+      }
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury Şarj",
+      "own": [
+        {
+          "big": "10,99 TL/kWh",
+          "kisa": "2 Bursa istasyonunda",
+          "herkese": false,
+          "kontrol": true,
+          "det": "Bursa Kent Meydanı AVM ve Metsan Grup istasyonlarında · yıl sonuna özel",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/reel/DfmdPrXOIBe/",
+          "bas": "2026-11-06",
+          "bit": "2026-12-31",
+          "iller": [
+            "Bursa"
+          ],
+          "kosul": "Mercury Şarj'ın Bursa Kent Meydanı AVM ve Metsan Grup istasyonlarında 6 Kasım – 31 Aralık 2026 arasında 10,99 TL/kWh. Kaynak Mercury Şarj'ın Instagram duyurusu (kullanıcının ilettiği derleme sayfasında atıf yapılan gönderi); resmi sitede ve gönderide henüz doğrulanmadı, AC/DC kapsamı belli değil.",
+          "eklendi": "2026-12-01"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "10,99 TL/kWh",
+        "sub": "Bursa'da 2 istasyonda · yıl sonuna özel",
+        "son": "31 Aralık"
       }
     }
   ]
