@@ -118,7 +118,9 @@ def ovolt():
         adr = " ".join(x.replace("\t", " ").strip() for x in (s.get("address") or []) if isinstance(x, str))
         out.append(clean({"i": f"ovolt{s['id']}", "a": round(a, 5), "o": round(o, 5), "n": (s.get("name") or "").strip(), "b": "Ovolt",
                           "ac": int(nac > 0), "dc": int(ndc > 0), "c": nac + ndc, "k": round(max(powers)) if powers else 0,
-                          "t": (["Type 2"] if nac else []) + (["CCS"] if ndc else []), "ad": re.sub(r"\s+", " ", adr)}))
+                          "t": (["Type 2"] if nac else []) + (["CCS"] if ndc else []), "ad": re.sub(r"\s+", " ", adr),
+                          # cih: istasyon kimliği; site detay açılınca /api/durum/ovolt?c=… ile müsait/toplam soket sayısını sorar
+                          "cih": [s["id"]] if isinstance(s.get("id"), int) else None}))
     return out
 
 

@@ -16,6 +16,7 @@
 //   GET  /api/durum/<ağ>?c=…          → neva, lumicle, ecojet (electroop OCPI) ve solinved için aynısı (aynı bölüm)
 //   GET  /api/durum/epsis?c=183,97    → EPSIS lokasyonlarının boş / dolu / toplam soket sayısı (aynı bölüm)
 //   GET  /api/durum/epdk?c=14574290   → EPDK Şarj@TR istasyonunun müsait / dolu durumu (aynı bölüm)
+//   GET  /api/durum/ovolt?c=1,25      → Ovolt (eski Sharz.net) istasyonlarının müsait / toplam soket sayısı (aynı bölüm)
 const ANA = "wattkac.com";
 const YONLENDIR = new Set(["www.wattkac.com", "wattkac.xyz", "www.wattkac.xyz"]);
 const TURLER = new Set(["hata", "istasyon", "fiyat", "kampanya", "oneri", "diger"]);
@@ -426,6 +427,7 @@ const OCPI_KALIP = /\{"id":"([A-Za-z0-9][A-Za-z0-9_-]{0,39})","country_code"|"ev
 const SOL_URL = "https://cpms-api.doldurapp.com/ChargePoint/GetChargePointLocationsMap?tenantCode=SOL";
 // EPSIS telefonda izin verdi (14 Kasım 2026): 'siteden alabilirsiniz, kaynaklarımız açık'. robots.txt /api/ yasağı bu izinle
 // aşılıyor; yalnızca /api/public/locations kullanılır.
+const OVOLT_URL = "https://mobil-api.ovolt.com.tr/api/App/stations/cards";   // ovolt.com.tr/istasyon-haritasi'nın kullandığı liste
 const EPSIS_URL = "https://www.epsis.net/api/public/locations?lang=tr";
 const EPSIS_TAZE_DK = 15;
 // EPDK Şarj@TR anlık durumu api.wattkac.com'dan (sarjtr Worker IP'lerini engelliyor); anahtar Worker secret'ı EPDK_API_KEY
@@ -519,6 +521,29 @@ async function solCek(getir, signal) {
   if (!Object.keys(harita).length) throw new Error("durum boş");
   return harita;
 }
+// Ovolt (eski Sharz.net): ağın kendi haritasının (ovolt.com.tr/istasyon-haritasi) kullandığı, giriş gerektirmeyen tek liste
+// (POST, gövde "[]"; ≈110 KB, tüm istasyonlar tek istekte; yenileme başına 1 istek). Yalnızca id ile ac.text / dc.text ("müsait/toplam")
+// okunur → istasyon kimliği → {bos, dolu, toplam}. "dolu" = müsait olmayan soket: şarjda ya da hizmet dışı (kaynak ayırmıyor).
+const oran = t => { const m = /^(\d{1,3})\/(\d{1,3})$/.exec(String(t || "")); return m && +m[1] <= +m[2] ? [+m[1], +m[2]] : null; };
+async function ovoltCek(getir, signal) {
+  const r = await getir(OVOLT_URL, { method: "POST", headers: { ...DURUM_BASLIK, "content-type": "application/json" }, body: "[]", signal });
+  if (!r.ok) throw new Error("durum " + r.status);
+  let j = await r.json();
+  const liste = (j && j.result && j.result.stations) || (j && j.stations);
+  j = null;
+  if (!Array.isArray(liste)) throw new Error("durum biçim");
+  const harita = {};
+  for (const s of liste) {
+    const id = String(s && s.id != null ? s.id : "");
+    if (!kimlikGecerli(id) || id in harita) continue;
+    const ac = oran(s.ac && s.ac.text), dc = oran(s.dc && s.dc.text);
+    if (!ac || !dc || !(ac[1] + dc[1])) { harita[id] = "bilinmiyor"; continue; }
+    const bos = ac[0] + dc[0], toplam = ac[1] + dc[1];
+    harita[id] = { bos, dolu: toplam - bos, toplam };
+  }
+  if (!Object.keys(harita).length) throw new Error("durum boş");
+  return harita;
+}
 // EPSIS: lokasyon kimliği → {bos, dolu, toplam} (yalnızca id, aa, ad, ta, td, bb, st okunur) + meta güncelliği.
 // Ham yanıt yalnızca bu blokta yaşar.
 const sayi = v => (Number.isInteger(v) && v >= 0 && v <= 999 ? v : null);
@@ -582,6 +607,7 @@ const DURUM_AGLAR = {
   lumicle: ocpiAg("lumicle"),
   ecojet: ocpiAg("ecojet"),
   solinved: { anahtar: "https://wattkac.com/__durum/solinved", cek: solCek },
+  ovolt: { anahtar: "https://wattkac.com/__durum/ovolt", cek: ovoltCek },
 };
 async function durumCek(ag, getir) {
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), DURUM_SURE_MS);
