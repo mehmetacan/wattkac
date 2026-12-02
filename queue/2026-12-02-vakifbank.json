@@ -1,61 +1,62 @@
 [
-  {
-    "id": "vakifbank_aralik_post",
-    "grup": "2026-12-02-vakifbank",
-    "tip": "karusel",
-    "tur": "banka",
-    "zaman": "2026-12-03T09:30:00+03:00",
-    "baslik": "VakıfBank %20 (kredi kartı + Recycle Card) · Aralık",
-    "kaynaklar": [
-      {
-        "ad": "VakıfBank: Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim",
-        "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
-        "tur": "resmi"
-      },
-      {
-        "ad": "VakıfBank: Recycle Card ile seçili elektrikli şarj istasyonlarından 500 TL indirim",
-        "url": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-02-vakifbank/vakifbank/post.jpg"
-    ],
-    "alt": [
-      "VakıfBank Aralık 2026 elektrikli şarj kampanyası: %20 indirim. Bireysel kredi kartıyla Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da ayda en fazla 300 TL; Recycle Card ile bunlara ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta ayda en fazla 500 TL. VakıfBank Mobil'den Hemen Katıl."
-    ],
-    "aciklama": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!\n\n💳 Bireysel kredi kartı: Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da %20, ayda en fazla 300 TL.\n♻️ Recycle Card: Bu 6 ağa ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta da %20, ayda en fazla 500 TL.\n\n✅ Katılım: VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (şarjdan önce ya da sonra, 31 Aralık'a kadar)\n🗓️ İndirim 6 Ocak 2027'de ekstreye yansıyor.\n\n5.000 TL ve üzeri işlemler, mobil temassız ödeme ve ticari kartlar kampanyaya dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaydet 🔖 VakıfBank kartı olan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#vakıfbank #recyclecard #şarjkampanyası #elektrikliaraç #şarj #trugo #zes #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "vakifbank_aralik_hikaye",
-    "grup": "2026-12-02-vakifbank",
-    "tip": "hikaye",
-    "tur": "banka",
-    "zaman": "2026-12-03T10:30:00+03:00",
-    "baslik": "VakıfBank %20 (hikâye)",
-    "kaynaklar": [
-      {
-        "ad": "VakıfBank: Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim",
-        "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
-        "tur": "resmi"
-      },
-      {
-        "ad": "VakıfBank: Recycle Card ile seçili elektrikli şarj istasyonlarından 500 TL indirim",
-        "url": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-02-vakifbank/vakifbank/hikaye.jpg"
-    ],
-    "aciklama": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!\n\n💳 Bireysel kredi kartı: Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da %20, ayda en fazla 300 TL.\n♻️ Recycle Card: Bu 6 ağa ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta da %20, ayda en fazla 500 TL.\n\n✅ Katılım: VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (şarjdan önce ya da sonra, 31 Aralık'a kadar)\n🗓️ İndirim 6 Ocak 2027'de ekstreye yansıyor.\n\n5.000 TL ve üzeri işlemler, mobil temassız ödeme ve ticari kartlar kampanyaya dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaydet 🔖 VakıfBank kartı olan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#vakıfbank #recyclecard #şarjkampanyası #elektrikliaraç #şarj #trugo #zes #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  }
+ {
+  "id": "vakifbank_aralik_post",
+  "grup": "2026-12-02-vakifbank",
+  "tip": "karusel",
+  "tur": "banka",
+  "zaman": "2026-12-03T09:30:00+03:00",
+  "baslik": "VakıfBank %20 (kredi kartı + Recycle Card) · Aralık",
+  "kaynaklar": [
+   {
+    "ad": "VakıfBank: Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim",
+    "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
+    "tur": "resmi"
+   },
+   {
+    "ad": "VakıfBank: Recycle Card ile seçili elektrikli şarj istasyonlarından 500 TL indirim",
+    "url": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-02-vakifbank/vakifbank/post.jpg"
+  ],
+  "alt": [
+   "VakıfBank Aralık 2026 elektrikli şarj kampanyası: %20 indirim. Bireysel kredi kartıyla Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da ayda en fazla 300 TL; Recycle Card ile bunlara ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta ayda en fazla 500 TL. VakıfBank Mobil'den Hemen Katıl."
+  ],
+  "aciklama": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!\n\n💳 Bireysel kredi kartı: Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da %20, ayda en fazla 300 TL.\n♻️ Recycle Card: Bu 6 ağa ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta da %20, ayda en fazla 500 TL.\n\n✅ Katılım: VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (şarjdan önce ya da sonra, 31 Aralık'a kadar)\n🗓️ İndirim 6 Ocak 2027'de ekstreye yansıyor.\n\n5.000 TL ve üzeri işlemler, mobil temassız ödeme ve ticari kartlar kampanyaya dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaydet 🔖 VakıfBank kartı olan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#vakıfbank #recyclecard #şarjkampanyası #elektrikliaraç #şarj #trugo #zes #wattkac",
+  "durum": "paylasildi",
+  "deneme": 0,
+  "ig_media_id": "17917339527285860",
+  "hata": null,
+  "paylasim_zamani": "2026-12-02T14:00:05+00:00"
+ },
+ {
+  "id": "vakifbank_aralik_hikaye",
+  "grup": "2026-12-02-vakifbank",
+  "tip": "hikaye",
+  "tur": "banka",
+  "zaman": "2026-12-03T10:30:00+03:00",
+  "baslik": "VakıfBank %20 (hikâye)",
+  "kaynaklar": [
+   {
+    "ad": "VakıfBank: Elektrikli şarj istasyonlarından harcamalarınıza %20 indirim",
+    "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
+    "tur": "resmi"
+   },
+   {
+    "ad": "VakıfBank: Recycle Card ile seçili elektrikli şarj istasyonlarından 500 TL indirim",
+    "url": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-02-vakifbank/vakifbank/hikaye.jpg"
+  ],
+  "aciklama": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!\n\n💳 Bireysel kredi kartı: Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun'da %20, ayda en fazla 300 TL.\n♻️ Recycle Card: Bu 6 ağa ek olarak Eşarj, Tesla, Solargize, RHG Enertürk ve Ovolt'ta da %20, ayda en fazla 500 TL.\n\n✅ Katılım: VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (şarjdan önce ya da sonra, 31 Aralık'a kadar)\n🗓️ İndirim 6 Ocak 2027'de ekstreye yansıyor.\n\n5.000 TL ve üzeri işlemler, mobil temassız ödeme ve ticari kartlar kampanyaya dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaydet 🔖 VakıfBank kartı olan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#vakıfbank #recyclecard #şarjkampanyası #elektrikliaraç #şarj #trugo #zes #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
 ]
