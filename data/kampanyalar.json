@@ -590,18 +590,17 @@
         {
           "big": "%50 bonus",
           "kisa": "Garanti kartıyla",
-          "det": "Shell Recharge uygulamasıyla 500 TL+ şarjda",
+          "det": "Shell Recharge uygulamasıyla 500 TL+ şarjda (tek seferde ya da farklı günlerde)",
           "st": [
             "Shell Recharge"
           ],
           "kart": "garanti",
           "son": "31 Aralık",
           "join": "BonusFlaş'tan katıl + Shell Recharge uygulamasına kayıt",
-          "link": "https://www.bonus.com.tr/kampanyalar/shell-recharge-bonus-kampanyasi",
+          "link": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-ozel-garanti-bbva-kredi-kartlari-ile-yaptiklari-sarjlamalarda-50-bonus-firsati.html",
           "bas": "2026-12-01",
           "bit": "2026-12-31",
-          "kosul": "Garanti BBVA kredi kartlarıyla (Bonus, Bonus Flexi, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar; Altın Bonus ve Paracard hariç), Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden tek seferde 500 TL ve üzeri şarj; Garanti BBVA POS; müşteri başına toplam en fazla 750 TL bonus. 31 Aralık'a uzatma kullanıcı bildirimi (1 Aralık 2026); Bonus kampanya sayfası 1 Aralık'ta listede aktif görünüyor ama sayfa metni eski tarihleri (15 Temmuz–15 Ağustos) gösteriyor.",
-          "kontrol": true
+          "kosul": "1–31 Aralık 2026 (Shell'in resmi kampanya sayfası); Garanti BBVA kredi kartlarıyla (Bonus, Bonus Flexi, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar; Altın Bonus ve Paracard hariç), Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden tek seferde ya da farklı günlerde 500 TL ve üzeri şarj; Garanti BBVA POS; müşteri başına toplam en fazla 750 TL bonus."
         }
       ]
     }
