@@ -1,13 +1,12 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-02",
   "son_kontrol": "2026-11-30",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
     "QNB (Kredi kartları · Miles&Smiles QNB)",
     "ON Dijital (ON Kredi Kartı)",
-    "VakıfBank (Kredi kartları · Recycle Card)",
     "DenizBank (Bireysel kredi kartları)",
     "Kuveyt Türk (Bireysel kredi kartları)",
     "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
@@ -202,6 +201,63 @@
           "bit": "2026-12-07",
           "eklendi": "2026-12-01",
           "kosul": "Yalnızca Ziraat Katılım Bireysel Bankkart kredi kartı (asıl kart sahibi); ticari ve ücretsiz kartlar hariç; Ziraat Bankası kartları dahil değil. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Bankkart Lira; anında yüklenir. İstasyon listesi bankanın anlaşmalı istasyonlar belgesinden (1 Aralık 2026)."
+        }
+      ]
+    },
+    {
+      "id": "vakifbank",
+      "name": "VakıfBank",
+      "sub": "Bireysel kredi kartları · Recycle Card",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "%20 indirim",
+        "sub": "Trugo · ZES · CTG · En Yakıt ve diğerleri",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "%20 indirim",
+          "det": "Bireysel kredi kartıyla seçili ağlarda · ayda en fazla 300 TL",
+          "st": [
+            "Trugo",
+            "ZES",
+            "CTG Elektrik",
+            "En Yakıt",
+            "MyCharge",
+            "Voltrun"
+          ],
+          "son": "31 Aralık",
+          "join": "VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (alışverişten önce ya da sonra)",
+          "link": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; VakıfBank bireysel kredi kartları, VakıfBank üye iş yerlerinde; aylık en fazla 300 TL; ticari kart, Bankomat Kart ve Recycle Card hariç; Express Card için katılım bedeli 9,99 TL; ekstre indirimi 6 Ocak 2027'de açık ve bireysel statülü karta yansır; 5.000 TL ve üzeri işlemler, mobil temassız ödeme, nakit çekim, yurt dışı, iade, iptal ve puan kullanımı hariç; müşteri bazında; ek ve sanal kart dahil; diğer kampanyalarla birleştirilemez.",
+          "eklendi": "2026-12-02"
+        },
+        {
+          "big": "%20 indirim",
+          "det": "Recycle Card ile 12 ağda · ayda en fazla 500 TL",
+          "st": [
+            "Trugo",
+            "ZES",
+            "CTG Elektrik",
+            "En Yakıt",
+            "MyCharge",
+            "Voltrun",
+            "Eşarj",
+            "Tesla",
+            "Solargize",
+            "RHG Enertürk",
+            "Ovolt",
+            "Sharz.net"
+          ],
+          "son": "31 Aralık",
+          "join": "VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (alışverişten önce ya da sonra)",
+          "link": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; yalnızca VakıfBank Recycle Card; aylık en fazla 500 TL; diğer bireysel kredi kartları, ticari kartlar ve Bankomat Kartlar hariç; ekstre indirimi 6 Ocak 2027'de açık ve bireysel statülü karta yansır; 5.000 TL ve üzeri işlemler, mobil temassız ödeme, nakit çekim, yurt dışı, iade, iptal ve puan kullanımı hariç; müşteri bazında; ek ve sanal kart dahil; diğer kampanyalarla birleştirilemez.",
+          "eklendi": "2026-12-02"
         }
       ]
     }
