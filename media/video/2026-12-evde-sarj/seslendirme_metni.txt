@@ -1,0 +1,31 @@
+EVDE ŞARJ ETMEK NE KADAR MANTIKLI? · Seslendirme metni (toplam 79 sn)
+Her satırdaki zaman, videoda o sahnenin başladığı ve bittiği andır. Okuma hızı: normal konuşma (~2,4 kelime/sn).
+
+[00:00–00:06] SORU
+Elektrikli aracınızı evde şarj etmek gerçekten ucuz mu? 2027'de bu sorunun cevabı değişiyor.
+
+[00:06–00:14,5] YENİ KURAL
+EPDK, evlerde indirimli tarifenin sınırını 2027 için yılda 3 bin kilovatsaate düşürdü. Bu, ayda ortalama 250 kilovatsaat demek.
+
+[00:14,5–00:24] SINIRI AŞINCA
+Bu sınırı aşarsanız, aştığınız ayı izleyen üçüncü aydan itibaren evinizdeki elektriğin tamamı son kaynak tarifesinden, yani SKTT'den faturalanır. Üstelik 2026 tüketiminiz de sayılıyor.
+
+[00:24–00:32,5] ORTALAMA EV
+Ortalama bir ev ayda 200 kilovatsaat harcıyor; yılda 2 bin 400. Sınırın altında kalıyor ve faturası ayda yaklaşık 648 lira.
+
+[00:32,5–00:43,5] ARAÇ GELİNCE
+Araca ayda 200 kilovatsaat eklediğinizde yıllık tüketim 4 bin 800'e çıkıyor ve sınır aşılıyor. Ekim 2026 fiyatıyla SKTT'de kilovatsaat 6 lira 97 kuruş; fatura ayda 2 bin 788 liraya çıkıyor.
+
+[00:43,5–00:52,5] GERÇEK MALİYET
+Asıl sürpriz şu: evin kendi elektriği de pahalandığı için, aracınızın her kilovatsaati size aslında 10 lira 70 kuruşa geliyor.
+
+[00:52,5–01:04,5] KARŞILAŞTIRMA
+Dışarıda kampanyasız AC şarj 9 lira 90 kuruş. WattKaç'taki kampanyalarla AC ortalama 7 lira 90, DC ise 11 lira. Yani kampanyalı AC şarj, evdeki SKTT'li şarjdan yüzde 26 daha ucuz.
+
+[01:04,5–01:13,5] AKILLI KARIŞIM
+En ucuzu şu: evde yıllık 3 bin sınırının altında kalın, gerisini kampanyalı istasyonlarda şarj edin. Yılda yaklaşık 9 bin 100 lira cebinizde kalır.
+
+[01:13,5–01:19] KAPANIŞ
+Güncel şarj kampanyaları için WattKaç'ı takip edin.
+
+Not: Hesap Ekim 2026 fiyatlarıyla örnektir; SKTT her ay piyasaya göre değişir.
