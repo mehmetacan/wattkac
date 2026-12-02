@@ -714,6 +714,52 @@ async function rotaIstek(request, url, ctx, getir = fetch) {
   return yanit;
 }
 
+/* Yol üstü sapması: istasyona uğrayıp aynı yola dönmek yolu ne kadar uzatır?
+   Her istasyon için site, yolun üzerinde istasyondan ~5 km önceki (A) ve ~5 km sonraki (B) noktayı yolun yönüyle birlikte gönderir.
+   Sapma = (A → istasyon) + (istasyon → B) − (A → B). A ve B yolun yönüne kilitlenir (bearings), böylece bölünmüş yolda karşı şeride
+   oturtulmaz: karşı taraftaki istasyon için bir sonraki dönüşe gidip gelmek de hesaba girer. Tek OSRM "table" isteğiyle en çok
+   SAPMA_EN_COK istasyon. Yanıt: {ok, l: [[metre, saniye] | null, ...]} (istek sırasıyla). Aynı istek 7 gün önbellekte. */
+const SAPMA_URL = "https://router.project-osrm.org/table/v1/driving/", SAPMA_EN_COK = 25;
+function tr5(a, o) { return a >= 35.5 && a <= 42.5 && o >= 25.5 && o <= 45 ? [Math.round(a * 1e5) / 1e5, Math.round(o * 1e5) / 1e5] : null; }
+async function sapmaIstek(request, ctx, getir = fetch) {
+  if (request.method !== "POST") return json({ ok: false }, 405);
+  let g; try { g = await govde(request, 8000); } catch { return json({ ok: false, hata: "istek" }, 400); }
+  const l = Array.isArray(g && g.l) ? g.l : null;
+  if (!l || !l.length || l.length > SAPMA_EN_COK) return json({ ok: false, hata: "istek" }, 400);
+  const S = [], A = [], B = [];
+  for (const x of l) {
+    if (!Array.isArray(x) || x.length !== 8 || !x.every(v => typeof v === "number" && Number.isFinite(v))) return json({ ok: false, hata: "istek" }, 400);
+    const s = tr5(x[0], x[1]), a = tr5(x[2], x[3]), b = tr5(x[5], x[6]);
+    if (!s || !a || !b) return json({ ok: false, hata: "nokta" }, 400);
+    S.push(s); A.push([...a, Math.round(((x[4] % 360) + 360) % 360)]); B.push([...b, Math.round(((x[7] % 360) + 360) % 360)]);
+  }
+  const n = l.length, nok = [...A, ...S, ...B];
+  const yol = nok.map(p => `${p[1]},${p[0]}`).join(";");
+  const yon = nok.map(p => p.length > 2 ? `${p[2]},45` : "").join(";");
+  const yar = nok.map(p => p.length > 2 ? "60" : "unlimited").join(";");
+  const sira = (b, k) => Array.from({ length: k }, (_, i) => b + i).join(";");
+  const url = `${SAPMA_URL}${yol}?sources=${sira(0, 2 * n)}&destinations=${sira(n, 2 * n)}&annotations=distance,duration&bearings=${yon}&radiuses=${yar}`;
+  const onb = typeof caches !== "undefined" && caches.default, anahtar = "https://wattkac.com/__sapma/" + (await ozetle(url));
+  if (onb) { const v = await onb.match(anahtar); if (v) return v; }
+  const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
+  let j;
+  try {
+    const r = await getir(url, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu sapma)", accept: "application/json" }, signal: ac.signal });
+    if (!r.ok) return json({ ok: false, hata: "yol hizmeti" }, 502);
+    j = await r.json();
+  } catch { return json({ ok: false, hata: "yol hizmeti" }, 502); } finally { clearTimeout(zam); }
+  if (!j || j.code !== "Ok" || !Array.isArray(j.distances) || !Array.isArray(j.durations)) return json({ ok: false, hata: "yol hizmeti" }, 502);
+  // satırlar: A0..An-1, S0..Sn-1; sütunlar: S0..Sn-1, B0..Bn-1
+  const D = j.distances, T = j.durations, sonuc = [];
+  for (let i = 0; i < n; i++) {
+    const v = [D[i] && D[i][i], D[n + i] && D[n + i][n + i], D[i] && D[i][n + i]], t = [T[i] && T[i][i], T[n + i] && T[n + i][n + i], T[i] && T[i][n + i]];
+    sonuc.push(v.concat(t).every(x => typeof x === "number") ? [Math.max(0, Math.round(v[0] + v[1] - v[2])), Math.max(0, Math.round(t[0] + t[1] - t[2]))] : null);
+  }
+  const yanit = json({ ok: true, l: sonuc }, 200, { "cache-control": `public, max-age=${ROTA_SN}` });
+  if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
+  return yanit;
+}
+
 export default {
   async scheduled(olayi, env, ctx) {
     if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}));
@@ -728,6 +774,9 @@ export default {
     }
     if (url.pathname === "/api/durum/epdk") {
       try { return await epdkIstek(request, url, env, ctx); } catch { return json({ ok: false }, 503); }
+    }
+    if (url.pathname === "/api/sapma") {   // veritabanı gerektirmez
+      try { return await sapmaIstek(request, ctx); } catch { return json({ ok: false }, 503); }
     }
     if (url.pathname === "/api/rota") {   // veritabanı gerektirmez
       try { return await rotaIstek(request, url, ctx); } catch { return json({ ok: false }, 503); }
