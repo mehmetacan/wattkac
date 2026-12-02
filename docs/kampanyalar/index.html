@@ -971,7 +971,7 @@ const ALIAS = { "Eşarj": ["esarj", "enerjisa"], "ASTOR Şarj": ["astor"], "Shel
   "TR Charge": ["\\btr charge\\b"], "Meis Charge": ["\\bmeis charge\\b"], "Mithra Pod": ["\\bmithra pod\\b"], "Promaster": ["\\bpromaster\\b"],
   "MyPower": ["\\bmypower\\b"], "EvSolt": ["\\bevsolt\\b"], "Tripy": ["\\btripy\\b"], "Checkpoint": ["\\bcheckpoint\\b"] };
 // Kampanya verisinde olmasa da tanınan, yaygın markalar
-const KNOWN_EXTRA = { "ZES": ["\\bzes\\b"], "Sharz.net": ["sharz"], "Tesla": ["tesla"], "Beefull": ["beefull"], "Aksa Şarj": ["\\baksa\\b"], "Enyakıt": ["enyakit", "en yakit"],
+const KNOWN_EXTRA = { "ZES": ["\\bzes\\b"], "Ovolt": ["\\bovolt\\b", "sharz"], "Tesla": ["tesla"], "Beefull": ["beefull"], "Aksa Şarj": ["\\baksa\\b"], "Enyakıt": ["enyakit", "en yakit"],
   "Petrol Ofisi": ["petrol ofisi"], "Opet": ["\\bopet\\b"], "BP": ["\\bbp\\b"], "Aytemiz": ["aytemiz"], "Power Şarj": ["powersarj", "power sarj"],
   "Zeplin": ["zeplin"], "Otojet": ["otojet"], "Oncharge": ["oncharge"], "D-Charge": ["d-charge", "d charge"], "5 Şarj": ["\\b5 sarj"], "otoWATT": ["otowatt"],
   "Efish": ["efish"], "EPSIS": ["epsis"], "EKA Enerji": ["eka enerji"], "Magic Line": ["magic line"], "K-Şarj": ["\\bk-sarj\\b", "\\bk sarj\\b", "\\bhunat enerji"], "Neva Şarj": ["neva sarj"], "TOGG": ["\\btogg\\b"], "CV Charging": ["charging vehicles", "\\bcv charging\\b", "\\bcw enerji"],
@@ -1911,7 +1911,7 @@ function groupStations(list) {
 }
 // İşaretçinin üzerindeki kısa ad: en çok 7 harf (harf atılmaz, uzun ad "Ecocon." gibi noktayla kısalır), hepsi aynı yazı tipi ve boyutta. Yaygın ağlar elle kısaltılır (anahtar: adın sadeleştirilmiş hâli),
 // diğerlerinde kural: "plus" → "+", "şarj / charge / enerji" gibi genel sözcükler atılır, ilk sözcük alınır, 7 harfi geçerse 6 harf + nokta.
-const SHORT = { shellrecharge: "Shell", shell: "Shell", watmobilite: "WAT", astorsarj: "Astor", astor: "Astor", sharznet: "Sharz", aksasarj: "Aksa", petrolofisi: "PO", petrolofisiepower: "PO",
+const SHORT = { shellrecharge: "Shell", shell: "Shell", watmobilite: "WAT", astorsarj: "Astor", astor: "Astor", aksasarj: "Aksa", petrolofisi: "PO", petrolofisiepower: "PO",
   powersarj: "Power", tuncmatik: "Tunç", dcharge: "D-Chg", oncharge: "OnChg", cvsarj: "CV", cvcharging: "CV", zeplin: "Zeplin", zeplinenerji: "Zeplin", nevasarj: "Neva", ekaenerji: "EKA", magicline: "Magic",
   dogusdijitalenerji: "Doğuş", togg: "Togg", enyakit: "Enyakıt", otopriz: "Otopriz", voltrun: "Voltrun", beefull: "Beefull", otowatt: "otoWATT", "5sarj": "5Şarj", ksarj: "K-Şarj", aostechnology: "AOS",
   mkssarj: "MKS", greenscience: "Green", sarjmatik: "ŞMatik", isarj: "i-Şarj", acropol: "Acropol", acropolsarj: "Acropol", lumicle: "Lumicle", epower: "ePower", onizsarj: "Öniz", solarsarj: "Solar", mycharge: "MyChg",
@@ -2033,7 +2033,7 @@ function renderSheet() {
 const BRAND = {
   "Trugo": ["#1D4ED8", "#fff", "T"], "ZES": ["#E11D2E", "#fff", "Z"], "Shell Recharge": ["#FFD500", "#DD1D21", "S"],
   "Eşarj": ["#4F2EDB", "#fff", "E"], "Voltrun": ["#111827", "#A3E635", "V"], "WAT Mobilite": ["#F97316", "#fff", "W"],
-  "Ovolt": ["#0EA5E9", "#fff", "O"], "Sharz.net": ["#FF6A00", "#fff", "Sh"], "Otopriz": ["#16A34A", "#fff", "Op"],
+  "Ovolt": ["#0EA5E9", "#fff", "O"], "Otopriz": ["#16A34A", "#fff", "Op"],
   "ASTOR Şarj": ["#0B3B60", "#fff", "A"], "Tesla": ["#CC0000", "#fff", "T"], "Beefull": ["#FACC15", "#111827", "B"],
   "Enyakıt": ["#0F766E", "#fff", "EY"], "Aksa Şarj": ["#005BAC", "#fff", "Ak"], "Zeplin": ["#7C3AED", "#fff", "Ze"],
   "Zeplin Enerji": ["#7C3AED", "#fff", "Ze"], "Otojet": ["#B91C1C", "#fff", "Oj"], "otojet": ["#B91C1C", "#fff", "Oj"],
@@ -2278,7 +2278,7 @@ function renderDetail(s0) {
 }
 /* Anlık durum (kimlikleri "cih" olan istasyonlar veya EPDK "eid" olan istasyonlar): detay açılınca BİR istek. Yoklama yok; detay yeniden çizilirse (liste yenilenmesi
    vb.) aynı sonuç kullanılır. Detay kapanır ya da başka istasyon seçilirse bekleyen istek iptal edilir.
-   - yol "sunucu" (BIG Station, Acropol Şarj, Solinved): /api/durum/<ağ>?c=… (Worker, 60 sn önbellekli).
+   - yol "sunucu" (BIG Station, Acropol Şarj, Solinved, Ovolt): /api/durum/<ağ>?c=… (Worker, 60 sn önbellekli).
    - yol "tarayici" (electroop altyapılı ağlar: Otopriz, Neva Şarj, EPSIS, Lumicle, Ecojet, EKA Enerji): ziyaretçinin tarayıcısı ağın
      listesini doğrudan https://<slug>.mapcontentpartners.service.electroop.io/2.2/locations'tan ister (OCPI 2.2, giriş yok; electroop
      onayı, kullanıcı bildirdi, 14 Kasım 2026; data/kaynaklar.json izinler). Konum ve anlık durum aynı kaynaktan. 6 sn zaman aşımı;
@@ -2288,6 +2288,8 @@ const DURUM_AG = {
   bigstation: { birim: "cihazın", kaynak: "Anlık durum BIG Station sisteminden, üçüncü taraf bir hizmet aracılığıyla" },
   acropol: { birim: "soketin", kaynak: "Anlık durum Acropol Şarj'ın kendi haritasından" },
   solinved: { birim: "soketin", kaynak: "Anlık durum ağın kendi haritasından" },
+  // Ovolt istasyon başına müsait/toplam soket sayısı verir ({bos, dolu, toplam}); müsait olmayan soket şarjda ya da hizmet dışı olabilir
+  ovolt: { birim: "istasyonun", kaynak: "Anlık durum Ovolt'un kendi haritasından (ovolt.com.tr)", dolu: "müsait değil" },
   otopriz: { birim: "ünitenin", yol: "tarayici", slug: "otopriz" },
   neva: { birim: "ünitenin", yol: "tarayici", slug: "nevasarj" },
   epsis: { birim: "ünitenin", yol: "tarayici", slug: "epsis" },
@@ -2304,7 +2306,10 @@ function durumHtml(ag) {
   if (!d) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum alınamadı</p>`;
   if (ag === "epdk") { const v = Object.values(d.cihazlar || {})[0]; if (!v) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`; const mu = v === "bos"; return `<p class="durum" id="durum" aria-live="polite"><span class="nk${mu ? "" : " dolu"}" aria-hidden="true"></span>${mu ? "Müsait" : "Dolu / Şarjda"}</p>`; }
   let bos = 0, sarj = 0, bil = 0;   // değer "bos" | "sarj" | "bilinmiyor"
-  for (const x of Object.values(d.cihazlar || {})) { if (x === "bos") bos++; else if (x === "sarj") sarj++; else bil++; }
+  for (const x of Object.values(d.cihazlar || {})) {
+    if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { bos += x.bos; sarj += x.dolu; }   // sayı veren ağ (Ovolt)
+    else if (x === "bos") bos++; else if (x === "sarj") sarj++; else bil++;
+  }
   if (!bos && !sarj) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`;
   const sayi = [bos ? `${bos} boşta` : "", sarj ? `${sarj} ${DURUM_AG[ag].dolu || "şarj ediyor"}` : ""].filter(Boolean).join(" · ");
   return `<p class="durum" id="durum" aria-live="polite"><span class="nk${bos ? "" : " dolu"}" aria-hidden="true"></span>Şimdi: ${sayi}${bil ? ` <span class="sn">· ${bil} ${DURUM_AG[ag].birim} durumu bilinmiyor</span>` : ""}</p>`;
