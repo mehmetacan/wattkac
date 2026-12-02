@@ -10,13 +10,14 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const [cikti, mod] = process.argv.slice(2);
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../../..");
 const b64 = (f, m) => `data:${m};base64,` + fs.readFileSync(path.join(KOK, f)).toString("base64");
+const FATURA = b64("tools/ozel/video/varlik/ornek_fatura_2025_2026.png", "image/png");
 const LOGO = b64("media/logo/wattkac-yazi-acik-zemin.png", "image/png");
 const FONT = ["latin-ext", "latin"].map(s => `@font-face{font-family:PJS;src:url(${b64(`site/fonts/plus-jakarta-sans-${s}-wght-normal.woff2`, "font/woff2")}) format('woff2');font-weight:200 800}`).join("");
 
 // Sahne süreleri seslendirme metnine göre (≈2,4 kelime/sn + nefes payı)
 export const SAHNE = [
   { ad: "soru", d: 6 }, { ad: "kural", d: 8.5 }, { ad: "gecis", d: 9.5 }, { ad: "ortalama", d: 8.5 },
-  { ad: "arac", d: 11 }, { ad: "gercek", d: 9 }, { ad: "karsilastirma", d: 12 }, { ad: "akilli", d: 9 }, { ad: "kapanis", d: 5.5 },
+  { ad: "arac", d: 11 }, { ad: "gercek", d: 9 }, { ad: "karsilastirma", d: 12 }, { ad: "akilli", d: 9 }, { ad: "fatura", d: 10 }, { ad: "kapanis", d: 5.5 },
 ];
 
 const I = {
@@ -124,6 +125,14 @@ S.push(`<div class="sc" id="s7">
   <div class="dev yesil" style="font-size:180px"><span class="cnt" data-at="4.8" data-dur="1.6" data-from="0" data-to="9100" data-dec="0" data-suf=" TL">0</span></div>
   <div class="h2 a" data-at="6.0" data-fx="fade">cebinde kalır</div></div>`);
 S.push(`<div class="sc" id="s8">
+  <div class="a" data-at="0.1" data-fx="fade"><span class="chip">Faturana bak</span></div>
+  <div class="h2 a" data-at="0.4" data-fx="up" style="margin-top:34px">2026 tüketimin<br><span class="y">3.000 kWh</span>'yi geçmesin</div>
+  <div class="a" data-at="0.8" data-fx="fade" style="position:relative;margin-top:44px;width:920px;height:700px;border-radius:32px;overflow:hidden;border:3px solid #E3E8F0;background:#fff;box-shadow:0 20px 50px rgba(15,27,61,.10)">
+    <img class="zoom" data-at="3.0" data-dur="2.0" src="${FATURA}" style="position:absolute;left:0;top:0;width:400px;transform-origin:0 0">
+    <div class="a" data-at="5.2" data-fx="fade" style="position:absolute;left:12px;right:12px;top:356px;height:58px;border:6px solid #DC2626;border-radius:16px;background:rgba(255,212,0,.18)"></div>
+    <div class="a" data-at="0.8" data-fx="fade" style="position:absolute;right:18px;top:16px;background:#0F1B3D;color:#fff;font-size:24px;font-weight:800;border-radius:999px;padding:6px 18px">Örnek fatura</div></div>
+  <div class="p a" data-at="6.0" data-fx="up" style="margin-top:36px">Dönem tablosunda <b>2026</b> satırının<br><b>Toplam (kWh)</b> değerine bak</div></div>`);
+S.push(`<div class="sc" id="s9">
   <img class="a" data-at="0.2" data-fx="pop" src="${LOGO}" style="width:760px">
   <div class="h2 a" data-at="0.9" data-fx="up" style="margin-top:50px">Güncel şarj kampanyaları</div>
   <div class="h2 a" data-at="1.4" data-fx="up" style="margin-top:20px;color:#0E7490">@wattkac · wattkac.com</div>
@@ -143,6 +152,10 @@ window.setT=function(i,t){
     e.style.transform= fx==='up'?'translateY('+(1-q)*50+'px)': fx==='left'?'translateX('+(1-q)*-140+'px)': fx==='pop'?'scale('+(p<=0?0.6:0.6+0.4*bt(p))+')':'none';});
   sc.querySelectorAll('[data-w]').forEach(e=>{e.style.width=(+e.dataset.w*eo((t-+e.dataset.at)/+e.dataset.dur))+'px'});
   sc.querySelectorAll('[data-h]').forEach(e=>{e.style.height=(+e.dataset.h*eo((t-+e.dataset.at)/+e.dataset.dur))+'px'});
+  sc.querySelectorAll('.zoom').forEach(e=>{const q=eo((t-+e.dataset.at)/+e.dataset.dur);
+    const sA=700/1309, xA=(920-400*sA)/2, yA=0, sB=2.2, xB=8, yB=385-1021*2.2;
+    const sc_=sA+(sB-sA)*q, x=xA+(xB-xA)*q, y=yA+(yB-yA)*q;
+    e.style.transform='translate('+x+'px,'+y+'px) scale('+sc_+')';});
   sc.querySelectorAll('.cnt').forEach(e=>{const q=eo((t-+e.dataset.at)/+e.dataset.dur);const f=+e.dataset.from,to=+e.dataset.to;
     e.textContent=fmt(f+(to-f)*q,+e.dataset.dec)+e.dataset.suf});
 };`;
