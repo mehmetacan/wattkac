@@ -719,7 +719,7 @@ async function rotaIstek(request, url, ctx, getir = fetch) {
    Sapma = (A → istasyon) + (istasyon → B) − (A → B). A ve B yolun yönüne kilitlenir (bearings), böylece bölünmüş yolda karşı şeride
    oturtulmaz: karşı taraftaki istasyon için bir sonraki dönüşe gidip gelmek de hesaba girer. Tek OSRM "table" isteğiyle en çok
    SAPMA_EN_COK istasyon. Yanıt: {ok, l: [[metre, saniye] | null, ...]} (istek sırasıyla). Aynı istek 7 gün önbellekte. */
-const SAPMA_URL = "https://router.project-osrm.org/table/v1/driving/", SAPMA_EN_COK = 25;
+const SAPMA_URL = "https://router.project-osrm.org/table/v1/driving/", SAPMA_EN_COK = 40;
 function tr5(a, o) { return a >= 35.5 && a <= 42.5 && o >= 25.5 && o <= 45 ? [Math.round(a * 1e5) / 1e5, Math.round(o * 1e5) / 1e5] : null; }
 async function sapmaIstek(request, ctx, getir = fetch) {
   if (request.method !== "POST") return json({ ok: false }, 405);
