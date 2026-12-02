@@ -505,10 +505,15 @@ CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "a
 CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300}
 
 
+AKARYAKIT = pathlib.Path("data/akaryakit/hizmetler.json")  # akaryakıt şirketlerinin resmi listeleri (tools/akaryakit_hizmet.py)
+AKARYAKIT_M = 150   # şarj istasyonu bu akaryakıt istasyonunun içinde / yanında sayılır
+
+
 def cevre_ekle(recs):
-    if not CEVRE.exists():
+    nok = json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {}) if CEVRE.exists() else {}
+    ak = json.loads(AKARYAKIT.read_text(encoding="utf-8")).get("istasyonlar", []) if AKARYAKIT.exists() else []
+    if not nok and not ak:
         return
-    nok = json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {})
     H = 0.005
     izg = {}
     for tur, l in nok.items():
@@ -516,6 +521,12 @@ def cevre_ekle(recs):
             continue
         for a, o in l:
             izg.setdefault((int(a // H), int(o // H)), []).append((a, o, tur))
+    # akaryakıt noktaları komşu hücrelere de yazılır: aramada yalnızca istasyonun kendi hücresine bakılır
+    akizg = {}
+    for x in ak:
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                akizg.setdefault((int(x[0] // H) + di, int(x[1] // H) + dj), []).append(x)
     say = {}
     for r in recs:
         r.pop("y", None)
@@ -528,6 +539,9 @@ def cevre_ekle(recs):
                 for a, o, tur in izg.get((ci + di, cj + dj), ()):
                     if not y & CEVRE_BIT[tur] and math.hypot(a - a0, (o - o0) * k) * 111_000 <= CEVRE_M[tur]:
                         y |= CEVRE_BIT[tur]
+        for a, o, bit, _ in akizg.get((ci, cj), ()) if ak else ():
+            if math.hypot(a - a0, (o - o0) * k) * 111_000 <= AKARYAKIT_M:
+                y |= bit
         if y:
             r["y"] = y
             for tur, b in CEVRE_BIT.items():
