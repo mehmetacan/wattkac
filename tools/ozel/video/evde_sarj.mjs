@@ -17,7 +17,7 @@ const FONT = ["latin-ext", "latin"].map(s => `@font-face{font-family:PJS;src:url
 // Sahne süreleri seslendirme metnine göre (≈2,4 kelime/sn + nefes payı)
 export const SAHNE = [
   { ad: "soru", d: 6 }, { ad: "kural", d: 8.5 }, { ad: "gecis", d: 9.5 }, { ad: "ortalama", d: 8.5 },
-  { ad: "arac", d: 11 }, { ad: "gercek", d: 9 }, { ad: "karsilastirma", d: 12 }, { ad: "akilli", d: 9 }, { ad: "fatura", d: 10 }, { ad: "kapanis", d: 5.5 },
+  { ad: "arac", d: 11 }, { ad: "gercek", d: 9 }, { ad: "karsilastirma", d: 12 }, { ad: "akilli", d: 9 }, { ad: "fatura", d: 10 }, { ad: "zaten", d: 10.5 }, { ad: "kapanis", d: 5.5 },
 ];
 
 const I = {
@@ -133,6 +133,12 @@ S.push(`<div class="sc" id="s8">
     <div class="a" data-at="0.8" data-fx="fade" style="position:absolute;right:18px;top:16px;background:#0F1B3D;color:#fff;font-size:24px;font-weight:800;border-radius:999px;padding:6px 18px">Örnek fatura</div></div>
   <div class="p a" data-at="6.0" data-fx="up" style="margin-top:36px">Dönem tablosunda <b>2026</b> satırının<br><b>Toplam (kWh)</b> değerine bak</div></div>`);
 S.push(`<div class="sc" id="s9">
+  <div class="a" data-at="0.1" data-fx="fade"><span class="chip">Peki ev zaten 3.000'i geçiyorsa?</span></div>
+  <div class="a" data-at="1.6" data-fx="pop" style="margin-top:50px;font-size:150px;line-height:1">😎</div>
+  <div class="h1 a" data-at="2.0" data-fx="pop" style="margin-top:20px">Salla <span class="y">gitsin!</span></div>
+  <div class="kart a" data-at="4.0" data-fx="up" style="margin-top:56px;width:920px"><div class="p">Fatura zaten SKTT'den geliyor,<br>aracın her kWh'i sadece</div><div class="h1 yesil" style="margin-top:10px"><span class="cnt" data-at="4.3" data-dur="1.2" data-from="0" data-to="6.97" data-dec="2" data-suf=" TL">0</span></div><div class="p a" data-at="5.6" data-fx="fade" style="font-size:32px;margin-top:8px">Kampanyalı AC'den (7,90) bile ucuz</div></div>
+  <div class="h2 a" data-at="7.0" data-fx="up" style="margin-top:46px">Evde şarjın keyfini çıkar 🔌</div></div>`);
+S.push(`<div class="sc" id="s10">
   <img class="a" data-at="0.2" data-fx="pop" src="${LOGO}" style="width:760px">
   <div class="h2 a" data-at="0.9" data-fx="up" style="margin-top:50px">Güncel şarj kampanyaları</div>
   <div class="h2 a" data-at="1.4" data-fx="up" style="margin-top:20px;color:#0E7490">@wattkac · wattkac.com</div>

@@ -1,4 +1,4 @@
-EVDE ŞARJ ETMEK NE KADAR MANTIKLI? · Seslendirme metni (toplam 89 sn)
+EVDE ŞARJ ETMEK NE KADAR MANTIKLI? · Seslendirme metni (toplam 99,5 sn)
 Her satırdaki zaman, videoda o sahnenin başladığı ve bittiği andır. Okuma hızı: normal konuşma (~2,4 kelime/sn).
 
 [00:00–00:06] SORU
@@ -28,7 +28,10 @@ En ucuzu şu: evde yıllık 3 bin sınırının altında kalın, gerisini kampan
 [01:13,5–01:23,5] FATURANA BAK
 Sınıra ne kadar yakın olduğunuzu faturanızdan görebilirsiniz. Faturanın altındaki dönem tablosunda 2026 satırına bakın: toplam tüketiminiz 3 bin kilovatsaati geçmesin.
 
-[01:23,5–01:29] KAPANIŞ
+[01:23,5–01:34] PEKİ ZATEN GEÇİYORSANIZ? (eğlenceli tonda)
+Peki eviniz zaten 3 bin kilovatsaati geçiyorsa? O zaman salla gitsin! Faturanız zaten SKTT'den geliyor; aracın her kilovatsaati size sadece 6 lira 97 kuruşa mal oluyor. Bu, kampanyalı AC'den bile ucuz. Evde şarjın keyfini çıkarın!
+
+[01:34–01:39,5] KAPANIŞ
 Güncel şarj kampanyaları için WattKaç'ı takip edin.
 
 Not: Hesap Ekim 2026 fiyatlarıyla örnektir; SKTT her ay piyasaya göre değişir.
