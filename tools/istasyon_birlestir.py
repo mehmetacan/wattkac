@@ -501,10 +501,12 @@ def main():
 
 # Çevredeki tesisler (data/osm/cevre.json, tools/cevre_cek.py): "y" bit maskesi. Bitler site/index.html → CEVRE ile aynı.
 CEVRE = pathlib.Path("data/osm/cevre.json")
-CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64, "starbucks": 128}
+CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64, "starbucks": 128, "kofteciyusuf": 256}
 # "tesis": otoyol / yol kenarı hizmet alanı (OSM highway=services): market, restoran ve WC sayılır (ayrı bit değil)
-CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300, "tesis": 300, "starbucks": 250}
+CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300, "tesis": 300, "starbucks": 250, "kofteciyusuf": 250}
 TESIS_BIT = 1 | 2 | 4
+ZINCIR_M = 250   # istasyonun yakınında sayılan zincir şubesi
+ZINCIR_KAFE = {z: 8 for z in ("kahvedunyasi", "espressolab", "gloriajeans", "caribou", "dunkin", "coffy", "tchibo", "simitsarayi")}
 ZINCIR = pathlib.Path("data/zincir/magazalar.json")   # zincirlerin resmi mağaza listeleri (tools/zincir_cek.py)
 # İstasyon adı yol kenarı dinlenme tesisini söylüyorsa market, restoran ve WC; belediye / kurum "sosyal tesisi" ise restoran ve WC.
 # Spor, kurum içi, üretim tesisi gibi adlar sayılmaz. (Bu tesislerin çevrimiçi kaydı çoğu zaman yok; ad Türkiye'de yol kenarı
@@ -519,12 +521,20 @@ AKARYAKIT_M = 150   # şarj istasyonu bu akaryakıt istasyonunun içinde / yanı
 
 
 def cevre_ekle(recs):
-    nok = dict(json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {})) if CEVRE.exists() else {}
+    cjs = json.loads(CEVRE.read_text(encoding="utf-8")) if CEVRE.exists() else {}
+    nok = dict(cjs.get("noktalar", {}))
     ak = json.loads(AKARYAKIT.read_text(encoding="utf-8")).get("istasyonlar", []) if AKARYAKIT.exists() else []
+    # zincirler: OSM adından tanınanlar + zincirin kendi listesi (zincir_cek.py). Her istasyona yakındaki zincirler "z" olarak
+    # yazılır (site detayda listeler); CEVRE_BIT'te biti olan zincir (Starbucks, Köfteci Yusuf) süzgeç için "y"ye de işlenir.
+    zin = {z: {tuple(x) for x in l} for z, l in cjs.get("zincir", {}).items()}
     if ZINCIR.exists():
         for z, l in json.loads(ZINCIR.read_text(encoding="utf-8")).get("magazalar", {}).items():
-            if z in CEVRE_BIT:
-                nok[z] = l
+            zin.setdefault(z, set()).update(tuple(x) for x in l)
+    zizg = {}
+    for z, l in zin.items():
+        for a, o in l:
+            zizg.setdefault((int(a // 0.005), int(o // 0.005)), []).append((a, o, z))
+    zsay = {}
     H = 0.005
     izg = {}
     for tur, l in nok.items():
@@ -554,6 +564,19 @@ def cevre_ekle(recs):
         for a, o, bit, _ in akizg.get((ci, cj), ()) if ak else ():
             if math.hypot(a - a0, (o - o0) * k) * 111_000 <= AKARYAKIT_M:
                 y |= bit
+        r.pop("z", None)
+        zl = {}
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                for a, o, z in zizg.get((ci + di, cj + dj), ()):
+                    m = math.hypot(a - a0, (o - o0) * k) * 111_000
+                    if m <= ZINCIR_M and m < zl.get(z, 1e9):
+                        zl[z] = m
+        if zl:
+            r["z"] = [[z, int(round(m / 10) * 10)] for z, m in sorted(zl.items(), key=lambda x: x[1])]
+            for z in zl:
+                y |= CEVRE_BIT.get(z, ZINCIR_KAFE.get(z, 4))
+                zsay[z] = zsay.get(z, 0) + 1
         ad = fold(r.get("n") or "")
         if TESIS_AD.search(ad) and not TESIS_DEGIL.search(ad):
             y |= 2 | 4 if SOSYAL_AD.search(ad) else TESIS_BIT
@@ -563,6 +586,7 @@ def cevre_ekle(recs):
                 if y & b:
                     say[tur] = say.get(tur, 0) + 1
     print("çevre bilgisi (istasyon sayısı):", say)
+    print("zincir (istasyon sayısı):", dict(sorted(zsay.items(), key=lambda x: -x[1])))
 
 
 # EPDK anlık durum kimliği: son Şarj@TR konum kopyasından (data/epdk/sarjtr_konum.json). Günlük akışta epdk_durum_esle.py

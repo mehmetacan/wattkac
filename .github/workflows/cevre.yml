@@ -43,7 +43,7 @@ jobs:
         run: python3 -u tools/epdk_durum_esle.py
         continue-on-error: true
       - name: Denetim
-        run: python3 tools/veri_kontrol.py
+        run: python3 tools/veri_kontrol.py --yapi   # tarama gecikmesi bu akışı durdurmasın
       - name: Kaydet
         run: |
           mkdir -p docs/kampanyalar

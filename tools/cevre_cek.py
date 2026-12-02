@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""İstasyonların çevresindeki tesisleri (market, WC, restoran, kafe, akaryakıt, AVM, mescit, yol kenarı hizmet alanı) OpenStreetMap'ten (Overpass) çeker.
+"""İstasyonların çevresindeki tesisleri ve restoran/kafe zincirlerini (ZINCIRLER) (market, WC, restoran, kafe, akaryakıt, AVM, mescit, yol kenarı hizmet alanı) OpenStreetMap'ten (Overpass) çeker.
 
 Çıktı: data/osm/cevre.json → {"guncelleme", "kaynak", "lisans", "noktalar": {tür: [[enlem, boylam], ...]}}
 Yalnızca bir şarj istasyonunun (site/istasyonlar.json) YAKIN_M metre yakınındaki noktalar tutulur; dosya küçük kalır.
@@ -34,6 +34,30 @@ TURLER = {
 EN_AZ = {"market": 2000, "wc": 300, "restoran": 3000, "kafe": 1000, "akaryakit": 3000, "avm": 100, "mescit": 3000, "tesis": 100}  # altı "eksik sonuç"
 YAKIN_M = 500   # istasyona bu kadar yakın noktalar saklanır (birleştirmede kullanılan yarıçaptan büyük)
 HUCRE = 0.01    # ~1,1 km ızgara
+# Restoran / kafe zincirleri: restoran ve kafe sorgularındaki "name" / "brand" etiketinden tanınır (ek sorgu yok).
+# Kimlikler site/index.html → ZINCIR ile aynı. Zincirin kendi listesi olanlar (Starbucks) ayrıca zincir_cek.py'den gelir.
+ZINCIRLER = {
+    "starbucks": r"starbucks", "kofteciyusuf": r"kofteci yusuf", "burgerking": r"burger ?king", "mcdonalds": r"mc ?donald",
+    "kahvedunyasi": r"kahve dunyasi", "kfc": r"\bkfc\b", "popeyes": r"popeyes", "simitsarayi": r"simit sarayi",
+    "tavukdunyasi": r"tavuk dunyasi", "espressolab": r"espresso ?lab", "gloriajeans": r"gloria jean", "caribou": r"caribou",
+    "mado": r"^mado\b|\bmado$", "bigchefs": r"big ?chefs", "dominos": r"domino'?s", "pizzahut": r"pizza ?hut",
+    "littlecaesars": r"little caesar", "subway": r"^subway\b", "arbys": r"arby'?s", "sbarro": r"sbarro", "komagene": r"komagene",
+    "baydoner": r"bay ?doner", "ustadonerci": r"usta donerci", "hdiskender": r"\bhd iskender", "dunkin": r"dunkin",
+    "coffy": r"^coffy\b", "bereketdoner": r"bereket doner", "tchibo": r"tchibo", "midpoint": r"^midpoint\b",
+}
+_ZRE = {z: re.compile(d) for z, d in ZINCIRLER.items()}
+_KATLA = str.maketrans("çğıöşüâîûÇĞİÖŞÜ", "cgiosuaiucgiosu")
+
+
+def zincir_bul(tags):
+    for k in ("brand", "name", "name:tr", "brand:tr"):
+        v = (tags.get(k) or "").translate(_KATLA).lower().replace("’", "'").strip()
+        if not v:
+            continue
+        for z, r in _ZRE.items():
+            if r.search(v):
+                return z
+    return None
 
 
 def sorgu(secici):
@@ -60,7 +84,7 @@ def cek(tur):
                         lat = e.get("lat", (e.get("center") or {}).get("lat"))
                         lon = e.get("lon", (e.get("center") or {}).get("lon"))
                         if lat is not None and lon is not None:
-                            out.append((float(lat), float(lon)))
+                            out.append((float(lat), float(lon), zincir_bul(e.get("tags") or {})))
                     print(f"{tur}: {url} → {len(out)} nokta")
                     return out
                 son = f"{url}: yetersiz kayıt ({len(el) if isinstance(el, list) else '-'})"
@@ -104,23 +128,34 @@ def main():
                         return True
         return False
 
-    eski = json.loads(CIKTI.read_text(encoding="utf-8")).get("noktalar", {}) if CIKTI.exists() else {}
-    noktalar, degisti = {}, False
+    eskij = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else {}
+    eski = eskij.get("noktalar", {})
+    noktalar, degisti, zincir, zturler = {}, False, {}, set()
     for tur in TURLER:
         l = cek(tur)
         if l is None:
             noktalar[tur] = eski.get(tur, [])
             continue
-        noktalar[tur] = sorted({(round(a, 5), round(o, 5)) for a, o in l if yakin(a, o)})
-        noktalar[tur] = [list(x) for x in noktalar[tur]]
+        l = [x for x in l if yakin(x[0], x[1])]
+        noktalar[tur] = [list(x) for x in sorted({(round(a, 5), round(o, 5)) for a, o, _ in l})]
+        for a, o, z in l:
+            if z:
+                zincir.setdefault(z, set()).add((round(a, 5), round(o, 5)))
+        if tur in ("restoran", "kafe"):
+            zturler.add(tur)
         degisti = True
         print(f"{tur}: istasyon yakınında {len(noktalar[tur])} nokta")
     if not degisti:
         print("Hiçbir tür alınamadı; dosya değiştirilmedi.")
         return
+    if zturler != {"restoran", "kafe"}:   # biri alınamadıysa önceki zincir noktaları da korunur
+        for z, l in eskij.get("zincir", {}).items():
+            zincir.setdefault(z, set()).update(tuple(x) for x in l)
+    zincir = {z: [list(x) for x in sorted(v)] for z, v in sorted(zincir.items())}
+    print("zincirler (istasyon yakınında):", {z: len(v) for z, v in zincir.items()})
     CIKTI.parent.mkdir(parents=True, exist_ok=True)
     CIKTI.write_text(json.dumps({"guncelleme": datetime.date.today().isoformat(), "kaynak": "© OpenStreetMap katkıda bulunanlar",
-                                 "lisans": "ODbL 1.0", "yakin_m": YAKIN_M, "noktalar": noktalar},
+                                 "lisans": "ODbL 1.0", "yakin_m": YAKIN_M, "noktalar": noktalar, "zincir": zincir},
                                 ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Kaydedildi: {CIKTI}")
 
