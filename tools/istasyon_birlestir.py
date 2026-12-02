@@ -501,8 +501,17 @@ def main():
 
 # Çevredeki tesisler (data/osm/cevre.json, tools/cevre_cek.py): "y" bit maskesi. Bitler site/index.html → CEVRE ile aynı.
 CEVRE = pathlib.Path("data/osm/cevre.json")
-CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64}
-CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300}
+CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64, "starbucks": 128}
+# "tesis": otoyol / yol kenarı hizmet alanı (OSM highway=services): market, restoran ve WC sayılır (ayrı bit değil)
+CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300, "tesis": 300, "starbucks": 250}
+TESIS_BIT = 1 | 2 | 4
+ZINCIR = pathlib.Path("data/zincir/magazalar.json")   # zincirlerin resmi mağaza listeleri (tools/zincir_cek.py)
+# İstasyon adı yol kenarı dinlenme tesisini söylüyorsa market, restoran ve WC; belediye / kurum "sosyal tesisi" ise restoran ve WC.
+# Spor, kurum içi, üretim tesisi gibi adlar sayılmaz. (Bu tesislerin çevrimiçi kaydı çoğu zaman yok; ad Türkiye'de yol kenarı
+# dinlenme tesislerinde tutarlı kullanılıyor.)
+TESIS_AD = re.compile(r"dinlenme|\bmola\b|hizmet alani|\btesisleri?\b")
+SOSYAL_AD = re.compile(r"sosyal tesis")
+TESIS_DEGIL = re.compile(r"spor|binicilik|aselsan|uretim|fabrika|aritma|sanayi|otopark|tedas|enerji|kampus|universite|lojman|egitim|okul|hastane|askeri|ordu")
 
 
 AKARYAKIT = pathlib.Path("data/akaryakit/hizmetler.json")  # akaryakıt şirketlerinin resmi listeleri (tools/akaryakit_hizmet.py)
@@ -510,14 +519,16 @@ AKARYAKIT_M = 150   # şarj istasyonu bu akaryakıt istasyonunun içinde / yanı
 
 
 def cevre_ekle(recs):
-    nok = json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {}) if CEVRE.exists() else {}
+    nok = dict(json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {})) if CEVRE.exists() else {}
     ak = json.loads(AKARYAKIT.read_text(encoding="utf-8")).get("istasyonlar", []) if AKARYAKIT.exists() else []
-    if not nok and not ak:
-        return
+    if ZINCIR.exists():
+        for z, l in json.loads(ZINCIR.read_text(encoding="utf-8")).get("magazalar", {}).items():
+            if z in CEVRE_BIT:
+                nok[z] = l
     H = 0.005
     izg = {}
     for tur, l in nok.items():
-        if tur not in CEVRE_BIT:
+        if tur not in CEVRE_BIT and tur != "tesis":
             continue
         for a, o in l:
             izg.setdefault((int(a // H), int(o // H)), []).append((a, o, tur))
@@ -537,11 +548,15 @@ def cevre_ekle(recs):
         for di in (-1, 0, 1):
             for dj in (-1, 0, 1):
                 for a, o, tur in izg.get((ci + di, cj + dj), ()):
-                    if not y & CEVRE_BIT[tur] and math.hypot(a - a0, (o - o0) * k) * 111_000 <= CEVRE_M[tur]:
-                        y |= CEVRE_BIT[tur]
+                    b = TESIS_BIT if tur == "tesis" else CEVRE_BIT[tur]
+                    if y & b != b and math.hypot(a - a0, (o - o0) * k) * 111_000 <= CEVRE_M[tur]:
+                        y |= b
         for a, o, bit, _ in akizg.get((ci, cj), ()) if ak else ():
             if math.hypot(a - a0, (o - o0) * k) * 111_000 <= AKARYAKIT_M:
                 y |= bit
+        ad = fold(r.get("n") or "")
+        if TESIS_AD.search(ad) and not TESIS_DEGIL.search(ad):
+            y |= 2 | 4 if SOSYAL_AD.search(ad) else TESIS_BIT
         if y:
             r["y"] = y
             for tur, b in CEVRE_BIT.items():

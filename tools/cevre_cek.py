@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""İstasyonların çevresindeki tesisleri (market, WC, restoran, kafe, akaryakıt, AVM, mescit) OpenStreetMap'ten (Overpass) çeker.
+"""İstasyonların çevresindeki tesisleri (market, WC, restoran, kafe, akaryakıt, AVM, mescit, yol kenarı hizmet alanı) OpenStreetMap'ten (Overpass) çeker.
 
 Çıktı: data/osm/cevre.json → {"guncelleme", "kaynak", "lisans", "noktalar": {tür: [[enlem, boylam], ...]}}
 Yalnızca bir şarj istasyonunun (site/istasyonlar.json) YAKIN_M metre yakınındaki noktalar tutulur; dosya küçük kalır.
@@ -28,8 +28,10 @@ TURLER = {
     "akaryakit": ['["amenity"="fuel"]'],
     "avm": ['["shop"="mall"]'],
     "mescit": ['["amenity"="place_of_worship"]["religion"="muslim"]'],
+    # yol kenarı hizmet alanı (dinlenme tesisi): birleştirmede market + restoran + WC sayılır
+    "tesis": ['["highway"="services"]'],
 }
-EN_AZ = {"market": 2000, "wc": 300, "restoran": 3000, "kafe": 1000, "akaryakit": 3000, "avm": 100, "mescit": 3000}  # altı "eksik sonuç"
+EN_AZ = {"market": 2000, "wc": 300, "restoran": 3000, "kafe": 1000, "akaryakit": 3000, "avm": 100, "mescit": 3000, "tesis": 100}  # altı "eksik sonuç"
 YAKIN_M = 500   # istasyona bu kadar yakın noktalar saklanır (birleştirmede kullanılan yarıçaptan büyük)
 HUCRE = 0.01    # ~1,1 km ızgara
 

@@ -653,7 +653,9 @@ a{color:var(--pri)}
 .ys .ysm.bad{color:var(--bad,#B91C1C)}
 /* İstasyon çevresi (market, WC…): listede küçük emojiler, detayda adlarıyla */
 .stn .r3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mut);font-weight:600}
-.cvr{display:inline-flex;gap:3px;font-size:15px;line-height:1;letter-spacing:1px}
+.cvr{display:inline-flex;gap:3px;font-size:15px;line-height:1;letter-spacing:1px;align-items:center}
+.sbk{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#00704A;color:#fff;font-size:9px;line-height:1;letter-spacing:0;vertical-align:-2px}
+.cvchips.yalt .chip small{font-weight:600;opacity:.75;margin-left:2px}
 .cvd{display:flex;flex-wrap:wrap;gap:4px 12px}
 .cvd span{white-space:nowrap}
 .cvchips{display:flex;gap:6px;overflow-x:auto;margin:0 -12px 8px;padding:2px 12px 2px;scrollbar-width:none}
@@ -2060,6 +2062,7 @@ function renderSheet() {
   if (M.sort === "kamp" && !kampOk) M.sort = "ucuz";
   const sortbar = `<div class="sortbar" role="group" aria-label="Sırala"><button class="chip" data-yolac="1" aria-pressed="${!!M.yol}" aria-haspopup="dialog">🧭 ${M.yol ? "Yolu değiştir" : "Yol üstü"}</button>${srt.map(([v, l]) => `<button class="chip" data-ms="${v}" aria-pressed="${M.sort === v}">${l}</button>`).join("")}</div>`
     // Yol üstünde çevre süzgeci listenin üstünde de (mola yeri arayan için); aynı durum filtre penceresindeki "Yakınında" bölümüyle ortak
+    + (M.yol && M.yol.alt ? `<div class="cvchips yalt" role="group" aria-label="Güzergâh">${M.yol.alt.map((a, i) => `<button class="chip" data-yalt="${i}" aria-pressed="${M.yol.ai === i}">${esc(a.ad)} <small>${fmtAdet(Math.round(a.km))} km · ${sureAd(a.dk)}</small></button>`).join("")}</div>` : "")
     + (M.yol && CEVRE_VAR ? `<div class="cvchips" role="group" aria-label="Yakınında olsun">${CEVRE.map(([bit, em, ad]) => `<button class="chip" data-cv="${bit}" aria-pressed="${!!(M.f.cevre & bit)}">${em} ${ad.split(" ")[0]}</button>`).join("")}</div>` : "");
   let html = M.view.slice(0, M.shown).map(stationItem).join("");
   if (M.view.length > M.shown) html += `<button class="btn more" id="more">Daha fazla göster (${M.view.length - M.shown})</button>`;
@@ -2314,7 +2317,7 @@ function renderDetail(s0) {
       <p>${/^bigstation/.test(s.id) ? "İstasyon bilgisi BIG Station sisteminden, üçüncü taraf bir hizmet aracılığıyla günde bir kez alınır." : /^cv\d/.test(s.id) ? "İstasyon bilgisi CV Charging'in resmi istasyon listesinden (cv-charging.com), günde bir kez alınır." : /^acropol\d/.test(s.id) ? "İstasyon bilgisi Acropol Şarj'ın kendi haritasından (acropolsarj.com), günde bir kez alınır. Konut sitelerindeki cihazlar gösterilmez." : /^5sarj\d/.test(s.id) ? `İstasyon bilgisi 5 Şarj'ın kendi haritasından (5sarj.com) alınır; elle güncellenen kopya${kopyaTarih("5sarj")}. Soket gücü EPDK kaydından tamamlanır.` : /^epsis/.test(s.id) && s.official ? "İstasyon bilgisi EPSIS'in kendi haritasından (epsis.net); istasyon listesi günde bir kez güncellenir. Konut sitelerindeki cihazlar gösterilmez." : /^otopriz/.test(s.id) && s.official ? "İstasyon ve anlık durum bilgisi Otopriz'in kendi haritasından (electroop). Konut sitelerindeki cihazlar gösterilmez." : s.official ? `İstasyon bilgisi ağın kendi resmi haritasından${agSite(s)}, günde bir kez güncellenir.` : s.epdk ? `${s.rk ? `Soket bilgisi EPDK'nın resmi şarj istasyonu kaydından, günde bir kez güncellenir; konum ağın kendi haritasından${agSite(s)}.` : "Konum ve soket bilgisi EPDK'nın resmi şarj istasyonu kaydından, günde bir kez güncellenir."}${s.rl ? ` İstasyon ağın kendi listesinde${s.rk ? "" : agSite(s)} de yer alıyor.` : ""}` : `Konum ve teknik bilgiler EPDK kaydı, OpenStreetMap ve Open Charge Map'ten gelir; eksik ya da eski olabilir.${s.tesis ? ` Konum: ${esc(s.tesis)} (OpenStreetMap).` : ""}`}</p>
       ${uygs.length > 1 ? `<p>Şarj başlatılabilen uygulamalar ağların ve uygulamaların resmi duyurularından. Ortak kullanımda fiyatı istasyonun işletmecisi belirler; her uygulamada istasyonun kendi fiyatı gösterilir.</p>` : ""}
       ${durumAg(s) ? `<p>${durumAg(s) === "epdk" ? "Anlık durum EPDK Şarj@TR verisinden alınır; birkaç dakika gecikebilir." : DURUM_AG[durumAg(s)].yol === "tarayici" ? "Anlık durum, tarayıcınızın doğrudan ağın altyapı sağlayıcısından (electroop) aldığı veridir; 1 dakikaya kadar gecikebilir." : DURUM_AG[durumAg(s)].kaynak ? `${DURUM_AG[durumAg(s)].kaynak}; 1 dakikaya kadar gecikebilir.` : "Anlık durum 1 dakikaya kadar gecikebilir."}</p>` : ""}
-      ${s.y ? `<p>Yakındaki yerler OpenStreetMap'ten (istasyona yaklaşık 250 m; AVM 400 m) ve akaryakıt istasyonundaysa şirketin resmi istasyon listesinden (Petrol Ofisi / BP, Aytemiz): eksik ya da eski olabilir, açık olduklarını garanti etmez.</p>` : ""}
+      ${s.y ? `<p>Yakındaki yerler OpenStreetMap'ten (istasyona yaklaşık 250 m; AVM 400 m) ve akaryakıt istasyonundaysa şirketin resmi istasyon listesinden (Petrol Ofisi / BP, Aytemiz); Starbucks zincirin resmi mağaza listesinden. Adı dinlenme tesisi olan istasyonda market, restoran ve WC varsayılır. Eksik ya da eski olabilir, açık olduklarını garanti etmez.</p>` : ""}
       ${s.net ? `<p>İndirimli fiyat yalnızca kampanyanın geçerli olduğu kesin bilinen istasyonlarda yazılır. Ağın kampanyaları birbiriyle birleşmez. Kart indirimi ağ indiriminin üzerine hesaplanır; kart kampanyası "başka indirimle birleşmez" diyorsa liste fiyatına.</p>` : ""}
       ${here.some(c => c.tip === "uygulama") ? `<p>Uygulama indirimi yalnızca şarj o uygulamadan başlatılınca geçerlidir; ağın kendi indirimiyle birleştiği bilinmediği için liste fiyatına uygulanır. Belli günlerde geçerli kampanya haritada yalnızca o gün hesaplanır.</p>` : ""}</details>`;
   $("sh-b").scrollTop = 0;
@@ -2545,7 +2548,7 @@ function renderFchips() {
     + `<button class="fx" data-fx="uyg" aria-label="Uygulama filtresini kaldır" title="Kaldır">${IC.x}</button></div>`);
   if (M.f.q) out.push(`<div class="fchip"><button class="fl" data-fq="1" aria-label="Arama: ${esc(M.f.q)}, ${M.filtered.length} istasyon. Aramayı düzenle">${svgUse("s-ara")}<span class="ft"><b>“${esc(M.f.q)}”</b> · ${fmtAdet(M.filtered.length)} istasyon</span></button>`
     + `<button class="fx" data-fx="q" aria-label="Aramayı kaldır" title="Kaldır">${IC.x}</button></div>`);
-  if (M.yol) out.unshift(`<div class="fchip"><button class="fl" data-yolac="1" aria-label="Yol üstü: ${esc(M.yol.ad)}, ${M.filtered.length} istasyon. Yolu değiştir"><span aria-hidden="true">🧭</span><span class="ft"><b>${esc(M.yol.ad)}</b> yolu · ${fmtAdet(M.filtered.length)} istasyon<span>${M.yol.duz ? "Düz hat (yol bilgisi alınamadı)" : `${fmtAdet(Math.round(M.yol.km))} km`} · sapma en fazla ${korAd(M.yol.kor)}</span></span></button>`
+  if (M.yol) out.unshift(`<div class="fchip"><button class="fl" data-yolac="1" aria-label="Yol üstü: ${esc(M.yol.ad)}, ${M.filtered.length} istasyon. Yolu değiştir"><span aria-hidden="true">🧭</span><span class="ft"><b>${esc(M.yol.ad)}</b> yolu · ${fmtAdet(M.filtered.length)} istasyon<span>${M.yol.duz ? "Düz hat (yol bilgisi alınamadı)" : `${M.yol.alt ? esc(M.yol.alt[M.yol.ai].ad) + " · " : ""}${fmtAdet(Math.round(M.yol.km))} km`} · sapma en fazla ${korAd(M.yol.kor)}</span></span></button>`
     + `<button class="fx" data-fx="yol" aria-label="Yol üstü filtresini kaldır" title="Kaldır">${IC.x}</button></div>`);
   $("fchips").innerHTML = out.join("");
   $("msearch").classList.toggle("on", !!M.f.q);
@@ -2614,6 +2617,8 @@ async function yolKur(y) {
   const duz = !r;
   const p = r ? r.p : [[bas.lat, bas.lon], hedef];
   const yol = { ad, duz, km: r ? r.km : dist(bas, { lat: hedef[0], lon: hedef[1] }) / 1000, dk: r ? r.dk : null, p, kor: M.yolKor };
+  yol.alt = r && Array.isArray(r.alt) && r.alt.length > 1 ? r.alt.filter(x => Array.isArray(x.p) && x.p.length > 1) : null;
+  if (yol.alt) { yolAltAd(yol.alt); yol.ai = 0; }
   yolHazirla(yol);
   M.yol = yol; M.sort = "yol"; M.sel = null; M.group = null; M.shown = PAGE;
   sapmaTumu();
@@ -2701,11 +2706,37 @@ const yolIcinde = s => {
   const sp = y.duz ? false : y.sap.get(s.id);
   return Array.isArray(sp) ? sp[0] <= y.kor : sp === false ? r[1] * 2 <= y.kor : false;
 };
+/* Alternatif güzergâhlar (OSRM en çok 3): adları geçtikleri, ötekilerin geçmediği illerden ("Konya üzerinden", "Afyonkarahisar üzerinden").
+   İlin noktası, il merkezini en iyi temsil eden ilçe (yolHedef). Seçim yolu yeniden kurar (sapmalar o yol için yeniden hesaplanır). */
+function yolAltAd(alt) {
+  const iller = YER.l ? YER.l.filter(y => !y.il).map(y => ({ ad: y.ad, c: yolHedef(y) })) : [];
+  const gecen = alt.map(a => {
+    const nok = a.p.filter((_, i) => i % 3 === 0).concat([a.p[a.p.length - 1]]), out = [];
+    nok.forEach((q, i) => { for (const il of iller) if (!out.some(x => x.ad === il.ad) && dist({ lat: q[0], lon: q[1] }, { lat: il.c[0], lon: il.c[1] }) < 15000) out.push({ ad: il.ad, i }); });
+    return out;
+  });
+  alt.forEach((a, k) => {
+    const ayri = gecen[k].filter(x => !gecen.every((g, n) => n === k || g.some(z => z.ad === x.ad))).filter(x => gecen.some((g, n) => n !== k && !g.some(z => z.ad === x.ad)));
+    a.ad = ayri.length ? ayri.slice(0, 2).map(x => x.ad).join(" · ") + " üzerinden" : `${k + 1}. güzergâh`;
+  });
+}
+const sureAd = dk => dk >= 60 ? `${Math.floor(dk / 60)} sa${dk % 60 ? " " + (dk % 60) + " dk" : ""}` : `${dk} dk`;
+function yolAltSec(i) {
+  const o = M.yol; if (!o || !o.alt || !o.alt[i] || o.ai === i) return;
+  an("filtre", "yol ustu alternatif");
+  const a = o.alt[i], yol = { ad: o.ad, duz: false, km: a.km, dk: a.dk, p: a.p, kor: o.kor, alt: o.alt, ai: i };
+  yolHazirla(yol);
+  M.yol = yol; M.sel = null; M.group = null; M.shown = PAGE;
+  sapmaTumu(); yolCiz(); refresh(); $("sh-b").scrollTop = 0;
+}
 function yolCiz() {
   if (YU.katman) { YU.katman.remove(); YU.katman = null; }
   if (!M.yol || !M.map) return;
   const p = M.yol.p;
-  YU.katman = L.layerGroup([
+  // seçili olmayan alternatifler: soluk gri, dokununca seçilir
+  const altlar = (M.yol.alt || []).map((a, i) => i === M.yol.ai ? null
+    : L.polyline(a.p, { color: "#64748B", weight: 6, opacity: .45 }).on("click", e => { L.DomEvent.stop(e); yolAltSec(i); })).filter(Boolean);
+  YU.katman = L.layerGroup([...altlar,
     L.polyline(p, { color: "#fff", weight: 9, opacity: .9, interactive: false }),
     L.polyline(p, { color: "#2563EB", weight: 5, opacity: .85, dashArray: M.yol.duz ? "8 10" : null, interactive: false }),
     L.circleMarker(p[p.length - 1], { radius: 7, color: "#fff", weight: 3, fillColor: "#0F172A", fillOpacity: 1, interactive: false })
@@ -2722,7 +2753,9 @@ function yolKaldir(yenile = true) {
 }
 /* ---------- İstasyon çevresi ----------
    istasyonlar.json → "y": yakındaki tesislerin bit maskesi (tools/cevre_cek.py + istasyon_birlestir.py, OpenStreetMap). Bitler orada da aynı. */
-const CEVRE = [[1, "🛒", "Market"], [2, "🚻", "WC"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [16, "⛽", "Akaryakıt istasyonu"], [32, "🛍️", "AVM"], [64, "🕌", "Mescit"]];
+// Starbucks: zincirin resmi mağaza listesinden (tools/zincir_cek.py); simgesi marka yeşilinde küçük yuvarlak rozet (logo değil)
+const CEVRE = [[1, "🛒", "Market"], [2, "🚻", "WC"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [128, `<span class="sbk" aria-hidden="true">★</span>`, "Starbucks"],
+  [16, "⛽", "Akaryakıt istasyonu"], [32, "🛍️", "AVM"], [64, "🕌", "Mescit"]];
 let CEVRE_VAR = false;   // veride hiç çevre bilgisi yoksa süzgeç gösterilmez
 const cevreSay = y => CEVRE.reduce((n, [bit]) => n + (y & bit ? 1 : 0), 0);
 const cevreEmoji = y => y ? `<span class="cvr" role="img" aria-label="Yakında: ${CEVRE.filter(([bit]) => y & bit).map(x => x[2]).join(", ")}" title="Yakında: ${CEVRE.filter(([bit]) => y & bit).map(x => x[2]).join(", ")}">${CEVRE.filter(([bit]) => y & bit).map(x => x[1]).join("")}</span>` : "";
@@ -2967,6 +3000,7 @@ function bindEvents() {
     else if (d.fx === "kamp") { kampUygula(""); $("mf-open").focus(); }
     else if (d.fx === "yol") { yolKaldir(); $("mf-open").focus(); }
     else if (d.yolac) yuAc();
+    else if (d.yalt !== undefined) yolAltSec(+d.yalt);
     else if (d.ysy !== undefined) yolKur(YU.son[+d.ysy]);
     else if (d.ykor) { M.yolKor = +d.ykor; lsSet("wk.sapma", d.ykor); yolKorCiz(); if (M.yol) { M.yol.kor = M.yolKor; M.shown = PAGE; sapmaTumu(); refresh(); } }
     else if (d.cv) { const bit = +d.cv; M.f.cevre ^= bit; if (M.f.cevre & bit) an("filtre", "yakında: " + bit); M.shown = PAGE; renderMap(); }

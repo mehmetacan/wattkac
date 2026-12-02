@@ -695,21 +695,22 @@ async function rotaIstek(request, url, ctx, getir = fetch) {
   if (request.method !== "GET") return json({ ok: false }, 405);
   const a = rotaNokta(url.searchParams.get("a")), b = rotaNokta(url.searchParams.get("b"));
   if (!a || !b) return json({ ok: false, hata: "nokta" }, 400);
-  const onb = typeof caches !== "undefined" && caches.default, anahtar = `https://wattkac.com/__rota/${a.join(",")}/${b.join(",")}`;
+  const onb = typeof caches !== "undefined" && caches.default, anahtar = `https://wattkac.com/__rota2/${a.join(",")}/${b.join(",")}`;
   if (onb) { const v = await onb.match(anahtar); if (v) return v; }
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
   let j;
   try {
-    const r = await getir(`${ROTA_URL}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=false&alternatives=false`,
+    const r = await getir(`${ROTA_URL}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=false&alternatives=3`,
       { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu istasyonlar)", accept: "application/json" }, signal: ac.signal });
     if (!r.ok) return json({ ok: false, hata: "yol hizmeti" }, 502);
     j = await r.json();
   } catch { return json({ ok: false, hata: "yol hizmeti" }, 502); } finally { clearTimeout(zam); }
-  const rt = j && j.code === "Ok" && j.routes && j.routes[0];
-  const ham = rt && rt.geometry && Array.isArray(rt.geometry.coordinates) ? rt.geometry.coordinates : null;
-  if (!ham || ham.length < 2) return json({ ok: false, hata: "yol yok" }, 404);
-  const p = sadele(ham.map(([o, e]) => [e, o]), ROTA_TOL_M).map(([e, o]) => [Math.round(e * 1e5) / 1e5, Math.round(o * 1e5) / 1e5]);
-  const yanit = json({ ok: true, km: Math.round(rt.distance / 100) / 10, dk: Math.round(rt.duration / 60), p }, 200, { "cache-control": `public, max-age=${ROTA_SN}` });
+  // Alternatif güzergâhlar (OSRM en çok 3): ilki en hızlısı. Yanıtın üst alanları ilk güzergâh; "alt" hepsi (site seçtirir).
+  const yollar = (j && j.code === "Ok" && Array.isArray(j.routes) ? j.routes : []).filter(rt => rt.geometry && Array.isArray(rt.geometry.coordinates) && rt.geometry.coordinates.length > 1)
+    .slice(0, 3).map(rt => ({ km: Math.round(rt.distance / 100) / 10, dk: Math.round(rt.duration / 60),
+      p: sadele(rt.geometry.coordinates.map(([o, e]) => [e, o]), ROTA_TOL_M).map(([e, o]) => [Math.round(e * 1e5) / 1e5, Math.round(o * 1e5) / 1e5]) }));
+  if (!yollar.length) return json({ ok: false, hata: "yol yok" }, 404);
+  const yanit = json({ ok: true, ...yollar[0], alt: yollar }, 200, { "cache-control": `public, max-age=${ROTA_SN}` });
   if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
   return yanit;
 }
