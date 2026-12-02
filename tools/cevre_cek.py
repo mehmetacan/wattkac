@@ -6,7 +6,7 @@ Yalnızca bir şarj istasyonunun (site/istasyonlar.json) YAKIN_M metre yakının
 Her tür ayrı sorguyla çekilir; bir tür alınamazsa o türün önceki verisi korunur (dosya hiçbir zaman boşaltılmaz).
 istasyon_birlestir.py bu noktalardan her istasyona "y" (tür bit maskesi, bkz. TURLER) yazar.
 
-Kullanım: python3 tools/cevre_cek.py [--zorla]
+Kullanım: python3 tools/cevre_cek.py [--zorla] [--tur=restoran,kafe,tesis]
 Tesisler sık değişmediği ve Overpass ortak bir hizmet olduğu için veri 7 günden yeniyse çekilmez (--zorla ile her durumda çekilir).
 """
 import json, math, pathlib, re, sys, time, datetime, urllib.parse, urllib.request
@@ -131,7 +131,12 @@ def main():
     eskij = json.loads(CIKTI.read_text(encoding="utf-8")) if CIKTI.exists() else {}
     eski = eskij.get("noktalar", {})
     noktalar, degisti, zincir, zturler = {}, False, {}, set()
+    # --tur=restoran,kafe : yalnızca bu türler çekilir, ötekilerin önceki verisi korunur (tümü Overpass'te uzun sürebiliyor)
+    sec = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--tur=")), None)
     for tur in TURLER:
+        if sec and tur not in sec:
+            noktalar[tur] = eski.get(tur, [])
+            continue
         l = cek(tur)
         if l is None:
             noktalar[tur] = eski.get(tur, [])

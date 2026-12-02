@@ -6,6 +6,11 @@ name: İstasyon çevresini güncelle
 
 on:
   workflow_dispatch:
+    inputs:
+      tur:
+        description: "Yalnızca bu türler (ör. restoran,kafe,tesis); boşsa hepsi"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -24,11 +29,12 @@ concurrency:
 jobs:
   cevre:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Çevredeki tesisleri çek (OpenStreetMap)
-        run: python3 -u tools/cevre_cek.py --zorla
+        # push'ta yalnızca zincirlerin geldiği restoran / kafe ve hizmet alanı türleri çekilir (tümü 1 saati aşabiliyor)
+        run: python3 -u tools/cevre_cek.py --zorla ${{ github.event_name == 'push' && '--tur=restoran,kafe,tesis' || (inputs.tur && format('--tur={0}', inputs.tur) || '') }}
       - name: Akaryakıt istasyonlarının hizmetlerini çek (Petrol Ofisi / BP, Aytemiz resmi listeleri)
         run: python3 -u tools/akaryakit_hizmet.py
         continue-on-error: true
