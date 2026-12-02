@@ -603,6 +603,28 @@
           "kosul": "1–31 Aralık 2026 (Shell'in resmi kampanya sayfası); Garanti BBVA kredi kartlarıyla (Bonus, Bonus Flexi, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar; Altın Bonus ve Paracard hariç), Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden tek seferde ya da farklı günlerde 500 TL ve üzeri şarj; Garanti BBVA POS; müşteri başına toplam en fazla 750 TL bonus."
         }
       ]
+    },
+    {
+      "id": "opetmobil",
+      "name": "Opet Mobil · Ultraşarj",
+      "sub": "Opet'in şarj hizmeti",
+      "offers": [
+        {
+          "big": "200 TL market puanı",
+          "kisa": "Ayda 1 kez",
+          "det": "Opet Mobil'den Ultraşarj ile şarj başlatana · Ultramarket'te 350 TL+ alışverişte, 15 gün geçerli",
+          "st": [
+            "Opet"
+          ],
+          "son": "31 Aralık",
+          "join": "Opet Mobil'den Ultraşarj ile şarjı başlat; puan Opet Mobil'e kayıtlı numaraya anında yüklenir",
+          "link": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
+          "bas": "2026-09-18",
+          "bit": "2026-12-31",
+          "kosul": "18 Eylül–31 Aralık 2026; Opet Mobil üzerinden Ultraşarj ile şarj başlatan müşteriye ayda 1 kez 200 TL Opet market puanı; puan yüklendiği günden itibaren 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri market alışverişinde, ödemede cep telefonu numarası verilerek kullanılır; başka kampanyalarla birleşmez.",
+          "eklendi": "2026-12-02"
+        }
+      ]
     }
   ],
   "istasyonlar": [
@@ -756,6 +778,19 @@
           ],
           "eklendi": "2026-11-13",
           "herkese": false
+        },
+        {
+          "big": "%10 indirim",
+          "kisa": "Anadolu Sigorta kasko",
+          "herkese": false,
+          "det": "Anadolu Sigorta kaskolu bireysel müşterilere · ayda 1 kod, AC ve DC",
+          "son": "31 Mart 2027",
+          "join": "Sigortam Cepte → Profil → Kampanyaları Keşfet → 'Zes'te %10 İndirim' → Kampanyaya Katıl; kodu Zes uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle",
+          "link": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
+          "bas": "",
+          "bit": "2027-03-31",
+          "kosul": "Anadolu Sigorta'da yürürlükte kasko sigortası olan bireysel müşteriler; Sigortam Cepte'den ayda bir kez alınan tek kullanımlık kodla Zes'in işlettiği tüm halka açık AC ve DC istasyonlarda güncel tarife üzerinden %10; pazarlama ve iletişim izni gerekir; kurumsal müşteriler hariç; diğer kampanyalarla birleşmez; 31 Mart 2027'ye kadar.",
+          "eklendi": "2026-12-02"
         }
       ],
       "banks": [],
@@ -781,6 +816,19 @@
           "join": "Faturayla birlikte kampanya sayfasındaki formu fatura tarihinden itibaren 30 gün içinde doldur; kod SMS ile gelir, Voltrun uygulamasında 'Puanlarım&İndirimlerim'e tanımlanır",
           "kosul": "01.10.2026–15.12.2026 arasında tek seferde 4 adet Hankook iON veya Ventus S1 evo3 EV lastik alımına 3.000 TL şarj kuponu. Kupon yalnızca Voltrun'a ait istasyonlarda geçerli (roaming hariç), son kullanma 31.12.2026. Yalnızca son kullanıcılar; stoklarla sınırlı; nakde çevrilemez, başka promosyonla birleşmez.",
           "eklendi": "2026-12-01"
+        },
+        {
+          "big": "AC'de %15 indirim",
+          "kisa": "Evim + İşyerim",
+          "herkese": false,
+          "det": "Seçtiğin 2 istasyonda AC %15 (10,90 → 9,27 TL/kWh), DC %5",
+          "son": "Süreli değil",
+          "join": "Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim'den Evim ve İşyerim istasyonlarını seç",
+          "link": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
+          "bas": "",
+          "bit": "",
+          "kosul": "Yalnızca Voltrun üyeleri; kullanıcı iki istasyon seçer, seçilen istasyonlar 3 ay değiştirilemez; indirim yalnızca seçilen istasyonlarda (AC %15, DC %5); başka kampanyalarla birleşmez. Resmi sayfada bitiş tarihi yok.",
+          "eklendi": "2026-12-02"
         }
       ],
       "banks": [
@@ -854,6 +902,19 @@
           "kosul": "Doğum günü ayında yapılan bir şarj işleminde %20 indirim; her kullanıcı ayda yalnızca bir kez. Doğum tarihi Otopriz sisteminde kayıtlı olmalı. Başka kampanya ve indirimlerle birleşmez.",
           "eklendi": "2026-11-12",
           "herkese": false
+        },
+        {
+          "big": "Obilet indirim kodu",
+          "kisa": "500 TL+ şarja",
+          "herkese": false,
+          "det": "Tek seferde 500 TL+ şarja ertesi gün SMS ile Obilet kodu · uçakta 100 TL, otelde 4.500 TL'ye, araç kiralamada 600 TL'ye varan",
+          "son": "31 Aralık",
+          "join": "Otopriz uygulamasındaki kampanya duyurusundan 'Kampanyaya Katıl', ardından tek seferde 500 TL+ şarj ve aynı gün ödeme",
+          "link": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
+          "bas": "2026-09-18",
+          "bit": "2026-12-31",
+          "kosul": "18 Eylül–31 Aralık 2026; tek seferde 500 TL ve üzeri şarj, ödeme aynı gün; kod ertesi gün SMS ile gelir, 31.12.2026'ya kadar Obilet mobil uygulamasında seçili uçak (alt limitsiz 100 TL), otel (1.500 TL'den itibaren 300–4.500 TL) ve araç kiralama (1.000 TL'den itibaren 250–600 TL) işlemlerinde; tek kullanımlık, başka kampanyayla birleşmez; iptal/iade işlemler hariç.",
+          "eklendi": "2026-12-02"
         }
       ],
       "banks": [
