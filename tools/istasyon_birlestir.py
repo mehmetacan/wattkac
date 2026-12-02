@@ -469,6 +469,8 @@ def main():
         b = r.get("b") or ""
         if b:
             cnt[b.lower()] = cnt.get(b.lower(), 0) + 1
+    cevre_ekle(recs)
+    eid_ekle(recs)
     data = {"guncelleme": datetime.date.today().isoformat(),
             "kaynak": "EPDK Şarj İstasyonları kaydı, ağların resmi haritaları, © OpenStreetMap katkıda bulunanlar (ODbL), © Open Charge Map (CC BY 4.0)",
             "sayi": len(recs), "resmi_kaynaklar": kaynaklar, "secili_aglar": sorted(secili.keys()),
@@ -495,6 +497,60 @@ def main():
         print(f"site tarifesi {ag}: {len(adlar)} istasyon: " + "; ".join(adlar))
     ozet = ", ".join("%s %d%s" % (k, v["sayi"], " (yalnızca doğrulama)" if v.get("dogrula") else "") for k, v in kaynaklar.items())
     print(f"resmi ağ listeleri {len(resmi)} ({ozet}); EPDK {len(seen)} kayıt (özel {ozel} çıkarıldı), EPDK'dan gelen {sum(1 for r in recs if r.get('e'))}, eşleşen/eklenen OSM {stats.get('o')}, OCM {stats.get('c')}, Türkiye dışı {disari}, aynı adreste birleştirilen EPDK ünitesi {birlesen}, EPDK ile tamamlanan resmi ağ kaydı {tamam}, mükerrer sayılıp atılan OSM/OCM {mukerrer}, EPDK kaynağı {'açık servis (kesin koordinat)' if api else 'CSV + adres araması'}, toplam {len(recs)}, {len(txt)//1024} KB")
+
+
+# Çevredeki tesisler (data/osm/cevre.json, tools/cevre_cek.py): "y" bit maskesi. Bitler site/index.html → CEVRE ile aynı.
+CEVRE = pathlib.Path("data/osm/cevre.json")
+CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64}
+CEVRE_M = {"market": 250, "wc": 250, "restoran": 250, "kafe": 250, "akaryakit": 150, "avm": 400, "mescit": 300}
+
+
+def cevre_ekle(recs):
+    if not CEVRE.exists():
+        return
+    nok = json.loads(CEVRE.read_text(encoding="utf-8")).get("noktalar", {})
+    H = 0.005
+    izg = {}
+    for tur, l in nok.items():
+        if tur not in CEVRE_BIT:
+            continue
+        for a, o in l:
+            izg.setdefault((int(a // H), int(o // H)), []).append((a, o, tur))
+    say = {}
+    for r in recs:
+        r.pop("y", None)
+        a0, o0 = r["a"], r["o"]
+        k = math.cos(math.radians(a0))
+        y = 0
+        ci, cj = int(a0 // H), int(o0 // H)
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                for a, o, tur in izg.get((ci + di, cj + dj), ()):
+                    if not y & CEVRE_BIT[tur] and math.hypot(a - a0, (o - o0) * k) * 111_000 <= CEVRE_M[tur]:
+                        y |= CEVRE_BIT[tur]
+        if y:
+            r["y"] = y
+            for tur, b in CEVRE_BIT.items():
+                if y & b:
+                    say[tur] = say.get(tur, 0) + 1
+    print("çevre bilgisi (istasyon sayısı):", say)
+
+
+# EPDK anlık durum kimliği: son Şarj@TR konum kopyasından (data/epdk/sarjtr_konum.json). Günlük akışta epdk_durum_esle.py
+# taze listeyle yeniden eşleştirir; dosya elle yeniden üretildiğinde de kimlikler kaybolmasın diye burada da yazılır.
+def eid_ekle(recs):
+    import epdk_durum_esle as e
+    if not e.KOPYA.exists():
+        return
+    grid = e.izgara_olustur([tuple(x) for x in json.loads(e.KOPYA.read_text(encoding="utf-8"))])
+    n = 0
+    for r in recs:
+        eid = e.en_yakin(r["a"], r["o"], grid)
+        if eid:
+            r["eid"] = eid; n += 1
+        else:
+            r.pop("eid", None)
+    print(f"EPDK anlık durum kimliği (son kopyadan): {n}")
 
 
 if __name__ == "__main__":

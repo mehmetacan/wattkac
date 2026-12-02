@@ -656,6 +656,64 @@ async function durumIstek(ag, request, url, ctx, getir = fetch) {
   return json(o, 200, { "cache-control": "public, max-age=60" });
 }
 
+/* ---------- Yol üstü: iki nokta arasındaki karayolu ----------
+   Site "Yol üstü" listesinde gidilen yolun yakınındaki istasyonları sıralamak için yolun çizgisini ister (yol tarifi / şarj planı değildir).
+   Kaynak OSRM (OpenStreetMap verisiyle yol bulma, router.project-osrm.org). Ziyaretçinin IP'si dış hizmete gitmez (istek Worker'dan çıkar);
+   uçlar ~100 m'ye yuvarlanır, sonuç 7 gün önbellekte kalır (aynı yol yeniden sorulmaz). Yanıt: {ok, km, dk, p: [[enlem, boylam], ...]};
+   çizgi Douglas–Peucker ile ~40 m hassasiyete sadeleştirilir (istasyonun yola uzaklığı km düzeyinde ölçülür). */
+const ROTA_URL = "https://router.project-osrm.org/route/v1/driving/";
+const ROTA_SN = 7 * 86400, ROTA_SURE_MS = 9000, ROTA_TOL_M = 40;
+const NOKTA = /^(-?\d{1,2}(?:\.\d{1,7})?),(-?\d{1,3}(?:\.\d{1,7})?)$/;
+function rotaNokta(v) {
+  const m = NOKTA.exec(v || ""); if (!m) return null;
+  const a = +m[1], o = +m[2];
+  if (a < 35.5 || a > 42.5 || o < 25.5 || o > 45) return null;   // Türkiye
+  return [Math.round(a * 1000) / 1000, Math.round(o * 1000) / 1000];
+}
+// Douglas–Peucker (yinelemesiz); noktalar [enlem, boylam], uzaklık metre (yerel düzlem yaklaşımı)
+function sadele(p, tolM) {
+  if (p.length < 3) return p;
+  const k = Math.cos((p[0][0] * Math.PI) / 180), M = 111320;
+  const xy = p.map(([a, o]) => [o * k * M, a * M]);
+  const tut = new Uint8Array(p.length); tut[0] = tut[p.length - 1] = 1;
+  const yigin = [[0, p.length - 1]];
+  while (yigin.length) {
+    const [i, j] = yigin.pop();
+    const [x1, y1] = xy[i], [x2, y2] = xy[j], dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy;
+    let enU = -1, enI = -1;
+    for (let n = i + 1; n < j; n++) {
+      const [x, y] = xy[n];
+      let t = L ? ((x - x1) * dx + (y - y1) * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const ex = x1 + t * dx - x, ey = y1 + t * dy - y, u = ex * ex + ey * ey;
+      if (u > enU) { enU = u; enI = n; }
+    }
+    if (enI > 0 && enU > tolM * tolM) { tut[enI] = 1; yigin.push([i, enI], [enI, j]); }
+  }
+  return p.filter((_, n) => tut[n]);
+}
+async function rotaIstek(request, url, ctx, getir = fetch) {
+  if (request.method !== "GET") return json({ ok: false }, 405);
+  const a = rotaNokta(url.searchParams.get("a")), b = rotaNokta(url.searchParams.get("b"));
+  if (!a || !b) return json({ ok: false, hata: "nokta" }, 400);
+  const onb = typeof caches !== "undefined" && caches.default, anahtar = `https://wattkac.com/__rota/${a.join(",")}/${b.join(",")}`;
+  if (onb) { const v = await onb.match(anahtar); if (v) return v; }
+  const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
+  let j;
+  try {
+    const r = await getir(`${ROTA_URL}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=false&alternatives=false`,
+      { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu istasyonlar)", accept: "application/json" }, signal: ac.signal });
+    if (!r.ok) return json({ ok: false, hata: "yol hizmeti" }, 502);
+    j = await r.json();
+  } catch { return json({ ok: false, hata: "yol hizmeti" }, 502); } finally { clearTimeout(zam); }
+  const rt = j && j.code === "Ok" && j.routes && j.routes[0];
+  const ham = rt && rt.geometry && Array.isArray(rt.geometry.coordinates) ? rt.geometry.coordinates : null;
+  if (!ham || ham.length < 2) return json({ ok: false, hata: "yol yok" }, 404);
+  const p = sadele(ham.map(([o, e]) => [e, o]), ROTA_TOL_M).map(([e, o]) => [Math.round(e * 1e5) / 1e5, Math.round(o * 1e5) / 1e5]);
+  const yanit = json({ ok: true, km: Math.round(rt.distance / 100) / 10, dk: Math.round(rt.duration / 60), p }, 200, { "cache-control": `public, max-age=${ROTA_SN}` });
+  if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
+  return yanit;
+}
+
 export default {
   async scheduled(olayi, env, ctx) {
     if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}));
@@ -670,6 +728,9 @@ export default {
     }
     if (url.pathname === "/api/durum/epdk") {
       try { return await epdkIstek(request, url, env, ctx); } catch { return json({ ok: false }, 503); }
+    }
+    if (url.pathname === "/api/rota") {   // veritabanı gerektirmez
+      try { return await rotaIstek(request, url, ctx); } catch { return json({ ok: false }, 503); }
     }
     const durumAg = /^\/api\/durum\/([a-z]{1,20})$/.exec(url.pathname);
     if (durumAg && Object.prototype.hasOwnProperty.call(DURUM_AGLAR, durumAg[1])) {   // veritabanı gerektirmez

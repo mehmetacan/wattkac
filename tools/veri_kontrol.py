@@ -357,6 +357,13 @@ def konum_denetimi():
     if sayi and degisen > KONUM_DEGISEN * sayi:
         uyari(f"konum denetimi {degisen} istasyonun konumunu değiştirdi (%{100 * degisen / sayi:.1f}); "
               "data/epdk/konum_duzeltmeleri.json'a bakılmalı")
+    # Anlık durum çoğu istasyonda EPDK kimliğiyle ("eid") alınır; kimlikler topluca kaybolursa (ör. dosya elle yeniden üretilip
+    # eşleştirme atlanırsa, 2 Aralık 2026) haritadaki anlık durum görünmez olur.
+    ist = json.loads(ip.read_text(encoding="utf-8")).get("istasyonlar", [])
+    eid = sum(1 for r in ist if r.get("eid"))
+    if ist and eid < 0.5 * len(ist):
+        hata(f"istasyonlar.json: yalnızca {eid}/{len(ist)} istasyonda EPDK anlık durum kimliği (eid) var; "
+             "python3 tools/epdk_durum_esle.py çalıştırılmalı")
 
 
 def elle_kopyalar(bugun):

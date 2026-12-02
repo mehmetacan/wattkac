@@ -59,6 +59,9 @@ jobs:
       - name: Seçili istasyon kampanya listelerini oku (Otopriz %30 vb.)
         run: python3 -u tools/secili_istasyonlar.py
         continue-on-error: true
+      - name: İstasyonların çevresindeki tesisleri çek (OSM; haftada bir, elle çalıştırınca her zaman)
+        run: python3 -u tools/cevre_cek.py ${{ github.event_name == 'workflow_dispatch' && '--zorla' || '' }}
+        continue-on-error: true
       - name: Birleştir
         if: always()
         run: python3 tools/istasyon_birlestir.py site/istasyonlar.json
