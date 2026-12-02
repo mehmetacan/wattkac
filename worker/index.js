@@ -736,19 +736,22 @@ async function sapmaIstek(request, ctx, getir = fetch) {
   const n = l.length, nok = [...A, ...S, ...B];
   const yol = nok.map(p => `${p[1]},${p[0]}`).join(";");
   const yon = nok.map(p => p.length > 2 ? `${p[2]},45` : "").join(";");
-  const yar = nok.map(p => p.length > 2 ? "60" : "unlimited").join(";");
   const sira = (b, k) => Array.from({ length: k }, (_, i) => b + i).join(";");
-  const url = `${SAPMA_URL}${yol}?sources=${sira(0, 2 * n)}&destinations=${sira(n, 2 * n)}&annotations=distance,duration&bearings=${yon}&radiuses=${yar}`;
-  const onb = typeof caches !== "undefined" && caches.default, anahtar = "https://wattkac.com/__sapma/" + (await ozetle(url));
+  // Yol noktaları önce 100 m içinde ve yol yönünde aranır; biri oturmazsa (OSRM NoSegment) tüm grup düşmesin diye yarıçapsız yeniden denenir
+  const url = yr => `${SAPMA_URL}${yol}?sources=${sira(0, 2 * n)}&destinations=${sira(n, 2 * n)}&annotations=distance,duration&bearings=${yon}`
+    + (yr ? "&radiuses=" + nok.map(p => p.length > 2 ? "100" : "unlimited").join(";") : "");
+  const onb = typeof caches !== "undefined" && caches.default, anahtar = "https://wattkac.com/__sapma/" + (await ozetle(url(true)));
   if (onb) { const v = await onb.match(anahtar); if (v) return v; }
-  const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
-  let j;
-  try {
-    const r = await getir(url, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu sapma)", accept: "application/json" }, signal: ac.signal });
-    if (!r.ok) return json({ ok: false, hata: "yol hizmeti" }, 502);
-    j = await r.json();
-  } catch { return json({ ok: false, hata: "yol hizmeti" }, 502); } finally { clearTimeout(zam); }
-  if (!j || j.code !== "Ok" || !Array.isArray(j.distances) || !Array.isArray(j.durations)) return json({ ok: false, hata: "yol hizmeti" }, 502);
+  const cek = async u => {
+    const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
+    try {
+      const r = await getir(u, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu sapma)", accept: "application/json" }, signal: ac.signal });
+      const v = await r.json().catch(() => null);
+      return v && v.code === "Ok" ? v : null;
+    } catch { return null; } finally { clearTimeout(zam); }
+  };
+  const j = (await cek(url(true))) || (await cek(url(false)));
+  if (!j || !Array.isArray(j.distances) || !Array.isArray(j.durations)) return json({ ok: false, hata: "yol hizmeti" }, 502);
   // satırlar: A0..An-1, S0..Sn-1; sütunlar: S0..Sn-1, B0..Bn-1
   const D = j.distances, T = j.durations, sonuc = [];
   for (let i = 0; i < n; i++) {
