@@ -260,6 +260,13 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .guide+h3{margin-top:22px}
 .guide[hidden]+h3{margin-top:0}
 .locbtn{right:10px;bottom:calc(var(--sheet-h) + 14px)}
+/* Yol üstü: konum düğmesinin yanında her zaman görünen hap düğme (yolda uğranacak istasyon simgesi) */
+.yubtn{right:66px;bottom:calc(var(--sheet-h) + 14px);height:46px;max-width:calc(100% - 140px);display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px;border:0;border-radius:23px;
+  background:var(--glass);color:var(--on-glass);font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--glass-line),var(--sh-ctl)}
+.yubtn svg{width:24px;height:24px;flex:none}.yubtn span{overflow:hidden;text-overflow:ellipsis}
+.yubtn[aria-pressed=true]{background:var(--pri);color:var(--on-pri);box-shadow:0 2px 10px var(--pri-sh)}
+.mapmsg:not([hidden])~.yubtn{display:none}
 .locbtn.busy svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .mapmsg{left:12px;right:68px;bottom:calc(var(--sheet-h) + 14px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-align:center;box-shadow:var(--sh-2)}
@@ -312,7 +319,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .sh-b{flex:1;overflow-y:auto;padding:4px 12px 14px;-webkit-overflow-scrolling:touch}
 .mapview[data-s=peek] .sh-b{display:none}
 .mapview.dragging .sh-b{display:block}
-.mapview:not(.dragging) .sheet,.mapview:not(.dragging) .locbtn,.mapview:not(.dragging) .mapmsg{transition:height .22s ease,bottom .22s ease}
+.mapview:not(.dragging) .sheet,.mapview:not(.dragging) .locbtn,.mapview:not(.dragging) .yubtn,.mapview:not(.dragging) .mapmsg{transition:height .22s ease,bottom .22s ease}
 /* İşaretçiler: marka renginde yuvarlak rozet; kampanyalı istasyonda yanıp sönen yeşil halka; aynı noktadakiler tek rozette sayıyla */
 .mkw{position:absolute;left:0;top:0}
 .mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--bg-b,#475569);color:var(--fg-b,#fff);border:2px solid var(--map-halo);
@@ -466,6 +473,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
   .sheet.det .dhead{padding-top:12px}
   .mtop{left:414px}
   .locbtn{bottom:14px}
+  .yubtn{bottom:14px}
   .mapmsg{left:414px;right:68px;bottom:14px}
   :root{--nav:0px}
   .nav{left:auto;right:58px;top:var(--sat);bottom:auto;height:calc(var(--top) - var(--sat));width:auto;border:0;background:none;padding:0;gap:4px;z-index:1201}
@@ -543,7 +551,7 @@ a{color:var(--pri)}
 .install{border-radius:var(--r-lg)}.install .ok{background:var(--pri);color:var(--on-pri);font-family:var(--font)}
 .ob-d i.on{background:var(--pri)}
 /* telefonda konum düğmesi solda: sağdaki hızlı filtre sütunuyla çakışmaz; pencere tam açıkken hızlı filtreler gizlenir */
-@media(max-width:899px){.locbtn{left:10px;right:auto}.mapmsg{left:68px;right:12px}.mapview[data-s=full] .qf{display:none}}
+@media(max-width:899px){.locbtn{left:10px;right:auto}.yubtn{left:66px;right:auto}.mapmsg{left:68px;right:12px}.mapview[data-s=full] .qf{display:none}}
 @media(min-width:900px){.sheet{border-radius:var(--r-lg)}.fsheet{border-radius:var(--r-xl)}}
 /* Leaflet denetimleri temaya uyar (döşemelere dokunulmaz): atıf ve yakınlaştırma da harita denetimleriyle aynı cam */
 .leaflet-container .leaflet-control-attribution{background:var(--glass);color:var(--txt2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:8px 0 0 0;padding:1px 7px;font-size:11px}
@@ -646,12 +654,28 @@ a{color:var(--pri)}
 #mq::placeholder{font-size:15px}
 .mfs .mbq:focus{outline:2px solid var(--pri);outline-offset:-1px;border-color:transparent}
 /* Yol üstü penceresi: yer önerileri arama sonuçlarıyla aynı satır biçiminde */
+.fyi{display:inline-grid;place-items:center}.fyi svg{width:20px;height:20px}
+.ys .ysr{position:relative;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--card);margin:0 0 10px}
+.ys .ysr:focus-within{border-color:var(--pri)}
+.ys .ysr::before{content:"";position:absolute;left:21px;top:31px;bottom:31px;border-left:2px dotted var(--mut);opacity:.6}
+.ys .ysn{display:flex;align-items:center;gap:12px;padding:0 6px 0 12px;min-height:48px}
+.ys .ysn+.ysn{border-top:1px solid var(--line)}
+.ys .ysn>span{color:var(--mut);font-size:15px}
+.ys .ysd{flex:none;width:20px;height:20px;display:grid;place-items:center}
+.ys .ysd.a::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px var(--pri-sh)}
+.ys .ysd.b svg{width:21px;height:21px;color:#EA580C}
+.ys .ysn input{flex:1;min-width:0;height:46px;border:0;background:none;font:inherit;font-size:16px;color:var(--txt);outline:none}
+.ys .ysk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+.ys .ysk::-webkit-scrollbar{display:none}
+.ys .ysk .chip{flex:none}
+.ys .ysh2{margin:4px 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
 .ys .ysa{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.45}
 .ys .ysl{margin:0 -16px 8px}
 .ys .ysl .mqi:first-child{border-top:0}
+.ys .ysl .ysa,.ys .ysl .ysh2{padding:0 16px}
 .ys .ysm{margin:12px 0 0;font-size:13px;color:var(--mut);line-height:1.45}
 .ys .ysm.bad{color:var(--bad,#B91C1C)}
-/* İstasyon çevresi (market, WC…): listede küçük emojiler, detayda adlarıyla */
+/* İstasyon çevresi (market, restoran…): listede küçük emojiler, detayda adlarıyla */
 .stn .r3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mut);font-weight:600}
 .cvr{display:inline-flex;gap:3px;font-size:15px;line-height:1;letter-spacing:1px;align-items:center}
 .zlg{display:inline-block;width:16px;height:16px;background:center/contain no-repeat;vertical-align:-3px;flex:none}.zlg.sbk{background-image:url(icons/zincir-starbucks.png);border-radius:4px}.zlg.kyb{background-image:url(icons/zincir-kofteciyusuf.png);border-radius:50%}
@@ -723,6 +747,7 @@ a{color:var(--pri)}
   <symbol id="c-filtre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z"/></symbol>
   <symbol id="c-saat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="c-harita" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="s-yol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 22 6.5 3"/><path d="M14 22 10 3"/><path d="M7.8 21.5v-2.4M8 15.6v-2.2M8.2 10.2V8.4M8.3 5.6v-1" stroke-width="1.7"/><path d="M19 14.6s-3.8-3.3-3.8-6.4a3.8 3.8 0 0 1 7.6 0c0 3.1-3.8 6.4-3.8 6.4z"/><path d="m19.6 6.2-1.4 2.1H20l-1.4 2.1" stroke-width="1.4"/><path d="M14.2 18.6c2.4-.1 4-1 4.8-2.4" stroke-width="1.6" stroke-dasharray="1 2.4"/></symbol>
   <symbol id="c-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="c-etiket"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></symbol>
   <symbol id="c-kisi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
@@ -802,6 +827,7 @@ a{color:var(--pri)}
     <div class="ov qf" id="qf" role="group" aria-label="Hızlı filtreler"></div>
     <button class="mbtn ov locbtn" id="loc" aria-label="Konumuma git" title="Konumuma git"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-konum"/></svg></button>
     <div class="ov mapmsg" id="mapmsg" hidden></div>
+    <button class="ov yubtn" id="yub" data-yolac="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-yol"/></svg><span>Yol üstü</span></button>
     <div class="install" id="install" role="dialog" aria-label="Uygulamayı yükle" hidden>
       <img src="icons/icon-192.png" alt="">
       <p id="install-t"><b>WattKaç'ı ana ekrana ekle</b>Uygulama gibi tek dokunuşla açılır, hızlı yüklenir.</p>
@@ -906,7 +932,7 @@ a{color:var(--pri)}
       <li><span class="gi"><span class="pinb gpin " style="--bg-b:#E11D2E;--fg-b:#fff"><span class="lb">ZES</span><i class="pc bk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></i></span></span><span><b>Banka kartı kampanyası</b>Sarı kart rozeti: bu ağda geçerli kart kampanyası var.</span></li>
       <li><span class="gi"><span class="pinb gpin " style="--bg-b:#E11D2E;--fg-b:#fff"><span class="lb">ZES</span><i class="pc uy"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-uyg"/></svg></i></span></span><span><b>Uygulama kampanyası</b>Mor telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) indirim var.</span></li>
       <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></span></span><span><b>İndirimli fiyat</b>Üstü çizili liste fiyatı, yanında indirimli fiyat. Bilgi simgesine dokun: indirimin koşulu.</span></li>
-      <li><span class="gi"><span class="gline" aria-hidden="true">🧭</span></span><span><b>Yol üstü</b>Listenin üstündeki “Yol üstü” düğmesi: gideceğin il ya da ilçeyi seç, yolun yakınındaki istasyonlar yol sırasıyla listelensin. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🚻 WC, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.</span></li>
+      <li><span class="gi"><span class="gline" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#s-yol"/></svg></span></span><span><b>Yol üstü</b>Haritadaki “Yol üstü” düğmesi: gideceğin il ya da ilçeyi seç, yolun yakınındaki istasyonlar yol sırasıyla listelensin. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.</span></li>
       <li><span class="gi"><span class="gnum">12</span></span><span><b>Birden çok istasyon</b>Dokun, harita yakınlaşsın.</span></li>
       <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ac"/></svg></span></span><span><b>AC şarj</b>Normal hızda şarj (Type 2 fişi). Dokun, yalnızca AC istasyonlar kalsın.</span></li>
       <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-dc"/></svg></span></span><span><b>DC hızlı şarj</b>Hızlı şarj, 120 kW altı (CCS fişi). Dokun, yalnızca bunlar kalsın.</span></li>
@@ -966,11 +992,13 @@ a{color:var(--pri)}
 <div class="fsheet mfs ys" id="ys" role="dialog" aria-modal="true" aria-labelledby="ys-t" hidden>
   <div class="fs-h"><span id="ys-t">Yol üstü istasyonlar</span><button id="ys-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
   <div class="fs-b" id="ys-b">
-    <p class="ysa">Nereye gidiyorsun? Gideceğin yolun üzerindeki istasyonları yol sırasıyla listeleriz.</p>
-    <div class="mbqw"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ara"/></svg><input class="mbq" id="ys-q" type="search" placeholder="İl ya da ilçe yaz (ör. Ankara)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Gideceğin il ya da ilçe" aria-controls="ys-l"></div>
+    <div class="ysr" role="group" aria-label="Güzergâh">
+      <div class="ysn"><i class="ysd a" aria-hidden="true"></i><span id="ys-bas">Konumun</span></div>
+      <div class="ysn"><i class="ysd b" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-pin"/></svg></i><input id="ys-q" type="search" placeholder="Nereye gidiyorsun? (il ya da ilçe)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Gideceğin il ya da ilçe" aria-controls="ys-l"></div>
+    </div>
     <div id="ys-l" class="ysl"></div>
-    <div class="fsh"><h3 id="ys-kh">Sapma en fazla</h3><button class="ibtn" data-tip="İstasyona uğrayıp aynı güzergâha geri dönmenin yolu ne kadar uzattığı: istasyona gidiş, gerekirse dönüş noktasına gidip karşı şeride geçiş ve güzergâha yeniden katılış dahil. Bölünmüş yolda karşı şeritteki istasyon bu yüzden yakın görünse de uzun sapma çıkar." aria-expanded="false" aria-controls="tip" aria-label="Sapma hakkında bilgi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
-    <div class="segc" role="group" aria-labelledby="ys-kh" id="ys-k"></div>
+    <div class="fsh"><h3 id="ys-kh">Yoldan en fazla sapma</h3><button class="ibtn" data-tip="İstasyona uğrayıp aynı güzergâha geri dönmenin yolu ne kadar uzattığı: istasyona gidiş, gerekirse dönüş noktasına gidip karşı şeride geçiş ve güzergâha yeniden katılış dahil. Bölünmüş yolda karşı şeritteki istasyon bu yüzden yakın görünse de uzun sapma çıkar." aria-expanded="false" aria-controls="tip" aria-label="Sapma hakkında bilgi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
+    <div class="ysk" role="group" aria-labelledby="ys-kh" id="ys-k"></div>
     <p class="ysm" id="ys-m" role="status"></p>
   </div>
 </div>
@@ -2037,6 +2065,8 @@ function highlight() { renderMarkers(true); }
 function typeBadge(s) { return s.hasAc && s.hasDc ? "AC/DC" : s.hasDc ? "DC" : s.hasAc ? "AC" : ""; }
 function renderSheet() {
   closeTip();
+  const yb = $("yub");
+  if (yb) { yb.setAttribute("aria-pressed", !!M.yol); yb.lastElementChild.textContent = M.yol ? `${M.yol.ad} yolu` : "Yol üstü"; yb.setAttribute("aria-label", M.yol ? `Yol üstü: ${M.yol.ad} yolu. Yolu değiştir` : "Yol üstü istasyonlar"); }
   const h = $("sh-h"), b = $("sh-b"), s = M.sel && M.byId.get(M.sel);
   if (DUR.id && DUR.id !== M.sel) durumBirak();
   $("sheet").classList.remove("det"); $("sh-dh").hidden = true;
@@ -2062,7 +2092,7 @@ function renderSheet() {
   const kampOk = P.banka.length || P.uyg.length;
   const srt = [...(M.yol ? [["yol", "Yol sırası"]] : []), ["yakin", "En yakın"], ["ucuz", "En ucuz"], ...(kampOk ? [["kamp", P.banka.length ? "Kartımla en ucuz" : "Uygulamamla en ucuz"]] : []), ["guc", "En güçlü"], ["pahali", "En pahalı"]];
   if (M.sort === "kamp" && !kampOk) M.sort = "ucuz";
-  const sortbar = `<div class="sortbar" role="group" aria-label="Sırala"><button class="chip" data-yolac="1" aria-pressed="${!!M.yol}" aria-haspopup="dialog">🧭 ${M.yol ? "Yolu değiştir" : "Yol üstü"}</button>${srt.map(([v, l]) => `<button class="chip" data-ms="${v}" aria-pressed="${M.sort === v}">${l}</button>`).join("")}</div>`
+  const sortbar = `<div class="sortbar" role="group" aria-label="Sırala">${srt.map(([v, l]) => `<button class="chip" data-ms="${v}" aria-pressed="${M.sort === v}">${l}</button>`).join("")}</div>`
     // Yol üstünde çevre süzgeci listenin üstünde de (mola yeri arayan için); aynı durum filtre penceresindeki "Yakınında" bölümüyle ortak
     + (M.yol && M.yol.alt ? `<div class="cvchips yalt" role="group" aria-label="Güzergâh">${M.yol.alt.map((a, i) => `<button class="chip" data-yalt="${i}" aria-pressed="${M.yol.ai === i}">${esc(a.ad)} <small>${fmtAdet(Math.round(a.km))} km · ${sureAd(a.dk)}</small></button>`).join("")}</div>` : "")
     + (M.yol && CEVRE_VAR ? `<div class="cvchips" role="group" aria-label="Yakınında olsun">${CEVRE.map(([bit, em, ad]) => `<button class="chip" data-cv="${bit}" aria-pressed="${!!(M.f.cevre & bit)}">${em} ${ad.split(" ")[0]}</button>`).join("")}</div>` : "");
@@ -2319,7 +2349,7 @@ function renderDetail(s0) {
       <p>${/^bigstation/.test(s.id) ? "İstasyon bilgisi BIG Station sisteminden, üçüncü taraf bir hizmet aracılığıyla günde bir kez alınır." : /^cv\d/.test(s.id) ? "İstasyon bilgisi CV Charging'in resmi istasyon listesinden (cv-charging.com), günde bir kez alınır." : /^acropol\d/.test(s.id) ? "İstasyon bilgisi Acropol Şarj'ın kendi haritasından (acropolsarj.com), günde bir kez alınır. Konut sitelerindeki cihazlar gösterilmez." : /^5sarj\d/.test(s.id) ? `İstasyon bilgisi 5 Şarj'ın kendi haritasından (5sarj.com) alınır; elle güncellenen kopya${kopyaTarih("5sarj")}. Soket gücü EPDK kaydından tamamlanır.` : /^epsis/.test(s.id) && s.official ? "İstasyon bilgisi EPSIS'in kendi haritasından (epsis.net); istasyon listesi günde bir kez güncellenir. Konut sitelerindeki cihazlar gösterilmez." : /^otopriz/.test(s.id) && s.official ? "İstasyon ve anlık durum bilgisi Otopriz'in kendi haritasından (electroop). Konut sitelerindeki cihazlar gösterilmez." : s.official ? `İstasyon bilgisi ağın kendi resmi haritasından${agSite(s)}, günde bir kez güncellenir.` : s.epdk ? `${s.rk ? `Soket bilgisi EPDK'nın resmi şarj istasyonu kaydından, günde bir kez güncellenir; konum ağın kendi haritasından${agSite(s)}.` : "Konum ve soket bilgisi EPDK'nın resmi şarj istasyonu kaydından, günde bir kez güncellenir."}${s.rl ? ` İstasyon ağın kendi listesinde${s.rk ? "" : agSite(s)} de yer alıyor.` : ""}` : `Konum ve teknik bilgiler EPDK kaydı, OpenStreetMap ve Open Charge Map'ten gelir; eksik ya da eski olabilir.${s.tesis ? ` Konum: ${esc(s.tesis)} (OpenStreetMap).` : ""}`}</p>
       ${uygs.length > 1 ? `<p>Şarj başlatılabilen uygulamalar ağların ve uygulamaların resmi duyurularından. Ortak kullanımda fiyatı istasyonun işletmecisi belirler; her uygulamada istasyonun kendi fiyatı gösterilir.</p>` : ""}
       ${durumAg(s) ? `<p>${durumAg(s) === "epdk" ? "Anlık durum EPDK Şarj@TR verisinden alınır; birkaç dakika gecikebilir." : DURUM_AG[durumAg(s)].yol === "tarayici" ? "Anlık durum, tarayıcınızın doğrudan ağın altyapı sağlayıcısından (electroop) aldığı veridir; 1 dakikaya kadar gecikebilir." : DURUM_AG[durumAg(s)].kaynak ? `${DURUM_AG[durumAg(s)].kaynak}; 1 dakikaya kadar gecikebilir.` : "Anlık durum 1 dakikaya kadar gecikebilir."}</p>` : ""}
-      ${s.y ? `<p>Yakındaki yerler OpenStreetMap'ten (istasyona yaklaşık 250 m; AVM 400 m) ve akaryakıt istasyonundaysa şirketin resmi istasyon listesinden (Petrol Ofisi / BP, Aytemiz); Starbucks ve Köfteci Yusuf zincirin resmi şube listesinden; öteki restoran / kafe zincirleri OpenStreetMap'teki adından. Adı dinlenme tesisi olan istasyonda market, restoran ve WC varsayılır. Eksik ya da eski olabilir, açık olduklarını garanti etmez.</p>` : ""}
+      ${s.y ? `<p>Yakındaki yerler OpenStreetMap'ten (istasyona yaklaşık 250 m; AVM 400 m) ve akaryakıt istasyonundaysa şirketin resmi istasyon listesinden (Petrol Ofisi / BP, Aytemiz); Starbucks ve Köfteci Yusuf zincirin resmi şube listesinden; öteki restoran / kafe zincirleri OpenStreetMap'teki adından. Adı dinlenme tesisi olan istasyonda market ve restoran varsayılır. Eksik ya da eski olabilir, açık olduklarını garanti etmez.</p>` : ""}
       ${s.net ? `<p>İndirimli fiyat yalnızca kampanyanın geçerli olduğu kesin bilinen istasyonlarda yazılır. Ağın kampanyaları birbiriyle birleşmez. Kart indirimi ağ indiriminin üzerine hesaplanır; kart kampanyası "başka indirimle birleşmez" diyorsa liste fiyatına.</p>` : ""}
       ${here.some(c => c.tip === "uygulama") ? `<p>Uygulama indirimi yalnızca şarj o uygulamadan başlatılınca geçerlidir; ağın kendi indirimiyle birleştiği bilinmediği için liste fiyatına uygulanır. Belli günlerde geçerli kampanya haritada yalnızca o gün hesaplanır.</p>` : ""}</details>`;
   $("sh-b").scrollTop = 0;
@@ -2550,7 +2580,7 @@ function renderFchips() {
     + `<button class="fx" data-fx="uyg" aria-label="Uygulama filtresini kaldır" title="Kaldır">${IC.x}</button></div>`);
   if (M.f.q) out.push(`<div class="fchip"><button class="fl" data-fq="1" aria-label="Arama: ${esc(M.f.q)}, ${M.filtered.length} istasyon. Aramayı düzenle">${svgUse("s-ara")}<span class="ft"><b>“${esc(M.f.q)}”</b> · ${fmtAdet(M.filtered.length)} istasyon</span></button>`
     + `<button class="fx" data-fx="q" aria-label="Aramayı kaldır" title="Kaldır">${IC.x}</button></div>`);
-  if (M.yol) out.unshift(`<div class="fchip"><button class="fl" data-yolac="1" aria-label="Yol üstü: ${esc(M.yol.ad)}, ${M.filtered.length} istasyon. Yolu değiştir"><span aria-hidden="true">🧭</span><span class="ft"><b>${esc(M.yol.ad)}</b> yolu · ${fmtAdet(M.filtered.length)} istasyon<span>${M.yol.duz ? "Düz hat (yol bilgisi alınamadı)" : `${M.yol.alt ? esc(M.yol.alt[M.yol.ai].ad) + " · " : ""}${fmtAdet(Math.round(M.yol.km))} km`} · sapma en fazla ${korAd(M.yol.kor)}</span></span></button>`
+  if (M.yol) out.unshift(`<div class="fchip"><button class="fl" data-yolac="1" aria-label="Yol üstü: ${esc(M.yol.ad)}, ${M.filtered.length} istasyon. Yolu değiştir"><span aria-hidden="true" class="fyi">${svgUse("s-yol")}</span><span class="ft"><b>${esc(M.yol.ad)}</b> yolu · ${fmtAdet(M.filtered.length)} istasyon<span>${M.yol.duz ? "Düz hat (yol bilgisi alınamadı)" : `${M.yol.alt ? esc(M.yol.alt[M.yol.ai].ad) + " · " : ""}${fmtAdet(Math.round(M.yol.km))} km`} · sapma en fazla ${korAd(M.yol.kor)}</span></span></button>`
     + `<button class="fx" data-fx="yol" aria-label="Yol üstü filtresini kaldır" title="Kaldır">${IC.x}</button></div>`);
   $("fchips").innerHTML = out.join("");
   $("msearch").classList.toggle("on", !!M.f.q);
@@ -2579,17 +2609,28 @@ M.yolKor = YOL_KOR.includes(+lsGet("wk.sapma")) ? +lsGet("wk.sapma") : 500;
 function yuAc() {
   closeSheets(); yerYukle();
   $("ys-q").value = ""; $("ys-m").textContent = ""; $("ys-m").className = "ysm"; yolOner(); yolKorCiz();
+  $("ys-bas").textContent = M.me ? "Konumun" : "Haritanın ortası";
+  if (YER.p && !YER.l) YER.p.then(() => { if (!$("ys").hidden && !$("ys-q").value.trim()) yolOner(); }).catch(() => {});
   $("ys").hidden = false; $("bd").hidden = false;
   setTimeout(() => $("ys-q").focus(), 30);
 }
+const yolSon = () => { try { const l = JSON.parse(localStorage.getItem("wk.yolson") || "[]"); return Array.isArray(l) ? l.filter(x => x && typeof x.ad === "string") : []; } catch { return []; } };
 const korAd = m => m < 1000 ? `${m} m` : `${m / 1000} km`;
 function yolKorCiz() {
-  $("ys-k").innerHTML = YOL_KOR.map(m => `<button data-ykor="${m}" aria-pressed="${M.yolKor === m}">${korAd(m)}</button>`).join("");
+  $("ys-k").innerHTML = YOL_KOR.map(m => `<button class="chip" data-ykor="${m}" aria-pressed="${M.yolKor === m}">${korAd(m)}</button>`).join("");
 }
 function yolOner() {
   const q = $("ys-q").value.trim(), w = qWords(q), el = $("ys-l");
   const bas = M.me ? "konumundan" : "haritanın ortasından";
-  if (!w.length) { YU.son = []; el.innerHTML = M.yol ? `<p class="ysa">Şu an: <b>${esc(M.yol.ad)}</b> yolu. Başka bir yer yazarak değiştirebilirsin.</p>` : ""; return; }
+  if (!w.length) {
+    // Son gidilenler (bu cihazda); yoksa kısa açıklama
+    const son = YER.l ? yolSon().map(x => YER.l.find(z => z.ad === x.ad && (z.il || "") === (x.il || ""))).filter(Boolean) : [];
+    YU.son = son;
+    el.innerHTML = (M.yol ? `<p class="ysa">Şu an: <b>${esc(M.yol.ad)}</b> yolu. Başka bir yer seçerek değiştirebilirsin.</p>` : "")
+      + (son.length ? `<p class="ysh2">Son gidilenler</p>` + son.map((y, i) => `<button class="mqi yer" data-ysy="${i}"><span class="yi" aria-hidden="true">${svgUse("s-yol")}</span><span class="mt"><span class="t1">${esc(y.ad)}${y.il ? `<span class="t2" style="display:inline">, ${esc(y.il)}</span>` : ""}</span><span class="t2">${y.il ? "İlçe" : "İl"} · ${bas} yol</span></span></button>`).join("")
+        : M.yol ? "" : `<p class="ysa">Gideceğin yolun üzerindeki istasyonları yol sırasıyla listeleriz; her istasyonda, uğrayıp yola dönmenin yolu ne kadar uzattığını da gösteririz.</p>`);
+    return;
+  }
   if (!YER.l) { el.innerHTML = `<p class="ysa">Yerler yükleniyor…</p>`; return; }
   const l = YU.son = yerBul(w);
   el.innerHTML = l.length ? l.map((y, i) => `<button class="mqi yer" data-ysy="${i}"><span class="yi" aria-hidden="true">${svgUse("c-pin")}</span><span class="mt"><span class="t1">${isaretle(y.ad, w)}${y.il ? `<span class="t2" style="display:inline">, ${esc(y.il)}</span>` : ""}</span><span class="t2">${y.il ? "İlçe" : "İl"} · ${bas} yol</span></span></button>`).join("")
@@ -2623,6 +2664,7 @@ async function yolKur(y) {
   if (yol.alt) { yolAltAd(yol.alt); yol.ai = 0; }
   yolHazirla(yol);
   M.yol = yol; M.sort = "yol"; M.sel = null; M.group = null; M.shown = PAGE;
+  try { localStorage.setItem("wk.yolson", JSON.stringify([{ ad: y.ad, il: y.il || "" }, ...yolSon().filter(x => !(x.ad === y.ad && (x.il || "") === (y.il || "")))].slice(0, 4))); } catch {}
   sapmaTumu();
   closeSheets();
   yolCiz();
@@ -2756,7 +2798,7 @@ function yolKaldir(yenile = true) {
 /* ---------- İstasyon çevresi ----------
    istasyonlar.json → "y": yakındaki tesislerin bit maskesi (tools/cevre_cek.py + istasyon_birlestir.py, OpenStreetMap). Bitler orada da aynı. */
 // Starbucks: zincirin resmi mağaza listesinden (tools/zincir_cek.py); Starbucks ve Köfteci Yusuf simgesi zincirin logosu (site/icons/zincir-*.png)
-const CEVRE = [[1, "🛒", "Market"], [2, "🚻", "WC"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [128, `<span class="zlg sbk" aria-hidden="true"></span>`, "Starbucks"], [256, `<span class="zlg kyb" aria-hidden="true"></span>`, "Köfteci Yusuf"],
+const CEVRE = [[1, "🛒", "Market"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [128, `<span class="zlg sbk" aria-hidden="true"></span>`, "Starbucks"], [256, `<span class="zlg kyb" aria-hidden="true"></span>`, "Köfteci Yusuf"],
   [16, "⛽", "Akaryakıt istasyonu"], [32, "🛍️", "AVM"], [64, "🕌", "Mescit"]];
 // İstasyonun ~250 m yakınındaki restoran / kafe zincirleri ("z": [[kimlik, metre], ...]; tools/cevre_cek.py → ZINCIRLER)
 const ZINCIR = { starbucks: [`<span class="zlg sbk" aria-hidden="true"></span>`, "Starbucks"], kofteciyusuf: [`<span class="zlg kyb" aria-hidden="true"></span>`, "Köfteci Yusuf"], burgerking: ["🍔", "Burger King"], mcdonalds: ["🍔", "McDonald's"],
@@ -2765,7 +2807,9 @@ const ZINCIR = { starbucks: [`<span class="zlg sbk" aria-hidden="true"></span>`,
   dominos: ["🍕", "Domino's"], pizzahut: ["🍕", "Pizza Hut"], littlecaesars: ["🍕", "Little Caesars"], subway: ["🥪", "Subway"], arbys: ["🥪", "Arby's"],
   sbarro: ["🍕", "Sbarro"], komagene: ["🌯", "Komagene"], baydoner: ["🌯", "BayDöner"], ustadonerci: ["🌯", "Usta Dönerci"], hdiskender: ["🍽️", "HD İskender"],
   dunkin: ["🍩", "Dunkin'"], coffy: ["☕", "Coffy"], bereketdoner: ["🌯", "Bereket Döner"], tchibo: ["☕", "Tchibo"], midpoint: ["🍽️", "Midpoint"] };
-const zincirListe = z0 => { const z = z0.filter(([k]) => ZINCIR[k]); return z.length ? `<details class="zl"><summary>Yakındaki restoran ve kafeler (${z.length})</summary><ul>${z.map(([k, m]) => { const x = ZINCIR[k]; return `<li><span>${x[0]} ${esc(x[1])}</span><small>~${m < 1000 ? m + " m" : fmtKm(m)}</small></li>`; }).join("")}</ul></details>` : ""; };
+// Starbucks ve Köfteci Yusuf "Yakında" satırında logosuyla yazıldığı için listede tekrar edilmez
+const ZINCIR_UST = new Set(["starbucks", "kofteciyusuf"]);
+const zincirListe = z0 => { const z = z0.filter(([k]) => ZINCIR[k] && !ZINCIR_UST.has(k)); return z.length ? `<details class="zl"><summary>Yakındaki restoran ve kafeler (${z.length})</summary><ul>${z.map(([k, m]) => { const x = ZINCIR[k]; return `<li><span>${x[0]} ${esc(x[1])}</span><small>~${m < 1000 ? m + " m" : fmtKm(m)}</small></li>`; }).join("")}</ul></details>` : ""; };
 let CEVRE_VAR = false;   // veride hiç çevre bilgisi yoksa süzgeç gösterilmez
 const cevreSay = y => CEVRE.reduce((n, [bit]) => n + (y & bit ? 1 : 0), 0);
 const cevreEmoji = y => y ? `<span class="cvr" role="img" aria-label="Yakında: ${CEVRE.filter(([bit]) => y & bit).map(x => x[2]).join(", ")}" title="Yakında: ${CEVRE.filter(([bit]) => y & bit).map(x => x[2]).join(", ")}">${CEVRE.filter(([bit]) => y & bit).map(x => x[1]).join("")}</span>` : "";
