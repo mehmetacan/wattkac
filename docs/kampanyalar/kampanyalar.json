@@ -5,7 +5,6 @@
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
-    "QNB (Kredi kartları · Miles&Smiles QNB)",
     "DenizBank (Bireysel kredi kartları)",
     "Kuveyt Türk (Bireysel kredi kartları)",
     "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
@@ -282,6 +281,33 @@
           "bas": "2026-12-01",
           "bit": "2026-12-31",
           "kosul": "1–31 Aralık 2026 (01.12 00:01–31.12 23:59); yalnızca ON Dijital müşterileri; ilk harcamadan önce ON Dijital'den 'Hemen Katıl' ile kayıt; fiziki ya da sanal ON Kredi Kartı ile elektrikli araç şarj sektöründeki harcamaların %20'si, müşteri başına en fazla 500 TL iade; şarj firmalarının cüzdan/bakiye yüklemeleri hariç; iade 5 iş gününde karta yansır.",
+          "eklendi": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "qnb",
+      "name": "QNB",
+      "sub": "Kredi kartları · Miles&Smiles QNB",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "1.250 Mil'e kadar",
+        "sub": "Miles&Smiles QNB · her 750 TL+ şarja 125 Mil",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "125 mil",
+          "det": "Miles&Smiles QNB ile her 750 TL+ şarjda · toplam 1.250 mil",
+          "st": [
+            "Tüm şarj istasyonları"
+          ],
+          "son": "31 Aralık",
+          "join": "Harcamadan önce MSSARJ yazıp 2273'e SMS, QNB Mobil → Kampanyalar ya da Çağrı Merkezi",
+          "link": "https://milesandsmilesqnb.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-1250ye-varan-mil-2104",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; Miles&Smiles QNB Kredi Kartı ile yurt içi elektrikli araç şarj istasyonlarında tek seferde her 750 TL ve üzeri harcamaya 125 Mil, müşteri başına en fazla 1.250 Mil; aynı gün aynı işyerindeki işlemlerden yalnızca ilki; ek kart harcamaları asıl kart sahibine sayılır; Miller ilk ekstreyle TK hesabına aktarılır.",
           "eklendi": "2026-12-03"
         }
       ]
