@@ -6,7 +6,6 @@
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
     "QNB (Kredi kartları · Miles&Smiles QNB)",
-    "ON Dijital (ON Kredi Kartı)",
     "DenizBank (Bireysel kredi kartları)",
     "Kuveyt Türk (Bireysel kredi kartları)",
     "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
@@ -257,6 +256,33 @@
           "bit": "2026-12-31",
           "kosul": "1–31 Aralık 2026; yalnızca VakıfBank Recycle Card; aylık en fazla 500 TL; diğer bireysel kredi kartları, ticari kartlar ve Bankomat Kartlar hariç; ekstre indirimi 6 Ocak 2027'de açık ve bireysel statülü karta yansır; 5.000 TL ve üzeri işlemler, mobil temassız ödeme, nakit çekim, yurt dışı, iade, iptal ve puan kullanımı hariç; müşteri bazında; ek ve sanal kart dahil; diğer kampanyalarla birleştirilemez.",
           "eklendi": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "on",
+      "name": "ON Dijital",
+      "sub": "ON Kredi Kartı",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "%20 iade",
+        "sub": "Tüm şarj istasyonlarında",
+        "son": "31 Aralık"
+      },
+      "offers": [
+        {
+          "big": "%20 iade",
+          "det": "Şarj harcamalarında · toplam 500 TL",
+          "st": [
+            "Tüm şarj istasyonları"
+          ],
+          "son": "31 Aralık",
+          "join": "ON Dijital'den Hemen Katıl (harcamadan önce)",
+          "link": "https://on.com.tr/on-kredi-karti-elektrikli-arac-sarj-kampanyasi",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026 (01.12 00:01–31.12 23:59); yalnızca ON Dijital müşterileri; ilk harcamadan önce ON Dijital'den 'Hemen Katıl' ile kayıt; fiziki ya da sanal ON Kredi Kartı ile elektrikli araç şarj sektöründeki harcamaların %20'si, müşteri başına en fazla 500 TL iade; şarj firmalarının cüzdan/bakiye yüklemeleri hariç; iade 5 iş gününde karta yansır.",
+          "eklendi": "2026-12-03"
         }
       ]
     }
