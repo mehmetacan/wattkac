@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-02",
+  "guncelleme": "2026-12-03",
   "son_kontrol": "2026-12-02",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -695,7 +695,24 @@
     {
       "id": "trugo",
       "name": "Trugo",
-      "own": [],
+      "own": [
+        {
+          "big": "%20 indirim",
+          "kisa": "Togg'a",
+          "arac": [
+            "Togg"
+          ],
+          "det": "Togg sahiplerine DC şarjda · autocharge ile uygun cihazlarda",
+          "son": "31 Aralık",
+          "join": "Trugo uygulamasında autocharge filtresini seçip uygun DC cihazlarda şarj et",
+          "link": "https://www.instagram.com/trugocharging/",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "Togg kullanıcılarına özel; Trugo istasyonlarında autocharge destekli uygun DC cihazlarda %20; 1–31 Aralık 2026. Kaynak: Trugo ve Togg'un resmi Instagram ortak duyurusu (3 Aralık 2026); trugo.com.tr'deki duyuru (7 Ağustos 2026) Aralık tarihini içermiyor.",
+          "kontrol": true,
+          "eklendi": "2026-12-03"
+        }
+      ],
       "banks": [
         [
           "Ziraat Katılım Bankkart",
@@ -705,7 +722,12 @@
           "Ziraat Bankkart",
           "%20 Jest Lira"
         ]
-      ]
+      ],
+      "cover": {
+        "big": "%20 indirim",
+        "sub": "Togg sahiplerine · DC",
+        "son": "31 Aralık"
+      }
     },
     {
       "id": "zes",

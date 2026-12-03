@@ -1,0 +1,58 @@
+[
+  {
+    "id": "trugo_togg_aralik_post",
+    "grup": "2026-12-03-trugo",
+    "tip": "karusel",
+    "tur": "istasyon",
+    "zaman": "2026-12-03T12:00:00+03:00",
+    "baslik": "Trugo × Togg %20 DC · Aralık",
+    "kaynaklar": [
+      {
+        "ad": "Trugo resmi Instagram duyurusu (Togg ile ortak)",
+        "url": "https://www.instagram.com/trugocharging/",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-03-trugo/trugo_togg/post.jpg"
+    ],
+    "alt": [
+      "Trugo ve Togg Aralık 2026 kampanyası: Togg sahiplerine Trugo istasyonlarında autocharge destekli uygun DC cihazlarda %20 şarj indirimi, 31 Aralık'a kadar."
+    ],
+    "etiketler": [
+      {
+        "kullanici": "trugocharging",
+        "x": 0.5,
+        "y": 0.23
+      }
+    ],
+    "aciklama": "⚡ Togg sahipleri, Trugo'daki %20 indirim Aralık'ta da devam ediyor!\n\n1–31 Aralık boyunca @trugocharging istasyonlarında, autocharge destekli uygun DC cihazlarda Togg'lulara %20 şarj indirimi 🔋\n\n✅ Nasıl? Trugo uygulamasında autocharge filtresini seç, uygun DC cihazları gör, aracını tak, şarj otomatik başlasın.\n\nTogg'u olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#togg #trugo #şarjkampanyası #elektrikliaraç #dcşarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  },
+  {
+    "id": "trugo_togg_aralik_hikaye",
+    "grup": "2026-12-03-trugo",
+    "tip": "hikaye",
+    "tur": "istasyon",
+    "zaman": "2026-12-03T13:00:00+03:00",
+    "baslik": "Trugo × Togg %20 (hikâye)",
+    "kaynaklar": [
+      {
+        "ad": "Trugo resmi Instagram duyurusu (Togg ile ortak)",
+        "url": "https://www.instagram.com/trugocharging/",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-03-trugo/trugo_togg/hikaye.jpg"
+    ],
+    "aciklama": "⚡ Togg sahipleri, Trugo'daki %20 indirim Aralık'ta da devam ediyor!\n\n1–31 Aralık boyunca @trugocharging istasyonlarında, autocharge destekli uygun DC cihazlarda Togg'lulara %20 şarj indirimi 🔋\n\n✅ Nasıl? Trugo uygulamasında autocharge filtresini seç, uygun DC cihazları gör, aracını tak, şarj otomatik başlasın.\n\nTogg'u olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#togg #trugo #şarjkampanyası #elektrikliaraç #dcşarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  }
+]
