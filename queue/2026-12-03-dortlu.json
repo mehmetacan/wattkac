@@ -1,208 +1,209 @@
 [
-  {
-    "id": "zes_anadolu_post",
-    "grup": "2026-12-03-dortlu__zes_anadolu",
-    "tip": "karusel",
-    "tur": "istasyon",
-    "zaman": "2026-12-03T13:00:00+03:00",
-    "baslik": "ZES × Anadolu Sigorta: kaskolulara %10",
-    "kaynaklar": [
-      {
-        "ad": "Anadolu Sigorta: Anadolu Sigorta ve Zes İş Birliği Kazandırıyor",
-        "url": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/zes_anadolu/post.jpg"
-    ],
-    "alt": [
-      "ZES ve Anadolu Sigorta logoları. Anadolu Sigorta kaskolulara ZES'te AC ve DC şarjda %10 indirim; ayda 1 tek kullanımlık kod, tüm halka açık ZES istasyonlarında, 31 Mart 2027'ye kadar. Sigortam Cepte'den Kampanyaya Katıl, kodu ZES uygulamasına ekle."
-    ],
-    "aciklama": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!\n\nAnadolu Sigorta'da kaskosu olan bireysel müşteriler, Sigortam Cepte'den aldıkları kodla ZES'in tüm halka açık AC ve DC istasyonlarında güncel tarifeden %10 indirimli şarj ediyor 🔋\n\n✅ Nasıl? Sigortam Cepte → Profil → Kampanyaları Keşfet → “Zes'te %10 İndirim” → Kampanyaya Katıl. Kodu ZES uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle'den tanımla.\n\n📌 Kod ayda 1 kez alınıyor ve tek kullanımlık. Kampanya 31 Mart 2027'ye kadar geçerli. Kurumsal müşteriler dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaskosu Anadolu Sigorta'da olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #anadolusigorta #kasko #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "zes_anadolu_hikaye",
-    "grup": "2026-12-03-dortlu__zes_anadolu",
-    "tip": "hikaye",
-    "tur": "istasyon",
-    "zaman": "2026-12-03T14:00:00+03:00",
-    "baslik": "ZES × Anadolu Sigorta: kaskolulara %10 (hikâye)",
-    "kaynaklar": [
-      {
-        "ad": "Anadolu Sigorta: Anadolu Sigorta ve Zes İş Birliği Kazandırıyor",
-        "url": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/zes_anadolu/hikaye.jpg"
-    ],
-    "aciklama": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!\n\nAnadolu Sigorta'da kaskosu olan bireysel müşteriler, Sigortam Cepte'den aldıkları kodla ZES'in tüm halka açık AC ve DC istasyonlarında güncel tarifeden %10 indirimli şarj ediyor 🔋\n\n✅ Nasıl? Sigortam Cepte → Profil → Kampanyaları Keşfet → “Zes'te %10 İndirim” → Kampanyaya Katıl. Kodu ZES uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle'den tanımla.\n\n📌 Kod ayda 1 kez alınıyor ve tek kullanımlık. Kampanya 31 Mart 2027'ye kadar geçerli. Kurumsal müşteriler dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaskosu Anadolu Sigorta'da olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #anadolusigorta #kasko #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "voltrun_evim_isyerim_post",
-    "grup": "2026-12-03-dortlu__voltrun_evim_isyerim",
-    "tip": "karusel",
-    "tur": "istasyon",
-    "zaman": "2026-12-03T18:00:00+03:00",
-    "baslik": "Voltrun Evim + İşyerim: AC %15, DC %5",
-    "kaynaklar": [
-      {
-        "ad": "Voltrun: Evim + İşyerim Kampanyası",
-        "url": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
-        "tur": "resmi"
-      },
-      {
-        "ad": "Voltrun: Evim + İşyerim İndirimi Kampanyamız Yenilendi",
-        "url": "https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/voltrun_evim/post.jpg"
-    ],
-    "alt": [
-      "Voltrun logosu. Evim + İşyerim kampanyası: seçtiğin 2 istasyonda AC şarjda %15 indirim, 10,90 yerine 9,27 TL/kWh; DC'de %5. Süresiz, istasyonlar 3 ayda bir değiştirilebilir. Voltrun uygulamasında Puanlarım & İndirimlerim → İndirimlerim."
-    ],
-    "aciklama": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al!\n\nVoltrun'un Evim + İşyerim kampanyasında seçtiğin iki istasyonda:\n🔌 AC şarjda %15 indirim: 10,90 yerine 9,27 TL/kWh\n⚡ DC şarjda %5 indirim\n\n✅ Nasıl? Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim sekmesinden Evim ve İşyerim istasyonlarını seç. İndirim her şarjda kendiliğinden uygulanıyor.\n\n📌 Yalnızca Voltrun üyeleri için. Seçilen istasyonlar 3 ay değiştirilemiyor. Başka kampanyalarla birleşmiyor. Kampanyanın bitiş tarihi yok.\n\nEvine ya da işine yakın Voltrun var mı? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#voltrun #şarjkampanyası #elektrikliaraç #acşarj #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "voltrun_evim_isyerim_hikaye",
-    "grup": "2026-12-03-dortlu__voltrun_evim_isyerim",
-    "tip": "hikaye",
-    "tur": "istasyon",
-    "zaman": "2026-12-03T19:00:00+03:00",
-    "baslik": "Voltrun Evim + İşyerim: AC %15, DC %5 (hikâye)",
-    "kaynaklar": [
-      {
-        "ad": "Voltrun: Evim + İşyerim Kampanyası",
-        "url": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
-        "tur": "resmi"
-      },
-      {
-        "ad": "Voltrun: Evim + İşyerim İndirimi Kampanyamız Yenilendi",
-        "url": "https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/voltrun_evim/hikaye.jpg"
-    ],
-    "aciklama": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al!\n\nVoltrun'un Evim + İşyerim kampanyasında seçtiğin iki istasyonda:\n🔌 AC şarjda %15 indirim: 10,90 yerine 9,27 TL/kWh\n⚡ DC şarjda %5 indirim\n\n✅ Nasıl? Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim sekmesinden Evim ve İşyerim istasyonlarını seç. İndirim her şarjda kendiliğinden uygulanıyor.\n\n📌 Yalnızca Voltrun üyeleri için. Seçilen istasyonlar 3 ay değiştirilemiyor. Başka kampanyalarla birleşmiyor. Kampanyanın bitiş tarihi yok.\n\nEvine ya da işine yakın Voltrun var mı? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#voltrun #şarjkampanyası #elektrikliaraç #acşarj #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "opet_ultrasarj_post",
-    "grup": "2026-12-03-dortlu__opet_ultrasarj",
-    "tip": "karusel",
-    "tur": "uygulama",
-    "zaman": "2026-12-04T09:30:00+03:00",
-    "baslik": "Opet Ultraşarj: şarja 200 TL market puanı",
-    "kaynaklar": [
-      {
-        "ad": "Opet: Ultraşarj 200 TL Market Puan Kampanyası",
-        "url": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/opet_ultrasarj/post.jpg"
-    ],
-    "alt": [
-      "Opet logosu. Opet Mobil'den Ultraşarj ile şarja 200 TL market puanı hediye; ayda 1 kez, Ultramarket'te 350 TL ve üzeri alışverişte 15 gün içinde kullanılır. 31 Aralık'a kadar."
-    ],
-    "aciklama": "⚡ Opet'te şarj et, markette 200 TL puan kazan!\n\nOpet Mobil üzerinden Ultraşarj ile şarj başlatanlara her ay 1 kez 200 TL Opet market puanı hediye 🛒 Puan, Opet Mobil'e kayıtlı numarana anında yükleniyor.\n\n📌 Puanı 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri alışverişte, ödemede telefon numaranı vererek kullanabilirsin.\n🗓️ Kampanya 31 Aralık'a kadar geçerli; başka kampanyalarla birleşmiyor.\n\nŞarj molasında Ultramarket'e uğrayanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#opet #ultraşarj #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "opet_ultrasarj_hikaye",
-    "grup": "2026-12-03-dortlu__opet_ultrasarj",
-    "tip": "hikaye",
-    "tur": "uygulama",
-    "zaman": "2026-12-04T10:30:00+03:00",
-    "baslik": "Opet Ultraşarj: şarja 200 TL market puanı (hikâye)",
-    "kaynaklar": [
-      {
-        "ad": "Opet: Ultraşarj 200 TL Market Puan Kampanyası",
-        "url": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/opet_ultrasarj/hikaye.jpg"
-    ],
-    "aciklama": "⚡ Opet'te şarj et, markette 200 TL puan kazan!\n\nOpet Mobil üzerinden Ultraşarj ile şarj başlatanlara her ay 1 kez 200 TL Opet market puanı hediye 🛒 Puan, Opet Mobil'e kayıtlı numarana anında yükleniyor.\n\n📌 Puanı 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri alışverişte, ödemede telefon numaranı vererek kullanabilirsin.\n🗓️ Kampanya 31 Aralık'a kadar geçerli; başka kampanyalarla birleşmiyor.\n\nŞarj molasında Ultramarket'e uğrayanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#opet #ultraşarj #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "otopriz_obilet_post",
-    "grup": "2026-12-03-dortlu__otopriz_obilet",
-    "tip": "karusel",
-    "tur": "istasyon",
-    "zaman": "2026-12-04T13:00:00+03:00",
-    "baslik": "Otopriz × Obilet: 500 TL+ şarja Obilet kodu",
-    "kaynaklar": [
-      {
-        "ad": "Otopriz: OtoPriz'de Şarjını Yap, Obilet'te Seyahat Avantajını Yakala",
-        "url": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/otopriz_obilet/post.jpg"
-    ],
-    "alt": [
-      "Otopriz logosu. Otopriz × Obilet: tek seferde 500 TL ve üzeri şarja ertesi gün SMS ile Obilet indirim kodu; uçakta 100 TL, otelde 4.500 TL'ye, araç kiralamada 600 TL'ye varan indirim. 31 Aralık'a kadar."
-    ],
-    "aciklama": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!\n\nOtopriz uygulamasından kampanyaya katılıp tek seferde 500 TL ve üzeri şarj yapanlara, ertesi gün SMS ile Obilet indirim kodu geliyor ✈️🏨🚗\n\n✈️ Uçak biletinde alt limitsiz 100 TL\n🏨 Otelde 300 TL'den 4.500 TL'ye varan indirim\n🚗 Araç kiralamada 250 TL'den 600 TL'ye varan indirim\n\n✅ Nasıl? Otopriz uygulamasındaki kampanya duyurusundan “Kampanyaya Katıl” → tek seferde 500 TL+ şarj → ödemeyi aynı gün tamamla.\n📌 Kod 31 Aralık'a kadar Obilet mobil uygulamasında seçili işlemlerde geçerli; tek kullanımlık, başka kampanyalarla birleşmiyor.\n\nYılbaşı tatili planı olanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #obilet #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  },
-  {
-    "id": "otopriz_obilet_hikaye",
-    "grup": "2026-12-03-dortlu__otopriz_obilet",
-    "tip": "hikaye",
-    "tur": "istasyon",
-    "zaman": "2026-12-04T14:00:00+03:00",
-    "baslik": "Otopriz × Obilet: 500 TL+ şarja Obilet kodu (hikâye)",
-    "kaynaklar": [
-      {
-        "ad": "Otopriz: OtoPriz'de Şarjını Yap, Obilet'te Seyahat Avantajını Yakala",
-        "url": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
-        "tur": "resmi"
-      }
-    ],
-    "gorseller": [
-      "media/2026-12-03-dortlu/otopriz_obilet/hikaye.jpg"
-    ],
-    "aciklama": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!\n\nOtopriz uygulamasından kampanyaya katılıp tek seferde 500 TL ve üzeri şarj yapanlara, ertesi gün SMS ile Obilet indirim kodu geliyor ✈️🏨🚗\n\n✈️ Uçak biletinde alt limitsiz 100 TL\n🏨 Otelde 300 TL'den 4.500 TL'ye varan indirim\n🚗 Araç kiralamada 250 TL'den 600 TL'ye varan indirim\n\n✅ Nasıl? Otopriz uygulamasındaki kampanya duyurusundan “Kampanyaya Katıl” → tek seferde 500 TL+ şarj → ödemeyi aynı gün tamamla.\n📌 Kod 31 Aralık'a kadar Obilet mobil uygulamasında seçili işlemlerde geçerli; tek kullanımlık, başka kampanyalarla birleşmiyor.\n\nYılbaşı tatili planı olanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #obilet #şarjkampanyası #elektrikliaraç #şarj #wattkac",
-    "durum": "bekliyor",
-    "deneme": 0,
-    "ig_media_id": null,
-    "hata": null
-  }
+ {
+  "id": "zes_anadolu_post",
+  "grup": "2026-12-03-dortlu__zes_anadolu",
+  "tip": "karusel",
+  "tur": "istasyon",
+  "zaman": "2026-12-03T13:00:00+03:00",
+  "baslik": "ZES × Anadolu Sigorta: kaskolulara %10",
+  "kaynaklar": [
+   {
+    "ad": "Anadolu Sigorta: Anadolu Sigorta ve Zes İş Birliği Kazandırıyor",
+    "url": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/zes_anadolu/post.jpg"
+  ],
+  "alt": [
+   "ZES ve Anadolu Sigorta logoları. Anadolu Sigorta kaskolulara ZES'te AC ve DC şarjda %10 indirim; ayda 1 tek kullanımlık kod, tüm halka açık ZES istasyonlarında, 31 Mart 2027'ye kadar. Sigortam Cepte'den Kampanyaya Katıl, kodu ZES uygulamasına ekle."
+  ],
+  "aciklama": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!\n\nAnadolu Sigorta'da kaskosu olan bireysel müşteriler, Sigortam Cepte'den aldıkları kodla ZES'in tüm halka açık AC ve DC istasyonlarında güncel tarifeden %10 indirimli şarj ediyor 🔋\n\n✅ Nasıl? Sigortam Cepte → Profil → Kampanyaları Keşfet → “Zes'te %10 İndirim” → Kampanyaya Katıl. Kodu ZES uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle'den tanımla.\n\n📌 Kod ayda 1 kez alınıyor ve tek kullanımlık. Kampanya 31 Mart 2027'ye kadar geçerli. Kurumsal müşteriler dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaskosu Anadolu Sigorta'da olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #anadolusigorta #kasko #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "paylasildi",
+  "deneme": 0,
+  "ig_media_id": "18294340360293163",
+  "hata": null,
+  "paylasim_zamani": "2026-12-03T10:00:05+00:00"
+ },
+ {
+  "id": "zes_anadolu_hikaye",
+  "grup": "2026-12-03-dortlu__zes_anadolu",
+  "tip": "hikaye",
+  "tur": "istasyon",
+  "zaman": "2026-12-03T14:00:00+03:00",
+  "baslik": "ZES × Anadolu Sigorta: kaskolulara %10 (hikâye)",
+  "kaynaklar": [
+   {
+    "ad": "Anadolu Sigorta: Anadolu Sigorta ve Zes İş Birliği Kazandırıyor",
+    "url": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/zes_anadolu/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!\n\nAnadolu Sigorta'da kaskosu olan bireysel müşteriler, Sigortam Cepte'den aldıkları kodla ZES'in tüm halka açık AC ve DC istasyonlarında güncel tarifeden %10 indirimli şarj ediyor 🔋\n\n✅ Nasıl? Sigortam Cepte → Profil → Kampanyaları Keşfet → “Zes'te %10 İndirim” → Kampanyaya Katıl. Kodu ZES uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle'den tanımla.\n\n📌 Kod ayda 1 kez alınıyor ve tek kullanımlık. Kampanya 31 Mart 2027'ye kadar geçerli. Kurumsal müşteriler dahil değil; diğer kampanyalarla birleşmiyor.\n\nKaskosu Anadolu Sigorta'da olan arkadaşına gönder 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #anadolusigorta #kasko #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "voltrun_evim_isyerim_post",
+  "grup": "2026-12-03-dortlu__voltrun_evim_isyerim",
+  "tip": "karusel",
+  "tur": "istasyon",
+  "zaman": "2026-12-03T18:00:00+03:00",
+  "baslik": "Voltrun Evim + İşyerim: AC %15, DC %5",
+  "kaynaklar": [
+   {
+    "ad": "Voltrun: Evim + İşyerim Kampanyası",
+    "url": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Voltrun: Evim + İşyerim İndirimi Kampanyamız Yenilendi",
+    "url": "https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/voltrun_evim/post.jpg"
+  ],
+  "alt": [
+   "Voltrun logosu. Evim + İşyerim kampanyası: seçtiğin 2 istasyonda AC şarjda %15 indirim, 10,90 yerine 9,27 TL/kWh; DC'de %5. Süresiz, istasyonlar 3 ayda bir değiştirilebilir. Voltrun uygulamasında Puanlarım & İndirimlerim → İndirimlerim."
+  ],
+  "aciklama": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al!\n\nVoltrun'un Evim + İşyerim kampanyasında seçtiğin iki istasyonda:\n🔌 AC şarjda %15 indirim: 10,90 yerine 9,27 TL/kWh\n⚡ DC şarjda %5 indirim\n\n✅ Nasıl? Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim sekmesinden Evim ve İşyerim istasyonlarını seç. İndirim her şarjda kendiliğinden uygulanıyor.\n\n📌 Yalnızca Voltrun üyeleri için. Seçilen istasyonlar 3 ay değiştirilemiyor. Başka kampanyalarla birleşmiyor. Kampanyanın bitiş tarihi yok.\n\nEvine ya da işine yakın Voltrun var mı? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#voltrun #şarjkampanyası #elektrikliaraç #acşarj #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "voltrun_evim_isyerim_hikaye",
+  "grup": "2026-12-03-dortlu__voltrun_evim_isyerim",
+  "tip": "hikaye",
+  "tur": "istasyon",
+  "zaman": "2026-12-03T19:00:00+03:00",
+  "baslik": "Voltrun Evim + İşyerim: AC %15, DC %5 (hikâye)",
+  "kaynaklar": [
+   {
+    "ad": "Voltrun: Evim + İşyerim Kampanyası",
+    "url": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Voltrun: Evim + İşyerim İndirimi Kampanyamız Yenilendi",
+    "url": "https://www.voltrun.com/tr/kampanyalar/evim-isyerim-indirimi-kampanyamiz-yenilendi",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/voltrun_evim/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al!\n\nVoltrun'un Evim + İşyerim kampanyasında seçtiğin iki istasyonda:\n🔌 AC şarjda %15 indirim: 10,90 yerine 9,27 TL/kWh\n⚡ DC şarjda %5 indirim\n\n✅ Nasıl? Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim sekmesinden Evim ve İşyerim istasyonlarını seç. İndirim her şarjda kendiliğinden uygulanıyor.\n\n📌 Yalnızca Voltrun üyeleri için. Seçilen istasyonlar 3 ay değiştirilemiyor. Başka kampanyalarla birleşmiyor. Kampanyanın bitiş tarihi yok.\n\nEvine ya da işine yakın Voltrun var mı? Yorumlara yaz 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#voltrun #şarjkampanyası #elektrikliaraç #acşarj #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "opet_ultrasarj_post",
+  "grup": "2026-12-03-dortlu__opet_ultrasarj",
+  "tip": "karusel",
+  "tur": "uygulama",
+  "zaman": "2026-12-04T09:30:00+03:00",
+  "baslik": "Opet Ultraşarj: şarja 200 TL market puanı",
+  "kaynaklar": [
+   {
+    "ad": "Opet: Ultraşarj 200 TL Market Puan Kampanyası",
+    "url": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/opet_ultrasarj/post.jpg"
+  ],
+  "alt": [
+   "Opet logosu. Opet Mobil'den Ultraşarj ile şarja 200 TL market puanı hediye; ayda 1 kez, Ultramarket'te 350 TL ve üzeri alışverişte 15 gün içinde kullanılır. 31 Aralık'a kadar."
+  ],
+  "aciklama": "⚡ Opet'te şarj et, markette 200 TL puan kazan!\n\nOpet Mobil üzerinden Ultraşarj ile şarj başlatanlara her ay 1 kez 200 TL Opet market puanı hediye 🛒 Puan, Opet Mobil'e kayıtlı numarana anında yükleniyor.\n\n📌 Puanı 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri alışverişte, ödemede telefon numaranı vererek kullanabilirsin.\n🗓️ Kampanya 31 Aralık'a kadar geçerli; başka kampanyalarla birleşmiyor.\n\nŞarj molasında Ultramarket'e uğrayanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#opet #ultraşarj #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "opet_ultrasarj_hikaye",
+  "grup": "2026-12-03-dortlu__opet_ultrasarj",
+  "tip": "hikaye",
+  "tur": "uygulama",
+  "zaman": "2026-12-04T10:30:00+03:00",
+  "baslik": "Opet Ultraşarj: şarja 200 TL market puanı (hikâye)",
+  "kaynaklar": [
+   {
+    "ad": "Opet: Ultraşarj 200 TL Market Puan Kampanyası",
+    "url": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/opet_ultrasarj/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Opet'te şarj et, markette 200 TL puan kazan!\n\nOpet Mobil üzerinden Ultraşarj ile şarj başlatanlara her ay 1 kez 200 TL Opet market puanı hediye 🛒 Puan, Opet Mobil'e kayıtlı numarana anında yükleniyor.\n\n📌 Puanı 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri alışverişte, ödemede telefon numaranı vererek kullanabilirsin.\n🗓️ Kampanya 31 Aralık'a kadar geçerli; başka kampanyalarla birleşmiyor.\n\nŞarj molasında Ultramarket'e uğrayanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#opet #ultraşarj #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "otopriz_obilet_post",
+  "grup": "2026-12-03-dortlu__otopriz_obilet",
+  "tip": "karusel",
+  "tur": "istasyon",
+  "zaman": "2026-12-04T13:00:00+03:00",
+  "baslik": "Otopriz × Obilet: 500 TL+ şarja Obilet kodu",
+  "kaynaklar": [
+   {
+    "ad": "Otopriz: OtoPriz'de Şarjını Yap, Obilet'te Seyahat Avantajını Yakala",
+    "url": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/otopriz_obilet/post.jpg"
+  ],
+  "alt": [
+   "Otopriz logosu. Otopriz × Obilet: tek seferde 500 TL ve üzeri şarja ertesi gün SMS ile Obilet indirim kodu; uçakta 100 TL, otelde 4.500 TL'ye, araç kiralamada 600 TL'ye varan indirim. 31 Aralık'a kadar."
+  ],
+  "aciklama": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!\n\nOtopriz uygulamasından kampanyaya katılıp tek seferde 500 TL ve üzeri şarj yapanlara, ertesi gün SMS ile Obilet indirim kodu geliyor ✈️🏨🚗\n\n✈️ Uçak biletinde alt limitsiz 100 TL\n🏨 Otelde 300 TL'den 4.500 TL'ye varan indirim\n🚗 Araç kiralamada 250 TL'den 600 TL'ye varan indirim\n\n✅ Nasıl? Otopriz uygulamasındaki kampanya duyurusundan “Kampanyaya Katıl” → tek seferde 500 TL+ şarj → ödemeyi aynı gün tamamla.\n📌 Kod 31 Aralık'a kadar Obilet mobil uygulamasında seçili işlemlerde geçerli; tek kullanımlık, başka kampanyalarla birleşmiyor.\n\nYılbaşı tatili planı olanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #obilet #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ },
+ {
+  "id": "otopriz_obilet_hikaye",
+  "grup": "2026-12-03-dortlu__otopriz_obilet",
+  "tip": "hikaye",
+  "tur": "istasyon",
+  "zaman": "2026-12-04T14:00:00+03:00",
+  "baslik": "Otopriz × Obilet: 500 TL+ şarja Obilet kodu (hikâye)",
+  "kaynaklar": [
+   {
+    "ad": "Otopriz: OtoPriz'de Şarjını Yap, Obilet'te Seyahat Avantajını Yakala",
+    "url": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "media/2026-12-03-dortlu/otopriz_obilet/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!\n\nOtopriz uygulamasından kampanyaya katılıp tek seferde 500 TL ve üzeri şarj yapanlara, ertesi gün SMS ile Obilet indirim kodu geliyor ✈️🏨🚗\n\n✈️ Uçak biletinde alt limitsiz 100 TL\n🏨 Otelde 300 TL'den 4.500 TL'ye varan indirim\n🚗 Araç kiralamada 250 TL'den 600 TL'ye varan indirim\n\n✅ Nasıl? Otopriz uygulamasındaki kampanya duyurusundan “Kampanyaya Katıl” → tek seferde 500 TL+ şarj → ödemeyi aynı gün tamamla.\n📌 Kod 31 Aralık'a kadar Obilet mobil uygulamasında seçili işlemlerde geçerli; tek kullanımlık, başka kampanyalarla birleşmiyor.\n\nYılbaşı tatili planı olanlar, kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #obilet #şarjkampanyası #elektrikliaraç #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
 ]
