@@ -35,7 +35,16 @@ def starbucks():
     return sorted(list(x) for x in out)
 
 
-ZINCIRLER = {"starbucks": (SB_SAYFA, starbucks)}
+def kopya(z):
+    """Bot korumalı sitenin kullanıcının tarayıcısından kaydedilen kopyası (tools/zincir_kopya.py → data/zincir/<z>.json)."""
+    def f():
+        d = json.loads((CIKTI.parent / f"{z}.json").read_text(encoding="utf-8"))
+        return sorted([x[0], x[1]] for x in d["subeler"])
+    return f
+
+
+ZINCIRLER = {"starbucks": (SB_SAYFA, starbucks),
+             "kofteciyusuf": ("https://kofteciyusuf.com/subelerimiz/ (kullanıcının tarayıcı kopyası)", kopya("kofteciyusuf"))}
 
 
 def main():

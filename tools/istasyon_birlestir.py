@@ -529,7 +529,8 @@ def cevre_ekle(recs):
     zin = {z: {tuple(x) for x in l} for z, l in cjs.get("zincir", {}).items()}
     if ZINCIR.exists():
         for z, l in json.loads(ZINCIR.read_text(encoding="utf-8")).get("magazalar", {}).items():
-            zin.setdefault(z, set()).update(tuple(x) for x in l)
+            if l:   # zincirin kendi listesi varsa OSM'deki şubelerin yerine o kullanılır (kapanmış / eksik OSM kaydı olmasın)
+                zin[z] = {tuple(x) for x in l}
     zizg = {}
     for z, l in zin.items():
         for a, o in l:
