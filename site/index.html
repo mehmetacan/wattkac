@@ -654,9 +654,8 @@ a{color:var(--pri)}
 /* İstasyon çevresi (market, WC…): listede küçük emojiler, detayda adlarıyla */
 .stn .r3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:var(--mut);font-weight:600}
 .cvr{display:inline-flex;gap:3px;font-size:15px;line-height:1;letter-spacing:1px;align-items:center}
-.sbk{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#00704A;color:#fff;font-size:9px;line-height:1;letter-spacing:0;vertical-align:-2px}
+.zlg{display:inline-block;width:16px;height:16px;background:center/contain no-repeat;vertical-align:-3px;flex:none}.zlg.sbk{background-image:url(icons/zincir-starbucks.png);border-radius:4px}.zlg.kyb{background-image:url(icons/zincir-kofteciyusuf.png);border-radius:50%}
 .cvchips.yalt .chip small{font-weight:600;opacity:.75;margin-left:2px}
-.kyb{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#C8102E;color:#fff;font-size:8px;font-weight:800;line-height:1;letter-spacing:0;vertical-align:-2px}
 .zl{margin-top:2px}.zl summary{cursor:pointer;color:var(--accent,#0E7490);font-weight:600}.zl ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}.zl li{display:flex;justify-content:space-between;gap:10px}.zl li small{color:var(--muted,#64748B)}
 .cvd{display:flex;flex-wrap:wrap;gap:4px 12px}
 .cvd span{white-space:nowrap}
@@ -2756,11 +2755,11 @@ function yolKaldir(yenile = true) {
 }
 /* ---------- İstasyon çevresi ----------
    istasyonlar.json → "y": yakındaki tesislerin bit maskesi (tools/cevre_cek.py + istasyon_birlestir.py, OpenStreetMap). Bitler orada da aynı. */
-// Starbucks: zincirin resmi mağaza listesinden (tools/zincir_cek.py); simgesi marka yeşilinde küçük yuvarlak rozet (logo değil)
-const CEVRE = [[1, "🛒", "Market"], [2, "🚻", "WC"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [128, `<span class="sbk" aria-hidden="true">★</span>`, "Starbucks"], [256, `<span class="kyb" aria-hidden="true">KY</span>`, "Köfteci Yusuf"],
+// Starbucks: zincirin resmi mağaza listesinden (tools/zincir_cek.py); Starbucks ve Köfteci Yusuf simgesi zincirin logosu (site/icons/zincir-*.png)
+const CEVRE = [[1, "🛒", "Market"], [2, "🚻", "WC"], [4, "🍽️", "Restoran"], [8, "☕", "Kafe"], [128, `<span class="zlg sbk" aria-hidden="true"></span>`, "Starbucks"], [256, `<span class="zlg kyb" aria-hidden="true"></span>`, "Köfteci Yusuf"],
   [16, "⛽", "Akaryakıt istasyonu"], [32, "🛍️", "AVM"], [64, "🕌", "Mescit"]];
 // İstasyonun ~250 m yakınındaki restoran / kafe zincirleri ("z": [[kimlik, metre], ...]; tools/cevre_cek.py → ZINCIRLER)
-const ZINCIR = { starbucks: ["☕", "Starbucks"], kofteciyusuf: ["🍽️", "Köfteci Yusuf"], burgerking: ["🍔", "Burger King"], mcdonalds: ["🍔", "McDonald's"],
+const ZINCIR = { starbucks: [`<span class="zlg sbk" aria-hidden="true"></span>`, "Starbucks"], kofteciyusuf: [`<span class="zlg kyb" aria-hidden="true"></span>`, "Köfteci Yusuf"], burgerking: ["🍔", "Burger King"], mcdonalds: ["🍔", "McDonald's"],
   kahvedunyasi: ["☕", "Kahve Dünyası"], kfc: ["🍗", "KFC"], popeyes: ["🍗", "Popeyes"], simitsarayi: ["🥯", "Simit Sarayı"], tavukdunyasi: ["🍗", "Tavuk Dünyası"],
   espressolab: ["☕", "Espressolab"], gloriajeans: ["☕", "Gloria Jean's"], caribou: ["☕", "Caribou"], mado: ["🍨", "Mado"], bigchefs: ["🍽️", "Big Chefs"],
   dominos: ["🍕", "Domino's"], pizzahut: ["🍕", "Pizza Hut"], littlecaesars: ["🍕", "Little Caesars"], subway: ["🥪", "Subway"], arbys: ["🥪", "Arby's"],
