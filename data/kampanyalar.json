@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-03",
+  "guncelleme": "2026-12-04",
   "son_kontrol": "2026-12-02",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -291,11 +291,25 @@
       "sub": "Kredi kartları · Miles&Smiles QNB",
       "tur": "Kredi kartı",
       "cover": {
-        "big": "1.250 Mil'e kadar",
-        "sub": "Miles&Smiles QNB · her 750 TL+ şarja 125 Mil",
+        "big": "500 TL ParaPuan",
+        "sub": "+ 1.250 Mil · tüm istasyonlarda",
         "son": "31 Aralık"
       },
       "offers": [
+        {
+          "big": "50 TL ParaPuan",
+          "det": "Her 750 TL+ şarjda · toplam 500 TL",
+          "st": [
+            "Tüm şarj istasyonları"
+          ],
+          "son": "31 Aralık",
+          "join": "Harcamadan önce QNB Mobil → Kampanyalar, SARJ yazıp 2273'e SMS ya da Çağrı Merkezi",
+          "link": "https://www.qnbcard.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-parapuan-kazanin-43761",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; QNB bireysel kredi kartları; Miles&Smiles ve ticari kartlar hariç; yurt içi şarj istasyonlarında her 750 TL ve üzeri harcamaya 50 TL, toplam 500 TL ParaPuan; aynı gün aynı işyerinde yalnızca ilk işlem; ParaPuan 31 Ocak 2027'ye kadar kullanılır.",
+          "eklendi": "2026-12-04"
+        },
         {
           "big": "125 mil",
           "det": "Miles&Smiles QNB ile her 750 TL+ şarjda · toplam 1.250 mil",
