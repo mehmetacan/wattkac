@@ -32,9 +32,6 @@ const AG = [
   ["rotawatt.svg", "Her salı %20", "Uygulamadan, anlaşmalı ağlarda"],
   ["opet.svg", "200 TL market puanı", "Opet Mobil'den şarja, ayda 1"],
   [null, "%20 → %25 → %30", "İlk 3 şarjda · 6 anlaşmalı ağda", "ChargeMate"],
-  ["esarj_kirp.png", "%10 Eşarj Puan", "Allianz kaskolulara"],
-  ["ovolt.svg", "50 TL VoltPuan", "Yeni üyelere"],
-  ["aksa.svg", "%15 indirim", "Duru Park'ta · 12 Aralık"],
   ["enyakit.png", "15 Starbucks yıldızı", "Her 200 kWh şarja"],
 ];
 
@@ -67,7 +64,7 @@ function sayfa(H, o) {
     <div class="grid" style="gap:${o.g}px">${AG.map(kart).join("")}</div>
     <div class="alt" style="font-size:${o.alt}px;margin-top:${o.altm}px">Katılım koşulları ve tarihler için kurumların resmi sayfalarına bakın · 4 Aralık 2026 · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
 }
-const POST = { ust: 40, h1: 50, wk: 26, ar: 16, arm: 18, g: 10, kh: 76, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
+const POST = { ust: 66, h1: 54, wk: 26, ar: 17, arm: 28, g: 13, kh: 88, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
 const HIK = { ust: 230, h1: 58, wk: 28, ar: 20, arm: 30, g: 12, kh: 96, pad: 16, gap: 16, lw: 128, lh: 52, ly: 28, b: 25, sp: 18, alt: 17, altm: 26 };
 
 const b = await chromium.launch();
