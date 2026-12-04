@@ -691,6 +691,33 @@
           "eklendi": "2026-12-02"
         }
       ]
+    },
+    {
+      "id": "chargemate",
+      "name": "ChargeMate",
+      "sub": "Çok ağlı şarj uygulaması",
+      "offers": [
+        {
+          "big": "%20 → %25 → %30",
+          "kisa": "İlk 3 şarjda",
+          "det": "Aralık'taki ilk 3 şarjda kademeli indirim · 250 TL ve üzeri şarjlarda",
+          "st": [
+            "Zeplin",
+            "Powerşarj",
+            "Solargize",
+            "Doğuş Dijital Enerji",
+            "D Rect",
+            "Obişarj"
+          ],
+          "son": "31 Aralık",
+          "join": "ChargeMate uygulamasından şarjı başlat; kod gerekmez, indirim ödemede düşer",
+          "link": "https://apps.apple.com/app/id6502308076",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "1–31 Aralık 2026; yalnızca ChargeMate uygulamasından anlaşmalı markalarda (Zeplin Enerji, Powerşarj, Solargize, Doğuş Dijital, D Rect, Obişarj) başlatılan şarjlarda; 250 TL ve üzeri şarjlarda; 1. şarj %20 (en fazla 200 TL), 2. şarj %25 (en fazla 250 TL), 3. şarj %30 (en fazla 300 TL); 250 TL altı şarjlar kademeyi ilerletmez; 4. ve sonraki şarjlarda indirim yok; iade edilen şarj sayılmaz. Kaynak: ChargeMate uygulaması kampanya detayı (4 Aralık 2026).",
+          "eklendi": "2026-12-04"
+        }
+      ]
     }
   ],
   "istasyonlar": [
