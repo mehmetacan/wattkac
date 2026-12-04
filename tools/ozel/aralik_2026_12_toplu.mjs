@@ -18,6 +18,7 @@ const BANKA = [
   ["vakifbank.png", "%20 indirim", "Seçili ağlarda · Recycle Card 500 TL"],
   ["qnb.png", "500 TL ParaPuan", "+ Miles&Smiles'ta 1.250 Mil"],
   ["on.png", "%20 iade", "Tüm istasyonlarda, 500 TL'ye kadar"],
+  [null, "500 TL MaxiPuan", "TROY kartla 400 TL+ şarjda %20", "İş Bankası"],
   ["shellrecharge.png", "%50 bonus", "Garanti kartıyla 500 TL+ şarja"],
 ];
 const AG = [
@@ -64,7 +65,7 @@ function sayfa(H, o) {
     <div class="grid" style="gap:${o.g}px">${AG.map(kart).join("")}</div>
     <div class="alt" style="font-size:${o.alt}px;margin-top:${o.altm}px">Katılım koşulları ve tarihler için kurumların resmi sayfalarına bakın · 4 Aralık 2026 · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
 }
-const POST = { ust: 66, h1: 54, wk: 26, ar: 17, arm: 28, g: 13, kh: 88, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
+const POST = { ust: 58, h1: 54, wk: 26, ar: 17, arm: 24, g: 11, kh: 82, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
 const HIK = { ust: 230, h1: 58, wk: 28, ar: 20, arm: 30, g: 12, kh: 96, pad: 16, gap: 16, lw: 128, lh: 52, ly: 28, b: 25, sp: 18, alt: 17, altm: 26 };
 
 const b = await chromium.launch();
