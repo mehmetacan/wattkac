@@ -1,0 +1,51 @@
+[
+  {
+    "id": "chargemate_aralik_post",
+    "grup": "2026-12-04-chargemate",
+    "tip": "karusel",
+    "tur": "uygulama",
+    "zaman": "2026-12-04T17:30:00+03:00",
+    "baslik": "ChargeMate %20→%25→%30 · Aralık",
+    "kaynaklar": [
+      {
+        "ad": "ChargeMate uygulaması kampanya detayı",
+        "url": "https://apps.apple.com/app/id6502308076",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-04-chargemate/chargemate/post.jpg"
+    ],
+    "alt": [
+      "ChargeMate Aralık 2026 kampanyası: ilk 3 şarjda kademeli indirim, 1. şarj %20, 2. şarj %25, 3. şarj %30; Zeplin, Powerşarj, Solargize, Doğuş Dijital, D Rect ve Obişarj istasyonlarında, uygulamadan başlatılan 250 TL ve üzeri şarjlarda."
+    ],
+    "aciklama": "⚡ ChargeMate'te Aralık'ta şarj ettikçe indirim artıyor!\n\nAralık'taki ilk 3 şarjında kademeli indirim:\n1️⃣ 1. şarj %20 (200 TL'ye kadar)\n2️⃣ 2. şarj %25 (250 TL'ye kadar)\n3️⃣ 3. şarj %30 (300 TL'ye kadar)\n\n📍 Zeplin Enerji, Powerşarj, Solargize, Doğuş Dijital, D Rect ve Obişarj istasyonlarında, ChargeMate uygulamasından başlatılan 250 TL ve üzeri şarjlarda geçerli. Kod gerekmiyor, indirim ödemede düşüyor.\n\n250 TL altındaki şarjlar kademeyi ilerletmiyor; 4. şarjdan sonra indirim yok. Kampanya 31 Aralık'a kadar.\n\nKaydet 🔖 Arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#chargemate #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  },
+  {
+    "id": "chargemate_aralik_hikaye",
+    "grup": "2026-12-04-chargemate",
+    "tip": "hikaye",
+    "tur": "uygulama",
+    "zaman": "2026-12-04T18:30:00+03:00",
+    "baslik": "ChargeMate (hikâye)",
+    "kaynaklar": [
+      {
+        "ad": "ChargeMate uygulaması kampanya detayı",
+        "url": "https://apps.apple.com/app/id6502308076",
+        "tur": "resmi"
+      }
+    ],
+    "gorseller": [
+      "media/2026-12-04-chargemate/chargemate/hikaye.jpg"
+    ],
+    "aciklama": "⚡ ChargeMate'te Aralık'ta şarj ettikçe indirim artıyor!\n\nAralık'taki ilk 3 şarjında kademeli indirim:\n1️⃣ 1. şarj %20 (200 TL'ye kadar)\n2️⃣ 2. şarj %25 (250 TL'ye kadar)\n3️⃣ 3. şarj %30 (300 TL'ye kadar)\n\n📍 Zeplin Enerji, Powerşarj, Solargize, Doğuş Dijital, D Rect ve Obişarj istasyonlarında, ChargeMate uygulamasından başlatılan 250 TL ve üzeri şarjlarda geçerli. Kod gerekmiyor, indirim ödemede düşüyor.\n\n250 TL altındaki şarjlar kademeyi ilerletmiyor; 4. şarjdan sonra indirim yok. Kampanya 31 Aralık'a kadar.\n\nKaydet 🔖 Arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#chargemate #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+    "durum": "bekliyor",
+    "deneme": 0,
+    "ig_media_id": null,
+    "hata": null
+  }
+]

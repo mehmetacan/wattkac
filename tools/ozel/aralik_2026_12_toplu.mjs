@@ -31,6 +31,7 @@ const AG = [
   ["wat.svg", "Her salı %10", "Ford sahiplerine %4"],
   ["rotawatt.svg", "Her salı %20", "Uygulamadan, anlaşmalı ağlarda"],
   ["opet.svg", "200 TL market puanı", "Opet Mobil'den şarja, ayda 1"],
+  [null, "%20 → %25 → %30", "İlk 3 şarjda · 6 anlaşmalı ağda", "ChargeMate"],
   ["esarj_kirp.png", "%10 Eşarj Puan", "Allianz kaskolulara"],
   ["ovolt.svg", "50 TL VoltPuan", "Yeni üyelere"],
   ["aksa.svg", "%15 indirim", "Duru Park'ta · 12 Aralık"],
@@ -55,7 +56,7 @@ const CSS = `${FONT}
 
 function sayfa(H, o) {
   const kart = ([logo, b, s, yazi]) => `<div class="k" style="height:${o.kh}px;padding:0 ${o.pad}px;gap:${o.gap}px">
-    <div class="lg" style="width:${o.lw}px;height:${o.lh}px;gap:6px">${logo ? `<img src="${L(logo)}"${yazi ? ` style="max-width:45%"` : ""}>` : ""}${yazi ? `<i style="font-size:${logo ? o.ly * 0.75 : o.ly}px;color:${logo ? "#0B7A55" : "#0F1B3D"}">${yazi}</i>` : ""}</div>
+    <div class="lg" style="width:${o.lw}px;height:${o.lh}px;gap:6px">${logo ? `<img src="${L(logo)}"${yazi ? ` style="max-width:45%"` : ""}>` : ""}${yazi ? `<i style="font-size:${logo ? o.ly * 0.75 : (yazi.length > 6 ? o.ly * 0.68 : o.ly)}px;color:${logo ? "#0B7A55" : "#0F1B3D"}">${yazi}</i>` : ""}</div>
     <div class="t"><b style="font-size:${o.b}px">${b}</b><span style="font-size:${o.sp}px">${s}</span></div></div>`;
   return `<div class="s" style="width:1080px;height:${H}px;padding:${o.ust}px 48px 0">
     <div class="bas"><h1 style="font-size:${o.h1}px">Aralık'ın <span>şarj kampanyaları</span></h1>
@@ -66,7 +67,7 @@ function sayfa(H, o) {
     <div class="grid" style="gap:${o.g}px">${AG.map(kart).join("")}</div>
     <div class="alt" style="font-size:${o.alt}px;margin-top:${o.altm}px">Katılım koşulları ve tarihler için kurumların resmi sayfalarına bakın · 4 Aralık 2026 · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
 }
-const POST = { ust: 56, h1: 52, wk: 26, ar: 17, arm: 26, g: 12, kh: 82, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
+const POST = { ust: 40, h1: 50, wk: 26, ar: 16, arm: 18, g: 10, kh: 76, pad: 14, gap: 14, lw: 108, lh: 42, ly: 24, b: 23, sp: 16, alt: 14, altm: 22 };
 const HIK = { ust: 230, h1: 58, wk: 28, ar: 20, arm: 30, g: 12, kh: 96, pad: 16, gap: 16, lw: 128, lh: 52, ly: 28, b: 25, sp: 18, alt: 17, altm: 26 };
 
 const b = await chromium.launch();
