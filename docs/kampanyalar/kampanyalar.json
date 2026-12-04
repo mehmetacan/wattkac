@@ -6,8 +6,7 @@
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
     "DenizBank (Bireysel kredi kartları)",
-    "Kuveyt Türk (Bireysel kredi kartları)",
-    "İş Bankası (Maximum kredi kartları · Bankamatik Kartları)"
+    "Kuveyt Türk (Bireysel kredi kartları)"
   ],
   "bankalar": [
     {
@@ -323,6 +322,53 @@
           "bit": "2026-12-31",
           "kosul": "1–31 Aralık 2026; Miles&Smiles QNB Kredi Kartı ile yurt içi elektrikli araç şarj istasyonlarında tek seferde her 750 TL ve üzeri harcamaya 125 Mil, müşteri başına en fazla 1.250 Mil; aynı gün aynı işyerindeki işlemlerden yalnızca ilki; ek kart harcamaları asıl kart sahibine sayılır; Miller ilk ekstreyle TK hesabına aktarılır.",
           "eklendi": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "isbank",
+      "name": "İş Bankası",
+      "sub": "TROY logolu bireysel kredi kartları",
+      "tur": "Kredi kartı",
+      "cover": {
+        "big": "500 TL'ye varan MaxiPuan",
+        "sub": "%20 · TROY logolu kartla 400 TL+ şarja",
+        "son": "4 Ocak"
+      },
+      "offers": [
+        {
+          "big": "%20 MaxiPuan",
+          "det": "TROY logolu kartla 400 TL–3.000 TL altı her şarjda · işlem başına 100 TL, toplam 500 TL",
+          "st": [
+            "ZES",
+            "Eşarj",
+            "Trugo",
+            "Voltrun",
+            "Ovolt",
+            "WAT Mobilite",
+            "Beefull",
+            "Zeplin",
+            "ASTOR Şarj",
+            "Oncharge",
+            "5 Şarj",
+            "360 Enerji",
+            "EPSIS Emobility",
+            "G-Charge",
+            "RHG Enertürk",
+            "Uşarj",
+            "VEC",
+            "Voltla",
+            "WattReise",
+            "En Yakıt",
+            "Tesla"
+          ],
+          "son": "4 Ocak",
+          "join": "İşCep / Maximum Mobil › Kampanyalar › KATIL (alışverişten önce ya da sonra)",
+          "link": "https://www.maximum.com.tr/kampanyalar/elektrikli-sarj-istasyonlari-harcamalariniza-maxipuan-kampanyasi",
+          "bas": "2026-12-01",
+          "bit": "2027-01-04",
+          "kosul": "1 Aralık 2026 – 4 Ocak 2027; yalnızca İş Bankası'nın TROY logolu, aidatlı bireysel kredi kartları; ticari kartlar, aidatsız kartlar, Bankamatik, Nays ve MaxiPara kartlar hariç. Kampanyaya dahil şarj firmalarında 400 TL ve üzeri, 3.000 TL altı her ödemenin %20'si kadar MaxiPuan; işlem başına en fazla 100 TL, toplam en fazla 500 TL. Başka şarj kampanyasından yararlanan işlemler hariç. Puanlar kampanya bitiminden sonra 10 iş günü içinde yüklenir, 28 Şubat 2027'ye kadar kullanılır. Firma listesi: sayfanın bağlantı verdiği İş Bankası firma listesi (Kasım 2026).",
+          "eklendi": "2026-12-04"
         }
       ]
     }
