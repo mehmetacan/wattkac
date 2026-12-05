@@ -1,10 +1,10 @@
 {
-"guncelleme": "2026-12-04",
+"guncelleme": "2026-12-05",
 "ozet": {
 "denetlenen": {
-"e": 13331,
+"e": 13340,
 "r": 6422,
-"o": 777,
+"o": 683,
 "c": 2257
 },
 "isaretlenen": {
@@ -31,8 +31,8 @@
 "basamak": 4,
 "kaynak": 18,
 "adres": 2,
-"ilce_merkezi": 6,
-"cikarildi": 10,
+"ilce_merkezi": 5,
+"cikarildi": 11,
 "birakildi": 6
 },
 "korunan": {
@@ -367,6 +367,19 @@
 "neden": "il_uzak"
 },
 {
+"id": "ŞRJ/6610",
+"kaynak": "e",
+"ad": "LADİK GÖKKUŞAĞI RESTORANT",
+"il": "Konya",
+"eski": [
+41.008237,
+28.978358
+],
+"yeni": null,
+"kural": "cikarildi",
+"neden": "il_uzak"
+},
+{
 "id": "ŞRJ/21968",
 "kaynak": "e",
 "ad": "Hasanbaşoğlu Oto, Trabzon",
@@ -416,23 +429,6 @@
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
 "km": 695.8
-},
-{
-"id": "ŞRJ/6610",
-"kaynak": "e",
-"ad": "LADİK GÖKKUŞAĞI RESTORANT",
-"il": "Konya",
-"eski": [
-41.008237,
-28.978358
-],
-"yeni": [
-38.209,
-32.401
-],
-"kural": "ilce_merkezi",
-"neden": "il_uzak",
-"km": 427.5
 },
 {
 "id": "ŞRJ/7884",
