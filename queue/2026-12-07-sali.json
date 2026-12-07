@@ -51,10 +51,11 @@
    "media/2026-12-07-sali/sali/hikaye_rotawatt.jpg"
   ],
   "aciklama": "⏰ Yarın salı, alarmını kur!\n\nSalı günleri iki şarj indirimi birden var:\n\n🟠 Rotawatt: %20 indirim\nRotawatt uygulamasından başlatılan şarjda, 25 anlaşmalı ağda (Zeplin, Voltgo, Checkpoint, Mercury Şarj, MyCharge, Tripy ve diğerleri). İndirim ödeme adımında otomatik düşüyor. 31 Aralık'a kadar her salı.\n\n🟢 WAT Mobilite: %10 indirim\nWAT'ın kendi istasyonlarında tüm AC ve DC tarifelerde, WAT uygulamasına kayıtlı kartla ödenen şarjlarda. Kod gerekmiyor. 29 Aralık'a kadar her salı; salı başlayan şarj ertesi güne uzasa da indirimli.\n\n📌 İndirim salı 00.00–23.59 arasında geçerli. WAT'ta roaming istasyonları, kurumsal ve filo hesapları hariç; başka indirimle birleşmiyor.\n\nHangi istasyonda ne kadar ödersin, haritada gör: wattkac.com\n\nKaydet 🔖 Salı şarj eden arkadaşını etiketle 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#rotawatt #watmobilite #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #salı #wattkac",
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
-  "hata": null
+  "ig_media_id": "18344327953275630",
+  "hata": null,
+  "paylasim_zamani": "2026-12-07T16:30:05+00:00"
  },
  {
   "id": "sali_alarm_hikaye_wat",
