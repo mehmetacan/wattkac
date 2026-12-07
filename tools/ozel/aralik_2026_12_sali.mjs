@@ -1,4 +1,4 @@
-// "Yarın salı, alarmını kur" — Rotawatt %20 + WAT %10 salı indirimleri (post 1080x1350 + hikâye 1080x1920)
+// "Yarın salı, alarmını kur" — Rotawatt %20 + WAT %10 salı indirimleri (2 sayfa post + ağ başına hikâye)
 // Kullanım: node tools/ozel/aralik_2026_12_sali.mjs <çıktı-klasörü>
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -14,6 +14,9 @@ const KART = [
   { logo: "rotawatt.svg", yuzde: "%20", ust: "indirim", a: "Rotawatt uygulamasından başlatılan şarjda", b: "25 anlaşmalı ağda · ödemede otomatik", renk: "#F26B1D" },
   { logo: "wat.svg", yuzde: "%10", ust: "indirim", a: "WAT istasyonlarında, tüm AC ve DC tarifelerde", b: "Uygulamaya kayıtlı kartla · kod yok", renk: "#0FB5AE" },
 ];
+
+const AGLAR = JSON.parse(fs.readFileSync(path.join(KOK, "data/kampanyalar.json"), "utf8"))
+  .uygulamalar.find(u => u.id === "rotawatt").offers[0].st.slice().sort((a, b) => a.localeCompare(b, "tr"));
 
 // Zil sesi çizgileriyle çalar saat
 const saat = s => `<svg viewBox="0 0 260 250" width="${s}" height="${s * 250 / 260}">
@@ -43,6 +46,9 @@ h1{font-weight:800;letter-spacing:-2px;line-height:1.08}h1 span{display:inline-b
 .yz{font-weight:800;letter-spacing:-3px;line-height:.9}
 .yz small{display:block;font-size:.26em;letter-spacing:0;font-weight:800;color:#0F1B3D;margin-top:4px}
 .tx{text-align:center}.tx b{display:block;font-weight:800;line-height:1.2}.tx span{display:block;color:#5B6680;font-weight:600;margin-top:6px;line-height:1.25}
+.ag{display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #E6EAF2;border-radius:16px;font-weight:800;padding:0 10px;line-height:1.1}
+h2{font-weight:800;letter-spacing:-1.5px;line-height:1.08}
+.ara2{font-weight:800;letter-spacing:3px;color:#94A3B8;text-transform:uppercase;font-size:21px;margin:30px 0 14px}
 .not{color:#8792A8;font-weight:600;line-height:1.4}`;
 
 function sayfa(H, o) {
@@ -59,6 +65,33 @@ function sayfa(H, o) {
     <div style="display:flex;gap:${o.g}px;width:100%">${KART.map(kart).join("")}</div>
     <div class="not" style="font-size:${o.nt}px;margin-top:${o.ntm}px">Salı 00.00–23.59 arası geçerli · Rotawatt 31 Aralık'a, WAT 29 Aralık'a kadar her salı<br>Koşullar için resmi sayfalara bakın · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
 }
+const ust = `<div class="wk"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`;
+const izgara = (fs_, h, g) => `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:${g}px;width:100%">${AGLAR.map(a => `<div class="ag" style="height:${h}px;font-size:${fs_}px">${a}</div>`).join("")}</div>`;
+
+function sayfa2() {
+  const k = KART[0];
+  return `<div class="s" style="width:1080px;height:1350px;padding:84px 56px 0">${ust}
+    <div class="lg" style="width:420px;height:120px"><img src="${L(k.logo)}"></div>
+    <h2 style="font-size:58px;margin-top:30px">Salı <span style="color:${k.renk}">%20</span> indirimli<br>${AGLAR.length} anlaşmalı ağ</h2>
+    <div class="alt1" style="font-size:25px;margin:16px 0 34px">Bu ağların istasyonlarında şarjı <b style="color:#0F1B3D">Rotawatt uygulamasından</b> başlat</div>
+    ${izgara(25, 66, 14)}
+    <div class="not" style="font-size:18px;margin-top:30px">İndirim ödeme adımında otomatik düşer · 31 Aralık'a kadar her salı<br>Rotawatt'ın kampanya sayfasındaki liste · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
+}
+
+function hikaye(i) {
+  const k = KART[i], rota = i === 0;
+  return `<div class="s" style="width:1080px;height:1920px;padding:${rota ? 140 : 260}px 64px 0">${ust}
+    ${saat(rota ? 190 : 260)}
+    <div class="rozet" style="font-size:26px;padding:10px 28px;margin-top:20px">YARIN · SALI 8 ARALIK</div>
+    <h1 style="font-size:${rota ? 84 : 100}px;margin-top:22px">Alarmını kur,<br><span>salı şarj et!</span></h1>
+    <div class="k" style="flex:none;width:100%;margin-top:${rota ? 36 : 60}px;padding:${rota ? 36 : 56}px 40px;gap:14px;border-top:12px solid ${k.renk}">
+      <div class="lg" style="width:${rota ? 380 : 300}px;height:${rota ? 100 : 130}px"><img src="${L(k.logo)}"></div>
+      <div class="yz" style="font-size:${rota ? 170 : 220}px;color:${k.renk}">${k.yuzde}<small>${k.ust}</small></div>
+      <div class="tx"><b style="font-size:${rota ? 30 : 36}px">${k.a}</b><span style="font-size:${rota ? 25 : 28}px">${k.b}</span></div></div>
+    ${rota ? `<div class="ara2">Anlaşmalı ağlar</div>${izgara(21, 50, 10)}` : ""}
+    <div class="not" style="font-size:22px;margin-top:${rota ? 28 : 50}px">${rota ? "31 Aralık'a kadar her salı" : "29 Aralık'a kadar her salı · roaming, kurumsal ve filo hariç · başka indirimle birleşmez"}<br>Reklam veya iş birliği değildir · wattkac.com</div></div>`;
+}
+
 const POST = { ust: 84, saat: 210, rz: 22, rzm: 14, h1: 88, h1m: 18, a1: 28, a1m: 22, km: 36, g: 22, kh: 470, kp: 28, kg: 14, lw: 260, lh: 80, yz: 150, tb: 25, ts: 21, nt: 18, ntm: 26 };
 const HIK = { ust: 210, saat: 280, rz: 26, rzm: 22, h1: 104, h1m: 24, a1: 32, a1m: 26, km: 48, g: 24, kh: 560, kp: 30, kg: 18, lw: 280, lh: 96, yz: 170, tb: 28, ts: 23, nt: 21, ntm: 44 };
 
@@ -72,6 +105,8 @@ async function cek(W, H, govde, dosya) {
   if (t > H - 30) console.log("UYARI taşma", dosya, t);
   await p.screenshot({ path: dosya, type: "jpeg", quality: 93 }); await p.close();
 }
-await cek(1080, 1350, sayfa(1350, POST), path.join(cikti, "sali/post.jpg"));
-await cek(1080, 1920, sayfa(1920, HIK), path.join(cikti, "sali/hikaye.jpg"));
+await cek(1080, 1350, sayfa(1350, POST), path.join(cikti, "sali/post1.jpg"));
+await cek(1080, 1350, sayfa2(), path.join(cikti, "sali/post2.jpg"));
+await cek(1080, 1920, hikaye(0), path.join(cikti, "sali/hikaye_rotawatt.jpg"));
+await cek(1080, 1920, hikaye(1), path.join(cikti, "sali/hikaye_wat.jpg"));
 await b.close(); console.log("bitti");
