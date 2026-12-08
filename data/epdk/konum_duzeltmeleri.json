@@ -1,17 +1,17 @@
 {
-"guncelleme": "2026-12-07",
+"guncelleme": "2026-12-08",
 "ozet": {
 "denetlenen": {
-"e": 13305,
-"r": 6425,
+"e": 13315,
+"r": 6429,
 "o": 780,
 "c": 2257
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 126,
+"ilce_uyumsuz": 127,
 "il_uyumsuz": 15,
-"il_uzak": 29,
+"il_uzak": 32,
 "turkiye_disi": 2
 },
 "r": {
@@ -29,7 +29,7 @@
 "duzeltme": {
 "yer_degistirme": 21,
 "basamak": 4,
-"kaynak": 18,
+"kaynak": 22,
 "adres": 2,
 "ilce_merkezi": 5,
 "cikarildi": 11,
@@ -390,11 +390,11 @@
 ],
 "yeni": [
 40.992,
-39.748
+39.746
 ],
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
-"km": 163.6
+"km": 163.4
 },
 {
 "id": "ŞRJ/23629",
@@ -440,7 +440,7 @@
 28.101666
 ],
 "yeni": [
-40.9995,
+41.0,
 28.658
 ],
 "kural": "ilce_merkezi",
@@ -555,6 +555,24 @@
 "km": 128.0
 },
 {
+"id": "ŞRJ/16396",
+"kaynak": "e",
+"ad": "Kartal Dr. Lütfi Kırdar Şehir Hastanesi",
+"il": "İstanbul",
+"eski": [
+39.91258,
+32.77806
+],
+"yeni": [
+40.913846,
+29.174132
+],
+"kural": "kaynak",
+"neden": "il_uzak",
+"dayanak": "trugo5551",
+"km": 324.8
+},
+{
 "id": "ŞRJ/17290",
 "kaynak": "e",
 "ad": "İğneada Resort Otel",
@@ -591,6 +609,24 @@
 "km": 41.7
 },
 {
+"id": "ŞRJ/19543",
+"kaynak": "e",
+"ad": "O107 Oksijen Bursa Batı İstanbul Yönü",
+"il": "Bursa",
+"eski": [
+40.67217,
+35.83022
+],
+"yeni": [
+40.232309,
+28.781493
+],
+"kural": "kaynak",
+"neden": "il_uzak",
+"dayanak": "trugo7669",
+"km": 598.3
+},
+{
 "id": "ŞRJ/21609",
 "kaynak": "e",
 "ad": "TOGER - HAZRETİ ÜZEYR PEYGAMBER TÜRBESİ",
@@ -607,6 +643,24 @@
 "neden": "il_uzak",
 "dayanak": "ocm477965",
 "km": 130.2
+},
+{
+"id": "ŞRJ/21851",
+"kaynak": "e",
+"ad": "ANADOLU OSB DC - 2",
+"il": "Ankara",
+"eski": [
+39.792843,
+32.395708
+],
+"yeni": [
+39.795374,
+32.39913
+],
+"kural": "kaynak",
+"neden": "ilce_uyumsuz",
+"dayanak": "epsisep06909dc800001",
+"km": 0.4
 },
 {
 "id": "ŞRJ/22140",
@@ -787,6 +841,24 @@
 "neden": "ilce_uyumsuz",
 "dayanak": "trugo9461",
 "km": 50.9
+},
+{
+"id": "ŞRJ/9175",
+"kaynak": "e",
+"ad": "Trabzon Yeni Otogar",
+"il": "Trabzon",
+"eski": [
+40.99061,
+27.81032
+],
+"yeni": [
+40.990611,
+39.74949
+],
+"kural": "kaynak",
+"neden": "il_uzak",
+"dayanak": "trugo4098",
+"km": 1001.3
 },
 {
 "id": "ŞRJ/17168",
