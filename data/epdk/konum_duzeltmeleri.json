@@ -2,16 +2,16 @@
 "guncelleme": "2026-12-10",
 "ozet": {
 "denetlenen": {
-"e": 13319,
-"r": 6796,
-"o": 781,
+"e": 13325,
+"r": 6799,
+"o": 784,
 "c": 2257
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 127,
+"ilce_uyumsuz": 126,
 "il_uyumsuz": 15,
-"il_uzak": 32,
+"il_uzak": 33,
 "turkiye_disi": 2
 },
 "r": {
@@ -27,17 +27,17 @@
 }
 },
 "duzeltme": {
-"yer_degistirme": 21,
+"yer_degistirme": 22,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 24,
+"kaynak": 23,
 "adres": 2,
 "ilce_merkezi": 5,
-"cikarildi": 10,
+"cikarildi": 11,
 "birakildi": 6
 },
 "korunan": {
-"ilce_uyumsuz": 112,
+"ilce_uyumsuz": 111,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
 "diger_kaynak_il": 83
@@ -341,6 +341,19 @@
 "yeni": null,
 "kural": "cikarildi",
 "neden": "bozuk"
+},
+{
+"id": "ŞRJ/21672",
+"kaynak": "e",
+"ad": "ASTORŞARJ KARAMAN KAZIM KARABEKİR AKARYAKIT",
+"il": "Karaman",
+"eski": [
+39.573708,
+32.123406
+],
+"yeni": null,
+"kural": "cikarildi",
+"neden": "il_uzak"
 },
 {
 "id": "ŞRJ/22366",
@@ -650,24 +663,6 @@
 "neden": "il_uzak",
 "dayanak": "ocm477965",
 "km": 130.2
-},
-{
-"id": "ŞRJ/21672",
-"kaynak": "e",
-"ad": "ASTORŞARJ KARAMAN KAZIM KARABEKİR AKARYAKIT",
-"il": "Karaman",
-"eski": [
-39.573708,
-32.123406
-],
-"yeni": [
-37.22301,
-32.96962
-],
-"kural": "kaynak",
-"neden": "il_uzak",
-"dayanak": "astor3847437d-dfa1-4a90-9ffa-f8c153595f3b",
-"km": 271.6
 },
 {
 "id": "ŞRJ/21851",
@@ -1225,6 +1220,23 @@
 "kural": "yer_degistirme",
 "neden": "il_uyumsuz",
 "km": 101.1
+},
+{
+"id": "ŞRJ/24603",
+"kaynak": "e",
+"ad": "Zeplin Mepa Bmw",
+"il": "Diyarbakır",
+"eski": [
+40.113391,
+37.913011
+],
+"yeni": [
+37.913011,
+40.113391
+],
+"kural": "yer_degistirme",
+"neden": "il_uzak",
+"km": 309.8
 },
 {
 "id": "ŞRJ/7403",
