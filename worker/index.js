@@ -639,7 +639,7 @@ const DURUM_AGLAR = {
   ecojet: ocpiAg("ecojet"),
   solinved: { anahtar: "https://wattkac.com/__durum/solinved", cek: solCek },
   ovolt: { anahtar: "https://wattkac.com/__durum/ovolt", cek: ovoltCek },
-  astor: { anahtar: "https://wattkac.com/__durum/astor", cek: astorCek, kimlik: uuidKimlik, enCok: 4 },
+  astor: { anahtar: "https://wattkac.com/__durum/astor", cek: astorCek, kimlik: uuidKimlik, enCok: 40 },
 };
 async function durumCek(ag, getir, env) {
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), DURUM_SURE_MS);

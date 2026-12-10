@@ -358,7 +358,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .pinb.unk{padding-bottom:5px}.pinb.unk .lb{min-width:0;padding:0;width:14px;height:14px;border-radius:50%}.pinb.unk::after{width:7px;height:7px}
 .gpin{position:relative;transform:none;display:inline-block;filter:none}
 .mk.grp.big{width:42px;height:42px;font-size:12px}
-.sortbar{display:flex;gap:6px;overflow-x:auto;margin:0 -12px 10px;padding:2px 12px 4px;scrollbar-width:none}
+.sortbar{display:flex;gap:6px;overflow-x:auto;margin:-4px -12px 8px;padding:6px 12px 6px;scrollbar-width:none;position:sticky;top:-4px;z-index:3;background:var(--card);box-shadow:0 1px 0 var(--line)}
+/* Listede istasyonun anlık durumu: yeşil müsait, sarı dolu, kırmızı arızalı / pasif, gri bilinmiyor */
+.sdot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:#C3CAD5;border:1px solid var(--dot-ring)}
+.sdot.bos{background:#16A34A}.sdot.dolu{background:#F5B700}.sdot.ariza{background:#DC2626}
+.stn.ucuz{border:2px solid #D4A017;padding:11px;box-shadow:0 0 0 3px rgba(212,160,23,.16)}
+.ucz{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2px;color:#5C4300;background:#F7D774;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .sortbar::-webkit-scrollbar{display:none}
 .sortbar .chip{min-height:34px;padding:6px 12px;font-size:13px}
 .mk.unk{width:16px;height:16px;font-size:0;--bg-b:#94A3B8}
@@ -2134,7 +2139,8 @@ function renderSheet() {
     const items = M.group.map(id => M.byId.get(id)).filter(Boolean).map(prep);
     if (items.length) {
       h.innerHTML = `<span class="back">${IC.geri}Tüm liste</span><span class="tg" style="color:var(--mut)">Bu noktada ${items.length} istasyon</span>`;
-      b.innerHTML = items.map(stationItem).join(""); return;
+      M.ucuzId = enUcuz(items);
+      b.innerHTML = items.map(stationItem).join(""); listeDurumIste(items); return;
     }
     M.group = null;
   }
@@ -2156,6 +2162,7 @@ function renderSheet() {
     // Yol üstünde çevre süzgeci listenin üstünde de (mola yeri arayan için); aynı durum filtre penceresindeki "Yakınında" bölümüyle ortak
     + (M.yol && M.yol.alt ? `<div class="cvchips yalt" role="group" aria-label="Güzergâh">${M.yol.alt.map((a, i) => `<button class="chip" data-yalt="${i}" aria-pressed="${M.yol.ai === i}">${esc(a.ad)} <small>${fmtAdet(Math.round(a.km))} km · ${sureAd(a.dk)}</small></button>`).join("")}</div>` : "")
     ;
+  M.ucuzId = enUcuz(M.view);
   let html = (M.yol && M.yol.disari && M.yol.yer ? `<div class="ydis" role="status"><span>Yoldan çıkmışsın gibi görünüyor.</span><button class="btn" data-yyen="1">↻ Yolu buradan yenile</button></div>` : "")
     + M.view.slice(0, M.shown).map(stationItem).join("");
   if (M.view.length > M.shown) html += `<button class="btn more" id="more">Daha fazla göster (${M.view.length - M.shown})</button>`;
@@ -2164,6 +2171,76 @@ function renderSheet() {
     + (mFiltreVar() ? `<button class="btn more" data-mclear="1">Filtreleri temizle</button>` : "");
   if (hidden) html += `<button class="btn more" data-showunk="1">Tanımsız ${hidden} istasyonu da göster</button>`;
   b.innerHTML = sortbar + html + `<div class="credit">Veri: EPDK, ağların resmi haritaları, © OpenStreetMap, © Open Charge Map</div>`;
+  listeDurumIste(M.view.slice(0, M.shown));
+}
+// Listede gösterilen fiyat (Kartımla en ucuz sıralamasında kartlı fiyat)
+const gosterilenFiyat = s => (M.sort === "kamp" && s.deal ? s.deal.v : s.final);
+// Listedeki en uygun fiyatlı istasyon (eşitlikte listede önce gelen); tek istasyonda işaretlenmez
+function enUcuz(view) {
+  let en = null, id = null;
+  if (view.length < 2) return null;
+  for (const s of view) { const v = gosterilenFiyat(s); if (typeof v === "number" && v > 0 && (en === null || v < en)) { en = v; id = s.id; } }
+  return id;
+}
+/* Listede anlık durum dairesi. Anlık durumu veren ağlar toplu sorulur (sunucu: /api/durum/<ağ>, tarayıcı: electroop), EPDK yalnızca
+   listenin ilk LD_EPDK istasyonu için (istasyon başına bir istek). Sonuç LD_SN saniye saklanır; anlık durum yoksa ağın
+   günlük listesindeki pasif bilgisi kırmızı gösterilir. */
+const LD = new Map(), LD_SN = 90, LD_EPDK = 6, LD_BEK = new Set(), LD_EPDK_T = [];   // LD_EPDK_T: son 1 dk'daki EPDK istekleri (en çok 12)
+const SD_AD = { bos: "Müsait", dolu: "Dolu", ariza: "Arızalı ya da bakımda", "": "Anlık durum bilinmiyor" };
+function durumOzet(vals) {
+  let b = 0, d = 0, a = 0;
+  for (const x of vals) {
+    if (x === "bos") b++; else if (x === "sarj") d++;
+    else if (x && typeof x === "object") { b += x.bos || 0; d += x.dolu || 0; a += x.ariza || 0; }
+  }
+  return b ? "bos" : d ? "dolu" : a ? "ariza" : null;
+}
+function listeDurum(s) {
+  const c = LD.get(s.id);
+  if (c && Date.now() - c.t < LD_SN * 1000 && c.v) return c.v;
+  return s.pasif ? "ariza" : null;
+}
+function ldYaz(id, v) {
+  LD.set(id, { v, t: Date.now() });
+  const s = M.byId && M.byId.get(id), son = v || (s && s.pasif ? "ariza" : null);
+  for (const el of document.querySelectorAll(".sdot[data-sd]")) {
+    if (el.dataset.sd !== id) continue;
+    el.className = "sdot " + (son || ""); el.setAttribute("aria-label", SD_AD[son || ""]); el.title = SD_AD[son || ""];
+  }
+}
+function listeDurumIste(items) {
+  const simdi = Date.now(), gruplar = {};
+  let epdk = 0;
+  for (const s of items) {
+    const c = LD.get(s.id);
+    if ((c && simdi - c.t < LD_SN * 1000) || LD_BEK.has(s.id)) continue;
+    const ag = durumAg(s);
+    if (ag === "epdk") {
+      while (LD_EPDK_T.length && simdi - LD_EPDK_T[0] > 60000) LD_EPDK_T.shift();
+      if (++epdk > LD_EPDK || LD_EPDK_T.length >= 12) continue;
+      LD_EPDK_T.push(simdi);
+    }
+    if (!ag) continue;
+    (gruplar[ag] = gruplar[ag] || []).push(s);
+  }
+  for (const [ag, ss] of Object.entries(gruplar)) {
+    ss.forEach(s => LD_BEK.add(s.id));
+    const a = DURUM_AG[ag], bitir = sonuc => ss.forEach(s => { LD_BEK.delete(s.id); ldYaz(s.id, sonuc ? sonuc(s) : null); });
+    if (a.yol === "tarayici") {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), OCPI_SURE_MS);
+      ocpiHarita(a.slug, ac.signal).then(h => bitir(s => durumOzet(s.cih.flatMap(id => h.get(String(id)) || []))))
+        .catch(() => bitir(null)).finally(() => clearTimeout(to));
+    } else if (ag === "epdk") {
+      for (const s of ss) fetch(`/api/durum/epdk?c=${encodeURIComponent(s.eid)}`).then(r => r.ok ? r.json() : null)
+        .then(j => { LD_BEK.delete(s.id); ldYaz(s.id, j && j.ok ? durumOzet(Object.values(j.cihazlar || {})) : null); })
+        .catch(() => { LD_BEK.delete(s.id); ldYaz(s.id, null); });
+    } else {
+      const ids = [...new Set(ss.flatMap(s => s.cih || []))].slice(0, a.enCok || 20);
+      fetch(`/api/durum/${ag}?c=` + ids.map(encodeURIComponent).join(",")).then(r => r.ok ? r.json() : null)
+        .then(j => bitir(j && j.ok ? s => durumOzet((s.cih || []).map(id => j.cihazlar[id]).filter(Boolean)) : null))
+        .catch(() => bitir(null));
+    }
+  }
 }
 // Bilinen ağların tanıtıcı renkleri ve kısaltmaları (logo yerine). Renkler yaklaşık; kolayca değiştirilebilir.
 const BRAND = {
@@ -2198,8 +2275,9 @@ function stationItem(s) {
   const useCard = M.sort === "kamp" && s.deal, kk = campKinds(s);
   const v = useCard ? s.deal.v : s.final;
   const price = v === null || v === undefined ? "" : (useCard || s.net ? `<s>${fmtNum(s.price.v)}</s><span class="deal">${fmtNum(v)} TL/kWh</span>` : `<span class="pr">${fmtNum(v)} TL/kWh</span>`);
-  return `<button class="stn ${s.id === M.sel ? "sel" : ""}" data-sid="${esc(s.id)}">
-    <div class="r1"><span class="nm">${brandStyle(s) ? `<span class="bdot" style="--bg-b:${brandStyle(s)[0]}"></span>` : ""}${esc(head)}</span><span class="ds"${M.yol && s.yk !== null ? ` title="Yol boyunca ${yolIleriTxt(s.yk)} ileride"` : ""}>${(M.yol && s.yk !== null ? yolIleriTxt(s.yk) : fmtKm(s.d))}</span></div>
+  const sd = listeDurum(s), ucz = M.ucuzId === s.id;
+  return `<button class="stn ${s.id === M.sel ? "sel" : ""}${ucz ? " ucuz" : ""}" data-sid="${esc(s.id)}">
+    <div class="r1"><span class="nm"><span class="sdot ${sd || ""}" data-sd="${esc(s.id)}" role="img" aria-label="${SD_AD[sd || ""]}" title="${SD_AD[sd || ""]}"></span>${esc(head)}${ucz ? `<span class="ucz">En ucuz</span>` : ""}</span><span class="ds"${M.yol && s.yk !== null ? ` title="Yol boyunca ${yolIleriTxt(s.yk)} ileride"` : ""}>${(M.yol && s.yk !== null ? yolIleriTxt(s.yk) : fmtKm(s.d))}</span></div>
     ${sub ? `<div class="sub">${sub}</div>` : ""}
     <div class="r2">${tb || s.kw ? `<span class="pill ${tb ? (s.hasDc ? "dc" : "ac") : ""}">${[tb, s.kw ? Math.round(s.kw) + " kW" : ""].filter(Boolean).join(" · ")}</span>` : ""}${price}
       ${kk.ag.length && !s.net ? `<span class="tag ag" title="Şarj ağının kendi indirimi" aria-label="Şarj ağı indirimi">${IC.ag}</span>` : ""}${useCard ? (s.deal.c.tip === "uygulama" && !s.deal.c.kart ? `<span class="tag uy" title="${esc(s.deal.c.kurum)} uygulamasıyla">${IC.uygulama}${esc(s.deal.c.kurum.split(" ")[0])}</span>`
@@ -2432,7 +2510,7 @@ const DURUM_AG = {
   // Ovolt istasyon başına müsait/toplam soket sayısı verir ({bos, dolu, toplam}); müsait olmayan soket şarjda ya da hizmet dışı olabilir
   ovolt: { birim: "istasyonun", kaynak: "Anlık durum Ovolt'un kendi haritasından (ovolt.com.tr)", dolu: "müsait değil" },
   // ASTOR: lokasyon başına {bos, dolu, ariza, toplam} (Astor'un kendi sistemi, WattKaç sunucusu aracılığıyla)
-  astor: { birim: "soketin", kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden" },
+  astor: { birim: "soketin", kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden", enCok: 40 },
   otopriz: { birim: "ünitenin", yol: "tarayici", slug: "otopriz" },
   neva: { birim: "ünitenin", yol: "tarayici", slug: "nevasarj" },
   epsis: { birim: "ünitenin", yol: "tarayici", slug: "epsis" },
@@ -2508,6 +2586,7 @@ function durumIste(s, ag) {
     clearTimeout(to);
     if (DUR.ac !== ac || DUR.id !== id) return;   // detay kapandı ya da başka istasyon seçildi (zaman aşımında iptal: d null)
     DUR.ac = null; DUR.d = d || null;
+    if (d) LD.set(id, { v: durumOzet(Object.values(d.cihazlar || {})), t: Date.now() });
     const el = $("durum");
     if (el && M.sel === id) el.outerHTML = durumHtml(ag);
     const pn = $("pasifnot");
