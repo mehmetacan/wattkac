@@ -52,7 +52,7 @@ Kaynaklar (her biri ağın kendi sitesindeki haritanın kullandığı adres):
                Hepsinde konut sitesi / test / sahada olmayan / şirket içi istasyonlar ayıklanır ve raporlanır (YENI_HARIC); her ağın
                listesi aynı ağın EPDK kayıtlarıyla karşılaştırılıp özeti yazılır, eşleşen EPDK numaraları "e"de tutulur.
   ASTOR Şarj   https://astorsarj.com.tr/harita/ (haritanın listesi map-api.echargo.com/api/app/list sunucu isteklerine 404 veriyor;
-               kullanıcı kararıyla (10 Aralık 2026) harita sayfası haftada bir tarayıcıda açılır: tools/astor_liste.mjs →
+               kullanıcı kararıyla (10 Aralık 2026) harita sayfası günde bir tarayıcıda açılır: tools/astor_liste.mjs →
                data/aglar/astor_ham.json; burada o dosya okunur, istek atılmaz)
 
 Kurallar: günde bir kez, her kaynağa tek istek (BIG Station: 100'erlik sayfalar, aralarında 1 sn); anahtar/oturum gerektiren kaynaklar KULLANILMAZ.
@@ -61,7 +61,7 @@ Yalnızca bazı ağları çekmek için adlarını verin: python3 tools/ag_istasy
 Elle güncellenen electroop kopyası (EKA Enerji; iş akışında 403 alan Otopriz/Neva/Lumicle/Ecojet de; uca istek atılmaz): python3 tools/ag_istasyonlari.py eka --dosya <ocpi.json> [--tarih …]
 Kayıt alanları istasyon_cek.py ile aynıdır (i, a, o, n, b, k, t, ac, dc, c, ad) + pr (soket fiyatları, varsa).
 """
-import html, json, math, pathlib, re, sys, urllib.parse, urllib.request, datetime, zlib
+import collections, html, json, math, pathlib, re, sys, urllib.parse, urllib.request, datetime, zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from html.parser import HTMLParser
@@ -153,30 +153,49 @@ def wat():
 
 
 def astor():
-    """ASTOR Şarj: haritanın kendi listesi (map-api.echargo.com/api/app/list) sunucu isteklerine 404 veriyor; liste haftada bir
+    """ASTOR Şarj: haritanın kendi listesi (map-api.echargo.com/api/app/list) sunucu isteklerine 404 veriyor; liste günde bir
     tools/astor_liste.mjs ile harita sayfası tarayıcıda açılarak alınır (data/aglar/astor_ham.json). Kayıtlar ünite düzeyinde:
-    aynı lokasyondaki üniteler (AC-1, DC-1 …) tek istasyonda toplanır; yön ayrımı (ör. "Adana Yönü") lokasyon adındadır."""
+    aynı lokasyondaki üniteler (AC-1, DC-1 …) tek istasyonda toplanır; yön ayrımı (ör. "Adana Yönü") lokasyon adındadır.
+    Arıza: çekim anında arızalı ("broked") ya da bakımda olan soketler sayılır; hepsi arızalıysa istasyon pasif, bir kısmıysa
+    "ariza" (arızalı soket sayısı). Fiyat: haritadaki kWh fiyatı; ağın en çok görülen fiyatından farklıysa istasyona "pr" yazılır,
+    en çok görülen AC/DC fiyatı dosyanın "fiyat" alanında (veri_kontrol.py tarifeler.json ve ağın kampanyasıyla karşılaştırır)."""
     j = json.loads((OUT / "astor_ham.json").read_text(encoding="utf-8"))
-    EK["astor"] = {"cekildi": j["cekildi"], "not": "liste haftada bir harita sayfası tarayıcıda açılarak alınır (tools/astor_liste.mjs)"}
     lok = {}
     for s in j.get("items") or []:
         a, o = s.get("latitude"), s.get("longitude")
         if not ok_coord(a, o) or s.get("isPublic") is False:
             continue
         lok.setdefault(s.get("locationId") or s.get("id"), []).append(s)
+    fiyatli = lambda c: isinstance(c.get("energyPrice"), (int, float)) and c["energyPrice"] > 0
+    tum = [c for us in lok.values() for u in us for c in u.get("connectors") or [] if fiyatli(c)]
+    cok = {}
+    for k, t in (("ac", 1), ("dc", 2)):
+        say = collections.Counter(c["energyPrice"] for c in tum if c.get("type") == t)
+        if say:
+            cok[k] = say.most_common(1)[0][0]
+    fiyat = {**cok, "farkli_istasyon": 0}
+    EK["astor"] = {"cekildi": j["cekildi"], "fiyat": fiyat,
+                   "not": "liste günde bir harita sayfası tarayıcıda açılarak alınır (tools/astor_liste.mjs); fiyat ve arıza çekim anındaki durumdur"}
     out = []
     for lid, us in lok.items():
         cons = [c for u in us for c in u.get("connectors") or []]
         acs = [c for c in cons if c.get("type") == 1]
         dcs = [c for c in cons if c.get("type") == 2]
-        fiyat = lambda cs: min((c["energyPrice"] for c in cs if isinstance(c.get("energyPrice"), (int, float)) and c["energyPrice"] > 0), default=None)
-        pr = {k: v for k, v in (("ac", fiyat(acs)), ("dc", fiyat(dcs))) if v is not None}
+        pr = {}
+        for k, cs in (("ac", acs), ("dc", dcs)):
+            v = min((c["energyPrice"] for c in cs if fiyatli(c)), default=None)
+            if v is not None and v != cok.get(k):
+                pr[k] = v
+        if pr:
+            fiyat["farkli_istasyon"] += 1
+        ariza = sum(1 for c in cons if c.get("durum") == 1 or c.get("bakim"))
         powers = [c["power"] for c in cons if isinstance(c.get("power"), (int, float))]
         a = sum(u["latitude"] for u in us) / len(us); o = sum(u["longitude"] for u in us) / len(us)
         out.append(clean({"i": f"astor{lid}", "a": round(a, 5), "o": round(o, 5),
                           "n": " ".join((us[0].get("locationName") or us[0].get("displayName") or "").split()), "b": "ASTOR Şarj",
                           "ac": len(acs), "dc": len(dcs), "c": len(cons), "k": round(max(powers)) if powers else 0,
-                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": " ".join((us[0].get("address") or "").split()), "pr": pr}))
+                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": " ".join((us[0].get("address") or "").split()), "pr": pr,
+                          **({"pasif": 1} if cons and ariza == len(cons) else {"ariza": ariza} if ariza else {})}))
     return out
 
 def trugo():

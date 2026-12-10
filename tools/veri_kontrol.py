@@ -27,7 +27,7 @@ TARAMA_GUN = 2   # günlük tarama en fazla bu kadar gün gecikebilir
 FIYAT_GUN = 7    # fiyatlar en fazla bu kadar gün kontrolsüz kalabilir
 KONUM_CIKAN = 0.01    # konum denetiminin haritadan çıkardığı kayıt / istasyon sayısı bu oranı aşarsa uyarı
 KONUM_DEGISEN = 0.02  # konumu değiştirilen kayıt oranı bunu aşarsa uyarı
-HAFTALIK_GUN = 14     # haftada bir tarayıcıyla alınan ağ listesi (ASTOR: tools/astor_liste.mjs) bundan eskiyse uyarı
+GUNLUK_LISTE_GUN = 3  # günde bir tarayıcıyla alınan ağ listesi (ASTOR: tools/astor_liste.mjs) bundan eskiyse uyarı
 KOPYA_GUN = 60        # elle güncellenen ağ kopyası en fazla bu kadar gün eski olabilir (sonra uyarı)
 # Günlük iş akışının çekemediği (bot korumalı), kullanıcının tarayıcısından elle kopyalanan ağ listeleri: dosya → (ağ adı, ne istenmeli)
 # (tek liste: yeni kopya ağı buraya eklenir; site metni için istasyon_birlestir.py "not" alanına bakar)
@@ -379,10 +379,29 @@ def elle_kopyalar(bugun):
         elif gun_farki(c, bugun) > KOPYA_GUN:
             uyari(f"{ad} kopyası {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); kullanıcıdan {iste} istenmeli")
     f = KOK / "data/aglar/astor.json"
-    c = json.loads(f.read_text(encoding="utf-8")).get("cekildi") or "" if f.exists() else ""
-    if f.exists() and TARIH.match(c) and gun_farki(c, bugun) > HAFTALIK_GUN:
-        uyari(f"ASTOR Şarj listesi {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); haftalık tarayıcı çekimi "
+    j = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    c = j.get("cekildi") or ""
+    if f.exists() and TARIH.match(c) and gun_farki(c, bugun) > GUNLUK_LISTE_GUN:
+        uyari(f"ASTOR Şarj listesi {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); günlük tarayıcı çekimi "
               "(İstasyon verisini güncelle → tools/astor_liste.mjs) başarısız oluyor olabilir")
+    # Haritadaki fiyat, tarifeler.json'daki liste fiyatı ya da ağın kendi kampanyasındaki fiyat olmalı; değilse fiyat değişmiştir
+    fiyat = j.get("fiyat") or {}
+    if fiyat:
+        t = (json.loads((KOK / "site/tarifeler.json").read_text(encoding="utf-8")).get("aglar") or {}).get("ASTOR Şarj") or {}
+        bilinen = {round(float(v), 2) for k in ("ac", "dc") for v in ((t.get(k) or {}).get("min"), (t.get(k) or {}).get("max")) if v}
+        k = json.loads((KOK / "data/kampanyalar.json").read_text(encoding="utf-8"))
+        for ist in k.get("istasyonlar") or []:
+            if ist.get("id") == "astor":
+                for o in ist.get("own") or []:
+                    if not o.get("bit") or o["bit"] >= str(bugun):
+                        bilinen |= {float(x.replace(",", ".")) for x in re.findall(r"\b\d{1,2},\d{2}\b", " ".join(str(o.get(a) or "") for a in ("big", "det", "kosul")))}
+        for tur in ("ac", "dc"):
+            v = fiyat.get(tur)
+            if isinstance(v, (int, float)) and round(v, 2) not in bilinen:
+                uyari(f"ASTOR Şarj haritasında {tur.upper()} fiyatı {v} TL/kWh: tarifeler.json'daki liste fiyatında ve geçerli kampanyada yok; "
+                      "fiyat değişmiş olabilir (resmi sayfa kontrol edilip tarifeler.json / kampanya güncellenmeli)")
+        if fiyat.get("farkli_istasyon"):
+            uyari(f"ASTOR Şarj: {fiyat['farkli_istasyon']} istasyonda fiyat ağın genelinden farklı (istasyona özel fiyat haritada gösteriliyor)")
 
 
 def main():
