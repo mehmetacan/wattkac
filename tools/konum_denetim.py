@@ -28,6 +28,11 @@ EPDK kaydı için onarım sırası:
   b. Basamak hatası: enlem ya da boylamın tam kısmı ±1 ya da ilk iki ondalığından biri değiştirilerek bulunan aday
      ilçesine uyuyor VE aynı istasyonun/tesisin başka bir kaydı (OSM, OCM, resmi liste, başka EPDK kaydı, tesis
      eşleşmesi) adaya BASAMAK_M içindeyse kabul edilir. Bağımsız doğrulama yoksa koordinat uydurulmaz.
+  b2. Rakam kayması (bayraksız kayıtlarda da): enlem ya da boylamda yan yana iki ondalık rakam yer değiştirmiş olabilir
+     (ŞRJ ASTORŞARJ Şanlıurfa Park Hayat Kuzey 38,5268 → doğrusu 38,5628). Kayıt il/ilçesine uyduğu için başka kural
+     yakalamaz. Aday nokta ≥ 800 m uzaktaysa, adayın KAYMA_M içinde aynı tesisin (marka farklı olabilir; ad benzerliği
+     ≥ 0,6 ve en az iki ortak ayırt edici sözcük) başka kaynaktaki kaydı varsa VE şimdiki konumun 300 m içinde aynı
+     tesisten hiçbir kayıt yoksa düzeltilir.
   c. Addaki yer adı (güvenilir bir ilçenin adı) şimdiki konumun yakınındaysa koordinat doğru, adres yanlış sayılır: bırakılır.
   d. Başka kaynaktan onarım: aynı istasyon (marka anahtarı aynı + ad benzer, ya da ayırt edici tesis adı aynı) adresteki
      ilçede/ilde başka kaynakta varsa onun konumu alınır; q o kaynağınki olur. Öncelik: resmi ağ listesi (r) > OSM (o) /
@@ -61,11 +66,13 @@ IL_UZAK_KM = 80.0     # bunun ötesi (ya da IL_ARAMA_KM içinde ilinden hiç nok
 IL_ARAMA_KM = 120.0
 IL_ORAN = 1.5         # şüpheli sayılmak için başka ilin noktaları bu kat daha yakın olmalı (il sınırındaki kayıtlar için)
 ILCE_TABAN_KM = 25.0  # ilçe eşiği en az bu kadar (büyük ilçeler)
+KAYMA_M = 120         # rakam kayması düzeltmesinde aday noktanın aynı tesisteki başka kayda en fazla uzaklığı
 BASAMAK_M = 300       # basamak düzeltmesinin aynı istasyonun başka kayıttaki konumuna en fazla uzaklığı
 
 KURAL = {
     "yer_degistirme": "enlem/boylam yer değiştirmiş; takas edildi",
     "basamak": "tek basamak hatası; başka kaynakla doğrulanan düzeltme",
+    "rakam_kaymasi": "yan yana iki ondalık rakam yer değiştirmiş; aynı tesisteki başka kayıtla doğrulanan düzeltme",
     "kaynak": "aynı istasyonun başka kaynaktaki konumu alındı",
     "adres": "aynı adresin adres araması (yaklaşık)",
     "ilce_merkezi": "ilçe merkezine yerleştirildi (yaklaşık)",
@@ -480,6 +487,37 @@ def denetle(epdk, resmi, osm, ocm, poi, cache, anahtar, yaz=True):
                     break
         return best
 
+    def kayma_adaylari(a, o):
+        out = []
+        for hangi, v in ((0, a), (1, o)):
+            st = ("%.6f" % v).rstrip("0")
+            i = st.index(".")
+            for k in range(i + 1, len(st) - 1):
+                l = list(st); l[k], l[k + 1] = l[k + 1], l[k]
+                w = float("".join(l))
+                if w != v:
+                    out.append((w, o) if hangi == 0 else (a, w))
+        return out
+
+    def ayni_tesis(r, s):
+        if s is r or (s.kaynak == r.kaynak and s.kimlik == r.kimlik) or s.kaynak in ("k", "p"):
+            return False
+        haric = {r.marka, s.marka, "merkez"} | ({harfler(r.il)} if r.il else set()) | ({r.ilce} if r.ilce else set())
+        ortak = {x for x in ad_parcalari(r.ad, haric) if len(x) >= 3} & {x for x in ad_parcalari(s.ad, haric) if len(x) >= 3}
+        return len(ortak) >= 2 and benzer(r.ad, s.ad, haric) >= 0.6
+
+    def kayma_duzelt(r):
+        if not gecerli(r.a, r.o) or any(ayni_tesis(r, s) for _, s in temiz.yakin(r.a, r.o, 0.3)):
+            return None
+        best = None
+        for ca, co in kayma_adaylari(r.a, r.o):
+            if km(r.a, r.o, ca, co) < 0.8 or not yerinde(r, ca, co):
+                continue
+            for d, s in temiz.yakin(ca, co, KAYMA_M / 1000):
+                if ayni_tesis(r, s) and (best is None or d < best[0]):
+                    best = (d, ca, co, s)
+        return best
+
     def konum_dogrulayan(r):
         """Kaydın şimdiki konumunu bağımsız bir kaynak (OSM/OCM/resmi liste) doğruluyor mu? Aynı istasyon BASAMAK_M içinde,
         ama birebir aynı koordinatta değil (birebir aynısı çoğunlukla EPDK'dan kopyadır, bağımsız sayılmaz)."""
@@ -535,6 +573,9 @@ def denetle(epdk, resmi, osm, ocm, poi, cache, anahtar, yaz=True):
     for r in K:
         b = r.bayrak
         if b is None:
+            x = kayma_duzelt(r) if r.kaynak == "e" else None
+            if x:
+                kaydet(r, "rakam_kaymasi", x[1], x[2], "e", x[3].kimlik)
             continue
         if b == "yurt_disi":
             yurt_disi += 1; sil.add(r.kimlik)
@@ -625,9 +666,9 @@ def denetle(epdk, resmi, osm, ocm, poi, cache, anahtar, yaz=True):
 
 def ozet_satiri(rapor):
     s, k = rapor["ozet"]["duzeltme"], rapor["ozet"]["korunan"]
-    return ("konum denetimi: yer değiştirme %d, basamak düzeltmesi %d, başka kaynaktan %d, adres araması %d, ilçe merkezi %d, "
+    return ("konum denetimi: yer değiştirme %d, basamak düzeltmesi %d, rakam kayması %d, başka kaynaktan %d, adres araması %d, ilçe merkezi %d, "
             "çıkarılan %d; doğrulanamadığı için olduğu gibi bırakılan %d, yurt dışı %d" % (
-                s["yer_degistirme"], s["basamak"], s["kaynak"], s["adres"], s["ilce_merkezi"], s["cikarildi"],
+                s["yer_degistirme"], s["basamak"], s["rakam_kaymasi"], s["kaynak"], s["adres"], s["ilce_merkezi"], s["cikarildi"],
                 sum(k.values()), rapor["ozet"]["yurt_disi"]))
 
 

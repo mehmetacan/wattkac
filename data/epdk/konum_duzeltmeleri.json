@@ -1,5 +1,5 @@
 {
-"guncelleme": "2026-12-09",
+"guncelleme": "2026-12-10",
 "ozet": {
 "denetlenen": {
 "e": 13319,
@@ -29,6 +29,7 @@
 "duzeltme": {
 "yer_degistirme": 21,
 "basamak": 4,
+"rakam_kaymasi": 1,
 "kaynak": 22,
 "adres": 2,
 "ilce_merkezi": 5,
@@ -62,6 +63,7 @@
 "kurallar": {
 "yer_degistirme": "enlem/boylam yer değiştirmiş; takas edildi",
 "basamak": "tek basamak hatası; başka kaynakla doğrulanan düzeltme",
+"rakam_kaymasi": "yan yana iki ondalık rakam yer değiştirmiş; aynı tesisteki başka kayıtla doğrulanan düzeltme",
 "kaynak": "aynı istasyonun başka kaynaktaki konumu alındı",
 "adres": "aynı adresin adres araması (yaklaşık)",
 "ilce_merkezi": "ilçe merkezine yerleştirildi (yaklaşık)",
@@ -859,6 +861,24 @@
 "neden": "il_uzak",
 "dayanak": "trugo4098",
 "km": 1001.3
+},
+{
+"id": "ŞRJ/12800",
+"kaynak": "e",
+"ad": "ASTORŞARJ ŞANLIURFA PARK HAYAT KUZEY",
+"il": "Şanlıurfa",
+"eski": [
+37.1991,
+38.5268
+],
+"yeni": [
+37.1991,
+38.5628
+],
+"kural": "rakam_kaymasi",
+"neden": null,
+"dayanak": "enyakit63003",
+"km": 3.2
 },
 {
 "id": "ŞRJ/17168",

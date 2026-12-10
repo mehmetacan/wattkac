@@ -395,6 +395,28 @@ def main():
     for r in resmi:
         for f in ("e", "il", "ilce"):  # yalnızca eşleştirme için (EPDK numaraları, ağın il/ilçe alanı)
             r.pop(f, None)
+    # Adı yalnızca marka olan OSM/OCM kaydı ("Astorşarj"): 400 m içindeki aynı markalı EPDK/resmi kaydın adı verilir. Otoyol
+    # tesislerinde karşı yöndeki ünite çoğu zaman böyle adsız girilmiş (Osmaniye Tufan Tesisleri, Mardin → Antalya yönü);
+    # adsız kalınca yolcu tesisi tanıyamıyor. Ad soket/güç bilgisi taşımaz, yalnızca yeri tanıtır.
+    adlandi = 0
+    for s in extra:
+        kb = key(s.get("b") or (ops[s["p"]] if isinstance(s.get("p"), int) else s.get("p")) or s.get("n") or "")
+        nk = [x for x in re.sub(r"[^a-z0-9 ]", " ", fold(s.get("n") or "")).split() if x not in ("sarj", "istasyonu", "istasyon")]
+        if len(kb) < 4 or len(nk) > 1 or (nk and not (nk[0].startswith(kb) or kb.startswith(nk[0]))):
+            continue
+        best, bd = None, 400
+        cx, cy = cell(s["a"], s["o"])
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for r in grid.get((cx + dx, cy + dy), []) + [x for _, x in xgrid.get((cx + dx, cy + dy), []) if x.get("q") == "r"]:
+                    rk = key(r.get("b") or "")
+                    if len(rk) >= 4 and (rk.startswith(kb) or kb.startswith(rk)) and r.get("n"):
+                        d = dist(s["a"], s["o"], r["a"], r["o"])
+                        if d < bd:
+                            best, bd = r, d
+        if best:
+            s["n"] = best["n"]; adlandi += 1
+    print(f"adı yalnızca marka olan OSM/OCM kaydına yakındaki tesis adı verildi: {adlandi}")
     recs += extra + resmi
     # Seçili istasyon kampanyaları: resmi listedeki "Ad, İlçe" kayıtlarını istasyon adı/ilçe/il ile eşleştir
     secili = json.loads(SECILI.read_text(encoding="utf-8")) if SECILI.exists() else {}
