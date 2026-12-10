@@ -2215,12 +2215,7 @@ function listeDurumIste(items) {
     const c = LD.get(s.id);
     if ((c && simdi - c.t < LD_SN * 1000) || LD_BEK.has(s.id)) continue;
     const ag = durumAg(s);
-    if (ag === "epdk") {
-      while (LD_EPDK_T.length && simdi - LD_EPDK_T[0] > 60000) LD_EPDK_T.shift();
-      if (++epdk > LD_EPDK || LD_EPDK_T.length >= 12) continue;
-      LD_EPDK_T.push(simdi);
-    }
-    if (!ag) continue;
+    if (!ag || (ag === "epdk" && ++epdk > 40)) continue;
     (gruplar[ag] = gruplar[ag] || []).push(s);
   }
   for (const [ag, ss] of Object.entries(gruplar)) {
@@ -2231,9 +2226,22 @@ function listeDurumIste(items) {
       ocpiHarita(a.slug, ac.signal).then(h => bitir(s => durumOzet(s.cih.flatMap(id => h.get(String(id)) || []))))
         .catch(() => bitir(null)).finally(() => clearTimeout(to));
     } else if (ag === "epdk") {
-      for (const s of ss) fetch(`/api/durum/epdk?c=${encodeURIComponent(s.eid)}`).then(r => r.ok ? r.json() : null)
-        .then(j => { LD_BEK.delete(s.id); ldYaz(s.id, j && j.ok ? durumOzet(Object.values(j.cihazlar || {})) : null); })
-        .catch(() => { LD_BEK.delete(s.id); ldYaz(s.id, null); });
+      // Önce toplu uç (Şarj@TR listesindeki "available"; 40 istasyona kadar tek istek). Olmazsa istasyon başına: listenin ilk
+      // LD_EPDK istasyonu, dakikada en çok 12 istek (api.wattkac.com dakikada 60 istek sınırı)
+      fetch(`/api/durum/epdkt?c=` + ss.map(s => encodeURIComponent(s.eid)).join(",")).then(r => r.ok ? r.json() : null)
+        .then(j => { if (!j || !j.ok) throw 0; bitir(s => durumOzet([j.cihazlar[s.eid]].filter(Boolean))); })
+        .catch(() => {
+          ss.forEach(s => LD_BEK.delete(s.id));
+          const simdi = Date.now();
+          while (LD_EPDK_T.length && simdi - LD_EPDK_T[0] > 60000) LD_EPDK_T.shift();
+          for (const s of ss.slice(0, LD_EPDK)) {
+            if (LD_EPDK_T.length >= 12) break;
+            LD_EPDK_T.push(simdi); LD_BEK.add(s.id);
+            fetch(`/api/durum/epdk?c=${encodeURIComponent(s.eid)}`).then(r => r.ok ? r.json() : null)
+              .then(j => { LD_BEK.delete(s.id); ldYaz(s.id, j && j.ok ? durumOzet(Object.values(j.cihazlar || {})) : null); })
+              .catch(() => { LD_BEK.delete(s.id); ldYaz(s.id, null); });
+          }
+        });
     } else {
       const ids = [...new Set(ss.flatMap(s => s.cih || []))].slice(0, a.enCok || 20);
       fetch(`/api/durum/${ag}?c=` + ids.map(encodeURIComponent).join(",")).then(r => r.ok ? r.json() : null)

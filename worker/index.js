@@ -464,6 +464,26 @@ async function astorCek(getir, signal, env) {
   return harita;
 }
 
+// EPDK toplu: api.wattkac.com/api/stations (Şarj@TR istasyon listesi; her istasyonda "available"). Listede birçok istasyonun
+// durumu tek istekle (ayrı ayrı /availability yerine). Yanıt ~2,5 MB: JSON ayrıştırılmaz, yalnızca istasyon kimliği ("id":…,"lat")
+// ve ardından gelen "available" alanı sırayla okunur (soket kimlikleri "lat" ile gelmediği için karışmaz).
+const EPDK_TOPLU_KALIP = /"id":(\d{6,10}),"lat"|"available":(true|false)/g;
+async function epdkTopluCek(getir, signal, env) {
+  if (!env || !env.EPDK_API_KEY) throw new Error("durum anahtar yok");
+  const r = await getir(`${EPDK_API}/api/stations`, { headers: { accept: "application/json", "X-API-Key": env.EPDK_API_KEY }, signal });
+  if (!r.ok) throw new Error("durum " + r.status);
+  let metin = await r.text();
+  const harita = {};
+  let id = null;
+  for (const m of metin.matchAll(EPDK_TOPLU_KALIP)) {
+    if (m[1]) id = m[1];
+    else if (id) { harita[id] = m[2] === "true" ? "bos" : "sarj"; id = null; }
+  }
+  metin = null;
+  if (Object.keys(harita).length < 1000) throw new Error("durum boş");
+  return harita;
+}
+
 // BIG Station: tek cihaz kaydı → durum (yalnızca status ve liveStatus okunur)
 function cihazDurumu(x) {
   if (!BAGLI.has(x.liveStatus)) return "bilinmiyor";
@@ -640,6 +660,7 @@ const DURUM_AGLAR = {
   solinved: { anahtar: "https://wattkac.com/__durum/solinved", cek: solCek },
   ovolt: { anahtar: "https://wattkac.com/__durum/ovolt", cek: ovoltCek },
   astor: { anahtar: "https://wattkac.com/__durum/astor", cek: astorCek, kimlik: uuidKimlik, enCok: 40 },
+  epdkt: { anahtar: "https://wattkac.com/__durum/epdkt", cek: epdkTopluCek, kimlik: id => /^\d{6,10}$/.test(id), enCok: 40 },
 };
 async function durumCek(ag, getir, env) {
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), DURUM_SURE_MS);
