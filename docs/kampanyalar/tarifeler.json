@@ -600,12 +600,12 @@
         "max": 13.99
       },
       "kaynak": "https://powersarj.com/fiyatlandirma/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-10",
       "gecerlilik": null,
       "adlar": [
         "Powerşarj"
       ],
-      "not": "AC 3,4–22 kW, DC 30–320 kW."
+      "not": "AC 3,4–22 kW, DC 30–320 kW. Liste fiyatı AC 11,19 / DC 13,99. 10 Aralık 2026 – 1 Ocak 2027 Yıl Sonu kampanyasında sayfa AC 9,90 / DC 10,90 gösteriyor: kampanyalar.json → powersarj."
     },
     "önizşarj": {
       "ac": {
