@@ -1747,7 +1747,7 @@ function fromRec(r) {
   const t = { brand: r.b, operator: op, network: r.w, name: r.n, opening_hours: r.h, website: r.u };
   const b = brandOf(t), nm = r.n || "";
   return { id: r.i, lat: r.a, lon: r.o, brand: b.name, known: b.known || (!!r.e && !!b.name), epdk: r.q === "e", named: !!nm, name: nm || b.name || "Şarj istasyonu",
-    kw: r.k || null, types: r.t ? [...r.t] : [], hasAc: !!r.ac || (!r.ac && !r.dc && typeFromName(r.n).ac), hasDc: !!r.dc || (!r.ac && !r.dc && typeFromName(r.n).dc), tags: t, addr: r.ad || "", approx: r.q === "i" || r.q === "m", official: r.q === "r", rl: !!r.rl, rk: !!r.rk, pr: r.pr || null, tesis: r.tesis || "", pasif: !!r.pasif || !!r.bakim, prn: r.prn || "", cih: Array.isArray(r.cih) && r.cih.length ? r.cih : null, sk: r.sk || [], tz: r.tz || [], camp: NETC[b.name] || [], count: r.c || null, eid: r.eid || null, y: r.y || 0, z: Array.isArray(r.z) && r.z.length ? r.z : null, d: 0, mode: null, price: null };
+    kw: r.k || null, types: r.t ? [...r.t] : [], hasAc: !!r.ac || (!r.ac && !r.dc && typeFromName(r.n).ac), hasDc: !!r.dc || (!r.ac && !r.dc && typeFromName(r.n).dc), tags: t, addr: r.ad || "", approx: r.q === "i" || r.q === "m", official: r.q === "r", rl: !!r.rl, rk: !!r.rk, pr: r.pr || null, tesis: r.tesis || "", pasif: !!r.pasif || !!r.bakim, ariza: r.ariza || 0, prn: r.prn || "", cih: Array.isArray(r.cih) && r.cih.length ? r.cih : null, sk: r.sk || [], tz: r.tz || [], camp: NETC[b.name] || [], count: r.c || null, eid: r.eid || null, y: r.y || 0, z: Array.isArray(r.z) && r.z.length ? r.z : null, d: 0, mode: null, price: null };
 }
 async function overpass(lat, lon, rM) {
   const key = `wk.st2.${lat.toFixed(3)}.${lon.toFixed(3)}.${rM}`;
@@ -2401,7 +2401,8 @@ function renderDetail(s0) {
   $("sh-b").innerHTML = `<div class="dtitle"><div class="dtx"><div class="dn">${esc(pretty(s.brand) || s.name)}</div>${alt ? `<div class="alt">${esc(alt)}</div>` : ""}${ozelOlabilir(s) ? `<div class="ozel">Halka açık olmayabilir · konut / site otoparkı</div>` : ""}</div>`
     + `<button class="dhb fbk" data-fbs="${esc(s.id)}" aria-label="Hata bildir" title="Hata bildir">${IC.mesaj}</button></div>
     ${durumAg(s) ? durumHtml(durumAg(s)) : ""}
-    ${s.pasif ? `<p class="dnote bad">Şu an pasif ya da bakımda görünüyor.</p>` : ""}
+    ${s.pasif ? pasifNot(durumAg(s) && DUR.id === s.id ? DUR.d : null) : ""}
+    ${!s.pasif && s.ariza ? `<p class="dnote">Ağın listesinde ${s.ariza} soket arızalı görünüyor (sabah listesi).</p>` : ""}
     ${s.approx ? `<p class="dnote">Konum yaklaşık.</p>` : ""}
     ${rows.length ? `<dl class="kv">${rows.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ""}>${v}</dd>`).join("")}</dl>` : ""}
     <div class="dacts"><button class="btn primary dir" data-yol aria-haspopup="dialog">Yol tarifi al</button></div>
@@ -2440,11 +2441,21 @@ const DURUM_AG = {
 const durumAg = s => { if (s.cih) { const k = Object.keys(DURUM_AG).find(k => k !== "epdk" && (DURUM_AG[k].marka ? s.brand === DURUM_AG[k].marka : s.id.startsWith(k))); if (k) return k; } return s.eid ? "epdk" : null; };
 const DUR = { id: null, ac: null, d: undefined };   // d: undefined = alınıyor, null = alınamadı, {cihazlar} = sonuç
 function durumBirak() { if (DUR.ac) DUR.ac.abort(); DUR.id = null; DUR.ac = null; DUR.d = undefined; }
+// Ağın listesindeki "pasif / bakımda" bilgisi günde bir kez alınır; anlık durum cihazların çalıştığını (boşta ya da
+// şarj ediyor) gösteriyorsa uyarı yumuşatılır: anlık durum daha yeni bilgidir.
+function canliCalisiyor(d) {
+  return !!d && Object.values(d.cihazlar || {}).some(x => x === "bos" || x === "sarj" || (x && typeof x === "object" && (x.bos > 0 || x.dolu > 0)));
+}
+function pasifNot(d) {
+  return canliCalisiyor(d)
+    ? `<p class="dnote" id="pasifnot">Ağın listesinde pasif / bakımda yazıyor, ama anlık durum çalıştığını gösteriyor.</p>`
+    : `<p class="dnote bad" id="pasifnot">Şu an pasif ya da bakımda görünüyor.</p>`;
+}
 function durumHtml(ag) {
   const d = DUR.d;
   if (d === undefined) return `<p class="durum sn" id="durum" aria-live="polite">Durum alınıyor…</p>`;
   if (!d) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum alınamadı</p>`;
-  if (ag === "epdk") { const v = Object.values(d.cihazlar || {})[0]; if (!v) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`; const mu = v === "bos"; return `<p class="durum" id="durum" aria-live="polite"><span class="nk${mu ? "" : " dolu"}" aria-hidden="true"></span>${mu ? "Müsait" : "Dolu / Şarjda"}</p>`; }
+  if (ag === "epdk") { const v = Object.values(d.cihazlar || {})[0]; if (v !== "bos" && v !== "sarj") return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`; const mu = v === "bos"; return `<p class="durum" id="durum" aria-live="polite"><span class="nk${mu ? "" : " dolu"}" aria-hidden="true"></span>${mu ? "Müsait" : "Dolu / Şarjda"}</p>`; }
   let bos = 0, sarj = 0, bil = 0;   // değer "bos" | "sarj" | "bilinmiyor"
   for (const x of Object.values(d.cihazlar || {})) {
     if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { bos += x.bos; sarj += x.dolu; }   // sayı veren ağ (Ovolt)
@@ -2496,6 +2507,8 @@ function durumIste(s, ag) {
     DUR.ac = null; DUR.d = d || null;
     const el = $("durum");
     if (el && M.sel === id) el.outerHTML = durumHtml(ag);
+    const pn = $("pasifnot");
+    if (pn && M.sel === id) pn.outerHTML = pasifNot(DUR.d);
   });
 }
 // Bilgi kutusu: düğmenin hemen altında (yer yoksa üstünde) açılır; aynı düğme, dışarı dokunmak ya da Esc kapatır
