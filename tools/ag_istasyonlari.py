@@ -51,8 +51,9 @@ Kaynaklar (her biri ağın kendi sitesindeki haritanın kullandığı adres):
                (Emlak Konut/TOKİ projeleri) garaj cihazları ve halka açık olup olmadığı yazmıyor: DOGRULA (istasyon_birlestir.py).
                Hepsinde konut sitesi / test / sahada olmayan / şirket içi istasyonlar ayıklanır ve raporlanır (YENI_HARIC); her ağın
                listesi aynı ağın EPDK kayıtlarıyla karşılaştırılıp özeti yazılır, eşleşen EPDK numaraları "e"de tutulur.
-  (ASTOR Şarj'ın haritası map-api.echargo.com kullanıyor ama sunucudan yapılan istekleri reddediyor (HTTP 404);
-   erişim kısıtını aşmaya çalışmıyoruz, ASTOR istasyonları EPDK + OSM'den gelir.)
+  ASTOR Şarj   https://astorsarj.com.tr/harita/ (haritanın listesi map-api.echargo.com/api/app/list sunucu isteklerine 404 veriyor;
+               kullanıcı kararıyla (10 Aralık 2026) harita sayfası haftada bir tarayıcıda açılır: tools/astor_liste.mjs →
+               data/aglar/astor_ham.json; burada o dosya okunur, istek atılmaz)
 
 Kurallar: günde bir kez, her kaynağa tek istek (BIG Station: 100'erlik sayfalar, aralarında 1 sn); anahtar/oturum gerektiren kaynaklar KULLANILMAZ.
 Bir ağın çekimi başarısız olursa o ağın önceki dosyası korunur.
@@ -152,27 +153,31 @@ def wat():
 
 
 def astor():
-    j = json.loads(get("https://map-api.echargo.com/api/app/list", headers={"X-Requested-With": "XMLHttpRequest"},
-                       data={"pageNumber": 1, "count": 10000, "isActive": None, "displayName": None, "connectorType": None, "cityId": None, "countyId": None}))
-    if j.get("state") != 0:
-        raise RuntimeError("ASTOR yanıtı: " + str(j.get("message")))
-    out = []
-    for s in (j.get("result") or {}).get("items") or []:
+    """ASTOR Şarj: haritanın kendi listesi (map-api.echargo.com/api/app/list) sunucu isteklerine 404 veriyor; liste haftada bir
+    tools/astor_liste.mjs ile harita sayfası tarayıcıda açılarak alınır (data/aglar/astor_ham.json). Kayıtlar ünite düzeyinde:
+    aynı lokasyondaki üniteler (AC-1, DC-1 …) tek istasyonda toplanır; yön ayrımı (ör. "Adana Yönü") lokasyon adındadır."""
+    j = json.loads((OUT / "astor_ham.json").read_text(encoding="utf-8"))
+    EK["astor"] = {"cekildi": j["cekildi"], "not": "liste haftada bir harita sayfası tarayıcıda açılarak alınır (tools/astor_liste.mjs)"}
+    lok = {}
+    for s in j.get("items") or []:
         a, o = s.get("latitude"), s.get("longitude")
         if not ok_coord(a, o) or s.get("isPublic") is False:
             continue
-        cons = s.get("connectors") or []
+        lok.setdefault(s.get("locationId") or s.get("id"), []).append(s)
+    out = []
+    for lid, us in lok.items():
+        cons = [c for u in us for c in u.get("connectors") or []]
         acs = [c for c in cons if c.get("type") == 1]
         dcs = [c for c in cons if c.get("type") == 2]
-        price = lambda cs: min([c["tariff"]["energyPrice"] for c in cs if isinstance((c.get("tariff") or {}).get("energyPrice"), (int, float)) and c["tariff"]["energyPrice"] > 0] or [None], key=lambda x: x if x is not None else 1e9)
-        pr = {k: v for k, v in (("ac", price(acs)), ("dc", price(dcs))) if v is not None}
-        powers = [c.get("power") for c in cons if isinstance(c.get("power"), (int, float))]
-        out.append(clean({"i": f"astor{s['id']}", "a": round(a, 5), "o": round(o, 5),
-                          "n": (s.get("locationName") or s.get("displayName") or "").strip(), "b": "ASTOR Şarj",
-                          "ac": int(bool(acs)), "dc": int(bool(dcs)), "c": len(cons), "k": round(max(powers)) if powers else 0,
-                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": (s.get("address") or "").strip(), "pr": pr}))
+        fiyat = lambda cs: min((c["energyPrice"] for c in cs if isinstance(c.get("energyPrice"), (int, float)) and c["energyPrice"] > 0), default=None)
+        pr = {k: v for k, v in (("ac", fiyat(acs)), ("dc", fiyat(dcs))) if v is not None}
+        powers = [c["power"] for c in cons if isinstance(c.get("power"), (int, float))]
+        a = sum(u["latitude"] for u in us) / len(us); o = sum(u["longitude"] for u in us) / len(us)
+        out.append(clean({"i": f"astor{lid}", "a": round(a, 5), "o": round(o, 5),
+                          "n": " ".join((us[0].get("locationName") or us[0].get("displayName") or "").split()), "b": "ASTOR Şarj",
+                          "ac": len(acs), "dc": len(dcs), "c": len(cons), "k": round(max(powers)) if powers else 0,
+                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": " ".join((us[0].get("address") or "").split()), "pr": pr}))
     return out
-
 
 def trugo():
     page = get("https://trugo.com.tr/individual/network")
@@ -2043,6 +2048,7 @@ SOURCES = {"trugo": (trugo, "https://trugo.com.tr/individual/network", 500),
            "oncharge": (oncharge, ONCHARGE_SAYFA, 120),
            "aos": (aos, AOS_SAYFA, 25),
            "otowatt": (otowatt, OTOWATT_SAYFA, 25),
+           "astor": (astor, "https://astorsarj.com.tr/harita/", 150),
            }
 
 

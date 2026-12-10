@@ -27,6 +27,7 @@ TARAMA_GUN = 2   # günlük tarama en fazla bu kadar gün gecikebilir
 FIYAT_GUN = 7    # fiyatlar en fazla bu kadar gün kontrolsüz kalabilir
 KONUM_CIKAN = 0.01    # konum denetiminin haritadan çıkardığı kayıt / istasyon sayısı bu oranı aşarsa uyarı
 KONUM_DEGISEN = 0.02  # konumu değiştirilen kayıt oranı bunu aşarsa uyarı
+HAFTALIK_GUN = 14     # haftada bir tarayıcıyla alınan ağ listesi (ASTOR: tools/astor_liste.mjs) bundan eskiyse uyarı
 KOPYA_GUN = 60        # elle güncellenen ağ kopyası en fazla bu kadar gün eski olabilir (sonra uyarı)
 # Günlük iş akışının çekemediği (bot korumalı), kullanıcının tarayıcısından elle kopyalanan ağ listeleri: dosya → (ağ adı, ne istenmeli)
 # (tek liste: yeni kopya ağı buraya eklenir; site metni için istasyon_birlestir.py "not" alanına bakar)
@@ -377,6 +378,11 @@ def elle_kopyalar(bugun):
             uyari(f"{ad} kopyası ({f.relative_to(KOK)}): 'cekildi' tarihi yok; kullanıcıdan {iste} istenmeli")
         elif gun_farki(c, bugun) > KOPYA_GUN:
             uyari(f"{ad} kopyası {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); kullanıcıdan {iste} istenmeli")
+    f = KOK / "data/aglar/astor.json"
+    c = json.loads(f.read_text(encoding="utf-8")).get("cekildi") or "" if f.exists() else ""
+    if f.exists() and TARIH.match(c) and gun_farki(c, bugun) > HAFTALIK_GUN:
+        uyari(f"ASTOR Şarj listesi {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); haftalık tarayıcı çekimi "
+              "(İstasyon verisini güncelle → tools/astor_liste.mjs) başarısız oluyor olabilir")
 
 
 def main():

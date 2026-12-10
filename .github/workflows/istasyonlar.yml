@@ -36,6 +36,12 @@ jobs:
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/voltup_fiyat.mjs
         continue-on-error: true
+      # ASTOR Şarj'ın harita listesi sunucu isteklerine 404 veriyor: kullanıcı kararıyla (10 Aralık 2026) harita sayfası haftada bir
+      # tarayıcıyla açılır (kopya 6 günden yeniyse atlanır). Başarısız olursa data/aglar/astor_ham.json'daki önceki liste kullanılır.
+      - name: ASTOR Şarj istasyon listesini oku (haftada bir, tarayıcıyla tek sayfa yüklemesi)
+        timeout-minutes: 5
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/astor_liste.mjs ${{ github.event_name == 'workflow_dispatch' && '--zorla' || '' }}
+        continue-on-error: true
       - name: Open Charge Map istasyonlarını çek
         env:
           OCM_API_KEY: ${{ secrets.OCM_API_KEY }}
