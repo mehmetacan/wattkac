@@ -17,7 +17,7 @@ Bu depo @wattkac Instagram sayfasının kampanya verisini, görsellerini ve payl
 - Ağın güncel bir istasyon listesi varsa haritada o liste gösterilir (`tools/ag_istasyonlari.py` + `istasyon_birlestir.py` RESMI); konum ağın kendi koordinatıdır.
 - Ağın listesi eksik ya da eskiyse (ör. K-Şarj) EPDK kayıtları korunur, ama ağın listesinde karşılığı olan kayıtta konum ağın koordinatından alınır.
 - Bot korumalı sitelerde koruma aşılmaz (tarayıcı taklidi, curl_cffi vb. yok); veri kullanıcının tarayıcısından alınan kopyayla güncellenir.
-- İstisna (10 Aralık 2026, kullanıcı kararı): ASTOR Şarj'ın harita listesi sunucu isteklerine 404 verdiği için harita sayfası (astorsarj.com.tr/harita/) her gün iş akışında tarayıcıyla açılır ve sayfanın kendi liste yanıtı okunur; konum, soket, fiyat ve arızalı soketler alınır (`tools/astor_liste.mjs` → `data/aglar/astor_ham.json` → `ag_istasyonlari.py astor`). Başlık değiştirilmez, ek istek atılmaz; istisna yalnızca ASTOR içindir.
+- ASTOR Şarj (10 Aralık 2026, kullanıcı kararı): istasyon listesi, fiyat, arızalı soketler ve anlık durum kendi sunucumuzdan (api.wattkac.com/api/astor, Oracle Cloud; Astor'un harita listesini aktarır; X-API-Key = EPDK_API_KEY) alınır: günlük liste `tools/astor_api.py` → `data/aglar/astor_ham.json` → `ag_istasyonlari.py astor`, anlık durum `worker/index.js` → `/api/durum/astor`. Sunucuya ulaşılamazsa yedek olarak harita sayfası (astorsarj.com.tr/harita/) iş akışında tarayıcıyla açılır ve sayfanın kendi liste yanıtı okunur (`tools/astor_liste.mjs`); başlık değiştirilmez, ek istek atılmaz. Bu istisna yalnızca ASTOR içindir.
 
 ## Post kuralı (7 Kasım 2026)
 - **Banka postu:** Kart kampanyası ve geçerli olduğu istasyonlar (`st` listesi) burada yazılır.

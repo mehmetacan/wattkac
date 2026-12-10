@@ -1734,7 +1734,7 @@ async function loadStatic() {
 const AG_SITE = { "Otopriz": "otopriz.com.tr", "Neva Şarj": "nevasarj.com", "EPSIS": "epsis.net", "EPSIS Emobility": "epsis.net", "Lumicle": "lumicle.com.tr", "Ecojet": "electroop.io",
   "Şarjon": "sarjon.com.tr", "Solinved": "solinvedcharge.com", "D-Charge": "dcharge.com.tr", "Aksa Şarj": "aksasarj.com.tr", "En Yakıt": "enyakit.com.tr",
   "MKS Şarj": "mkssarj.com", "Oncharge": "oncharge.com.tr", "AOS Technology": "aostechnology.com.tr", "otoWATT": "aydemplus.com.tr",
-  "K-Şarj": "ksarj.com", "5 Şarj": "5sarj.com", "EKA Enerji": "ekaenerjiteknoloji.com.tr" };
+  "K-Şarj": "ksarj.com", "ASTOR Şarj": "astorsarj.com.tr", "5 Şarj": "5sarj.com", "EKA Enerji": "ekaenerjiteknoloji.com.tr" };
 // Haritası elle güncellenen kopyadan gelen DOGRULA ağları (marka → istasyonlar.json resmi_kaynaklar anahtarı)
 const KOPYA_AG = { "EKA Enerji": "eka" };
 const agSite = s => AG_SITE[s.brand] ? ` (${AG_SITE[s.brand]}${KOPYA_AG[s.brand] ? `; elle güncellenen kopya${kopyaTarih(KOPYA_AG[s.brand])}` : ""})` : "";
@@ -2402,7 +2402,7 @@ function renderDetail(s0) {
     + `<button class="dhb fbk" data-fbs="${esc(s.id)}" aria-label="Hata bildir" title="Hata bildir">${IC.mesaj}</button></div>
     ${durumAg(s) ? durumHtml(durumAg(s)) : ""}
     ${s.pasif ? pasifNot(durumAg(s) && DUR.id === s.id ? DUR.d : null) : ""}
-    ${!s.pasif && s.ariza ? `<p class="dnote">Ağın listesinde ${s.ariza} soket arızalı görünüyor (sabah listesi).</p>` : ""}
+    ${!s.pasif && s.ariza && !(durumAg(s) && DUR.id === s.id && DUR.d) ? `<p class="dnote" id="arizanot">Ağın listesinde ${s.ariza} soket arızalı görünüyor (sabah listesi).</p>` : ""}
     ${s.approx ? `<p class="dnote">Konum yaklaşık.</p>` : ""}
     ${rows.length ? `<dl class="kv">${rows.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ""}>${v}</dd>`).join("")}</dl>` : ""}
     <div class="dacts"><button class="btn primary dir" data-yol aria-haspopup="dialog">Yol tarifi al</button></div>
@@ -2431,6 +2431,8 @@ const DURUM_AG = {
   solinved: { birim: "soketin", kaynak: "Anlık durum ağın kendi haritasından" },
   // Ovolt istasyon başına müsait/toplam soket sayısı verir ({bos, dolu, toplam}); müsait olmayan soket şarjda ya da hizmet dışı olabilir
   ovolt: { birim: "istasyonun", kaynak: "Anlık durum Ovolt'un kendi haritasından (ovolt.com.tr)", dolu: "müsait değil" },
+  // ASTOR: lokasyon başına {bos, dolu, ariza, toplam} (Astor'un kendi sistemi, WattKaç sunucusu aracılığıyla)
+  astor: { birim: "soketin", kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden" },
   otopriz: { birim: "ünitenin", yol: "tarayici", slug: "otopriz" },
   neva: { birim: "ünitenin", yol: "tarayici", slug: "nevasarj" },
   epsis: { birim: "ünitenin", yol: "tarayici", slug: "epsis" },
@@ -2456,14 +2458,15 @@ function durumHtml(ag) {
   if (d === undefined) return `<p class="durum sn" id="durum" aria-live="polite">Durum alınıyor…</p>`;
   if (!d) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum alınamadı</p>`;
   if (ag === "epdk") { const v = Object.values(d.cihazlar || {})[0]; if (v !== "bos" && v !== "sarj") return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`; const mu = v === "bos"; return `<p class="durum" id="durum" aria-live="polite"><span class="nk${mu ? "" : " dolu"}" aria-hidden="true"></span>${mu ? "Müsait" : "Dolu / Şarjda"}</p>`; }
-  let bos = 0, sarj = 0, bil = 0;   // değer "bos" | "sarj" | "bilinmiyor"
+  let bos = 0, sarj = 0, bil = 0, ar = 0;   // değer "bos" | "sarj" | "bilinmiyor"
   for (const x of Object.values(d.cihazlar || {})) {
-    if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { bos += x.bos; sarj += x.dolu; }   // sayı veren ağ (Ovolt)
+    if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { bos += x.bos; sarj += x.dolu; if (Number.isInteger(x.ariza)) ar += x.ariza; }   // sayı veren ağ (Ovolt, ASTOR)
     else if (x === "bos") bos++; else if (x === "sarj") sarj++; else bil++;
   }
-  if (!bos && !sarj) return `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`;
+  const arTxt = ar ? ` <span class="sn">· ${ar} soket arızalı</span>` : "";
+  if (!bos && !sarj) return ar ? `<p class="durum" id="durum" aria-live="polite"><span class="nk dolu" aria-hidden="true"></span>Şimdi: ${ar} soket arızalı</p>` : `<p class="durum sn" id="durum" aria-live="polite">Anlık durum bilinmiyor</p>`;
   const sayi = [bos ? `${bos} boşta` : "", sarj ? `${sarj} ${DURUM_AG[ag].dolu || "şarj ediyor"}` : ""].filter(Boolean).join(" · ");
-  return `<p class="durum" id="durum" aria-live="polite"><span class="nk${bos ? "" : " dolu"}" aria-hidden="true"></span>Şimdi: ${sayi}${bil ? ` <span class="sn">· ${bil} ${DURUM_AG[ag].birim} durumu bilinmiyor</span>` : ""}</p>`;
+  return `<p class="durum" id="durum" aria-live="polite"><span class="nk${bos ? "" : " dolu"}" aria-hidden="true"></span>Şimdi: ${sayi}${bil ? ` <span class="sn">· ${bil} ${DURUM_AG[ag].birim} durumu bilinmiyor</span>` : ""}${arTxt}</p>`;
 }
 // electroop (OCPI 2.2): ağ → { t, h: Map(lokasyon kimliği → ["bos" | "sarj" | "bilinmiyor", …] (EVSE başına)) }
 const OCPI_ONB = new Map(), OCPI_ONB_MS = 60e3, OCPI_SURE_MS = 6e3;
@@ -2509,6 +2512,8 @@ function durumIste(s, ag) {
     if (el && M.sel === id) el.outerHTML = durumHtml(ag);
     const pn = $("pasifnot");
     if (pn && M.sel === id) pn.outerHTML = pasifNot(DUR.d);
+    const an = $("arizanot");   // sabah listesindeki arıza notu: anlık durum geldiyse gereksiz
+    if (an && M.sel === id && DUR.d) an.remove();
   });
 }
 // Bilgi kutusu: düğmenin hemen altında (yer yoksa üstünde) açılır; aynı düğme, dışarı dokunmak ya da Esc kapatır

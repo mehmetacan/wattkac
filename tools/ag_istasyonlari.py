@@ -154,7 +154,8 @@ def wat():
 
 def astor():
     """ASTOR Şarj: haritanın kendi listesi (map-api.echargo.com/api/app/list) sunucu isteklerine 404 veriyor; liste günde bir
-    tools/astor_liste.mjs ile harita sayfası tarayıcıda açılarak alınır (data/aglar/astor_ham.json). Kayıtlar ünite düzeyinde:
+    kendi sunucumuzdan (tools/astor_api.py: api.wattkac.com/api/astor) ya da o olmazsa tools/astor_liste.mjs ile harita sayfası
+    tarayıcıda açılarak alınır (data/aglar/astor_ham.json). "cih": lokasyon kimliği (site anlık durumu /api/durum/astor'dan ister). Kayıtlar ünite düzeyinde:
     aynı lokasyondaki üniteler (AC-1, DC-1 …) tek istasyonda toplanır; yön ayrımı (ör. "Adana Yönü") lokasyon adındadır.
     Arıza: çekim anında arızalı ("broked") ya da bakımda olan soketler sayılır; hepsi arızalıysa istasyon pasif, bir kısmıysa
     "ariza" (arızalı soket sayısı). Fiyat: haritadaki kWh fiyatı; ağın en çok görülen fiyatından farklıysa istasyona "pr" yazılır,
@@ -194,7 +195,7 @@ def astor():
         out.append(clean({"i": f"astor{lid}", "a": round(a, 5), "o": round(o, 5),
                           "n": " ".join((us[0].get("locationName") or us[0].get("displayName") or "").split()), "b": "ASTOR Şarj",
                           "ac": len(acs), "dc": len(dcs), "c": len(cons), "k": round(max(powers)) if powers else 0,
-                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": " ".join((us[0].get("address") or "").split()), "pr": pr,
+                          "t": (["Type 2"] if acs else []) + (["CCS"] if dcs else []), "ad": " ".join((us[0].get("address") or "").split()), "pr": pr, "cih": [lid] if isinstance(lid, str) else [],
                           **({"pasif": 1} if cons and ariza == len(cons) else {"ariza": ariza} if ariza else {})}))
     return out
 

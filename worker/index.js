@@ -433,6 +433,37 @@ const EPSIS_TAZE_DK = 15;
 // EPDK Şarj@TR anlık durumu api.wattkac.com'dan (sarjtr Worker IP'lerini engelliyor); anahtar Worker secret'ı EPDK_API_KEY
 const EPDK_API = "https://api.wattkac.com";
 
+// ASTOR Şarj: kendi sunucumuz api.wattkac.com/api/astor (Oracle; Astor'un eChargo haritasının listesini aktarır, X-API-Key =
+// EPDK_API_KEY). Lokasyon kimliği → {bos, dolu, ariza, toplam}; soket durumu available | busy | broked, maintenance: bakımda.
+const ASTOR_API = `${EPDK_API}/api/astor`;
+const uuidKimlik = id => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id);
+function astorListe(j) {
+  const l = Array.isArray(j) ? j : j && (j.stations || j.items || j.data || (j.result && j.result.items));
+  return Array.isArray(l) ? l : null;
+}
+async function astorCek(getir, signal, env) {
+  if (!env || !env.EPDK_API_KEY) throw new Error("durum anahtar yok");
+  const r = await getir(`${ASTOR_API}/stations`, { headers: { accept: "application/json", "X-API-Key": env.EPDK_API_KEY }, signal });
+  if (!r.ok) throw new Error("durum " + r.status);
+  let liste = astorListe(await r.json());
+  if (!liste) throw new Error("durum biçim");
+  const harita = {};
+  for (const s of liste) {
+    const id = String((s && (s.location_id || s.id)) || "");
+    if (!uuidKimlik(id)) continue;
+    const h = harita[id] || (harita[id] = { bos: 0, dolu: 0, ariza: 0, toplam: 0 });
+    for (const c of Array.isArray(s.connectors) ? s.connectors : []) {
+      h.toplam++;
+      if (c && (c.maintenance || c.state === "broked")) h.ariza++;
+      else if (c && c.state === "available") h.bos++;
+      else if (c && c.state === "busy") h.dolu++;
+    }
+  }
+  liste = null;
+  if (!Object.keys(harita).length) throw new Error("durum boş");
+  return harita;
+}
+
 // BIG Station: tek cihaz kaydı → durum (yalnızca status ve liveStatus okunur)
 function cihazDurumu(x) {
   if (!BAGLI.has(x.liveStatus)) return "bilinmiyor";
@@ -608,17 +639,18 @@ const DURUM_AGLAR = {
   ecojet: ocpiAg("ecojet"),
   solinved: { anahtar: "https://wattkac.com/__durum/solinved", cek: solCek },
   ovolt: { anahtar: "https://wattkac.com/__durum/ovolt", cek: ovoltCek },
+  astor: { anahtar: "https://wattkac.com/__durum/astor", cek: astorCek, kimlik: uuidKimlik, enCok: 4 },
 };
-async function durumCek(ag, getir) {
+async function durumCek(ag, getir, env) {
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), DURUM_SURE_MS);
   try {
-    const a = DURUM_AGLAR[ag], c = await a.cek(getir, ac.signal);
+    const a = DURUM_AGLAR[ag], c = await a.cek(getir, ac.signal, env);
     return a.guncellik ? { zaman: new Date().toISOString(), c: c.c, guncel: c.guncel } : { zaman: new Date().toISOString(), c };
   }
   finally { clearTimeout(zam); }
 }
 const durumYanit = (o, sn) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": `max-age=${sn}` } });
-async function durumAnlik(ag, ctx, getir) {
+async function durumAnlik(ag, ctx, getir, env) {
   const onb = typeof caches !== "undefined" && caches.default, anahtar = DURUM_AGLAR[ag].anahtar;
   if (onb) {
     try {
@@ -630,7 +662,7 @@ async function durumAnlik(ag, ctx, getir) {
     } catch {}
   }
   let d;
-  try { d = await durumCek(ag, getir); } catch (e) {
+  try { d = await durumCek(ag, getir, env); } catch (e) {
     // neden yalnızca bizim kısa iletimiz (ör. "durum 403", "durum boş", AbortError); kaynak yanıtından metin taşınmaz
     const m = String(e && e.message || e && e.name || "");
     d = { zaman: new Date().toISOString(), hata: 1, neden: /^(durum [0-9a-zçğıöşü ]{1,12}|AbortError|TypeError)$/i.test(m) ? m : "diğer" };
@@ -641,14 +673,14 @@ async function durumAnlik(ag, ctx, getir) {
   }
   return d;
 }
-async function durumIstek(ag, request, url, ctx, getir = fetch) {
+async function durumIstek(ag, request, url, ctx, getir = fetch, env) {
   if (request.method !== "GET") return json({ ok: false }, 405);
   const a = DURUM_AGLAR[ag], gecerli = a.kimlik || kimlikGecerli, enCok = a.enCok || DURUM_EN_COK;
   const ham = String(url.searchParams.get("c") || "");
   const ids = [...new Set(ham.split(","))];
   if (!ham || ham.length > (a.kimlik ? enCok * 41 : 220) || ids.length > enCok || !ids.every(gecerli)) return json({ ok: false, hata: "c" }, 400);
   let d;
-  try { d = await durumAnlik(ag, ctx, getir); } catch { d = { hata: 1 }; }
+  try { d = await durumAnlik(ag, ctx, getir, env); } catch { d = { hata: 1 }; }
   if (d.hata || !d.c) return json({ ok: false, neden: d.neden || "diğer" }, 503);
   const cihazlar = {}, bayat = a.guncellik && !epsisTaze(d.guncel);   // bayat veri: tüm kimlikler "bilinmiyor"
   for (const id of ids) cihazlar[id] = !bayat && Object.prototype.hasOwnProperty.call(d.c, id) ? d.c[id] : "bilinmiyor";
@@ -787,7 +819,7 @@ export default {
     }
     const durumAg = /^\/api\/durum\/([a-z]{1,20})$/.exec(url.pathname);
     if (durumAg && Object.prototype.hasOwnProperty.call(DURUM_AGLAR, durumAg[1])) {   // veritabanı gerektirmez
-      try { return await durumIstek(durumAg[1], request, url, ctx); } catch { return json({ ok: false }, 503); }
+      try { return await durumIstek(durumAg[1], request, url, ctx, fetch, env); } catch { return json({ ok: false }, 503); }
     }
     if (url.pathname.startsWith("/api/")) {
       if (!env.DB) return json({ ok: false, hata: "veritabanı yok" }, 503);

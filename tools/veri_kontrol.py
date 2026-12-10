@@ -382,8 +382,8 @@ def elle_kopyalar(bugun):
     j = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     c = j.get("cekildi") or ""
     if f.exists() and TARIH.match(c) and gun_farki(c, bugun) > GUNLUK_LISTE_GUN:
-        uyari(f"ASTOR Şarj listesi {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); günlük tarayıcı çekimi "
-              "(İstasyon verisini güncelle → tools/astor_liste.mjs) başarısız oluyor olabilir")
+        uyari(f"ASTOR Şarj listesi {gun_farki(c, bugun)} gündür güncellenmedi (son: {c}); günlük çekim "
+              "(İstasyon verisini güncelle → tools/astor_api.py, yedek tools/astor_liste.mjs) başarısız oluyor olabilir")
     # Haritadaki fiyat, tarifeler.json'daki liste fiyatı ya da ağın kendi kampanyasındaki fiyat olmalı; değilse fiyat değişmiştir
     fiyat = j.get("fiyat") or {}
     if fiyat:

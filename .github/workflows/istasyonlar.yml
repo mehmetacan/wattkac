@@ -36,11 +36,18 @@ jobs:
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/voltup_fiyat.mjs
         continue-on-error: true
-      # ASTOR Şarj'ın harita listesi sunucu isteklerine 404 veriyor: kullanıcı kararıyla (10 Aralık 2026) harita sayfası günde bir
-      # tarayıcıyla açılır (bugün zaten çekildiyse atlanır). Başarısız olursa data/aglar/astor_ham.json'daki önceki liste kullanılır.
-      - name: ASTOR Şarj istasyon listesini oku (günde bir, tarayıcıyla tek sayfa yüklemesi)
+      # ASTOR Şarj: liste kendi sunucumuzdan (api.wattkac.com/api/astor; Astor'un harita listesini aktarır). Ulaşılamazsa yedek:
+      # kullanıcı kararıyla (10 Aralık 2026) harita sayfası tarayıcıyla açılır. İkisi de olmazsa data/aglar/astor_ham.json korunur.
+      - name: ASTOR Şarj istasyon listesini al (kendi sunucumuz)
+        id: astorapi
+        env:
+          EPDK_API_KEY: ${{ secrets.EPDK_API_KEY }}
+        run: python3 -u tools/astor_api.py
+        continue-on-error: true
+      - name: (Yedek) ASTOR Şarj listesini harita sayfasından oku (tarayıcıyla tek sayfa yüklemesi)
+        if: steps.astorapi.outcome == 'failure'
         timeout-minutes: 5
-        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/astor_liste.mjs ${{ github.event_name == 'workflow_dispatch' && '--zorla' || '' }}
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/astor_liste.mjs --zorla
         continue-on-error: true
       - name: Open Charge Map istasyonlarını çek
         env:
