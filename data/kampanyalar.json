@@ -1804,6 +1804,30 @@
         "sub": "Bursa'da 2 istasyonda · yıl sonuna özel",
         "son": "31 Aralık"
       }
+    },
+    {
+      "id": "powersarj",
+      "name": "Powerşarj",
+      "own": [
+        {
+          "big": "DC 10,90 TL/kWh",
+          "kisa": "Tüm istasyonlarda",
+          "herkese": true,
+          "det": "AC 9,90 TL/kWh · tüm Powerşarj istasyonlarında, 1 Ocak'a kadar (liste DC 13,99 / AC 11,19)",
+          "son": "1 Ocak",
+          "link": "https://powersarj.com/fiyatlandirma/",
+          "bas": "2026-12-10",
+          "bit": "2027-01-01",
+          "kosul": "Yıl Sonu Şarj Fırsatı: 10 Aralık 2026 00.00 – 2 Ocak 2027 00.00 arasında tüm Powerşarj lokasyonlarında AC 9,90, DC 10,90 TL/kWh (liste fiyatı AC 11,19 / DC 13,99). Kaynak: Powerşarj resmi Instagram duyurusu (@powersarj.tr, 9 Aralık 2026) ve powersarj.com fiyatlandırma sayfası (10 Aralık 2026'da AC 9,90 / DC 10,90 gösteriyor).",
+          "eklendi": "2026-12-10"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 10,90 TL/kWh",
+        "sub": "AC 9,90 · tüm istasyonlarda",
+        "son": "1 Ocak"
+      }
     }
   ]
 }
