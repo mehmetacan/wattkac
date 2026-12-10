@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-09T04:09:06+00:00",
+ "zaman": "2026-12-10T08:21:14+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -14,11 +14,11 @@
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 133,
-  "views": 1640,
-  "profile_views": 51,
+  "reach": 102,
+  "views": 787,
+  "profile_views": 24,
   "accounts_engaged": 6,
-  "total_interactions": 59
+  "total_interactions": 31
  },
  "medya": [
   {
@@ -68,8 +68,8 @@
    "link": "https://www.instagram.com/p/DgigOohEume/",
    "baslik": "⚡ ChargeMate'te Aralık'ta şarj ettikçe indirim artıyor!  Aralık'taki i",
    "istatistik": {
-    "reach": 26,
-    "views": 57,
+    "reach": 28,
+    "views": 60,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -88,7 +88,7 @@
    "baslik": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!  Otopriz uygulamas",
    "istatistik": {
     "reach": 21,
-    "views": 58,
+    "views": 60,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -125,8 +125,8 @@
    "link": "https://www.instagram.com/p/DgfFFiLj6Ec/",
    "baslik": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al",
    "istatistik": {
-    "reach": 23,
-    "views": 60,
+    "reach": 24,
+    "views": 61,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -144,8 +144,8 @@
    "link": "https://www.instagram.com/p/Dge3V15jV2w/",
    "baslik": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!  Anadolu Sigorta'da",
    "istatistik": {
-    "reach": 18,
-    "views": 49,
+    "reach": 19,
+    "views": 50,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -182,8 +182,8 @@
    "link": "https://www.instagram.com/p/DgcuAxxjS4i/",
    "baslik": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!  💳 Bireysel kr",
    "istatistik": {
-    "reach": 22,
-    "views": 54,
+    "reach": 23,
+    "views": 56,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -221,7 +221,7 @@
    "baslik": "⚡ Paraf'la tüm şarj istasyonlarında 450 TL ParafPara!  1–31 Aralık 202",
    "istatistik": {
     "reach": 25,
-    "views": 60,
+    "views": 61,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -258,12 +258,12 @@
    "link": "https://www.instagram.com/p/Dgad2goEVou/",
    "baslik": "⚡ Otopriz'de %30 indirim Aralık'ta da devam ediyor!  31 Aralık'a kadar",
    "istatistik": {
-    "reach": 33,
-    "views": 97,
+    "reach": 35,
+    "views": 104,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
-    "profile_visits": 1,
+    "profile_visits": 2,
     "follows": 0
    },
    "olmayan": []
@@ -335,7 +335,7 @@
    "baslik": "⚡ Bugün salı: iki yerde şarj indirimi!  🟠 Rotawatt · %20 indirim Şarjı",
    "istatistik": {
     "reach": 33,
-    "views": 100,
+    "views": 105,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -605,7 +605,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 131,
+    "reach": 133,
     "views": 178,
     "saved": 1,
     "shares": 0,
