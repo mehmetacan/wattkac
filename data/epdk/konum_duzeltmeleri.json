@@ -1,9 +1,9 @@
 {
-"guncelleme": "2026-12-10",
+"guncelleme": "2026-12-11",
 "ozet": {
 "denetlenen": {
 "e": 13325,
-"r": 6799,
+"r": 6802,
 "o": 784,
 "c": 2257
 },
@@ -12,11 +12,12 @@
 "ilce_uyumsuz": 126,
 "il_uyumsuz": 15,
 "il_uzak": 33,
-"turkiye_disi": 2
+"turkiye_disi": 2,
+"bozuk": 1
 },
 "r": {
 "il_uyumsuz": 21,
-"il_uzak": 49,
+"il_uzak": 50,
 "bozuk": 4,
 "yurt_disi": 71
 },
@@ -32,7 +33,7 @@
 "rakam_kaymasi": 1,
 "kaynak": 23,
 "adres": 2,
-"ilce_merkezi": 5,
+"ilce_merkezi": 6,
 "cikarildi": 11,
 "birakildi": 6
 },
@@ -40,13 +41,13 @@
 "ilce_uyumsuz": 111,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
-"diger_kaynak_il": 83
+"diger_kaynak_il": 84
 },
 "yurt_disi": 71,
 "gecersiz_yardimci": 13,
 "ilce": {
 "toplam": 758,
-"guvenilir": 474
+"guvenilir": 473
 },
 "esikler": {
 "kiyi_km": 7.0,
@@ -108,7 +109,7 @@
 {
 "id": "ŞRJ/19697",
 "kaynak": "e",
-"ad": "Petrolcity AVM-2",
+"ad": "Petrolcity AVM",
 "il": "Batman",
 "eski": [
 37.9199,
@@ -431,6 +432,23 @@
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
 "km": 695.8
+},
+{
+"id": "ŞRJ/24619",
+"kaynak": "e",
+"ad": "İznik Sosyal Tesisler",
+"il": "Bursa",
+"eski": [
+40.437266,
+40.437266
+],
+"yeni": [
+40.42,
+29.714
+],
+"kural": "ilce_merkezi",
+"neden": "bozuk",
+"km": 907.1
 },
 {
 "id": "ŞRJ/7884",
