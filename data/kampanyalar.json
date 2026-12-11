@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-10",
+  "guncelleme": "2026-12-11",
   "son_kontrol": "2026-12-10",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1572,6 +1572,19 @@
       "name": "Ovolt",
       "own": [
         {
+          "big": "%12 indirim",
+          "kisa": "12 Aralık'ta",
+          "herkese": true,
+          "det": "Şarj Günü: tüm istasyonlarda AC 8,79 · DC 10,55 · seçili DC 12,75 TL/kWh",
+          "son": "12 Aralık",
+          "link": "https://www.instagram.com/ovolt.tr/",
+          "bas": "2026-12-12",
+          "bit": "2026-12-12",
+          "kosul": "12 Aralık 2026'da Ovolt'ta Şarj Günü: tarife fiyatına %12 indirim. AC 9,99 → 8,79; DC 11,99 → 10,55; seçili istasyonlarda DC 14,49 → 12,75 TL/kWh (seçili lokasyon listesi Ovolt sitesinde). Kaynak: Ovolt resmi Instagram hesabının (@ovolt.tr) duyurusu (11 Aralık 2026); resmi sitede henüz doğrulanamadı.",
+          "kontrol": true,
+          "eklendi": "2026-12-11"
+        },
+        {
           "big": "50 TL VoltPuan",
           "kisa": "Yeni üyeye",
           "det": "Ovolt uygulamasına ilk kez üye olanlara · tek şarjda kullanılır",
@@ -1592,9 +1605,31 @@
         ]
       ],
       "cover": {
-        "big": "50 TL VoltPuan",
-        "sub": "Ovolt uygulamasına ilk kez üye olanlara",
-        "son": "31 Aralık"
+        "big": "%12 indirim",
+        "sub": "12 Aralık Şarj Günü · DC 10,55 TL/kWh",
+        "son": "12 Aralık"
+      },
+      "birlesik": {
+        "baslik": "12 Aralık · %12 Şarj Günü + banka kartı (DC 10,55 TL/kWh üzerinden)",
+        "satirlar": [
+          [
+            "Garanti BBVA Bonus · 350 TL'lik şarj, 75 TL bonus",
+            "DC 8,29 TL/kWh"
+          ],
+          [
+            "Paraf · 350 TL'lik şarj, 75 TL ParafPara",
+            "DC 8,29 TL/kWh"
+          ],
+          [
+            "ON Dijital · %20 iade",
+            "DC 8,44 TL/kWh"
+          ],
+          [
+            "QNB · 750 TL'lik şarj, 50 TL ParaPuan",
+            "DC 9,85 TL/kWh"
+          ]
+        ],
+        "not": "Puan/bonus/iade sonrası net kWh maliyeti; sabit tutarlı kampanyalarda alt sınır tutarında şarj varsayıldı. İş Bankası (başka şarj kampanyasından yararlanan işlemler hariç), VakıfBank Recycle ve Paraf Doğal (başka indirimle birleşmez) hesaba katılmadı."
       }
     },
     {
