@@ -1,0 +1,80 @@
+[
+ {
+  "grup": "2026-12-12-ovolt",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Ovolt resmi Instagram duyurusu (@ovolt.tr)",
+    "url": "https://www.instagram.com/ovolt.tr/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Garanti BBVA Bonus: Ovolt'ta 350 TL+ alışverişe 75 TL bonus",
+    "url": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Paraf: Elektrikli araç şarj istasyonu harcamalarına 450 TL ParafPara",
+    "url": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "ovolt_sarjgunu_post",
+  "tip": "karusel",
+  "zaman": "2026-12-12T00:00:00+03:00",
+  "baslik": "Ovolt Şarj Günü %12 + banka kartıyla net fiyat",
+  "gorseller": [
+   "media/2026-12-12-ovolt/ovolt/post1.jpg",
+   "media/2026-12-12-ovolt/ovolt/post2.jpg"
+  ],
+  "alt": [
+   "Ovolt logosu ve 'Ovolt'ta Şarj Günü: %12 indirim!' başlığı. 12 Aralık'ta AC 9,99 yerine 8,79; DC 11,99 yerine 10,55; seçili istasyonlarda DC 14,49 yerine 12,75 TL/kWh.",
+   "Banka kartıyla net kWh fiyatı tablosu: kartsız AC 8,79 / DC 10,55 / seçili DC 12,75; Garanti BBVA Bonus ve Paraf 6,91 / 8,29 / 10,02; ON Dijital 7,03 / 8,44 / 10,20; QNB 8,20 / 9,85 / 11,90."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "ovolt.tr",
+    "x": 0.5,
+    "y": 0.14
+   }
+  ],
+  "aciklama": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!\n\nSadece 12 Aralık'ta tüm Ovolt istasyonlarında tarife fiyatına %12 indirim var:\n\n🔌 AC: 9,99 → 8,79 TL/kWh\n⚡ DC: 11,99 → 10,55 TL/kWh\n📍 Seçili DC istasyonlar: 14,49 → 12,75 TL/kWh\n\n💳 Banka kartıyla daha da ucuz (net kWh, 2. sayfada tablo):\n• Garanti BBVA Bonus ya da Paraf: 350 TL'lik şarjda 75 TL bonus/ParafPara ile DC 8,29 TL/kWh\n• ON Dijital: %20 iade ile DC 8,44 TL/kWh\n• QNB: 750 TL'lik şarjda 50 TL ParaPuan ile DC 9,85 TL/kWh\n\nNet fiyatlar puan/bonus/iade sonrası hesaplandı; sabit tutarlı kampanyalarda alt sınır kadar şarj varsayıldı. Kart kampanyalarına katılım koşulları bankalarda. Seçili istasyon listesi Ovolt'un sitesinde.\n\nKaydet 🔖 Bugün şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#ovolt #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #garantibbva #paraf #wattkac"
+ },
+ {
+  "grup": "2026-12-12-ovolt",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Ovolt resmi Instagram duyurusu (@ovolt.tr)",
+    "url": "https://www.instagram.com/ovolt.tr/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Garanti BBVA Bonus: Ovolt'ta 350 TL+ alışverişe 75 TL bonus",
+    "url": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Paraf: Elektrikli araç şarj istasyonu harcamalarına 450 TL ParafPara",
+    "url": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "ovolt_sarjgunu_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-12T00:05:00+03:00",
+  "baslik": "Ovolt Şarj Günü en uygun fiyat (hikâye)",
+  "gorseller": [
+   "media/2026-12-12-ovolt/ovolt/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Bugün @ovolt.tr Ovolt'ta Şarj Günü: %12 indirim!\n\nSadece 12 Aralık'ta tüm Ovolt istasyonlarında tarife fiyatına %12 indirim var:\n\n🔌 AC: 9,99 → 8,79 TL/kWh\n⚡ DC: 11,99 → 10,55 TL/kWh\n📍 Seçili DC istasyonlar: 14,49 → 12,75 TL/kWh\n\n💳 Banka kartıyla daha da ucuz (net kWh, 2. sayfada tablo):\n• Garanti BBVA Bonus ya da Paraf: 350 TL'lik şarjda 75 TL bonus/ParafPara ile DC 8,29 TL/kWh\n• ON Dijital: %20 iade ile DC 8,44 TL/kWh\n• QNB: 750 TL'lik şarjda 50 TL ParaPuan ile DC 9,85 TL/kWh\n\nNet fiyatlar puan/bonus/iade sonrası hesaplandı; sabit tutarlı kampanyalarda alt sınır kadar şarj varsayıldı. Kart kampanyalarına katılım koşulları bankalarda. Seçili istasyon listesi Ovolt'un sitesinde.\n\nKaydet 🔖 Bugün şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#ovolt #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #garantibbva #paraf #wattkac"
+ }
+]
