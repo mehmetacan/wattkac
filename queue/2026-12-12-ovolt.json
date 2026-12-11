@@ -19,9 +19,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18165183949504131",
   "hata": null,
   "id": "ovolt_sarjgunu_post",
   "tip": "karusel",
@@ -42,7 +42,8 @@
     "y": 0.14
    }
   ],
-  "aciklama": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!\n\nSadece 12 Aralık'ta tüm Ovolt istasyonlarında tarife fiyatına %12 indirim var:\n\n🔌 AC: 9,99 → 8,79 TL/kWh\n⚡ DC: 11,99 → 10,55 TL/kWh\n📍 Seçili DC istasyonlar: 14,49 → 12,75 TL/kWh\n\n💳 Banka kartıyla daha da ucuz (net kWh, 2. sayfada tablo):\n• Garanti BBVA Bonus ya da Paraf: 350 TL'lik şarjda 75 TL bonus/ParafPara ile DC 8,29 TL/kWh\n• ON Dijital: %20 iade ile DC 8,44 TL/kWh\n• QNB: 750 TL'lik şarjda 50 TL ParaPuan ile DC 9,85 TL/kWh\n\nNet fiyatlar puan/bonus/iade sonrası hesaplandı; sabit tutarlı kampanyalarda alt sınır kadar şarj varsayıldı. Kart kampanyalarına katılım koşulları bankalarda. Seçili istasyon listesi Ovolt'un sitesinde.\n\nKaydet 🔖 Bugün şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#ovolt #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #garantibbva #paraf #wattkac"
+  "aciklama": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!\n\nSadece 12 Aralık'ta tüm Ovolt istasyonlarında tarife fiyatına %12 indirim var:\n\n🔌 AC: 9,99 → 8,79 TL/kWh\n⚡ DC: 11,99 → 10,55 TL/kWh\n📍 Seçili DC istasyonlar: 14,49 → 12,75 TL/kWh\n\n💳 Banka kartıyla daha da ucuz (net kWh, 2. sayfada tablo):\n• Garanti BBVA Bonus ya da Paraf: 350 TL'lik şarjda 75 TL bonus/ParafPara ile DC 8,29 TL/kWh\n• ON Dijital: %20 iade ile DC 8,44 TL/kWh\n• QNB: 750 TL'lik şarjda 50 TL ParaPuan ile DC 9,85 TL/kWh\n\nNet fiyatlar puan/bonus/iade sonrası hesaplandı; sabit tutarlı kampanyalarda alt sınır kadar şarj varsayıldı. Kart kampanyalarına katılım koşulları bankalarda. Seçili istasyon listesi Ovolt'un sitesinde.\n\nKaydet 🔖 Bugün şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#ovolt #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #garantibbva #paraf #wattkac",
+  "paylasim_zamani": "2026-12-11T21:00:05+00:00"
  },
  {
   "grup": "2026-12-12-ovolt",
