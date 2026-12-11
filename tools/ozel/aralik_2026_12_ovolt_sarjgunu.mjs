@@ -71,20 +71,26 @@ function sayfa2() {
 }
 
 function hikaye() {
-  return `<div class="s" style="width:1080px;height:1920px;padding:230px 64px 0">${wk}
-    <div class="logo" style="width:460px;position:relative"><img src="${L("ovolt.svg")}"></div>
-    <div class="rozet" style="font-size:26px;padding:10px 28px;margin-top:40px">12 ARALIK · ŞARJ GÜNÜ</div>
-    <h1 style="font-size:96px;margin-top:26px">Ovolt'ta %12 indirim<br><span>+ banka kartı</span></h1>
-    <div class="tb" style="margin-top:56px;padding:44px 40px;border:4px solid ${TURUNCU}">
-      <div style="font-weight:800;letter-spacing:4px;color:${TURUNCU};font-size:26px">EN UYGUN DC FİYATI</div>
-      <div class="dev" style="font-size:210px;margin-top:10px">8,29<span style="font-size:52px;letter-spacing:0;margin-left:10px">TL/kWh</span></div>
-      <div style="display:flex;justify-content:center;align-items:center;gap:30px;margin-top:22px">
-        <img src="${L("garanti.svg")}" style="height:60px;max-width:220px;object-fit:contain"><b style="font-size:30px;color:#8792A8">veya</b><img src="${L("halkbank.svg")}" style="height:60px;max-width:220px;object-fit:contain"></div>
-      <div class="alt1" style="font-size:28px;margin-top:22px">Garanti BBVA Bonus ya da Paraf ile 350 TL'lik şarjda 75 TL bonus/ParafPara</div>
-      <div style="display:flex;justify-content:center;gap:40px;margin-top:30px;font-weight:800;font-size:30px"><div>AC <span style="color:${MAVI}">6,91</span></div><div>Seçili DC <span style="color:${MAVI}">10,02</span></div></div>
+  const fiyat = (t, e, y, buyuk) => `<div style="flex:1;text-align:center"><div style="font-weight:800;letter-spacing:3px;color:${MAVI};font-size:${buyuk ? 30 : 24}px">${t}</div>
+    <div class="dev" style="font-size:${buyuk ? 150 : 84}px;color:#0F1B3D;margin-top:6px">${y}</div>
+    <div class="eski" style="font-size:${buyuk ? 28 : 22}px;margin-top:8px">TL/kWh · <s>${e}</s></div></div>`;
+  return `<div class="s" style="width:1080px;height:1920px;padding:170px 64px 0">${wk}
+    <div class="logo" style="width:400px;position:relative"><img src="${L("ovolt.svg")}"></div>
+    <div class="rozet" style="font-size:26px;padding:10px 28px;margin-top:34px">BUGÜN · 12 ARALIK · ŞARJ GÜNÜ</div>
+    <h1 style="font-size:100px;margin-top:22px">Tüm Ovolt'larda<br><span>%12 indirim!</span></h1>
+    <div class="tb" style="margin-top:44px;padding:40px 36px 36px;border-top:12px solid ${MAVI}">
+      ${fiyat("DC", "11,99", "10,55", true)}
+      <div style="display:flex;margin-top:30px;padding-top:28px;border-top:2px solid #EEF1F6">${fiyat("AC", "9,99", "8,79")}${fiyat("SEÇİLİ DC", "14,49", "12,75")}</div>
     </div>
-    <div class="alt1" style="font-size:30px;margin-top:44px">Kartsız: AC 8,79 · DC 10,55 · seçili DC 12,75</div>
-    <div class="not" style="font-size:22px;margin-top:30px">Puan/bonus sonrası net fiyat, 350 TL'lik şarj varsayımıyla · Garanti günde 1 kez<br>Tüm kartlar gönderide · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
+    <div class="tb" style="margin-top:34px;padding:30px 36px;background:#FFF7D6;border:4px solid ${TURUNCU}">
+      <div style="font-weight:800;letter-spacing:3px;color:#C2410C;font-size:24px">💳 BANKA KARTIYLA DAHA DA UCUZ</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:26px;margin-top:16px">
+        <div class="dev" style="font-size:104px;letter-spacing:-3px">DC 8,29</div><div style="text-align:left;font-weight:800;font-size:26px;line-height:1.2">TL/kWh<br><span style="color:#5B6680;font-weight:700;font-size:22px">AC 6,91 · seçili DC 10,02</span></div></div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:26px;margin-top:16px">
+        <img src="${L("garanti.svg")}" style="height:50px;max-width:200px;object-fit:contain"><b style="font-size:26px;color:#8792A8">veya</b><img src="${L("halkbank.svg")}" style="height:50px;max-width:200px;object-fit:contain"></div>
+      <div class="alt1" style="font-size:24px;margin-top:14px">Garanti BBVA Bonus ya da Paraf ile 350 TL'lik şarjda 75 TL bonus/ParafPara</div>
+    </div>
+    <div class="not" style="font-size:21px;margin-top:26px">Bonus sonrası net fiyat, 350 TL'lik şarj varsayımıyla · Garanti günde 1 kez<br>Diğer kartlar gönderide · Reklam veya iş birliği değildir · wattkac.com</div></div>`;
 }
 
 const b = await chromium.launch();
