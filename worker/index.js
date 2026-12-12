@@ -817,6 +817,62 @@ async function sapmaIstek(request, ctx, getir = fetch) {
   return yanit;
 }
 
+/* Yer arama (harita arama kutusu): Photon (photon.komoot.io, OpenStreetMap verisi) üzerinden adres, mahalle, sokak, işyeri, okul, hastane…
+   Türkiye sınır kutusuyla; lat/lon verilirse yakındakiler öne alınır (0,1° yuvarlanır: önbellek paylaşılır, konum ayrıntısı gitmez).
+   Yanıt: {ok, l: [{ad, alt, tur, lat, lon}]}; aynı sorgu 1 gün önbellekte. İleride kendi Photon sunucumuza (Oracle) taşınabilir: YER_URL. */
+const YER_URL = "https://photon.komoot.io/api/", YER_SN = 86400, YER_SURE_MS = 6000;
+const YER_TUR = { hospital: "Hastane", clinic: "Klinik", doctors: "Sağlık", pharmacy: "Eczane", school: "Okul", kindergarten: "Anaokulu",
+  university: "Üniversite", college: "Okul", fuel: "Akaryakıt", charging_station: "Şarj istasyonu", restaurant: "Restoran", cafe: "Kafe",
+  fast_food: "Restoran", mall: "AVM", supermarket: "Market", hotel: "Otel", mosque: "Cami", place_of_worship: "İbadet yeri",
+  park: "Park", stadium: "Stadyum", airport: "Havalimanı", aerodrome: "Havalimanı", bus_station: "Otogar", station: "İstasyon",
+  townhall: "Belediye", bus_stop: "Durak", tram_stop: "Durak", police: "Polis", parking: "Otopark", museum: "Müze", attraction: "Gezi yeri", industrial: "Sanayi",
+  city: "Şehir", town: "İlçe", village: "Köy", hamlet: "Köy", suburb: "Mahalle", quarter: "Mahalle", neighbourhood: "Mahalle",
+  district: "İlçe", province: "İl", state: "İl", county: "İlçe" };
+function yerTur(p) {
+  if (YER_TUR[p.osm_value]) return YER_TUR[p.osm_value];
+  if (p.type === "street" || p.osm_key === "highway") return "Yol";
+  if (p.type === "house") return p.name ? "Yer" : "Adres";
+  return p.osm_key === "place" ? "Yerleşim" : "Yer";
+}
+async function yerIstek(request, url, ctx, getir = fetch) {
+  if (request.method !== "GET") return json({ ok: false }, 405);
+  const q = String(url.searchParams.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  if (q.length < 2) return json({ ok: false, hata: "sorgu" }, 400);
+  const la = +url.searchParams.get("lat"), lo = +url.searchParams.get("lon");
+  const yak = Number.isFinite(la) && Number.isFinite(lo) && tr5(la, lo) ? [Math.round(la * 10) / 10, Math.round(lo * 10) / 10] : null;
+  const onb = typeof caches !== "undefined" && caches.default;
+  const anahtar = `https://wattkac.com/__yer/${encodeURIComponent(q.toLocaleLowerCase("tr"))}/${yak ? yak.join(",") : "-"}`;
+  if (onb) { const v = await onb.match(anahtar); if (v) return v; }
+  const u = `${YER_URL}?q=${encodeURIComponent(q)}&limit=12&lang=default&bbox=25.5,35.5,45,42.5` + (yak ? `&lat=${yak[0]}&lon=${yak[1]}&location_bias_scale=0.3` : "");
+  const ac = new AbortController(), zam = setTimeout(() => ac.abort(), YER_SURE_MS);
+  let j;
+  try {
+    const r = await getir(u, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yer arama)", accept: "application/json" }, signal: ac.signal });
+    if (!r.ok) return json({ ok: false, hata: "yer hizmeti" }, 502);
+    j = await r.json();
+  } catch { return json({ ok: false, hata: "yer hizmeti" }, 502); } finally { clearTimeout(zam); }
+  const l = [];
+  for (const f of (j && Array.isArray(j.features) ? j.features : [])) {
+    const p = f.properties || {}, c = f.geometry && f.geometry.coordinates;
+    if (!Array.isArray(c) || p.countrycode && p.countrycode !== "TR") continue;
+    const nok = tr5(c[1], c[0]); if (!nok) continue;
+    const sokak = p.street ? p.street + (p.housenumber ? " No:" + p.housenumber : "") : "";
+    const ad = p.name || sokak || p.district || p.city; if (!ad) continue;
+    const alt = [];
+    for (const x of [p.name ? sokak : "", p.locality, p.district, p.city, p.state])
+      if (x && x !== ad && !alt.includes(x)) alt.push(x);
+    const o = { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", ").slice(0, 120), tur: yerTur(p), lat: nok[0], lon: nok[1] };
+    // aynı ad ~300 m içinde ikinci kez (ör. bir binanın iki kaydı) yazılmaz
+    // aynı yolun parçaları ~2 km içinde bir kez
+    const yakin = o.tur === "Yol" ? [0.02, 0.025] : [0.003, 0.004];
+    if (l.some(z => z.ad === o.ad && Math.abs(z.lat - o.lat) < yakin[0] && Math.abs(z.lon - o.lon) < yakin[1])) continue;
+    l.push(o); if (l.length >= 8) break;
+  }
+  const yanit = json({ ok: true, l }, 200, { "cache-control": `public, max-age=${YER_SN}` });
+  if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
+  return yanit;
+}
+
 export default {
   async scheduled(olayi, env, ctx) {
     if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}));
@@ -834,6 +890,9 @@ export default {
     }
     if (url.pathname === "/api/sapma") {   // veritabanı gerektirmez
       try { return await sapmaIstek(request, ctx); } catch { return json({ ok: false }, 503); }
+    }
+    if (url.pathname === "/api/yer") {   // veritabanı gerektirmez
+      try { return await yerIstek(request, url, ctx); } catch { return json({ ok: false }, 503); }
     }
     if (url.pathname === "/api/rota") {   // veritabanı gerektirmez
       try { return await rotaIstek(request, url, ctx); } catch { return json({ ok: false }, 503); }
