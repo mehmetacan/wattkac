@@ -217,6 +217,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 #p-bil.on{border-color:var(--gline);background:var(--gbg)}
 .field{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:12px;padding:12px;font:500 13px var(--font)}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.alab{display:block;font:700 13px var(--font);color:var(--mut);margin:0 0 12px}.alab small{font-weight:500}
+.alab select,.alab .field{display:block;width:100%;margin-top:6px;color:var(--txt)}
+.abil{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font:500 13px/1.5 var(--font)}
+.abil b{font-weight:800}.asrc{font-size:12px;margin-bottom:0}
+.arl{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.arc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:10px 12px}
+.arc.vs{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+.arc .ai{flex:1 1 220px;min-width:0}.arc .an{font:800 14px var(--font)}.arc .ad{font:500 12px/1.4 var(--font);color:var(--mut)}
+.arc .ab{display:flex;gap:6px;flex:none;margin-left:auto}.arc .ab button{min-height:36px;padding:6px 10px;border-radius:10px;font:700 12px var(--font);border:1px solid var(--line2);background:var(--ctl);color:var(--txt)}
+.arc .tag{display:inline-block;font:800 10px var(--font);letter-spacing:.3px;padding:2px 6px;border-radius:6px;background:var(--card2);color:var(--mut);margin-left:6px;vertical-align:1px}
 .row .field{flex:1;min-width:0}
 #pmsg{min-height:20px;font-size:13px;font-weight:600;color:var(--g);margin-top:8px}
 #pmsg.bad{color:var(--r)}
@@ -894,7 +904,11 @@ a{color:var(--pri)}
       <div class="chips" id="p-uyg"></div>
       <h2>Şarj ağlarım</h2>
       <div class="chips" id="p-ag"></div>
-      <h2>Aracım</h2>
+      <h2>Araçlarım</h2>
+      <p class="note" style="margin:-4px 0 8px">Rota planlamada batarya ve tüketim için kullanılır. Varsayılan aracın markası kampanya eşleşmesinde de sayılır.</p>
+      <div id="p-araclar"></div>
+      <h2>Araç markam</h2>
+      <p class="note" style="margin:-4px 0 8px">Modelini eklemeden yalnızca marka da seçebilirsin (markaya özel kampanyalar için).</p>
       <div class="chips" id="p-arac"></div>
       <h2>Bölgem</h2>
       <select id="p-il" aria-label="Yaşadığın il"></select>
@@ -942,6 +956,20 @@ a{color:var(--pri)}
 </div>
 
 <!-- Yardım: bulunulan ekrandaki simgelerin anlamı (üstteki ? düğmesiyle açılır; kendiliğinden açılmaz) -->
+<div class="fsheet" id="as" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden>
+  <div class="fs-h"><span id="as-t">Araç ekle</span><button id="as-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
+  <div class="fs-b" id="as-b">
+    <label class="alab">Marka<select id="as-marka" aria-label="Marka"></select></label>
+    <label class="alab">Model<select id="as-model" aria-label="Model" disabled></select></label>
+    <label class="alab">Sürüm<select id="as-surum" aria-label="Sürüm" disabled></select></label>
+    <div class="abil" id="as-bil" hidden></div>
+    <label class="alab">Takma ad <small>(isteğe bağlı)</small><input class="field" id="as-ad" maxlength="30" placeholder="ör. Benim Togg" autocomplete="off"></label>
+    <label class="alab">Kendi tüketimin <small>(kWh/100 km, isteğe bağlı)</small><input class="field" id="as-tk" inputmode="decimal" placeholder="Boş bırakırsan ortalamaya pay eklenir" autocomplete="off"></label>
+    <p class="note" id="as-msg" role="status" aria-live="polite"></p>
+    <p class="note asrc" id="as-src"></p>
+  </div>
+  <div class="fs-f"><button class="btn" id="as-vz">Vazgeç</button><button class="btn primary" id="as-ok" disabled>Ekle</button></div>
+</div>
 <div class="fsheet" id="gs" role="dialog" aria-modal="true" aria-label="Yardım" hidden>
   <div class="fs-h"><span>Bu ekranda ne var?</span><button id="gs-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
   <div class="fs-b">
@@ -1075,7 +1103,7 @@ const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 let D = null, C = [], NETS = [], BANKS = [], UYGS = [], NETC = {}, NET_RES = [], TAR = { aglar: {} };
 // uyg: profilde seçilen uygulama kampanyası sahipleri (kampanyalar.json → uygulamalar[].id: Rotawatt, Shell Recharge…)
-let P = { banka: [], ag: [], uyg: [], arac: "", il: "" };
+let P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [] };
 // Haftanın belli günlerinde geçerli kampanya ("gunler": ["sali"]): Türkiye saatine göre bugün listede değilse haritada uygulanmaz,
 // Kampanyalar sekmesinde "Her salı" etiketiyle görünür. Değerler aksansız küçük harf gün adlarıdır.
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"];
@@ -1135,7 +1163,7 @@ function buildIndexes() {
 function loadProfile() {
   try {
     const j = JSON.parse(lsGet(PKEY) || "null");
-    if (j && j.v === 1) P = normProfile({ banka: j.banka, ag: j.ag, uyg: j.uyg, arac: j.arac, il: j.il });
+    if (j && j.v === 1) P = normProfile({ banka: j.banka, ag: j.ag, uyg: j.uyg, arac: j.arac, il: j.il, araclar: j.araclar });
   } catch {}
 }
 const sanitize = (arr, allowed) => [...new Set((Array.isArray(arr) ? arr : []).filter(x => typeof x === "string" && allowed.includes(x)))];
@@ -1145,9 +1173,28 @@ const appNet = n => UYGS.find(u => u.name === n);
 function normProfile(j) {
   const ag = sanitize(j.ag, NETS), uyg = sanitize(j.uyg, UYGS.map(u => u.id));
   ag.filter(appNet).forEach(n => uyg.includes(appNet(n).id) || uyg.push(appNet(n).id));
-  return { banka: sanitize(j.banka, BANKS.map(b => b.id)), ag: ag.filter(n => !appNet(n)), uyg, arac: one(j.arac, ARACLAR), il: one(j.il, ILLER) };
+  return { banka: sanitize(j.banka, BANKS.map(b => b.id)), ag: ag.filter(n => !appNet(n)), uyg, arac: one(j.arac, ARACLAR), il: one(j.il, ILLER), araclar: aracNorm(j.araclar) };
 }
-function saveProfile() { lsSet(PKEY, JSON.stringify({ v: 1, banka: P.banka, ag: P.ag, uyg: P.uyg, arac: P.arac, il: P.il })); }
+// Araçlarım: seçilen aracın rota için gereken değerleri profilde kopya olarak saklanır (araclar.json değişse de araç kaybolmaz).
+// İlk sıradaki araç varsayılandır. tk: kullanıcının kendi tüketimi (Wh/km); yoksa rota hesabı ortalamaya pay ekler.
+const ARAC_EN_COK = 6;
+function aracNorm(arr) {
+  const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
+  const num = (v, a, b) => typeof v === "number" && isFinite(v) && v >= a && v <= b ? v : null;
+  return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x === "object" && /^[a-z0-9-]{1,90}$/.test(x.id || "")).slice(0, ARAC_EN_COK).map(x => {
+    const o = { id: x.id, marka: str(x.marka, 40), model: str(x.model, 60), surum: str(x.surum, 80), kwh: num(x.kwh, 5, 250), wh: num(x.wh, 80, 500),
+      ac: num(x.ac, 1, 50), dc: num(x.dc, 5, 1000), k: x.k === "resmi" ? "resmi" : "oed" };
+    const ad = str(x.ad, 30).trim(), tk = num(x.tk, 80, 500);
+    if (ad) o.ad = ad; if (tk) o.tk = tk;
+    return o;
+  }).filter(o => o.marka && o.model && o.kwh);
+}
+// araclar.json'daki marka adı → kampanya eşleşmesindeki marka (ARACLAR); listede yoksa "Diğer"
+const MARKA_ES = { "MG Motor": "MG", "Škoda": "Skoda" };
+const aracMarka = m => { const x = MARKA_ES[m] || m; return ARACLAR.includes(x) ? x : "Diğer"; };
+const aracAd = a => a.ad || `${a.marka} ${a.model}`;
+const aracWh = a => a.tk || a.wh;   // rota hesabında pay rotada eklenir
+function saveProfile() { lsSet(PKEY, JSON.stringify({ v: 1, banka: P.banka, ag: P.ag, uyg: P.uyg, arac: P.arac, il: P.il, araclar: P.araclar })); }
 const profileEmpty = () => !P.banka.length && !P.ag.length && !P.uyg.length;
 const useMine = () => S.bana ?? !profileEmpty();
 // Uygulama kampanyası profile uyuyor mu? Uygulama seçiliyse ya da geçerli olduğu ağlardan biri seçiliyse; uygulama / ağ hiç seçilmemişse
@@ -1179,7 +1226,7 @@ function stationMine(net) {
     || (c.tip === "uygulama" && (P.uyg.includes(c.kid) || (c.kart && P.banka.includes(c.kart)))));
 }
 function encodeProfile() {
-  const bytes = new TextEncoder().encode(JSON.stringify({ b: P.banka, a: P.ag, u: P.uyg, r: P.arac, i: P.il }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ b: P.banka, a: P.ag, u: P.uyg, r: P.arac, i: P.il, c: P.araclar.length ? P.araclar : undefined }));
   let bin = ""; bytes.forEach(x => bin += String.fromCharCode(x));
   return "WK1." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -1190,8 +1237,92 @@ function decodeProfile(code) {
     const b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
     const bin = atob(b64 + "=".repeat((4 - b64.length % 4) % 4));
     const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-    return normProfile({ banka: j.b, ag: j.a, uyg: j.u, arac: j.r, il: j.i });
+    return normProfile({ banka: j.b, ag: j.a, uyg: j.u, arac: j.r, il: j.i, araclar: j.c });
   } catch { return null; }
+}
+/* ---------- Araçlarım ---------- */
+// araclar.json (tools/arac_uret.py): üreticinin resmi sayfası + OpenEV Data. Yalnızca "Araç ekle" açılınca yüklenir.
+const AR = { d: null, yuk: null, i: -1 };
+const vg = x => String(Math.round(x * 10) / 10).replace(".", ",");
+function aracVeri() {
+  if (!AR.yuk) AR.yuk = fetch("araclar.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => (AR.d = j)).catch(e => { AR.yuk = null; throw e; });
+  return AR.yuk;
+}
+function renderAraclar() {
+  const L = P.araclar, cok = L.length > 1;
+  $("p-araclar").innerHTML = (L.length ? `<div class="arl">` + L.map((a, i) => `<div class="arc${i === 0 && cok ? " vs" : ""}"><div class="ai">
+    <div class="an">${esc(aracAd(a))}${i === 0 && cok ? `<span class="tag">VARSAYILAN</span>` : ""}</div>
+    <div class="ad">${a.ad ? esc(`${a.marka} ${a.model}`) + " · " : ""}${a.surum ? esc(a.surum) + " · " : ""}${vg(a.kwh)} kWh · ${vg(aracWh(a) / 10)} kWh/100 km${a.tk ? " (senin)" : ""}${a.dc ? ` · DC ${Math.round(a.dc)} kW` : ""}</div></div>
+    <div class="ab">${i ? `<button data-avs="${i}">Varsayılan</button>` : ""}<button data-adz="${i}">Düzenle</button><button data-asil="${i}" aria-label="${esc(aracAd(a))} aracını sil">Sil</button></div></div>`).join("") + `</div>` : "")
+    + (L.length < ARAC_EN_COK ? `<button class="chip setup" data-aekle="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Araç ekle</button>` : "");
+}
+const aracKayit = id => AR.d && AR.d.araclar.find(x => x.id === id);
+const opt = (v, t, sec) => `<option value="${esc(v)}"${sec ? " selected" : ""}>${esc(t)}</option>`;
+function aracAc(i) {   // i: düzenlenecek aracın sırası; -1 yeni araç
+  AR.i = i; const a = i >= 0 ? P.araclar[i] : null;
+  $("as-t").textContent = a ? "Aracı düzenle" : "Araç ekle"; $("as-ok").textContent = a ? "Kaydet" : "Ekle";
+  $("as-ad").value = a && a.ad || ""; $("as-tk").value = a && a.tk ? vg(a.tk / 10) : ""; $("as-msg").textContent = "";
+  ["as-model", "as-surum"].forEach(k => { $(k).innerHTML = ""; $(k).disabled = true; });
+  $("as-marka").innerHTML = opt("", "Yükleniyor…"); $("as-bil").hidden = true; $("as-ok").disabled = true;
+  $("as").hidden = false; $("bd").hidden = false; $("as-b").scrollTop = 0; fsKlavye($("as"));
+  aracVeri().then(d => {
+    const markalar = [...new Set(d.araclar.map(x => x.marka))].sort(tr);
+    const k = a && aracKayit(a.id), m = a ? a.marka : "";
+    $("as-marka").innerHTML = opt("", "Marka seç", !m) + markalar.map(x => opt(x, x, x === m)).join("");
+    $("as-src").innerHTML = `Değerler üreticinin resmi sayfasından, yoksa <a href="https://github.com/open-ev-data/open-ev-data-dataset" target="_blank" rel="noopener">OpenEV Data</a> (CDLA-Permissive-2.0) verisinden alınır. WLTP gerçek kullanımdan iyimserdir; rota hesabı pay ekler.`;
+    if (m) { aracModeller(a.model); if (k) { $("as-surum").value = k.id; aracSurum(); } else aracSurum(a); }
+    else $("as-marka").focus();
+  }).catch(() => { $("as-marka").innerHTML = opt("", "Araç listesi yüklenemedi"); $("as-msg").textContent = "Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene."; });
+}
+function aracModeller(sec) {
+  const m = $("as-marka").value, ms = [...new Set(AR.d.araclar.filter(x => x.marka === m).map(x => x.model))].sort(tr);
+  $("as-model").innerHTML = m ? opt("", "Model seç", !sec) + ms.map(x => opt(x, x, x === sec)).join("") : "";
+  $("as-model").disabled = !m;
+  if (m && ms.length === 1 && !sec) $("as-model").value = ms[0];
+  aracSurumler();
+}
+function aracSurumler() {
+  const m = $("as-marka").value, md = $("as-model").value;
+  const ss = md ? AR.d.araclar.filter(x => x.marka === m && x.model === md) : [];
+  const yil = y => y[0] === y[1] ? `${y[0]}` : `${y[0]}–${y[1]}`;
+  $("as-surum").innerHTML = ss.length ? (ss.length > 1 ? opt("", "Sürüm seç", true) : "") + ss.map(x => opt(x.id, `${x.surum || "Standart"} · ${vg(x.kwh)} kWh · ${x.menzil} km · ${yil(x.yil)}`)).join("") : "";
+  $("as-surum").disabled = !ss.length;
+  aracSurum();
+}
+function aracSurum(eski) {
+  const k = aracKayit($("as-surum").value), b = $("as-bil");
+  $("as-ok").disabled = !k;
+  if (!k) { b.hidden = !eski; if (eski) b.innerHTML = `Bu araç artık listede yok; kayıtlı değerleri korunur. Başka sürüm seçebilirsin.`; $("as-ok").disabled = !eski; return; }
+  b.innerHTML = `<b>Batarya</b> ${vg(k.kwh)} kWh${k.brut ? " (brüt)" : ""} · <b>Menzil</b> ${k.menzil} km ${k.dongu || "WLTP"}<br>
+    <b>Ortalama tüketim</b> ${vg(k.wh / 10)} kWh/100 km · <b>Şarj</b> AC ${vg(k.ac || 0)} kW${k.dc ? ` · DC ${Math.round(k.dc)} kW` : ""}${k.dk ? ` · %${k.dka || "10-80"}: ${vg(k.dk)} dk` : ""}<br>
+    <span style="color:var(--mut)">Kaynak: <a href="${esc(k.u)}" target="_blank" rel="noopener">${k.k === "resmi" ? "üreticinin resmi sayfası" : "OpenEV Data"}</a></span>`;
+  b.hidden = false;
+}
+function aracKaydet() {
+  const k = aracKayit($("as-surum").value), eski = AR.i >= 0 ? P.araclar[AR.i] : null;
+  const t = $("as-tk").value.trim().replace(",", ".");
+  let tk = null;
+  if (t) { tk = Math.round(parseFloat(t) * 10); if (!(tk >= 80 && tk <= 500)) { $("as-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("as-tk").focus(); return; } }
+  const o = k ? { id: k.id, marka: k.marka, model: k.model, surum: k.surum || "", kwh: k.kwh, wh: k.wh, ac: k.ac || null, dc: k.dc || null, k: k.k } : { ...eski };
+  delete o.ad; delete o.tk;
+  const ad = $("as-ad").value.trim().slice(0, 30); if (ad) o.ad = ad; if (tk) o.tk = tk;
+  const [a] = aracNorm([o]); if (!a) return;
+  if (eski) P.araclar[AR.i] = a; else P.araclar.push(a);
+  if (P.araclar[0] === a) P.arac = aracMarka(a.marka);   // varsayılan aracın markası kampanya eşleşmesine
+  an("profil", "araç " + a.marka);
+  closeSheets(); profileChanged();
+}
+function aracIs(d) {
+  if (d.aekle) aracAc(-1);
+  else if (d.adz !== undefined) aracAc(+d.adz);
+  else if (d.avs !== undefined) { const [a] = P.araclar.splice(+d.avs, 1); P.araclar.unshift(a); P.arac = aracMarka(a.marka); profileChanged(); }
+  else if (d.asil !== undefined) {
+    const a = P.araclar[+d.asil];
+    if (!confirm(`${aracAd(a)} silinsin mi?`)) return;
+    P.araclar.splice(+d.asil, 1);
+    if (+d.asil === 0 && P.araclar[0]) P.arac = aracMarka(P.araclar[0].marka);
+    profileChanged();
+  }
 }
 function profileChanged() {
   saveProfile(); renderProfile(); renderQuick(); render(); updateDot(); pushSync(); renderOb();
@@ -1205,6 +1336,7 @@ function renderProfile() {
   group("p-banka", "banka", BANKS.map(b => [b.id, b.name]));
   group("p-uyg", "uyg", UYGS.map(u => [u.id, u.name]));
   group("p-ag", "ag", [...NETS].filter(n => !appNet(n)).sort(tr).map(n => [n, n]));
+  renderAraclar();
   $("p-arac").innerHTML = ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("");
   $("p-il").innerHTML = `<option value="">İl seç</option>` + ILLER.map(i => `<option${P.il === i ? " selected" : ""}>${esc(i)}</option>`).join("");
   const n = profileEmpty() ? 0 : C.filter(mine).length;
@@ -1338,7 +1470,7 @@ const campKey = c => `${c.kid}|${c.big}|${c.bas || ""}`;
 function seenSet() { try { return new Set(JSON.parse(lsGet("wk.gorulen") || "[]")); } catch { return new Set(); } }
 function updateUnseen() { const g = seenSet(), n = C.filter(c => !g.has(campKey(c))).length; $("kamp-n").textContent = n || ""; }
 function markSeen() { lsSet("wk.gorulen", JSON.stringify(C.map(campKey))); updateUnseen(); }
-function closeSheets() { closeTip(); if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("yum").hidden = true; $("bd").hidden = true; }
+function closeSheets() { closeTip(); if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("bd").hidden = true; }
 // Hızlı kurulum: ilk girişte bir kez. Seçimler doğrudan profile yazılır (aynı düğmeler: data-pk / data-arac).
 const OB = { i: 0, adim: [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
@@ -3370,7 +3502,8 @@ function bindEvents() {
   document.addEventListener("focusin", e => { if (e.target.id === "mfs-mq") { $("mfs").classList.add("ara"); mbqAlan(); setTimeout(mbqAlan, 350); } });
   document.addEventListener("focusout", e => { if (e.target.id === "mfs-mq") setTimeout(() => { if (!document.activeElement || document.activeElement.id !== "mfs-mq") { $("mfs").classList.remove("ara"); mbqAlan(); } }, 0); });
   $("mfs-b").addEventListener("scroll", () => closeTip(), { passive: true });
-  if (window.visualViewport) { visualViewport.addEventListener("resize", mfsKlavye); visualViewport.addEventListener("scroll", mfsKlavye); }
+  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); };
+  if (window.visualViewport) { visualViewport.addEventListener("resize", kbHepsi); visualViewport.addEventListener("scroll", kbHepsi); }
   mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false;
     for (const [k, v] of YA.c) if (v === false) YA.c.delete(k); clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });   // alınamayan arama yazınca yeniden denenir
   mq.addEventListener("focus", () => { $("v-harita").classList.add("srch"); yerYukle(); aramaSonuc(); if (YER.p && !YER.l) YER.p.then(() => { if (document.activeElement === mq) aramaSonuc(); }).catch(() => {}); });
@@ -3416,6 +3549,7 @@ function bindEvents() {
     else if (b.id === "q-mine") { S.bana = !useMine(); render(); }
     else if (b.id === "q-setup") show("profil");
     else if (d.arac) { P.arac = P.arac === d.arac ? "" : d.arac; profileChanged(); }
+    else if (d.aekle || d.adz !== undefined || d.avs !== undefined || d.asil !== undefined) aracIs(d);
     else if (d.pk) { const a = P[d.pk]; a.includes(d.v) ? a.splice(a.indexOf(d.v), 1) : a.push(d.v); profileChanged(); }
     else if (d.akim !== undefined) { an("filtre", "akım: " + d.akim); M.f.akim.has(d.akim) ? M.f.akim.delete(d.akim) : M.f.akim.add(d.akim); M.shown = PAGE; renderMap(); }
     else if (d.mf === "bana" && profileEmpty() && !P.arac) { closeSheets(); show("profil"); }   // önce kart / uygulama seçilmeli
@@ -3452,7 +3586,9 @@ function bindEvents() {
   // Menzil çubuğu: sürükleme iptal edilirse (kaydırma hareketi, bildirim, sekme değişimi) "sürükleniyor" durumunda kalmasın (liste konumla yenilenmezdi)
   for (const ev of ["pointercancel", "touchend", "touchcancel", "blur", "lostpointercapture"]) $("mz").addEventListener(ev, () => setTimeout(() => { if (YMZ.surukle) menzilSec(true); }, 50));
   $("yum").querySelector(".yol-bg").onclick = () => closeSheets();
-  $("fs-x").onclick = $("fs-ok").onclick = $("mfs-x").onclick = $("mfs-ok").onclick = $("gs-x").onclick = $("gs-ok").onclick = $("bd").onclick = () => closeSheets();
+  $("fs-x").onclick = $("fs-ok").onclick = $("mfs-x").onclick = $("mfs-ok").onclick = $("gs-x").onclick = $("gs-ok").onclick = $("as-x").onclick = $("as-vz").onclick = $("bd").onclick = () => closeSheets();
+  $("as-marka").onchange = () => aracModeller(); $("as-model").onchange = aracSurumler; $("as-surum").onchange = () => aracSurum();
+  $("as-ok").onclick = aracKaydet; $("as-tk").onkeydown = $("as-ad").onkeydown = e => { if (e.key === "Enter" && !$("as-ok").disabled) aracKaydet(); };
   $("help").onclick = openGuide;
   $("ob-x").onclick = $("ob-skip").onclick = () => closeSheets();
   $("ob-next").onclick = () => { if (OB.i < OB.adim.length - 1) { OB.i++; renderOb(); $("ob").querySelector(".fs-b").scrollTop = 0; } else { an("filtre", "kurulum bitti"); closeSheets(); } };
@@ -3520,7 +3656,7 @@ function bindEvents() {
     if (!r) return pmsg("Bu kod geçerli görünmüyor.", true);
     P = r; $("p-in").value = ""; profileChanged(); pmsg("Seçimlerin yüklendi.");
   };
-  $("p-reset").onclick = () => { if (confirm("Seçtiğin kartlar ve uygulamalar silinsin mi?")) { P = { banka: [], ag: [], uyg: [], arac: "", il: "" }; S.bana = null; profileChanged(); pmsg("Seçimlerin silindi."); } };
+  $("p-reset").onclick = () => { if (confirm("Seçtiğin kartlar, uygulamalar ve araçlar silinsin mi?")) { P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [] }; S.bana = null; profileChanged(); pmsg("Seçimlerin silindi."); } };
   addEventListener("hashchange", () => {
     readHash(); $("q").value = S.q; $("sort").value = S.sort; renderQuick(); render(); if (S.view !== currentView()) show(S.view);
     // bağlantıdaki kampanya filtresi (geri / ileri, elle yazılan adres); haritaya kampanyasız dönülürse filtre kalkar
