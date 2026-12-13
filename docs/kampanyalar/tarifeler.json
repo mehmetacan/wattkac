@@ -12,7 +12,7 @@
         "max": 14.9
       },
       "kaynak": "https://esarj.com/fiyatlandirma",
-      "kontrol": "2026-11-07",
+      "kontrol": "2026-12-13",
       "gecerlilik": null,
       "not": "KDV dahil. DC fiyatı lokasyona göre değişiyor; güncel fiyat Eşarj uygulamasında."
     },
@@ -40,7 +40,7 @@
         "max": 14.98
       },
       "kaynak": "https://trugo.com.tr/price",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-13",
       "gecerlilik": null,
       "not": "AC tüm istasyonlarda 9,95; DC 14,98 TL/kWh. Duyurudaki seçili istasyonlarda DC 12 TL/kWh (https://trugo.com.tr/individual/news/secili-istasyonlarda-12-tl-kwh); istasyon bazlı fiyat haritada gösterilir."
     },
@@ -54,7 +54,7 @@
         "max": 13.9
       },
       "kaynak": "https://www.voltrun.com/voltrun-uyelik-tarife/",
-      "kontrol": "2026-11-12",
+      "kontrol": "2026-12-13",
       "gecerlilik": null,
       "not": "Tüm istasyonlarda tek fiyat. Kaynak: Voltrun mobil uygulaması (12 Kasım 2026'da site sahibi kontrol etti). Resmi tarife sayfası bot doğrulaması istediği için otomatik okunamıyor; sayfa açılırsa günlük tarama oradan doğrular."
     },
@@ -125,7 +125,7 @@
         "max": 14.49
       },
       "kaynak": "https://www.watmobilite.com/cozumler/kamusal-alanlar#guncel-fiyat-ve-tarifeler",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-13",
       "gecerlilik": "2026-10-08",
       "not": "Fiyat lokasyona göre değişiyor; güncel tarife mobil uygulamada. Sayfanın tarih bilgileri tutarsız olabilir."
     },
@@ -147,7 +147,7 @@
         "max": 16.49
       },
       "kaynak": "https://zes.net/tr/fiyatlandirma",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-13",
       "gecerlilik": null,
       "adlar": [
         "zes"
@@ -600,7 +600,7 @@
         "max": 13.99
       },
       "kaynak": "https://powersarj.com/fiyatlandirma/",
-      "kontrol": "2026-12-10",
+      "kontrol": "2026-12-13",
       "gecerlilik": null,
       "adlar": [
         "Powerşarj"
