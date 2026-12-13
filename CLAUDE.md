@@ -19,6 +19,13 @@ Bu depo @wattkac Instagram sayfasının kampanya verisini, görsellerini ve payl
 - Bot korumalı sitelerde koruma aşılmaz (tarayıcı taklidi, curl_cffi vb. yok); veri kullanıcının tarayıcısından alınan kopyayla güncellenir.
 - ASTOR Şarj (10 Aralık 2026, kullanıcı kararı): istasyon listesi, fiyat, arızalı soketler ve anlık durum kendi sunucumuzdan (api.wattkac.com/api/astor, Oracle Cloud; Astor'un harita listesini aktarır; X-API-Key = EPDK_API_KEY) alınır: günlük liste `tools/astor_api.py` → `data/aglar/astor_ham.json` → `ag_istasyonlari.py astor`, anlık durum `worker/index.js` → `/api/durum/astor`. Sunucuya ulaşılamazsa yedek olarak harita sayfası (astorsarj.com.tr/harita/) iş akışında tarayıcıyla açılır ve sayfanın kendi liste yanıtı okunur (`tools/astor_liste.mjs`); başlık değiştirilmez, ek istek atılmaz. Bu istisna yalnızca ASTOR içindir.
 
+## Araç verisi (13 Aralık 2026, kullanıcı kararı)
+- Profildeki "Araçlarım" ve rota planlama `site/araclar.json`'u kullanır; dosya `tools/arac_uret.py` ile üretilir, elle düzenlenmez.
+- Birinci kaynak üreticinin resmi sayfasıdır (Türkiye sitesi / resmi katalog): değerler `data/araclar_resmi.json`'a kaynak bağlantısı, `kontrol` tarihi ve sayfadan alıntıyla yazılır; aynı araçta resmi kayıt OpenEV kaydının önüne geçer.
+- Resmi kaydı olmayan araçlar OpenEV Data'dan (github.com/open-ev-data/open-ev-data-dataset, CDLA-Permissive-2.0) tamamlanır; her kayıtta kaynak (`k`: "resmi"/"oed") ve bağlantı (`u`) bulunur, sitede kaynak gösterilir.
+- Menzil WLTP (yoksa EPA) olur; yalnızca CLTC/NEDC değeri olan kayıt alınmaz. Tahminle değer yazılmaz.
+- Bot korumalı üretici sitelerinde koruma aşılmaz (ör. Opel); veri kullanıcının tarayıcısından alınan kopyayla eklenir.
+
 ## Post kuralı (7 Kasım 2026)
 - **Banka postu:** Kart kampanyası ve geçerli olduğu istasyonlar (`st` listesi) burada yazılır.
 - **Şarj ağı postu:** Yalnızca ağın **kendi** indirimi varsa yapılır (`own` boş değilse).
