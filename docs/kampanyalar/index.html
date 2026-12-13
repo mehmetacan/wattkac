@@ -3209,7 +3209,7 @@ function aramaSonuc() {
   const l = YER.son = [...yerel.slice(0, 4), ...uzak];
   let html = l.map((y, i) => yerSatir(y, i, w, "c-pin")).join("");
   if (uz === undefined && k.length >= 3) { html += `<div class="mqe" role="status">Aranıyor…</div>`; yerUzak(q); }
-  else if (!l.length) html = `<div class="mqe" role="status">${k.length < 3 ? "Aramak için biraz daha yaz." : uz === false ? "Arama şu an yapılamadı. Biraz sonra yeniden dene." : `“${esc(q)}” bulunamadı. Adresi, yerin adını ya da ilçeyi yaz.`}</div>`;
+  else if (!l.length) html = `<div class="mqe" role="status">${k.length < 3 ? "Aramak için biraz daha yaz." : uz === false ? "Arama şu an yapılamadı. Bir harf ekleyip silerek yeniden dene." : `“${esc(q)}” bulunamadı. Adresi, yerin adını ya da ilçeyi yaz.`}</div>`;
   el.innerHTML = html; el.hidden = false; $("mq").setAttribute("aria-expanded", "true");
 }
 function aramaKapat() { $("mqr").hidden = true; $("mq").setAttribute("aria-expanded", "false"); if (document.activeElement !== $("mq")) $("v-harita").classList.remove("srch"); }
@@ -3326,7 +3326,8 @@ function bindEvents() {
   document.addEventListener("focusout", e => { if (e.target.id === "mfs-mq") setTimeout(() => { if (!document.activeElement || document.activeElement.id !== "mfs-mq") { $("mfs").classList.remove("ara"); mbqAlan(); } }, 0); });
   $("mfs-b").addEventListener("scroll", () => closeTip(), { passive: true });
   if (window.visualViewport) { visualViewport.addEventListener("resize", mfsKlavye); visualViewport.addEventListener("scroll", mfsKlavye); }
-  mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false; clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });
+  mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false;
+    for (const [k, v] of YA.c) if (v === false) YA.c.delete(k); clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });   // alınamayan arama yazınca yeniden denenir
   mq.addEventListener("focus", () => { $("v-harita").classList.add("srch"); yerYukle(); aramaSonuc(); if (YER.p && !YER.l) YER.p.then(() => { if (document.activeElement === mq) aramaSonuc(); }).catch(() => {}); });
   mq.addEventListener("blur", () => setTimeout(() => { if ($("mqr").hidden && document.activeElement !== mq) $("v-harita").classList.remove("srch"); }, 0));
   mq.addEventListener("keydown", e => {
