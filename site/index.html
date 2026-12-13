@@ -529,6 +529,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-sl input{grid-column:1/-1;width:100%;accent-color:var(--pri);height:28px}
 .rp-ek{margin:4px 0 8px}.rp-ek summary{cursor:pointer;font:700 14px var(--font);color:var(--pri);padding:6px 0 10px}
 .rp-l{font:600 14px var(--font);margin:6px 0 8px}
+#p-uyg-h{scroll-margin-top:calc(var(--top) + 12px)}.rp-agk{margin-top:10px}.rp-agk .rp-chk{margin-top:0}.rp-agoz{margin:0 0 4px 28px;font:500 12.5px/1.45 var(--font);color:var(--mut)}.rp-agoz .linkbtn{font-size:12.5px;padding:0}
 .rp-chk{display:flex;gap:8px;align-items:center;font:500 14px var(--font);margin:12px 0 4px}.rp-chk input{width:20px;height:20px;accent-color:var(--pri)}
 .rp-go{width:100%;margin-top:12px}
 .rp-t0{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:12px 0 0 22px}
@@ -984,6 +985,10 @@ a{color:var(--pri)}
       <h2>Şarj</h2>
       <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input type="range" id="rp-s0" min="5" max="100" step="5" value="80"></div>
       <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input type="range" id="rp-sv" min="5" max="60" step="5" value="15"></div>
+      <div class="rp-agk">
+        <label class="rp-chk"><input type="checkbox" id="rp-ag" aria-describedby="rp-agoz"> Yalnızca kullandığım şarj ağları ve uygulamalar</label>
+        <p class="rp-agoz"><span id="rp-agoz"></span> <button class="linkbtn" data-rpprof="1">Profilini güncelle</button></p>
+      </div>
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
         <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input type="range" id="rp-si" min="5" max="30" step="5" value="10"></div>
@@ -996,7 +1001,6 @@ a{color:var(--pri)}
         <div class="chips" id="rp-sap"></div>
         <p class="rp-l">Otoyolda hızım</p>
         <div class="chips" id="rp-hz"></div>
-        <label class="rp-chk"><input type="checkbox" id="rp-ag"> Yalnızca profilimdeki şarj ağları ve uygulamalar</label>
       </details>
       <button class="btn primary rp-go" id="rp-go">Planla</button>
       <p class="rp-msg" id="rp-msg" role="status" aria-live="polite"></p>
@@ -1027,11 +1031,12 @@ a{color:var(--pri)}
     <div class="sec">
       <h2>Kartlarım</h2>
       <div class="chips" id="p-banka"></div>
-      <h2>Kullandığım uygulamalar</h2>
+      <h2 id="p-uyg-h">Kullandığım uygulamalar</h2>
       <p class="note" style="margin:-4px 0 8px">Birçok ağda geçerli şarj / ödeme uygulamaları</p>
       <div class="chips" id="p-uyg"></div>
       <h2>Şarj ağlarım</h2>
       <div class="chips" id="p-ag"></div>
+      <p class="note" id="p-dol" style="margin:8px 0 0" hidden></p>
       <h2>Araçlarım</h2>
       <p class="note" style="margin:-4px 0 8px">Rota planlamada batarya ve tüketim için kullanılır. Varsayılan aracın markası kampanya eşleşmesinde de sayılır.</p>
       <div id="p-araclar"></div>
@@ -1297,8 +1302,13 @@ const sanitize = (arr, allowed) => [...new Set((Array.isArray(arr) ? arr : []).f
 // Adı aynı zamanda bir uygulama olan ağ (Shell Recharge) Profilim'de "Kullandığım uygulamalar" altında tek seçenektir:
 // eski profillerdeki ağ seçimi uygulama seçimine taşınır (eşleşmede agler() onu yine ağ olarak sayar).
 const appNet = n => UYGS.find(u => u.name === n);
+// Profilde seçilebilen uygulamalar: kampanyası olan uygulamalar + uygulamalar.json'daki çok ağlı uygulamalar (Voltla, ChargeMate …)
+const uygSecenek = () => [...UYGS, ...((UYGV && UYGV.uygulamalar) || []).filter(a => a.tur === "coklu" && !UYGS.some(u => u.id === a.id)).map(a => ({ id: a.id, name: a.ad }))]
+  .sort((a, b) => tr(a.name, b.name));
+// Profilde seçilebilen ağlar: kampanya verisindeki ağlar + kendi uygulamasıyla başka ağlarda da şarj başlatılabilen ağlar (Beefull …)
+const agSecenek = () => [...new Set([...NETS, ...((UYGV && UYGV.uygulamalar) || []).filter(a => a.tur === "ag" && a.ag).map(a => a.ag)])];
 function normProfile(j) {
-  const ag = sanitize(j.ag, NETS), uyg = sanitize(j.uyg, UYGS.map(u => u.id));
+  const ag = sanitize(j.ag, agSecenek()), uyg = sanitize(j.uyg, uygSecenek().map(u => u.id));
   ag.filter(appNet).forEach(n => uyg.includes(appNet(n).id) || uyg.push(appNet(n).id));
   return { banka: sanitize(j.banka, BANKS.map(b => b.id)), ag: ag.filter(n => !appNet(n)), uyg, arac: one(j.arac, ARACLAR), il: one(j.il, ILLER), araclar: aracNorm(j.araclar) };
 }
@@ -1429,7 +1439,15 @@ function rpCipCiz() {
 }
 // Kullanıcının bildiği tüketim araç başına bu cihazda saklanır (eski sürümde araca kaydedilen değer ilk açılışta buraya taşınır)
 const rpTkAl = a => a.id in RP.tk ? RP.tk[a.id] : a.tk ? a.tk / 10 : null;
+// "Yalnızca kullandığım ağlar" seçeneğinin altındaki özet: profildeki ağlar/uygulamalar ve uygulamalarla gelen ağ sayısı
+function rpAgOz() {
+  const ag = agler().filter(n => !appNet(n)), uy = uygSecenek().filter(u => P.uyg.includes(u.id)).map(u => u.name), bos = !ag.length && !uy.length;
+  const ek = new Set(dolasimAglar().flatMap(([, l]) => l.map(x => x.replace(/ \(.*\)$/, "")))).size;
+  $("rp-ag").disabled = bos; if (bos) $("rp-ag").checked = false;
+  $("rp-agoz").textContent = bos ? "Profilinde şarj ağı ya da uygulama seçili değil." : `Profilinde: ${[...ag, ...uy].join(", ")}${ek ? ` · uygulamalarınla ${ek} ağ daha` : ""}.`;
+}
 function rpAracCiz() {
+  rpAgOz();
   const L = P.araclar, el = $("rp-arac");
   $("rp-tk").parentElement.hidden = !L.length;
   if (!L.length) { el.innerHTML = `<p class="note" style="margin:0 0 8px">Plan için aracının batarya ve tüketim bilgisi gerekiyor.</p><button class="chip setup" data-aekle="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Araç ekle</button>`; return; }
@@ -1640,13 +1658,13 @@ function rpTkOku() {
 // Adaylar: yoldan sapması sınır içinde olan, çalışan DC istasyonları; aynı ağın aynı yerdeki (≈150 m) cihazlarından en güçlüsü.
 // Sapma (gidiş-dönüş, km) yola düz uzaklığın ~2,4 katı sayılır.
 function rpAdaylar() {
-  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? P.uyg : null, byk = new Map(), sapM = RP.sap * 1000;
+  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? benimUyg() : null, byk = new Map(), sapM = RP.sap * 1000;
   for (const s of M.all) {
     const r = y.m.get(s.id); if (!r || r[1] > sapM / 2 + 300 || !s.hasDc || s.pasif || !s.known) continue;
     const g = RP.sapC.get(s.id);   // gerçek sapma [m, sn] | false (alınamadı) | undefined (henüz yok)
     if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue;
     if ((s.kw || 50) < RP.guc) continue;
-    if (ag && !(ag.includes(s.brand) || (uy.length && [...uygIdleri(s)].some(id => uy.includes(id))))) continue;
+    if (ag && !(ag.includes(s.brand) || (uy.size && [...uygIdleri(s)].some(id => uy.has(id))))) continue;
     const k = s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k);
     if (!o || (s.kw || 0) > (o.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] });
   }
@@ -1769,7 +1787,7 @@ function rpCiz() {
   rpProfilCiz(pl);
   if (!pl) {
     $("rp-oz").innerHTML = ""; $("rp-alt").innerHTML = "";
-    $("rp-dur2").innerHTML = `<li style="padding-left:0"><div class="rp-c"><h3>Bu ayarlarla plan bulunamadı</h3><p class="m">Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${$("rp-ag").checked ? " veya “yalnızca profilimdeki ağlar” seçeneğini kapat" : ""}.${RP.zorla.size || RP.haric.size ? ` <button class="linkbtn" data-rpsifir="1">Durak değişikliklerini geri al</button>` : ""}</p></div></li>`;
+    $("rp-dur2").innerHTML = `<li style="padding-left:0"><div class="rp-c"><h3>Bu ayarlarla plan bulunamadı</h3><p class="m">Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${$("rp-ag").checked ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.${RP.zorla.size || RP.haric.size ? ` <button class="linkbtn" data-rpsifir="1">Durak değişikliklerini geri al</button>` : ""}</p></div></li>`;
     $("rp-not").textContent = ""; rpHarita(null); return;
   }
   const top = pl.surusDk + pl.sarjDk;
@@ -1862,6 +1880,7 @@ function rpTik(b, d) {
   if (d.rpa !== undefined) { rpTkOku(); RP.ai = +d.rpa; rpAracCiz(); if (RP.yol) rpCoz(); return true; }
   if (d.rpg !== undefined) { RP.guc = +d.rpg; yeniden(); return true; }
   if (d.rpsap !== undefined) { RP.sap = +d.rpsap; yeniden(); return true; }
+  if (d.rpprof !== undefined) { show("profil"); const h = $("p-uyg-h"); if (h) setTimeout(() => h.scrollIntoView({ block: "start" }), 50); return true; }
   if (d.rphz !== undefined) { RP.hz = +d.rphz; rpCipCiz(); rpAyarYaz(); if (RP.yol) rpCoz(); return true; }
   if (d.rps !== undefined) { rpSec(+d.rps); return true; }
   if (d.rpx) { const k = d.rpx; if (k[0] === "d") RP.d.splice(+k.slice(1), 1); else RP[k] = null; rpDurCiz(); if (k[0] !== "d") $("rp-" + k).focus(); return true; }
@@ -1992,8 +2011,11 @@ function renderProfile() {
     $(el).innerHTML = items.map(([v, label]) => `<button class="chip ${key === "ag" ? "ag" : ""}" aria-pressed="${P[key].includes(v)}" data-pk="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
   };
   group("p-banka", "banka", BANKS.map(b => [b.id, b.name]));
-  group("p-uyg", "uyg", UYGS.map(u => [u.id, u.name]));
-  group("p-ag", "ag", [...NETS].filter(n => !appNet(n)).sort(tr).map(n => [n, n]));
+  group("p-uyg", "uyg", uygSecenek().map(u => [u.id, u.name]));
+  group("p-ag", "ag", agSecenek().filter(n => !appNet(n)).sort(tr).map(n => [n, n]));
+  const dol = dolasimAglar();
+  $("p-dol").hidden = !dol.length;
+  $("p-dol").innerHTML = dol.length ? "Rota planlamada uygulamalarınla şarj edebildiğin ağlar da sayılır: " + dol.map(([a, l]) => `<b>${esc(a)}</b> → ${esc(l.join(", "))}`).join(" · ") : "";
   renderAraclar();
   $("p-arac").innerHTML = ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("");
   $("p-il").innerHTML = `<option value="">İl seç</option>` + ILLER.map(i => `<option${P.il === i ? " selected" : ""}>${esc(i)}</option>`).join("");
@@ -2140,7 +2162,7 @@ function renderOb() {
   $("ob-t").textContent = t; $("ob-s").textContent = alt;
   $("ob-c").innerHTML = k === "arac" ? ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("")
     // "ag" adımında önce birçok ağda geçen uygulamalar (P.uyg), sonra ağların kendi uygulamaları (P.ag)
-    : (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...UYGS.map(u => [u.id, u.name, "uyg"]), ...[...NETS].filter(n => !appNet(n)).sort(tr).map(n => [n, n, "ag"])])
+    : (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...uygSecenek().map(u => [u.id, u.name, "uyg"]), ...agSecenek().filter(n => !appNet(n)).sort(tr).map(n => [n, n, "ag"])])
       .map(([v, l, pk]) => `<button class="chip ${pk === "ag" ? "ag" : ""}" aria-pressed="${P[pk].includes(v)}" data-pk="${pk}" data-v="${esc(v)}">${pk === "uyg" ? IC.uygulama : ""}${esc(l)}</button>`).join("");
   $("ob-d").innerHTML = OB.adim.map((_, i) => `<i class="${i === OB.i ? "on" : ""}"></i>`).join("");
   $("ob-next").textContent = son ? "Bitir" : "İleri";
@@ -3180,6 +3202,20 @@ function uygulamalarOf(s) {
 const uygIdleri = s => { if (s._uyV !== UYGV) { s._uyV = UYGV; s._uy = new Set(uygulamalarOf(s).filter(x => x.ok && !x.app.ortuk).map(x => x.app.id)); } return s._uy; };
 const istUyg = (s, id) => uygIdleri(s).has(id);
 const uygBul = id => ((UYGV && UYGV.uygulamalar) || []).find(a => a.id === id) || null;
+// Kullanıcının uygulamaları: profilde seçilen uygulamalar + seçilen ağların kendi uygulamaları (Trugo ağı → Trugo uygulaması)
+const benimUyg = () => { const m = new Set(P.uyg), ag = agler();
+  for (const a of (UYGV && UYGV.uygulamalar) || []) if (a.ag && ag.some(n => agEsit(n, a.ag))) m.add(a.id);
+  return m; };
+// Bu uygulamalarla şarj başlatılabilen, profilde ayrıca seçilmemiş ağlar → [[uygulama adı, [ağ, …]], …]
+function dolasimAglar() {
+  const ag = agler(), out = [];
+  for (const id of benimUyg()) {
+    const a = uygBul(id); if (!a) continue;
+    const l = (a.aglar || []).filter(x => !ag.some(n => agEsit(n, x.ag))).map(x => x.ag + (x.akim ? ` (yalnızca ${x.akim.toUpperCase()})` : ""));
+    if (l.length) out.push([a.ad, l]);
+  }
+  return out;
+}
 // Varsayılan: bu oturumda seçilen uygulama (burada geçerliyse) → Profilim'deki uygulamalar / şarj ağlarından burada geçerli ilki → ağın kendi uygulaması
 function uygSecimi(list) {
   const ok = list.filter(x => x.ok);

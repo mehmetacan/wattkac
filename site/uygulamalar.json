@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-11-15",
+  "guncelleme": "2026-12-13",
   "aciklama": "İstasyon detayındaki \"Hangi uygulamayla?\" seçicisi. Her ağın kendi uygulaması örtüktür (yazılmaz; ağ adı = uygulama adı). Burada yalnızca başka ağlarda da şarj başlatılabilen uygulamalar ve doğrulanmış eşleşmeler durur. 'ag': uygulamanın sahibi olan şarj ağı (çok ağlı uygulamada null); 'aglar[].ag': haritadaki marka adı ya da tarifeler.json anahtarı; 'akim': yalnızca bu akım türünde; 'ad_desen': yalnızca adı/adresi bu desene uyan istasyonlarda (aksansız küçük harf). Fiyat her uygulamada istasyonun kendi fiyatıdır.",
   "uygulamalar": [
     {
@@ -12,9 +12,10 @@
     },
     {
       "id": "esarj", "ad": "Eşarj", "ag": "Eşarj", "tur": "ag",
-      "aglar": [{ "ag": "Eşarj" }, { "ag": "Trugo", "akim": "dc" }],
+      "aglar": [{ "ag": "Eşarj" }, { "ag": "Trugo", "akim": "dc" }, { "ag": "WAT Mobilite" }],
       "app_store": "https://apps.apple.com/tr/app/id982709995", "play": "",
-      "kaynak": ["https://www.enerjisa.com.tr/en/about-enerjisa/media-centre/press-releases/esarj-and-trugo-roaming-partnership-serves-in-81-cities-"],
+      "kaynak": ["https://www.enerjisa.com.tr/en/about-enerjisa/media-centre/press-releases/esarj-and-trugo-roaming-partnership-serves-in-81-cities-",
+                 "https://www.enerjisa.com.tr/enerjisa-hakkinda/medya-merkezi/haberler-ve-duyurular/esarj-ve-wat-mobiliteden-ortak-dolasim-anlasmasi"],
       "not": "Trugo ile ortak kullanım yalnızca hızlı (DC) soketler için duyuruldu."
     },
     {
@@ -34,10 +35,11 @@
     },
     {
       "id": "wat", "ad": "WAT Mobilite", "ag": "WAT Mobilite", "tur": "ag",
-      "aglar": [{ "ag": "WAT Mobilite" }, { "ag": "ZES" }, { "ag": "Beefull" }],
+      "aglar": [{ "ag": "WAT Mobilite" }, { "ag": "ZES" }, { "ag": "Beefull" }, { "ag": "Eşarj" }],
       "app_store": "https://apps.apple.com/tr/app/id6754679342", "play": "",
       "kaynak": ["https://www.watmobilite.com/haberler/wat-mobilite-ve-zesten-roaming-is-birligi",
-                 "https://www.watmobilite.com/haberler/wat-mobilite-ve-beefull-teknoloji-roaming-anlasmasini-devreye-aldi"],
+                 "https://www.watmobilite.com/haberler/wat-mobilite-ve-beefull-teknoloji-roaming-anlasmasini-devreye-aldi",
+                 "https://www.enerjisa.com.tr/enerjisa-hakkinda/medya-merkezi/haberler-ve-duyurular/esarj-ve-wat-mobiliteden-ortak-dolasim-anlasmasi"],
       "not": ""
     },
     {
@@ -66,6 +68,13 @@
       "kaynak": ["https://voltla.com.tr/haberler/voltla-sarjon-is-birligi",
                  "https://voltla.com.tr/haberler/powersarj-ve-dogus-dijital-enerjiden-voltla-ile-guclu-is-birligi"],
       "not": "Yalnızca şarj başlatma ve ödemenin Voltla üzerinden yapıldığı duyurulan ağlar."
+    },
+    {
+      "id": "chargemate", "ad": "ChargeMate", "ag": null, "tur": "coklu",
+      "aglar": [{ "ag": "Zeplin" }, { "ag": "Powerşarj" }, { "ag": "Solargize" }, { "ag": "Doğuş Dijital Enerji" }, { "ag": "Obişarj" }],
+      "app_store": "https://apps.apple.com/app/id6502308076", "play": "",
+      "kaynak": ["https://apps.apple.com/app/id6502308076"],
+      "not": "Ağlar, ChargeMate uygulamasındaki Aralık 2026 kampanya detayında sayılan anlaşmalı markalardır (4 Aralık 2026). D Rect haritada eşleşmediği için yazılmadı."
     }
   ]
 }
