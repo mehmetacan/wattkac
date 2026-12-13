@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-12T10:10:32+00:00",
+ "zaman": "2026-12-13T07:59:50+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -14,9 +14,9 @@
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 108,
-  "views": 904,
-  "profile_views": 22,
+  "reach": 113,
+  "views": 962,
+  "profile_views": 23,
   "accounts_engaged": 6,
   "total_interactions": 25
  },
@@ -30,8 +30,8 @@
    "link": "https://www.instagram.com/p/Dg0pQ5wjHwv/",
    "baslik": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!  Sadece 12 Aralık'ta tüm Ovol",
    "istatistik": {
-    "reach": 24,
-    "views": 70,
+    "reach": 29,
+    "views": 94,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -49,8 +49,8 @@
    "link": "https://www.instagram.com/p/DgxbPO8nIA8/",
    "baslik": "⚡ Powerşarj'da yıl sonu fırsatı başladı!  10 Aralık'tan 2 Ocak 00.00'a",
    "istatistik": {
-    "reach": 33,
-    "views": 69,
+    "reach": 36,
+    "views": 73,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
@@ -68,8 +68,8 @@
    "link": "https://www.instagram.com/p/DgpwU3Sjna7/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 22,
-    "views": 75,
+    "reach": 23,
+    "views": 76,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
@@ -87,8 +87,8 @@
    "link": "https://www.instagram.com/p/DgnLfdxj5qb/",
    "baslik": "⚡ Aralık'ın tüm şarj kampanyaları tek sayfada!  💳 Banka kartları • Gar",
    "istatistik": {
-    "reach": 49,
-    "views": 96,
+    "reach": 53,
+    "views": 97,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -106,8 +106,8 @@
    "link": "https://www.instagram.com/p/DgigOohEume/",
    "baslik": "⚡ ChargeMate'te Aralık'ta şarj ettikçe indirim artıyor!  Aralık'taki i",
    "istatistik": {
-    "reach": 29,
-    "views": 63,
+    "reach": 30,
+    "views": 64,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -125,8 +125,8 @@
    "link": "https://www.instagram.com/p/DghcIzEmt1f/",
    "baslik": "⚡ Otopriz'de şarj et, Obilet'te seyahatini ucuzlat!  Otopriz uygulamas",
    "istatistik": {
-    "reach": 21,
-    "views": 63,
+    "reach": 22,
+    "views": 64,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -163,8 +163,8 @@
    "link": "https://www.instagram.com/p/DgfFFiLj6Ec/",
    "baslik": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al",
    "istatistik": {
-    "reach": 26,
-    "views": 67,
+    "reach": 27,
+    "views": 70,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -182,8 +182,8 @@
    "link": "https://www.instagram.com/p/Dge3V15jV2w/",
    "baslik": "⚡ Anadolu Sigorta kaskon varsa ZES'te %10 indirim!  Anadolu Sigorta'da",
    "istatistik": {
-    "reach": 20,
-    "views": 56,
+    "reach": 21,
+    "views": 58,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -220,8 +220,8 @@
    "link": "https://www.instagram.com/p/DgcuAxxjS4i/",
    "baslik": "⚡ VakıfBank'tan Aralık'ta elektrikli şarja %20 indirim!  💳 Bireysel kr",
    "istatistik": {
-    "reach": 23,
-    "views": 56,
+    "reach": 24,
+    "views": 57,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -454,13 +454,13 @@
    "link": "https://www.instagram.com/reel/DgSppLwoBAN/",
    "baslik": "📲 WattKaç artık iPhone'unda bir uygulama gibi!  App Store'a gerek yok,",
    "istatistik": {
-    "reach": 154,
-    "views": 211,
+    "reach": 155,
+    "views": 212,
     "saved": 3,
     "shares": 0,
     "total_interactions": 10,
-    "ig_reels_avg_watch_time": 4615,
-    "ig_reels_video_view_total_time": 830747
+    "ig_reels_avg_watch_time": 4594,
+    "ig_reels_video_view_total_time": 831515
    },
    "olmayan": [
     "follows",
@@ -476,13 +476,13 @@
    "link": "https://www.instagram.com/reel/DgSauToqwaq/",
    "baslik": "📲 WattKaç artık telefonunda bir uygulama gibi! (Android)  Play Store'a",
    "istatistik": {
-    "reach": 64,
-    "views": 107,
+    "reach": 65,
+    "views": 108,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 7597,
-    "ig_reels_video_view_total_time": 645812
+    "ig_reels_avg_watch_time": 7519,
+    "ig_reels_video_view_total_time": 646698
    },
    "olmayan": [
     "follows",
@@ -625,7 +625,7 @@
    "baslik": "💳 Banka kartıyla şarj kampanyaları · Kasım 2026  Hangi kartla hangi şa",
    "istatistik": {
     "reach": 45,
-    "views": 101,
+    "views": 102,
     "saved": 1,
     "shares": 0,
     "total_interactions": 4,
@@ -643,7 +643,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 140,
+    "reach": 141,
     "views": 178,
     "saved": 1,
     "shares": 0,
