@@ -3171,6 +3171,49 @@ function kisaAdres(s) {
 }
 // Photon sonuçları: sorgu → liste (bu oturumda saklanır); istek yazmaya 300 ms ara verince
 const YA = { c: new Map(), t: null, ac: null, q: "", enter: false };
+/* Yedek: sunucu (/api/yer) Photon'a ulaşamazsa (Photon'un açık sunucusu bazı Cloudflare çıkışlarını, ör. Türkiye'dekini, yanıtsız
+   bırakıyor) tarayıcı Photon'a doğrudan sorar (CORS açık). Sunucudaki yerIstek'in sadeleştirilmiş eşi: tür sözcüklerinde
+   ("otogar", "havalimanı"…) OSM türüyle de aranır, yalnız tür sözcüğüyse yakındakiler öne. Kendi Photon sunucumuz kurulunca kalkabilir. */
+const PHOTON = "https://photon.komoot.io/api/";
+const YER_KAT = [[/havaliman|havaalan|airport/, "aeroway:aerodrome", "havalimanı"], [/otogar|terminal/, "amenity:bus_station", "otogar", "terminal"],
+  [/hastane/, "amenity:hospital", "hastane"], [/universite/, "amenity:university", "üniversite"], [/\bavm\b|alisveris merkez/, "shop:mall", "avm"],
+  [/\bgar\b|tren istasyon/, "railway:station", "gar"], [/iskele|feribot/, "amenity:ferry_terminal", "iskele"], [/\botel\b|hotel/, "tourism:hotel", "otel"],
+  [/stadyum|stadi\b/, "leisure:stadium", "stadyum"]];
+const YER_TUR = { hospital: "Hastane", clinic: "Klinik", pharmacy: "Eczane", school: "Okul", university: "Üniversite", fuel: "Akaryakıt", restaurant: "Restoran",
+  cafe: "Kafe", mall: "AVM", supermarket: "Market", hotel: "Otel", mosque: "Cami", place_of_worship: "İbadet yeri", park: "Park", stadium: "Stadyum",
+  aerodrome: "Havalimanı", bus_station: "Otogar", bus_stop: "Durak", station: "İstasyon", ferry_terminal: "İskele", city: "Şehir", town: "İlçe",
+  village: "Köy", suburb: "Mahalle", quarter: "Mahalle", neighbourhood: "Mahalle" };
+function photonYer(f) {
+  const p = f.properties || {}, c = f.geometry && f.geometry.coordinates;
+  if (!Array.isArray(c) || (p.countrycode && p.countrycode !== "TR")) return null;
+  const sokak = p.street ? p.street + (p.housenumber ? " No:" + p.housenumber : "") : "", ad = p.name || sokak || p.district || p.city;
+  if (!ad) return null;
+  const alt = []; for (const x of [p.name ? sokak : "", p.locality, p.district, p.city, p.state]) if (x && x !== ad && !alt.includes(x)) alt.push(x);
+  const tur = YER_TUR[p.osm_value] || (p.type === "street" || p.osm_key === "highway" ? "Yol" : "Yer");
+  return { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", "), tur, lat: c[1], lon: c[0] };
+}
+async function photonAra(q, ref, signal) {
+  const TR = "25.5,35.5,45,42.5", bias = ref ? `&lat=${ref.lat.toFixed(1)}&lon=${ref.lon.toFixed(1)}&location_bias_scale=0.3` : "";
+  const cek = u => fetch(PHOTON + "?lang=default&" + u, { signal }).then(r => r.ok ? r.json() : null).then(j => j && Array.isArray(j.features) ? j.features : null).catch(() => null);
+  const w = fold(q).split(/\s+/).filter(Boolean), kat = YER_KAT.find(k => k[0].test(w.join(" ")));
+  const yalin = kat && !w.filter(x => !kat[0].test(x) && !/^(en|yakin|yakindaki|otobus|sehirlerarasi|uluslararasi|devlet)$/.test(x)).length;
+  const ist = [cek(`q=${encodeURIComponent(q)}&limit=12&bbox=${TR}${bias}`)];
+  if (kat && yalin && ref) {   // yalnız tür sözcüğü: yakın çevrede (~60 km) türün yaygın adlarıyla
+    const yer = [ref.lon - 0.8, ref.lat - 0.6, ref.lon + 0.8, ref.lat + 0.6].map(v => v.toFixed(1)).join(",");
+    for (const k of kat.slice(2)) ist.push(cek(`q=${encodeURIComponent(k)}&limit=8&osm_tag=${kat[1]}&bbox=${yer}`));
+  } else if (kat) ist.push(cek(`q=${encodeURIComponent(q)}&limit=8&osm_tag=${kat[1]}&bbox=${TR}${bias}`));
+  const [genel, ...tur] = await Promise.all(ist);
+  if (!genel && !tur.some(Boolean)) return null;
+  const turlu = tur.flatMap(l => (l || []).map(photonYer)).filter(Boolean);
+  if (yalin && ref) turlu.sort((a, b) => dist(ref, a) - dist(ref, b));
+  const l = [];
+  for (const o of [...turlu, ...(genel || []).map(photonYer).filter(Boolean)]) {
+    if (o.lat < 35.5 || o.lat > 42.5 || o.lon < 25.5 || o.lon > 45) continue;
+    if (l.some(z => z.ad === o.ad && dist(z, o) < (o.tur === "Yol" ? 2000 : 300))) continue;
+    l.push(o); if (l.length >= 8) break;
+  }
+  return l;
+}
 function yerUzak(q) {
   const k = fold(q); if (YA.c.has(k) || k.length < 3) return;
   if (YA.q === k && !YA.enter) return;   // bu sorgu zaten bekliyor ya da yolda (liste yenilenince yeniden istenmez)
@@ -3179,10 +3222,12 @@ function yerUzak(q) {
     if (YA.ac) YA.ac.abort();
     const ac = YA.ac = new AbortController(), ref = M.me || M.center;
     fetch(`/api/yer?q=${encodeURIComponent(q)}${ref ? `&lat=${ref.lat.toFixed(1)}&lon=${ref.lon.toFixed(1)}` : ""}`, { signal: ac.signal })
-      .then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+      .then(r => r.ok ? r.json() : null).catch(() => null)
+      .then(j => j && j.ok && Array.isArray(j.l) ? j.l : ac.signal.aborted ? null : photonAra(q, ref, ac.signal))   // sunucu alamadıysa doğrudan Photon
+      .then(l => {
         if (ac.signal.aborted) return;
         YA.q = "";
-        YA.c.set(k, j && j.ok && Array.isArray(j.l) ? j.l.filter(y => y && typeof y.ad === "string" && Number.isFinite(y.lat) && Number.isFinite(y.lon)) : false);
+        YA.c.set(k, Array.isArray(l) ? l.filter(y => y && typeof y.ad === "string" && Number.isFinite(y.lat) && Number.isFinite(y.lon)) : false);
         YA.ac = null;
         if (fold($("mq").value.trim()) !== k) return;
         aramaSonuc();
