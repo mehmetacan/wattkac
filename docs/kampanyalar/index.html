@@ -986,7 +986,8 @@ a{color:var(--pri)}
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
         <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input type="range" id="rp-si" min="5" max="30" step="5" value="10"></div>
-        <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input type="range" id="rp-sm" min="60" max="100" step="5" value="80"></div>
+        <div class="rp-sl"><label for="rp-sm">Durakta normalde en fazla şarj et</label><output id="rp-smv"></output><input type="range" id="rp-sm" min="60" max="100" step="5" value="80"></div>
+        <label class="rp-chk" style="margin-top:0"><input type="checkbox" id="rp-es" checked> Bir durağı kurtaracaksa daha yukarı şarj et</label>
         <p class="rp-l">İstasyonun en düşük gücü</p>
         <div class="chips" id="rp-guc"></div>
         <p class="rp-l">İstasyon için yoldan en fazla sapma <small>(gidiş-dönüş)</small></p>
@@ -1380,8 +1381,10 @@ function decodeProfile(code) {
      Sıcaklık çarpanı RP_SIC (20–25 °C = 1; 0 °C'de ~1,2; −10 °C'de ~1,36; 35 °C'de klima ~1,08). Trafik, rüzgâr hesaba katılmaz.
    Şarj süresi: %50'ye kadar aracın tepe gücü, %80'de yarısı, %100'de ~%15'i; istasyonun gücüyle sınırlı (üreticinin %X-Y süresiyle ayarlı).
    Ödenen enerji = bataryaya giren × 1,06. Plan: duraklar yol sırasıyla bir yönlü çizge; her durakta çıkış şarjı %5'lik adımlarla (dinamik
-   programlama). "En ucuz": TL + bekleme (1,5 TL/dk) + durak başına 100 TL (fazladan durak yalnızca belirgin tasarrufta); "En hızlı": dakika + durak başına 5 dk. Her durağa 6 dk
-   hazırlık (girip park etmek, fişi takmak, ödeme) eklenir; durakta en az 10 puan şarj edilir (1–2 dakikalık anlamsız duraklar çıkmasın). Fiyat: istasyonun DC fiyatı,
+   programlama). "En ucuz": TL + bekleme (1,5 TL/dk) + durak başına 100 TL (fazladan durak yalnızca belirgin tasarrufta); "En hızlı": dakika + durak başına 10 dk (fazladan durak yalnızca belirgin zaman kazancında). Her durağa 6 dk
+   hazırlık (girip park etmek, fişi takmak, ödeme) eklenir; durakta en az 10 puan şarj edilir (1–2 dakikalık anlamsız duraklar çıkmasın).
+   "Durakta normalde en fazla" esnektir (varsayılan): sınırın üstüne çıkmak puan başına ek maliyet sayılır (ucuz 3 TL, hızlı 0,2 dk),
+   bu yüzden yalnızca bir durağı kurtardığında seçilir. Fiyat: istasyonun DC fiyatı,
    ağın herkese açık indirimi ve profildeki kart / uygulama kampanyası. Kullanıcı bir durağı çıkarabilir ya da yakındaki başka istasyonla
    değiştirebilir (o istasyon zorunlu durak olur).
    Sapma: önce yola düz uzaklığın 2,4 katı sayılır; ardından adayların gerçek sapması /api/sapma'dan (Yol üstü ile aynı: istasyondan 5 km
@@ -1407,9 +1410,9 @@ function rpAyarOku() {
     if (RP_GUC.includes(j.guc) || j.guc === 0) RP.guc = j.guc;
     if (RP_SAPS.includes(j.sap)) RP.sap = j.sap; if (RP_HZS.includes(j.hz)) RP.hz = j.hz; if (RP_HV.some(x => x[0] === j.hv)) RP.hv = j.hv;
     if (j.tk && typeof j.tk === "object") for (const [k, v] of Object.entries(j.tk)) if (v === null || (typeof v === "number" && v >= 8 && v <= 50)) RP.tk[k] = v;
-    $("rp-ag").checked = !!j.ag; } catch {}
+    $("rp-ag").checked = !!j.ag; if (typeof j.es === "boolean") $("rp-es").checked = j.es; } catch {}
 }
-function rpAyarYaz() { lsSet("wk.rota", JSON.stringify({ s0: +$("rp-s0").value, sv: +$("rp-sv").value, si: +$("rp-si").value, sm: +$("rp-sm").value, guc: RP.guc, sap: RP.sap, hz: RP.hz, hv: RP.hv, ag: $("rp-ag").checked, tk: RP.tk })); }
+function rpAyarYaz() { lsSet("wk.rota", JSON.stringify({ s0: +$("rp-s0").value, sv: +$("rp-sv").value, si: +$("rp-si").value, sm: +$("rp-sm").value, guc: RP.guc, sap: RP.sap, hz: RP.hz, hv: RP.hv, ag: $("rp-ag").checked, es: $("rp-es").checked, tk: RP.tk })); }
 function rpSlider() { for (const k of ["s0", "sv", "si", "sm"]) $("rp-" + k + "v").textContent = "%" + $("rp-" + k).value; }
 function rotaAc() {
   if (!RP.hazir) {
@@ -1664,7 +1667,7 @@ function rpAdaylar() {
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
 function rpCoz1(tur, en, ex) {
   const a = P.araclar[RP.ai], kwh = a.kwh, tepe = rpTepe(a);
-  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sm = +$("rp-sm").value;
+  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sm = +$("rp-sm").value, esnek = $("rp-es").checked;
   const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
   const TS = new Map(), Tof = kw => TS.get(kw) || TS.set(kw, rpSure(tepe, kwh, kw)).get(kw);
   const pos = i => i === 0 ? 0 : i === n + 1 ? L : ad[i - 1].pos;
@@ -1682,11 +1685,13 @@ function rpCoz1(tur, en, ex) {
         const v = d - (Eof(j) - Eof(i) + detE(i) / 2 + detE(j) / 2) / kwh * 100;
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
         if (v >= si) {
-          const x = ad[j - 1], T = Tof(x.kw), ust = Math.max(sm, Math.ceil(v / 5) * 5);
+          const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? 100 : olagan;
           for (let t = Math.ceil((v + RP_EN_AZ) / 5) * 5; t <= Math.min(100, ust); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
             const dk = sh * 60 + x.detDk + RP_HAZ;
-            const c = st.c + (tur === "ucuz" ? tl + (x.f ? 0 : kw * 1.5) + dk * 1.5 + 100 : dk + 5 + tl * .002);
+            // sınırın üstü (esnek): puan başına ek ceza; yalnızca bir durağı kurtardığında seçilir
+            const fazla = Math.max(0, t - olagan);
+            const c = st.c + (tur === "ucuz" ? tl + (x.f ? 0 : kw * 1.5) + dk * 1.5 + 100 + fazla * 3 : dk + 10 + tl * .002 + fazla * .2);
             const o = D[j].get(t);
             if (!o || c < o.c) D[j].set(t, { c, tl: st.tl + tl, onc: [i, d], var: v, kwh: kw, sarjDk: sh * 60 });
           }
@@ -1785,6 +1790,7 @@ function rpCiz() {
       <div class="rp-cs"><span class="sa">Varış ${rpSaat(z.var_t)}</span><span class="sa">Çıkış ${rpSaat(z.cik_t)}</span></div>
       <div class="rp-bar"><span>%${Math.round(z.var)}</span><i aria-hidden="true"><u style="width:${z.var}%"></u><b style="left:${z.var}%;width:${z.cik - z.var}%"></b></i><span>%${z.cik}</span></div>
       <div class="rp-cs"><span>${vg(z.kwh)} kWh</span><span>~${Math.round(z.sarjDk)} dk şarj</span><span>${f ? `≈ ${rpTL(z.tl)}` : "fiyat bilinmiyor"}</span>${f ? `<span>${fmtNum(f.v)} TL/kWh${f.c ? ` <em>· ${esc(f.c.kurum || "")} indirimi</em>` : ""}</span>` : ""}</div>
+      ${z.cik > Math.max(+$("rp-sm").value, Math.ceil(z.var / 5) * 5) ? `<span class="rp-bi">Bir durağı kurtarmak için sınırın (%${$("rp-sm").value}) üstünde şarj edilir: %${z.cik}. Batarya %80'in üstünde daha yavaş dolar.</span>` : ""}
       ${x.f ? "" : `<p class="rp-uy">Bu ağın DC fiyatı bilinmiyor; maliyete ortalama fiyatla (${fmtNum(RP.orta)} TL/kWh) katıldı.</p>`}
       <div class="rp-ab"><button data-rpd="${i}" aria-expanded="${RP.acik === i}">Değiştir</button><button data-rpc="${i}">Durağı çıkar</button><button data-rph="${esc(s.id)}">Haritada gör</button></div>
       ${alts !== null ? `<div class="rp-alts">${alts.length ? alts.map(o => `<button data-rpy="${esc(o.x.s.id)}" data-rpe="${i}"><span>${esc(pretty(o.x.s.brand))} · ${esc(o.x.s.name)}<small>${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ ${rpSaat(o.t)} · ${rpSapTxt(o.x)}</small>${o.x.s.y ? `<small class="ol">${rpOlanak(o.x.s)}</small>` : ""}${rpUyari(o.x.s, o.t, o.t + 30 * 60000, true)}</span><span class="pr">${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span></button>`).join("") : `<p class="m">Yakında başka uygun istasyon yok.</p>`}</div>` : ""}
@@ -1874,6 +1880,7 @@ function rpTik(b, d) {
 function rpBagla() {
   for (const k of ["s0", "sv", "si", "sm"]) $("rp-" + k).addEventListener("input", () => { rpSlider(); clearTimeout(RP.st); RP.st = setTimeout(() => { rpAyarYaz(); if (RP.yol) rpCoz(); }, 150); });
   $("rp-ag").onchange = () => { rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
+  $("rp-es").onchange = () => { rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-t0").onchange = () => { if (RP.yol) rpCoz(); };
   $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-msg").className = "rp-msg bad"; return; } $("rp-msg").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-go").onclick = rpPlanla;
