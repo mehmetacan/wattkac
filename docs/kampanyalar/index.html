@@ -1380,7 +1380,8 @@ function decodeProfile(code) {
      Sıcaklık çarpanı RP_SIC (20–25 °C = 1; 0 °C'de ~1,2; −10 °C'de ~1,36; 35 °C'de klima ~1,08). Trafik, rüzgâr hesaba katılmaz.
    Şarj süresi: %50'ye kadar aracın tepe gücü, %80'de yarısı, %100'de ~%15'i; istasyonun gücüyle sınırlı (üreticinin %X-Y süresiyle ayarlı).
    Ödenen enerji = bataryaya giren × 1,06. Plan: duraklar yol sırasıyla bir yönlü çizge; her durakta çıkış şarjı %5'lik adımlarla (dinamik
-   programlama). "En ucuz": TL + bekleme (0,25 TL/dk) + durak başına 15 TL; "En hızlı": dakika + durak başına 3 dk. Fiyat: istasyonun DC fiyatı,
+   programlama). "En ucuz": TL + bekleme (1,5 TL/dk) + durak başına 100 TL (fazladan durak yalnızca belirgin tasarrufta); "En hızlı": dakika + durak başına 5 dk. Her durağa 6 dk
+   hazırlık (girip park etmek, fişi takmak, ödeme) eklenir; durakta en az 10 puan şarj edilir (1–2 dakikalık anlamsız duraklar çıkmasın). Fiyat: istasyonun DC fiyatı,
    ağın herkese açık indirimi ve profildeki kart / uygulama kampanyası. Kullanıcı bir durağı çıkarabilir ya da yakındaki başka istasyonla
    değiştirebilir (o istasyon zorunlu durak olur).
    Sapma: önce yola düz uzaklığın 2,4 katı sayılır; ardından adayların gerçek sapması /api/sapma'dan (Yol üstü ile aynı: istasyondan 5 km
@@ -1390,6 +1391,7 @@ function decodeProfile(code) {
    Anlık durum (dolu / arızalı) planı değiştirmez; durak ve alternatif listesinde uyarı olarak yazılır (planlama anındaki durum). */
 const RP = { a: null, b: null, d: [], ai: 0, guc: 50, sap: 5, hz: 120, hv: "oto", tur: "ucuz", yol: null, aday: [], plan: null, zorla: new Set(), haric: new Set(), acik: -1,
   map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
+const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en az şarj (puan)
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
 const RP_HV = [["oto", "Tarihe göre"], ["30", "Sıcak 30°"], ["18", "Ilık 18°"], ["8", "Serin 8°"], ["0", "Soğuk 0°"], ["-10", "Çok soğuk −10°"]];
 const RP_HIZ = [[0, .95], [30, .86], [50, .82], [70, .87], [90, 1], [100, 1.08], [110, 1.18], [120, 1.3], [130, 1.43], [140, 1.57], [170, 2]];
@@ -1681,10 +1683,10 @@ function rpCoz1(tur, en, ex) {
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
         if (v >= si) {
           const x = ad[j - 1], T = Tof(x.kw), ust = Math.max(sm, Math.ceil(v / 5) * 5);
-          for (let t = Math.ceil((v + 1) / 5) * 5; t <= Math.min(100, ust); t += 5) {
+          for (let t = Math.ceil((v + RP_EN_AZ) / 5) * 5; t <= Math.min(100, ust); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
-            const dk = sh * 60 + x.detDk + 4;
-            const c = st.c + (tur === "ucuz" ? tl + (x.f ? 0 : kw * 1.5) + dk * .25 + 15 : dk + 3 + tl * .002);
+            const dk = sh * 60 + x.detDk + RP_HAZ;
+            const c = st.c + (tur === "ucuz" ? tl + (x.f ? 0 : kw * 1.5) + dk * 1.5 + 100 : dk + 5 + tl * .002);
             const o = D[j].get(t);
             if (!o || c < o.c) D[j].set(t, { c, tl: st.tl + tl, onc: [i, d], var: v, kwh: kw, sarjDk: sh * 60 });
           }
@@ -1698,8 +1700,8 @@ function rpCoz1(tur, en, ex) {
   while (i > 0) { const st = D[i].get(d); dur.unshift({ x: ad[i - 1], var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * ad[i - 1].v, sarjDk: st.sarjDk }); [i, d] = st.onc; }
   // saatler: yola çıkış + sürüş (profil) + önceki durakların sapma, şarj ve 4 dk hazırlık süresi
   let ek = 0;
-  for (const z of dur) { z.var_t = RP.t0 + (rpAt(en.T, z.x.pos) + ek * 60 + z.x.detDk * 30) * 1000; ek += z.x.detDk + z.sarjDk + 4; z.cik_t = RP.t0 + (rpAt(en.T, z.x.pos) + ek * 60 - z.x.detDk * 30) * 1000; }
-  const detDk = dur.reduce((t, z) => t + z.x.detDk, 0), sarjDk = dur.reduce((t, z) => t + z.sarjDk + 4, 0), surusDk = en.T[en.T.length - 1] / 60 + detDk;
+  for (const z of dur) { z.var_t = RP.t0 + (rpAt(en.T, z.x.pos) + ek * 60 + z.x.detDk * 30) * 1000; ek += z.x.detDk + z.sarjDk + RP_HAZ; z.cik_t = RP.t0 + (rpAt(en.T, z.x.pos) + ek * 60 - z.x.detDk * 30) * 1000; }
+  const detDk = dur.reduce((t, z) => t + z.x.detDk, 0), sarjDk = dur.reduce((t, z) => t + z.sarjDk + RP_HAZ, 0), surusDk = en.T[en.T.length - 1] / 60 + detDk;
   return { tur, dur, varis: son.var, tl: son.tl, surusDk, sarjDk, s0, kwh, varis_t: RP.t0 + (surusDk + sarjDk) * 60000 };
 }
 // Adayların gerçek sapması (Yol üstü ile aynı uç); bitince adaylar ve plan yeniden kurulur
