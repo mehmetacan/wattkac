@@ -241,7 +241,12 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .mbtn:focus-visible{outline:2.5px solid var(--pri);outline-offset:2px;border-radius:var(--r-md)}
 .mbtn i{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--txt);color:var(--bg);font:800 11px/19px var(--font);font-style:normal;text-align:center}
 .mbtn:not(.ov){position:relative}
-.seg{display:flex;gap:8px}
+/* Akım türü (AC · DC · DC+): haritanın sol altında, konum düğmesi sağ altta; simgenin altında kısa adı */
+.seg{left:10px;bottom:calc(var(--sheet-h) + 14px);display:flex;gap:8px}
+.seg .mbtn{width:52px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.seg .mbtn svg{width:22px;height:22px}
+.seg .mbtn i{position:static;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:inherit;display:block;font:800 10.5px/1 var(--font);letter-spacing:.02em;opacity:.85}
+.seg .mbtn[aria-pressed=true] i{opacity:1}
 #mf-open{margin-left:auto}
 /* Hızlı filtreler: filtre düğmesinin altında, yalnızca simge. İstasyon · kart · uygulama indirimi (filtre penceresindeki "İndirim" ile aynı) */
 .qf{top:64px;right:10px;display:flex;flex-direction:column;gap:8px}
@@ -260,16 +265,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .guide+h3{margin-top:22px}
 .guide[hidden]+h3{margin-top:0}
 .locbtn{right:10px;bottom:calc(var(--sheet-h) + 14px)}
-/* Yol üstü: konum düğmesinin yanında her zaman görünen hap düğme (yolda uğranacak istasyon simgesi) */
-.yubtn{right:66px;bottom:calc(var(--sheet-h) + 14px);height:46px;max-width:calc(100% - 140px);display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 12px;border:0;border-radius:23px;
-  background:var(--glass);color:var(--on-glass);font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer;
-  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--glass-line),var(--sh-ctl)}
-.yubtn svg{width:24px;height:24px;flex:none}.yubtn span{overflow:hidden;text-overflow:ellipsis}
-.yubtn[aria-pressed=true]{background:var(--pri);color:var(--on-pri);box-shadow:0 2px 10px var(--pri-sh)}
-.mapmsg:not([hidden])~.yubtn{display:none}
+.locbtn.takip{background:var(--pri);color:var(--on-pri);box-shadow:0 2px 10px var(--pri-sh)}
 .locbtn.busy svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.mapmsg{left:12px;right:68px;bottom:calc(var(--sheet-h) + 14px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-align:center;box-shadow:var(--sh-2)}
+.mapmsg{left:12px;right:12px;bottom:calc(var(--sheet-h) + 76px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;text-align:center;box-shadow:var(--sh-2)}
 .mapmsg.bad{border-color:var(--rline);color:var(--r)}
 .mapmsg .btn{margin-top:8px}
 .mapmsg.soft{font-weight:500;color:var(--txt);padding:10px 40px 10px 14px;text-align:left}
@@ -334,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .sh-b{flex:1;overflow-y:auto;padding:4px 12px 14px;-webkit-overflow-scrolling:touch}
 .mapview[data-s=peek] .sh-b{display:none}
 .mapview.dragging .sh-b{display:block}
-.mapview:not(.dragging) .sheet,.mapview:not(.dragging) .locbtn,.mapview:not(.dragging) .yubtn,.mapview:not(.dragging) .mapmsg{transition:height .22s ease,bottom .22s ease}
+.mapview:not(.dragging) .sheet,.mapview:not(.dragging) .locbtn,.mapview:not(.dragging) .seg,.mapview:not(.dragging) .mapmsg{transition:height .22s ease,bottom .22s ease}
 /* İşaretçiler: marka renginde yuvarlak rozet; kampanyalı istasyonda yanıp sönen yeşil halka; aynı noktadakiler tek rozette sayıyla */
 .mkw{position:absolute;left:0;top:0}
 .mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--bg-b,#475569);color:var(--fg-b,#fff);border:2px solid var(--map-halo);
@@ -493,8 +492,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
   .sheet.det .dhead{padding-top:12px}
   .mtop{left:414px}
   .locbtn{bottom:14px}
-  .yubtn{bottom:14px}
-  .mapmsg{left:414px;right:68px;bottom:14px}
+  .seg{left:424px;bottom:14px}
+  .mapmsg{left:424px;right:12px;bottom:76px}
   :root{--nav:0px}
   .nav{left:auto;right:58px;top:var(--sat);bottom:auto;height:calc(var(--top) - var(--sat));width:auto;border:0;background:none;padding:0;gap:4px;z-index:1201}
   .nav button{flex:none;width:64px}
@@ -570,8 +569,8 @@ a{color:var(--pri)}
 .cmps{border-radius:var(--r-md)}.cmp .cn{font-weight:700}.cmp .cr{font-weight:800}
 .install{border-radius:var(--r-lg)}.install .ok{background:var(--pri);color:var(--on-pri);font-family:var(--font)}
 .ob-d i.on{background:var(--pri)}
-/* telefonda konum düğmesi solda: sağdaki hızlı filtre sütunuyla çakışmaz; pencere tam açıkken hızlı filtreler gizlenir */
-@media(max-width:899px){.locbtn{left:10px;right:auto}.yubtn{left:66px;right:auto}.mapmsg{left:68px;right:12px}.mapview[data-s=full] .qf{display:none}}
+/* telefonda pencere tam açıkken hızlı filtreler gizlenir; arama kutusu üst sırada tek başına (akım düğmeleri altta) */
+@media(max-width:899px){.mapview[data-s=full] .qf{display:none}.mtop .msearch{max-width:none}}
 @media(min-width:900px){.sheet{border-radius:var(--r-lg)}.fsheet{border-radius:var(--r-xl)}}
 /* Leaflet denetimleri temaya uyar (döşemelere dokunulmaz): atıf ve yakınlaştırma da harita denetimleriyle aynı cam */
 .leaflet-container .leaflet-control-attribution{background:var(--glass);color:var(--txt2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:8px 0 0 0;padding:1px 7px;font-size:11px}
@@ -592,7 +591,6 @@ a{color:var(--pri)}
 .msearch .mqx{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:50%}
 .msearch .mqx svg{width:18px;height:18px}
 .msearch.on{background:var(--pri-soft);box-shadow:inset 0 0 0 1px var(--pri-line),var(--sh-ctl)}
-@media(max-width:899px){.mapview.srch .seg{display:none}}
 .mqr{top:64px;left:10px;right:10px;z-index:1160;max-height:calc(100% - 78px - var(--sheet-h));overflow-y:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-pop);overscroll-behavior:contain}
 .mqh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
 .mqh .n{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--mut)}.mqh .n b{color:var(--txt);font-weight:800}
@@ -694,10 +692,6 @@ a{color:var(--pri)}
 .mek.yon .mok{display:block}
 .mek .mok::before{content:"";position:absolute;left:7px;top:-13px;border:7px solid transparent;border-bottom:13px solid #2563EB;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 .yerpin svg{width:34px;height:34px;color:#EA580C;filter:drop-shadow(0 2px 3px rgba(15,23,42,.45))}
-/* Rotayı izle: harita konumu takip etmiyorken görünür */
-.izbtn{right:10px;bottom:calc(var(--sheet-h) + 70px);height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 10px;border:0;border-radius:22px;background:var(--pri);color:var(--on-pri);font:inherit;font-size:14.5px;font-weight:800;box-shadow:0 2px 10px var(--pri-sh);cursor:pointer}
-.izbtn svg{width:20px;height:20px}
-@media(max-width:899px){.izbtn{left:10px;right:auto}}
 .ys .ysm{margin:12px 0 0;font-size:13px;color:var(--mut);line-height:1.45}
 .ys .ysm.bad{color:var(--bad,#B91C1C)}
 /* İstasyon çevresi (market, restoran…): listede küçük emojiler, detayda adlarıyla */
@@ -838,7 +832,6 @@ a{color:var(--pri)}
   <section id="v-harita" class="view mapview" aria-label="Harita" data-s="peek">
     <div id="map" role="application" aria-label="Şarj istasyonları haritası"></div>
     <div class="ov mtop">
-      <div class="seg" id="seg" role="group" aria-label="Akım türü"></div>
       <div class="msearch" id="msearch" role="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ara"/></svg>
         <input id="mq" type="search" placeholder="Nereye? Adres, yer, il, ilçe" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
@@ -852,8 +845,7 @@ a{color:var(--pri)}
     <div class="ov qf" id="qf" role="group" aria-label="Hızlı filtreler"></div>
     <button class="mbtn ov locbtn" id="loc" aria-label="Konumuma git" title="Konumuma git"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-konum"/></svg></button>
     <div class="ov mapmsg" id="mapmsg" hidden></div>
-    <button class="ov izbtn" id="izle" aria-label="Rotayı izle: harita konumunu takip eder" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-konum"/></svg><span>Rotayı izle</span></button>
-    <button class="ov yubtn" id="yub" data-yolac="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-yol"/></svg><span>Yol üstü</span></button>
+    <div class="ov seg" id="seg" role="group" aria-label="Akım türü"></div>
     <div class="install" id="install" role="dialog" aria-label="Uygulamayı yükle" hidden>
       <img src="icons/icon-192.png" alt="">
       <p id="install-t"><b>WattKaç'ı ana ekrana ekle</b>Uygulama gibi tek dokunuşla açılır, hızlı yüklenir.</p>
@@ -959,9 +951,9 @@ a{color:var(--pri)}
       <li><span class="gi"><span class="pinb gpin " style="--bg-b:#E11D2E;--fg-b:#fff"><span class="lb">ZES</span><i class="pc bk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></i></span></span><span><b>Banka kartı kampanyası</b>Sarı kart rozeti: bu ağda geçerli kart kampanyası var.</span></li>
       <li><span class="gi"><span class="pinb gpin " style="--bg-b:#E11D2E;--fg-b:#fff"><span class="lb">ZES</span><i class="pc uy"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-uyg"/></svg></i></span></span><span><b>Uygulama kampanyası</b>Mor telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) indirim var.</span></li>
       <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></span></span><span><b>İndirimli fiyat</b>Üstü çizili liste fiyatı, yanında indirimli fiyat. Bilgi simgesine dokun: indirimin koşulu.</span></li>
-      <li><span class="gi"><span class="gline" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#s-yol"/></svg></span></span><span><b>Yol üstü</b>Haritadaki “Yol üstü” düğmesi: gideceğin il ya da ilçeyi seç, yolun yakınındaki istasyonlar yol sırasıyla listelensin. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.</span></li>
+      <li><span class="gi"><span class="gline" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#s-yol"/></svg></span></span><span><b>Yol üstü</b>Üstteki kutuda gideceğin yeri ara, “Şarj istasyonlarıyla rota”ya dokun: yolun yakınındaki istasyonlar yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.</span></li>
       <li><span class="gi"><span class="gnum">12</span></span><span><b>Birden çok istasyon</b>Dokun, harita yakınlaşsın.</span></li>
-      <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ac"/></svg></span></span><span><b>AC şarj</b>Normal hızda şarj (Type 2 fişi). Dokun, yalnızca AC istasyonlar kalsın.</span></li>
+      <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ac"/></svg></span></span><span><b>AC şarj</b>Haritanın sol altındaki AC düğmesi: normal hızda şarj (Type 2 fişi). Dokun, yalnızca AC istasyonlar kalsın.</span></li>
       <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-dc"/></svg></span></span><span><b>DC hızlı şarj</b>Hızlı şarj, 120 kW altı (CCS fişi). Dokun, yalnızca bunlar kalsın.</span></li>
       <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-hpc"/></svg></span></span><span><b>Çok hızlı DC</b>120 kW ve üzeri istasyonlar (şimşekli fiş). AC, DC ve çok hızlı DC birlikte de seçilebilir.</span></li>
       <li><span class="gi"><span class="gbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ara"/></svg></span></span><span><b>İstasyon ara</b>Ad, şarj ağı, adres, il ya da ilçe yaz; sonuca dokun, harita oraya gitsin. «Haritada göster» yalnızca eşleşenleri bırakır.</span></li>
@@ -1796,7 +1788,7 @@ function openMap() {
     // updateWhenIdle:false → karolar kaydırma bitmeden, hareket sırasında yüklenir; keepBuffer → ekranın çevresindeki 4 sıra karo önceden hazır tutulur (beyaz alan görünmez)
     L.tileLayer(TILE, { maxZoom: 19, attribution: TILE_ATTR, updateWhenIdle: false, updateWhenZooming: false, updateInterval: 120, keepBuffer: 4 }).addTo(M.map);
     M.layer = L.layerGroup().addTo(M.map);
-    M.map.on("dragstart", takipBirak);   // haritayı elle kaydırınca konum takibi durur ("Rotayı izle" ile yeniden)
+    M.map.on("dragstart", takipBirak);   // haritayı elle kaydırınca konum takibi durur (konum düğmesiyle yeniden)
     // Yol üstünde liste haritadaki alana bağlı değil: harita kayınca (takip) liste yerinde kalır
     let t; M.map.on("moveend zoomend", () => { clearTimeout(t); t = setTimeout(() => { const c = M.map.getCenter(); M.center = { lat: c.lat, lon: c.lng };
       if (M.yol) { const b = $("sh-b"), st = b.scrollTop; refresh(); b.scrollTop = st; canliBolgeKontrol(); return; }
@@ -1867,7 +1859,7 @@ function konumIsaret() {
   if (typeof KZ.yon === "number") el.querySelector(".mok").style.transform = `rotate(${Math.round(KZ.yon)}deg)`;
 }
 /* Rotayı izle: harita konumu takip eder (konum, alttaki liste çekmecesinin üstünde kalacak biçimde ortalanır). Haritaya dokunup
-   kaydırınca takip durur, "Rotayı izle" düğmesi çıkar. Rota kurulunca önce yolun tamamı gösterilir, birkaç saniye sonra takip başlar. */
+   kaydırınca takip durur; konum düğmesi (rotada mavi = izliyor) takibi yeniden başlatır. Rota kurulunca önce yolun tamamı gösterilir, birkaç saniye sonra takip başlar. */
 function takipMerkez(yakin) {
   if (!M.me || !M.map) return;
   const wide = matchMedia("(min-width:900px)").matches, z = yakin ? Math.max(M.map.getZoom(), 15) : M.map.getZoom();
@@ -1883,7 +1875,9 @@ function takipBasla(el) {
   takipMerkez(true); izleDugme();
 }
 function takipBirak() { clearTimeout(YU.takipT); if (M.takip) { M.takip = false; izleDugme(); } }
-const izleDugme = () => { $("izle").hidden = !(M.yol && M.me && !M.takip); };
+// Rotada konum düğmesi takip düğmesidir: harita konumu izliyorsa mavi; dokununca takip yeniden başlar
+const izleDugme = () => { const t = !!(M.yol && M.takip), l = $("loc"); l.classList.toggle("takip", t);
+  const ad = M.yol ? (t ? "Harita konumunu izliyor" : "Rotayı izle: harita konumunu takip etsin") : "Konumuma git"; l.setAttribute("aria-label", ad); l.title = ad; };
 // Yoldan 3 km'den fazla çıkıldı ve 1 dakikadır öyle: yol bulunulan yerden kendiliğinden yeniden hesaplanır (en çok 2 dakikada bir)
 function yolDisariKontrol() {
   const y = M.yol; if (!y || !y.yer) return;
@@ -2063,8 +2057,8 @@ const kapali = (k, on) => !on && M.cnt && !M.cnt[k] ? ` disabled aria-disabled="
 function renderSeg() {
   // Haritanın üstündeki denetimler: hepsi aynı cam kare (.mbtn), içinde dolu simge; yazı yok, adları title/aria-label'da
   // Seçimlerle haritadaki alanda 0'a düşen seçenek soluk ve devre dışı (seçili olan kaldırılabilsin diye etkin kalır); bkz. refresh → M.cnt
-  const b = (v, t) => `<button class="mbtn" data-akim="${v}" title="${t}" aria-label="${t}" aria-pressed="${M.f.akim.has(v)}"${kapali(v, M.f.akim.has(v))}>${svgUse("s-" + v)}</button>`;
-  $("seg").innerHTML = b("ac", "AC: normal şarj") + b("dc", "DC: hızlı şarj (120 kW altı)") + b("hpc", "Çok hızlı DC: 120 kW ve üzeri");
+  const b = (v, t, k) => `<button class="mbtn" data-akim="${v}" title="${t}" aria-label="${t}" aria-pressed="${M.f.akim.has(v)}"${kapali(v, M.f.akim.has(v))}>${svgUse("s-" + v)}<i aria-hidden="true">${k}</i></button>`;
+  $("seg").innerHTML = b("ac", "AC: normal şarj", "AC") + b("dc", "DC: hızlı şarj (120 kW altı)", "DC") + b("hpc", "Çok hızlı DC: 120 kW ve üzeri", "DC+");
   // Hızlı filtreler: filtre penceresindeki "İndirim" satırlarının aynısı (istasyon · kart · uygulama indirimi; aynı data-mf durumu)
   const q = (attr, on, t, ic, k) => `<button class="mbtn" ${attr} title="${t}" aria-label="${t}" aria-pressed="${!!on}"${kapali(k, on)}>${svgUse(ic)}</button>`;
   $("qf").innerHTML = IND.map(([k, ad, ic]) => q(`data-mf="${k}"`, M.f[k], ad, ic, k)).join("");
@@ -2173,8 +2167,6 @@ function typeBadge(s) { return s.hasAc && s.hasDc ? "AC/DC" : s.hasDc ? "DC" : s
 function renderSheet() {
   closeTip();
   menzilCiz();
-  const yb = $("yub");
-  if (yb) { yb.setAttribute("aria-pressed", !!M.yol); yb.lastElementChild.textContent = M.yol ? `${M.yol.ad} yolu` : "Yol üstü"; yb.setAttribute("aria-label", M.yol ? `Yol üstü: ${M.yol.ad} yolu. Yolu değiştir` : "Yol üstü istasyonlar"); }
   const h = $("sh-h"), b = $("sh-b"), s = M.sel && M.byId.get(M.sel);
   if (DUR.id && DUR.id !== M.sel) durumBirak();
   $("sheet").classList.remove("det"); $("sh-dh").hidden = true;
@@ -2812,7 +2804,7 @@ function mTemizle() {
    sınırı seçilince bulunulan yerden oraya giden karayolunun çizgisi /api/rota'dan (Worker → OSRM) alınır. Başlangıç her zaman konumdur.
    Harita ve liste yalnızca sapması (istasyona uğrayıp güzergâha geri dönmenin yolu uzattığı mesafe; bkz. "Sapma") en fazla M.yol.kor
    metre olan istasyonları gösterir; liste yol sırasıyla (bulunulan yerden yolda kaç km ileride). Konum ilerledikçe geride kalanlar düşer,
-   harita konumu izler ("Rotayı izle"); yoldan 3 km'den fazla bir dakika çıkılırsa yol kendiliğinden yeniden hesaplanır.
+   harita konumu izler (konum düğmesi); yoldan 3 km'den fazla bir dakika çıkılırsa yol kendiliğinden yeniden hesaplanır.
    Bu bir yol tarifi değildir: yolun yanındaki istasyonları bulmak içindir. Yol alınamazsa düz hat kullanılır (söylenir).
    İl seçilirse varış, o ilin en çok istasyonu olan ilçesidir (çoğunlukla şehir merkezi; ilin geometrik ortası dağ başı olabilir). */
 const YU = { katman: null, yerMark: null, korAc: false, takipT: null, yenT: 0, oto: false, kuruluyor: false };
@@ -2821,7 +2813,7 @@ const YU = { katman: null, yerMark: null, korAc: false, takipT: null, yenT: 0, o
 const YOL_KOR = [250, 500, 1000, 2000, 5000, 10000], YOL_EN_COK = 10000 / 2 + 300;
 const yolAday = (r, kor) => r[1] <= kor / 2 + 300;
 M.yolKor = YOL_KOR.includes(+lsGet("wk.sapma")) ? +lsGet("wk.sapma") : +lsGet("wk.sapma") === 100 ? 250 : 500;
-// "Yol üstü" düğmesi: rota yoksa arama kutusu ("Nereye?"), varsa küçük menü (sapma · yolu yenile · rotayı kapat)
+// Üstteki yol kartı (data-yolac): rota yoksa arama kutusu ("Nereye?"), varsa küçük menü (sapma · yolu yenile · rotayı kapat)
 function yuAc() {
   if (!M.yol) { closeSheets(); yerYukle(); $("mq").focus(); aramaSonuc(); return; }
   closeSheets();
@@ -3413,7 +3405,6 @@ function bindEvents() {
   $("mz").addEventListener("pointerup", () => setTimeout(() => { if (YMZ.surukle) menzilSec(true); }, 50));
   // Menzil çubuğu: sürükleme iptal edilirse (kaydırma hareketi, bildirim, sekme değişimi) "sürükleniyor" durumunda kalmasın (liste konumla yenilenmezdi)
   for (const ev of ["pointercancel", "touchend", "touchcancel", "blur", "lostpointercapture"]) $("mz").addEventListener(ev, () => setTimeout(() => { if (YMZ.surukle) menzilSec(true); }, 50));
-  $("izle").onclick = () => takipBasla(true);
   $("yum").querySelector(".yol-bg").onclick = () => closeSheets();
   $("fs-x").onclick = $("fs-ok").onclick = $("mfs-x").onclick = $("mfs-ok").onclick = $("gs-x").onclick = $("gs-ok").onclick = $("bd").onclick = () => closeSheets();
   $("help").onclick = openGuide;
@@ -3427,7 +3418,7 @@ function bindEvents() {
   addEventListener("resize", () => closeTip());
   $("fs-clear").onclick = () => { S.banka.clear(); S.ag.clear(); S.tip.clear(); render(); };
   $("mfs-clear").onclick = mTemizle;
-  $("loc").onclick = () => locate(false);
+  $("loc").onclick = () => { if (M.yol && M.me) takipBasla(true); else locate(false); };
   // Alt pencere: tutamaktan yukarı/aşağı sürükleyerek aç-kapat (en yakın konuma oturur); dokunmak da bir sonraki konuma geçirir
   (() => {
     const hd = $("handle"), v = $("v-harita"), sh = $("sheet");
