@@ -17,6 +17,7 @@
 //   GET  /api/durum/epsis?c=183,97    → EPSIS lokasyonlarının boş / dolu / toplam soket sayısı (aynı bölüm)
 //   GET  /api/durum/epdk?c=14574290   → EPDK Şarj@TR istasyonunun müsait / dolu durumu (aynı bölüm)
 //   GET  /api/durum/ovolt?c=1,25      → Ovolt (eski Sharz.net) istasyonlarının müsait / toplam soket sayısı (aynı bölüm)
+//   /api/hesap/*                 → Google ile giriş ve profilin cihazlar arası eşitlenmesi (aşağıda "Hesap")
 const ANA = "wattkac.com";
 const YONLENDIR = new Set(["www.wattkac.com", "wattkac.xyz", "www.wattkac.xyz"]);
 const TURLER = new Set(["hata", "istasyon", "fiyat", "kampanya", "oneri", "diger"]);
@@ -918,6 +919,115 @@ async function yerIstek(request, url, ctx, getir = fetch) {
   return yanit;
 }
 
+/* ---------- Hesap: Google ile giriş + profil eşitleme ----------
+   Şifre yok: tarayıcı Google'dan kimlik jetonu (ID token) alır, burada Google'ın açık anahtarıyla doğrulanır.
+   GET  /api/hesap/ayar             → { google: istemci kimliği } (boşsa giriş kapalı; wrangler.jsonc → vars.GOOGLE_CLIENT_ID)
+   POST /api/hesap/giris {kimlik}   → hesap yoksa açılır; oturum anahtarı + hesap bilgisi döner
+   GET  /api/hesap                  → { eposta, profil, guncel, izin }       (Authorization: Bearer <oturum anahtarı>)
+   POST /api/hesap/profil {profil, guncel} → profil yalnızca daha yeniyse yazılır (son yazan kazanır)
+   POST /api/hesap/izin {izin}      → kampanya e-postası izni (tarihiyle; varsayılan kapalı)
+   POST /api/hesap/cikis            → bu cihazın oturumu silinir
+   POST /api/hesap/sil              → hesap ve bütün oturumları silinir
+   Saklanan: Google kimliği (sub), e-posta, profil seçimleri (kart / uygulama / ağ / araç / il), tarih alanları.
+   Oturum anahtarının yalnızca SHA-256 özeti saklanır; 180 gün kullanılmayan oturum düşer. */
+const OTURUM_GUN = 180;
+const GOOGLE_ISS = new Set(["accounts.google.com", "https://accounts.google.com"]);
+let JWKS = null;   // { t, keys }: Google'ın imza anahtarları (bir saat önbellek)
+async function googleAnahtar(kid, al = fetch) {
+  if (!JWKS || Date.now() - JWKS.t > 3600e3 || !JWKS.keys.some(k => k.kid === kid)) {
+    const r = await al("https://www.googleapis.com/oauth2/v3/certs");
+    if (!r.ok) throw new Error("jwks");
+    JWKS = { t: Date.now(), keys: (await r.json()).keys || [] };
+  }
+  return JWKS.keys.find(k => k.kid === kid) || null;
+}
+const b64uCoz = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+async function googleDogrula(jeton, aud, al) {
+  const p = String(jeton || "").split(".");
+  if (p.length !== 3 || jeton.length > 4096) return null;
+  let bas, y;
+  try { bas = JSON.parse(new TextDecoder().decode(b64uCoz(p[0]))); y = JSON.parse(new TextDecoder().decode(b64uCoz(p[1]))); } catch { return null; }
+  if (bas.alg !== "RS256" || !bas.kid) return null;
+  const jwk = await googleAnahtar(bas.kid, al);
+  if (!jwk) return null;
+  const k = await crypto.subtle.importKey("jwk", { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", k, b64uCoz(p[2]), enc.encode(p[0] + "." + p[1]))) return null;
+  const simdi = Date.now() / 1000;
+  if (y.aud !== aud || !GOOGLE_ISS.has(y.iss) || !(y.exp > simdi) || !(y.iat < simdi + 300) || !y.sub || !y.email || y.email_verified !== true) return null;
+  return y;
+}
+let HESAP_HAZIR = false;
+async function hesapTablo(env) {
+  if (HESAP_HAZIR) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS hesap (sub TEXT PRIMARY KEY, eposta TEXT NOT NULL, profil TEXT, guncel INTEGER, kayit TEXT NOT NULL, son_giris TEXT, izin INTEGER NOT NULL DEFAULT 0, izin_tarih TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS oturum (ozet TEXT PRIMARY KEY, sub TEXT NOT NULL, kayit TEXT NOT NULL, son TEXT NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS oturum_sub ON oturum (sub)"),
+  ]);
+  HESAP_HAZIR = true;
+}
+const hesapCikti = h => { let profil = null; try { profil = h.profil ? JSON.parse(h.profil) : null; } catch {}
+  return { eposta: h.eposta, profil, guncel: h.guncel || 0, izin: !!h.izin }; };
+async function oturumBul(request, env) {
+  const m = /^Bearer ([A-Za-z0-9_-]{40,60})$/.exec(request.headers.get("authorization") || "");
+  if (!m) return null;
+  const ozet = await ozetle(m[1]);
+  const o = await env.DB.prepare("SELECT sub, son FROM oturum WHERE ozet = ?").bind(ozet).first();
+  if (!o) return null;
+  if (Date.parse(o.son) < Date.now() - OTURUM_GUN * 864e5) { await env.DB.prepare("DELETE FROM oturum WHERE ozet = ?").bind(ozet).run(); return null; }
+  if (gunTR(Date.parse(o.son)) !== gunTR()) await env.DB.prepare("UPDATE oturum SET son = ? WHERE ozet = ?").bind(new Date().toISOString(), ozet).run();
+  return { sub: o.sub, ozet };
+}
+async function hesap(request, url, env, al = fetch) {
+  const yol = url.pathname.slice("/api/hesap".length) || "/", post = request.method === "POST";
+  if (yol === "/ayar") return json({ ok: true, google: env.GOOGLE_CLIENT_ID || "" }, 200, { "cache-control": "public, max-age=600" });
+  if (!post && !(yol === "/" && request.method === "GET")) return json({ ok: false, hata: "yöntem" }, 405);
+  await hesapTablo(env);
+  if (yol === "/giris") {
+    if (!env.GOOGLE_CLIENT_ID) return json({ ok: false, hata: "kapalı" }, 503);
+    let b;
+    try { b = await govde(request, 6000); } catch { return json({ ok: false, hata: "geçersiz" }, 400); }
+    const y = await googleDogrula(b.kimlik, env.GOOGLE_CLIENT_ID, al);
+    if (!y) return json({ ok: false, hata: "kimlik" }, 401);
+    const simdi = new Date().toISOString(), jeton = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO hesap (sub, eposta, kayit, son_giris) VALUES (?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET eposta = excluded.eposta, son_giris = excluded.son_giris")
+        .bind(y.sub, temiz(y.email, 200), simdi, simdi),
+      env.DB.prepare("INSERT INTO oturum (ozet, sub, kayit, son) VALUES (?, ?, ?, ?)").bind(await ozetle(jeton), y.sub, simdi, simdi),
+      env.DB.prepare("DELETE FROM oturum WHERE son < ?").bind(new Date(Date.now() - OTURUM_GUN * 864e5).toISOString()),
+    ]);
+    const h = await env.DB.prepare("SELECT eposta, profil, guncel, izin FROM hesap WHERE sub = ?").bind(y.sub).first();
+    return json({ ok: true, jeton, ...hesapCikti(h) });
+  }
+  const o = await oturumBul(request, env);
+  if (!o) return json({ ok: false, hata: "oturum" }, 401);
+  if (yol === "/") {
+    const h = await env.DB.prepare("SELECT eposta, profil, guncel, izin FROM hesap WHERE sub = ?").bind(o.sub).first();
+    return h ? json({ ok: true, ...hesapCikti(h) }) : json({ ok: false, hata: "oturum" }, 401);
+  }
+  if (yol === "/profil") {
+    let b;
+    try { b = await govde(request, 40000); } catch { return json({ ok: false, hata: "geçersiz" }, 400); }
+    const g = Math.min(Number(b.guncel) || 0, Date.now() + 60e3);
+    if (!b.profil || typeof b.profil !== "object" || Array.isArray(b.profil) || !g) return json({ ok: false, hata: "geçersiz" }, 400);
+    const r = await env.DB.prepare("UPDATE hesap SET profil = ?, guncel = ? WHERE sub = ? AND (guncel IS NULL OR guncel < ?)")
+      .bind(JSON.stringify(b.profil), g, o.sub, g).run();
+    return json({ ok: true, yazildi: (r.meta && r.meta.changes) > 0 });
+  }
+  if (yol === "/izin") {
+    let b;
+    try { b = await govde(request, 200); } catch { return json({ ok: false, hata: "geçersiz" }, 400); }
+    await env.DB.prepare("UPDATE hesap SET izin = ?, izin_tarih = ? WHERE sub = ?").bind(b.izin === true ? 1 : 0, new Date().toISOString(), o.sub).run();
+    return json({ ok: true, izin: b.izin === true });
+  }
+  if (yol === "/cikis") { await env.DB.prepare("DELETE FROM oturum WHERE ozet = ?").bind(o.ozet).run(); return json({ ok: true }); }
+  if (yol === "/sil") {
+    await env.DB.batch([env.DB.prepare("DELETE FROM oturum WHERE sub = ?").bind(o.sub), env.DB.prepare("DELETE FROM hesap WHERE sub = ?").bind(o.sub)]);
+    return json({ ok: true });
+  }
+  return json({ ok: false }, 404);
+}
+
 export default {
   async scheduled(olayi, env, ctx) {
     if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}));
@@ -954,6 +1064,7 @@ export default {
         if (url.pathname === "/api/olay") return await olay(request, env);
         if (url.pathname.startsWith("/api/panel/")) return await panel(request, url, env);
         if (url.pathname.startsWith("/api/bildirim/")) return await bildirim(request, url, env);
+        if (url.pathname === "/api/hesap" || url.pathname.startsWith("/api/hesap/")) return await hesap(request, url, env);
       } catch {
         return json({ ok: false, hata: "sunucu" }, 500);
       }
