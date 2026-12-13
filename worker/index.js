@@ -820,7 +820,7 @@ async function sapmaIstek(request, ctx, getir = fetch) {
 /* Yer arama (harita arama kutusu): Photon (photon.komoot.io, OpenStreetMap verisi) üzerinden adres, mahalle, sokak, işyeri, okul, hastane…
    Türkiye sınır kutusuyla; lat/lon verilirse yakındakiler öne alınır (0,1° yuvarlanır: önbellek paylaşılır, konum ayrıntısı gitmez).
    Yanıt: {ok, l: [{ad, alt, tur, lat, lon}]}; aynı sorgu 1 gün önbellekte. İleride kendi Photon sunucumuza (Oracle) taşınabilir: YER_URL. */
-const YER_URL = "https://photon.komoot.io/api/", YER_SN = 86400, YER_SURE_MS = 6000;
+const YER_URL = "https://photon.komoot.io/api/", YER_SN = 86400, YER_SURE_MS = 3500;
 const YER_TUR = { hospital: "Hastane", clinic: "Klinik", doctors: "Sağlık", pharmacy: "Eczane", school: "Okul", kindergarten: "Anaokulu",
   university: "Üniversite", college: "Okul", fuel: "Akaryakıt", charging_station: "Şarj istasyonu", restaurant: "Restoran", cafe: "Kafe",
   fast_food: "Restoran", mall: "AVM", supermarket: "Market", hotel: "Otel", mosque: "Cami", place_of_worship: "İbadet yeri",
@@ -834,6 +834,32 @@ function yerTur(p) {
   if (p.type === "house") return p.name ? "Yer" : "Adres";
   return p.osm_key === "place" ? "Yerleşim" : "Yer";
 }
+// Genel yer sözcükleri ("otogar", "havalimanı", "hastane"…): Photon adında o sözcük geçeni bulur (Ankara'da "otogar" → Kırıkkale
+// Otogarı; AŞTİ'nin adında "otogar" yok). Bu yüzden bu sözcüklerde ayrıca OSM türüyle (osm_tag) aranır: yakın çevrede (konum
+// verildiyse, ~60 km) türün yaygın adlarıyla ve tüm Türkiye'de yazılanla. Türü tutan sonuçlar yakınlık sırasıyla öne alınır.
+const YER_KAT = [
+  [/havaliman|havaalan|airport/, "aeroway:aerodrome", ["havalimanı"]],
+  [/otogar|terminal/, "amenity:bus_station", ["otogar", "terminal"]],
+  [/hastane/, "amenity:hospital", ["hastane"]],
+  [/universite/, "amenity:university", ["üniversite"]],
+  [/\bavm\b|alisveris merkez/, "shop:mall", ["avm"]],
+  [/\bgar\b|tren istasyon/, "railway:station", ["gar"]],
+  [/iskele|feribot/, "amenity:ferry_terminal", ["iskele"]],
+  [/\botel\b|hotel/, "tourism:hotel", ["otel"]],
+  [/stadyum|stadi\b/, "leisure:stadium", ["stadyum"]],
+];
+const yerFold = x => x.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[̀-ͯ]/g, "");
+function yerDon(f) {
+  const p = f.properties || {}, c = f.geometry && f.geometry.coordinates;
+  if (!Array.isArray(c) || p.countrycode && p.countrycode !== "TR") return null;
+  const nok = tr5(c[1], c[0]); if (!nok) return null;
+  const sokak = p.street ? p.street + (p.housenumber ? " No:" + p.housenumber : "") : "";
+  const ad = p.name || sokak || p.district || p.city; if (!ad) return null;
+  const alt = [];
+  for (const x of [p.name ? sokak : "", p.locality, p.district, p.city, p.state])
+    if (x && x !== ad && !alt.includes(x)) alt.push(x);
+  return { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", ").slice(0, 120), tur: yerTur(p), lat: nok[0], lon: nok[1] };
+}
 async function yerIstek(request, url, ctx, getir = fetch) {
   if (request.method !== "GET") return json({ ok: false }, 405);
   const q = String(url.searchParams.get("q") || "").replace(/\s+/g, " ").trim().slice(0, 80);
@@ -841,34 +867,45 @@ async function yerIstek(request, url, ctx, getir = fetch) {
   const la = +url.searchParams.get("lat"), lo = +url.searchParams.get("lon");
   const yak = Number.isFinite(la) && Number.isFinite(lo) && tr5(la, lo) ? [Math.round(la * 10) / 10, Math.round(lo * 10) / 10] : null;
   const onb = typeof caches !== "undefined" && caches.default;
-  const anahtar = `https://wattkac.com/__yer/${encodeURIComponent(q.toLocaleLowerCase("tr"))}/${yak ? yak.join(",") : "-"}`;
+  const anahtar = `https://wattkac.com/__yer2/${encodeURIComponent(q.toLocaleLowerCase("tr"))}/${yak ? yak.join(",") : "-"}`;
   if (onb) { const v = await onb.match(anahtar); if (v) return v; }
-  const u = `${YER_URL}?q=${encodeURIComponent(q)}&limit=12&lang=default&bbox=25.5,35.5,45,42.5` + (yak ? `&lat=${yak[0]}&lon=${yak[1]}&location_bias_scale=0.3` : "");
-  const ac = new AbortController(), zam = setTimeout(() => ac.abort(), YER_SURE_MS);
-  let j;
-  try {
-    const r = await getir(u, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yer arama)", accept: "application/json" }, signal: ac.signal });
-    if (!r.ok) return json({ ok: false, hata: "yer hizmeti" }, 502);
-    j = await r.json();
-  } catch { return json({ ok: false, hata: "yer hizmeti" }, 502); } finally { clearTimeout(zam); }
+  const TR = "25.5,35.5,45,42.5", bias = yak ? `&lat=${yak[0]}&lon=${yak[1]}&location_bias_scale=0.3` : "";
+  const yerel = yak ? `${(yak[1] - 0.8).toFixed(1)},${(yak[0] - 0.6).toFixed(1)},${(yak[1] + 0.8).toFixed(1)},${(yak[0] + 0.6).toFixed(1)}` : null;
+  // Photon'un açık sunucusu zaman zaman yanıt vermiyor: kısa süre sınırı, bir kez yeniden
+  const cek = async (u, deneme = 2) => {
+    for (let i = 0; i < deneme; i++) {
+      const ac = new AbortController(), zam = setTimeout(() => ac.abort(), YER_SURE_MS);
+      try {
+        const r = await getir(u, { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yer arama)", accept: "application/json" }, signal: ac.signal });
+        if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.features)) return j.features; }
+      } catch {} finally { clearTimeout(zam); }
+    }
+    return null;
+  };
+  const sorgu = (metin, ek) => `${YER_URL}?q=${encodeURIComponent(metin)}&lang=default${ek}`;
+  const kat = YER_KAT.find(k => k[0].test(yerFold(q)));
+  // yalnızca tür sözcüğü yazıldıysa ("otogar") en yakınlar; başka sözcük de varsa ("bursa otogar") Photon'un sırası
+  const yalin = kat && !yerFold(q).split(/\s+/).filter(w => w && !kat[0].test(w) && !/^(en|yakin|yakindaki|otobus|sehirlerarasi|uluslararasi|devlet)$/.test(w)).length;
+  const istek = [cek(sorgu(q, `&limit=12&bbox=${TR}${bias}`))];
+  if (kat) {
+    istek.push(cek(sorgu(q, `&limit=8&osm_tag=${kat[1]}&bbox=${TR}${bias}`), 1));
+    if (yerel && yalin) for (const k of kat[2]) istek.push(cek(sorgu(k, `&limit=8&osm_tag=${kat[1]}&bbox=${yerel}`)));
+  }
+  const [genel, ...tur] = await Promise.all(istek);
+  if (!genel && !tur.some(Boolean)) return json({ ok: false, hata: "yer hizmeti" }, 502);
+  const uz = o => yak ? Math.hypot(o.lat - yak[0], (o.lon - yak[1]) * 0.77) : 0;
+  const turlu = tur.flatMap(l => (l || []).map(yerDon)).filter(Boolean);
+  if (yalin) turlu.sort((a, b) => uz(a) - uz(b));
   const l = [];
-  for (const f of (j && Array.isArray(j.features) ? j.features : [])) {
-    const p = f.properties || {}, c = f.geometry && f.geometry.coordinates;
-    if (!Array.isArray(c) || p.countrycode && p.countrycode !== "TR") continue;
-    const nok = tr5(c[1], c[0]); if (!nok) continue;
-    const sokak = p.street ? p.street + (p.housenumber ? " No:" + p.housenumber : "") : "";
-    const ad = p.name || sokak || p.district || p.city; if (!ad) continue;
-    const alt = [];
-    for (const x of [p.name ? sokak : "", p.locality, p.district, p.city, p.state])
-      if (x && x !== ad && !alt.includes(x)) alt.push(x);
-    const o = { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", ").slice(0, 120), tur: yerTur(p), lat: nok[0], lon: nok[1] };
-    // aynı ad ~300 m içinde ikinci kez (ör. bir binanın iki kaydı) yazılmaz
-    // aynı yolun parçaları ~2 km içinde bir kez
+  for (const o of [...turlu, ...(genel || []).map(yerDon).filter(Boolean)]) {
+    // aynı ad ~300 m içinde (bir binanın iki kaydı), aynı yolun parçaları ~2 km içinde bir kez
     const yakin = o.tur === "Yol" ? [0.02, 0.025] : [0.003, 0.004];
     if (l.some(z => z.ad === o.ad && Math.abs(z.lat - o.lat) < yakin[0] && Math.abs(z.lon - o.lon) < yakin[1])) continue;
     l.push(o); if (l.length >= 8) break;
   }
-  const yanit = json({ ok: true, l }, 200, { "cache-control": `public, max-age=${YER_SN}` });
+  // bir sorgu düştüyse eksik sonuç kısa süre saklanır
+  const sn = genel && tur.every(Boolean) ? YER_SN : 300;
+  const yanit = json({ ok: true, l }, 200, { "cache-control": `public, max-age=${sn}` });
   if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
   return yanit;
 }
