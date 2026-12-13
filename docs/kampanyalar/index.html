@@ -568,6 +568,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-alts{margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
 .rp-alts button{display:flex;width:100%;gap:8px;justify-content:space-between;text-align:left;border:0;background:none;padding:8px 2px;color:var(--txt);font:600 13px var(--font);border-bottom:1px solid var(--line)}
 .rp-alts button small{display:block;color:var(--mut);font-weight:500}.rp-alts small.ol{margin-top:2px;font-size:13px}.rp-alts .pr{font-weight:800;white-space:nowrap}
+.rp-sd{font:600 12.5px var(--font);color:var(--r);background:var(--rbg);border-radius:8px;padding:6px 8px;margin-top:6px}.rp-sd.ok{color:var(--g);background:var(--gbg)}
+.rp-uy,.rp-sd,.rp-bi{display:block}[hidden].rp-sd{display:none}
+.rp-bi{font:500 12.5px var(--font);color:var(--mut);margin-top:4px}
+.rp-yolda{margin-top:12px}.rp-yolda .btn{width:100%}
+.rp-alts .rp-uy,.rp-alts .rp-sd,.rp-alts .rp-bi{margin-top:4px;padding:3px 6px;font-size:11.5px}
 .rp-uy{font:600 12.5px var(--font);color:var(--amber-fg);background:var(--amber-bg);border-radius:8px;padding:6px 8px;margin-top:6px}
 .rp-pin{width:26px;height:26px;border-radius:50%;background:#0E7490;color:#fff;font:800 12px/20px var(--font);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
@@ -976,7 +981,7 @@ a{color:var(--pri)}
       <div class="rp-tk"><label for="rp-tk">Bildiğin ortalama tüketim <small>(isteğe bağlı)</small></label><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off">
         <p class="rp-ai" style="margin-top:4px">Ilık havada, karışık kullanımdaki ortalaman. Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir.</p></div>
       <h2>Şarj</h2>
-      <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input type="range" id="rp-s0" min="10" max="100" step="5" value="80"></div>
+      <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input type="range" id="rp-s0" min="5" max="100" step="5" value="80"></div>
       <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input type="range" id="rp-sv" min="5" max="60" step="5" value="15"></div>
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
@@ -1000,10 +1005,16 @@ a{color:var(--pri)}
       <div class="rp-tab" role="tablist" aria-label="Plan türü"><button role="tab" data-rpt="ucuz">En ucuz</button><button role="tab" data-rpt="hizli">En hızlı</button></div>
       <div class="rp-oz" id="rp-oz"></div>
       <p class="rp-oz2" id="rp-oz2"></p>
+      <p class="rp-msg" id="rp-sapm" role="status" hidden></p>
       <div id="rp-map" class="rp-map" aria-label="Rota haritası"></div>
       <div class="rp-prof" id="rp-prof" aria-hidden="true"></div>
       <ol class="rp-l2" id="rp-dur2"></ol>
       <div class="row" id="rp-alt"></div>
+      <div class="sec rp-yolda" id="rp-yolda" hidden>
+        <div class="rp-sl"><label for="rp-ys">Şu anki şarjım</label><output id="rp-ysv">%50</output><input type="range" id="rp-ys" min="5" max="100" step="1" value="50"></div>
+        <p class="rp-ai" style="margin:0 0 10px">Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur.</p>
+        <button class="btn primary" id="rp-ygo">Kalan yolu planla</button>
+      </div>
       <p class="note" id="rp-not"></p>
     </div>
     </div>
@@ -1371,9 +1382,14 @@ function decodeProfile(code) {
    Ödenen enerji = bataryaya giren × 1,06. Plan: duraklar yol sırasıyla bir yönlü çizge; her durakta çıkış şarjı %5'lik adımlarla (dinamik
    programlama). "En ucuz": TL + bekleme (0,25 TL/dk) + durak başına 15 TL; "En hızlı": dakika + durak başına 3 dk. Fiyat: istasyonun DC fiyatı,
    ağın herkese açık indirimi ve profildeki kart / uygulama kampanyası. Kullanıcı bir durağı çıkarabilir ya da yakındaki başka istasyonla
-   değiştirebilir (o istasyon zorunlu durak olur). */
+   değiştirebilir (o istasyon zorunlu durak olur).
+   Sapma: önce yola düz uzaklığın 2,4 katı sayılır; ardından adayların gerçek sapması /api/sapma'dan (Yol üstü ile aynı: istasyondan 5 km
+   önce yoldan ayrılıp 5 km sonra aynı yöne yeniden katılmak, OSRM) 40'arlı alınır ve plan onunla yeniden kurulur.
+   AVM'deki istasyonlar (adında / tesis adında AVM, alışveriş merkezi, outlet, mall) 10:00–22:00, Haziran–Eylül 10:00–23:00 açık sayılır;
+   planda varış ya da çıkış saati bunun dışında kalan AVM durağı çıkarılıp plan yeniden kurulur (kullanıcının seçtiği durak hariç).
+   Anlık durum (dolu / arızalı) planı değiştirmez; durak ve alternatif listesinde uyarı olarak yazılır (planlama anındaki durum). */
 const RP = { a: null, b: null, d: [], ai: 0, guc: 50, sap: 5, hz: 120, hv: "oto", tur: "ucuz", yol: null, aday: [], plan: null, zorla: new Set(), haric: new Set(), acik: -1,
-  map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {} };
+  map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
 const RP_HV = [["oto", "Tarihe göre"], ["30", "Sıcak 30°"], ["18", "Ilık 18°"], ["8", "Serin 8°"], ["0", "Soğuk 0°"], ["-10", "Çok soğuk −10°"]];
 const RP_HIZ = [[0, .95], [30, .86], [50, .82], [70, .87], [90, 1], [100, 1.08], [110, 1.18], [120, 1.3], [130, 1.43], [140, 1.57], [170, 2]];
@@ -1588,12 +1604,28 @@ async function rpPlanla() {
     RP.yol = { ...r, nok, kum: yol.kum, m: yol.m, L: yol.kum[yol.kum.length - 1] };
     msg("Yükseklik ve hız hesaplanıyor…");
     RP.yol.pr = await rpProfil(RP.yol);
-    RP.zorla.clear(); RP.haric.clear(); RP.acik = -1;
+    RP.zorla.clear(); RP.haric.clear(); RP.acik = -1; RP.sapC = new Map();
     rpAdaylar();
     an("rota", "planla"); $("rp-sonuc").hidden = false; rpCoz();
+    rpSapmaAl(RP.yol);
     msg(RP.yol.pr.yk ? "" : "Yükseklik verisi alınamadı; eğim hesaba katılmadı.");
     if (matchMedia("(max-width:899px)").matches) $("rp-sonuc").scrollIntoView({ behavior: "smooth", block: "start" });
   } finally { RP.calis = false; $("rp-go").disabled = false; }
+}
+// Yoldayım: bulunduğun yerden, girilen şarjla, aynı varışa (geçilen ara duraklar çıkar; çıkış şimdi)
+async function rpYoldayim() {
+  const y = RP.yol; if (!y) return;
+  $("rp-ygo").disabled = true;
+  try {
+    await konumTaze();
+    if (!M.me) { $("rp-msg").textContent = "Konumun alınamadı; kalan yol için konum izni gerekiyor."; $("rp-msg").className = "rp-msg bad"; $("rp-msg").scrollIntoView({ block: "center" }); return; }
+    yolIlerle(y);
+    const gecti = y.disari ? 0 : y.ilk || 0, aralar = RP.d.filter(Boolean);
+    RP.d = aralar.filter((_, i) => y.kum[y.ara[i]] > gecti + 2000);
+    RP.a = null; $("rp-s0").value = Math.max(5, Math.round(+$("rp-ys").value / 5) * 5); rpSlider(); $("rp-t0").value = "";
+    $("rp-yolda").hidden = true; rpDurCiz(); an("rota", "yoldayım");
+    await rpPlanla();
+  } finally { $("rp-ygo").disabled = false; }
 }
 // Bildiğin tüketim kutusu: boş ya da 8–50 arası geçerli (araç başına saklanır)
 function rpTkOku() {
@@ -1606,9 +1638,11 @@ function rpTkOku() {
 // Adaylar: yoldan sapması sınır içinde olan, çalışan DC istasyonları; aynı ağın aynı yerdeki (≈150 m) cihazlarından en güçlüsü.
 // Sapma (gidiş-dönüş, km) yola düz uzaklığın ~2,4 katı sayılır.
 function rpAdaylar() {
-  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? P.uyg : null, byk = new Map(), enUz = RP.sap * 1000 / 2.4;
+  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? P.uyg : null, byk = new Map(), sapM = RP.sap * 1000;
   for (const s of M.all) {
-    const r = y.m.get(s.id); if (!r || r[1] > enUz || !s.hasDc || s.pasif || !s.known) continue;
+    const r = y.m.get(s.id); if (!r || r[1] > sapM / 2 + 300 || !s.hasDc || s.pasif || !s.known) continue;
+    const g = RP.sapC.get(s.id);   // gerçek sapma [m, sn] | false (alınamadı) | undefined (henüz yok)
+    if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue;
     if ((s.kw || 50) < RP.guc) continue;
     if (ag && !(ag.includes(s.brand) || (uy.length && [...uygIdleri(s)].some(id => uy.includes(id))))) continue;
     const k = s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k);
@@ -1617,17 +1651,19 @@ function rpAdaylar() {
   const l = [...byk.values()].sort((a, b) => a.pos - b.pos);
   const fiyatlar = [];
   for (const x of l) { x.f = rpFiyat(x.s); if (x.f) fiyatlar.push(x.f.v); x.kw = x.s.kw || 50; x.kwYok = !x.s.kw;
-    x.det = Math.max(300, x.off * 2.4); x.detDk = x.det / 1000 / 40 * 60 + 2; }
+    const g = RP.sapC.get(x.s.id);
+    if (Array.isArray(g)) { x.det = g[0]; x.detDk = g[1] / 60 + 2; x.gercek = true; }   // +2 dk: istasyona girip park etmek
+    else { x.det = Math.max(300, x.off * 2.4); x.detDk = x.det / 1000 / 40 * 60 + 2; } }
   fiyatlar.sort((a, b) => a - b);
   const orta = fiyatlar.length ? fiyatlar[fiyatlar.length >> 1] : 12;
   for (const x of l) x.v = x.f ? x.f.v : orta;
   RP.aday = l; RP.orta = orta;
 }
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
-function rpCoz1(tur, en) {
+function rpCoz1(tur, en, ex) {
   const a = P.araclar[RP.ai], kwh = a.kwh, tepe = rpTepe(a);
   const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sm = +$("rp-sm").value;
-  const ad = RP.aday.filter(x => !RP.haric.has(x.s.id)), n = ad.length, L = RP.yol.L;
+  const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
   const TS = new Map(), Tof = kw => TS.get(kw) || TS.set(kw, rpSure(tepe, kwh, kw)).get(kw);
   const pos = i => i === 0 ? 0 : i === n + 1 ? L : ad[i - 1].pos;
   const Ep = ad.map(x => rpAt(en.E, x.pos)), Eof = i => i === 0 ? 0 : i === n + 1 ? en.E[en.E.length - 1] : Ep[i - 1];
@@ -1666,13 +1702,60 @@ function rpCoz1(tur, en) {
   const detDk = dur.reduce((t, z) => t + z.x.detDk, 0), sarjDk = dur.reduce((t, z) => t + z.sarjDk + 4, 0), surusDk = en.T[en.T.length - 1] / 60 + detDk;
   return { tur, dur, varis: son.var, tl: son.tl, surusDk, sarjDk, s0, kwh, varis_t: RP.t0 + (surusDk + sarjDk) * 60000 };
 }
+// Adayların gerçek sapması (Yol üstü ile aynı uç); bitince adaylar ve plan yeniden kurulur
+async function rpSapmaAl(yol) {
+  const sapM = RP.sap * 1000, iste = [];
+  for (const s of M.all) { const r = yol.m.get(s.id); if (r && r[1] <= sapM / 2 + 300 && s.hasDc && !s.pasif && s.known && !RP.sapC.has(s.id)) iste.push(s); }
+  if (!iste.length) return;
+  const gr = []; for (let i = 0; i < iste.length; i += 40) gr.push(iste.slice(i, i + 40));
+  RP.sapBek = gr.length; rpSapMsg();
+  const isle = async () => {
+    for (let g; (g = gr.shift());) {
+      const l = g.map(s => { const k = yol.m.get(s.id)[0], a = yolNokta(yol, k - SAPMA_PAY), b = yolNokta(yol, k + SAPMA_PAY);
+        return [s.lat, s.lon, a[0], a[1], a[2], b[0], b[1], b[2]].map(v => Math.round(v * 1e5) / 1e5); });
+      const j = await fetch("/api/sapma", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ l }) })
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      if (RP.yol !== yol) return;
+      g.forEach((s, n) => RP.sapC.set(s.id, j && j.ok && Array.isArray(j.l) && Array.isArray(j.l[n]) ? j.l[n] : false));
+      RP.sapBek--; rpSapMsg();
+    }
+  };
+  await Promise.all([isle(), isle(), isle()]);
+  if (RP.yol !== yol) return;
+  rpAdaylar(); rpCoz();
+}
+function rpSapMsg() { const el = $("rp-sapm"); if (el) { el.hidden = !RP.sapBek; el.textContent = RP.sapBek ? "İstasyonlara gerçek sapmalar hesaplanıyor; plan birazdan güncellenecek…" : ""; } }
+// Plan + AVM saat denetimi: açık olmadığı saatte varılan AVM durağı çıkarılır, plan yeniden kurulur (en çok 8 kez)
+function rpCozSaatli(tur, en) {
+  const ex = new Set(); let pl = null;
+  for (let k = 0; k < 8; k++) {
+    pl = rpCoz1(tur, en, ex);
+    const kot = pl && pl.dur.find(z => rpAvm(z.x.s) && !RP.zorla.has(z.x.s.id) && !rpAvmAcik(z.var_t, z.cik_t));
+    if (!kot) break; ex.add(kot.x.s.id);
+  }
+  if (pl) pl.avmCikan = ex.size;
+  return pl;
+}
 function rpCoz() {
   const a = P.araclar[RP.ai]; if (!a || !RP.yol) return;
   RP.t0 = rpT0(); RP.en = rpEnerji(a);
-  RP.plan = { ucuz: rpCoz1("ucuz", RP.en), hizli: rpCoz1("hizli", RP.en) };
+  RP.plan = { ucuz: rpCozSaatli("ucuz", RP.en), hizli: rpCozSaatli("hizli", RP.en) };
   rpCiz();
 }
 const rpOlanak = s => s.y ? cevreEmoji(s.y) : "";
+const RP_AVM = /\bavm\b|al[ıi][şs]veri[şs] merkez|\bmall\b|outlet|shopping/i;
+const rpAvm = s => RP_AVM.test([s.name, s.tesis, s.tags && s.tags.name].filter(Boolean).join(" "));
+const rpAvmKapanis = ms => { const ay = new Date(ms).getMonth(); return ay >= 5 && ay <= 8 ? 23 : 22; };   // Haziran–Eylül 23:00
+// AVM açık mı: varış 10:00'dan önce değil, çıkış kapanıştan sonra değil (aynı gün)
+function rpAvmAcik(var_t, cik_t) {
+  const v = new Date(var_t), c = new Date(cik_t), sa = d => d.getHours() + d.getMinutes() / 60;
+  return v.toDateString() === c.toDateString() && sa(v) >= 10 && sa(c) <= rpAvmKapanis(var_t);
+}
+const rpAvmTxt = ms => `AVM: 10:00–${rpAvmKapanis(ms)}:00 açık (tahmini)`;
+function rpDurumYaz(el, v) {
+  const t = { dolu: "Şu an tüm soketler dolu", ariza: "Şu an arızalı ya da bakımda görünüyor", bos: "Şu an müsait soket var" }[v];
+  el.hidden = !t; el.className = "rp-sd" + (v === "bos" ? " ok" : ""); el.textContent = t ? t + " (planlama anı)" : "";
+}
 function rpCiz() {
   const pl = RP.plan[RP.tur], yol = RP.yol, en = RP.en;
   document.querySelectorAll("[data-rpt]").forEach(b => b.setAttribute("aria-selected", b.dataset.rpt === RP.tur));
@@ -1695,13 +1778,14 @@ function rpCiz() {
     const x = z.x, s = x.s, f = x.f, alts = RP.acik === i ? rpAlternatif(z, pl) : null;
     li.push(`<li><span class="rp-k" aria-hidden="true">${i + 1}</span><div class="rp-c">
       <h3>${esc(pretty(s.brand))} · ${esc(s.name)}</h3>
-      <p class="m">${kmTxt(x.pos)} · ${x.kwYok ? "DC, gücü bilinmiyor (50 kW sayıldı)" : `DC ${Math.round(x.kw)} kW`} · ${x.off < 150 ? "yolun yanında" : `yola ${fmtKm(x.off)}`}${s.y ? " · " + rpOlanak(s) : ""}</p>
+      <p class="m">${kmTxt(x.pos)} · ${x.kwYok ? "DC, gücü bilinmiyor (50 kW sayıldı)" : `DC ${Math.round(x.kw)} kW`} · ${rpSapTxt(x)}${s.y ? " · " + rpOlanak(s) : ""}</p>
+      ${rpUyari(s, z.var_t, z.cik_t)}
       <div class="rp-cs"><span class="sa">Varış ${rpSaat(z.var_t)}</span><span class="sa">Çıkış ${rpSaat(z.cik_t)}</span></div>
       <div class="rp-bar"><span>%${Math.round(z.var)}</span><i aria-hidden="true"><u style="width:${z.var}%"></u><b style="left:${z.var}%;width:${z.cik - z.var}%"></b></i><span>%${z.cik}</span></div>
       <div class="rp-cs"><span>${vg(z.kwh)} kWh</span><span>~${Math.round(z.sarjDk)} dk şarj</span><span>${f ? `≈ ${rpTL(z.tl)}` : "fiyat bilinmiyor"}</span>${f ? `<span>${fmtNum(f.v)} TL/kWh${f.c ? ` <em>· ${esc(f.c.kurum || "")} indirimi</em>` : ""}</span>` : ""}</div>
       ${x.f ? "" : `<p class="rp-uy">Bu ağın DC fiyatı bilinmiyor; maliyete ortalama fiyatla (${fmtNum(RP.orta)} TL/kWh) katıldı.</p>`}
       <div class="rp-ab"><button data-rpd="${i}" aria-expanded="${RP.acik === i}">Değiştir</button><button data-rpc="${i}">Durağı çıkar</button><button data-rph="${esc(s.id)}">Haritada gör</button></div>
-      ${alts !== null ? `<div class="rp-alts">${alts.length ? alts.map(o => `<button data-rpy="${esc(o.x.s.id)}" data-rpe="${i}"><span>${esc(pretty(o.x.s.brand))} · ${esc(o.x.s.name)}<small>${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ ${rpSaat(o.t)}${o.x.off >= 150 ? ` · yola ${fmtKm(o.x.off)}` : ""}</small>${o.x.s.y ? `<small class="ol">${rpOlanak(o.x.s)}</small>` : ""}</span><span class="pr">${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span></button>`).join("") : `<p class="m">Yakında başka uygun istasyon yok.</p>`}</div>` : ""}
+      ${alts !== null ? `<div class="rp-alts">${alts.length ? alts.map(o => `<button data-rpy="${esc(o.x.s.id)}" data-rpe="${i}"><span>${esc(pretty(o.x.s.brand))} · ${esc(o.x.s.name)}<small>${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ ${rpSaat(o.t)} · ${rpSapTxt(o.x)}</small>${o.x.s.y ? `<small class="ol">${rpOlanak(o.x.s)}</small>` : ""}${rpUyari(o.x.s, o.t, o.t + 30 * 60000, true)}</span><span class="pr">${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span></button>`).join("") : `<p class="m">Yakında başka uygun istasyon yok.</p>`}</div>` : ""}
     </div></li>`);
   });
   const son = yol.nok[yol.nok.length - 1];
@@ -1712,9 +1796,16 @@ function rpCiz() {
   const wp = [...ara, ...dur].sort((p, q) => p.pos - q.pos).map(o => `${o.y.lat.toFixed(5)},${o.y.lon.toFixed(5)}`);
   const ll = y => `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`;
   const g = `https://www.google.com/maps/dir/?api=1${yol.nok[0].konum ? "" : `&origin=${ll(yol.nok[0])}`}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`;
-  $("rp-alt").innerHTML = `<a class="btn primary" href="${g}" target="_blank" rel="noopener">Google Haritalar'da başlat</a>${RP.zorla.size || RP.haric.size ? `<button class="btn" data-rpsifir="1">Önerilen duraklara dön</button>` : ""}`;
-  $("rp-not").textContent = `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
+  $("rp-alt").innerHTML = `<a class="btn primary" href="${g}" target="_blank" rel="noopener">Google Haritalar'da başlat</a>${RP.zorla.size || RP.haric.size ? `<button class="btn" data-rpsifir="1">Önerilen duraklara dön</button>` : ""}<button class="btn" data-rpyol="1" aria-expanded="${!$("rp-yolda").hidden}">Yoldayım: kalan yolu yeniden planla</button>`;
+  $("rp-not").textContent = (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
   rpHarita(pl);
+  rpDurumIste(pl);
+}
+function rpDurumIste(pl) {
+  const l = pl.dur.map(z => z.x.s);
+  if (RP.acik >= 0 && pl.dur[RP.acik]) l.push(...rpAlternatif(pl.dur[RP.acik], pl).map(o => o.x.s));
+  for (const el of document.querySelectorAll(".rp-sd[data-sd]")) { const c = LD.get(el.dataset.sd); if (c && Date.now() - c.t < LD_SN * 1000) rpDurumYaz(el, c.v); }
+  listeDurumIste(l.filter(s => durumAg(s)));
 }
 // Yükseklik profili (SVG): yol boyunca yükseklik, şarj durakları
 function rpProfilCiz(pl) {
@@ -1728,6 +1819,16 @@ function rpProfilCiz(pl) {
   const dur = pl ? pl.dur.map((z, i) => `<g><line x1="${x(z.x.pos)}" x2="${x(z.x.pos)}" y1="4" y2="${H - 14}" stroke="var(--pri)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x(z.x.pos)}" y="${H - 2}" text-anchor="middle" class="ax">${i + 1}</text></g>`).join("") : "";
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><path d="M0,${H - 14} L${nk.join(" L")} L${W},${H - 14} Z" fill="var(--pri-soft)"/><polyline points="${nk.join(" ")}" fill="none" stroke="var(--pri)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>${dur}</svg>`
     + `<div class="rp-ai" style="display:flex;justify-content:space-between;margin:2px 0 0"><span>Yükseklik: en düşük ${fmtAdet(Math.round(hmin))} m</span><span>en yüksek ${fmtAdet(Math.round(hmax))} m</span></div>`;
+}
+// Sapma yazısı: gerçek (OSRM) ya da yaklaşık
+const rpSapTxt = x => x.gercek ? (x.det < 100 ? "sapma yok" : `+${fmtKm(x.det)} · +${Math.max(1, Math.round(x.detDk - 2))} dk sapma`) : x.off < 150 ? "yolun yanında" : `yola ${fmtKm(x.off)} (≈ +${fmtKm(x.det)})`;
+// Uyarılar: AVM saatleri, ağın listesinde arızalı soket, anlık durum (planlama anı; liste durum sisteminden doldurulur)
+function rpUyari(s, var_t, cik_t, kisa) {
+  const l = [];
+  if (rpAvm(s)) l.push(rpAvmAcik(var_t, cik_t) ? `<span class="rp-bi">${rpAvmTxt(var_t)}</span>` : `<span class="rp-uy">${rpAvmTxt(var_t)}; ${kisa ? "varışta kapalı olabilir" : "bu saatte kapalı olabilir"}</span>`);
+  if (s.ariza) l.push(`<span class="rp-uy">Ağın listesinde ${s.ariza} soket arızalı görünüyor (sabah listesi)</span>`);
+  if (durumAg(s)) l.push(`<span class="rp-sd" data-sd="${esc(s.id)}" hidden></span>`);
+  return l.join("");
 }
 function rpAlternatif(z, pl) {
   const ids = new Set(pl.dur.map(d => d.x.s.id));
@@ -1763,6 +1864,7 @@ function rpTik(b, d) {
   if (d.rpd !== undefined) { RP.acik = RP.acik === +d.rpd ? -1 : +d.rpd; rpCiz(); return true; }
   if (d.rpc !== undefined) { const z = RP.plan[RP.tur].dur[+d.rpc]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.acik = -1; an("rota", "durak çıkar"); rpCoz(); return true; }
   if (d.rpy) { const z = RP.plan[RP.tur].dur[+d.rpe]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.zorla.add(d.rpy); RP.acik = -1; an("rota", "durak değiştir"); rpCoz(); return true; }
+  if (d.rpyol) { const el = $("rp-yolda"); el.hidden = !el.hidden; b.setAttribute("aria-expanded", !el.hidden); if (!el.hidden) { $("rp-ys").focus(); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return true; }
   if (d.rpsifir) { RP.zorla.clear(); RP.haric.clear(); RP.acik = -1; rpCoz(); return true; }
   if (d.rph) { show("harita"); const id = d.rph; (M.yukP || Promise.resolve()).then(() => { if (M.byId && M.byId.has(id)) selectStation(id); }); return true; }
   return false;
@@ -1773,6 +1875,8 @@ function rpBagla() {
   $("rp-t0").onchange = () => { if (RP.yol) rpCoz(); };
   $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-msg").className = "rp-msg bad"; return; } $("rp-msg").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-go").onclick = rpPlanla;
+  $("rp-ys").oninput = () => $("rp-ysv").textContent = "%" + $("rp-ys").value;
+  $("rp-ygo").onclick = rpYoldayim;
   $("rp-durak").onclick = () => { if (RP.d.length < 3) { RP.d.push(null); rpDurCiz(); $("rp-d" + (RP.d.length - 1)).focus(); } };
   const yer = $("rp-yer");
   yer.addEventListener("input", e => { if (e.target.matches("input")) { const k = e.target.closest("[data-rpn]").dataset.rpn; if (rpAlan(k)) { rpAlanYaz(k, null); e.target.parentElement.querySelector(".rp-x").hidden = k[0] !== "d"; } rpOner(e.target); } });
@@ -2919,6 +3023,7 @@ function listeDurum(s) {
 function ldYaz(id, v) {
   LD.set(id, { v, t: Date.now() });
   const s = M.byId && M.byId.get(id), son = v || (s && s.pasif ? "ariza" : null);
+  for (const el of document.querySelectorAll(".rp-sd[data-sd]")) if (el.dataset.sd === id) rpDurumYaz(el, son);
   for (const el of document.querySelectorAll(".sdot[data-sd]")) {
     if (el.dataset.sd !== id) continue;
     el.className = "sdot " + (son || ""); el.setAttribute("aria-label", SD_AD[son || ""]); el.title = SD_AD[son || ""];
