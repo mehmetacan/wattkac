@@ -213,6 +213,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rowsec{display:flex;align-items:center;gap:12px}.rowsec p{flex:1}
 .plinks{justify-content:space-between;margin:4px 2px 28px}
 .linkbtn.danger{color:var(--r)}
+/* Profilim: hesap kartı */
+.hs-t{margin:0 0 12px;color:var(--txt2);font-size:14px}.hs-g{min-height:44px}
+.hs-k{margin:10px 0 0;font-size:12.5px;color:var(--mut)}.hs-k a{color:var(--pri);font-weight:700}
+.hs-e{margin:0 0 4px;display:flex;flex-direction:column;gap:2px}.hs-e b{font:700 15px var(--font);color:var(--txt);word-break:break-all}.hs-e span{font-size:13px;color:var(--mut)}
+.hs-a{display:flex;align-items:center;gap:16px;margin-top:10px}
 /* Profilim: satırlar + tikli alt liste */
 .sec.pl{padding:0;overflow:hidden}
 .pr{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
@@ -1067,6 +1072,14 @@ a{color:var(--pri)}
   <!-- PROFİL -->
   <section id="v-profil" class="view wrap" aria-label="Profilim" hidden>
     <div class="hero"><h1>Profilim</h1><p class="lead">Kartını ve şarj uygulamanı seç; sana uyan kampanyalar öne çıksın.</p></div>
+    <div class="sec hs" id="p-hesap" hidden>
+      <div class="ph"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kisi"/></svg></span><h2>Hesabım</h2><button class="rp-ib" data-tip="Google hesabınla giriş yaparsan kart, uygulama, ağ ve araç seçimlerin bilgisayarında ve telefonunda aynı olur. Hesapta yalnızca e-posta adresin ve bu seçimler saklanır; şifre tutulmaz." aria-expanded="false" aria-controls="tip" aria-label="Hesabım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
+      <div id="hs-dis"><p class="hs-t">Google hesabınla giriş yap; seçimlerin bütün cihazlarında aynı olsun.</p><div class="hs-g" id="hs-g"></div>
+        <p class="hs-k">Giriş yaparak <a href="gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.</p></div>
+      <div id="hs-ic" hidden><p class="hs-e"><b id="hs-ep"></b><span id="hs-dur"></span></p>
+        <label class="rp-chk"><input type="checkbox" id="hs-izin"> Kampanyaları e-posta ile almak istiyorum</label>
+        <div class="hs-a"><button class="btn" id="hs-cikis">Çıkış yap</button><button class="linkbtn danger" id="hs-sil">Hesabımı sil</button></div></div>
+    </div>
     <div class="sec pl">
       <div class="pr"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kart"/></svg></span><div class="ptx"><div class="ptl"><button class="pt" data-ps="banka" aria-describedby="pv-banka">Kartlarım</button></div><span class="pv" id="pv-banka"></span></div><svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><use href="#c-ok"/></svg></div>
       <div class="pr" id="p-uyg-h"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-uyg"/></svg></span><div class="ptx"><div class="ptl"><button class="pt" data-ps="uyg" aria-describedby="pv-uyg">Şarj uygulamalarım</button><button class="rp-ib" data-tip="Telefonunda yüklü şarj ve ödeme uygulamaları. Bir uygulamayı seçince o uygulamayla şarj başlatabildiğin ağlar da kendiliğinden seçilir (ör. Trugo → Eşarj, Oncharge, Shell Recharge)." aria-expanded="false" aria-controls="tip" aria-label="Şarj uygulamalarım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><span class="pv" id="pv-uyg"></span></div><svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><use href="#c-ok"/></svg></div>
@@ -1083,7 +1096,7 @@ a{color:var(--pri)}
       <p id="p-bil-t">Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim.</p>
       <button class="btn primary" id="p-bil-b">Aç</button>
     </div>
-    <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><use href="#c-kilit"/></svg><span>Hesap yok. Seçimlerin bu cihazda saklanır; yalnızca bildirimleri açarsan, sana uygun kampanyayı seçebilmek için sunucuya da kaydedilir.</span></p>
+    <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><use href="#c-kilit"/></svg><span>Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır. Google ile giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır; bildirimleri açarsan sana uygun kampanyayı seçebilmek için seçimlerin sunucuya da kaydedilir. <a href="gizlilik.html">Aydınlatma Metni</a></span></p>
     <details class="sec fold">
       <summary>Başka cihaza taşı</summary>
       <p>Bu kodu diğer cihazında yapıştır. Kod yalnızca seçimlerini içerir.</p>
@@ -1173,7 +1186,7 @@ a{color:var(--pri)}
     </ul>
     <ul class="guide" data-help="profil">
       <li><span class="gi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kart"/></svg></span></span><span><b>Kartların ve uygulamaların</b>Seçtiklerine göre kampanyalar ve harita sana göre süzülür.</span></li>
-      <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kilit"/></svg></span></span><span><b>Gizlilik</b>Hesap yok. Seçimlerin yalnızca bu cihazda saklanır. Geri bildirim gönderirsen, çözüldüğünde sana haber verebilmemiz için bu cihazda rastgele bir takip kodu tutulur. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. "Yol üstü" listesinde yolun çizgisi sunucumuz aracılığıyla OSRM'den (OpenStreetMap) alınır; başlangıç ve varış noktası yaklaşık 100 m'ye yuvarlanır, IP adresiniz iletilmez. Kişisel bilgi gönderilmez.</span></li>
+      <li><span class="gi"><span class="gline"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kilit"/></svg></span></span><span><b>Gizlilik</b>Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır; Google ile giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır (Profilim → Aydınlatma Metni). Geri bildirim gönderirsen, çözüldüğünde sana haber verebilmemiz için bu cihazda rastgele bir takip kodu tutulur. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. "Yol üstü" listesinde yolun çizgisi sunucumuz aracılığıyla OSRM'den (OpenStreetMap) alınır; başlangıç ve varış noktası yaklaşık 100 m'ye yuvarlanır, IP adresiniz iletilmez. Kişisel bilgi gönderilmez.</span></li>
     </ul>
     <h3>Alt çubuk</h3>
     <ul class="guide">
@@ -2047,7 +2060,8 @@ function aracIs(d) {
     profileChanged();
   }
 }
-function profileChanged() {
+function profileChanged(uzak) {   // uzak: değişiklik hesaptan geldi (geri gönderilmez)
+  if (!uzak) { HS.t = Date.now(); lsSet("wk.ptar", String(HS.t)); hsGonder(); }
   if (S.view === "rota") rpAracCiz();
   saveProfile(); renderProfile(); renderQuick(); render(); updateDot(); pushSync(); renderOb();
   if (M.map) renderMap();
@@ -2136,6 +2150,7 @@ function renderProfile() {
   const agl = psAgSecili();
   pv("pv-ag", agl); $("pn-ag").hidden = !agl.length; $("pn-ag").textContent = agl.length;
   if (!$("ps").hidden) psCiz();
+  hsCiz();
   renderAraclar();
   $("p-il").innerHTML = `<option value="">Seç</option>` + ILLER.map(i => `<option${P.il === i ? " selected" : ""}>${esc(i)}</option>`).join("");
   const n = profileEmpty() ? 0 : C.filter(mine).length;
@@ -4395,6 +4410,12 @@ function bindEvents() {
     else if (d.go) show(d.go);
   });
   $("ps-q").oninput = psCiz;
+  $("hs-izin").onchange = e => { const v = e.target.checked;
+    hsIstek("/izin", { izin: v }).then(j => { HS.izin = j.izin; pmsg(v ? "Kampanya e-postalarına izin verdin; istediğin zaman kaldırabilirsin." : "Kampanya e-postası iznin kaldırıldı."); })
+      .catch(() => { e.target.checked = !v; pmsg("Kaydedilemedi. Biraz sonra yeniden dene.", true); }); };
+  $("hs-cikis").onclick = () => { hsIstek("/cikis", {}).catch(() => {}); hsBitir(); try { google.accounts.id.disableAutoSelect(); } catch {} pmsg("Çıkış yapıldı. Seçimlerin bu cihazda kalır."); };
+  $("hs-sil").onclick = () => { if (!confirm("Hesabın ve hesapta saklanan seçimlerin kalıcı olarak silinsin mi? Bu cihazdaki seçimler kalır.")) return;
+    hsIstek("/sil", {}).then(() => { hsBitir(); pmsg("Hesabın ve hesaptaki bilgilerin silindi."); }).catch(() => pmsg("Silinemedi. Biraz sonra yeniden dene.", true)); };
   $("p-il").onchange = e => { P.il = one(e.target.value, ILLER); profileChanged(); };
   $("p-bil-b").onclick = pushToggle;
   document.addEventListener("change", e => { if (e.target.id === "m-tum") { M.f.tum = e.target.checked; M.shown = PAGE; renderMap(); } });
@@ -4537,6 +4558,68 @@ const pushOn = () => lsGet("wk.bildirim") === "1";
 const pushBody = sub => JSON.stringify({ abonelik: sub.toJSON(), profil: { banka: P.banka, ag: agler(), uyg: P.uyg, arac: P.arac, il: P.il } });
 const pushPost = (yol, body) => fetch("/api/bildirim/" + yol, { method: "POST", headers: { "content-type": "application/json" }, body });
 async function pushSub() { try { return await (await navigator.serviceWorker.ready).pushManager.getSubscription(); } catch { return null; } }
+/* ---------- Hesap: Google ile giriş, profil seçimlerinin cihazlar arası eşitlenmesi (worker → /api/hesap) ----------
+   Giriş yapılınca hesapta profil varsa o bu cihaza alınır, yoksa bu cihazdaki seçimler hesaba yazılır. Sonraki her değişiklik ~1,5 sn
+   sonra gönderilir; açılışta hesaptaki profil bu cihazdakinden yeniyse alınır, eskiyse bu cihazdaki gönderilir (son değiştiren kazanır).
+   Şifre tutulmaz; bu cihazda yalnızca oturum anahtarı saklanır. Google giriş betiği yalnızca Profilim açılınca yüklenir. */
+const HS = { id: "", jeton: lsGet("wk.oturum") || "", eposta: "", izin: false, t: +(lsGet("wk.ptar") || 0), zam: null, gis: null, durum: "" };
+const profilVeri = () => ({ v: 1, banka: P.banka, ag: P.ag, uyg: P.uyg, arac: P.arac, il: P.il, araclar: P.araclar, agx: P.agx });
+async function hsIstek(yol, govde) {
+  const r = await fetch("/api/hesap" + yol, { method: govde ? "POST" : "GET", body: govde ? JSON.stringify(govde) : undefined,
+    headers: { "content-type": "application/json", ...(HS.jeton ? { authorization: "Bearer " + HS.jeton } : {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && yol !== "/giris") hsBitir();
+  if (!r.ok || !j.ok) throw new Error(j.hata || String(r.status));
+  return j;
+}
+function hsBitir() { HS.jeton = ""; HS.eposta = ""; HS.izin = false; HS.durum = ""; lsSet("wk.oturum", ""); hsCiz(); }
+function hsDurum(t) { HS.durum = t; const el = $("hs-dur"); if (el) el.textContent = t; }
+// Hesaptaki profil bu cihazdakinden yeniyse alınır
+function hsUygula(j) {
+  HS.eposta = j.eposta || ""; HS.izin = !!j.izin;
+  if (!j.profil || !(j.guncel > HS.t)) return false;
+  P = normProfile(j.profil); HS.t = j.guncel; lsSet("wk.ptar", String(HS.t)); profileChanged(true);
+  return true;
+}
+function hsGonder() {
+  clearTimeout(HS.zam);
+  if (!HS.jeton) return;
+  HS.zam = setTimeout(() => hsIstek("/profil", { profil: profilVeri(), guncel: HS.t })
+    .then(() => hsDurum("Seçimlerin hesabına kaydedildi."))
+    .catch(() => { if (HS.jeton) hsDurum("Kaydedilemedi; bağlantı gelince yeniden denenecek."); }), 1500);
+}
+async function hsGiris(kimlik) {
+  hsDurum("Giriş yapılıyor…");
+  try {
+    const j = await hsIstek("/giris", { kimlik });
+    HS.jeton = j.jeton; lsSet("wk.oturum", j.jeton);
+    if (j.profil && j.guncel) { HS.t = 0; hsUygula(j); hsDurum("Seçimlerin hesabından yüklendi."); pmsg("Hesabındaki seçimler bu cihaza yüklendi."); }
+    else { HS.eposta = j.eposta || ""; HS.izin = !!j.izin; if (!HS.t) { HS.t = Date.now(); lsSet("wk.ptar", String(HS.t)); } hsGonder(); pmsg("Giriş yapıldı; seçimlerin hesabına kaydediliyor."); }
+  } catch { pmsg("Giriş yapılamadı. Biraz sonra yeniden dene.", true); }
+  hsCiz();
+}
+function hsButon() {
+  const el = $("hs-g");
+  if (HS.gis === "ok") { if (!el.childElementCount) google.accounts.id.renderButton(el, { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: "tr", width: Math.min(360, el.clientWidth || 300) }); return; }
+  if (HS.gis) return;
+  HS.gis = "yükleniyor";
+  const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+  sc.onload = () => { HS.gis = "ok"; google.accounts.id.initialize({ client_id: HS.id, callback: r => hsGiris(r.credential), auto_select: false, ux_mode: "popup" }); hsButon(); };
+  sc.onerror = () => { HS.gis = null; el.textContent = "Google girişi yüklenemedi; bağlantını kontrol edip sayfayı yenile."; };
+  document.head.appendChild(sc);
+}
+function hsCiz() {
+  const el = $("p-hesap"); if (!el) return;
+  el.hidden = !HS.id && !HS.jeton;   // istemci kimliği tanımlanmadıysa giriş kapalı
+  $("hs-dis").hidden = !!HS.jeton; $("hs-ic").hidden = !HS.jeton;
+  if (HS.jeton) { $("hs-ep").textContent = HS.eposta || "Google hesabın"; $("hs-izin").checked = HS.izin; $("hs-dur").textContent = HS.durum || "Seçimlerin bu hesapla bütün cihazlarında aynı."; }
+  else if (HS.id && S.view === "profil") hsButon();
+}
+async function hsBasla() {
+  try { const r = await fetch("/api/hesap/ayar"); const j = await r.json(); HS.id = j.google || ""; } catch {}
+  if (HS.jeton) hsIstek("").then(j => { if (!hsUygula(j) && HS.t > (j.guncel || 0)) hsGonder(); hsCiz(); }).catch(() => {});
+  hsCiz();
+}
 async function pushSync() { // profil değişince sunucudaki kayıt da güncellenir
   if (!PUSH_OK || !pushOn() || location.protocol !== "https:") return;
   const s = await pushSub(); if (s) pushPost("abone", pushBody(s)).catch(() => {});
@@ -4604,7 +4687,7 @@ async function init() {
   if (!lsSet("wattkac.test", "1")) pmsg("Tarayıcın depolamaya izin vermiyor; seçimlerin yalnızca bu oturumda geçerli olur.", true);
   updateUnseen();
   show(S.view);
-  initPwa(); updatePushUi();
+  initPwa(); updatePushUi(); hsBasla();
   $("gbk-x").onclick = () => { $("gbk").hidden = true; };
   gbKontrol();
   setTimeout(maybeOb, 1200);
