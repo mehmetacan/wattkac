@@ -1307,6 +1307,11 @@ const uygSecenek = () => [...UYGS, ...((UYGV && UYGV.uygulamalar) || []).filter(
   .sort((a, b) => tr(a.name, b.name));
 // Profilde seçilebilen ağlar: kampanya verisindeki ağlar + kendi uygulamasıyla başka ağlarda da şarj başlatılabilen ağlar (Beefull …)
 const agSecenek = () => [...new Set([...NETS, ...((UYGV && UYGV.uygulamalar) || []).filter(a => a.tur === "ag" && a.ag).map(a => a.ag)])];
+// Kendi uygulamasıyla başka ağlarda da şarj başlatılabilen ağlar (Trugo, ZES …): Profilim'de "Kullandığım uygulamalar" altında gösterilir,
+// seçimi ağ olarak (P.ag) saklanır; uygulaması otomatik sayılır (benimUyg)
+const agUyg = () => [...new Set(((UYGV && UYGV.uygulamalar) || []).filter(a => a.tur === "ag" && a.ag && (a.aglar || []).length > 1 && !appNet(a.ag)).map(a => a.ag))];
+// "Kullandığım uygulamalar" seçenekleri → [[değer, ad, profil anahtarı]]
+const uygChip = () => [...uygSecenek().map(u => [u.id, u.name, "uyg"]), ...agUyg().map(n => [n, n, "ag"])].sort((a, b) => tr(a[1], b[1]));
 function normProfile(j) {
   const ag = sanitize(j.ag, agSecenek()), uyg = sanitize(j.uyg, uygSecenek().map(u => u.id));
   ag.filter(appNet).forEach(n => uyg.includes(appNet(n).id) || uyg.push(appNet(n).id));
@@ -2011,8 +2016,8 @@ function renderProfile() {
     $(el).innerHTML = items.map(([v, label]) => `<button class="chip ${key === "ag" ? "ag" : ""}" aria-pressed="${P[key].includes(v)}" data-pk="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
   };
   group("p-banka", "banka", BANKS.map(b => [b.id, b.name]));
-  group("p-uyg", "uyg", uygSecenek().map(u => [u.id, u.name]));
-  group("p-ag", "ag", agSecenek().filter(n => !appNet(n)).sort(tr).map(n => [n, n]));
+  $("p-uyg").innerHTML = uygChip().map(([v, label, k]) => `<button class="chip" aria-pressed="${P[k].includes(v)}" data-pk="${k}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
+  group("p-ag", "ag", agSecenek().filter(n => !appNet(n) && !agUyg().includes(n)).sort(tr).map(n => [n, n]));
   const dol = dolasimAglar();
   $("p-dol").hidden = !dol.length;
   $("p-dol").innerHTML = dol.length ? "Rota planlamada uygulamalarınla şarj edebildiğin ağlar da sayılır: " + dol.map(([a, l]) => `<b>${esc(a)}</b> → ${esc(l.join(", "))}`).join(" · ") : "";
@@ -2162,8 +2167,8 @@ function renderOb() {
   $("ob-t").textContent = t; $("ob-s").textContent = alt;
   $("ob-c").innerHTML = k === "arac" ? ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("")
     // "ag" adımında önce birçok ağda geçen uygulamalar (P.uyg), sonra ağların kendi uygulamaları (P.ag)
-    : (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...uygSecenek().map(u => [u.id, u.name, "uyg"]), ...agSecenek().filter(n => !appNet(n)).sort(tr).map(n => [n, n, "ag"])])
-      .map(([v, l, pk]) => `<button class="chip ${pk === "ag" ? "ag" : ""}" aria-pressed="${P[pk].includes(v)}" data-pk="${pk}" data-v="${esc(v)}">${pk === "uyg" ? IC.uygulama : ""}${esc(l)}</button>`).join("");
+    : (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...uygChip(), ...agSecenek().filter(n => !appNet(n) && !agUyg().includes(n)).sort(tr).map(n => [n, n, "ag"])])
+      .map(([v, l, pk]) => `<button class="chip ${pk === "ag" && !agUyg().includes(v) ? "ag" : ""}" aria-pressed="${P[pk].includes(v)}" data-pk="${pk}" data-v="${esc(v)}">${pk === "uyg" || agUyg().includes(v) ? IC.uygulama : ""}${esc(l)}</button>`).join("");
   $("ob-d").innerHTML = OB.adim.map((_, i) => `<i class="${i === OB.i ? "on" : ""}"></i>`).join("");
   $("ob-next").textContent = son ? "Bitir" : "İleri";
 }
