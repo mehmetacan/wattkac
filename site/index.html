@@ -213,7 +213,42 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rowsec{display:flex;align-items:center;gap:12px}.rowsec p{flex:1}
 .plinks{justify-content:space-between;margin:4px 2px 28px}
 .linkbtn.danger{color:var(--r)}
-#p-il{width:100%}
+/* Profilim: satırlar + tikli alt liste */
+.sec.pl{padding:0;overflow:hidden}
+.pr{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.pr:first-child{border-top:0}.pr:active{background:var(--card2)}
+.pr:has(.pt:focus-visible){outline:2px solid var(--pri);outline-offset:-2px}
+.pi{width:36px;height:36px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;flex:none}.pi svg{width:20px;height:20px}
+.ptx{flex:1;min-width:0}.ptl{display:flex;align-items:center;gap:2px}
+.pt{background:none;border:0;padding:0;font:700 15px var(--font);color:var(--txt);text-align:left}
+.pt::after{content:"";position:absolute;inset:0}.pt:focus-visible{outline:none}
+.pr .rp-ib,.ph .rp-ib{position:relative;z-index:1}
+.pv{display:block;color:var(--mut);font:500 13px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}.pv.bos{color:var(--ico)}
+.pn{font:700 12px var(--font);background:var(--pri);color:var(--on-pri);border-radius:999px;padding:2px 8px;flex:none}
+.pk{width:18px;height:18px;color:var(--ico);flex:none}
+.ph{display:flex;align-items:center;gap:10px;margin:0 0 10px}.sec .ph h2{margin:0;font:700 15px var(--font);color:var(--txt);letter-spacing:0}
+.ph.pil{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}.ph.pil select{margin-left:auto}
+#p-il{width:auto;max-width:50%}
+.fs-h .ps-ok{width:auto;height:auto;padding:7px 16px;border-radius:999px;background:var(--ctl);color:var(--pri);font:700 14px var(--font)}
+.ps-ust{padding:0 18px 10px;border-bottom:1px solid var(--line)}
+.ps-ara{display:flex;align-items:center;gap:8px;background:var(--ctl);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.ps-ara svg{width:18px;height:18px;color:var(--ico);flex:none}
+.ps-ara input{border:0;outline:0;background:none;font:500 16px var(--font);color:var(--txt);padding:10px 0;flex:1;min-width:0}
+.ps-seg{display:flex;gap:6px;margin-top:10px}.ps-seg:empty{display:none}
+.ps-seg button{border:1px solid var(--line);background:var(--ctl);border-radius:999px;padding:6px 12px;font:600 13px var(--font);color:var(--mut)}
+.ps-seg button[aria-pressed=true]{background:var(--txt);color:var(--card);border-color:var(--txt)}
+#ps-b{padding:0 0 12px}
+.psg{font:800 12px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:14px 18px 4px;margin:0}
+.psh{position:sticky;top:0;background:var(--card);font:800 13px var(--font);color:var(--pri);padding:8px 18px 2px;margin:0;z-index:1}
+.psi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 18px;min-height:50px;background:none;border:0;text-align:left;color:var(--txt);font:inherit}
+.psi:active{background:var(--card2)}
+.psc{width:22px;height:22px;border-radius:6px;border:2px solid var(--line2);flex:none;display:grid;place-items:center;background:var(--card)}
+.psi[aria-checked=true] .psc{background:var(--pri);border-color:var(--pri)}
+.psi.oto .psc{background:var(--g-fill);border-color:var(--g-fill)}
+.psc svg{width:14px;height:14px;color:var(--on-pri);visibility:hidden}.psi[aria-checked=true] .psc svg{visibility:visible}.psi.oto .psc svg{color:var(--on-g)}
+.psn{flex:1;min-width:0}.psn b{display:block;font:600 15px var(--font)}.psn small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:1px}
+.pso{font:700 11px var(--font);background:var(--gbg);color:var(--g);border-radius:6px;padding:2px 7px;flex:none}
+.psnot{margin:10px 18px 0;font-size:12.5px;color:var(--mut);background:var(--gbg);border-radius:10px;padding:8px 10px}
 #p-bil.on{border-color:var(--gline);background:var(--gbg)}
 .field{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:12px;padding:12px;font:500 13px var(--font)}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -856,6 +891,10 @@ a{color:var(--pri)}
   <symbol id="c-kilit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="c-mesaj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></symbol>
   <symbol id="c-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="c-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="c-tik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="c-fis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="c-araba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16v-5l2-5h10l2 5v5M3 16h18v3H3z"/></symbol>
   <symbol id="c-bilgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></symbol>
   <symbol id="c-geri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
   <symbol id="s-ara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
@@ -1028,23 +1067,15 @@ a{color:var(--pri)}
   <!-- PROFİL -->
   <section id="v-profil" class="view wrap" aria-label="Profilim" hidden>
     <div class="hero"><h1>Profilim</h1><p class="lead">Kartını ve şarj uygulamanı seç; sana uyan kampanyalar öne çıksın.</p></div>
+    <div class="sec pl">
+      <div class="pr"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kart"/></svg></span><div class="ptx"><div class="ptl"><button class="pt" data-ps="banka" aria-describedby="pv-banka">Kartlarım</button></div><span class="pv" id="pv-banka"></span></div><svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><use href="#c-ok"/></svg></div>
+      <div class="pr" id="p-uyg-h"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-uyg"/></svg></span><div class="ptx"><div class="ptl"><button class="pt" data-ps="uyg" aria-describedby="pv-uyg">Şarj uygulamalarım</button><button class="rp-ib" data-tip="Telefonunda yüklü şarj ve ödeme uygulamaları. Bir uygulamayı seçince o uygulamayla şarj başlatabildiğin ağlar da kendiliğinden seçilir (ör. Trugo → Eşarj, Oncharge, Shell Recharge)." aria-expanded="false" aria-controls="tip" aria-label="Şarj uygulamalarım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><span class="pv" id="pv-uyg"></span></div><svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><use href="#c-ok"/></svg></div>
+      <div class="pr"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-fis"/></svg></span><div class="ptx"><div class="ptl"><button class="pt" data-ps="ag" aria-describedby="pv-ag">Şarj ağlarım</button><button class="rp-ib" data-tip="Kullandığın şarj ağları. Yeşil tikliler seçtiğin uygulamalardan gelir; rota planlamada o ağlarda da şarj edebileceğin hesaba katılır." aria-expanded="false" aria-controls="tip" aria-label="Şarj ağlarım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><span class="pv" id="pv-ag"></span></div><span class="pn" id="pn-ag" hidden></span><svg class="pk" viewBox="0 0 24 24" aria-hidden="true"><use href="#c-ok"/></svg></div>
+    </div>
     <div class="sec">
-      <h2>Kartlarım</h2>
-      <div class="chips" id="p-banka"></div>
-      <h2 id="p-uyg-h">Kullandığım uygulamalar</h2>
-      <p class="note" style="margin:-4px 0 8px">Birçok ağda geçerli şarj / ödeme uygulamaları</p>
-      <div class="chips" id="p-uyg"></div>
-      <h2>Şarj ağlarım</h2>
-      <div class="chips" id="p-ag"></div>
-      <p class="note" id="p-dol" style="margin:8px 0 0" hidden></p>
-      <h2>Araçlarım</h2>
-      <p class="note" style="margin:-4px 0 8px">Rota planlamada batarya ve tüketim için kullanılır. Varsayılan aracın markası kampanya eşleşmesinde de sayılır.</p>
+      <div class="ph"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-araba"/></svg></span><h2>Araçlarım</h2><button class="rp-ib" data-tip="Rota planlamada batarya ve tüketim için kullanılır. Varsayılan aracın markası kampanya eşleşmesinde de sayılır." aria-expanded="false" aria-controls="tip" aria-label="Araçlarım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       <div id="p-araclar"></div>
-      <h2>Araç markam</h2>
-      <p class="note" style="margin:-4px 0 8px">Modelini eklemeden yalnızca marka da seçebilirsin (markaya özel kampanyalar için).</p>
-      <div class="chips" id="p-arac"></div>
-      <h2>Bölgem</h2>
-      <select id="p-il" aria-label="Yaşadığın il"></select>
+      <div class="ph pil"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg></span><h2><label for="p-il">Bölgem</label></h2><button class="rp-ib" data-tip="Yalnızca belli illerde geçerli kampanyalar için." aria-expanded="false" aria-controls="tip" aria-label="Bölgem hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button><select id="p-il"></select></div>
       <div class="sumbox"><b id="p-n">0</b><span id="p-sum"></span><button class="btn primary" id="p-go">Göster</button></div>
     </div>
     <div class="sec rowsec" id="p-bil">
@@ -1089,6 +1120,12 @@ a{color:var(--pri)}
 </div>
 
 <!-- Yardım: bulunulan ekrandaki simgelerin anlamı (üstteki ? düğmesiyle açılır; kendiliğinden açılmaz) -->
+<!-- Profilim: kart / uygulama / ağ seçimi (tikli liste, arama) -->
+<div class="fsheet" id="ps" role="dialog" aria-modal="true" aria-labelledby="ps-t" hidden>
+  <div class="fs-h"><span id="ps-t"></span><button class="ps-ok" id="ps-x">Tamam</button></div>
+  <div class="ps-ust"><label class="ps-ara"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ara"/></svg><input id="ps-q" type="search" autocomplete="off" aria-label="Ara"></label><div class="ps-seg" id="ps-seg"></div></div>
+  <div class="fs-b" id="ps-b"></div>
+</div>
 <div class="fsheet" id="as" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden>
   <div class="fs-h"><span id="as-t">Araç ekle</span><button id="as-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
   <div class="fs-b" id="as-b">
@@ -1235,7 +1272,7 @@ const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 let D = null, C = [], NETS = [], BANKS = [], UYGS = [], NETC = {}, NET_RES = [], TAR = { aglar: {} };
 // uyg: profilde seçilen uygulama kampanyası sahipleri (kampanyalar.json → uygulamalar[].id: Rotawatt, Shell Recharge…)
-let P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [] };
+let P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [], agx: [] };   // agx: uygulamadan gelip kullanıcının çıkardığı ağlar
 // Haftanın belli günlerinde geçerli kampanya ("gunler": ["sali"]): Türkiye saatine göre bugün listede değilse haritada uygulanmaz,
 // Kampanyalar sekmesinde "Her salı" etiketiyle görünür. Değerler aksansız küçük harf gün adlarıdır.
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"];
@@ -1295,7 +1332,7 @@ function buildIndexes() {
 function loadProfile() {
   try {
     const j = JSON.parse(lsGet(PKEY) || "null");
-    if (j && j.v === 1) P = normProfile({ banka: j.banka, ag: j.ag, uyg: j.uyg, arac: j.arac, il: j.il, araclar: j.araclar });
+    if (j && j.v === 1) P = normProfile({ banka: j.banka, ag: j.ag, uyg: j.uyg, arac: j.arac, il: j.il, araclar: j.araclar, agx: j.agx });
   } catch {}
 }
 const sanitize = (arr, allowed) => [...new Set((Array.isArray(arr) ? arr : []).filter(x => typeof x === "string" && allowed.includes(x)))];
@@ -1312,10 +1349,13 @@ const agSecenek = () => [...new Set([...NETS, ...((UYGV && UYGV.uygulamalar) || 
 const agUyg = () => [...new Set(((UYGV && UYGV.uygulamalar) || []).filter(a => a.tur === "ag" && a.ag && (a.aglar || []).length > 1 && !appNet(a.ag)).map(a => a.ag))];
 // "Kullandığım uygulamalar" seçenekleri → [[değer, ad, profil anahtarı]]
 const uygChip = () => [...uygSecenek().map(u => [u.id, u.name, "uyg"]), ...agUyg().map(n => [n, n, "ag"])].sort((a, b) => tr(a[1], b[1]));
+// Profilde seçilebilen bütün ağlar: tarifeler.json + kampanya verisi + uygulaması olan ağlar
+const agTum = () => [...new Set([...Object.keys((TAR && TAR.aglar) || {}), ...agSecenek()])].sort(tr);
 function normProfile(j) {
-  const ag = sanitize(j.ag, agSecenek()), uyg = sanitize(j.uyg, uygSecenek().map(u => u.id));
+  const tum = agTum(), ag = sanitize(j.ag, tum), uyg = sanitize(j.uyg, uygSecenek().map(u => u.id));
   ag.filter(appNet).forEach(n => uyg.includes(appNet(n).id) || uyg.push(appNet(n).id));
-  return { banka: sanitize(j.banka, BANKS.map(b => b.id)), ag: ag.filter(n => !appNet(n)), uyg, arac: one(j.arac, ARACLAR), il: one(j.il, ILLER), araclar: aracNorm(j.araclar) };
+  return { banka: sanitize(j.banka, BANKS.map(b => b.id)), ag: ag.filter(n => !appNet(n)), uyg, arac: one(j.arac, ARACLAR), il: one(j.il, ILLER), araclar: aracNorm(j.araclar),
+    agx: sanitize(j.agx, tum).filter(n => !ag.includes(n)) };
 }
 // Araçlarım: seçilen aracın rota için gereken değerleri profilde kopya olarak saklanır (araclar.json değişse de araç kaybolmaz).
 // İlk sıradaki araç varsayılandır. (tk: eski sürümde araca kaydedilen kendi tüketimi; artık rota planlamada sorulur, ilk açılışta oraya taşınır.)
@@ -1336,7 +1376,7 @@ function aracNorm(arr) {
 const MARKA_ES = { "MG Motor": "MG", "Škoda": "Skoda" };
 const aracMarka = m => { const x = MARKA_ES[m] || m; return ARACLAR.includes(x) ? x : "Diğer"; };
 const aracAd = a => a.ad || `${a.marka} ${a.model}`;
-function saveProfile() { lsSet(PKEY, JSON.stringify({ v: 1, banka: P.banka, ag: P.ag, uyg: P.uyg, arac: P.arac, il: P.il, araclar: P.araclar })); }
+function saveProfile() { lsSet(PKEY, JSON.stringify({ v: 1, banka: P.banka, ag: P.ag, uyg: P.uyg, arac: P.arac, il: P.il, araclar: P.araclar, agx: P.agx.length ? P.agx : undefined })); }
 const profileEmpty = () => !P.banka.length && !P.ag.length && !P.uyg.length;
 const useMine = () => S.bana ?? !profileEmpty();
 // Uygulama kampanyası profile uyuyor mu? Uygulama seçiliyse ya da geçerli olduğu ağlardan biri seçiliyse; uygulama / ağ hiç seçilmemişse
@@ -1368,7 +1408,7 @@ function stationMine(net) {
     || (c.tip === "uygulama" && (P.uyg.includes(c.kid) || (c.kart && P.banka.includes(c.kart)))));
 }
 function encodeProfile() {
-  const bytes = new TextEncoder().encode(JSON.stringify({ b: P.banka, a: P.ag, u: P.uyg, r: P.arac, i: P.il, c: P.araclar.length ? P.araclar : undefined }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ b: P.banka, a: P.ag, u: P.uyg, r: P.arac, i: P.il, c: P.araclar.length ? P.araclar : undefined, x: P.agx.length ? P.agx : undefined }));
   let bin = ""; bytes.forEach(x => bin += String.fromCharCode(x));
   return "WK1." + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -1379,7 +1419,7 @@ function decodeProfile(code) {
     const b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
     const bin = atob(b64 + "=".repeat((4 - b64.length % 4) % 4));
     const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
-    return normProfile({ banka: j.b, ag: j.a, uyg: j.u, arac: j.r, il: j.i, araclar: j.c });
+    return normProfile({ banka: j.b, ag: j.a, uyg: j.u, arac: j.r, il: j.i, araclar: j.c, agx: j.x });
   } catch { return null; }
 }
 /* ---------- Rota planla ----------
@@ -1663,13 +1703,15 @@ function rpTkOku() {
 // Adaylar: yoldan sapması sınır içinde olan, çalışan DC istasyonları; aynı ağın aynı yerdeki (≈150 m) cihazlarından en güçlüsü.
 // Sapma (gidiş-dönüş, km) yola düz uzaklığın ~2,4 katı sayılır.
 function rpAdaylar() {
-  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? benimUyg() : null, byk = new Map(), sapM = RP.sap * 1000;
+  const y = RP.yol, ag = $("rp-ag").checked ? agler() : null, uy = $("rp-ag").checked ? benimUyg() : null,
+    agHaf = new Map(), agVar = b => agHaf.has(b) ? agHaf.get(b) : (agHaf.set(b, ag.some(n => agEsit(n, b))), agHaf.get(b)),
+    agCik = b => P.agx.length > 0 && P.agx.some(n => agEsit(n, b)) && !agVar(b), byk = new Map(), sapM = RP.sap * 1000;
   for (const s of M.all) {
     const r = y.m.get(s.id); if (!r || r[1] > sapM / 2 + 300 || !s.hasDc || s.pasif || !s.known) continue;
     const g = RP.sapC.get(s.id);   // gerçek sapma [m, sn] | false (alınamadı) | undefined (henüz yok)
     if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue;
     if ((s.kw || 50) < RP.guc) continue;
-    if (ag && !(ag.includes(s.brand) || (uy.size && [...uygIdleri(s)].some(id => uy.has(id))))) continue;
+    if (ag && (agCik(s.brand) || !(agVar(s.brand) || (uy.size && [...uygIdleri(s)].some(id => uy.has(id)))))) continue;
     const k = s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k);
     if (!o || (s.kw || 0) > (o.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] });
   }
@@ -1885,7 +1927,7 @@ function rpTik(b, d) {
   if (d.rpa !== undefined) { rpTkOku(); RP.ai = +d.rpa; rpAracCiz(); if (RP.yol) rpCoz(); return true; }
   if (d.rpg !== undefined) { RP.guc = +d.rpg; yeniden(); return true; }
   if (d.rpsap !== undefined) { RP.sap = +d.rpsap; yeniden(); return true; }
-  if (d.rpprof !== undefined) { show("profil"); const h = $("p-uyg-h"); if (h) setTimeout(() => h.scrollIntoView({ block: "start" }), 50); return true; }
+  if (d.rpprof !== undefined) { show("profil"); psAc("uyg"); return true; }
   if (d.rphz !== undefined) { RP.hz = +d.rphz; rpCipCiz(); rpAyarYaz(); if (RP.yol) rpCoz(); return true; }
   if (d.rps !== undefined) { rpSec(+d.rps); return true; }
   if (d.rpx) { const k = d.rpx; if (k[0] === "d") RP.d.splice(+k.slice(1), 1); else RP[k] = null; rpDurCiz(); if (k[0] !== "d") $("rp-" + k).focus(); return true; }
@@ -2011,19 +2053,91 @@ function profileChanged() {
   if (M.map) renderMap();
 }
 function updateDot() {}
+/* Profilim alt listesi (kart / uygulama / ağ). Uygulamadan gelen ağlar yeşil tikle "Otomatik" görünür; çıkarılırsa P.agx'e yazılır
+   (yalnızca o ağ çıkar, uygulama seçili kalır). Ağın kendi uygulaması seçiliyse (Trugo) o ağdaki tik uygulamayı da kaldırır. */
+const PS = { k: null, f: "hepsi", ilk: new Set() };
+// Uygulamalardan gelen ağlar: ağ adı (agTum yazımı) → [uygulama etiketi; "" = ağın kendi uygulaması]
+function otoAglar() {
+  const tum = agTum(), m = new Map();
+  for (const id of benimUyg()) {
+    const a = uygBul(id); if (!a) continue;
+    for (const g of a.aglar || []) {
+      const n = tum.find(x => agEsit(x, g.ag)) || g.ag, kendi = !!a.ag && agEsit(a.ag, g.ag);
+      if (!kendi && P.agx.some(x => agEsit(x, n))) continue;
+      (m.get(n) || m.set(n, []).get(n)).push(kendi ? "" : a.ad + (g.akim ? " · yalnızca " + g.akim.toUpperCase() : ""));
+    }
+  }
+  return m;
+}
+const psAgSecili = () => [...new Set([...otoAglar().keys(), ...P.ag])].sort(tr);
+const psTik = `<span class="psc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-tik"/></svg></span>`;
+const psSat = (k, v, ad, alt, sec, cls = "", ek = "") => `<button class="psi${cls}" role="checkbox" aria-checked="${sec}" data-psk="${k}" data-psv="${esc(v)}">${psTik}<span class="psn"><b>${esc(ad)}</b>${alt ? `<small>${esc(alt)}</small>` : ""}</span>${ek}</button>`;
+// uygulamanın alt satırı: çalıştığı diğer ağlar
+function psUygAlt(v, k) {
+  const a = k === "ag" ? ((UYGV && UYGV.uygulamalar) || []).find(x => x.ag && agEsit(x.ag, v)) : uygBul(v);
+  if (!a) { const d = (D.uygulamalar || []).find(x => x.id === v); return d ? d.sub || "" : ""; }
+  const l = (a.aglar || []).filter(x => !(a.ag && agEsit(a.ag, x.ag))).map(x => x.ag + (x.akim ? ` (${x.akim.toUpperCase()})` : ""));
+  return !l.length ? "" : l.length > 6 ? `${l.length} ağda şarj başlatılır` : (a.ag ? a.ag + " + " : "") + l.join(", ");
+}
+function psCiz() {
+  const k = PS.k, q = fold($("ps-q").value.trim()), uy = s => !q || fold(s).includes(q);
+  let h = "";
+  if (k === "banka") h = BANKS.filter(b => uy(b.name)).map(b => psSat("banka", b.id, b.name, "", P.banka.includes(b.id))).join("");
+  else if (k === "uyg") {
+    const L = uygChip().map(([v, ad, pk]) => ({ v, ad, pk, alt: psUygAlt(v, pk) })).filter(x => uy(x.ad) || uy(x.alt));
+    const sat = x => psSat(x.pk === "ag" ? "uag" : "uyg", x.v, x.ad, x.alt, P[x.pk].includes(x.v));
+    const cok = L.filter(x => /[,+]|ağda/.test(x.alt)), dig = L.filter(x => !cok.includes(x));
+    h = (cok.length ? `<p class="psg">Birden çok ağda çalışanlar</p>` + cok.map(sat).join("") : "") + (dig.length ? `<p class="psg">Diğer</p>` + dig.map(sat).join("") : "");
+  } else {
+    const oto = otoAglar(), sec = n => oto.has(n) || P.ag.includes(n);
+    const sat = n => { const o = oto.get(n), l = o ? o.filter(Boolean) : [];
+      return psSat("ag", n, n, o ? (l.length ? l.join(", ") + " uygulamasıyla" : "Uygulaması seçili") : "", sec(n), o ? " oto" : "", o ? `<span class="pso">Otomatik</span>` : ""); };
+    let L = agTum().filter(uy); if (PS.f === "secili") L = L.filter(sec);
+    if (oto.size) h += `<p class="psnot">Yeşil tikliler seçtiğin uygulamalardan geliyor. Kaldırırsan yalnızca o ağ çıkar, uygulama seçili kalır.</p>`;
+    if (q || PS.f === "secili") h += L.map(sat).join("");
+    else {
+      const ust = L.filter(n => PS.ilk.has(n)); let harf = "";
+      if (ust.length) h += `<p class="psg">Seçili (${ust.length})</p>` + ust.map(sat).join("") + `<p class="psg">Tüm ağlar</p>`;
+      for (const n of L.filter(n => !PS.ilk.has(n))) { const c = n[0].toLocaleUpperCase("tr"); if (c !== harf) { harf = c; h += `<p class="psh">${esc(c)}</p>`; } h += sat(n); }
+    }
+  }
+  $("ps-b").innerHTML = h || `<p class="psg">Sonuç yok</p>`;
+}
+function psAc(k) {
+  PS.k = k; PS.f = "hepsi"; PS.ilk = new Set(k === "ag" ? psAgSecili() : []); $("ps-q").value = "";
+  $("ps-t").textContent = { banka: "Kartlarım", uyg: "Şarj uygulamalarım", ag: "Şarj ağlarım" }[k];
+  $("ps-q").placeholder = { banka: "Banka ara", uyg: "Uygulama ya da ağ ara", ag: `${agTum().length} ağ içinde ara` }[k];
+  $("ps-seg").innerHTML = k === "ag" ? `<button data-psf="hepsi" aria-pressed="true">Tümü</button><button data-psf="secili" aria-pressed="false">Yalnızca seçili</button>` : "";
+  closeTip(); $("ps").hidden = false; $("bd").hidden = false; psCiz(); $("ps-b").scrollTop = 0; fsKlavye($("ps"));
+}
+function psSec(k, v) {
+  const tg = (a, x) => a.includes(x) ? a.splice(a.indexOf(x), 1) : a.push(x);
+  if (k === "banka") tg(P.banka, v);
+  else if (k === "uyg") tg(P.uyg, v);
+  else if (k === "uag") tg(P.ag, v);
+  else {
+    const o = otoAglar().get(v);
+    if (o && o.includes("")) {   // ağın kendi uygulaması seçili: tik uygulamayı kaldırır
+      if (P.ag.includes(v)) tg(P.ag, v); else if (appNet(v)) tg(P.uyg, appNet(v).id);
+    } else if (o) { if (P.ag.includes(v)) tg(P.ag, v); P.agx.push(v); }
+    else if (P.agx.includes(v)) tg(P.agx, v);
+    else tg(P.ag, v);
+  }
+  if (k !== "ag") P.agx = P.agx.filter(n => !P.ag.includes(n));
+  profileChanged();
+}
 function renderProfile() {
   const group = (el, key, items) => {
     $(el).innerHTML = items.map(([v, label]) => `<button class="chip ${key === "ag" ? "ag" : ""}" aria-pressed="${P[key].includes(v)}" data-pk="${key}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
   };
-  group("p-banka", "banka", BANKS.map(b => [b.id, b.name]));
-  $("p-uyg").innerHTML = uygChip().map(([v, label, k]) => `<button class="chip" aria-pressed="${P[k].includes(v)}" data-pk="${k}" data-v="${esc(v)}">${esc(label)}</button>`).join("");
-  group("p-ag", "ag", agSecenek().filter(n => !appNet(n) && !agUyg().includes(n)).sort(tr).map(n => [n, n]));
-  const dol = dolasimAglar();
-  $("p-dol").hidden = !dol.length;
-  $("p-dol").innerHTML = dol.length ? "Rota planlamada uygulamalarınla şarj edebildiğin ağlar da sayılır: " + dol.map(([a, l]) => `<b>${esc(a)}</b> → ${esc(l.join(", "))}`).join(" · ") : "";
+  const pv = (id, l) => { $(id).textContent = l.length ? l.join(", ") : "Seçilmedi"; $(id).classList.toggle("bos", !l.length); };
+  pv("pv-banka", BANKS.filter(b => P.banka.includes(b.id)).map(b => b.name));
+  pv("pv-uyg", uygChip().filter(([v, , k]) => P[k].includes(v)).map(x => x[1]));
+  const agl = psAgSecili();
+  pv("pv-ag", agl); $("pn-ag").hidden = !agl.length; $("pn-ag").textContent = agl.length;
+  if (!$("ps").hidden) psCiz();
   renderAraclar();
-  $("p-arac").innerHTML = ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("");
-  $("p-il").innerHTML = `<option value="">İl seç</option>` + ILLER.map(i => `<option${P.il === i ? " selected" : ""}>${esc(i)}</option>`).join("");
+  $("p-il").innerHTML = `<option value="">Seç</option>` + ILLER.map(i => `<option${P.il === i ? " selected" : ""}>${esc(i)}</option>`).join("");
   const n = profileEmpty() ? 0 : C.filter(mine).length;
   $("p-n").textContent = n;
   $("p-sum").textContent = "kampanya sana uyuyor";
@@ -2155,7 +2269,7 @@ const campKey = c => `${c.kid}|${c.big}|${c.bas || ""}`;
 function seenSet() { try { return new Set(JSON.parse(lsGet("wk.gorulen") || "[]")); } catch { return new Set(); } }
 function updateUnseen() { const g = seenSet(), n = C.filter(c => !g.has(campKey(c))).length; $("kamp-n").textContent = n || ""; }
 function markSeen() { lsSet("wk.gorulen", JSON.stringify(C.map(campKey))); updateUnseen(); }
-function closeSheets() { closeTip(); if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("bd").hidden = true; }
+function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("bd").hidden = true; }
 // Hızlı kurulum: ilk girişte bir kez. Seçimler doğrudan profile yazılır (aynı düğmeler: data-pk / data-arac).
 const OB = { i: 0, adim: [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
@@ -3216,7 +3330,7 @@ function dolasimAglar() {
   const ag = agler(), out = [];
   for (const id of benimUyg()) {
     const a = uygBul(id); if (!a) continue;
-    const l = (a.aglar || []).filter(x => !ag.some(n => agEsit(n, x.ag))).map(x => x.ag + (x.akim ? ` (yalnızca ${x.akim.toUpperCase()})` : ""));
+    const l = (a.aglar || []).filter(x => !ag.some(n => agEsit(n, x.ag)) && !P.agx.some(n => agEsit(n, x.ag))).map(x => x.ag + (x.akim ? ` (yalnızca ${x.akim.toUpperCase()})` : ""));
     if (l.length) out.push([a.ad, l]);
   }
   return out;
@@ -4203,7 +4317,7 @@ function bindEvents() {
   document.addEventListener("focusin", e => { if (e.target.id === "mfs-mq") { $("mfs").classList.add("ara"); mbqAlan(); setTimeout(mbqAlan, 350); } });
   document.addEventListener("focusout", e => { if (e.target.id === "mfs-mq") setTimeout(() => { if (!document.activeElement || document.activeElement.id !== "mfs-mq") { $("mfs").classList.remove("ara"); mbqAlan(); } }, 0); });
   $("mfs-b").addEventListener("scroll", () => closeTip(), { passive: true });
-  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); };
+  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); fsKlavye($("ps")); };
   if (window.visualViewport) { visualViewport.addEventListener("resize", kbHepsi); visualViewport.addEventListener("scroll", kbHepsi); }
   mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false;
     for (const [k, v] of YA.c) if (v === false) YA.c.delete(k); clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });   // alınamayan arama yazınca yeniden denenir
@@ -4252,6 +4366,10 @@ function bindEvents() {
     else if (d.arac) { P.arac = P.arac === d.arac ? "" : d.arac; profileChanged(); }
     else if (b.closest("#v-rota") && rpTik(b, d)) {}
     else if (d.aekle || d.adz !== undefined || d.avs !== undefined || d.asil !== undefined) aracIs(d);
+    else if (d.ps) psAc(d.ps);
+    else if (d.psk) psSec(d.psk, d.psv);
+    else if (d.psf) { PS.f = d.psf; document.querySelectorAll("[data-psf]").forEach(x => x.setAttribute("aria-pressed", x === b)); psCiz(); }
+    else if (b.id === "ps-x") closeSheets();
     else if (d.pk) { const a = P[d.pk]; a.includes(d.v) ? a.splice(a.indexOf(d.v), 1) : a.push(d.v); profileChanged(); }
     else if (d.akim !== undefined) { an("filtre", "akım: " + d.akim); M.f.akim.has(d.akim) ? M.f.akim.delete(d.akim) : M.f.akim.add(d.akim); M.shown = PAGE; renderMap(); }
     else if (d.mf === "bana" && profileEmpty() && !P.arac) { closeSheets(); show("profil"); }   // önce kart / uygulama seçilmeli
@@ -4276,6 +4394,7 @@ function bindEvents() {
     else if (d.fbs) { const st = M.byId.get(d.fbs); FB.ctx = st ? [pretty(st.brand) || "", st.name, st.addr].filter(Boolean).join(" · ") : ""; FB.sid = st ? st.id : ""; FB.ll = st ? st.lat.toFixed(5) + "," + st.lon.toFixed(5) : ""; FB.tur = FB.tur || "istasyon"; show("geri"); }
     else if (d.go) show(d.go);
   });
+  $("ps-q").oninput = psCiz;
   $("p-il").onchange = e => { P.il = one(e.target.value, ILLER); profileChanged(); };
   $("p-bil-b").onclick = pushToggle;
   document.addEventListener("change", e => { if (e.target.id === "m-tum") { M.f.tum = e.target.checked; M.shown = PAGE; renderMap(); } });
@@ -4358,7 +4477,7 @@ function bindEvents() {
     if (!r) return pmsg("Bu kod geçerli görünmüyor.", true);
     P = r; $("p-in").value = ""; profileChanged(); pmsg("Seçimlerin yüklendi.");
   };
-  $("p-reset").onclick = () => { if (confirm("Seçtiğin kartlar, uygulamalar ve araçlar silinsin mi?")) { P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [] }; S.bana = null; profileChanged(); pmsg("Seçimlerin silindi."); } };
+  $("p-reset").onclick = () => { if (confirm("Seçtiğin kartlar, uygulamalar ve araçlar silinsin mi?")) { P = { banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [], agx: [] }; S.bana = null; profileChanged(); pmsg("Seçimlerin silindi."); } };
   addEventListener("hashchange", () => {
     readHash(); $("q").value = S.q; $("sort").value = S.sort; renderQuick(); render(); if (S.view !== currentView()) show(S.view);
     // bağlantıdaki kampanya filtresi (geri / ileri, elle yazılan adres); haritaya kampanyasız dönülürse filtre kalkar
