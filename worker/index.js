@@ -724,8 +724,9 @@ function rotaNokta(v) {
   return [Math.round(a * 1000) / 1000, Math.round(o * 1000) / 1000];
 }
 // Douglas–Peucker (yinelemesiz); noktalar [enlem, boylam], uzaklık metre (yerel düzlem yaklaşımı)
-function sadele(p, tolM) {
-  if (p.length < 3) return p;
+function sadele(p, tolM) { const k = sadeleI(p, tolM); return k.map(i => p[i]); }
+function sadeleI(p, tolM) {
+  if (p.length < 3) return p.map((_, i) => i);
   const k = Math.cos((p[0][0] * Math.PI) / 180), M = 111320;
   const xy = p.map(([a, o]) => [o * k * M, a * M]);
   const tut = new Uint8Array(p.length); tut[0] = tut[p.length - 1] = 1;
@@ -742,26 +743,33 @@ function sadele(p, tolM) {
     }
     if (enI > 0 && enU > tolM * tolM) { tut[enI] = 1; yigin.push([i, enI], [enI, j]); }
   }
-  return p.filter((_, n) => tut[n]);
+  const out = []; for (let n = 0; n < p.length; n++) if (tut[n]) out.push(n);
+  return out;
 }
 async function rotaIstek(request, url, ctx, getir = fetch) {
   if (request.method !== "GET") return json({ ok: false }, 405);
   const a = rotaNokta(url.searchParams.get("a")), b = rotaNokta(url.searchParams.get("b"));
   if (!a || !b) return json({ ok: false, hata: "nokta" }, 400);
-  const onb = typeof caches !== "undefined" && caches.default, anahtar = `https://wattkac.com/__rota2/${a.join(",")}/${b.join(",")}`;
+  const onb = typeof caches !== "undefined" && caches.default, anahtar = `https://wattkac.com/__rota3/${a.join(",")}/${b.join(",")}`;
   if (onb) { const v = await onb.match(anahtar); if (v) return v; }
   const ac = new AbortController(), zam = setTimeout(() => ac.abort(), ROTA_SURE_MS);
   let j;
   try {
-    const r = await getir(`${ROTA_URL}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=false&alternatives=3`,
+    const r = await getir(`${ROTA_URL}${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson&steps=false&alternatives=3&annotations=duration`,
       { headers: { "user-agent": "WattKac/1.0 (+https://wattkac.com; yol ustu istasyonlar)", accept: "application/json" }, signal: ac.signal });
     if (!r.ok) return json({ ok: false, hata: "yol hizmeti" }, 502);
     j = await r.json();
   } catch { return json({ ok: false, hata: "yol hizmeti" }, 502); } finally { clearTimeout(zam); }
   // Alternatif güzergâhlar (OSRM en çok 3): ilki en hızlısı. Yanıtın üst alanları ilk güzergâh; "alt" hepsi (site seçtirir).
   const yollar = (j && j.code === "Ok" && Array.isArray(j.routes) ? j.routes : []).filter(rt => rt.geometry && Array.isArray(rt.geometry.coordinates) && rt.geometry.coordinates.length > 1)
-    .slice(0, 3).map(rt => ({ km: Math.round(rt.distance / 100) / 10, dk: Math.round(rt.duration / 60),
-      p: sadele(rt.geometry.coordinates.map(([o, e]) => [e, o]), ROTA_TOL_M).map(([e, o]) => [Math.round(e * 1e5) / 1e5, Math.round(o * 1e5) / 1e5]) }));
+    .slice(0, 3).map(rt => {
+      const tam = rt.geometry.coordinates.map(([o, e]) => [e, o]), k = sadeleI(tam, ROTA_TOL_M);
+      const o = { km: Math.round(rt.distance / 100) / 10, dk: Math.round(rt.duration / 60), p: k.map(i => [Math.round(tam[i][0] * 1e5) / 1e5, Math.round(tam[i][1] * 1e5) / 1e5]) };
+      // t: başlangıçtan o noktaya OSRM sürüş süresi (sn); rota planlamada yolun her parçasındaki ortalama hız (tüketim) için
+      const sure = (rt.legs || []).flatMap(l => (l.annotation && Array.isArray(l.annotation.duration)) ? l.annotation.duration : []);
+      if (sure.length === tam.length - 1) { const kum = [0]; for (const d of sure) kum.push(kum[kum.length - 1] + d); o.t = k.map(i => Math.round(kum[i])); }
+      return o;
+    });
   if (!yollar.length) return json({ ok: false, hata: "yol yok" }, 404);
   const yanit = json({ ok: true, ...yollar[0], alt: yollar }, 200, { "cache-control": `public, max-age=${ROTA_SN}` });
   if (onb && ctx) ctx.waitUntil(onb.put(anahtar, yanit.clone()).catch(() => {}));
