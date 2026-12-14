@@ -1651,6 +1651,11 @@ const rpEgri = soc => soc <= 50 ? 1 : soc <= 80 ? 1 - 0.5 * (soc - 50) / 30 : 0.
 // Tepe güç (kW): üreticinin %X-Y süresiyle ayarlanır; yoksa DC gücünün %90'ı
 function rpTepe(a) {
   const dc = a.dc || 50;
+  if (a.dk && a.dka && !a.dc) {   // DC gücü yayımlanmamış: tepe güç doğrudan üreticinin süresinden
+    const [lo, hi] = a.dka.split("-").map(Number); let t = 0;
+    for (let s = lo; s < hi; s++) t += rpNet(a) / 100 / rpEgri(s + .5);
+    return Math.max(20, t / (a.dk / 60));
+  }
   if (a.dk && a.dka) {
     const [lo, hi] = a.dka.split("-").map(Number); let t = 0;
     for (let s = lo; s < hi; s++) t += rpNet(a) / 100 / (dc * rpEgri(s + .5));
