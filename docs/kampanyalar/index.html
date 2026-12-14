@@ -1444,7 +1444,7 @@ function decodeProfile(code) {
      bunun 1/0,92'si sayılır (bağımsız 90 km/s menzil testlerinde araçlar WLTP menzilinin ~%90–95'ini yapıyor; ör. evkx.net Togg T10X
      Uzun Menzil: 90 km/s 18,9, 120 km/s 25,2 kWh/100 km).
    · Hız: OSRM'nin o parçadaki ortalama hızı; otoyol hızında (≥ 90 km/s) kullanıcının seçtiği hız. Hız çarpanı RP_HIZ (90 km/s = 1;
-     120 km/s'de 1,36 (testlerde 120 km/s menzili 90 km/s'nin ~%72'si); 50–70 km/s ~0,93: virajlı ve yokuşlu yolda hızlanma-frenleme
+     120 km/s'de 1,42 (testlerde 120 km/s menzili 90 km/s'nin ~%70–72'si; kullanıcı kışın Togg ile otoyolda ~32 kWh/100 km ölçtü); 50–70 km/s ~0,93: virajlı ve yokuşlu yolda hızlanma-frenleme
      sabit hızdaki kazancı yer, tüketim WLTP düzeyinde kalır).
    · Eğim: yükseklik site/yukseklik/*.bin (tools/yukseklik_uret.py, SRTM; 0,01° ızgara), 5 km kayan ortalama. Tırmanış enerjisi
      m·g·Δh / %88 verim; inişte %65'i geri kazanılır. Kütle ≈ 1450 + 8,5 × kWh + 150 kg (yolcu / yük).
@@ -1470,7 +1470,7 @@ const RP = { a: null, b: null, d: [], ai: 0, guc: 50, sap: 5, hz: 120, tur: "ucu
   map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
 const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en az şarj (puan)
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
-const RP_HIZ = [[0, 1.02], [30, .96], [50, .93], [70, .94], [90, 1], [100, 1.1], [110, 1.22], [120, 1.36], [130, 1.5], [140, 1.65], [170, 2.1]];
+const RP_HIZ = [[0, 1.02], [30, .96], [50, .93], [70, .94], [90, 1], [100, 1.12], [110, 1.26], [120, 1.42], [130, 1.58], [140, 1.75], [170, 2.25]];
 const RP_SIC = [[-25, 1.7], [-10, 1.45], [-5, 1.36], [0, 1.27], [5, 1.19], [10, 1.11], [15, 1.04], [20, 1], [25, 1], [30, 1.04], [35, 1.09], [45, 1.16]];
 const RP_TABAN = .92;   // karışık kullanım (WLTP) tüketimi / 90 km/s sabit hızdaki tüketim
 const RP_AY = [6, 7, 10, 14, 19, 24, 27, 27, 23, 17, 12, 8];   // Türkiye, deniz seviyesine indirgenmiş aylık ortalama (°C), ayın ortası
