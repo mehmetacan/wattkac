@@ -1813,6 +1813,31 @@
         "sub": "AC 9,90 · tüm istasyonlarda",
         "son": "1 Ocak"
       }
+    },
+    {
+      "id": "aos",
+      "name": "AOS Technology",
+      "own": [
+        {
+          "big": "DC 11,90 TL/kWh",
+          "kisa": "Tüm istasyonlarda",
+          "herkese": true,
+          "det": "AC 9,50 TL/kWh · tüm AOS istasyonlarında, 15–31 Aralık (liste AC 10,90 / DC 14,90)",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/reel/Dg78oIto4Sf/",
+          "bas": "2026-12-15",
+          "bit": "2026-12-31",
+          "kosul": "Yıl Sonu Şarj Kampanyası: 15–31 Aralık 2026 arasında AC 9,50, DC 11,90 TL/kWh (liste fiyatı AC 10,90 / DC 14,90). Kaynak: AOS Technology resmi Instagram duyurusu (@aostechnologytr); resmi sitede henüz doğrulanamadı.",
+          "kontrol": true,
+          "eklendi": "2026-12-14"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 11,90 TL/kWh",
+        "sub": "AC 9,50 · 15–31 Aralık",
+        "son": "31 Aralık"
+      }
     }
   ]
 }
