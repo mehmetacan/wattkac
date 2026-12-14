@@ -1383,7 +1383,7 @@ function aracNorm(arr) {
   const num = (v, a, b) => typeof v === "number" && isFinite(v) && v >= a && v <= b ? v : null;
   return (Array.isArray(arr) ? arr : []).filter(x => x && typeof x === "object" && /^[a-z0-9-]{1,90}$/.test(x.id || "")).slice(0, ARAC_EN_COK).map(x => {
     const o = { id: x.id, marka: str(x.marka, 40), model: str(x.model, 60), surum: str(x.surum, 80), kwh: num(x.kwh, 5, 250), wh: num(x.wh, 80, 500),
-      ac: num(x.ac, 1, 50), dc: num(x.dc, 5, 1000), k: x.k === "resmi" ? "resmi" : "oed" };
+      ac: num(x.ac, 1, 50), dc: num(x.dc, 5, 1000), k: x.k === "resmi" || x.k === "db" ? x.k : "oed" };
     const dk = num(x.dk, 5, 240); if (dk && /^\d{1,2}-\d{2,3}$/.test(x.dka || "")) { o.dk = dk; o.dka = x.dka; }
     const ad = str(x.ad, 30).trim(), tk = num(x.tk, 80, 500);
     if (ad) o.ad = ad; if (tk) o.tk = tk;
@@ -2045,7 +2045,7 @@ function rpBagla() {
   $("rp-sug").addEventListener("mousedown", e => e.preventDefault());   // öneriye dokununca kutu odağı kaybetmesin
 }
 /* ---------- Araçlarım ---------- */
-// araclar.json (tools/arac_uret.py): üreticinin resmi sayfası + OpenEV Data. Yalnızca "Araç ekle" açılınca yüklenir.
+// araclar.json (tools/arac_uret.py): üreticinin resmi sayfası + OpenEV Data + dolubatarya.com (üçüncü taraf, işaretli). Yalnızca "Araç ekle" açılınca yüklenir.
 const AR = { d: null, yuk: null, i: -1 };
 const vg = x => String(Math.round(x * 10) / 10).replace(".", ",");
 function aracVeri() {
@@ -2073,7 +2073,7 @@ function aracAc(i) {   // i: düzenlenecek aracın sırası; -1 yeni araç
     const markalar = [...new Set(d.araclar.map(x => x.marka))].sort(tr);
     const k = a && aracKayit(a.id), m = a ? a.marka : "";
     $("as-marka").innerHTML = opt("", "Marka seç", !m) + markalar.map(x => opt(x, x, x === m)).join("");
-    $("as-src").innerHTML = `Değerler üreticinin resmi sayfasından, yoksa <a href="https://github.com/open-ev-data/open-ev-data-dataset" target="_blank" rel="noopener">OpenEV Data</a> (CDLA-Permissive-2.0) verisinden alınır. Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir.`;
+    $("as-src").innerHTML = `Değerler üreticinin resmi sayfasından, yoksa <a href="https://github.com/open-ev-data/open-ev-data-dataset" target="_blank" rel="noopener">OpenEV Data</a> (CDLA-Permissive-2.0) verisinden alınır; ikisinde de olmayan modeller dolubatarya.com derlemesinden gelir ve kaynakta belirtilir. Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir.`;
     if (m) { aracModeller(a.model); if (k) { $("as-surum").value = k.id; aracSurum(); } else aracSurum(a); }
     else $("as-marka").focus();
   }).catch(() => { $("as-marka").innerHTML = opt("", "Araç listesi yüklenemedi"); $("as-msg").textContent = "Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene."; });
@@ -2099,7 +2099,7 @@ function aracSurum(eski) {
   if (!k) { b.hidden = !eski; if (eski) b.innerHTML = `Bu araç artık listede yok; kayıtlı değerleri korunur. Başka sürüm seçebilirsin.`; $("as-ok").disabled = !eski; return; }
   b.innerHTML = `<b>Batarya</b> ${vg(k.kwh)} kWh${k.brut ? " (brüt)" : ""} · <b>Menzil</b> ${k.menzil} km ${k.dongu || "WLTP"}<br>
     <b>Ortalama tüketim</b> ${vg(k.wh / 10)} kWh/100 km · <b>Şarj</b> AC ${vg(k.ac || 0)} kW${k.dc ? ` · DC ${Math.round(k.dc)} kW` : ""}${k.dk ? ` · %${k.dka || "10-80"}: ${vg(k.dk)} dk` : ""}<br>
-    <span style="color:var(--mut)">Kaynak: <a href="${esc(k.u)}" target="_blank" rel="noopener">${k.k === "resmi" ? "üreticinin resmi sayfası" : "OpenEV Data"}</a></span>`;
+    <span style="color:var(--mut)">Kaynak: <a href="${esc(k.u)}" target="_blank" rel="noopener">${k.k === "resmi" ? "üreticinin resmi sayfası" : k.k === "db" ? "dolubatarya.com" : "OpenEV Data"}</a>${k.k === "db" ? " (üçüncü taraf derleme, resmi sayfada doğrulanmadı)" : ""}</span>`;
   b.hidden = false;
 }
 function aracKaydet() {
