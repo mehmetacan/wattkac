@@ -445,15 +445,22 @@ def main():
     tz_hits = {}
     for ag, d in saatli.items():
         rx = re.compile(SAATLI_AG.get(ag, re.escape(ag)))
-        items = [(toks(i["ad"]) - {"shell"}, toks(i.get("il", ""))) for i in d.get("istasyonlar", [])]
+        # (ad belirteçleri, il, adında "shell" geçiyor mu, istasyona özel saatli fiyat)
+        items = [(toks(i["ad"]) - {"shell"}, toks(i.get("il", "")), "shell" in toks(i["ad"]), i.get("saatli")) for i in d.get("istasyonlar", [])]
         hit = 0
         for r in recs:
             opn = ops[r["p"]] if isinstance(r.get("p"), int) else (r.get("p") or "")
             if not rx.search(fold(" ".join([r.get("b") or "", opn, r.get("n") or ""]))):
                 continue
             nt, place = toks(r.get("n")), toks(r.get("ad"))
-            if any(L and L <= nt and (not IL or IL <= place) for L, IL in items):
+            # listede "Shell ..." diye geçen ad yalnızca adında Shell geçen kayıtla eşleşir (ör. "Acıbadem Hastanesi" ≠ "Shell Acıbadem");
+            # birden çok ad uyarsa en çok sözcüğü tutan seçilir ("Shell OSB İkitelli Merkez" ≠ "Shell İkitelli OSB")
+            uy = [it for it in items if it[0] and it[0] <= nt and (not it[1] or it[1] <= place) and (not it[2] or "shell" in nt)]
+            if uy:
                 r.setdefault("tz", []).append(ag); hit += 1
+                en = max(uy, key=lambda it: (len(it[0]), -len(nt - it[0])))
+                if en[3]:
+                    r["ts"] = en[3]   # istasyona özel saatli fiyat: {"dc": [{"bas","bit","etiket","v"}, ...]}
         tz_hits[ag] = hit
     # Site tarifesi (ör. otoWATT konut sitelerinde indirimli fiyat): ağın kaydı + adı desene uyan istasyona "pr" yazılır
     site_t = json.loads(SITE_TARIFE.read_text(encoding="utf-8")) if SITE_TARIFE.exists() else {}

@@ -2560,7 +2560,9 @@ function priceFor(net, mode, st) {
   const x = tarOf(net);
   if (!x) return null;
   const pick = k => {
-    const p = x[k]; if (p === null || p === undefined) return null;
+    let p = x[k]; if (p === null || p === undefined) return null;
+    // İstasyona özel saatli fiyat (data/saatli_tarife.json → istasyonlar[].saatli; birleştirmede st.ts): ağın saatli fiyatının yerine geçer
+    if (st && st.ts && Array.isArray(st.ts[k]) && st.ts[k].length) p = { ...(typeof p === "object" ? p : {}), saatli: st.ts[k], saatli_liste: null };
     // Saate göre fiyat (ör. Shell Recharge DC: 22:00–04:59 ve 05:00–21:59): Türkiye saatine göre o anki fiyat gösterilir
     // saatli_liste varsa saatli fiyat yalnızca o listedeki istasyonlarda (st.tz) geçerlidir; diğerlerinde min/max fiyatı
     if (Array.isArray(p.saatli) && p.saatli.length && (!p.saatli_liste || (st && st.tz && st.tz.includes(p.saatli_liste)))) {
@@ -2753,7 +2755,7 @@ function fromRec(r) {
   const t = { brand: r.b, operator: op, network: r.w, name: r.n, opening_hours: r.h, website: r.u };
   const b = brandOf(t), nm = r.n || "";
   return { id: r.i, lat: r.a, lon: r.o, brand: b.name, known: b.known || (!!r.e && !!b.name), epdk: r.q === "e", named: !!nm, name: nm || b.name || "Şarj istasyonu",
-    kw: r.k || null, types: r.t ? [...r.t] : [], hasAc: !!r.ac || (!r.ac && !r.dc && typeFromName(r.n).ac), hasDc: !!r.dc || (!r.ac && !r.dc && typeFromName(r.n).dc), tags: t, addr: r.ad || "", approx: r.q === "i" || r.q === "m", official: r.q === "r", rl: !!r.rl, rk: !!r.rk, pr: r.pr || null, tesis: r.tesis || "", pasif: !!r.pasif || !!r.bakim, ariza: r.ariza || 0, prn: r.prn || "", cih: Array.isArray(r.cih) && r.cih.length ? r.cih : null, sk: r.sk || [], tz: r.tz || [], camp: NETC[b.name] || [], count: r.c || null, eid: r.eid || null, y: r.y || 0, z: Array.isArray(r.z) && r.z.length ? r.z : null, d: 0, mode: null, price: null };
+    kw: r.k || null, types: r.t ? [...r.t] : [], hasAc: !!r.ac || (!r.ac && !r.dc && typeFromName(r.n).ac), hasDc: !!r.dc || (!r.ac && !r.dc && typeFromName(r.n).dc), tags: t, addr: r.ad || "", approx: r.q === "i" || r.q === "m", official: r.q === "r", rl: !!r.rl, rk: !!r.rk, pr: r.pr || null, tesis: r.tesis || "", pasif: !!r.pasif || !!r.bakim, ariza: r.ariza || 0, prn: r.prn || "", cih: Array.isArray(r.cih) && r.cih.length ? r.cih : null, sk: r.sk || [], tz: r.tz || [], ts: r.ts || null, camp: NETC[b.name] || [], count: r.c || null, eid: r.eid || null, y: r.y || 0, z: Array.isArray(r.z) && r.z.length ? r.z : null, d: 0, mode: null, price: null };
 }
 async function overpass(lat, lon, rM) {
   const key = `wk.st2.${lat.toFixed(3)}.${lon.toFixed(3)}.${rM}`;
@@ -2947,6 +2949,7 @@ function mergeInto(m, s) {
   if (s.z) { const zm = new Map((m.z || []).map(x => [x[0], x[1]])); for (const [k, v] of s.z) if (!zm.has(k) || v < zm.get(k)) zm.set(k, v); m.z = [...zm].sort((a, b) => a[1] - b[1]); }
   if (s.sk && s.sk.length) m.sk = [...new Set([...(m.sk || []), ...s.sk])];
   if (s.tz && s.tz.length) m.tz = [...new Set([...(m.tz || []), ...s.tz])];
+  if (s.ts && !m.ts) m.ts = s.ts;
   if (m.pasif && !s.pasif) m.pasif = false;
   m.kw = Math.max(m.kw || 0, s.kw || 0) || null;
   s.types.forEach(x => m.types.includes(x) || m.types.push(x));

@@ -1,156 +1,165 @@
 {
- "shell": {
-  "ag": "Shell Recharge",
-  "baslik": "Gece tarifesi (DC 22:00–04:59 arası 13,99 TL/kWh)",
-  "kaynak": "Shell Recharge resmi duyuru görseli (kullanıcı paylaştı, 9 Kasım 2026); resmi web sayfasında liste yok",
-  "eklendi": "2026-11-09",
-  "not": "Görselde: uygulamadan tekrar kontrol edin, istasyon eklenebilir/çıkarılabilir veya tarife değişebilir.",
-  "istasyonlar": [
-   {
-    "il": "Ordu",
-    "ilce": "Ünye",
-    "ad": "Shell Yüceler"
-   },
-   {
-    "il": "Ankara",
-    "ilce": "Çankaya",
-    "ad": "Shell Çayyolu"
-   },
-   {
-    "il": "Ankara",
-    "ilce": "Gölbaşı",
-    "ad": "Shell İncek Bulvarı"
-   },
-   {
-    "il": "İstanbul",
-    "ilce": "Sarıyer",
-    "ad": "Shell Sarıyer Merkez"
-   },
-   {
-    "il": "İstanbul",
-    "ilce": "Silivri",
-    "ad": "Shell Büyükçavuşlu"
-   },
-   {
-    "il": "İstanbul",
-    "ilce": "Çekmeköy",
-    "ad": "Shell Taşdelen"
-   },
-   {
-    "il": "İstanbul",
-    "ilce": "Bağcılar",
-    "ad": "Shell Mahmutbey Kirazlı"
-   },
-   {
-    "il": "İstanbul",
-    "ilce": "Esenler",
-    "ad": "Shell Karabayır"
-   },
-   {
-    "il": "Bursa",
-    "ilce": "Merkez",
-    "ad": "Shell Beşevler"
-   },
-   {
-    "il": "Bursa",
-    "ilce": "İnegöl",
-    "ad": "Shell İnegöl Batıkent"
-   },
-   {
-    "il": "Bursa",
-    "ilce": "Yenişehir",
-    "ad": "Shell Yenişehir"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Kepez",
-    "ad": "Shell Uncalı"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Kepez",
-    "ad": "Shell Akdeniz Sanayi Sitesi"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Kepez",
-    "ad": "Shell Sakarya Bulvarı"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Yeşilbayır",
-    "ad": "Shell Döşemealtı"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Konyaaltı",
-    "ad": "Shell Liman Antalya"
-   },
-   {
-    "il": "İzmir",
-    "ilce": "Bergama",
-    "ad": "Shell Ovacık"
-   },
-   {
-    "il": "İzmir",
-    "ilce": "Güzelbahçe",
-    "ad": "Shell Güzelbahçe"
-   },
-   {
-    "il": "Balıkesir",
-    "ilce": "",
-    "ad": "Shell Burhaniye"
-   },
-   {
-    "il": "Balıkesir",
-    "ilce": "İvrindi",
-    "ad": "Shell Körfezyolu"
-   }
-  ]
- },
- "mypower": {
-  "ag": "MyPower",
-  "baslik": "Gündüz tarifesi (07:00–16:58 arası AC 9,99 / DC 10,99 TL/kWh)",
-  "kaynak": "Rotawatt uygulaması, MyPower saat bazlı fiyatlar (kullanıcı uygulamadan aldı, 15 Kasım 2026)",
-  "eklendi": "2026-11-15",
-  "not": "Gece (16:59–06:59) AC 11,50 / DC 13,60.",
-  "istasyonlar": [
-   {
-    "il": "Bursa",
-    "ad": "Pera Balkan"
-   },
-   {
-    "il": "Konya",
-    "ad": "Kaysan Batıkent"
-   },
-   {
-    "il": "Balıkesir",
-    "ad": "Olft"
-   },
-   {
-    "il": "Bursa",
-    "ad": "Baylan Park"
-   },
-   {
-    "il": "Bursa",
-    "ad": "Kristal Park"
-   },
-   {
-    "il": "Tekirdağ",
-    "ad": "Demirkaya"
-   },
-   {
-    "il": "Sivas",
-    "ad": "4 Eylül"
-   },
-   {
-    "il": "Denizli",
-    "ad": "Şelale"
-   },
-   {
-    "il": "Bursa",
-    "ad": "Baylan Prestij"
-   }
-  ]
- }
+  "shell": {
+    "ag": "Shell Recharge",
+    "baslik": "Aralık 2026 gece tarifesi: 22:00–04:59 arası DC'de %20'ye varan indirim (istasyona göre 10,99–13,99 TL/kWh)",
+    "kaynak": "Shell Recharge uygulaması (kullanıcı uygulamada kontrol etti, 14 Aralık 2026); istasyon listesi ve fiyatlar kullanıcının paylaştığı görsellerden",
+    "eklendi": "2026-12-14",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "not": "Her istasyonda gündüz (05:00–21:59) ve gece (22:00–04:59) DC fiyatı ayrı. Shell: eklenen ya da çıkarılan istasyonlar olabilir, şarjdan önce uygulamadan kontrol edin.",
+    "istasyonlar": [
+      {"il": "Adana", "ilce": "Sarıçam", "ad": "Shell Misis", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Bursa", "ilce": "Gemlik", "ad": "Shell Gemlik OHT Batı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Bursa", "ilce": "Gemlik", "ad": "Shell Gemlik OHT Doğu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Bursa", "ilce": "Mustafakemalpaşa", "ad": "Shell Mustafakemalpaşa OHT Batı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Bursa", "ilce": "Mustafakemalpaşa", "ad": "Shell Mustafakemalpaşa OHT Doğu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Elazığ", "ilce": "Merkez", "ad": "Shell Elazığ Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 10.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 13.99}]}},
+      {"il": "Afyonkarahisar", "ilce": "Merkez", "ad": "Shell Afyon Çevreyolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.24}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Bilkent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Keklikpınarı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Söğütözü Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Antalya", "ilce": "Konyaaltı", "ad": "Shell Liman Antalya", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Antalya", "ilce": "Muratpaşa", "ad": "Shell Antalya", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Balıkesir", "ilce": "Ayvalık", "ad": "Shell Ayvalık Girişi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Balıkesir", "ilce": "Burhaniye", "ad": "Shell Burhaniye", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "İstanbul", "ilce": "Kartal", "ad": "Shell Kartal Cevizli", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Kayseri", "ilce": "Melikgazi", "ad": "Shell Ambarköy", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Muğla", "ilce": "Bodrum", "ad": "Shell Konacık", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Yalova", "ilce": "Merkez", "ad": "Shell Yalova", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.49}]}},
+      {"il": "Afyonkarahisar", "ilce": "İscehisar", "ad": "Shell İscehisar", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Eskişehir", "ilce": "Odunpazarı", "ad": "Shell 71 Evler", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Giresun", "ilce": "Merkez", "ad": "Shell Giresun", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Kırşehir", "ilce": "Mucur", "ad": "Shell Mucur", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Konya", "ilce": "Karatay", "ad": "Shell Tatlıcak Konya", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Sakarya", "ilce": "Geyve", "ad": "Shell Geyve Çıkışı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.74}]}},
+      {"il": "Antalya", "ilce": "Finike", "ad": "Shell Finike", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Balıkesir", "ilce": "Bandırma", "ad": "Shell Edincik", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Bilecik", "ilce": "Osmaneli", "ad": "Shell Osmaneli", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Denizli", "ilce": "Tavas", "ad": "Shell Tavas", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Eskişehir", "ilce": "Odunpazarı", "ad": "Shell Ihlamurkent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "İzmir", "ilce": "Bergama", "ad": "Shell Ovacık", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Mardin", "ilce": "Nusaybin", "ad": "Shell Eskiyol Mahallesi Nusaybin", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Tekirdağ", "ilce": "Süleymanpaşa", "ad": "Shell Nusratfakı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 11.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 14.99}]}},
+      {"il": "Afyonkarahisar", "ilce": "Sandıklı", "ad": "Shell Sandıklı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Afyonkarahisar", "ilce": "Sinanpaşa", "ad": "Shell Akören", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Antalya", "ilce": "Muratpaşa", "ad": "Shell Ata", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Bursa", "ilce": "İnegöl", "ad": "Shell İnegöl OSB", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Kayaşehir", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "İzmir", "ilce": "Bornova", "ad": "Shell Sabuncubeli", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Karaman", "ilce": "Ermenek", "ad": "Shell Karaman Ermenek", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Kayseri", "ilce": "Kocasinan", "ad": "Shell Ankara Yolu Kayseri", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Kırklareli", "ilce": "Pınarhisar", "ad": "Shell Pınarhisar", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Kocaeli", "ilce": "İzmit", "ad": "Shell İzmit Sahil", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "Yozgat", "ilce": "Boğazlıyan", "ad": "Shell Boğazlıyan Çıkışı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.24}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.24}]}},
+      {"il": "İzmir", "ilce": "Güzelbahçe", "ad": "Shell Çeşme OHT Güney", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.49}]}},
+      {"il": "İzmir", "ilce": "Güzelbahçe", "ad": "Shell Çeşme OHT Kuzey", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.49}]}},
+      {"il": "Kocaeli", "ilce": "İzmit", "ad": "Shell Kandıra Kavşağı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.49}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.49}]}},
+      {"il": "Antalya", "ilce": "Kepez", "ad": "Shell Sakarya Bulvarı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.74}]}},
+      {"il": "İstanbul", "ilce": "Bağcılar", "ad": "Shell Mahmutbey Kirazlı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.74}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Shell İkitelli OSB", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.74}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.74}]}},
+      {"il": "Ankara", "ilce": "Pursaklar", "ad": "Shell Pursaklar", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Balıkesir", "ilce": "İvrindi", "ad": "Shell Körfezyolu Balıkesir", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Bursa", "ilce": "İnegöl", "ad": "Shell İnegöl Çevreyolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Edirne", "ilce": "Merkez", "ad": "Shell Edirne Şükrüpaşa", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Bakırköy", "ad": "Shell Florya", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Çekmeköy", "ad": "Shell Şile Yolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Güngören", "ad": "Shell Çırpıcı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Güngören", "ad": "Shell Güngören", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Kağıthane", "ad": "Shell Kağıthane - Osmanpaşa", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Maltepe", "ad": "Shell Gülsuyu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Silivri", "ad": "Shell Büyükçavuşlu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İstanbul", "ilce": "Ümraniye", "ad": "Shell Küçüksu Caddesi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "İzmir", "ilce": "Dikili", "ad": "Shell Salihler", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Kayseri", "ilce": "Melikgazi", "ad": "Shell 30 Ağustos Bulvarı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Kayseri", "ilce": "Pınarbaşı", "ad": "Shell Pınarbaşı Kayseri", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Konya", "ilce": "Selçuklu", "ad": "Shell Konya İstanbul Yolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Manisa", "ilce": "Alaşehir", "ad": "Shell Alaşehir Manisa", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Sakarya", "ilce": "Akyazı", "ad": "Shell Akyazı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Tekirdağ", "ilce": "Süleymanpaşa", "ad": "Shell İnecik", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 12.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 15.99}]}},
+      {"il": "Adana", "ilce": "Seyhan", "ad": "Shell Adana Havaalanı Yolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Afyonkarahisar", "ilce": "Emirdağ", "ad": "Shell Emirdağ", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Ahmetler", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Çayyolu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Çankaya", "ad": "Shell Küçükesat", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Gölbaşı", "ad": "Shell İncek Bulvarı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Kızılcahamam", "ad": "Shell Efe Kızılcahamam", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ankara", "ilce": "Yenimahalle", "ad": "Shell Macunköy", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Antalya", "ilce": "Alanya", "ad": "Shell Alanya Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Antalya", "ilce": "Kepez", "ad": "Shell Akdeniz Sanayi Sitesi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Antalya", "ilce": "Kepez", "ad": "Shell Uncalı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Antalya", "ilce": "Merkez", "ad": "Shell Döşemealtı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Aydın", "ilce": "Söke", "ad": "Shell Söke Yenikent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Balıkesir", "ilce": "Altıeylül", "ad": "Shell Balıkesir Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Balıkesir", "ilce": "Edremit", "ad": "Shell Altınoluk", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bilecik", "ilce": "Merkez", "ad": "Shell Bilecik", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "İnegöl", "ad": "Shell İnegöl Batıkent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "İnegöl", "ad": "Shell İnegöl Süleymaniye", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "Merkez", "ad": "Shell Beşevler Bursa", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "Mustafakemalpaşa", "ad": "Shell Mustafakemalpaşa Girişi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "Nilüfer", "ad": "Shell Geçit", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Bursa", "ilce": "Yenişehir", "ad": "Shell Yenişehir Bursa", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Çanakkale", "ilce": "Lapseki", "ad": "Shell Lapseki", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Isparta", "ilce": "Keçiborlu", "ad": "Shell Gülkent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Ataşehir", "ad": "Shell Ataşehir Defne", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Ataşehir", "ad": "Shell Ataşehir Gümrük", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Shell Bahçeşehir Duru", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Shell Bahçeşehir Gölet", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Shell Bahçeşehir 2.Kısım", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Başakşehir", "ad": "Shell OSB İkitelli Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Beşiktaş", "ad": "Shell Levent", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Beykoz", "ad": "Shell Kavacık İstanbul", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Beylikdüzü", "ad": "Shell Gürpınar Merkez Mahallesi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Beylikdüzü", "ad": "Shell Yakuplu Sanayi", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Beyoğlu", "ad": "Shell Kabataş", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Çekmeköy", "ad": "Shell Taşdelen", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Esenler", "ad": "Shell Karabayır", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Eyüpsultan", "ad": "Shell Göktürk", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Kadıköy", "ad": "Shell Acıbadem", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Küçükçekmece", "ad": "Shell Halkalı Toki", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Sarıyer", "ad": "Shell Sarıyer Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Sultangazi", "ad": "Shell Yenimahalle Sultançiftliği", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Şişli", "ad": "Shell Ihlamur", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İstanbul", "ilce": "Zeytinburnu", "ad": "Shell Zeytinburnu Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Bayraklı", "ad": "Shell Bornova Sapak", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Bayraklı", "ad": "Shell Karşıyaka", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Güzelbahçe", "ad": "Shell Güzelbahçe", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Karşıyaka", "ad": "Shell Soğukkuyu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Konak", "ad": "Shell Çınarlı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Konak", "ad": "Shell Güzelyalı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Selçuk", "ad": "Shell Selçuk OHT Batı", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "İzmir", "ilce": "Selçuk", "ad": "Shell Selçuk OHT Doğu", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Kocaeli", "ilce": "Çayırova", "ad": "Shell Şekerpınar", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Kocaeli", "ilce": "Kartepe", "ad": "Shell Sapanca OHT Güney", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Kocaeli", "ilce": "Kartepe", "ad": "Shell Sapanca OHT Kuzey", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Konya", "ilce": "Cihanbeyli", "ad": "Shell Cihanbeyli Öznam", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Konya", "ilce": "Karatay", "ad": "Shell Konya Orta Konak", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Konya", "ilce": "Selçuklu", "ad": "Shell Dikilitaş", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Manisa", "ilce": "Kula", "ad": "Shell Kula Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Mersin", "ilce": "Bozyazı", "ad": "Shell Bozyazı Deniz", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Mersin", "ilce": "Tarsus", "ad": "Shell Fevzi Çakmak", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Mersin", "ilce": "Yenişehir", "ad": "Shell 34. Cadde Mersin", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ordu", "ilce": "Altınordu", "ad": "Shell Ordu Otogar", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Ordu", "ilce": "Ünye", "ad": "Shell Yüceler-Ünye", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Trabzon", "ilce": "Yomra", "ad": "Shell Yomra", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}},
+      {"il": "Uşak", "ilce": "Merkez", "ad": "Shell Uşak Merkez", "saatli": {"dc": [{"bas": "22:00", "bit": "05:00", "etiket": "04:59", "v": 13.99}, {"bas": "05:00", "bit": "22:00", "etiket": "21:59", "v": 16.99}]}}
+    ]
+  },
+  "mypower": {
+    "ag": "MyPower",
+    "baslik": "Gündüz tarifesi (07:00–16:58 arası AC 9,99 / DC 10,99 TL/kWh)",
+    "kaynak": "Rotawatt uygulaması, MyPower saat bazlı fiyatlar (kullanıcı uygulamadan aldı, 15 Kasım 2026)",
+    "eklendi": "2026-11-15",
+    "not": "Gece (16:59–06:59) AC 11,50 / DC 13,60.",
+    "istasyonlar": [
+      {"il": "Bursa", "ad": "Pera Balkan"},
+      {"il": "Konya", "ad": "Kaysan Batıkent"},
+      {"il": "Balıkesir", "ad": "Olft"},
+      {"il": "Bursa", "ad": "Baylan Park"},
+      {"il": "Bursa", "ad": "Kristal Park"},
+      {"il": "Tekirdağ", "ad": "Demirkaya"},
+      {"il": "Sivas", "ad": "4 Eylül"},
+      {"il": "Denizli", "ad": "Şelale"},
+      {"il": "Bursa", "ad": "Baylan Prestij"}
+    ]
+  }
 }
