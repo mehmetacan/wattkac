@@ -26,6 +26,7 @@ Bu depo @wattkac Instagram sayfasının kampanya verisini, görsellerini ve payl
 - Resmi kaydı olmayan araçlar OpenEV Data'dan (github.com/open-ev-data/open-ev-data-dataset, CDLA-Permissive-2.0) tamamlanır; her kayıtta kaynak (`k`: "resmi"/"oed") ve bağlantı (`u`) bulunur, sitede kaynak gösterilir.
 - Menzil WLTP (yoksa EPA) olur; yalnızca CLTC/NEDC değeri olan kayıt alınmaz. Tahminle değer yazılmaz.
 - Bot korumalı üretici sitelerinde koruma aşılmaz (ör. Opel); veri kullanıcının tarayıcısından alınan kopyayla eklenir.
+- İstisna (14 Aralık 2026, kullanıcı kararı): Resmi kaydı olmayan modellerde ve OpenEV'de benzer kaydı (±3 kWh, ±%5 menzil) olmayan sürümlerde üçüncü taraf derleme dolubatarya.com (Türkiye'de satılanlar listesi) kullanılır. Kayıtlar `data/araclar_dolubatarya.json`'da, yalnızca WLTP menzilli; kaynak `k: "db"`. Site bunları "üçüncü taraf derleme, resmi sayfada doğrulanmadı" diye gösterir. Aynı modelin resmi değeri bulununca `araclar_resmi.json`'a yazılır ve o esas alınır.
 
 ## Post kuralı (7 Kasım 2026)
 - **Banka postu:** Kart kampanyası ve geçerli olduğu istasyonlar (`st` listesi) burada yazılır.

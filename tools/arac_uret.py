@@ -10,7 +10,7 @@ Kaynaklar (öncelik sırasıyla):
 Alanlar: id, marka, model, surum, yil [ilk, son], kwh (kullanılabilir/net batarya), wh (Wh/km: net batarya / WLTP menzil;
 batarya tarafı tüketim, şarj kaybı hariç; brüt kapasiteyle hesaplansa da yüzde başına menzil doğru kalır), brut (kwh brüt),
 menzil (WLTP km; "dongu": "EPA" ise ABD EPA ölçümü), wltp_tuketim (üreticinin WLTP karma tüketimi kWh/100 km, varsa), ac / dc (en yüksek şarj gücü kW), soket,
-dk / dka (DC şarj süresi dk ve yüzde aralığı, ör. "20-80"; yalnızca resmi kayıtta), k (kaynak: "resmi" | "oed"), u (kaynak URL'si).
+dk / dka (DC şarj süresi dk ve yüzde aralığı, ör. "20-80"; yalnızca resmi kayıtta), k (kaynak: "resmi" | "oed" | "db": dolubatarya.com üçüncü taraf derleme), u (kaynak URL'si).
 
 Kullanım: python3 tools/arac_uret.py [OpenEV src klasörü]   (verilmezse depo geçici klasöre indirilir)
 """
@@ -25,6 +25,7 @@ import tempfile
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CIKTI = os.path.join(KOK, "site", "araclar.json")
 RESMI = os.path.join(KOK, "data", "araclar_resmi.json")
+DOLU = os.path.join(KOK, "data", "araclar_dolubatarya.json")   # üçüncü taraf derleme (14 Aralık 2026 kullanıcı kararı)
 OED_REPO = "https://github.com/open-ev-data/open-ev-data-dataset.git"
 EN_ESKI_YIL = 2020   # daha eski model yılları listeye girmez (Türkiye'de ikinci elde de az)
 # Türkiye / Avrupa'da satıldığı ad (OpenEV'de Çin pazarı adıyla duran modeller)
@@ -156,17 +157,29 @@ def main():
             y["yil"] = [y["yil"], y["yil"]]
         araclar[kimlik(y)] = {k: v for k, v in y.items() if v not in (None, "")}
 
+    # dolubatarya.com: yalnızca resmi kaydı olmayan modelde ve OpenEV'de benzer (±3 kWh, ±%5 menzil) kaydı olmayan sürümde
+    dolu = oku(DOLU)["araclar"] if os.path.exists(DOLU) else []
+    n_dolu = 0
+    for x in dolu:
+        ayni = [a for a in araclar.values() if a["marka"] == x["marka"] and a["model"] == x["model"]]
+        if any(a["k"] == "resmi" for a in ayni) or any(abs(a["kwh"] - x["kwh"]) <= 3 and abs(a["menzil"] - x["menzil"]) <= .05 * x["menzil"] for a in ayni):
+            continue
+        y = {k: v for k, v in x.items() if k not in ("kontrol", "alinti")}
+        y["wh"] = round(y["kwh"] * 1000 / y["menzil"]); y["k"] = "db"; y["yil"] = [y["yil"], y["yil"]]
+        araclar[kimlik(y)] = {k: v for k, v in y.items() if v not in (None, "")}; n_dolu += 1
+
     l = sorted(araclar.values(), key=lambda x: (x["marka"].lower(), x["model"].lower(), x.get("kwh", 0), x.get("surum", "")))
     for x in l:
         x["id"] = kimlik(x)
     cikti = {"guncelleme": datetime.date.today().isoformat(),
              "kaynak": {"resmi": "Üreticinin resmi sayfası (data/araclar_resmi.json)",
+                        "db": "dolubatarya.com (üçüncü taraf derleme, resmi sayfada doğrulanmadı; data/araclar_dolubatarya.json)",
                         "oed": f"OpenEV Data ({OED_REPO.removesuffix('.git')}, {surum_oed}), lisans CDLA-Permissive-2.0"},
              "not": "wh: kullanılabilir batarya / WLTP menzil (Wh/km). WLTP gerçek kullanımdan iyimserdir; rota hesabı pay ekler.",
              "araclar": [{k: x[k] for k in ("id", "marka", "model", "surum", "yil", "kwh", "brut", "wh", "menzil", "dongu", "wltp_tuketim", "ac", "dc", "dk", "dka", "soket", "k", "u") if k in x} for x in l]}
     with open(CIKTI, "w", encoding="utf-8") as f:
         json.dump(cikti, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"araclar.json: {len(l)} araç ({n_oed} OpenEV, {len(resmi)} resmi kayıt), {os.path.getsize(CIKTI) // 1024} KB")
+    print(f"araclar.json: {len(l)} araç ({n_oed} OpenEV, {len(resmi)} resmi, {n_dolu} dolubatarya), {os.path.getsize(CIKTI) // 1024} KB")
 
 
 if __name__ == "__main__":
