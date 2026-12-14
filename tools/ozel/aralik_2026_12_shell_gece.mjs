@@ -38,7 +38,11 @@ h1{font-weight:800;letter-spacing:-2px;line-height:1.05;position:relative}h1 spa
 .grp{}
 .fy{display:inline-block;background:${GECE};color:#fff;font-weight:800;border-radius:10px;padding:3px 12px}
 .fy small{color:#C7D2FE;font-weight:700;margin-left:6px}
-.ist{line-height:1.25;break-inside:avoid}.ist b{font-weight:800}.ist span{color:#5B6680;font-weight:600}`;
+.ist{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.2;break-inside:avoid;border-bottom:1px dashed #D9DEE8;padding-bottom:3px}
+.ia b{font-weight:700}.ia span{color:#8792A8;font-weight:600;font-size:.82em;margin-left:5px}
+.if{white-space:nowrap;flex:none}.if b{font-weight:800;color:${GECE};background:#E8EDFB;border-radius:7px;padding:1px 7px}.if s{color:#8792A8;font-weight:600;font-size:.8em;margin-left:5px;text-decoration-color:${KIRMIZI}}
+.il{font-weight:800;color:${KIRMIZI};letter-spacing:1px;margin:0 0 5px;break-after:avoid}.il small{color:#8792A8;font-weight:600;letter-spacing:0}
+.lej{color:#5B6680;font-weight:600;position:relative}.lej b{color:#fff;background:${GECE};border-radius:7px;padding:1px 8px}.lej s{text-decoration-color:${KIRMIZI}}`;
 const wk = `<div class="wk"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`;
 const marka = (lg, fs) => `<div class="marka"><img src="${L("shell.png")}" style="width:${lg}px;height:${lg}px"><b style="font-size:${fs}px">Shell<span>Recharge</span></b></div>`;
 const ay = `<svg viewBox="0 0 24 24" width="34" height="34"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="${SARI}"/></svg>`;
@@ -52,30 +56,31 @@ function kapak() {
     <div class="alt1" style="font-size:26px;margin:22px 0 28px">Aralık boyunca ${ILLER} ilde ${IST.length} istasyonda DC · TL/kWh</div>
     <div class="tb"><div class="bas">${BAS.map(h).join("")}</div></div>
     <div class="bonus" style="width:100%;margin-top:26px;padding:20px 26px;font-size:28px"><span>+ Garanti BBVA kartıyla 500 TL+ şarjda <b style="color:${KIRMIZI}">%50 bonus</b> (750 TL'ye kadar)</span></div>
-    <div class="not" style="font-size:19px;margin-top:24px">Üstü çizili: gündüz fiyatı (05:00–21:59) · Hangi istasyonda kaç TL: sonraki sayfalarda 👉<br>Kaynak: Shell Recharge uygulaması · Şarjdan önce uygulamadan kontrol edin · Reklam veya iş birliği değildir</div></div>`;
+    <div class="not" style="font-size:19px;margin-top:24px">Üstü çizili: gündüz fiyatı (05:00–21:59) · İl il istasyon fiyatları sonraki sayfalarda 👉<br>Kaynak: Shell Recharge uygulaması · Şarjdan önce uygulamadan kontrol edin · Reklam veya iş birliği değildir</div></div>`;
 }
 
-// İstasyon listesi: fiyat basamağına göre gruplu, 3 sütun; sayfalara bölünür
+// İstasyon listesi: il il (alfabetik), her istasyonun karşısında gece fiyatı ve üstü çizili gündüz fiyatı; 3 sütun, sayfalara bölünür
 function listeSayfalari(boyut) {
-  const gruplar = BAS.map(([g, d]) => ({ g, d, ist: IST.filter(i => i.gece === g).sort((a, b) => a.il.localeCompare(b.il, "tr") || a.ad.localeCompare(b.ad, "tr")) }));
-  const satir = i => `<div class="ist" style="font-size:${boyut.f}px;margin:0 0 ${boyut.ara}px"><b>${i.ad}</b> <span>· ${i.il}${i.ilce && i.ilce !== "Merkez" ? "/" + i.ilce : ""}</span></div>`;
-  const blok = (gr, parca, devam) => `<div class="grp" style="margin-bottom:${boyut.gb}px"><div class="fy" style="font-size:${boyut.f + 4}px;margin-bottom:8px">${tl(gr.g)}<small>gündüz ${tl(gr.d)}</small>${devam ? " <small>(devam)</small>" : ""}</div>${parca.map(satir).join("")}</div>`;
-  // satır bütçesi: her sayfada yaklaşık boyut.satir satır (grup başlığı 2 satır sayılır)
+  const iller = [...new Set(IST.map(i => i.il))].sort((a, b) => a.localeCompare(b, "tr"));
+  const gruplar = iller.map(il => ({ il, ist: IST.filter(i => i.il === il).sort((a, b) => a.gece - b.gece || a.ad.localeCompare(b.ad, "tr")) }));
+  const satir = i => `<div class="ist" style="font-size:${boyut.f}px;margin:0 0 ${boyut.ara}px"><div class="ia"><b>${i.ad}</b>${i.ilce && i.ilce !== "Merkez" ? `<span>${i.ilce}</span>` : ""}</div><div class="if"><b>${tl(i.gece)}</b><s>${tl(i.gun)}</s></div></div>`;
+  const blok = (gr, parca, devam) => `<div class="grp" style="margin-bottom:${boyut.gb}px"><div class="il" style="font-size:${boyut.f + 3}px">${gr.il.toLocaleUpperCase("tr")}${devam ? " <small>(devam)</small>" : ""}</div>${parca.map(satir).join("")}</div>`;
   const sayfalar = []; let cur = [], kalan = boyut.satir;
   for (const gr of gruplar) {
     let rest = gr.ist, devam = false;
     while (rest.length) {
-      if (kalan < 4) { sayfalar.push(cur); cur = []; kalan = boyut.satir; }
-      const n = Math.min(rest.length, kalan - 2);
-      cur.push(blok(gr, rest.slice(0, n), devam)); kalan -= n + 2; rest = rest.slice(n); devam = true;
+      if (kalan < 3) { sayfalar.push(cur); cur = []; kalan = boyut.satir; }
+      const n = Math.min(rest.length, kalan - 1.5);
+      cur.push(blok(gr, rest.slice(0, n), devam)); kalan -= n + 1.5; rest = rest.slice(n); devam = true;
     }
   }
   if (cur.length) sayfalar.push(cur);
-  return sayfalar.map((bl, k) => `<div class="s" style="width:1080px;height:1350px;padding:70px 48px 0">${wk}
-    ${marka(70, 34)}
-    <div class="alt1" style="font-size:23px;margin:16px 0 26px">Gece tarifesi istasyonları (22:00–04:59, DC, TL/kWh) · ${k + 1}/${sayfalar.length}</div>
+  return sayfalar.map((bl, k) => `<div class="s" style="width:1080px;height:1350px;padding:64px 44px 0">${wk}
+    ${marka(64, 31)}
+    <div class="alt1" style="font-size:22px;margin:12px 0 8px">Gece tarifesi il il · ${k + 1}/${sayfalar.length}</div>
+    <div class="lej" style="font-size:19px;margin-bottom:18px"><b>Gece</b> 22:00–04:59 &nbsp;·&nbsp; <s>gündüz</s> 05:00–21:59 &nbsp;·&nbsp; DC, TL/kWh</div>
     <div class="kol" style="height:${boyut.h}px">${bl.join("")}</div>
-    <div class="not" style="font-size:18px;position:absolute;bottom:34px;left:0;right:0">Shell: listeye istasyon eklenebilir ya da çıkarılabilir, şarjdan önce uygulamadan kontrol edin · Haritada istasyon bazında: wattkac.com</div></div>`);
+    <div class="not" style="font-size:17px;position:absolute;bottom:30px;left:0;right:0">Shell: listeye istasyon eklenebilir ya da çıkarılabilir, şarjdan önce uygulamadan kontrol edin · Haritada istasyon bazında: wattkac.com</div></div>`);
 }
 
 function hikaye() {
@@ -106,7 +111,7 @@ async function cek(W, H, govde, dosya) {
   await p.screenshot({ path: dosya, type: "jpeg", quality: 93 }); await p.close();
 }
 await cek(1080, 1350, kapak(), path.join(cikti, "shell/post1.jpg"));
-const ls = listeSayfalari({ f: 19, ara: 5, gb: 18, satir: 85, h: 1110 });
+const ls = listeSayfalari({ f: 17, ara: 3, gb: 12, satir: 99, h: 1110 });
 for (let i = 0; i < ls.length; i++) await cek(1080, 1350, ls[i], path.join(cikti, `shell/post${i + 2}.jpg`));
 await cek(1080, 1920, hikaye(), path.join(cikti, "shell/hikaye.jpg"));
 await b.close(); console.log("bitti", ls.length + 1, "sayfa");
