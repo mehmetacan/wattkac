@@ -309,6 +309,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .gbtn{width:42px;height:42px;border-radius:13px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line);color:var(--on-glass);display:grid;place-items:center}
 .gline{color:var(--txt);display:grid;place-items:center}.gline svg{width:24px;height:24px}
 .ob-s{color:var(--mut);font-size:14px;margin:0 0 14px}
+#ob-c:has(#ob-q){display:block}.ob-q{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:500 15px var(--font);margin:0 0 14px}.ob-ar .ob-s{margin:0 0 10px}.ob-ar .chips{margin-bottom:14px}
 .ob-f{align-items:center}.ob-f .primary{flex:none;min-width:110px}
 .ob-d{flex:1;display:flex;justify-content:center;gap:6px}.ob-d i{width:7px;height:7px;border-radius:50%;background:var(--grip)}.ob-d i.on{background:var(--pri);width:18px;border-radius:4px}
 .gbar{width:36px;height:5px;border-radius:3px;background:var(--grip)}
@@ -2353,19 +2354,48 @@ function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden)
 const OB = { i: 0, adim: [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
   ["Hangi şarj uygulamalarını kullanıyorsun?", "Birçok ağda geçen uygulamalar (Rotawatt gibi) ve tek bir ağın kendi uygulaması. Seçtiklerinin indirimlerini gösterelim.", "ag"],
-  ["Aracın hangisi?", "Aracına özel indirimleri ve fiyatları gösterelim.", "arac"]] };
+  ["Aracın hangisi?", "Modelini ve sürümünü seç; aracına özel indirimleri gösterelim, rota planlamada tüketimini kullanalım.", "arac"]], q: "", m: "" };
+// Türkiye'de en çok satanlar (ODMD 2026), araclar.json'da olanlar gösterilir
+const OB_POP = ["Togg T10X", "Togg T10F", "Tesla Model Y", "Mini Countryman", "Volvo EX30", "Volvo EX40", "BMW iX1", "Kia EV3", "Hyundai IONIQ 5", "Hyundai IONIQ 3", "BYD Sealion 7", "Škoda Elroq", "BYD Atto 2", "Ford Explorer EV", "Kia EV2", "BMW iX3", "Mercedes-Benz CLA EV", "Renault 5 E-Tech", "BYD Seal U", "Peugeot e-3008", "Citroën ë-C3", "Tesla Model 3"];
+function obArac() {   // araç adımı: arama + model listesi → sürüm listesi (marka seçimi yok)
+  const el = $("ob-ar"); if (!el) return;
+  if (!AR.d) { el.innerHTML = `<p class="ob-s">Araç listesi yükleniyor…</p>`; aracVeri().then(obArac).catch(() => { el.innerHTML = `<p class="ob-s">Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene.</p>`; }); return; }
+  const L = AR.d.araclar, ad = x => `${x.marka} ${x.model}`, sec = P.araclar[0], yil = y => y[0] === y[1] ? `${y[0]}` : `${y[0]}–${y[1]}`;
+  if (OB.m) {
+    const ss = L.filter(x => ad(x) === OB.m);
+    el.innerHTML = `<p class="ob-s"><button class="linkbtn" style="padding:0" data-obg="1">‹ Modeller</button> · <b>${esc(OB.m)}</b> sürümünü seç</p><div class="chips">`
+      + ss.map(x => `<button class="chip" aria-pressed="${!!sec && sec.id === x.id}" data-obs="${esc(x.id)}">${esc(x.surum || "Standart")} · ${vg(x.kwh)} kWh · ${x.menzil} km · ${yil(x.yil)}</button>`).join("") + `</div>`;
+    return;
+  }
+  const tum = [...new Set(L.map(ad))], q = fold(OB.q.trim()).split(/\s+/).filter(Boolean);
+  const ms = q.length ? tum.filter(m => { const f = fold(m); return q.every(w => f.includes(w)); }).sort(tr).slice(0, 40) : OB_POP.filter(m => tum.includes(m));
+  el.innerHTML = (sec ? `<p class="ob-s">Seçili: <b>${esc(aracAd(sec))}</b>${sec.surum ? " · " + esc(sec.surum) : ""}</p>` : "")
+    + (q.length ? "" : `<p class="ob-s">Çok satanlar</p>`)
+    + `<div class="chips">` + (ms.length ? ms.map(m => `<button class="chip" aria-pressed="${!!sec && ad(sec) === m}" data-obm="${esc(m)}">${esc(m)}</button>`).join("") : `<p class="ob-s">Bulunamadı. Başka bir yazımla dene (ör. "model y", "t10x").</p>`) + `</div>`;
+}
+function obSurum(id) {   // seçilen sürüm varsayılan araç olur (Araç ekle ile aynı kayıt)
+  const k = aracKayit(id); if (!k) return;
+  const [a] = aracNorm([{ id: k.id, marka: k.marka, model: k.model, surum: k.surum || "", kwh: k.kwh, wh: k.wh, ac: k.ac || null, dc: k.dc || null, k: k.k, dk: k.dk || null, dka: k.dk ? k.dka || "10-80" : null, brut: !!k.brut }]); if (!a) return;
+  const i = P.araclar.findIndex(x => x.id === a.id);
+  if (i >= 0) P.araclar.splice(i, 1); else if (P.araclar.length >= ARAC_EN_COK) P.araclar.pop();
+  P.araclar.unshift(a); P.arac = aracMarka(a.marka); OB.m = "";
+  an("profil", "kurulum araç " + a.marka); profileChanged();
+}
 function renderOb() {
   if ($("ob").hidden) return;
   const [t, alt, k] = OB.adim[OB.i], son = OB.i === OB.adim.length - 1;
   $("ob-t").textContent = t; $("ob-s").textContent = alt;
-  $("ob-c").innerHTML = k === "arac" ? ARACLAR.map(a => `<button class="chip" aria-pressed="${P.arac === a}" data-arac="${esc(a)}">${esc(a)}</button>`).join("")
+  if (k === "arac") {   // arama kutusu yeniden çizilmez (odak ve yazılan korunur)
+    if (!$("ob-q")) { $("ob-c").innerHTML = `<input id="ob-q" class="ob-q" type="search" placeholder="Aracını ara: ör. Togg T10X, Model Y" autocomplete="off" aria-label="Araç ara"><div id="ob-ar" class="ob-ar"></div>`; $("ob-q").value = OB.q; $("ob-q").oninput = e => { OB.q = e.target.value; OB.m = ""; obArac(); }; }
+    obArac();
+  } else $("ob-c").innerHTML = (
     // "ag" adımında önce birçok ağda geçen uygulamalar (P.uyg), sonra ağların kendi uygulamaları (P.ag)
-    : (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...uygChip(), ...agSecenek().filter(n => !appNet(n) && !agUyg().includes(n)).sort(tr).map(n => [n, n, "ag"])])
-      .map(([v, l, pk]) => `<button class="chip ${pk === "ag" && !agUyg().includes(v) ? "ag" : ""}" aria-pressed="${P[pk].includes(v)}" data-pk="${pk}" data-v="${esc(v)}">${pk === "uyg" || agUyg().includes(v) ? IC.uygulama : ""}${esc(l)}</button>`).join("");
+    (k === "banka" ? BANKS.map(b => [b.id, b.name, k]) : [...uygChip(), ...agSecenek().filter(n => !appNet(n) && !agUyg().includes(n)).sort(tr).map(n => [n, n, "ag"])])
+      .map(([v, l, pk]) => `<button class="chip ${pk === "ag" && !agUyg().includes(v) ? "ag" : ""}" aria-pressed="${P[pk].includes(v)}" data-pk="${pk}" data-v="${esc(v)}">${pk === "uyg" || agUyg().includes(v) ? IC.uygulama : ""}${esc(l)}</button>`).join(""));
   $("ob-d").innerHTML = OB.adim.map((_, i) => `<i class="${i === OB.i ? "on" : ""}"></i>`).join("");
   $("ob-next").textContent = son ? "Bitir" : "İleri";
 }
-function openOb() { OB.i = 0; $("ob").hidden = false; $("bd").hidden = false; renderOb(); $("ob").querySelector(".fs-b").scrollTop = 0; }
+function openOb() { OB.i = 0; OB.q = ""; OB.m = ""; $("ob").hidden = false; $("bd").hidden = false; renderOb(); $("ob").querySelector(".fs-b").scrollTop = 0; }
 function maybeOb() { if (!lsGet("wk.kurulum") && profileEmpty() && !P.arac && S.view === "harita" && $("bd").hidden) openOb(); }
 // Yardım: bulunulan ekranın simgeleri + alt çubuk. Yalnızca üstteki ? düğmesiyle açılır.
 function openGuide() {
@@ -4446,6 +4476,9 @@ function bindEvents() {
     else if (b.id === "q-mine") { S.bana = !useMine(); render(); }
     else if (b.id === "q-setup") show("profil");
     else if (d.arac) { P.arac = P.arac === d.arac ? "" : d.arac; profileChanged(); }
+    else if (d.obm) { OB.m = d.obm; obArac(); }
+    else if (d.obs) obSurum(d.obs);
+    else if (d.obg) { OB.m = ""; obArac(); }
     else if (b.closest("#v-rota") && rpTik(b, d)) {}
     else if (d.aekle || d.adz !== undefined || d.avs !== undefined || d.asil !== undefined) aracIs(d);
     else if (d.ps) psAc(d.ps);
