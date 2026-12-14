@@ -1028,17 +1028,18 @@ a{color:var(--pri)}
       <div id="rp-arac"></div>
       <div class="rp-tk"><div class="rp-tkh"><label for="rp-tk">Ortalama tüketim <small>(isteğe bağlı)</small></label><button class="rp-ib" data-tip="Ilık havada, karışık kullanımdaki ortalaman (kWh/100 km). Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir." aria-expanded="false" aria-controls="tip" aria-label="Ortalama tüketim hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off"></div>
       <h2>Şarj</h2>
-      <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input type="range" id="rp-s0" min="5" max="100" step="5" value="80"></div>
-      <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input type="range" id="rp-sv" min="5" max="60" step="5" value="15"></div>
+      <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input id="rp-s0" type="range" min="0" max="100" step="5" value="80"></div>
+      <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input id="rp-sv" type="range" min="0" max="100" step="5" value="15"></div>
       <div class="rp-agk">
         <label class="rp-chk"><input type="checkbox" id="rp-ag" aria-describedby="rp-agoz"> Yalnızca kullandığım şarj ağları ve uygulamalar</label>
         <p class="rp-agoz"><span id="rp-agoz"></span> <button class="linkbtn" data-rpprof="1">Profilini güncelle</button></p>
       </div>
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
-        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input type="range" id="rp-si" min="5" max="30" step="5" value="15"></div>
-        <div class="rp-sl"><label for="rp-sa">Durakta en az şarj et</label><output id="rp-sav"></output><input type="range" id="rp-sa" min="20" max="80" step="5" value="60"></div>
-        <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input type="range" id="rp-sm" min="60" max="100" step="5" value="80"></div>
+        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input id="rp-si" type="range" min="0" max="100" step="5" value="15"></div>
+        <div class="rp-sl"><label for="rp-sx">İstasyona varırken en fazla</label><output id="rp-sxv"></output><input id="rp-sx" type="range" min="0" max="100" step="5" value="30"></div>
+        <div class="rp-sl"><label for="rp-sa">Durakta en az şarj et</label><output id="rp-sav"></output><input id="rp-sa" type="range" min="0" max="100" step="5" value="65"></div>
+        <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input id="rp-sm" type="range" min="0" max="100" step="5" value="85"></div>
         <label class="rp-chk" style="margin-top:0"><input type="checkbox" id="rp-es" checked> Bir durağı kurtaracaksa daha yukarı şarj et</label>
         <p class="rp-l">İstasyonun en düşük gücü</p>
         <div class="chips" id="rp-guc"></div>
@@ -1469,7 +1470,7 @@ function decodeProfile(code) {
    AVM'deki istasyonlar (adında / tesis adında AVM, alışveriş merkezi, outlet, mall) 10:00–22:00, Haziran–Eylül 10:00–23:00 açık sayılır;
    planda varış ya da çıkış saati bunun dışında kalan AVM durağı çıkarılıp plan yeniden kurulur (kullanıcının seçtiği durak hariç).
    Anlık durum (dolu / arızalı) planı değiştirmez; durak ve alternatif listesinde uyarı olarak yazılır (planlama anındaki durum). */
-const RP = { a: null, b: null, d: [], ai: 0, guc: 50, sap: 5, hz: 120, tur: "ucuz", yol: null, aday: [], plan: null, zorla: new Set(), haric: new Set(), acik: -1,
+const RP = { a: null, b: null, d: [], ai: 0, guc: 100, sap: 1, hz: 130, tur: "ucuz", yol: null, aday: [], plan: null, zorla: new Set(), haric: new Set(), acik: -1,
   map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
 const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en az şarj (puan)
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
@@ -1486,14 +1487,26 @@ const rpSaat = ms => { const d = new Date(ms), s = d.toLocaleTimeString("tr-TR",
   return g === 0 ? s : g === 1 ? `yarın ${s}` : `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} ${s}`; };
 function rpAyarOku() {
   try { const j = JSON.parse(lsGet("wk.rota") || "null"); if (!j) return;
-    for (const k of ["s0", "sv", "si", "sa", "sm"]) if (Number.isFinite(j[k])) $("rp-" + k).value = j[k];
+    if (j.v !== 2) { for (const k of ["si", "sa", "sm", "guc", "sap", "hz"]) delete j[k]; }   // 14 Ara 2026: yeni varsayılanlar
+    for (const k of ["s0", "sv", "si", "sx", "sa", "sm"]) if (Number.isFinite(j[k])) $("rp-" + k).value = j[k];
     if (RP_GUC.includes(j.guc) || j.guc === 0) RP.guc = j.guc;
     if (RP_SAPS.includes(j.sap)) RP.sap = j.sap; if (RP_HZS.includes(j.hz)) RP.hz = j.hz;
     if (j.tk && typeof j.tk === "object") for (const [k, v] of Object.entries(j.tk)) if (v === null || (typeof v === "number" && v >= 8 && v <= 50)) RP.tk[k] = v;
     $("rp-ag").checked = !!j.ag; if (typeof j.es === "boolean") $("rp-es").checked = j.es; } catch {}
+  rpSinir();
 }
-function rpAyarYaz() { lsSet("wk.rota", JSON.stringify({ s0: +$("rp-s0").value, sv: +$("rp-sv").value, si: +$("rp-si").value, sa: +$("rp-sa").value, sm: +$("rp-sm").value, guc: RP.guc, sap: RP.sap, hz: RP.hz, ag: $("rp-ag").checked, es: $("rp-es").checked, tk: RP.tk })); }
-function rpSlider() { for (const k of ["s0", "sv", "si", "sa", "sm"]) $("rp-" + k + "v").textContent = "%" + $("rp-" + k).value; }
+function rpAyarYaz() { lsSet("wk.rota", JSON.stringify({ v: 2, s0: +$("rp-s0").value, sv: +$("rp-sv").value, si: +$("rp-si").value, sx: +$("rp-sx").value, sa: +$("rp-sa").value, sm: +$("rp-sm").value, guc: RP.guc, sap: RP.sap, hz: RP.hz, ag: $("rp-ag").checked, es: $("rp-es").checked, tk: RP.tk })); }
+// Kaydırıcılar 0–100; çiftlerde (varırken en az/en fazla, durakta en az/en fazla) aralarında en az %5 kalır, biri öbürünü iter
+const RP_CIFT = [["si", "sx"], ["sa", "sm"]];
+function rpSinir(k) {
+  const g = x => +$("rp-" + x).value, s = (x, v) => { $("rp-" + x).value = v; };
+  for (const x of ["s0", "sv", "si"]) if (g(x) < 5) s(x, 5);
+  for (const [lo, hi] of RP_CIFT) {
+    if (g(lo) < 5) s(lo, 5); if (g(lo) > 95) s(lo, 95); if (g(hi) < 10) s(hi, 10);
+    if (g(hi) - g(lo) < 5) { if (k === hi) s(lo, g(hi) - 5); else s(hi, g(lo) + 5); }
+  }
+}
+function rpSlider() { for (const k of ["s0", "sv", "si", "sx", "sa", "sm"]) $("rp-" + k + "v").textContent = "%" + $("rp-" + k).value; }
 function rotaAc() {
   if (!RP.hazir) {
     RP.hazir = true; rpAyarOku(); rpSlider(); rpCipCiz(); yerYukle();
@@ -1759,9 +1772,9 @@ function rpAdaylar() {
   RP.aday = l; RP.orta = orta;
 }
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
-function rpCoz1(tur, en, ex) {
+function rpCoz1(tur, en, ex, gev) {
   const a = P.araclar[RP.ai], kwh = rpNet(a), tepe = rpTepe(a);
-  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
+  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sx = gev ? 100 : +$("rp-sx").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
   const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
   const TS = new Map(), Tof = kw => TS.get(kw) || TS.set(kw, rpSure(tepe, kwh, kw)).get(kw);
   const pos = i => i === 0 ? 0 : i === n + 1 ? L : ad[i - 1].pos;
@@ -1778,7 +1791,7 @@ function rpCoz1(tur, en, ex) {
         if (pos(j) - pos(i) > menzil) break;
         const v = d - (Eof(j) - Eof(i) + detE(i) / 2 + detE(j) / 2) / kwh * 100;
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
-        if (v >= si) {
+        if (v >= si && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
           const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
           for (let t = Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5); t <= Math.min(100, ust); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
@@ -1794,7 +1807,7 @@ function rpCoz1(tur, en, ex) {
       }
     }
   }
-  if (!son) return null;
+  if (!son) return gev ? null : rpCoz1(tur, en, ex, true);   // sınırla plan çıkmıyorsa "en fazla" gevşetilir
   const dur = []; let [i, d] = son.onc;
   while (i > 0) { const st = D[i].get(d); dur.unshift({ x: ad[i - 1], var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * ad[i - 1].v, sarjDk: st.sarjDk }); [i, d] = st.onc; }
   // saatler: yola çıkış + sürüş (profil) + önceki durakların sapma, şarj ve 4 dk hazırlık süresi
@@ -1974,10 +1987,8 @@ function rpTik(b, d) {
   return false;
 }
 function rpBagla() {
-  for (const k of ["s0", "sv", "si", "sa", "sm"]) $("rp-" + k).addEventListener("input", () => {
-    // en az, en fazladan büyük olamaz: biri öbürünü iter
-    if (k === "sa" && +$("rp-sa").value > +$("rp-sm").value) $("rp-sm").value = $("rp-sa").value;
-    if (k === "sm" && +$("rp-sm").value < +$("rp-sa").value) $("rp-sa").value = $("rp-sm").value;
+  for (const k of ["s0", "sv", "si", "sx", "sa", "sm"]) $("rp-" + k).addEventListener("input", () => {
+    rpSinir(k);
     rpSlider(); clearTimeout(RP.st); RP.st = setTimeout(() => { rpAyarYaz(); if (RP.yol) rpCoz(); }, 150); });
   $("rp-ag").onchange = () => { rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
   $("rp-es").onchange = () => { rpAyarYaz(); if (RP.yol) rpCoz(); };
