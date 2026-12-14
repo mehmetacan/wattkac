@@ -524,6 +524,38 @@
    "u": "https://kampanya.fiat.com.tr/kataloglar/pdf/grande-panda.pdf",
    "kontrol": "2026-12-14",
    "alinti": "Fiat Türkiye Grande Panda katalog PDF'i (23.12.2025; kullanıcının tarayıcısından alınan kopya): Batarya Kapasitesi (kWh) 44; Şarj Girişi CCS Tip 2 + Spiral Kablo; Şarj süresi (%20'den %80'e) 100 kW DC Hızlı Şarj - MOD 4 27dk; 7,4 kW Yerleşik Şarj Cihazı; Ortalama Menzil (km) 320; Ortalama Enerji Tüketimi (kWh/100 km) 16,8 (WLTP)"
+  },
+  {
+   "marka": "Hyundai",
+   "model": "IONIQ 6",
+   "surum": "Advance 4x2 (Standart Menzil)",
+   "yil": 2026,
+   "kwh": 63.0,
+   "brut": true,
+   "menzil": 521,
+   "wltp_tuketim": 13.4,
+   "ac": 11,
+   "dk": 18,
+   "dka": "10-80",
+   "u": "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
+   "kontrol": "2026-12-14",
+   "alinti": "Hyundai IONIQ 6 dijital broşür (Ekim 2026), Teknik Özellikler: Lityum İyon Batarya Kapasitesi (kWh) 63.0; Menzil Birleşik* (km) 521; Enerji Tüketimi* (kWh/100km) (Birleşik) 13,4; Dâhili AC Şarj (OBC) Gücü (kW) 11; DC 350 kW Hızlı Şarj (%10-%80 Seviye) 18 dk; *WLTP"
+  },
+  {
+   "marka": "Hyundai",
+   "model": "IONIQ 6",
+   "surum": "Progressive 4x2 (Uzun Menzil)",
+   "yil": 2026,
+   "kwh": 84.0,
+   "brut": true,
+   "menzil": 680,
+   "wltp_tuketim": 13.5,
+   "ac": 11,
+   "dk": 18,
+   "dka": "10-80",
+   "u": "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
+   "kontrol": "2026-12-14",
+   "alinti": "Hyundai IONIQ 6 dijital broşür (Ekim 2026), Teknik Özellikler: Lityum İyon Batarya Kapasitesi (kWh) 84.0; Menzil Birleşik* (km) 680; Enerji Tüketimi* (kWh/100km) (Birleşik) 13,5; Dâhili AC Şarj (OBC) Gücü (kW) 11; DC 350 kW Hızlı Şarj (%10-%80 Seviye) 18 dk; *WLTP"
   }
  ]
 }
