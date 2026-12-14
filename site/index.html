@@ -1799,7 +1799,8 @@ function rpCoz1(tur, en, ex, gev) {
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
         if (v >= (zor(j) ? Math.min(si, RP_ERIS) : si) && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
           const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
-          for (let t = Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5); t <= Math.min(100, ust); t += 5) {
+          const alt = Math.min(100, Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5));   // dolu varılan (seçilmiş) durakta da en çok %100
+          for (let t = alt; t <= Math.min(100, Math.max(ust, alt)); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
             const dk = sh * 60 + x.detDk + RP_HAZ;
             // sınırın üstü (esnek): puan başına ek ceza; yalnızca bir durağı kurtardığında seçilir
