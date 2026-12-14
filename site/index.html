@@ -1440,13 +1440,19 @@ function decodeProfile(code) {
    duraklarda parça parça; "t": her noktaya sürüş süresi) alınır. Yoldan en fazla sapma sınırı içindeki DC istasyonları (yolHazirla) aday
    olur; aynı yerdeki aynı ağın cihazları tek aday sayılır.
    Tüketim (yol her 1 km'de):
-   · Taban: aracın batarya / WLTP menzili (90 km/s sabit hıza denk sayılır) ya da kullanıcının bildiği ortalama (ılık hava, karışık kullanım).
+   · Taban: aracın batarya / WLTP menzili ya da kullanıcının bildiği ortalama (ılık hava, karışık kullanım); 90 km/s sabit hızdaki tüketim
+     bunun 1/0,92'si sayılır (bağımsız 90 km/s menzil testlerinde araçlar WLTP menzilinin ~%90–95'ini yapıyor; ör. evkx.net Togg T10X
+     Uzun Menzil: 90 km/s 18,9, 120 km/s 25,2 kWh/100 km).
    · Hız: OSRM'nin o parçadaki ortalama hızı; otoyol hızında (≥ 90 km/s) kullanıcının seçtiği hız. Hız çarpanı RP_HIZ (90 km/s = 1;
-     virajlı 50–70 km/s yolda ~0,85; 120 km/s'de ~1,3).
+     120 km/s'de 1,36 (testlerde 120 km/s menzili 90 km/s'nin ~%72'si); 50–70 km/s ~0,93: virajlı ve yokuşlu yolda hızlanma-frenleme
+     sabit hızdaki kazancı yer, tüketim WLTP düzeyinde kalır).
    · Eğim: yükseklik site/yukseklik/*.bin (tools/yukseklik_uret.py, SRTM; 0,01° ızgara), 5 km kayan ortalama. Tırmanış enerjisi
      m·g·Δh / %88 verim; inişte %65'i geri kazanılır. Kütle ≈ 1450 + 8,5 × kWh + 150 kg (yolcu / yük).
    · Hava: tarih ve saate göre tahmin: Türkiye deniz seviyesi aylık ortalaması − 6,5 °C / 1000 m, gün içinde ±4 °C.
-     Sıcaklık çarpanı RP_SIC (20–25 °C = 1; 0 °C'de ~1,2; −10 °C'de ~1,36; 35 °C'de klima ~1,08). Trafik, rüzgâr hesaba katılmaz.
+     Sıcaklık çarpanı RP_SIC (20–25 °C = 1; 10 °C'de 1,11; 5 °C'de 1,19; 0 °C'de 1,27; −10 °C'de 1,45; 35 °C'de klima 1,09): ısıtma,
+     soğuk batarya, yoğun hava ve artan yuvarlanma direnci. Gerçek kış verileri: 10 °C altında her 5 °C düşüşte ~+2,4 kWh/100 km
+     (Hao vd. 2019, 197 araç); 25 °C'den 0 °C'ye ~%21 artış (yalnızca sürüş direnci). Kullanıcı kışın Togg T10X Uzun Menzil ile
+     Antalya→Anamur'da ~%70 batarya harcadığını bildirdi (13 Ara 2026); bu tablolarla model ~%67 veriyor. Trafik, rüzgâr hesaba katılmaz.
    Şarj süresi: %50'ye kadar aracın tepe gücü, %80'de yarısı, %100'de ~%15'i; istasyonun gücüyle sınırlı (üreticinin %X-Y süresiyle ayarlı).
    Ödenen enerji = bataryaya giren × 1,06. Plan: duraklar yol sırasıyla bir yönlü çizge; her durakta çıkış şarjı %5'lik adımlarla (dinamik
    programlama). "En ucuz": TL + bekleme (1,5 TL/dk) + durak başına 100 TL (fazladan durak yalnızca belirgin tasarrufta); "En hızlı": dakika + durak başına 10 dk (fazladan durak yalnızca belirgin zaman kazancında). Her durağa 6 dk
@@ -1464,8 +1470,9 @@ const RP = { a: null, b: null, d: [], ai: 0, guc: 50, sap: 5, hz: 120, tur: "ucu
   map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
 const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en az şarj (puan)
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
-const RP_HIZ = [[0, .95], [30, .86], [50, .82], [70, .87], [90, 1], [100, 1.08], [110, 1.18], [120, 1.3], [130, 1.43], [140, 1.57], [170, 2]];
-const RP_SIC = [[-25, 1.55], [-10, 1.36], [-5, 1.28], [0, 1.2], [5, 1.13], [10, 1.07], [15, 1.02], [20, 1], [25, 1], [30, 1.04], [35, 1.08], [45, 1.14]];
+const RP_HIZ = [[0, 1.02], [30, .96], [50, .93], [70, .94], [90, 1], [100, 1.1], [110, 1.22], [120, 1.36], [130, 1.5], [140, 1.65], [170, 2.1]];
+const RP_SIC = [[-25, 1.7], [-10, 1.45], [-5, 1.36], [0, 1.27], [5, 1.19], [10, 1.11], [15, 1.04], [20, 1], [25, 1], [30, 1.04], [35, 1.09], [45, 1.16]];
+const RP_TABAN = .92;   // karışık kullanım (WLTP) tüketimi / 90 km/s sabit hızdaki tüketim
 const RP_AY = [6, 7, 10, 14, 19, 24, 27, 27, 23, 17, 12, 8];   // Türkiye, deniz seviyesine indirgenmiş aylık ortalama (°C), ayın ortası
 const tablo = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const [a, p] = t[i - 1], [b, q] = t[i]; return p + (q - p) * (x - a) / (b - a); } return t[t.length - 1][1]; };
 const rpTL = v => fmtAdet(Math.round(v)) + " TL";
@@ -1601,7 +1608,7 @@ function rpSicaklik(ms, h) {
 }
 // Araç + ayarlar için yol boyunca birikimli enerji (kWh) ve süre (sn)
 function rpEnerji(a) {
-  const pr = RP.yol.pr, tkU = rpTkAl(a), taban = tkU ? tkU / 100 / .95 : a.wh / 1000, kutle = 1450 + 8.5 * a.kwh + 150;
+  const pr = RP.yol.pr, tkU = rpTkAl(a), taban = (tkU ? tkU / 100 / .95 : a.wh / 1000) / RP_TABAN, kutle = 1450 + 8.5 * a.kwh + 150;
   const E = [0], T = [0], n = pr.pos.length; let top = 0, yuks = 0, sicMin = Infinity, sicMax = -Infinity, ag = 0;
   for (let k = 1; k < n; k++) {
     const d = (pr.pos[k] - pr.pos[k - 1]) / 1000; if (d <= 0) { E.push(E[k - 1]); T.push(T[k - 1]); continue; }
