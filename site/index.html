@@ -1035,7 +1035,7 @@ a{color:var(--pri)}
       </div>
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
-        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input type="range" id="rp-si" min="5" max="30" step="5" value="10"></div>
+        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input type="range" id="rp-si" min="5" max="30" step="5" value="15"></div>
         <div class="rp-sl"><label for="rp-sa">Durakta en az şarj et</label><output id="rp-sav"></output><input type="range" id="rp-sa" min="20" max="80" step="5" value="60"></div>
         <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input type="range" id="rp-sm" min="60" max="100" step="5" value="80"></div>
         <label class="rp-chk" style="margin-top:0"><input type="checkbox" id="rp-es" checked> Bir durağı kurtaracaksa daha yukarı şarj et</label>
@@ -1382,6 +1382,7 @@ function aracNorm(arr) {
     const dk = num(x.dk, 5, 240); if (dk && /^\d{1,2}-\d{2,3}$/.test(x.dka || "")) { o.dk = dk; o.dka = x.dka; }
     const ad = str(x.ad, 30).trim(), tk = num(x.tk, 80, 500);
     if (ad) o.ad = ad; if (tk) o.tk = tk;
+    if (typeof x.brut === "boolean") o.brut = x.brut;   // kwh brüt kapasite mi (rota planlamada net ≈ brüt × RP_NET)
     return o;
   }).filter(o => o.marka && o.model && o.kwh);
 }
@@ -1457,8 +1458,9 @@ function decodeProfile(code) {
    Ödenen enerji = bataryaya giren × 1,06. Plan: duraklar yol sırasıyla bir yönlü çizge; her durakta çıkış şarjı %5'lik adımlarla (dinamik
    programlama). "En ucuz": TL + bekleme (1,5 TL/dk) + durak başına 100 TL (fazladan durak yalnızca belirgin tasarrufta); "En hızlı": dakika + durak başına 10 dk (fazladan durak yalnızca belirgin zaman kazancında). Her durağa 6 dk
    hazırlık (girip park etmek, fişi takmak, ödeme) eklenir; durakta en az 10 puan şarj edilir (1–2 dakikalık anlamsız duraklar çıkmasın) ve en az "Durakta en az şarj et" (varsayılan %60) kadar.
-   "Durakta normalde en fazla" esnektir (varsayılan): sınırın üstüne çıkmak puan başına ek maliyet sayılır (ucuz 3 TL, hızlı 0,2 dk),
-   bu yüzden yalnızca bir durağı kurtardığında seçilir. Fiyat: istasyonun DC fiyatı,
+   "Durakta normalde en fazla" esnektir (varsayılan): sınırın üstüne en çok %90'a kadar çıkılır; bu puan başına ek maliyet sayılır
+   (ucuz 3 TL, hızlı 0,2 dk), bu yüzden yalnızca bir durağı kurtardığında seçilir. İstasyona varırken en az varsayılanı %15.
+   Yüzdeler net kapasiteyle hesaplanır (RP_NET). Fiyat: istasyonun DC fiyatı,
    ağın herkese açık indirimi ve profildeki kart / uygulama kampanyası. Kullanıcı bir durağı çıkarabilir ya da yakındaki başka istasyonla
    değiştirebilir (o istasyon zorunlu durak olur).
    Sapma: önce yola düz uzaklığın 2,4 katı sayılır; ardından adayların gerçek sapması /api/sapma'dan (Yol üstü ile aynı: istasyondan 5 km
@@ -1472,7 +1474,10 @@ const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en
 const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
 const RP_HIZ = [[0, 1.02], [30, .96], [50, .93], [70, .94], [90, 1], [100, 1.12], [110, 1.26], [120, 1.42], [130, 1.58], [140, 1.75], [170, 2.25]];
 const RP_SIC = [[-25, 1.7], [-10, 1.45], [-5, 1.36], [0, 1.27], [5, 1.19], [10, 1.11], [15, 1.04], [20, 1], [25, 1], [30, 1.04], [35, 1.09], [45, 1.16]];
-const RP_TABAN = .92;   // karışık kullanım (WLTP) tüketimi / 90 km/s sabit hızdaki tüketim
+const RP_TABAN = .92;
+// Kullanılabilir kapasite: üretici yalnızca brüt kapasite verdiyse net ≈ brüt × 0,95. Aracın gösterdiği % ve kWh/100 km net kapasiteye
+// göredir; tüketim çarpanları bu göstergelere (kullanıcı ölçümleri) göre ayarlandığı için yüzde hesabı da net kapasiteyle yapılır.
+const RP_NET = .95, rpNet = a => a.brut ? a.kwh * RP_NET : a.kwh;   // karışık kullanım (WLTP) tüketimi / 90 km/s sabit hızdaki tüketim
 const RP_AY = [6, 7, 10, 14, 19, 24, 27, 27, 23, 17, 12, 8];   // Türkiye, deniz seviyesine indirgenmiş aylık ortalama (°C), ayın ortası
 const tablo = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const [a, p] = t[i - 1], [b, q] = t[i]; return p + (q - p) * (x - a) / (b - a); } return t[t.length - 1][1]; };
 const rpTL = v => fmtAdet(Math.round(v)) + " TL";
@@ -1630,7 +1635,7 @@ function rpTepe(a) {
   const dc = a.dc || 50;
   if (a.dk && a.dka) {
     const [lo, hi] = a.dka.split("-").map(Number); let t = 0;
-    for (let s = lo; s < hi; s++) t += a.kwh / 100 / (dc * rpEgri(s + .5));
+    for (let s = lo; s < hi; s++) t += rpNet(a) / 100 / (dc * rpEgri(s + .5));
     const k = t / (a.dk / 60); return dc * Math.max(.4, Math.min(1.3, k));
   }
   return dc * .9;
@@ -1675,6 +1680,12 @@ async function rpPlanla() {
   if (!a) { msg("Önce aracını ekle.", true); return; }
   if (!RP.b) { msg("Nereye gideceğini seç.", true); $("rp-b").focus(); return; }
   if (!rpTkOku()) { msg("Tüketim 8 ile 50 kWh/100 km arasında olmalı.", true); $("rp-tk").focus(); return; }
+  // eski profillerdeki araçta brüt/net bilgisi yok: araclar.json'dan tamamlanır
+  if (P.araclar.some(v => !("brut" in v))) try {
+    const d = await aracVeri();
+    for (const v of P.araclar) if (!("brut" in v)) { const k = d.araclar.find(x => x.id === v.id); v.brut = !!(k && k.brut); }
+    saveProfile();
+  } catch {}
   RP.calis = true; $("rp-go").disabled = true; rpAyarYaz();
   try {
     let bas = RP.a;
@@ -1748,7 +1759,7 @@ function rpAdaylar() {
 }
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
 function rpCoz1(tur, en, ex) {
-  const a = P.araclar[RP.ai], kwh = a.kwh, tepe = rpTepe(a);
+  const a = P.araclar[RP.ai], kwh = rpNet(a), tepe = rpTepe(a);
   const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
   const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
   const TS = new Map(), Tof = kw => TS.get(kw) || TS.set(kw, rpSure(tepe, kwh, kw)).get(kw);
@@ -1767,7 +1778,7 @@ function rpCoz1(tur, en, ex) {
         const v = d - (Eof(j) - Eof(i) + detE(i) / 2 + detE(j) / 2) / kwh * 100;
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
         if (v >= si) {
-          const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? 100 : olagan;
+          const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
           for (let t = Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5); t <= Math.min(100, ust); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
             const dk = sh * 60 + x.detDk + RP_HAZ;
@@ -2046,7 +2057,7 @@ function aracSurum(eski) {
 }
 function aracKaydet() {
   const k = aracKayit($("as-surum").value), eski = AR.i >= 0 ? P.araclar[AR.i] : null;
-  const o = k ? { id: k.id, marka: k.marka, model: k.model, surum: k.surum || "", kwh: k.kwh, wh: k.wh, ac: k.ac || null, dc: k.dc || null, k: k.k, dk: k.dk || null, dka: k.dk ? k.dka || "10-80" : null } : { ...eski };
+  const o = k ? { id: k.id, marka: k.marka, model: k.model, surum: k.surum || "", kwh: k.kwh, wh: k.wh, ac: k.ac || null, dc: k.dc || null, k: k.k, dk: k.dk || null, dka: k.dk ? k.dka || "10-80" : null, brut: !!k.brut } : { ...eski };
   delete o.ad;
   const ad = $("as-ad").value.trim().slice(0, 30); if (ad) o.ad = ad;
   const [a] = aracNorm([o]); if (!a) return;
