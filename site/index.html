@@ -577,6 +577,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-tk{margin-top:12px}.rp-tkh{display:flex;align-items:center;gap:2px;margin-bottom:6px}.rp-tk label{font:600 14px var(--font)}
 .rp-ib{width:32px;height:32px;border:0;background:none;color:var(--ico);display:grid;place-items:center;border-radius:50%;margin:-6px 0}
 .rp-ib svg{width:18px;height:18px}.rp-tk small,.rp-l small{font-weight:500;color:var(--mut)}
+.rp-ay{font:500 12.5px/1.4 var(--font);color:var(--mut);margin:2px 0 6px}
 .rp-oz2{font:500 12.5px/1.5 var(--font);color:var(--mut);margin:-2px 2px 10px}
 .rp-prof{margin:-4px 0 12px}.rp-prof svg{display:block;width:100%;height:84px}
 .rp-prof .ax{font:600 10px var(--font);fill:var(--mut)}
@@ -1872,6 +1873,8 @@ function rpCiz() {
   $("rp-oz").innerHTML = [[`${fmtAdet(Math.round(yol.km))} km`, "Mesafe"], [sureAd(Math.round(top)), `Varış ${rpSaat(pl.varis_t)}`], [pl.dur.length ? sureAd(Math.round(pl.sarjDk)) : "—", `${pl.dur.length} şarj durağı`], [pl.dur.length ? rpTL(pl.tl) : "—", "Şarj maliyeti"]]
     .map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
   const kmTxt = m => `${fmtAdet(Math.round(m / 1000))}. km`;
+  // ayak: önceki duraktan (ya da çıkıştan) bu noktaya mesafe ve modelin ortalama tüketimi
+  const ayak = (m0, m1) => m1 - m0 < 1000 ? "" : `<p class="rp-ay">Önceki noktadan ${fmtAdet(Math.round((m1 - m0) / 1000))} km · ort. ${vg((rpAt(en.E, m1) - rpAt(en.E, m0)) / (m1 - m0) * 1e5)} kWh/100 km</p>`;
   const li = [];
   li.push(`<li><span class="rp-k uc" aria-hidden="true"></span><div class="rp-c uc"><h3>${esc(yol.nok[0].ad)}</h3><p class="m">Çıkış ${rpSaat(RP.t0)} · %${pl.s0} şarj · ${esc(aracAd(a))}</p></div></li>`);
   pl.dur.forEach((z, i) => {
@@ -1879,7 +1882,7 @@ function rpCiz() {
     li.push(`<li><span class="rp-k" aria-hidden="true">${i + 1}</span><div class="rp-c">
       <h3>${esc(pretty(s.brand))} · ${esc(s.name)}</h3>
       <p class="m">${kmTxt(x.pos)} · ${x.kwYok ? "DC, gücü bilinmiyor (50 kW sayıldı)" : `DC ${Math.round(x.kw)} kW`} · ${rpSapTxt(x)}${s.y ? " · " + rpOlanak(s) : ""}</p>
-      ${rpUyari(s, z.var_t, z.cik_t)}
+      ${ayak(i ? pl.dur[i - 1].x.pos : 0, x.pos)}${rpUyari(s, z.var_t, z.cik_t)}
       <div class="rp-cs"><span class="sa">Varış ${rpSaat(z.var_t)}</span><span class="sa">Çıkış ${rpSaat(z.cik_t)}</span></div>
       <div class="rp-bar"><span>%${Math.round(z.var)}</span><i aria-hidden="true"><u style="width:${z.var}%"></u><b style="left:${z.var}%;width:${z.cik - z.var}%"></b></i><span>%${z.cik}</span></div>
       <div class="rp-cs"><span>${vg(z.kwh)} kWh</span><span>~${Math.round(z.sarjDk)} dk şarj</span><span>${f ? `≈ ${rpTL(z.tl)}` : "fiyat bilinmiyor"}</span>${f ? `<span>${fmtNum(f.v)} TL/kWh${f.c ? ` <em>· ${esc(f.c.kurum || "")} indirimi</em>` : ""}</span>` : ""}</div>
@@ -1890,7 +1893,7 @@ function rpCiz() {
     </div></li>`);
   });
   const son = yol.nok[yol.nok.length - 1];
-  li.push(`<li><span class="rp-k son" aria-hidden="true"></span><div class="rp-c uc"><h3>${esc(son.ad)}</h3><p class="m">Varış ${rpSaat(pl.varis_t)} · ~%${Math.round(pl.varis)} şarj · sürüş ${sureAd(Math.round(pl.surusDk))}</p></div></li>`);
+  li.push(`<li><span class="rp-k son" aria-hidden="true"></span><div class="rp-c uc"><h3>${esc(son.ad)}</h3><p class="m">Varış ${rpSaat(pl.varis_t)} · ~%${Math.round(pl.varis)} şarj · sürüş ${sureAd(Math.round(pl.surusDk))}</p>${ayak(pl.dur.length ? pl.dur[pl.dur.length - 1].x.pos : 0, yol.L)}</div></li>`);
   $("rp-dur2").innerHTML = li.join("");
   // Google Haritalar: ara duraklar ve şarj durakları yol sırasıyla
   const ara = yol.ara.map((pi, k) => ({ pos: yol.kum[pi], y: yol.nok[k + 1] })), dur = pl.dur.map(z => ({ pos: z.x.pos, y: z.x.s }));
