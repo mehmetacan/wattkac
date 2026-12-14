@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-13",
+  "guncelleme": "2026-12-14",
   "son_kontrol": "2026-12-13",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1600,7 +1600,20 @@
     {
       "id": "shell",
       "name": "Shell Recharge",
-      "own": [],
+      "own": [
+        {
+          "big": "Gece tarifesi",
+          "kisa": "22:00–04:59",
+          "herkese": true,
+          "det": "Aralık'ta 22:00–04:59 arası 34 ilde 130'dan fazla istasyonda DC'de %20'ye varan indirim; gece fiyatı istasyona göre 10,99–13,99 TL",
+          "son": "31 Aralık",
+          "link": "https://www.shell.com.tr/suruculer/shell-recharge-turkiye/fiyat-tarifesi.html",
+          "bas": "2026-12-01",
+          "bit": "2026-12-31",
+          "kosul": "Shell Recharge Aralık 2026 gece tarifesi: 22:00–04:59 arasında başlatılan DC şarjlarda, istasyona göre gündüz fiyatı 13,99–16,99 olan tarife gece 10,99–13,99 TL/kWh. Geçerli istasyonlar ve fiyatları: data/saatli_tarife.json → shell (harita istasyon bazında gösterir). Garanti BBVA kartlarıyla ek %50 bonus kampanyasıyla birleşir. Shell: eklenen ya da çıkarılan istasyonlar olabilir, şarjdan önce uygulamadan kontrol edin. Kaynak: Shell Recharge uygulaması (kullanıcı kontrolü, 14 Aralık 2026).",
+          "eklendi": "2026-12-14"
+        }
+      ],
       "banks": [
         [
           "Garanti BBVA",
@@ -1608,8 +1621,8 @@
         ]
       ],
       "cover": {
-        "big": "%50 bonus",
-        "sub": "Garanti BBVA kartlarıyla",
+        "big": "Gece %20'ye varan",
+        "sub": "22:00–04:59 · DC 10,99 TL/kWh'den başlayan",
         "son": "31 Aralık"
       }
     },
