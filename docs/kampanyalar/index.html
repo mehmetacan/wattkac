@@ -1618,7 +1618,7 @@ function rpEnerji(a) {
   const E = [0], T = [0], n = pr.pos.length; let top = 0, yuks = 0, sicMin = Infinity, sicMax = -Infinity, ag = 0;
   for (let k = 1; k < n; k++) {
     const d = (pr.pos[k] - pr.pos[k - 1]) / 1000; if (d <= 0) { E.push(E[k - 1]); T.push(T[k - 1]); continue; }
-    const dt = Math.max(1, pr.ts[k] - pr.ts[k - 1]), v0 = d / (dt / 3600), v = v0 >= 90 ? RP.hz : v0 >= 80 ? Math.max(v0, RP.hz - 10) : Math.max(15, v0);
+    const dt = Math.max(1, pr.ts[k] - pr.ts[k - 1]), v0 = d / (dt / 3600), v = v0 >= 90 ? RP.hz : v0 >= 80 ? Math.max(v0, Math.min(RP.hz - 10, 110)) : Math.max(15, v0);
     const sic = rpSicaklik(RP.t0 + T[k - 1] * 1000, (pr.h[k] + pr.h[k - 1]) / 2), gs = tablo(RP_SIC, sic);
     sicMin = Math.min(sicMin, sic); sicMax = Math.max(sicMax, sic); ag += gs * d;
     const dh = pr.h[k] - pr.h[k - 1], ep = kutle * 9.81 * dh / 3.6e6;
@@ -1901,7 +1901,7 @@ function rpCiz() {
   const ll = y => `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`;
   const g = `https://www.google.com/maps/dir/?api=1${yol.nok[0].konum ? "" : `&origin=${ll(yol.nok[0])}`}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`;
   $("rp-alt").innerHTML = `<a class="btn primary" href="${g}" target="_blank" rel="noopener">Google Haritalar'da başlat</a>${RP.zorla.size || RP.haric.size ? `<button class="btn" data-rpsifir="1">Önerilen duraklara dön</button>` : ""}<button class="btn" data-rpyol="1" aria-expanded="${!$("rp-yolda").hidden}">Yoldayım: kalan yolu yeniden planla</button>`;
-  $("rp-not").textContent = (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${RP.hz - 10} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
+  $("rp-not").textContent = (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${Math.min(RP.hz - 10, 110)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
   rpHarita(pl);
   rpDurumIste(pl);
 }
