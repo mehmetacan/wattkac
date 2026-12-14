@@ -1785,7 +1785,7 @@ function rpAdaylar() {
   RP.aday = l; RP.orta = orta;
 }
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
-function rpCoz1(tur, en, ex, gev) {
+function rpCoz1(tur, en, ex, gev, dusuk) {   // dusuk: başlangıç şarjı düşük; ilk istasyona "varırken en az"ın altında varılabilir
   const a = P.araclar[RP.ai], kwh = rpNet(a), tepe = rpTepe(a);
   const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sx = gev ? 100 : +$("rp-sx").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
   const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
@@ -1804,7 +1804,8 @@ function rpCoz1(tur, en, ex, gev) {
         if (pos(j) - pos(i) > menzil) break;
         const v = d - (Eof(j) - Eof(i) + detE(i) / 2 + detE(j) / 2) / kwh * 100;
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
-        if (v >= (zor(j) ? Math.min(si, RP_ERIS) : si) && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
+        const lim = i === 0 && dusuk ? Math.min(si, Math.max(1, Math.floor(s0 / 2))) : zor(j) ? Math.min(si, RP_ERIS) : si;
+        if (v >= lim && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
           const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
           const alt = Math.min(100, Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5));   // dolu varılan (seçilmiş) durakta da en çok %100
           for (let t = alt; t <= Math.min(100, Math.max(ust, alt)); t += 5) {
@@ -1821,7 +1822,8 @@ function rpCoz1(tur, en, ex, gev) {
       }
     }
   }
-  if (!son) return gev ? null : rpCoz1(tur, en, ex, true);   // sınırla plan çıkmıyorsa "en fazla" gevşetilir
+  // sınırla plan çıkmıyorsa önce "en fazla" gevşetilir; yine yoksa ve başlangıç şarjı düşükse ilk istasyona daha az şarjla varılabilir
+  if (!son) return !gev ? rpCoz1(tur, en, ex, true) : !dusuk && s0 < si + 10 ? rpCoz1(tur, en, ex, true, true) : null;
   const dur = []; let [i, d] = son.onc;
   while (i > 0) { const st = D[i].get(d); dur.unshift({ x: ad[i - 1], var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * ad[i - 1].v, sarjDk: st.sarjDk }); [i, d] = st.onc; }
   // saatler: yola çıkış + sürüş (profil) + önceki durakların sapma, şarj ve 4 dk hazırlık süresi
@@ -1928,7 +1930,8 @@ function rpCiz() {
   const ll = y => `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`;
   const g = `https://www.google.com/maps/dir/?api=1${yol.nok[0].konum ? "" : `&origin=${ll(yol.nok[0])}`}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`;
   $("rp-alt").innerHTML = `<a class="btn primary" href="${g}" target="_blank" rel="noopener">Google Haritalar'da başlat</a>${RP.zorla.size || RP.haric.size ? `<button class="btn" data-rpsifir="1">Önerilen duraklara dön</button>` : ""}<button class="btn" data-rpyol="1" aria-expanded="${!$("rp-yolda").hidden}">Yoldayım: kalan yolu yeniden planla</button>`;
-  $("rp-not").textContent = (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${Math.min(RP.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
+  const ilkZ = pl.dur[0], dusukBas = ilkZ && ilkZ.var < +$("rp-si").value;
+  $("rp-not").textContent = (dusukBas ? `Başlangıç şarjın düşük: ilk durağa yaklaşık %${Math.max(0, Math.round(ilkZ.var))} şarjla varırsın, bu yüzden en yakın uygun istasyon seçildi. ` : "") + (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${Math.min(RP.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
   rpHarita(pl);
   rpDurumIste(pl);
 }
