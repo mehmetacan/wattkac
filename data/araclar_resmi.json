@@ -506,6 +506,24 @@
    "u": "https://www.hyundai.com/tr/tr/modeller/ioniq3/menzil-ve-sarj.html",
    "kontrol": "2026-12-14",
    "alinti": "343 km’ye kadar menzil sunan 42,2 kWh batarya veya 482 km’ye kadar sınıfının lideri menzil sunan 61 kWh batarya; IONIQ 3, yalnızca 30 dakikada %10’dan %80’e şarj olabiliyor; AC şarj çözümleriyle 22 kW’a kadar; Menzil, WLTP döngüsüne göre belirlenmiştir."
+  },
+  {
+   "marka": "Fiat",
+   "model": "Grande Panda",
+   "surum": "La Prima Elektrikli",
+   "yil": 2025,
+   "kwh": 44,
+   "brut": true,
+   "menzil": 320,
+   "wltp_tuketim": 16.8,
+   "ac": 7.4,
+   "dc": 100,
+   "dk": 27,
+   "dka": "20-80",
+   "soket": "CCS2",
+   "u": "https://www.fiat.com.tr/",
+   "kontrol": "2026-12-14",
+   "alinti": "Fiat Türkiye Grande Panda teknik özellikler (kullanıcının tarayıcısından alınan PDF, 23.12.2025; fiat.com.tr bot korumalı): Batarya Kapasitesi (kWh) 44; Şarj Girişi CCS Tip 2 + Spiral Kablo; Şarj süresi (%20'den %80'e) 100 kW DC Hızlı Şarj - MOD 4 27dk; 7,4 kW Yerleşik Şarj Cihazı; Ortalama Menzil (km) 320; Ortalama Enerji Tüketimi (kWh/100 km) 16,8 (WLTP)"
   }
  ]
 }
