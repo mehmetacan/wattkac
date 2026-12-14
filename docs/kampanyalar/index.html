@@ -573,7 +573,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-chk{display:flex;gap:8px;align-items:center;font:500 14px var(--font);margin:12px 0 4px}.rp-chk input{width:20px;height:20px;accent-color:var(--pri)}
 .rp-go{width:100%;margin-top:12px}
 .rp-t0{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:12px 0 0 22px}
-.rp-t0 label{font:600 14px var(--font)}.rp-t0 .field{padding:9px 10px;min-height:40px}.rp-t0 span{grid-column:2;font:500 12px var(--font);color:var(--mut)}
+.rp-t0 label{font:600 14px var(--font)}.rp-t0 .field{padding:9px 10px;min-height:40px}
 .rp-tk{margin-top:12px}.rp-tkh{display:flex;align-items:center;gap:2px;margin-bottom:6px}.rp-tk label{font:600 14px var(--font)}
 .rp-ib{width:32px;height:32px;border:0;background:none;color:var(--ico);display:grid;place-items:center;border-radius:50%;margin:-6px 0}
 .rp-ib svg{width:18px;height:18px}.rp-tk small,.rp-l small{font-weight:500;color:var(--mut)}
@@ -1023,7 +1023,7 @@ a{color:var(--pri)}
         <div class="rp-sug" id="rp-sug" role="listbox" hidden></div>
       </div>
       <button class="linkbtn" id="rp-durak">+ Ara durak ekle</button>
-      <div class="rp-t0"><label for="rp-t0">Yola çıkış</label><input type="datetime-local" class="field" id="rp-t0" aria-describedby="rp-t0n"><span id="rp-t0n">Boş: şimdi</span></div>
+      <div class="rp-t0"><label for="rp-t0">Yola çıkış</label><input type="datetime-local" class="field" id="rp-t0"></div>
       <h2>Araç</h2>
       <div id="rp-arac"></div>
       <div class="rp-tk"><div class="rp-tkh"><label for="rp-tk">Ortalama tüketim <small>(isteğe bağlı)</small></label><button class="rp-ib" data-tip="Ilık havada, karışık kullanımdaki ortalaman (kWh/100 km). Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir." aria-expanded="false" aria-controls="tip" aria-label="Ortalama tüketim hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off"></div>
@@ -1473,7 +1473,7 @@ function decodeProfile(code) {
 const RP = { a: null, b: null, d: [], ai: 0, guc: 100, sap: 1, hz: 130, tur: "ucuz", yol: null, aday: [], plan: null, zorla: new Set(), haric: new Set(), acik: -1,
   map: null, kat: null, c: new Map(), sug: { el: null, l: [], i: -1, t: null, ac: null }, hazir: false, calis: false, tk: {}, sapC: new Map(), sapBek: 0 };
 const RP_HAZ = 6, RP_EN_AZ = 10;   // durak başına hazırlık (dk), durakta en az şarj (puan)
-const RP_GUC = [50, 100, 150], RP_SAPS = [1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
+const RP_GUC = [50, 100, 150], RP_SAPS = [0.5, 1, 2, 5, 10], RP_HZS = [100, 110, 120, 130, 140], RP_KAYIP = 1.06, RP_ADIM = 1000;
 const RP_HIZ = [[0, 1.02], [30, .96], [50, .93], [70, .94], [90, 1], [100, 1.12], [110, 1.26], [120, 1.42], [130, 1.58], [140, 1.75], [170, 2.25]];
 const RP_SIC = [[-25, 1.7], [-10, 1.45], [-5, 1.36], [0, 1.27], [5, 1.19], [10, 1.11], [15, 1.04], [20, 1], [25, 1], [30, 1.04], [35, 1.09], [45, 1.16]];
 const RP_TABAN = .92;
@@ -1512,13 +1512,14 @@ function rotaAc() {
     RP.hazir = true; rpAyarOku(); rpSlider(); rpCipCiz(); yerYukle();
     if (!M.map) openMap();   // istasyon verisi harita ile birlikte yüklenir (harita gizli kalır)
   }
+  rpT0Simdi();
   rpAracCiz(); rpDurCiz();
   if (RP.map) setTimeout(() => RP.map.invalidateSize(), 50);
 }
 function rpCipCiz() {
   const cip = (el, l, v, at) => $(el).innerHTML = l.map(([k, t]) => `<button class="chip" data-${at}="${k}" aria-pressed="${String(v) === String(k)}">${t}</button>`).join("");
   cip("rp-guc", [[0, "Hepsi"], ...RP_GUC.map(k => [k, k + " kW+"])], RP.guc, "rpg");
-  cip("rp-sap", RP_SAPS.map(k => [k, k + " km"]), RP.sap, "rpsap");
+  cip("rp-sap", RP_SAPS.map(k => [k, k < 1 ? k * 1000 + " m" : k + " km"]), RP.sap, "rpsap");
   cip("rp-hz", RP_HZS.map(k => [k, k + " km/s"]), RP.hz, "rphz");
 }
 // Kullanıcının bildiği tüketim araç başına bu cihazda saklanır (eski sürümde araca kaydedilen değer ilk açılışta buraya taşınır)
@@ -1686,6 +1687,9 @@ async function rpYolAl(nok) {
   });
   return { p, km, dk, ara, t };
 }
+// Yola çıkış alanı şu anki saatle dolu gelir; kişi değiştirmediyse her açılışta ve planlamada şimdiye güncellenir
+function rpT0Simdi() { if (RP.t0Elle && $("rp-t0").value) return; const d = new Date(), z = n => String(n).padStart(2, "0"); RP.t0Elle = false;
+  $("rp-t0").value = `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
 const rpT0 = () => { const v = $("rp-t0").value; const t = v ? new Date(v).getTime() : NaN; return Number.isFinite(t) ? t : Date.now(); };
 async function rpPlanla() {
   if (RP.calis) return;
@@ -1732,7 +1736,7 @@ async function rpYoldayim() {
     yolIlerle(y);
     const gecti = y.disari ? 0 : y.ilk || 0, aralar = RP.d.filter(Boolean);
     RP.d = aralar.filter((_, i) => y.kum[y.ara[i]] > gecti + 2000);
-    RP.a = null; $("rp-s0").value = Math.max(5, Math.round(+$("rp-ys").value / 5) * 5); rpSlider(); $("rp-t0").value = "";
+    RP.a = null; $("rp-s0").value = Math.max(5, Math.round(+$("rp-ys").value / 5) * 5); rpSlider(); RP.t0Elle = false; rpT0Simdi();
     $("rp-yolda").hidden = true; rpDurCiz(); an("rota", "yoldayım");
     await rpPlanla();
   } finally { $("rp-ygo").disabled = false; }
@@ -1852,7 +1856,7 @@ function rpCozSaatli(tur, en) {
 }
 function rpCoz() {
   const a = P.araclar[RP.ai]; if (!a || !RP.yol) return;
-  RP.t0 = rpT0(); RP.en = rpEnerji(a);
+  rpT0Simdi(); RP.t0 = rpT0(); RP.en = rpEnerji(a);
   RP.plan = { ucuz: rpCozSaatli("ucuz", RP.en), hizli: rpCozSaatli("hizli", RP.en) };
   rpCiz();
 }
@@ -1992,7 +1996,7 @@ function rpBagla() {
     rpSlider(); clearTimeout(RP.st); RP.st = setTimeout(() => { rpAyarYaz(); if (RP.yol) rpCoz(); }, 150); });
   $("rp-ag").onchange = () => { rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
   $("rp-es").onchange = () => { rpAyarYaz(); if (RP.yol) rpCoz(); };
-  $("rp-t0").onchange = () => { if (RP.yol) rpCoz(); };
+  $("rp-t0").onchange = () => { RP.t0Elle = !!$("rp-t0").value; rpT0Simdi(); if (RP.yol) rpCoz(); };
   $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-msg").className = "rp-msg bad"; return; } $("rp-msg").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-go").onclick = rpPlanla;
   $("rp-ys").oninput = () => $("rp-ysv").textContent = "%" + $("rp-ys").value;
