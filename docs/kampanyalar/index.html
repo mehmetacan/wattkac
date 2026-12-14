@@ -4069,8 +4069,25 @@ function menzilSec(son) {
   const a = menzilAdim(y), i = +$("mz").value;
   y.menzil = i >= a.length ? null : a[i]; menzilYaz(a, i);
   YMZ.surukle = !son; YMZ.ts = Date.now();
-  clearTimeout(YMZ.t); YMZ.t = setTimeout(() => { M.shown = PAGE; refresh(); }, son ? 0 : 180);
+  clearTimeout(YMZ.t); YMZ.t = setTimeout(() => { M.shown = PAGE; refresh(); menzilOdak(); }, son ? 0 : 180);
   if (son) an("filtre", "yol ustu menzil");
+}
+// Harita, bulunulan noktadan menzilin son noktasına (menzil seçilmemişse varışa) kadar olan yol parçasını gösterir; son noktada işaret
+function menzilOdak(sigdir = true) {
+  if (YU.mzMark) { YU.mzMark.remove(); YU.mzMark = null; }
+  const y = M.yol; if (!y || !M.map || !y.p || !y.kum) return;
+  const bas = y.ilk || 0, son = y.menzil ? Math.min(bas + y.menzil * 1000, y.kum[y.kum.length - 1]) : y.kum[y.kum.length - 1];
+  const p = [yolNokta(y, bas)];
+  for (let i = 0; i < y.kum.length; i++) if (y.kum[i] > bas && y.kum[i] < son) p.push(y.p[i]);
+  const u = yolNokta(y, son); p.push(u);
+  if (y.menzil) YU.mzMark = L.circleMarker([u[0], u[1]], { radius: 7, color: "#fff", weight: 3, fillColor: "#F59E0B", fillOpacity: 1, interactive: false }).addTo(M.map);
+  if (!sigdir) return;
+  takipBirak();
+  const la = p.map(x => x[0]), lo = p.map(x => x[1]), wide = matchMedia("(min-width:900px)").matches;
+  const sheet = wide ? 0 : Math.min($("sheet").offsetHeight, $("map").clientHeight * .5);
+  YU.oto = true;
+  M.map.fitBounds([[Math.min(...la), Math.min(...lo)], [Math.max(...la), Math.max(...lo)]], { paddingTopLeft: [wide ? 434 : 24, 175], paddingBottomRight: [40, sheet + 24], maxZoom: 14, animate: false });
+  YU.oto = false;
 }
 /* Sapma: istasyona uğrayıp aynı güzergâha geri dönmek yolu ne kadar uzatır (/api/sapma, OSRM): istasyondan SAPMA_PAY önce güzergâhtan
    ayrılıp istasyona gidiş + istasyondan SAPMA_PAY sonrasına güzergâha yeniden katılış − o arayı düz gitmek. Ters şeritteki istasyon için
@@ -4159,6 +4176,7 @@ function yolCiz(sigdir = true) {
     L.polyline(p, { color: "#2563EB", weight: 5, opacity: .85, dashArray: M.yol.duz ? "8 10" : null, interactive: false }),
     L.circleMarker(p[p.length - 1], { radius: 7, color: "#fff", weight: 3, fillColor: "#0F172A", fillOpacity: 1, interactive: false })
   ]).addTo(M.map);
+  menzilOdak(false);
   if (!sigdir) return;
   const la = p.map(x => x[0]), lo = p.map(x => x[1]), wide = matchMedia("(min-width:900px)").matches;
   const sheet = wide ? 0 : Math.min($("sheet").offsetHeight, $("map").clientHeight * .5);
@@ -4170,6 +4188,7 @@ function yolKaldir(yenile = true) {
   if (!M.yol) return;
   M.yol = null; if (M.sort === "yol") M.sort = "yakin";
   if (YU.katman) { YU.katman.remove(); YU.katman = null; }
+  menzilOdak(false);
   takipBirak(); izleDugme();
   if (yenile) { M.shown = PAGE; refresh(); }
 }
