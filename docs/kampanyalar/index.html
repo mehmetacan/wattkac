@@ -846,6 +846,7 @@ a{color:var(--pri)}
 .mfs.ara{height:88vh;height:88dvh}
 .mfs.kb{height:auto}
 .mfs.kb .fs-f{display:none}
+#ob.kb .fs-f,#ob.kb #ob-s{display:none}#ob .ob-q{position:sticky;top:0;z-index:1;box-shadow:0 -12px 0 var(--card)}
 @media(min-width:900px){.mfs.ara{height:auto}}
 /* Arama sonuçları: yerler (il / ilçe) ve istasyonlar ayrı başlıkla */
 .mqs{padding:10px 14px 4px;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mut)}
@@ -2391,7 +2392,8 @@ function renderOb() {
   const [t, alt, k] = OB.adim[OB.i], son = OB.i === OB.adim.length - 1;
   $("ob-t").textContent = t; $("ob-s").textContent = alt;
   if (k === "arac") {   // arama kutusu yeniden çizilmez (odak ve yazılan korunur)
-    if (!$("ob-q")) { $("ob-c").innerHTML = `<input id="ob-q" class="ob-q" type="search" placeholder="Aracını ara: ör. Togg T10X, Model Y" autocomplete="off" aria-label="Araç ara"><div id="ob-ar" class="ob-ar"></div>`; $("ob-q").value = OB.q; $("ob-q").oninput = e => { OB.q = e.target.value; OB.m = ""; obArac(); }; }
+    if (!$("ob-q")) { $("ob-c").innerHTML = `<input id="ob-q" class="ob-q" type="search" placeholder="Aracını ara: ör. Togg T10X, Model Y" autocomplete="off" aria-label="Araç ara"><div id="ob-ar" class="ob-ar"></div>`; $("ob-q").value = OB.q; $("ob-q").oninput = e => { OB.q = e.target.value; OB.m = ""; obArac(); $("ob").querySelector(".fs-b").scrollTop = 0; };
+      $("ob-q").onfocus = () => { const kb = () => { fsKlavye($("ob")); $("ob").querySelector(".fs-b").scrollTop = 0; }; kb(); setTimeout(kb, 350); }; }
     obArac();
   } else $("ob-c").innerHTML = (
     // "ag" adımında önce birçok ağda geçen uygulamalar (P.uyg), sonra ağların kendi uygulamaları (P.ag)
@@ -4434,7 +4436,7 @@ function bindEvents() {
   document.addEventListener("focusin", e => { if (e.target.id === "mfs-mq") { $("mfs").classList.add("ara"); mbqAlan(); setTimeout(mbqAlan, 350); } });
   document.addEventListener("focusout", e => { if (e.target.id === "mfs-mq") setTimeout(() => { if (!document.activeElement || document.activeElement.id !== "mfs-mq") { $("mfs").classList.remove("ara"); mbqAlan(); } }, 0); });
   $("mfs-b").addEventListener("scroll", () => closeTip(), { passive: true });
-  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); fsKlavye($("ps")); };
+  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); fsKlavye($("ps")); fsKlavye($("ob")); };
   if (window.visualViewport) { visualViewport.addEventListener("resize", kbHepsi); visualViewport.addEventListener("scroll", kbHepsi); }
   mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false;
     for (const [k, v] of YA.c) if (v === false) YA.c.delete(k); clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });   // alınamayan arama yazınca yeniden denenir
