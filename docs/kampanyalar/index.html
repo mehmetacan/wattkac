@@ -619,6 +619,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-alts .rp-uy,.rp-alts .rp-sd,.rp-alts .rp-bi{margin-top:4px;padding:3px 6px;font-size:11.5px}
 .rp-uy{font:600 12.5px var(--font);color:var(--amber-fg);background:var(--amber-bg);border-radius:8px;padding:6px 8px;margin-top:6px}
 .rp-pin{width:26px;height:26px;border-radius:50%;background:#0E7490;color:#fff;font:800 12px/20px var(--font);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.rp-al{box-sizing:border-box;width:42px;height:20px;text-align:center;white-space:nowrap;padding:0;border-radius:10px;background:#fff;color:#0F172A;font:800 11px/16px var(--font);border:2px solid #0E7490;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}.rp-al.d{border-color:#D97706;color:#92400E}
+.rp-pop b{display:block;font:700 13.5px/1.3 var(--font)}.rp-pop span{display:block;font:500 12px/1.4 var(--font);color:#475569;margin-top:2px}.rp-pop button{margin-top:8px;width:100%;padding:7px 10px;border-radius:9px;border:0;background:#0E7490;color:#fff;font:700 13px var(--font);cursor:pointer}
 .rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
 
 /* ================= Tasarım sistemi v2: bileşenler ================= */
@@ -1795,7 +1797,7 @@ function rpCoz1(tur, en, ex, gev) {
         if (pos(j) - pos(i) > menzil) break;
         const v = d - (Eof(j) - Eof(i) + detE(i) / 2 + detE(j) / 2) / kwh * 100;
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
-        if (v >= si && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
+        if (v >= (zor(j) ? Math.min(si, RP_ERIS) : si) && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
           const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
           for (let t = Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5); t <= Math.min(100, ust); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
@@ -1906,7 +1908,7 @@ function rpCiz() {
       ${z.cik > Math.max(+$("rp-sm").value, Math.ceil(z.var / 5) * 5) ? `<span class="rp-bi">Bir durağı kurtarmak için sınırın (%${$("rp-sm").value}) üstünde şarj edilir: %${z.cik}. Batarya %80'in üstünde daha yavaş dolar.</span>` : ""}
       ${x.f ? "" : `<p class="rp-uy">Bu ağın DC fiyatı bilinmiyor; maliyete ortalama fiyatla (${fmtNum(RP.orta)} TL/kWh) katıldı.</p>`}
       <div class="rp-ab"><button data-rpd="${i}" aria-expanded="${RP.acik === i}">Değiştir</button><button data-rpc="${i}">Durağı çıkar</button><button data-rph="${esc(s.id)}">Haritada gör</button></div>
-      ${alts !== null ? `<div class="rp-alts">${alts.length ? alts.map(o => `<button data-rpy="${esc(o.x.s.id)}" data-rpe="${i}"><span>${esc(pretty(o.x.s.brand))} · ${esc(o.x.s.name)}<small>${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ ${rpSaat(o.t)} · ${rpSapTxt(o.x)}</small>${o.x.s.y ? `<small class="ol">${rpOlanak(o.x.s)}</small>` : ""}${rpUyari(o.x.s, o.t, o.t + 30 * 60000, true)}</span><span class="pr">${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span></button>`).join("") : `<p class="m">Yakında başka uygun istasyon yok.</p>`}</div>` : ""}
+      ${alts !== null ? `<div class="rp-alts">${alts.length ? alts.map(o => `<button data-rpy="${esc(o.x.s.id)}" data-rpe="${i}"><span>${esc(pretty(o.x.s.brand))} · ${esc(o.x.s.name)}<small>${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ ${rpSaat(o.t)}, <b>%${Math.round(o.v)}</b> şarjla · ${rpSapTxt(o.x)}</small>${o.x.s.y ? `<small class="ol">${rpOlanak(o.x.s)}</small>` : ""}${rpUyari(o.x.s, o.t, o.t + 30 * 60000, true)}</span><span class="pr">${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span></button>`).join("") : `<p class="m">Yakında başka uygun istasyon yok.</p>`}</div>` : ""}
     </div></li>`);
   });
   const son = yol.nok[yol.nok.length - 1];
@@ -1951,10 +1953,23 @@ function rpUyari(s, var_t, cik_t, kisa) {
   if (durumAg(s)) l.push(`<span class="rp-sd" data-sd="${esc(s.id)}" hidden></span>`);
   return l.join("");
 }
+// "Değiştir" açık durak için: önceki noktadan (başlangıç ya da önceki durak) çıkış şarjıyla %5'e kadar gidilebilen yol üstü istasyonlar ve tahmini varış şarjı
+const RP_ERIS = 5;
+function rpErisim(i, pl) {
+  const en = RP.en, kwh = pl.kwh, detE = x => x ? x.det / 1000 * en.taban * .85 * en.gOrt : 0, on = i ? pl.dur[i - 1] : null;
+  const p0 = on ? on.x.pos : 0, s0 = on ? on.cik : pl.s0, E0 = rpAt(en.E, p0), t0 = on ? on.cik_t : RP.t0, T0 = rpAt(en.T, p0), ids = new Set(pl.dur.map(d => d.x.s.id));
+  const l = [];
+  for (const o of RP.aday) {
+    if (o.pos <= p0 || ids.has(o.s.id) || RP.haric.has(o.s.id)) continue;
+    const v = s0 - (rpAt(en.E, o.pos) - E0 + detE(on && on.x) / 2 + detE(o) / 2) / kwh * 100;
+    if (v < RP_ERIS) continue;
+    l.push({ x: o, v, fark: o.pos - pl.dur[i].x.pos, t: t0 + (rpAt(en.T, o.pos) - T0 + ((on ? on.x.detDk : 0) + o.detDk) * 30) * 1000 });
+  }
+  return l;
+}
 function rpAlternatif(z, pl) {
-  const ids = new Set(pl.dur.map(d => d.x.s.id));
-  return RP.aday.filter(o => !ids.has(o.s.id) && !RP.haric.has(o.s.id) && Math.abs(o.pos - z.x.pos) <= 40000)
-    .map(o => ({ x: o, fark: o.pos - z.x.pos, t: z.var_t + (rpAt(RP.en.T, o.pos) - rpAt(RP.en.T, z.x.pos) + (o.detDk - z.x.detDk) * 30) * 1000 }))
+  const i = pl.dur.indexOf(z);
+  return rpErisim(i, pl).filter(o => Math.abs(o.fark) <= 40000)
     .sort((p, q) => RP.tur === "ucuz" ? p.x.v - q.x.v || Math.abs(p.fark) - Math.abs(q.fark) : q.x.kw - p.x.kw || Math.abs(p.fark) - Math.abs(q.fark)).slice(0, 6);
 }
 function rpHarita(pl) {
@@ -1968,9 +1983,21 @@ function rpHarita(pl) {
   const kat = [L.polyline(p, { color: "#fff", weight: 8, opacity: .9 }), L.polyline(p, { color: "#2563EB", weight: 5, opacity: .85 }),
     L.marker(p[0], { icon: ik("b", "", 18), keyboard: false }), L.marker(p[p.length - 1], { icon: ik("s", "", 20), keyboard: false })];
   y.ara.forEach(pi => kat.push(L.circleMarker(p[pi], { radius: 6, color: "#fff", weight: 3, fillColor: "#64748B", fillOpacity: 1 })));
-  if (pl) pl.dur.forEach((z, i) => kat.push(L.marker([z.x.s.lat, z.x.s.lon], { icon: ik("", i + 1, 26), title: `${i + 1}. ${pretty(z.x.s.brand)}` })));
+  if (pl) pl.dur.forEach((z, i) => kat.push(L.marker([z.x.s.lat, z.x.s.lon], { icon: ik("", i + 1, 26), title: `${i + 1}. ${pretty(z.x.s.brand)}`, zIndexOffset: 1000 })));
+  // "Değiştir" açıkken: o durağın yerine gidilebilecek istasyonlar, üzerinde tahmini varış şarjı
+  let sinir = null;
+  if (pl && RP.acik >= 0 && pl.dur[RP.acik]) {
+    const i = RP.acik, z = pl.dur[i], er = rpErisim(i, pl);
+    for (const o of er) {
+      const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: `<div class="rp-al${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</div>`, iconSize: [42, 20], iconAnchor: [21, 10] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
+      m.bindPopup(`<div class="rp-pop"><b>${esc(pretty(s.brand))} · ${esc(s.name)}</b><span>${o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · ${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span><span>Varış ≈ ${rpSaat(o.t)}, <b style="display:inline;font-size:12px">%${Math.round(o.v)}</b> şarjla · ${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${rpSapTxt(o.x)}</span><button data-rpy="${esc(s.id)}" data-rpe="${i}">${i + 1}. durak yerine bunu seç</button></div>`);
+      kat.push(m);
+    }
+    const on = i ? pl.dur[i - 1] : null, nk = [on ? [on.x.s.lat, on.x.s.lon] : p[0], [z.x.s.lat, z.x.s.lon], ...er.map(o => [o.x.s.lat, o.x.s.lon])];
+    sinir = L.latLngBounds(nk);
+  }
   RP.kat = L.layerGroup(kat).addTo(RP.map);
-  setTimeout(() => { RP.map.invalidateSize(); RP.map.fitBounds(L.latLngBounds(p), { padding: [20, 20] }); }, 30);
+  setTimeout(() => { RP.map.invalidateSize(); RP.map.fitBounds(sinir || L.latLngBounds(p), { padding: [20, 20] }); }, 30);
 }
 function rpTik(b, d) {
   const yeniden = () => { rpCipCiz(); rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
