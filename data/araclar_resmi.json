@@ -556,6 +556,22 @@
    "u": "https://dmassets.hyundai.com/is/content/hyundaiautoever/ioniq-6-digital-brosurpdf",
    "kontrol": "2026-12-14",
    "alinti": "Hyundai IONIQ 6 dijital broşür (Ekim 2026), Teknik Özellikler: Lityum İyon Batarya Kapasitesi (kWh) 84.0; Menzil Birleşik* (km) 680; Enerji Tüketimi* (kWh/100km) (Birleşik) 13,5; Dâhili AC Şarj (OBC) Gücü (kW) 11; DC 350 kW Hızlı Şarj (%10-%80 Seviye) 18 dk; *WLTP"
+  },
+  {
+   "marka": "Alpine",
+   "model": "A290",
+   "surum": "GT Performance / GTS",
+   "yil": 2025,
+   "kwh": 52,
+   "menzil": 364,
+   "wltp_tuketim": 16.5,
+   "ac": 11,
+   "dc": 100,
+   "dk": 30,
+   "dka": "15-80",
+   "u": "https://cdn.group.renault.com/alp/tr/brochure/Alpine_A290_Brosur.pdf.asset.pdf/7a68e54bd0.pdf",
+   "kontrol": "2026-12-14",
+   "alinti": "Alpine A290 Türkiye broşürü, Teknik Özellikler (GT Performance / GTS): net batarya kapasitesi (kWh) 52; WLTP test prosedürüne göre menzil (km) 364; AC şarj (kW) 11; DC şarj (kW) 100; DC şarj (15%-80%) 30 dk; ortalama enerji tüketimi (kWh/100 km) 16,5"
   }
  ]
 }
