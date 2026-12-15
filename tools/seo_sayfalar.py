@@ -53,11 +53,11 @@ AG_ANAHTAR = {"Eşarj": "esarj", "ASTOR Şarj": "astor", "Trugo": "trugo", "ZES"
 CSS = """@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
 /* Ana uygulamayla (site/index.html) aynı koyu lacivert tema; renkler belirteçten okunur (bkz. TASARIM.md) */
-:root{color-scheme:light;--bg:#E9EDF2;--card:#F5F7FA;--card2:#ECEFF4;--line:#D5DCE6;--line2:#77869A;--txt:#0F172A;--txt2:#334155;--mut:#475569;--pri:#0E7490;--on-pri:#fff;--g:#047857;--brand-y:#E0A100}
+:root{color-scheme:light;--bg:#F7F5F0;--card:#FFFFFF;--card2:#F8F6F1;--line:#EEEAE0;--line2:#BDB6A4;--txt:#211E19;--txt2:#45403A;--mut:#77716A;--pri:#A86F00;--fill:#FFC72C;--on-fill:#211E19;--g:#047857;--brand-y:#F5B400}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--pri)}.w{max-width:760px;margin:0 auto;padding:0 16px 48px}
 header{display:flex;align-items:center;gap:10px;padding:14px 0}header a.logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--txt);font-weight:900;font-size:20px;letter-spacing:-.3px}
-header a.logo b{color:var(--brand-y)}header .sp{flex:1}header a.cta{background:var(--pri);color:var(--on-pri);text-decoration:none;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
+header a.logo b{color:var(--brand-y)}header .sp{flex:1}header a.cta{background:var(--fill);color:var(--on-fill);text-decoration:none;font-weight:800;border-radius:999px;padding:8px 14px;font-size:14px}
 nav.bc{font-size:13px;color:var(--mut);margin:4px 0 10px}nav.bc a{color:var(--mut)}
 h1{font-size:28px;line-height:1.2;letter-spacing:-.5px;margin:6px 0 8px}h2{font-size:19px;margin:26px 0 10px;letter-spacing:-.2px}
 p.lead{color:var(--txt2);margin-bottom:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
@@ -66,7 +66,7 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mut);font-weight:700}td.n{font-weight:800;white-space:nowrap}
 ul.ag{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}ul.ag a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--txt);font-weight:700}
 ul.ag small{display:block;color:var(--mut);font-weight:500}footer{margin-top:28px;font-size:13px;color:var(--mut)}
-.btn{display:inline-block;background:var(--pri);color:var(--on-pri);text-decoration:none;font-weight:800;border-radius:12px;padding:11px 16px;margin:6px 6px 0 0}
+.btn{display:inline-block;background:var(--fill);color:var(--on-fill);text-decoration:none;font-weight:800;border-radius:12px;padding:11px 16px;margin:6px 6px 0 0}
 .btn.ikincil{background:var(--card2);color:var(--txt);border:1px solid var(--line2)}"""
 
 BEACON = """<script>(function(){try{var r=document.referrer?new URL(document.referrer).hostname:"",ua=navigator.userAgent,k=/Instagram/i.test(ua)||/instagram/.test(r)?"instagram":/google\\./.test(r)?"google":/bing\\.|yandex\\.|duckduckgo/.test(r)?"diğer arama":!r||r===location.hostname?"doğrudan":r.replace(/^www\\./,"");
@@ -85,7 +85,7 @@ def sayfa(yol, baslik, aciklama, govde, jsonld=None, bc=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="WattKaç"><meta property="og:title" content="{e(baslik)}">
 <meta property="og:description" content="{e(aciklama)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{ALAN}/og.png">
 <meta property="og:locale" content="tr_TR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#F5F7FA"><style>{CSS}</style>{ld}</head>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#FFFFFF"><style>{CSS}</style>{ld}</head>
 <body><div class="w"><header><a class="logo" href="/"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#FFC800" stroke="#E0A100" stroke-width="1" stroke-linejoin="round"/></svg><span>Watt<b>Kaç</b></span></a>
 <span class="sp"></span><a class="cta" href="/">Haritayı aç</a></header>{bct}{govde}
 <footer>Bilgiler bankaların ve şarj ağlarının resmi sayfalarından derlenir; koşullar değişebilir, katılmadan önce resmi sayfadan kontrol edin.
