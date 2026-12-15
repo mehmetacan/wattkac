@@ -575,7 +575,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-go{width:100%;margin-top:12px}
 .rp-t0{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:12px 0 0 22px}
 .rp-t0 label{font:600 14px var(--font)}.rp-t0 .field{padding:9px 10px;min-height:40px}
-.rp-tk{margin-top:12px}.rp-tkh{display:flex;align-items:center;gap:2px;margin-bottom:6px}.rp-tk label{font:600 14px var(--font)}
+.rp-tk{margin-top:12px}.rp-tkh{display:flex;align-items:center;gap:2px;margin-bottom:6px}.rp-h2{margin:0}.rp-h2 h2{margin:0}.rp-agk .rp-tkh{margin-bottom:0}.rp-agk .rp-tkh .rp-chk{flex:1}#p-bil-p,#p-app-p,#nocamp{display:flex;align-items:center;gap:2px;margin:0}.privacy{align-items:center}.fb .rp-tkh{margin-bottom:0}.rp-tk label{font:600 14px var(--font)}
 .rp-ib{width:32px;height:32px;border:0;background:none;color:var(--ico);display:grid;place-items:center;border-radius:50%;margin:-6px 0}
 .rp-ib svg{width:18px;height:18px}.rp-tk small,.rp-l small{font-weight:500;color:var(--mut)}
 .rp-ay{font:500 12.5px/1.4 var(--font);color:var(--mut);margin:2px 0 6px}
@@ -949,7 +949,7 @@ a{color:var(--pri)}
       </select>
     </div>
     <div class="list" id="list"></div>
-    <p class="note" id="nocamp"></p>
+    <p class="note" id="nocamp" hidden><span>Kampanyası olmayanlar</span><button class="rp-ib" id="nocamp-i" data-tip="" aria-expanded="false" aria-controls="tip" aria-label="Kampanyası olmayanlar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></p>
     <footer>
       Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir; katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir.
       <br><button class="linkbtn" data-go="geri">Hata mı gördün? Bildir</button>
@@ -992,7 +992,7 @@ a{color:var(--pri)}
 
   <!-- GERİ BİLDİRİM -->
   <section id="v-geri" class="view wrap" aria-label="Geri bildirim" hidden>
-    <div class="hero"><h1>Geri bildirim</h1><p class="lead">Eksik istasyon, yanlış fiyat ya da öneri; yaz, düzeltelim.</p></div>
+    <div class="hero"><h1>Geri bildirim</h1></div>
     <form class="sec fb" id="fb" novalidate>
       <div class="chips" id="fb-tur" role="group" aria-label="Konu">
         <button type="button" class="chip" data-fbt="fiyat" aria-pressed="false">Yanlış fiyat</button>
@@ -1002,7 +1002,7 @@ a{color:var(--pri)}
         <button type="button" class="chip" data-fbt="oneri" aria-pressed="false">Öneri</button>
       </div>
       <div class="ctx" id="fb-ctx" hidden></div>
-      <label for="fb-m">Mesajın</label>
+      <div class="rp-tkh"><label for="fb-m">Mesajın</label><button class="rp-ib" data-tip="Ad, plaka, kart numarası gibi kişisel bilgi yazma. Bildirdiğin sorun çözülünce siteyi bu cihazda açtığında sana haber veririz." aria-expanded="false" aria-controls="tip" aria-label="Mesaj hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       <textarea id="fb-m" maxlength="2000" required placeholder="Ne gördün, ne olmalıydı?"></textarea>
       <label for="fb-c">E-posta <small style="color:var(--mut);font-weight:500">(isteğe bağlı, yanıt istersen)</small></label>
       <input type="email" id="fb-c" maxlength="120" autocomplete="email" inputmode="email">
@@ -1011,12 +1011,11 @@ a{color:var(--pri)}
       <div class="row"><button class="btn primary" id="fb-go" type="submit">Gönder</button></div>
       <div class="fbmsg" id="fb-msg" role="status" aria-live="polite"></div>
     </form>
-    <p class="note">Ad, plaka, kart numarası gibi kişisel bilgi yazma. Bildirdiğin sorun çözülünce siteyi bu cihazda açtığında sana haber veririz.</p>
   </section>
 
   <!-- ROTA PLANLA -->
   <section id="v-rota" class="view wrap" aria-label="Rota planla" hidden>
-    <div class="hero"><h1>Rota planla</h1><p class="lead">Aracına göre nerede, ne kadar şarj edeceğini; süreyi ve maliyeti hesapla.</p></div>
+    <div class="hero"><h1>Rota planla</h1></div>
     <div class="rp-grid">
     <div class="rp-sol">
     <div class="sec">
@@ -1028,15 +1027,14 @@ a{color:var(--pri)}
       </div>
       <button class="linkbtn" id="rp-durak">+ Ara durak ekle</button>
       <div class="rp-t0"><label for="rp-t0">Yola çıkış</label><input type="datetime-local" class="field" id="rp-t0"></div>
-      <h2>Araç</h2>
+      <div class="rp-tkh rp-h2"><h2>Araç</h2><button class="rp-ib" data-tip="Plan, aracının batarya ve tüketim bilgisiyle hesaplanır. Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir." aria-expanded="false" aria-controls="tip" aria-label="Araç hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       <div id="rp-arac"></div>
       <div class="rp-tk"><div class="rp-tkh"><label for="rp-tk">Ortalama tüketim <small>(isteğe bağlı)</small></label><button class="rp-ib" data-tip="Ilık havada, karışık kullanımdaki ortalaman (kWh/100 km). Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir." aria-expanded="false" aria-controls="tip" aria-label="Ortalama tüketim hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off"></div>
       <h2>Şarj</h2>
       <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input id="rp-s0" type="range" min="0" max="100" step="5" value="80"></div>
       <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input id="rp-sv" type="range" min="0" max="100" step="5" value="15"></div>
       <div class="rp-agk">
-        <label class="rp-chk"><input type="checkbox" id="rp-ag" aria-describedby="rp-agoz"> Yalnızca kullandığım şarj ağları ve uygulamalar</label>
-        <p class="rp-agoz"><span id="rp-agoz"></span> <button class="linkbtn" data-rpprof="1">Profilini güncelle</button></p>
+        <div class="rp-tkh"><label class="rp-chk"><input type="checkbox" id="rp-ag"> Yalnızca kullandığım şarj ağları ve uygulamalar</label><button class="rp-ib" id="rp-agoz" data-tip="" data-tl="#g=profil" data-tll="Profilini güncelle" aria-expanded="false" aria-controls="tip" aria-label="Kullandığın ağlar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       </div>
       <details class="rp-ek">
         <summary>Diğer tercihler</summary>
@@ -1067,20 +1065,18 @@ a{color:var(--pri)}
       <div class="row" id="rp-alt"></div>
       <div class="sec rp-yolda" id="rp-yolda" hidden>
         <div class="rp-sl"><label for="rp-ys">Şu anki şarjım</label><output id="rp-ysv">%50</output><input type="range" id="rp-ys" min="5" max="100" step="1" value="50"></div>
-        <p class="rp-ai" style="margin:0 0 10px">Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur.</p>
-        <button class="btn primary" id="rp-ygo">Kalan yolu planla</button>
+        <div class="row" style="align-items:center"><button class="btn primary" id="rp-ygo">Kalan yolu planla</button><button class="rp-ib" data-tip="Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur." aria-expanded="false" aria-controls="tip" aria-label="Kalan yolu planla hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       </div>
-      <p class="note" id="rp-not"></p>
     </div>
     </div>
   </section>
 
   <!-- PROFİL -->
   <section id="v-profil" class="view wrap" aria-label="Profilim" hidden>
-    <div class="hero"><h1>Profilim</h1><p class="lead">Kartını ve şarj uygulamanı seç; sana uyan kampanyalar öne çıksın.</p></div>
+    <div class="hero"><h1>Profilim</h1></div>
     <div class="sec hs" id="p-hesap" hidden>
       <div class="ph"><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-kisi"/></svg></span><h2>Hesabım</h2><button class="rp-ib" data-tip="Google hesabınla giriş yaparsan kart, uygulama, ağ ve araç seçimlerin bilgisayarında ve telefonunda aynı olur. Hesapta yalnızca e-posta adresin ve bu seçimler saklanır; şifre tutulmaz." aria-expanded="false" aria-controls="tip" aria-label="Hesabım hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
-      <div id="hs-dis"><p class="hs-t">Google hesabınla giriş yap; seçimlerin bütün cihazlarında aynı olsun.</p><div class="hs-g" id="hs-g"></div>
+      <div id="hs-dis"><div class="hs-g" id="hs-g"></div>
         <p class="hs-k">Giriş yaparak <a href="gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.</p></div>
       <div id="hs-ic" hidden><p class="hs-e"><b id="hs-ep"></b><span id="hs-dur"></span></p>
         <label class="rp-chk"><input type="checkbox" id="hs-izin"> Kampanyaları e-posta ile almak istiyorum</label>
@@ -1099,19 +1095,18 @@ a{color:var(--pri)}
     </div>
     <div class="sec rowsec" id="p-bil">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="flex:none"><use href="#c-zil"/></svg>
-      <p id="p-bil-t">Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim.</p>
+      <p id="p-bil-p"><span id="p-bil-t">Kampanya bildirimleri</span><button class="rp-ib" id="p-bil-i" data-tip="Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim." aria-expanded="false" aria-controls="tip" aria-label="Bildirimler hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></p>
       <button class="btn primary" id="p-bil-b">Aç</button>
     </div>
-    <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><use href="#c-kilit"/></svg><span>Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır. Google ile giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır; bildirimleri açarsan sana uygun kampanyayı seçebilmek için seçimlerin sunucuya da kaydedilir. <a href="gizlilik.html">Aydınlatma Metni</a></span></p>
+    <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><use href="#c-kilit"/></svg><span>Gizlilik</span><button class="rp-ib" data-tip="Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır. Google ile giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır; bildirimleri açarsan sana uygun kampanyayı seçebilmek için seçimlerin sunucuya da kaydedilir." data-tl="gizlilik.html" data-tll="Aydınlatma Metni" aria-expanded="false" aria-controls="tip" aria-label="Gizlilik hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></p>
     <details class="sec fold">
       <summary>Başka cihaza taşı</summary>
-      <p>Bu kodu diğer cihazında yapıştır. Kod yalnızca seçimlerini içerir.</p>
       <div class="row"><input class="field" id="p-code" readonly aria-label="Profil kodu"><button class="btn" id="p-copy">Kopyala</button></div>
       <div class="row"><input class="field" id="p-in" placeholder="Diğer cihazdaki kodu yapıştır" aria-label="Profil kodunu yapıştır" autocomplete="off"><button class="btn" id="p-apply">Uygula</button></div>
     </details>
     <div id="pmsg" role="status" aria-live="polite"></div>
     <div class="sec rowsec" id="p-app">
-      <p id="p-app-t">WattKaç'ı ana ekranına ekle, uygulama gibi aç.</p>
+      <p id="p-app-p"><span>Uygulama gibi kullan</span><button class="rp-ib" id="p-app-i" data-tip="WattKaç'ı ana ekranına ekle, uygulama gibi aç." aria-expanded="false" aria-controls="tip" aria-label="Ana ekrana ekleme hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></p>
       <button class="btn primary" id="p-install">Ana ekrana ekle</button>
     </div>
     <div class="row plinks"><button class="linkbtn" data-go="geri">Geri bildirim gönder</button><button class="linkbtn danger" id="p-reset">Seçimlerimi sıfırla</button></div>
@@ -1154,7 +1149,6 @@ a{color:var(--pri)}
     <div class="abil" id="as-bil" hidden></div>
     <label class="alab">Takma ad <small>(isteğe bağlı)</small><input class="field" id="as-ad" maxlength="30" placeholder="ör. Benim Togg" autocomplete="off"></label>
     <p class="note" id="as-msg" role="status" aria-live="polite"></p>
-    <p class="note asrc" id="as-src"></p>
   </div>
   <div class="fs-f"><button class="btn" id="as-vz">Vazgeç</button><button class="btn primary" id="as-ok" disabled>Ekle</button></div>
 </div>
@@ -1533,13 +1527,13 @@ function rpAgOz() {
   const ag = agler().filter(n => !appNet(n)), uy = uygSecenek().filter(u => P.uyg.includes(u.id)).map(u => u.name), bos = !ag.length && !uy.length;
   const ek = new Set(dolasimAglar().flatMap(([, l]) => l.map(x => x.replace(/ \(.*\)$/, "")))).size;
   $("rp-ag").disabled = bos; if (bos) $("rp-ag").checked = false;
-  $("rp-agoz").textContent = bos ? "Profilinde şarj ağı ya da uygulama seçili değil." : `Profilinde: ${[...ag, ...uy].join(", ")}${ek ? ` · uygulamalarınla ${ek} ağ daha` : ""}.`;
+  $("rp-agoz").dataset.tip = bos ? "Profilinde şarj ağı ya da uygulama seçili değil." : `Profilinde: ${[...ag, ...uy].join(", ")}${ek ? ` · uygulamalarınla ${ek} ağ daha` : ""}.`;
 }
 function rpAracCiz() {
   rpAgOz();
   const L = P.araclar, el = $("rp-arac");
   $("rp-tk").parentElement.hidden = !L.length;
-  if (!L.length) { el.innerHTML = `<p class="note" style="margin:0 0 8px">Plan için aracının batarya ve tüketim bilgisi gerekiyor.</p><button class="chip setup" data-aekle="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Araç ekle</button>`; return; }
+  if (!L.length) { el.innerHTML = `<button class="chip setup" data-aekle="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Araç ekle</button>`; return; }
   if (RP.ai >= L.length) RP.ai = 0;
   const a = L[RP.ai], tk = rpTkAl(a);
   el.innerHTML = (L.length > 1 ? `<div class="rp-av">${L.map((x, i) => `<button class="chip" data-rpa="${i}" aria-pressed="${i === RP.ai}">${esc(aracAd(x))}</button>`).join("")}</div>` : `<div class="rp-av"><span class="chip" aria-current="true" style="cursor:default">${esc(aracAd(a))}</span></div>`)
@@ -1896,7 +1890,7 @@ function rpCiz() {
   if (!pl) {
     $("rp-oz").innerHTML = ""; $("rp-alt").innerHTML = "";
     $("rp-dur2").innerHTML = `<li style="padding-left:0"><div class="rp-c"><h3>Bu ayarlarla plan bulunamadı</h3><p class="m">Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${$("rp-ag").checked ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.${RP.zorla.size || RP.haric.size ? ` <button class="linkbtn" data-rpsifir="1">Durak değişikliklerini geri al</button>` : ""}</p></div></li>`;
-    $("rp-not").textContent = ""; rpHarita(null); return;
+    rpHarita(null); return;
   }
   const top = pl.surusDk + pl.sarjDk;
   $("rp-oz").innerHTML = [[`${fmtAdet(Math.round(yol.km))} km`, "Mesafe"], [sureAd(Math.round(top)), `Varış ${rpSaat(pl.varis_t)}`], [pl.dur.length ? sureAd(Math.round(pl.sarjDk)) : "—", `${pl.dur.length} şarj durağı`], [pl.dur.length ? rpTL(pl.tl) : "—", "Şarj maliyeti"]]
@@ -1931,7 +1925,8 @@ function rpCiz() {
   const g = `https://www.google.com/maps/dir/?api=1${yol.nok[0].konum ? "" : `&origin=${ll(yol.nok[0])}`}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`;
   $("rp-alt").innerHTML = `<a class="btn primary" href="${g}" target="_blank" rel="noopener">Google Haritalar'da başlat</a>${RP.zorla.size || RP.haric.size ? `<button class="btn" data-rpsifir="1">Önerilen duraklara dön</button>` : ""}<button class="btn" data-rpyol="1" aria-expanded="${!$("rp-yolda").hidden}">Yoldayım: kalan yolu yeniden planla</button>`;
   const ilkZ = pl.dur[0], dusukBas = ilkZ && ilkZ.var < +$("rp-si").value;
-  $("rp-not").textContent = (dusukBas ? `Başlangıç şarjın düşük: ilk durağa yaklaşık %${Math.max(0, Math.round(ilkZ.var))} şarjla varırsın, bu yüzden en yakın uygun istasyon seçildi. ` : "") + (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${Math.min(RP.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
+  const not = (dusukBas ? `Başlangıç şarjın düşük: ilk durağa yaklaşık %${Math.max(0, Math.round(ilkZ.var))} şarjla varırsın, bu yüzden en yakın uygun istasyon seçildi. ` : "") + (pl.avmCikan ? `${pl.avmCikan} AVM istasyonu, varış ya da çıkış saatinde kapalı olacağı için plana alınmadı. ` : "") + `Yaklaşık hesap. Tüketim: ${tkU ? `bildiğin ortalama (${vg(tkU)} kWh/100 km)` : `aracın WLTP değeri`}; yolun hızına (otoyolda ${RP.hz}, duble yolda ${Math.min(RP.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${profileEmpty() ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`;
+  $("rp-oz2").insertAdjacentHTML("beforeend", " " + `<button class="rp-ib" data-tip="${esc(not)}" aria-expanded="false" aria-controls="tip" aria-label="Hesap hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button>`);
   rpHarita(pl);
   rpDurumIste(pl);
 }
@@ -2082,7 +2077,6 @@ function aracAc(i) {   // i: düzenlenecek aracın sırası; -1 yeni araç
     const markalar = [...new Set(d.araclar.map(x => x.marka))].sort(tr);
     const k = a && aracKayit(a.id), m = a ? a.marka : "";
     $("as-marka").innerHTML = opt("", "Marka seç", !m) + markalar.map(x => opt(x, x, x === m)).join("");
-    $("as-src").innerHTML = `Değerler üreticinin resmi sayfasından, yoksa <a href="https://github.com/open-ev-data/open-ev-data-dataset" target="_blank" rel="noopener">OpenEV Data</a> (CDLA-Permissive-2.0) verisinden alınır; ikisinde de olmayan modeller dolubatarya.com derlemesinden gelir ve kaynakta belirtilir. Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir.`;
     if (m) { aracModeller(a.model); if (k) { $("as-surum").value = k.id; aracSurum(); } else aracSurum(a); }
     else $("as-marka").focus();
   }).catch(() => { $("as-marka").innerHTML = opt("", "Araç listesi yüklenemedi"); $("as-msg").textContent = "Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene."; });
@@ -2106,9 +2100,8 @@ function aracSurum(eski) {
   const k = aracKayit($("as-surum").value), b = $("as-bil");
   $("as-ok").disabled = !k;
   if (!k) { b.hidden = !eski; if (eski) b.innerHTML = `Bu araç artık listede yok; kayıtlı değerleri korunur. Başka sürüm seçebilirsin.`; $("as-ok").disabled = !eski; return; }
-  b.innerHTML = `<b>Batarya</b> ${vg(k.kwh)} kWh${k.brut ? " (brüt)" : ""} · <b>Menzil</b> ${k.menzil} km ${k.dongu || "WLTP"}<br>
-    <b>Ortalama tüketim</b> ${vg(k.wh / 10)} kWh/100 km · <b>Şarj</b> AC ${vg(k.ac || 0)} kW${k.dc ? ` · DC ${Math.round(k.dc)} kW` : ""}${k.dk ? ` · %${k.dka || "10-80"}: ${vg(k.dk)} dk` : ""}<br>
-    <span style="color:var(--mut)">Kaynak: <a href="${esc(k.u)}" target="_blank" rel="noopener">${k.k === "resmi" ? "üreticinin resmi sayfası" : k.k === "db" ? "dolubatarya.com" : "OpenEV Data"}</a>${k.k === "db" ? " (üçüncü taraf derleme, resmi sayfada doğrulanmadı)" : ""}</span>`;
+  b.innerHTML = `<button class="rp-ib" style="float:right;margin:-4px -6px 0 0" data-tip="${esc((k.k === "resmi" ? "Değerler üreticinin resmi sayfasından alındı." : k.k === "db" ? "Değerler dolubatarya.com derlemesinden alındı (üçüncü taraf derleme, resmi sayfada doğrulanmadı)." : "Değerler OpenEV Data (CDLA-Permissive-2.0) verisinden alındı.") + " Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir.")}" data-tl="${esc(safeUrl(k.u))}" data-tll="Kaynak" aria-expanded="false" aria-controls="tip" aria-label="Kaynak"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button><b>Batarya</b> ${vg(k.kwh)} kWh${k.brut ? " (brüt)" : ""} · <b>Menzil</b> ${k.menzil} km ${k.dongu || "WLTP"}<br>
+    <b>Ortalama tüketim</b> ${vg(k.wh / 10)} kWh/100 km · <b>Şarj</b> AC ${vg(k.ac || 0)} kW${k.dc ? ` · DC ${Math.round(k.dc)} kW` : ""}${k.dk ? ` · %${k.dka || "10-80"}: ${vg(k.dk)} dk` : ""}`;
   b.hidden = false;
 }
 function aracKaydet() {
@@ -2267,7 +2260,7 @@ function buildFilters() {
   chipGroup("f-ag", "ag", [...ags].sort(tr).map(a => [a, a]), "ag");
   chipGroup("f-tip", "tip", [["banka", "Banka kartı"], ["ag", "Şarj ağı"], ...(C.some(c => c.tip === "uygulama") ? [["uygulama", "Uygulama"]] : [])]);
   const yok = (D.kampanyasiz_bankalar || []).map(x => x.split(" (")[0]);
-  $("nocamp").textContent = yok.length ? `Bu dönem resmi sayfasında doğrulanmış şarj kampanyası olmayan: ${yok.join(", ")}.` : "";
+  $("nocamp").hidden = !yok.length; $("nocamp-i").dataset.tip = `Bu dönem resmi sayfasında doğrulanmış şarj kampanyası olmayan: ${yok.join(", ")}.`;
 }
 function renderQuick() {
   $("quick").innerHTML = (profileEmpty()
@@ -2393,7 +2386,7 @@ function obSurum(id) {   // seçilen sürüm varsayılan araç olur (Araç ekle 
 function renderOb() {
   if ($("ob").hidden) return;
   const [t, alt, k] = OB.adim[OB.i], son = OB.i === OB.adim.length - 1;
-  $("ob-t").textContent = t; $("ob-s").textContent = alt;
+  $("ob-t").textContent = t; $("ob-s").hidden = true;
   if (k === "arac") {   // arama kutusu yeniden çizilmez (odak ve yazılan korunur)
     if (!$("ob-q")) { $("ob-c").innerHTML = `<input id="ob-q" class="ob-q" type="search" placeholder="Aracını ara: ör. Togg T10X, Model Y" autocomplete="off" aria-label="Araç ara"><div id="ob-ar" class="ob-ar"></div>`; $("ob-q").value = OB.q; $("ob-q").oninput = e => { OB.q = e.target.value; OB.m = ""; obArac(); $("ob").querySelector(".fs-b").scrollTop = 0; };
       $("ob-q").onfocus = () => { const kb = () => { fsKlavye($("ob")); $("ob").querySelector(".fs-b").scrollTop = 0; }; kb(); setTimeout(kb, 350); }; }
@@ -3721,7 +3714,7 @@ function openTip(b) {
   if (TIP.b === b) return closeTip();
   closeTip();
   const el = $("tip"), d = b.dataset;
-  el.innerHTML = `<p>${esc(d.tip)}</p>${d.tl ? `<a data-kk="${esc(d.tk || "")}" href="${esc(d.tl)}" target="_blank" rel="noopener nofollow">${esc(d.tll || "Resmi sayfa")} ↗</a>` : ""}`;
+  el.innerHTML = `<p>${esc(d.tip)}</p>${d.tl ? (d.tl[0] === "#" ? `<a href="${esc(d.tl)}">${esc(d.tll)} ›</a>` : `<a data-kk="${esc(d.tk || "")}" href="${esc(d.tl)}" target="_blank" rel="noopener nofollow">${esc(d.tll || "Resmi sayfa")} ↗</a>`) : ""}`;
   el.hidden = false; b.setAttribute("aria-expanded", "true"); TIP.b = b;
   const r = b.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
   const x = Math.min(innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2));
@@ -4658,7 +4651,7 @@ function updateInstallUi() {
   const ok = canInstall();
   $("p-app").hidden = IS_STANDALONE();
   $("p-install").hidden = !ok;
-  if (!ok && !IS_STANDALONE()) $("p-app-t").textContent = "Tarayıcının menüsünden «Ana ekrana ekle» ya da «Uygulamayı yükle» seçeneğiyle WattKaç'ı uygulama gibi kullanabilirsin.";
+  if (!ok && !IS_STANDALONE()) $("p-app-i").dataset.tip = "Tarayıcının menüsünden «Ana ekrana ekle» ya da «Uygulamayı yükle» seçeneğiyle WattKaç'ı uygulama gibi kullanabilirsin.";
 }
 function initPwa() {
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -4757,9 +4750,9 @@ function updatePushUi(msg) {
   const on = PUSH_OK && pushOn() && Notification.permission === "granted", b = $("p-bil-b"), t = $("p-bil-t");
   $("p-bil").classList.toggle("on", on);
   b.textContent = on ? "Kapat" : "Aç"; b.className = on ? "btn" : "btn primary"; b.hidden = !PUSH_OK;
-  t.textContent = msg || (!PUSH_OK ? (IS_IOS && !IS_STANDALONE() ? "Bildirim almak için önce WattKaç'ı ana ekrana ekle, sonra uygulamadan bu ekranı aç." : "Bu tarayıcı bildirimleri desteklemiyor.")
-    : on ? "Bildirimler açık. Sana uyan yeni kampanyada haber veririz; günde en fazla bir bildirim."
-    : "Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim.");
+  t.textContent = msg || (on ? "Bildirimler açık" : "Kampanya bildirimleri");
+  $("p-bil-i").dataset.tip = !PUSH_OK ? (IS_IOS && !IS_STANDALONE() ? "Bildirim almak için önce WattKaç'ı ana ekrana ekle, sonra uygulamadan bu ekranı aç." : "Bu tarayıcı bildirimleri desteklemiyor.")
+    : on ? "Sana uyan yeni kampanyada haber veririz; günde en fazla bir bildirim." : "Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim.";
 }
 // İzin ister ve push aboneliğini döndürür (izin verilmezse null). Kampanya bildirimleri ve geri bildirim formu ortak kullanır.
 async function pushAbonelik() {
