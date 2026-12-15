@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-14",
+  "guncelleme": "2026-12-15",
   "son_kontrol": "2026-12-13",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1632,6 +1632,19 @@
       "own": [
         {
           "big": "DC 9,90 TL/kWh",
+          "kisa": "Yeni uygulamada",
+          "herkese": true,
+          "det": "AC 8,90 TL/kWh · yeni Varr uygulamasıyla tüm istasyonlarda, 16–21 Aralık (liste AC 9,90 / DC 14,90)",
+          "son": "21 Aralık",
+          "link": "https://www.instagram.com/varrcomtr/",
+          "bas": "2026-12-16",
+          "bit": "2026-12-21",
+          "kosul": "Yeni uygulamaya özel yıl sonu indirimi: 16–21 Aralık 2026 arasında yeni Varr uygulamasıyla başlatılan şarjda DC 9,90, AC 8,90 TL/kWh (liste AC 9,90 / DC 14,90). Kaşalt Sahil Sitesi ve Star Park Sitesi'nde kampanyalı AC 8,49 TL/kWh. Kaynak: Varr resmi Instagram hikâyesi (@varrcomtr, 15 Aralık 2026); varr.com.tr'de henüz yayımlanmadı.",
+          "kontrol": true,
+          "eklendi": "2026-12-15"
+        },
+        {
+          "big": "DC 9,90 TL/kWh",
           "kisa": "Seçili istasyonlarda",
           "herkese": true,
           "det": "Seçili 8 istasyonda DC şarj AC fiyatına · Aralık boyunca (liste DC 14,90)",
@@ -1645,9 +1658,9 @@
       ],
       "banks": [],
       "cover": {
-        "big": "DC 9,90 TL/kWh",
-        "sub": "Seçili 8 istasyonda AC fiyatına DC",
-        "son": "31 Aralık"
+        "big": "DC 9,90 · AC 8,90",
+        "sub": "Yeni uygulamaya özel · 16–21 Aralık",
+        "son": "21 Aralık"
       }
     },
     {
