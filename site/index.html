@@ -659,10 +659,8 @@ body.rp-tam{overflow:hidden}
 .rp-alts .rp-uy,.rp-alts .rp-sd,.rp-alts .rp-bi{margin-top:4px;padding:3px 6px;font-size:11.5px}
 .rp-uy{font:600 12.5px var(--font);color:var(--amber-fg);background:var(--amber-bg);border-radius:8px;padding:6px 8px;margin-top:6px}
 .rp-pin{width:26px;height:26px;border-radius:50%;background:#0E7490;color:#fff;font:800 12px/20px var(--font);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-/* alternatif istasyon: marka adı, üst köşede tahmini varış şarjı */
-.rp-al{position:absolute;left:0;top:0;transform:translate(-50%,-50%);box-sizing:border-box;white-space:nowrap;padding:2px 8px;border-radius:10px;background:#fff;color:#0F172A;font:700 11.5px/15px var(--font);border:2px solid #0E7490;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}
-.rp-al b{position:absolute;top:-11px;right:-10px;padding:0 4px;border-radius:8px;background:#0E7490;color:#fff;font:800 10px/15px var(--font);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-.rp-al span{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis}.rp-al.d{border-color:#D97706}.rp-al.d b{background:#D97706}
+/* alternatif istasyon: ana haritadaki marka işareti + köşede tahmini varış şarjı */
+.pinb .pc.rpv{width:auto;padding:0 5px;right:-14px;background:#fff;color:#0F172A;font-size:10.5px}.pinb .pc.rpv.d{background:#D97706;color:#fff}
 .rp-pop b{display:block;font:700 13.5px/1.3 var(--font)}.rp-pop span{display:block;font:500 12px/1.4 var(--font);color:#475569;margin-top:2px}.rp-pop button{margin-top:8px;width:100%;padding:7px 10px;border-radius:9px;border:0;background:#0E7490;color:#fff;font:700 13px var(--font);cursor:pointer}
 .rp-pin.on{background:#F59E0B;transform:scale(1.15)}.rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
 
@@ -2045,6 +2043,11 @@ function rpAlternatif(z, pl) {
   return rpErisim(i, pl).filter(o => Math.abs(o.fark) <= 40000)
     .sort((p, q) => RP.tur === "ucuz" ? p.x.v - q.x.v || Math.abs(p.fark) - Math.abs(q.fark) : q.x.kw - p.x.kw || Math.abs(p.fark) - Math.abs(q.fark)).slice(0, 6);
 }
+// Alternatif istasyon işareti: ana haritadaki marka işaretiyle aynı; köşede tahmini varış şarjı
+function rpAlHtml(s, v) {
+  const st = brandStyle(s) || ["#475569", "#fff"];
+  return `<div class="mkw"><div class="pinb rp-al" style="--bg-b:${st[0]};--fg-b:${st[1]}"><span class="lb">${esc(shortName(s.brand) || pretty(s.brand))}</span><i class="pc rpv${v < 15 ? " d" : ""}">%${Math.round(v)}</i></div></div>`;
+}
 function rpHarita(pl) {
   if (!window.L) return;
   if (!RP.map) {
@@ -2065,7 +2068,7 @@ function rpHarita(pl) {
     const i = RP.acik, z = pl.dur[i], er = rpErisim(i, pl);
     const pd = rpPad(), popPad = { autoPanPaddingTopLeft: pd.paddingTopLeft, autoPanPaddingBottomRight: pd.paddingBottomRight };
     for (const o of er) {
-      const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: `<div class="rp-al${o.v < 15 ? " d" : ""}"><span>${esc(pretty(s.brand))}</span><b>%${Math.round(o.v)}</b></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
+      const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: rpAlHtml(s, o.v), iconSize: [0, 0] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
       m.bindPopup(`<div class="rp-pop"><b>${esc(pretty(s.brand))} · ${esc(s.name)}</b><span>${o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · ${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span><span>Varış ≈ ${rpSaat(o.t)}, <b style="display:inline;font-size:12px">%${Math.round(o.v)}</b> şarjla · ${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${rpSapTxt(o.x)}</span><button data-rpy="${esc(s.id)}" data-rpe="${i}">${i + 1}. durak yerine bunu seç</button></div>`, popPad);
       kat.push(m);
     }
