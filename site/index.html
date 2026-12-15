@@ -659,7 +659,10 @@ body.rp-tam{overflow:hidden}
 .rp-alts .rp-uy,.rp-alts .rp-sd,.rp-alts .rp-bi{margin-top:4px;padding:3px 6px;font-size:11.5px}
 .rp-uy{font:600 12.5px var(--font);color:var(--amber-fg);background:var(--amber-bg);border-radius:8px;padding:6px 8px;margin-top:6px}
 .rp-pin{width:26px;height:26px;border-radius:50%;background:#0E7490;color:#fff;font:800 12px/20px var(--font);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.rp-al{box-sizing:border-box;width:42px;height:20px;text-align:center;white-space:nowrap;padding:0;border-radius:10px;background:#fff;color:#0F172A;font:800 11px/16px var(--font);border:2px solid #0E7490;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}.rp-al.d{border-color:#D97706;color:#92400E}
+/* alternatif istasyon: marka adı, üst köşede tahmini varış şarjı */
+.rp-al{position:absolute;left:0;top:0;transform:translate(-50%,-50%);box-sizing:border-box;white-space:nowrap;padding:2px 8px;border-radius:10px;background:#fff;color:#0F172A;font:700 11.5px/15px var(--font);border:2px solid #0E7490;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}
+.rp-al b{position:absolute;top:-11px;right:-10px;padding:0 4px;border-radius:8px;background:#0E7490;color:#fff;font:800 10px/15px var(--font);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.rp-al span{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis}.rp-al.d{border-color:#D97706}.rp-al.d b{background:#D97706}
 .rp-pop b{display:block;font:700 13.5px/1.3 var(--font)}.rp-pop span{display:block;font:500 12px/1.4 var(--font);color:#475569;margin-top:2px}.rp-pop button{margin-top:8px;width:100%;padding:7px 10px;border-radius:9px;border:0;background:#0E7490;color:#fff;font:700 13px var(--font);cursor:pointer}
 .rp-pin.on{background:#F59E0B;transform:scale(1.15)}.rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
 
@@ -2025,10 +2028,12 @@ function rpUyari(s, var_t, cik_t, kisa) {
 const RP_ERIS = 5;
 function rpErisim(i, pl) {
   const en = RP.en, kwh = pl.kwh, detE = x => x ? x.det / 1000 * en.taban * .85 * en.gOrt : 0, on = i ? pl.dur[i - 1] : null;
+  // aralık: önceki noktayla bu durağın ortası – bu durakla sonraki noktanın ortası (bir istasyon iki durakta birden gösterilmez)
+  const sn = pl.dur[i + 1], pi = pl.dur[i].x.pos, lo = ((on ? on.x.pos : 0) + pi) / 2, hi = (pi + (sn ? sn.x.pos : RP.yol.L)) / 2;
   const p0 = on ? on.x.pos : 0, s0 = on ? on.cik : pl.s0, E0 = rpAt(en.E, p0), t0 = on ? on.cik_t : RP.t0, T0 = rpAt(en.T, p0), ids = new Set(pl.dur.map(d => d.x.s.id));
   const l = [];
   for (const o of RP.aday) {
-    if (o.pos <= p0 || ids.has(o.s.id) || RP.haric.has(o.s.id)) continue;
+    if (o.pos <= p0 || o.pos < lo || o.pos > hi || ids.has(o.s.id) || RP.haric.has(o.s.id)) continue;
     const v = s0 - (rpAt(en.E, o.pos) - E0 + detE(on && on.x) / 2 + detE(o) / 2) / kwh * 100;
     if (v < RP_ERIS) continue;
     l.push({ x: o, v, fark: o.pos - pl.dur[i].x.pos, t: t0 + (rpAt(en.T, o.pos) - T0 + ((on ? on.x.detDk : 0) + o.detDk) * 30) * 1000 });
@@ -2060,7 +2065,7 @@ function rpHarita(pl) {
     const i = RP.acik, z = pl.dur[i], er = rpErisim(i, pl);
     const pd = rpPad(), popPad = { autoPanPaddingTopLeft: pd.paddingTopLeft, autoPanPaddingBottomRight: pd.paddingBottomRight };
     for (const o of er) {
-      const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: `<div class="rp-al${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</div>`, iconSize: [42, 20], iconAnchor: [21, 10] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
+      const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: `<div class="rp-al${o.v < 15 ? " d" : ""}"><span>${esc(pretty(s.brand))}</span><b>%${Math.round(o.v)}</b></div>`, iconSize: [0, 0], iconAnchor: [0, 0] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
       m.bindPopup(`<div class="rp-pop"><b>${esc(pretty(s.brand))} · ${esc(s.name)}</b><span>${o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · ${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span><span>Varış ≈ ${rpSaat(o.t)}, <b style="display:inline;font-size:12px">%${Math.round(o.v)}</b> şarjla · ${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${rpSapTxt(o.x)}</span><button data-rpy="${esc(s.id)}" data-rpe="${i}">${i + 1}. durak yerine bunu seç</button></div>`, popPad);
       kat.push(m);
     }
