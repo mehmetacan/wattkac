@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>WattKaç · Elektrikli araç şarj istasyonları, fiyatları ve kampanyaları</title>
 <meta name="description" content="Yakınındaki elektrikli araç şarj istasyonlarını haritada gör; Trugo, ZES, Eşarj, Shell Recharge ve diğer ağların kWh fiyatlarını ve kredi kartı kampanyalarını karşılaştır. Her gün güncellenir.">
 <link rel="canonical" href="https://wattkac.com/">
@@ -89,6 +89,10 @@ button{-webkit-tap-highlight-color:transparent;cursor:pointer}
 .top{position:fixed;top:0;left:0;right:0;height:var(--top);padding-top:var(--sat);z-index:1200;background:var(--bar);border-bottom:1px solid var(--line)}
 /* Uygulama hissi: seçim/vurgu yok, sayfa esnemesi yok, çentikli ekranlara uyum */
 html,body{overscroll-behavior:none}
+/* Sayfada yakınlaştırma yok (harita kendi yakınlaştırmasını yapar) */
+html{touch-action:pan-x pan-y}
+/* Çekmece açıkken arka sayfa kaymaz */
+body.kilit{position:fixed;left:0;right:0;overflow:hidden}
 button,.top,.sheet .handle,.dhead,.mbtn,.chip,.nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .install{position:absolute;left:10px;right:10px;bottom:calc(var(--sheet-h) + 70px);z-index:1150;background:var(--pop);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--sh-pop)}
 .install img{width:40px;height:40px;border-radius:10px;flex:none}
@@ -192,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .fs-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;font-size:18px;font-weight:800}
 .fs-h button{background:none;border:0;color:var(--mut);width:40px;height:40px;display:grid;place-items:center}
 .fs-h button svg{width:22px;height:22px}
-.fs-b{overflow-y:auto;padding:0 18px 12px}
+.fs-b{overflow-y:auto;overscroll-behavior:contain;padding:0 18px 12px}
 .fs-b h3,.sec h3{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
 .fs-f{display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
 .fs-f .primary{flex:1}
@@ -551,8 +555,29 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 }
 
 /* Rota planla */
-.rp-grid{display:grid;gap:12px}#rp-sonuc{scroll-margin-top:calc(var(--top) + 8px)}
-@media(min-width:900px){.rp-grid{grid-template-columns:400px 1fr;align-items:start}.rp-sag{position:sticky;top:calc(var(--top) + 8px)}}
+.rp-grid{display:grid;gap:12px}
+@media(min-width:900px){.rp-grid{max-width:640px;margin:0 auto}}
+/* Plan sonucu: ayrı tam ekran harita sayfası; duraklar alttaki çekmecede (masaüstünde soldaki panelde) */
+#rp-sonuc{position:fixed;left:0;right:0;top:var(--top);bottom:var(--nav);z-index:1190;background:var(--map-bg);overflow:hidden;overscroll-behavior:none}
+#rp-sonuc[hidden]{display:none}
+body.rp-tam{overflow:hidden}
+#rp-sonuc .rp-map{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:0}
+@media(max-width:899px){#rp-sonuc .leaflet-top{top:62px}}
+.rp-ust{position:absolute;top:10px;left:10px;right:10px;z-index:1010;display:flex;gap:8px;align-items:center;pointer-events:none}
+.rp-ust>*{pointer-events:auto}
+.rp-geri{display:flex;align-items:center;gap:2px;height:46px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);font:700 14px var(--font);box-shadow:var(--sh-pop);flex:none}
+.rp-geri svg{width:22px;height:22px}
+.rp-ust .rp-tab{flex:1;margin:0;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-pop);max-width:340px}
+.rp-ust .rp-tab button{padding:9px 6px}
+.rp-ust .rp-tab button[aria-selected=true]{background:var(--pri);color:var(--on-pri)}
+.rp-sh{position:absolute;left:0;right:0;bottom:0;z-index:1020;height:46%;display:flex;flex-direction:column;background:var(--card);color:var(--txt);border-radius:22px 22px 0 0;box-shadow:var(--sh-3)}
+.rp-sh[data-s=peek]{height:150px}.rp-sh[data-s=full]{height:calc(100% - 68px)}
+.rp-sh:not(.surukle){transition:height .22s ease}
+.rp-tut{flex:none;height:26px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.rp-tut i{width:40px;height:5px;border-radius:3px;background:var(--line2)}
+.rp-shb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 16px;-webkit-overflow-scrolling:touch}
+.rp-l2>li.rp-on>.rp-c{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-soft)}
+@media(min-width:900px){#rp-sonuc{bottom:0}.rp-sh,.rp-sh[data-s]{top:72px;bottom:12px;left:12px;right:auto;width:420px;height:auto;border-radius:18px}.rp-tut{display:none}.rp-shb{padding-top:14px}.rp-ust{right:auto;width:420px}}
 .rp-yer{position:relative;display:flex;flex-direction:column;gap:8px}
 .rp-n{display:flex;align-items:center;gap:10px;position:relative}
 .rp-n .field{flex:1;padding-right:40px}
@@ -593,8 +618,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-oz div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
 .rp-oz b{display:block;font:800 15px/1.25 var(--font)}
 .rp-sag a.btn{text-decoration:none;display:inline-flex;align-items:center}.rp-oz span{font:500 11.5px var(--font);color:var(--mut)}
-.rp-map{height:280px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:var(--map-bg)}
-@media(min-width:900px){.rp-map{height:360px}}
+.rp-map{background:var(--map-bg)}
 .rp-l2{list-style:none;margin:0;padding:0;position:relative}
 .rp-l2>li{position:relative;padding:0 0 14px 40px}
 .rp-l2>li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line2)}
@@ -622,7 +646,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--mut);fon
 .rp-pin{width:26px;height:26px;border-radius:50%;background:#0E7490;color:#fff;font:800 12px/20px var(--font);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .rp-al{box-sizing:border-box;width:42px;height:20px;text-align:center;white-space:nowrap;padding:0;border-radius:10px;background:#fff;color:#0F172A;font:800 11px/16px var(--font);border:2px solid #0E7490;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer}.rp-al.d{border-color:#D97706;color:#92400E}
 .rp-pop b{display:block;font:700 13.5px/1.3 var(--font)}.rp-pop span{display:block;font:500 12px/1.4 var(--font);color:#475569;margin-top:2px}.rp-pop button{margin-top:8px;width:100%;padding:7px 10px;border-radius:9px;border:0;background:#0E7490;color:#fff;font:700 13px var(--font);cursor:pointer}
-.rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
+.rp-pin.on{background:#F59E0B;transform:scale(1.15)}.rp-pin.b{background:#fff;border-color:#0E7490;width:18px;height:18px}.rp-pin.s{background:#0F172A;border-radius:6px;width:20px;height:20px}
 
 /* ================= Tasarım sistemi v2: bileşenler ================= */
 body{font-family:var(--font);font-size:15px;letter-spacing:-.005em}
@@ -1054,12 +1078,16 @@ a{color:var(--pri)}
       <p class="rp-msg" id="rp-msg" role="status" aria-live="polite"></p>
     </div>
     </div>
-    <div class="rp-sag" id="rp-sonuc" hidden>
-      <div class="rp-tab" role="tablist" aria-label="Plan türü"><button role="tab" data-rpt="ucuz">En ucuz</button><button role="tab" data-rpt="hizli">En hızlı</button></div>
+    <div class="rp-sag" id="rp-sonuc" role="dialog" aria-label="Rota planı" hidden>
+      <div id="rp-map" class="rp-map" aria-label="Rota haritası"></div>
+      <div class="rp-ust"><button class="rp-geri" id="rp-geri" aria-label="Planı düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Düzenle</button>
+        <div class="rp-tab" role="tablist" aria-label="Plan türü"><button role="tab" data-rpt="ucuz">En ucuz</button><button role="tab" data-rpt="hizli">En hızlı</button></div></div>
+      <div class="rp-sh" id="rp-sh" data-s="half">
+      <div class="rp-tut" id="rp-tut" role="button" tabindex="0" aria-label="Durak listesini büyüt ya da küçült"><i></i></div>
+      <div class="rp-shb" id="rp-shb">
       <div class="rp-oz" id="rp-oz"></div>
       <p class="rp-oz2" id="rp-oz2"></p>
       <p class="rp-msg" id="rp-sapm" role="status" hidden></p>
-      <div id="rp-map" class="rp-map" aria-label="Rota haritası"></div>
       <div class="rp-prof" id="rp-prof" aria-hidden="true"></div>
       <ol class="rp-l2" id="rp-dur2"></ol>
       <div class="row" id="rp-alt"></div>
@@ -1067,6 +1095,7 @@ a{color:var(--pri)}
         <div class="rp-sl"><label for="rp-ys">Şu anki şarjım</label><output id="rp-ysv">%50</output><input type="range" id="rp-ys" min="5" max="100" step="1" value="50"></div>
         <div class="row" style="align-items:center"><button class="btn primary" id="rp-ygo">Kalan yolu planla</button><button class="rp-ib" data-tip="Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur." aria-expanded="false" aria-controls="tip" aria-label="Kalan yolu planla hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       </div>
+      </div></div>
     </div>
     </div>
   </section>
@@ -1723,10 +1752,9 @@ async function rpPlanla() {
     RP.yol.pr = await rpProfil(RP.yol);
     RP.zorla.clear(); RP.haric.clear(); RP.acik = -1; RP.sapC = new Map();
     rpAdaylar();
-    an("rota", "planla"); $("rp-sonuc").hidden = false; rpCoz();
+    an("rota", "planla"); rpTamAc(); rpCoz();
     rpSapmaAl(RP.yol);
     msg(RP.yol.pr.yk ? "" : "Yükseklik verisi alınamadı; eğim hesaba katılmadı.");
-    if (matchMedia("(max-width:899px)").matches) $("rp-sonuc").scrollIntoView({ behavior: "smooth", block: "start" });
   } finally { RP.calis = false; $("rp-go").disabled = false; }
 }
 // Yoldayım: bulunduğun yerden, girilen şarjla, aynı varışa (geçilen ara duraklar çıkar; çıkış şimdi)
@@ -1902,7 +1930,7 @@ function rpCiz() {
   li.push(`<li><span class="rp-k uc" aria-hidden="true"></span><div class="rp-c uc"><h3>${esc(yol.nok[0].ad)}</h3><p class="m">Çıkış ${rpSaat(RP.t0)} · %${pl.s0} şarj · ${esc(aracAd(a))}</p></div></li>`);
   pl.dur.forEach((z, i) => {
     const x = z.x, s = x.s, f = x.f, alts = RP.acik === i ? rpAlternatif(z, pl) : null;
-    li.push(`<li><span class="rp-k" aria-hidden="true">${i + 1}</span><div class="rp-c">
+    li.push(`<li${RP.acik === i ? ' class="rp-on"' : ""}><span class="rp-k" aria-hidden="true">${i + 1}</span><div class="rp-c">
       <h3>${esc(pretty(s.brand))} · ${esc(s.name)}</h3>
       <p class="m">${kmTxt(x.pos)} · ${x.kwYok ? "DC, gücü bilinmiyor (50 kW sayıldı)" : `DC ${Math.round(x.kw)} kW`} · ${rpSapTxt(x)}${s.y ? " · " + rpOlanak(s) : ""}</p>
       ${ayak(i ? pl.dur[i - 1].x.pos : 0, x.pos)}${rpUyari(s, z.var_t, z.cik_t)}
@@ -1981,7 +2009,8 @@ function rpAlternatif(z, pl) {
 function rpHarita(pl) {
   if (!window.L) return;
   if (!RP.map) {
-    RP.map = L.map("rp-map", { zoomControl: true, attributionControl: true, scrollWheelZoom: false, zoomSnap: .25 });
+    RP.map = L.map("rp-map", { zoomControl: false, attributionControl: true, zoomSnap: .25 });
+    L.control.zoom({ position: "topright" }).addTo(RP.map);
     L.tileLayer(TILE, { maxZoom: 19, attribution: TILE_ATTR }).addTo(RP.map);
   }
   if (RP.kat) RP.kat.remove();
@@ -1989,21 +2018,68 @@ function rpHarita(pl) {
   const kat = [L.polyline(p, { color: "#fff", weight: 8, opacity: .9 }), L.polyline(p, { color: "#2563EB", weight: 5, opacity: .85 }),
     L.marker(p[0], { icon: ik("b", "", 18), keyboard: false }), L.marker(p[p.length - 1], { icon: ik("s", "", 20), keyboard: false })];
   y.ara.forEach(pi => kat.push(L.circleMarker(p[pi], { radius: 6, color: "#fff", weight: 3, fillColor: "#64748B", fillOpacity: 1 })));
-  if (pl) pl.dur.forEach((z, i) => kat.push(L.marker([z.x.s.lat, z.x.s.lon], { icon: ik("", i + 1, 26), title: `${i + 1}. ${pretty(z.x.s.brand)}`, zIndexOffset: 1000 })));
+  // durak işaretine dokununca: listede o durak açılır, haritada yerine seçilebilecek istasyonlar gösterilir
+  if (pl) pl.dur.forEach((z, i) => kat.push(L.marker([z.x.s.lat, z.x.s.lon], { icon: ik(RP.acik === i ? "on" : "", i + 1, 26), title: `${i + 1}. ${pretty(z.x.s.brand)}`, zIndexOffset: 1000 }).on("click", () => rpDurakAc(i))));
   // "Değiştir" açıkken: o durağın yerine gidilebilecek istasyonlar, üzerinde tahmini varış şarjı
   let sinir = null;
   if (pl && RP.acik >= 0 && pl.dur[RP.acik]) {
     const i = RP.acik, z = pl.dur[i], er = rpErisim(i, pl);
+    const pd = rpPad(), popPad = { autoPanPaddingTopLeft: pd.paddingTopLeft, autoPanPaddingBottomRight: pd.paddingBottomRight };
     for (const o of er) {
       const s = o.x.s, m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", html: `<div class="rp-al${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</div>`, iconSize: [42, 20], iconAnchor: [21, 10] }), title: `${pretty(s.brand)} · varışta ≈ %${Math.round(o.v)}` });
-      m.bindPopup(`<div class="rp-pop"><b>${esc(pretty(s.brand))} · ${esc(s.name)}</b><span>${o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · ${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span><span>Varış ≈ ${rpSaat(o.t)}, <b style="display:inline;font-size:12px">%${Math.round(o.v)}</b> şarjla · ${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${rpSapTxt(o.x)}</span><button data-rpy="${esc(s.id)}" data-rpe="${i}">${i + 1}. durak yerine bunu seç</button></div>`);
+      m.bindPopup(`<div class="rp-pop"><b>${esc(pretty(s.brand))} · ${esc(s.name)}</b><span>${o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · ${o.x.f ? fmtNum(o.x.f.v) + " TL/kWh" : "fiyat ?"}</span><span>Varış ≈ ${rpSaat(o.t)}, <b style="display:inline;font-size:12px">%${Math.round(o.v)}</b> şarjla · ${Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${fmtAdet(Math.round(o.fark / 1000))} km sonra` : `${fmtAdet(Math.round(-o.fark / 1000))} km önce`} · ${rpSapTxt(o.x)}</span><button data-rpy="${esc(s.id)}" data-rpe="${i}">${i + 1}. durak yerine bunu seç</button></div>`, popPad);
       kat.push(m);
     }
     const on = i ? pl.dur[i - 1] : null, nk = [on ? [on.x.s.lat, on.x.s.lon] : p[0], [z.x.s.lat, z.x.s.lon], ...er.map(o => [o.x.s.lat, o.x.s.lon])];
     sinir = L.latLngBounds(nk);
   }
   RP.kat = L.layerGroup(kat).addTo(RP.map);
-  setTimeout(() => { RP.map.invalidateSize(); RP.map.fitBounds(sinir || L.latLngBounds(p), { padding: [20, 20] }); }, 30);
+  setTimeout(() => { RP.map.invalidateSize(); RP.map.fitBounds(sinir || L.latLngBounds(p), rpPad()); }, 30);
+}
+// Haritanın üst çubuk ve çekmece altında kalan kısmı sığdırmada boşluk sayılır
+function rpPad() {
+  const sh = $("rp-sh"), gen = matchMedia("(min-width:900px)").matches;
+  return gen ? { paddingTopLeft: [sh.offsetWidth + 36, 80], paddingBottomRight: [30, 30] } : { paddingTopLeft: [24, 76], paddingBottomRight: [24, sh.offsetHeight + 20] };
+}
+function rpDurakAc(i) {
+  const sh = $("rp-sh");
+  if (sh.dataset.s === "peek") sh.dataset.s = "half";
+  RP.acik = i; an("rota", "durak haritadan"); rpCiz();
+  const li = $("rp-dur2").children[i + 1], b = $("rp-shb");
+  if (li) b.scrollTo({ top: b.scrollTop + li.getBoundingClientRect().top - b.getBoundingClientRect().top - 8, behavior: "smooth" });
+}
+// Plan sayfası: açılınca tarayıcı geçmişine bir adım eklenir; geri tuşu forma döner
+function rpTamAc() {
+  const el = $("rp-sonuc"), ilk = el.hidden;
+  el.hidden = false; document.body.classList.add("rp-tam");
+  if (ilk) { $("rp-sh").dataset.s = "half"; $("rp-shb").scrollTop = 0; }
+  if (!RP.push) { try { history.pushState({ rp: 1 }, "", location.href); RP.push = true; } catch {} }
+}
+function rpTamKapat(geri) {
+  if ($("rp-sonuc").hidden) return;
+  $("rp-sonuc").hidden = true; document.body.classList.remove("rp-tam"); closeTip();
+  if (RP.map) RP.map.closePopup();
+  if (geri && RP.push) { RP.push = false; history.back(); } else RP.push = false;
+}
+function rpCekmece() {
+  const sh = $("rp-sh"), tut = $("rp-tut"), sira = ["peek", "half", "full"];
+  let y0 = null, h0 = 0, hr = 0;
+  const bit = () => { RP.map && RP.map.invalidateSize(); };
+  tut.addEventListener("pointerdown", e => { y0 = e.clientY; h0 = sh.offsetHeight; hr = sh.parentElement.offsetHeight; tut.setPointerCapture(e.pointerId); });
+  tut.addEventListener("pointermove", e => { if (y0 === null) return; const d = y0 - e.clientY; if (Math.abs(d) < 6 && !sh.classList.contains("surukle")) return; sh.classList.add("surukle"); sh.style.height = Math.max(90, Math.min(hr - 68, h0 + d)) + "px"; });
+  const birak = e => {
+    if (y0 === null) return;
+    const surdu = sh.classList.contains("surukle"); y0 = null;
+    if (surdu) {
+      const h = sh.offsetHeight, hedef = [150, hr * .46, hr - 68], k = hedef.reduce((m, v, j) => Math.abs(v - h) < Math.abs(hedef[m] - h) ? j : m, 0);
+      sh.classList.remove("surukle"); sh.style.height = ""; sh.dataset.s = sira[k];
+    } else sh.dataset.s = sira[(sira.indexOf(sh.dataset.s) + 1) % 3];
+    setTimeout(bit, 240);
+  };
+  tut.addEventListener("pointerup", birak); tut.addEventListener("pointercancel", birak);
+  tut.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sh.dataset.s = sira[(sira.indexOf(sh.dataset.s) + 1) % 3]; } });
+  $("rp-geri").onclick = () => rpTamKapat(true);
+  addEventListener("popstate", e => { if (!$("rp-sonuc").hidden && !(e.state && e.state.rp)) { RP.push = false; rpTamKapat(false); } });
 }
 function rpTik(b, d) {
   const yeniden = () => { rpCipCiz(); rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
@@ -2015,7 +2091,7 @@ function rpTik(b, d) {
   if (d.rphz !== undefined) { RP.hz = +d.rphz; rpCipCiz(); rpAyarYaz(); if (RP.yol) rpCoz(); return true; }
   if (d.rps !== undefined) { rpSec(+d.rps); return true; }
   if (d.rpx) { const k = d.rpx; if (k[0] === "d") RP.d.splice(+k.slice(1), 1); else RP[k] = null; rpDurCiz(); if (k[0] !== "d") $("rp-" + k).focus(); return true; }
-  if (d.rpd !== undefined) { RP.acik = RP.acik === +d.rpd ? -1 : +d.rpd; rpCiz(); return true; }
+  if (d.rpd !== undefined) { if (RP.acik === +d.rpd) { RP.acik = -1; rpCiz(); } else rpDurakAc(+d.rpd); return true; }
   if (d.rpc !== undefined) { const z = RP.plan[RP.tur].dur[+d.rpc]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.acik = -1; an("rota", "durak çıkar"); rpCoz(); return true; }
   if (d.rpy) { const z = RP.plan[RP.tur].dur[+d.rpe]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.zorla.add(d.rpy); RP.acik = -1; an("rota", "durak değiştir"); rpCoz(); return true; }
   if (d.rpyol) { const el = $("rp-yolda"); el.hidden = !el.hidden; b.setAttribute("aria-expanded", !el.hidden); if (!el.hidden) { $("rp-ys").focus(); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return true; }
@@ -2032,6 +2108,7 @@ function rpBagla() {
   $("rp-t0").onchange = () => { RP.t0Elle = !!$("rp-t0").value; rpT0Simdi(); if (RP.yol) rpCoz(); };
   $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-msg").className = "rp-msg bad"; return; } $("rp-msg").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-go").onclick = rpPlanla;
+  rpCekmece();
   $("rp-ys").oninput = () => $("rp-ysv").textContent = "%" + $("rp-ys").value;
   $("rp-ygo").onclick = rpYoldayim;
   $("rp-durak").onclick = () => { if (RP.d.length < 3) { RP.d.push(null); rpDurCiz(); $("rp-d" + (RP.d.length - 1)).focus(); } };
@@ -2432,12 +2509,28 @@ function mbqGoster() {
   if (Math.abs(b.scrollTop - y) > 2) b.scrollTop = y;
 }
 
+// Çekmece açıkken (arka perde görünür) gövde sabitlenir; kapanınca kaydırma yeri geri gelir
+const KILIT = { y: 0 };
+new MutationObserver(() => {
+  const ac = !$("bd").hidden, b = document.body;
+  if (ac === b.classList.contains("kilit")) return;
+  if (ac) { KILIT.y = scrollY; b.style.top = -KILIT.y + "px"; b.classList.add("kilit"); }
+  else { b.classList.remove("kilit"); b.style.top = ""; scrollTo(0, KILIT.y); }
+}).observe($("bd"), { attributes: true, attributeFilter: ["hidden"] });
+// Harita dışında iki parmakla / çift dokunuşla / ctrl+tekerlekle sayfa yakınlaştırılmaz
+const haritaIci = e => e.target && e.target.closest && e.target.closest(".leaflet-container");
+for (const t of ["gesturestart", "gesturechange"]) document.addEventListener(t, e => { if (!haritaIci(e)) e.preventDefault(); }, { passive: false });
+document.addEventListener("touchmove", e => { if (e.touches.length > 1 && !haritaIci(e)) e.preventDefault(); }, { passive: false });
+document.addEventListener("wheel", e => { if (e.ctrlKey && !haritaIci(e)) e.preventDefault(); }, { passive: false });
+
 /* ---------- Görünümler ---------- */
 function show(v) {
   const changed = S.view !== v;
+  KILIT.y = 0;
   S.view = v;
   if (changed && v !== "harita" && !S.pushed) { try { history.pushState(null, "", "#g=" + v); S.pushed = true; } catch {} }
   if (v === "harita") S.pushed = false;
+  if (v !== "rota") rpTamKapat(false);
   ["kamp", "harita", "profil", "geri", "rota"].forEach(x => $("v-" + x).hidden = x !== v);
   document.querySelectorAll("[data-tab]").forEach(b => b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   document.body.classList.toggle("on-map", v === "harita");
@@ -4517,7 +4610,7 @@ function bindEvents() {
     else if (d.showunk) { M.f.tum = true; renderMap(); }
     else if (b.id === "more") { M.shown += PAGE; renderSheet(); }
     else if (d.sid) selectStation(d.sid);
-    else if (d.go === "harita" && S.pushed) { S.pushed = false; history.back(); }
+    else if (d.go === "harita" && S.pushed) { S.pushed = false; const n = RP.push ? -2 : -1; RP.push = false; history.go(n); }
     else if (d.fbt) { FB.tur = FB.tur === d.fbt ? "" : d.fbt; drawFbTur(); }
     else if (d.dgeri) { M.sel = null; renderSheet(); highlight(); const sb = $("sh-b").querySelector(".stn"); if (sb) sb.focus({ preventScroll: true }); }
     else if (d.dua !== undefined) {   // istasyon detayı: "Hangi uygulamayla?" (tek seçim); kaydırma ve odak yerinde kalır
