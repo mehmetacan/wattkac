@@ -1,0 +1,58 @@
+[
+ {
+  "grup": "2026-12-16-varr",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Varr resmi Instagram duyurusu (@varrcomtr)",
+    "url": "https://www.instagram.com/varrcomtr/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "varr_yilsonu_post",
+  "tip": "karusel",
+  "zaman": "2026-12-16T09:30:00+03:00",
+  "baslik": "Varr yeni uygulamaya özel: DC 9,90 / AC 8,90",
+  "gorseller": [
+   "media/2026-12-16-varr/varr/post.jpg"
+  ],
+  "alt": [
+   "Varr logosu ve 'Varr'da yıl sonu indirimi!' başlığı. Yeni uygulamaya özel, 16–21 Aralık 2026: AC 8,90 TL/kWh (liste 9,90), DC 9,90 TL/kWh (liste 14,90). Kaşalt Sahil Sitesi ve Star Park Sitesi'nde AC 8,49."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "varrcomtr",
+    "x": 0.5,
+    "y": 0.14
+   }
+  ],
+  "aciklama": "⚡ Varr'da yeni uygulamaya özel yıl sonu indirimi!\n\n16–21 Aralık arasında yeni Varr uygulamasıyla başlatılan şarjda:\n\n⚡ DC: 9,90 TL/kWh (liste fiyatı 14,90)\n🔌 AC: 8,90 TL/kWh (liste fiyatı 9,90)\n📍 Kaşalt Sahil Sitesi ve Star Park Sitesi'nde AC 8,49 TL/kWh\n\nDC'de kWh başına 5 TL daha az ödüyorsun. Varr istasyonları ve diğer ağların güncel fiyatları haritada: wattkac.com\n\nKaydet 🔖 Varr'da şarj eden arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #dcşarj #wattkac"
+ },
+ {
+  "grup": "2026-12-16-varr",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Varr resmi Instagram duyurusu (@varrcomtr)",
+    "url": "https://www.instagram.com/varrcomtr/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "varr_yilsonu_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-16T10:00:00+03:00",
+  "baslik": "Varr yıl sonu (hikâye)",
+  "gorseller": [
+   "media/2026-12-16-varr/varr/hikaye.jpg"
+  ],
+  "aciklama": "⚡ @varrcomtr Varr'da yeni uygulamaya özel yıl sonu indirimi!\n\n16–21 Aralık arasında yeni Varr uygulamasıyla başlatılan şarjda:\n\n⚡ DC: 9,90 TL/kWh (liste fiyatı 14,90)\n🔌 AC: 8,90 TL/kWh (liste fiyatı 9,90)\n📍 Kaşalt Sahil Sitesi ve Star Park Sitesi'nde AC 8,49 TL/kWh\n\nDC'de kWh başına 5 TL daha az ödüyorsun. Varr istasyonları ve diğer ağların güncel fiyatları haritada: wattkac.com\n\nKaydet 🔖 Varr'da şarj eden arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #dcşarj #wattkac"
+ }
+]
