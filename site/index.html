@@ -597,7 +597,7 @@ body.rp-tam{overflow:hidden}
 .rp-sl2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:12px}.rp-sl2 .rp-sl{margin:0}.rp-sl2 .rp-sl label{font-size:13.5px}
 .rp-tercih{padding-top:4px}.rp-tercih .rp-tk{margin:0 0 6px}
 .rp-ayar{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);box-shadow:var(--sh-pop)}
-.rp-ayar svg{width:22px;height:22px}
+.rp-ayar svg{width:22px;height:22px}.rp-gev[hidden]{display:none}.rp-gev{display:block;margin:0 0 10px;font:500 13px/1.45 var(--font)}.rp-gev .linkbtn{font-size:13px;padding:0}
 /* Form: telefonda tek ekran (sayfa kaymaz; çok küçük ekranda yalnızca kart kendi içinde kayar) */
 #v-rota{padding-top:12px}
 .rp-form h2{margin-top:12px}
@@ -1090,6 +1090,7 @@ a{color:var(--pri)}
       <div class="rp-oz" id="rp-oz"></div>
       <p class="rp-oz2" id="rp-oz2"></p>
       <p class="rp-msg" id="rp-sapm" role="status" hidden></p>
+      <p class="rp-uy rp-gev" id="rp-gev" hidden></p>
       <div class="rp-prof" id="rp-prof" aria-hidden="true"></div>
       <ol class="rp-l2" id="rp-dur2"></ol>
       <div class="row" id="rp-alt"></div>
@@ -1828,9 +1829,17 @@ function rpAdaylar() {
   RP.aday = l; RP.orta = orta;
 }
 // Dinamik programlama: düğüm 0 başlangıç, 1..n adaylar, n+1 varış; durum = (düğüm, çıkış şarjı)
-function rpCoz1(tur, en, ex, gev, dusuk) {   // dusuk: başlangıç şarjı düşük; ilk istasyona "varırken en az"ın altında varılabilir
+// Plan bulunamazsa sırayla gevşetilir: "varırken en fazla" kalkar → (başlangıç şarjı düşükse) ilk istasyona daha az şarjla varılır
+// → "varırken en az" 5'er puan indirilir ve durakta %100'e kadar şarj edilebilir (planda uyarı gösterilir)
+function rpCozG(tur, en, ex) {
+  const s0 = +$("rp-s0").value, si = +$("rp-si").value, dusuk = s0 < si + 10;
+  let pl = rpCoz1(tur, en, ex) || rpCoz1(tur, en, ex, true) || (dusuk ? rpCoz1(tur, en, ex, true, true) : null);
+  for (let g = si - 5; !pl && g >= 5; g -= 5) { pl = rpCoz1(tur, en, ex, true, dusuk, g); if (pl) pl.siG = g; }
+  return pl;
+}
+function rpCoz1(tur, en, ex, gev, dusuk, siG) {   // dusuk: başlangıç şarjı düşük; ilk istasyona "varırken en az"ın altında varılabilir. siG: gevşetilmiş "varırken en az"
   const a = P.araclar[RP.ai], kwh = rpNet(a), tepe = rpTepe(a);
-  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = +$("rp-si").value, sx = gev ? 100 : +$("rp-sx").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
+  const s0 = +$("rp-s0").value, sv = +$("rp-sv").value, si = siG != null ? siG : +$("rp-si").value, sx = gev ? 100 : +$("rp-sx").value, sm = +$("rp-sm").value, sa = Math.min(+$("rp-sa").value, sm), esnek = $("rp-es").checked;
   const ad = RP.aday.filter(x => !RP.haric.has(x.s.id) && !(ex && ex.has(x.s.id))), n = ad.length, L = RP.yol.L;
   const TS = new Map(), Tof = kw => TS.get(kw) || TS.set(kw, rpSure(tepe, kwh, kw)).get(kw);
   const pos = i => i === 0 ? 0 : i === n + 1 ? L : ad[i - 1].pos;
@@ -1849,7 +1858,7 @@ function rpCoz1(tur, en, ex, gev, dusuk) {   // dusuk: başlangıç şarjı dü�
         if (j === n + 1) { if (v >= sv && (!son || st.c < son.c)) son = { c: st.c, tl: st.tl, onc: [i, d], var: v }; break; }
         const lim = i === 0 && dusuk ? Math.min(si, Math.max(1, Math.floor(s0 / 2))) : zor(j) ? Math.min(si, RP_ERIS) : si;
         if (v >= lim && (v <= sx || zor(j))) {   // "varırken en fazla": daha doluyken o istasyona girilmez
-          const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = esnek ? Math.max(olagan, 90) : olagan;
+          const x = ad[j - 1], T = Tof(x.kw), olagan = Math.max(sm, Math.ceil(v / 5) * 5), ust = siG != null ? 100 : esnek ? Math.max(olagan, 90) : olagan;
           const alt = Math.min(100, Math.max(sa, Math.ceil((v + RP_EN_AZ) / 5) * 5));   // dolu varılan (seçilmiş) durakta da en çok %100
           for (let t = alt; t <= Math.min(100, Math.max(ust, alt)); t += 5) {
             const sh = rpT(T, t) - rpT(T, Math.min(99.9, v)), kw = (t - v) / 100 * kwh * RP_KAYIP, tl = kw * x.v;
@@ -1865,8 +1874,7 @@ function rpCoz1(tur, en, ex, gev, dusuk) {   // dusuk: başlangıç şarjı dü�
       }
     }
   }
-  // sınırla plan çıkmıyorsa önce "en fazla" gevşetilir; yine yoksa ve başlangıç şarjı düşükse ilk istasyona daha az şarjla varılabilir
-  if (!son) return !gev ? rpCoz1(tur, en, ex, true) : !dusuk && s0 < si + 10 ? rpCoz1(tur, en, ex, true, true) : null;
+  if (!son) return null;
   const dur = []; let [i, d] = son.onc;
   while (i > 0) { const st = D[i].get(d); dur.unshift({ x: ad[i - 1], var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * ad[i - 1].v, sarjDk: st.sarjDk }); [i, d] = st.onc; }
   // saatler: yola çıkış + sürüş (profil) + önceki durakların sapma, şarj ve 4 dk hazırlık süresi
@@ -1902,7 +1910,7 @@ function rpSapMsg() { const el = $("rp-sapm"); if (el) { el.hidden = !RP.sapBek;
 function rpCozSaatli(tur, en) {
   const ex = new Set(); let pl = null;
   for (let k = 0; k < 8; k++) {
-    pl = rpCoz1(tur, en, ex);
+    pl = rpCozG(tur, en, ex);
     const kot = pl && pl.dur.find(z => rpAvm(z.x.s) && !RP.zorla.has(z.x.s.id) && !rpAvmAcik(z.var_t, z.cik_t));
     if (!kot) break; ex.add(kot.x.s.id);
   }
@@ -1936,9 +1944,14 @@ function rpCiz() {
   const sic = Math.round(en.sicMin) === Math.round(en.sicMax) ? `${Math.round(en.sicMin)} °C` : `${Math.round(en.sicMin)}–${Math.round(en.sicMax)} °C`;
   $("rp-oz2").innerHTML = `Bu yolda ortalama <b>${vg(en.ort * 100)} kWh/100 km</b> · hava ≈ ${sic} (tarih ve yüksekliğe göre) · toplam tırmanış ${fmtAdet(Math.round(en.yuks / 10) * 10)} m · otoyolda ${RP.hz} km/s`;
   rpProfilCiz(pl);
+  $("rp-gev").hidden = !(pl && pl.siG != null);
+  if (pl && pl.siG != null) $("rp-gev").innerHTML = `Ayarlarınla plan çıkmadı: istasyonlara en az %${$("rp-si").value} yerine <b>%${pl.siG}</b> şarjla varılacak ve gerekirse %100'e kadar şarj edilecek şekilde planlandı. <button class="linkbtn" data-rptercih="1">Tercihleri aç</button>`;
   if (!pl) {
     $("rp-oz").innerHTML = ""; $("rp-alt").innerHTML = "";
-    $("rp-dur2").innerHTML = `<li style="padding-left:0"><div class="rp-c"><h3>Bu ayarlarla plan bulunamadı</h3><p class="m">Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${$("rp-ag").checked ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.${RP.zorla.size || RP.haric.size ? ` <button class="linkbtn" data-rpsifir="1">Durak değişikliklerini geri al</button>` : ""}</p></div></li>`;
+    // ilk istasyona başlangıç şarjıyla ulaşılabiliyor mu
+    const kwh = rpNet(a), s0 = +$("rp-s0").value, ilk = RP.aday.find(x => !RP.haric.has(x.s.id));
+    const ulasmaz = ilk && s0 - (rpAt(en.E, ilk.pos) + ilk.det / 1000 * en.taban * .85 * en.gOrt / 2) / kwh * 100 < Math.min(+$("rp-si").value, Math.max(1, Math.floor(s0 / 2)));
+    $("rp-dur2").innerHTML = `<li style="padding-left:0"><div class="rp-c"><h3>Bu ayarlarla plan bulunamadı</h3><p class="m">${ulasmaz ? `Başlangıç şarjınla (%${s0}) yol üstündeki ilk hızlı şarj istasyonuna (${fmtAdet(Math.round(ilk.pos / 1000))}. km) güvenli şarjla ulaşılamıyor. Başlangıç şarjını yükselt ya da yola çıkmadan şarj et.` : `Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${$("rp-ag").checked ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.`} <button class="linkbtn" data-rptercih="1">Tercihleri aç</button>${RP.zorla.size || RP.haric.size ? ` <button class="linkbtn" data-rpsifir="1">Durak değişikliklerini geri al</button>` : ""}</p></div></li>`;
     rpHarita(null); return;
   }
   const top = pl.surusDk + pl.sarjDk;
@@ -2118,6 +2131,7 @@ function rpTik(b, d) {
   if (d.rpc !== undefined) { const z = RP.plan[RP.tur].dur[+d.rpc]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.acik = -1; an("rota", "durak çıkar"); rpCoz(); return true; }
   if (d.rpy) { const z = RP.plan[RP.tur].dur[+d.rpe]; RP.haric.add(z.x.s.id); RP.zorla.delete(z.x.s.id); RP.zorla.add(d.rpy); RP.acik = -1; an("rota", "durak değiştir"); rpCoz(); return true; }
   if (d.rpyol) { const el = $("rp-yolda"); el.hidden = !el.hidden; b.setAttribute("aria-expanded", !el.hidden); if (!el.hidden) { $("rp-ys").focus(); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } return true; }
+  if (d.rptercih) { rptAc(); return true; }
   if (d.rpsifir) { RP.zorla.clear(); RP.haric.clear(); RP.acik = -1; rpCoz(); return true; }
   if (d.rph) { show("harita"); const id = d.rph; (M.yukP || Promise.resolve()).then(() => { if (M.byId && M.byId.has(id)) selectStation(id); }); return true; }
   return false;
