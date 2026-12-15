@@ -593,7 +593,22 @@ body.rp-tam{overflow:hidden}
 .rp-sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin:4px 0 10px}
 .rp-sl label{font:600 14px var(--font)}.rp-sl output{font:800 14px var(--font);color:var(--pri)}
 .rp-sl input{grid-column:1/-1;width:100%;accent-color:var(--pri);height:28px}
-.rp-ek{margin:4px 0 8px}.rp-ek summary{cursor:pointer;font:700 14px var(--font);color:var(--pri);padding:6px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rp-sl2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:12px}.rp-sl2 .rp-sl{margin:0}.rp-sl2 .rp-sl label{font-size:13.5px}
+.rp-tercih{padding-top:4px}.rp-tercih .rp-tk{margin:0 0 6px}
+.rp-ayar{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--txt);box-shadow:var(--sh-pop)}
+.rp-ayar svg{width:22px;height:22px}
+/* Form: telefonda tek ekran (sayfa kaymaz; çok küçük ekranda yalnızca kart kendi içinde kayar) */
+#v-rota{padding-top:12px}
+.rp-form h2{margin-top:12px}
+@media(max-width:899px){
+  body.on-rota{overflow:hidden}body.on-rota footer{display:none}
+  #v-rota{height:calc(100vh - var(--top) - var(--nav));height:calc(100dvh - var(--top) - var(--nav));display:flex;flex-direction:column;padding-top:10px;padding-bottom:10px}
+  #v-rota .rp-grid,#v-rota .rp-sol{flex:1;min-height:0;display:flex;flex-direction:column}
+  .rp-form{flex:1;min-height:0;margin:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:14px}
+  .rp-form>#rp-durak{align-self:flex-start}.rp-form .rp-t0 label{white-space:nowrap}.rp-sl2 .rp-sl label{white-space:nowrap;font-size:13px}
+  .rp-form .rp-go{margin-top:auto}.rp-form .rp-agk{margin-bottom:12px}
+}
 .rp-l{font:600 14px var(--font);margin:6px 0 8px}
 #p-uyg-h{scroll-margin-top:calc(var(--top) + 12px)}.rp-agk{margin-top:10px}.rp-agk .rp-chk{margin-top:0}.rp-agoz{margin:0 0 4px 28px;font:500 12.5px/1.45 var(--font);color:var(--mut)}.rp-agoz .linkbtn{font-size:12.5px;padding:0}
 .rp-chk{display:flex;gap:8px;align-items:center;font:500 14px var(--font);margin:12px 0 4px}.rp-chk input{width:20px;height:20px;accent-color:var(--pri)}
@@ -1039,10 +1054,10 @@ a{color:var(--pri)}
 
   <!-- ROTA PLANLA -->
   <section id="v-rota" class="view wrap" aria-label="Rota planla" hidden>
-    <div class="hero"><h1>Rota planla</h1></div>
+    <h1 class="vh">Rota planla</h1>
     <div class="rp-grid">
     <div class="rp-sol">
-    <div class="sec">
+    <div class="sec rp-form">
       <div class="rp-yer" id="rp-yer">
         <div class="rp-n" data-rpn="a"><span class="rp-dot bas" aria-hidden="true"></span><input class="field" id="rp-a" placeholder="Konumum" aria-label="Nereden" autocomplete="off"><button class="rp-x" data-rpx="a" aria-label="Başlangıcı temizle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
         <div id="rp-dur"></div>
@@ -1053,27 +1068,13 @@ a{color:var(--pri)}
       <div class="rp-t0"><label for="rp-t0">Yola çıkış</label><input type="datetime-local" class="field" id="rp-t0"></div>
       <div class="rp-tkh rp-h2"><h2>Araç</h2><button class="rp-ib" data-tip="Plan, aracının batarya ve tüketim bilgisiyle hesaplanır. Rota planlamada hız, eğim ve hava sıcaklığına göre düzeltilir." aria-expanded="false" aria-controls="tip" aria-label="Araç hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       <div id="rp-arac"></div>
-      <div class="rp-tk"><div class="rp-tkh"><label for="rp-tk">Ortalama tüketim <small>(isteğe bağlı)</small></label><button class="rp-ib" data-tip="Ilık havada, karışık kullanımdaki ortalaman (kWh/100 km). Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir." aria-expanded="false" aria-controls="tip" aria-label="Ortalama tüketim hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off"></div>
-      <h2>Şarj</h2>
+      <div class="rp-sl2">
       <div class="rp-sl"><label for="rp-s0">Başlangıçta şarjım</label><output id="rp-s0v"></output><input id="rp-s0" type="range" min="0" max="100" step="5" value="80"></div>
       <div class="rp-sl"><label for="rp-sv">Varışta en az</label><output id="rp-svv"></output><input id="rp-sv" type="range" min="0" max="100" step="5" value="15"></div>
+      </div>
       <div class="rp-agk">
         <div class="rp-tkh"><label class="rp-chk"><input type="checkbox" id="rp-ag"> Yalnızca kullandığım şarj ağları ve uygulamalar</label><button class="rp-ib" id="rp-agoz" data-tip="" data-tl="#g=profil" data-tll="Profilini güncelle" aria-expanded="false" aria-controls="tip" aria-label="Kullandığın ağlar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div>
       </div>
-      <details class="rp-ek">
-        <summary>Diğer tercihler</summary>
-        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input id="rp-si" type="range" min="0" max="100" step="5" value="15"></div>
-        <div class="rp-sl"><label for="rp-sx">İstasyona varırken en fazla</label><output id="rp-sxv"></output><input id="rp-sx" type="range" min="0" max="100" step="5" value="30"></div>
-        <div class="rp-sl"><label for="rp-sa">Durakta en az şarj et</label><output id="rp-sav"></output><input id="rp-sa" type="range" min="0" max="100" step="5" value="65"></div>
-        <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input id="rp-sm" type="range" min="0" max="100" step="5" value="85"></div>
-        <label class="rp-chk" style="margin-top:0"><input type="checkbox" id="rp-es" checked> Bir durağı kurtaracaksa daha yukarı şarj et</label>
-        <p class="rp-l">İstasyonun en düşük gücü</p>
-        <div class="chips" id="rp-guc"></div>
-        <p class="rp-l">İstasyon için yoldan en fazla sapma <small>(gidiş-dönüş)</small></p>
-        <div class="chips" id="rp-sap"></div>
-        <p class="rp-l">Otoyolda hızım</p>
-        <div class="chips" id="rp-hz"></div>
-      </details>
       <button class="btn primary rp-go" id="rp-go">Planla</button>
       <p class="rp-msg" id="rp-msg" role="status" aria-live="polite"></p>
     </div>
@@ -1081,7 +1082,8 @@ a{color:var(--pri)}
     <div class="rp-sag" id="rp-sonuc" role="dialog" aria-label="Rota planı" hidden>
       <div id="rp-map" class="rp-map" aria-label="Rota haritası"></div>
       <div class="rp-ust"><button class="rp-geri" id="rp-geri" aria-label="Planı düzenle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Düzenle</button>
-        <div class="rp-tab" role="tablist" aria-label="Plan türü"><button role="tab" data-rpt="ucuz">En ucuz</button><button role="tab" data-rpt="hizli">En hızlı</button></div></div>
+        <div class="rp-tab" role="tablist" aria-label="Plan türü"><button role="tab" data-rpt="ucuz">En ucuz</button><button role="tab" data-rpt="hizli">En hızlı</button></div>
+        <button class="rp-ayar" id="rp-ayar" aria-label="Tercihler"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-filtre"/></svg></button></div>
       <div class="rp-sh" id="rp-sh" data-s="half">
       <div class="rp-tut" id="rp-tut" role="button" tabindex="0" aria-label="Durak listesini büyüt ya da küçült"><i></i></div>
       <div class="rp-shb" id="rp-shb">
@@ -1168,6 +1170,25 @@ a{color:var(--pri)}
   <div class="fs-h"><span id="ps-t"></span><button class="ps-ok" id="ps-x">Tamam</button></div>
   <div class="ps-ust"><label class="ps-ara"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-ara"/></svg><input id="ps-q" type="search" autocomplete="off" aria-label="Ara"></label><div class="ps-seg" id="ps-seg"></div></div>
   <div class="fs-b" id="ps-b"></div>
+</div>
+<div class="fsheet" id="rpt" role="dialog" aria-modal="true" aria-labelledby="rpt-t" hidden>
+  <div class="fs-h"><span id="rpt-t">Tercihler</span><button id="rpt-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
+  <div class="fs-b rp-tercih">
+      <div class="rp-tk"><div class="rp-tkh"><label for="rp-tk">Ortalama tüketim <small>(isteğe bağlı)</small></label><button class="rp-ib" data-tip="Ilık havada, karışık kullanımdaki ortalaman (kWh/100 km). Boş bırakırsan aracın değeri kullanılır; hız, eğim ve hava etkisi her durumda eklenir." aria-expanded="false" aria-controls="tip" aria-label="Ortalama tüketim hakkında"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-bilgi"/></svg></button></div><input class="field" id="rp-tk" inputmode="decimal" placeholder="kWh/100 km, ör. 17,5" autocomplete="off"></div>
+      <p class="rp-msg bad" id="rp-tkm"></p>
+        <div class="rp-sl"><label for="rp-si">İstasyona varırken en az</label><output id="rp-siv"></output><input id="rp-si" type="range" min="0" max="100" step="5" value="15"></div>
+        <div class="rp-sl"><label for="rp-sx">İstasyona varırken en fazla</label><output id="rp-sxv"></output><input id="rp-sx" type="range" min="0" max="100" step="5" value="30"></div>
+        <div class="rp-sl"><label for="rp-sa">Durakta en az şarj et</label><output id="rp-sav"></output><input id="rp-sa" type="range" min="0" max="100" step="5" value="65"></div>
+        <div class="rp-sl"><label for="rp-sm">Durakta en fazla şarj et</label><output id="rp-smv"></output><input id="rp-sm" type="range" min="0" max="100" step="5" value="85"></div>
+        <label class="rp-chk" style="margin-top:0"><input type="checkbox" id="rp-es" checked> Bir durağı kurtaracaksa daha yukarı şarj et</label>
+        <p class="rp-l">İstasyonun en düşük gücü</p>
+        <div class="chips" id="rp-guc"></div>
+        <p class="rp-l">İstasyon için yoldan en fazla sapma <small>(gidiş-dönüş)</small></p>
+        <div class="chips" id="rp-sap"></div>
+        <p class="rp-l">Otoyolda hızım</p>
+        <div class="chips" id="rp-hz"></div>
+  </div>
+  <div class="fs-f"><button class="btn primary" id="rpt-ok">Tamam</button></div>
 </div>
 <div class="fsheet" id="as" role="dialog" aria-modal="true" aria-labelledby="as-t" hidden>
   <div class="fs-h"><span id="as-t">Araç ekle</span><button id="as-x" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-x"/></svg></button></div>
@@ -1729,7 +1750,7 @@ async function rpPlanla() {
   const a = P.araclar[RP.ai];
   if (!a) { msg("Önce aracını ekle.", true); return; }
   if (!RP.b) { msg("Nereye gideceğini seç.", true); $("rp-b").focus(); return; }
-  if (!rpTkOku()) { msg("Tüketim 8 ile 50 kWh/100 km arasında olmalı.", true); $("rp-tk").focus(); return; }
+  if (!rpTkOku()) { rptAc(); $("rp-tkm").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-tk").focus(); return; }
   // eski profillerdeki araçta brüt/net bilgisi yok: araclar.json'dan tamamlanır
   if (P.araclar.some(v => !("brut" in v))) try {
     const d = await aracVeri();
@@ -2048,6 +2069,8 @@ function rpDurakAc(i) {
   const li = $("rp-dur2").children[i + 1], b = $("rp-shb");
   if (li) b.scrollTo({ top: b.scrollTop + li.getBoundingClientRect().top - b.getBoundingClientRect().top - 8, behavior: "smooth" });
 }
+// Tercihler çekmecesi (plan sayfasındaki düğmeden): değişiklik planı hemen yeniden hesaplar
+function rptAc() { closeTip(); $("bd").hidden = false; $("rpt").hidden = false; an("rota", "tercihler"); }
 // Plan sayfası: açılınca tarayıcı geçmişine bir adım eklenir; geri tuşu forma döner
 function rpTamAc() {
   const el = $("rp-sonuc"), ilk = el.hidden;
@@ -2106,7 +2129,9 @@ function rpBagla() {
   $("rp-ag").onchange = () => { rpAyarYaz(); if (RP.yol) { rpAdaylar(); rpCoz(); } };
   $("rp-es").onchange = () => { rpAyarYaz(); if (RP.yol) rpCoz(); };
   $("rp-t0").onchange = () => { RP.t0Elle = !!$("rp-t0").value; rpT0Simdi(); if (RP.yol) rpCoz(); };
-  $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-msg").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; $("rp-msg").className = "rp-msg bad"; return; } $("rp-msg").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
+  $("rp-tk").onchange = () => { if (!rpTkOku()) { $("rp-tkm").textContent = "Tüketim 8 ile 50 kWh/100 km arasında olmalı."; return; } $("rp-tkm").textContent = ""; rpAyarYaz(); if (RP.yol) rpCoz(); };
+  $("rp-ayar").onclick = rptAc;
+  $("rpt-x").onclick = $("rpt-ok").onclick = () => { if (document.activeElement === $("rp-tk")) $("rp-tk").blur(); closeSheets(); };
   $("rp-go").onclick = rpPlanla;
   rpCekmece();
   $("rp-ys").oninput = () => $("rp-ysv").textContent = "%" + $("rp-ys").value;
@@ -2428,7 +2453,7 @@ const campKey = c => `${c.kid}|${c.big}|${c.bas || ""}`;
 function seenSet() { try { return new Set(JSON.parse(lsGet("wk.gorulen") || "[]")); } catch { return new Set(); } }
 function updateUnseen() { const g = seenSet(), n = C.filter(c => !g.has(campKey(c))).length; $("kamp-n").textContent = n || ""; }
 function markSeen() { lsSet("wk.gorulen", JSON.stringify(C.map(campKey))); updateUnseen(); }
-function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("bd").hidden = true; }
+function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("rpt").hidden = true; $("bd").hidden = true; }
 // Hızlı kurulum: ilk girişte bir kez. Seçimler doğrudan profile yazılır (aynı düğmeler: data-pk / data-arac).
 const OB = { i: 0, adim: [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
@@ -2533,7 +2558,7 @@ function show(v) {
   if (v !== "rota") rpTamKapat(false);
   ["kamp", "harita", "profil", "geri", "rota"].forEach(x => $("v-" + x).hidden = x !== v);
   document.querySelectorAll("[data-tab]").forEach(b => b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  document.body.classList.toggle("on-map", v === "harita");
+  document.body.classList.toggle("on-map", v === "harita"); document.body.classList.toggle("on-rota", v === "rota");
   window.scrollTo(0, 0);
   if (v === "harita") openMap();
   if (v === "profil") renderProfile();
@@ -4544,7 +4569,7 @@ function bindEvents() {
   document.addEventListener("focusin", e => { if (e.target.id === "mfs-mq") { $("mfs").classList.add("ara"); mbqAlan(); setTimeout(mbqAlan, 350); } });
   document.addEventListener("focusout", e => { if (e.target.id === "mfs-mq") setTimeout(() => { if (!document.activeElement || document.activeElement.id !== "mfs-mq") { $("mfs").classList.remove("ara"); mbqAlan(); } }, 0); });
   $("mfs-b").addEventListener("scroll", () => closeTip(), { passive: true });
-  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); fsKlavye($("ps")); fsKlavye($("ob")); };
+  const kbHepsi = () => { mfsKlavye(); fsKlavye($("as")); fsKlavye($("ps")); fsKlavye($("ob")); fsKlavye($("rpt")); };
   if (window.visualViewport) { visualViewport.addEventListener("resize", kbHepsi); visualViewport.addEventListener("scroll", kbHepsi); }
   mq.addEventListener("input", () => { $("mqx").hidden = !mq.value; YA.enter = false;
     for (const [k, v] of YA.c) if (v === false) YA.c.delete(k); clearTimeout(mt); mt = setTimeout(aramaSonuc, 120); });   // alınamayan arama yazınca yeniden denenir
@@ -4594,7 +4619,7 @@ function bindEvents() {
     else if (d.obm) { OB.m = d.obm; obArac(); }
     else if (d.obs) obSurum(d.obs);
     else if (d.obg) { OB.m = ""; obArac(); }
-    else if (b.closest("#v-rota") && rpTik(b, d)) {}
+    else if (b.closest("#v-rota, #rpt") && rpTik(b, d)) {}
     else if (d.aekle || d.adz !== undefined || d.avs !== undefined || d.asil !== undefined) aracIs(d);
     else if (d.ps) psAc(d.ps);
     else if (d.psk) psSec(d.psk, d.psv);
