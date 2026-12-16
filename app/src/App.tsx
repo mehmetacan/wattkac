@@ -67,6 +67,25 @@ export default function App() {
   const genis = useGenis(), cikisId = useId(), mesajId = useId()
   const benim = useMemo(() => veri ? veri.motor.P.araclar.map(p => aracBul(veri, p.id)).filter((x): x is Arac => !!x) : [], [veri])
 
+  // Haritadan "Rota planla": #b=enlem,boylam&bad=Ad&btur=Tür → varış noktası dolu gelir
+  useEffect(() => {
+    const h = new URLSearchParams(location.hash.slice(1)), k = (h.get("b") || "").split(",").map(Number)
+    if (k.length === 2 && k.every(Number.isFinite) && Math.abs(k[0]) <= 90 && Math.abs(k[1]) <= 180) {
+      setB({ ad: (h.get("bad") || "Seçilen yer").slice(0, 90), lat: k[0], lon: k[1], ...(h.get("btur") ? { tur: h.get("btur")!.slice(0, 30) } : {}) })
+      history.replaceState(history.state, "", location.pathname + location.search)
+    }
+  }, [])
+  // Konum izni önceden verildiyse başlangıç bilinir: ara durak araması yol boyunca yapılır (izin sorulmaz)
+  const [ben, setBen] = useState<Yer | null>(null)
+  useEffect(() => {
+    navigator.permissions?.query({ name: "geolocation" }).then(p => {
+      if (p.state === "granted") navigator.geolocation.getCurrentPosition(g => setBen({ ad: "Konumum", lat: g.coords.latitude, lon: g.coords.longitude }), () => {}, { maximumAge: 600000, timeout: 10000 })
+    }).catch(() => {})
+  }, [])
+  const koridor = (haric: number) => {
+    const l = [a ?? ben, ...ara.filter((_, i) => i !== haric), b].filter((y): y is Yer => !!y).map(y => [y.lat, y.lon] as [number, number])
+    return l.length > 1 ? l : null
+  }
   useEffect(() => {
     veriYukle().then(v => {
       setVeri(v)
@@ -84,7 +103,7 @@ export default function App() {
   const suz = useMemo(() => veri && agSuz ? veri.motor.kullandigim() : null, [veri, agSuz])
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad: adaylar(yol, veri.st, veri.fiyat, ay, sapC.current, suz), ay, zorla, haric }
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad: adaylar(yol, veri.st, veri.fiyat, ay, sapC.current, suz, zorla), ay, zorla, haric }
   }, [veri, yol, arac, ay, zorla, haric, suz, sapSur]) // eslint-disable-line react-hooks/exhaustive-deps
   // Sapma sınırı büyüyünce yeni adayların sapması da istenir
   useEffect(() => {
@@ -151,13 +170,16 @@ export default function App() {
     return ""
   }
 
+  // Plan haritasındaki küçük noktalar: yolun 8 km yakınındaki çalışan DC istasyonlar
+  const noktalar = useMemo(() => veri && yol ? veri.st.filter(s => { const r = yol.m.get(s.id); return !!r && r[1] <= 8000 && s.hasDc && !s.pasif && s.known }) : [], [veri, yol])
+  const durakEkle = (id: string) => { setHaric(h => { const n = new Set(h); n.delete(id); return n }); setZorla(z => new Set(z).add(id)) }
   const durakCikar = (i: number) => { if (!plan) return; const id = plan.dur[i].x.s.id; setHaric(h => new Set(h).add(id)); setZorla(z => { const n = new Set(z); n.delete(id); return n }); setAcik(-1) }
   const altSec = (id: string, i: number) => { if (!plan) return; const eski = plan.dur[i].x.s.id; setHaric(h => { const n = new Set(h).add(eski); n.delete(id); return n }); setZorla(z => { const n = new Set(z); n.delete(eski); n.add(id); return n }) }
 
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
-      <BolumCubugu secili="rota" />
+      <BolumCubugu secili="" />
       {/* ---- Form: tek ekran ---- */}
       <main className={cn("mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col p-4 pb-[calc(72px+var(--alt-bosluk))] md:pb-4", ekran === "plan" && "hidden")}>
         <form className="flex min-h-0 flex-1 flex-col gap-3" onSubmit={planla} aria-labelledby="rota-baslik" noValidate>
@@ -169,7 +191,7 @@ export default function App() {
               <fieldset className="relative min-w-0 space-y-2">
                 <legend className="sr-only">Güzergâh</legend>
                 <YerSec nokta="bas" deger={a} yerler={veri?.yerler ?? []} yerTutucu="Konumum" konumum sec={setA} />
-                {ara.map((y, i) => <YerSec key={araK[i]} ilkAcik={araK[i] === yeniAra} nokta="ara" deger={y} yerler={veri?.yerler ?? []} yerTutucu="Ara durak" sec={v => setAra(l => l.with(i, v))} temizle={() => { setAra(l => l.toSpliced(i, 1)); setAraK(l => l.toSpliced(i, 1)) }} />)}
+                {ara.map((y, i) => <YerSec key={araK[i]} ilkAcik={araK[i] === yeniAra} nokta="ara" deger={y} yerler={veri?.yerler ?? []} yerTutucu="Ara durak" koridor={koridor(i)} sec={v => setAra(l => l.with(i, v))} temizle={() => { setAra(l => l.toSpliced(i, 1)); setAraK(l => l.toSpliced(i, 1)) }} />)}
                 <YerSec nokta="son" deger={b} yerler={veri?.yerler ?? []} yerTutucu="Nereye?" sec={setB} />
               </fieldset>
               {ara.length < 3 && <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={() => { const k = araSay.current++; setAra(l => [...l, null]); setAraK(l => [...l, k]); setYeniAra(k) }}><Plus aria-hidden="true" />Ara durak ekle</Button>}
@@ -199,7 +221,7 @@ export default function App() {
       {/* ---- Plan: tam ekran harita + panel ---- */}
       {ekran === "plan" && yol && arac && D && (
         <PlanEkrani genis={genis} acik={acik}
-          harita={pad => <PlanHarita yol={yol} plan={plan} acik={acik} alts={alts} durakAc={setAcik} altSec={altSec} t0={ay.t0} pad={pad} />}
+          harita={pad => <PlanHarita yol={yol} plan={plan} acik={acik} alts={alts} durakAc={setAcik} altSec={altSec} t0={ay.t0} pad={pad} noktalar={noktalar} fiyat={veri!.fiyat} durakEkle={durakEkle} />}
           ust={<>
             <Button variant="secondary" className="h-10 rounded-full bg-card shadow-md" onClick={kapat}><ArrowLeft aria-hidden="true" />Düzenle</Button>
             <SecimGrubu ad="Plan türü" gizliBaslik className="flex-1 md:flex-none" l={["ucuz", "hizli"] as Tur[]} deger={tur} degis={v => { setTur(v); setAcik(-1) }} yaz={v => v === "ucuz" ? "En ucuz" : "En hızlı"} hap />

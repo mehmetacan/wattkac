@@ -227,7 +227,6 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
           <h3>Alt çubuk</h3>
           <ul className="guide">
             <li><span className="gi"><span className="gline"><U id="c-harita" /></span></span><span><b>Harita</b>Yakınındaki şarj istasyonları ve fiyatları.</span></li>
-            <li><span className="gi"><span className="gline"><U id="s-yol" /></span></span><span><b>Rota planla</b>Yola çıkmadan şarj duraklarını planla.</span></li>
             <li><span className="gi"><span className="gline"><U id="c-etiket" /></span></span><span><b>Kampanyalar</b>Banka kartı, şarj ağı ve uygulama kampanyaları.</span></li>
             <li><span className="gi"><span className="gline"><U id="c-kisi" /></span></span><span><b>Profilim</b>Kartlarını ve şarj uygulamalarını seç.</span></li>
           </ul>

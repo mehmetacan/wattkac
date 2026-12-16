@@ -1,4 +1,5 @@
 // Harita sayfası: ana sitedeki v-harita'nın React karşılığı. Durum motor.ts'deki M'de; React useSyncExternalStore ile çizer.
+import { Route } from "lucide-react"
 import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
@@ -299,7 +300,8 @@ const YARDIM: [ReactNode, string, string][] = [
   [pin(<i className="pc uy"><U id="c-uyg" /></i>), "Uygulama kampanyası", "Mor telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) indirim var."],
   [<span className="tag bk gtag"><U id="c-kart" />5</span>, "Listedeki sayı", "Kart simgesinin yanındaki sayı, istasyona dokununca \"Banka kartıyla\" altında listelenen kampanya sayısıdır; % ağın kendi indirimlerini, telefon uygulama kampanyalarını sayar."],
   [<span className="gline"><U id="c-bilgi" /></span>, "İndirimli fiyat", "Üstü çizili liste fiyatı, yanında indirimli fiyat. Bilgi simgesine dokun: indirimin koşulu."],
-  [<span className="gline" aria-hidden="true"><U id="s-yol" /></span>, "Yol üstü", "Üstteki kutuda gideceğin yeri ara, “Şarj istasyonlarıyla rota”ya dokun: yolun yakınındaki istasyonlar yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit."],
+  [<span className="gline" aria-hidden="true"><Route /></span>, "Rota planla", "Üstteki kutuda gideceğin yeri ara, “Rota planla”ya dokun: aracını ve şarjını gir, şarj durakları planlansın. Ara durak ekleyebilir, plan haritasındaki küçük yeşil noktalardan istediğin istasyonu durak yapabilirsin."],
+  [<span className="gline" aria-hidden="true"><U id="s-yol" /></span>, "Yol üstü", "Üstteki kutuda gideceğin yeri ara, “Yol üstü istasyonlar”a dokun ve yoldan ne kadar sapabileceğini seç: yolun yakınındaki istasyonların tamamı yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit."],
   [<span className="gnum">12</span>, "Birden çok istasyon", "Dokun, harita yakınlaşsın."],
   [gbtn("s-ac"), "AC şarj", "Haritanın sol altındaki AC düğmesi: normal hızda şarj (Type 2 fişi). Dokun, yalnızca AC istasyonlar kalsın."],
   [gbtn("s-dc"), "DC hızlı şarj", "Hızlı şarj, 120 kW altı (CCS fişi). Dokun, yalnızca bunlar kalsın."],
@@ -323,7 +325,6 @@ function Yardim() {
         <h3>Alt çubuk</h3>
         <ul className="guide">
           {li(<span className="gline"><U id="c-harita" /></span>, "Harita", "Yakınındaki şarj istasyonları ve fiyatları.")}
-          {li(<span className="gline"><U id="s-yol" /></span>, "Rota planla", "Yola çıkmadan şarj duraklarını planla.")}
           {li(<span className="gline"><U id="c-etiket" /></span>, "Kampanyalar", "Banka kartı, şarj ağı ve uygulama kampanyaları.")}
           {li(<span className="gline"><U id="c-kisi" /></span>, "Profilim", "Kartlarını ve şarj uygulamalarını seç.")}
         </ul>

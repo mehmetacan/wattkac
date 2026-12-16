@@ -143,15 +143,18 @@ const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => { const r = y.m.get(s.id);
 
 // Adaylar: sapma sınırı içinde, çalışan DC istasyonlar; aynı ağın aynı yerdeki cihazlarından en güçlüsü.
 // suz: "yalnızca kullandığım ağlar ve uygulamalar" (profil) seçiliyse istasyon süzgeci
-export function adaylar(y: Yol, st: Istasyon[], fiyat: (s: Istasyon) => Fiyat | null, ay: Ayar, sapC: SapC, suz: ((s: Istasyon) => boolean) | null): Aday[] {
+// zor: haritadan "durak olarak ekle" ile seçilenler — sapma, güç ve ağ süzgecine bakılmadan aday olur
+export function adaylar(y: Yol, st: Istasyon[], fiyat: (s: Istasyon) => Fiyat | null, ay: Ayar, sapC: SapC, suz: ((s: Istasyon) => boolean) | null, zor?: Set<string>): Aday[] {
   const byk = new Map<string, { s: Istasyon; pos: number; off: number }>(), sapM = ay.sap * 1000
   for (const s of st) {
-    const r = ilkSuz(y, s, sapM); if (!r) continue
-    const g = sapC.get(s.id)
-    if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue
-    if ((s.kw || 50) < ay.guc) continue
-    if (suz && !suz(s)) continue
-    const k = s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k)
+    const zr = !!zor && zor.has(s.id), r = zr ? y.m.get(s.id) : ilkSuz(y, s, sapM); if (!r) continue
+    if (!zr) {
+      const g = sapC.get(s.id)
+      if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue
+      if ((s.kw || 50) < ay.guc) continue
+      if (suz && !suz(s)) continue
+    }
+    const k = zr ? "z|" + s.id : s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k)
     if (!o || (s.kw || 0) > (o.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] })
   }
   const l = [...byk.values()].sort((a, b) => a.pos - b.pos).map(o => {

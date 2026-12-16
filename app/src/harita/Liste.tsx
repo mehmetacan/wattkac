@@ -1,4 +1,5 @@
 // Alt pencere (liste): başlık, aranan yer kartı, sıralama, istasyon satırları (ana sitedeki renderSheet / stationItem / yerKart)
+import { Route } from "lucide-react"
 import { durum } from "@/motor/durum"
 import {
   CEVRE, CEVRE_VAR, K, M, YOL_KOR, YMZ, cevreSec, dahaFazla, fmtAdet, fmtKm, fmtNum, korAd, korSec, listeOgeleri, mFiltreVar, mTemizle,
@@ -59,6 +60,10 @@ function Istasyon({ s }: { s: HIst }) {
   )
 }
 
+// Rota planlama sayfası: varış bu yer, şarj bilgileri orada girilir
+const rotaLink = (y: { ad: string; tur?: string; lat: number; lon: number }) =>
+  "/rota/#" + new URLSearchParams({ b: `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`, bad: y.ad, ...(y.tur ? { btur: y.tur } : {}) })
+
 // Listenin üstündeki aranan yer kartı
 function YerKart() {
   const y = M.yer; if (!y) return null
@@ -70,7 +75,10 @@ function YerKart() {
         <button type="button" className="yx" aria-label="Yeri kapat" title="Kapat" onClick={yerKartKapat}>{IC.x}</button></div>
       {M.korAc ? <><p className="ysh2" id="yk-kh">Yoldan en fazla ne kadar sapabilirsin?</p>
         <div className="ysk" role="group" aria-labelledby="yk-kh">{YOL_KOR.map(m => <button type="button" key={m} className="chip" aria-pressed={M.yolKor === m} onClick={() => korSec(m, true)}>{korAd(m)}</button>)}</div></>
-        : <button type="button" className="btn primary yerk-r" onClick={rotaAc}><U id="s-yol" />Şarj istasyonlarıyla rota</button>}
+        : <div className="yerk-d">
+          <a className="btn primary yerk-r" href={rotaLink(y)}><Route aria-hidden="true" />Rota planla</a>
+          <button type="button" className="btn yerk-r" onClick={rotaAc}><U id="s-yol" />Yol üstü istasyonlar</button>
+        </div>}
       <p className={"ysm" + (M.yerMsg?.bad ? " bad" : "")} id="yk-m" role="status">{M.yerMsg?.t || ""}</p>
     </div>
   )
