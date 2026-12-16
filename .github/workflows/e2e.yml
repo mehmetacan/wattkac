@@ -22,6 +22,9 @@ jobs:
     name: ${{ matrix.ad }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
+    # macOS işi ek güvencedir (Safari/iPhone, Linux WebKit'te de çalışır). GitHub'da macOS sunucusu yoğunken iş hiç başlamadan iptal oluyor
+    # ("not acquired by Runner … capacity constraints"); bu yüzden sonucu çalıştırmayı başarısız saymaz (hata e-postası gitmez).
+    continue-on-error: ${{ matrix.istege_bagli == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -40,6 +43,7 @@ jobs:
             projeler: masaustu-safari,iphone-safari,ipad-safari
           - ad: Safari + iPhone (WebKit, macOS)
             os: macos-latest
+            istege_bagli: true
             tarayici: webkit
             projeler: masaustu-safari,iphone-safari
     defaults:
