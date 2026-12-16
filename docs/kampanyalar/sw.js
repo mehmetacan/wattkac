@@ -2,8 +2,8 @@
 /* Depolama notu: başka alan adından "no-cors" ile alınan yanıtlar (opak yanıt) önbellekte saklanırsa tarayıcı her birini
    kota hesabında birkaç MB sayar. Eskiden harita karoları böyle saklandığı için uygulama telefonda GB'larca yer gösteriyordu.
    Artık harita karoları önbelleğe alınmaz (tarayıcının kendi HTTP önbelleği yeterli) ve kütüphaneler CORS ile, gerçek boyutlarıyla saklanır. */
-const SURUM = "wk-v106";
-const KABUK = ["./", "./index.html", "./harita/", "./rota/", "./manifest.webmanifest", "./logo.png", "./icons/icon-192.png", "./icons/zincir-starbucks.png", "./icons/zincir-kofteciyusuf.png", "./icons/icon-512.png",
+const SURUM = "wk-v107";
+const KABUK = ["./", "./index.html", "./harita/", "./kampanya/", "./rota/", "./manifest.webmanifest", "./logo.png", "./icons/icon-192.png", "./icons/zincir-starbucks.png", "./icons/zincir-kofteciyusuf.png", "./icons/icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js", "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"];
 const VERI = /\/(kampanyalar|istasyonlar|tarifeler|uygulamalar|yerler|araclar)\.json$/;
 
@@ -50,7 +50,7 @@ self.addEventListener("fetch", e => {
 /* Bildirimler: sunucu içeriksiz bir "uyandırma" gönderir; gösterilecek metin /api/bildirim/icerik'ten alınır
    (kampanya bildirimi ya da geri bildirim yanıtı; yanıt "wk-gb" etiketiyle ayrı gösterilir). */
 self.addEventListener("push", e => e.waitUntil((async () => {
-  let d = { baslik: "WattKaç", metin: "Sana uyan yeni bir kampanya var.", url: "./#g=kamp&bana=1" };
+  let d = { baslik: "WattKaç", metin: "Sana uyan yeni bir kampanya var.", url: "./kampanya/#bana=1" };
   try {
     const s = await self.registration.pushManager.getSubscription();
     if (s) {
@@ -62,7 +62,7 @@ self.addEventListener("push", e => e.waitUntil((async () => {
 })()));
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || "./#g=kamp&bana=1", self.registration.scope).href;
+  const url = new URL((e.notification.data && e.notification.data.url) || "./kampanya/#bana=1", self.registration.scope).href;
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
     const w = ws.find(x => x.url.startsWith(self.registration.scope));
     return w ? w.navigate(url).then(c => (c || w).focus()) : clients.openWindow(url);
