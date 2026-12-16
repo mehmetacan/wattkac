@@ -78,7 +78,7 @@ test.describe("Gerçek sapma", () => {
     for (const l of istekler) { expect(l.length).toBeLessThanOrEqual(40); for (const x of l) expect(x).toHaveLength(8) }
     bitir()
     await expect(page.getByRole("status").filter({ hasText: "gerçek sapmalar hesaplanıyor" })).toHaveCount(0)
-    await expect(duraklar(page).first()).toBeVisible()
+    await expect(duraklar(page).first()).toContainText("+600 m · +1 dk sapma")
   })
 
   test("sapma hizmeti yanıt vermezse yaklaşık sapmayla plan kalır", async ({ page }) => {

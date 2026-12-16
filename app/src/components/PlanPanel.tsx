@@ -3,7 +3,7 @@ import { Info, Loader2, MapPinned, Navigation, RotateCcw, Trash2, Repeat2, Trian
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import type { Alt, Enerji, Plan, Yol } from "@/motor/plan"
+import type { Aday, Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import { at, avmAcik, avmMi, avmTxt } from "@/motor/plan"
 import { acan } from "@/components/yerli"
 import type { Arac } from "@/motor/veri"
@@ -89,7 +89,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
                 <Card className={cn("gap-2.5 rounded-2xl p-3.5 transition-shadow", on && "ring-2 ring-primary")}>
                   <div>
                     <h3 className="text-[15px] leading-snug font-bold">{pretty(s.brand)} · {s.name}</h3>
-                    <p className="text-[13px] leading-snug text-muted-foreground">{adet(z.x.pos / 1000)}. km · {z.x.kwYok ? "DC, gücü bilinmiyor" : `DC ${Math.round(z.x.kw)} kW`} · {z.x.off < 150 ? "yolun yanında" : `yola ${km(z.x.off)}`} {cevre(s.y).map(([, e]) => e).join("")}</p>
+                    <p className="text-[13px] leading-snug text-muted-foreground">{adet(z.x.pos / 1000)}. km · {z.x.kwYok ? "DC, gücü bilinmiyor" : `DC ${Math.round(z.x.kw)} kW`} · {sapTxt(z.x)} {cevre(s.y).map(([, e]) => e).join("")}</p>
                     {ayak(i ? plan.dur[i - 1].x.pos : 0, z.x.pos)}
                   </div>
                   {avmMi(s) && <Badge variant="secondary" className={cn("w-fit", !avmAcik(z.var_t, z.cik_t) && "bg-warn-soft text-warn")}>{avmTxt(z.var_t)}</Badge>}
@@ -111,7 +111,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
                       {p.alts.length ? [...p.alts].sort((a, b) => a.x.v - b.x.v).slice(0, 6).map(o => (
                         <button type="button" key={o.x.s.id} className="flex w-full items-start justify-between gap-3 px-1 py-2.5 text-left hover:bg-secondary/60" onClick={() => p.altSec(o.x.s.id, i)}>
                           <span className="min-w-0"><span className="block text-[13.5px] font-semibold leading-snug">{pretty(o.x.s.brand)} · {o.x.s.name}</span>
-                            <span className="block text-xs text-muted-foreground">{Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${km(o.fark)} sonra` : `${km(-o.fark)} önce`} · {o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b></span></span>
+                            <span className="block text-xs text-muted-foreground">{Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${km(o.fark)} sonra` : `${km(-o.fark)} önce`} · {o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b> · {sapTxt(o.x)}</span></span>
                           <span className="shrink-0 text-[13px] font-extrabold">{o.x.f ? `${sayi(o.x.f.v)} TL` : "fiyat ?"}</span>
                         </button>
                       )) : <p className="px-1 py-2 text-sm text-muted-foreground">Yakında başka uygun istasyon yok.</p>}
@@ -134,6 +134,11 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
     </div>
   )
 })
+
+// Sapma yazısı: gerçek (/api/sapma) ya da yaklaşık
+function sapTxt(x: Aday) {
+  return x.gercek ? (x.det < 100 ? "sapma yok" : `+${km(x.det)} · +${Math.max(1, Math.round(x.detDk - 2))} dk sapma`) : x.off < 150 ? "yolun yanında" : `yola ${km(x.off)} (≈ +${km(x.det)})`
+}
 
 function googleUrl(yol: Yol, pl: Plan) {
   const ll = (y: { lat: number; lon: number }) => `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`, son = yol.nok[yol.nok.length - 1]
