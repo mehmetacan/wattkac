@@ -75,7 +75,8 @@ export async function photonAra(q: string, o: { ref?: Nk | null; koridor?: [numb
     if (l.some(z => z.ad === y.ad && uzaklik(z, y) < (y.tur === "Yol" ? 2000 : 300))) continue
     l.push(y)
   }
-  if (kor) l = koridoraGore(l, kor, yalin)
+  // Yalnızca tür yazıldıysa (ör. havalimanı) o türden yerler önce gelir (metro hattı, cadde vb. sonra)
+  if (kor) { const t = new Set(turlu.map(y => y.ad + y.lat)), o = (y: YerSonuc) => yalin && t.has(y.ad + y.lat) ? 0 : 1; l = koridoraGore(l, kor, yalin).sort((a, b) => o(a) - o(b)) }
   return l.slice(0, 8)
 }
 
