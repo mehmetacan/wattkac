@@ -126,15 +126,12 @@ test.describe("Ana siteden yönlendirme", () => {
     await expect(page).toHaveURL(/\/harita\/#kamp=yok-boyle-bir-kampanya$/)
     await expect(page.locator("#mapmsg")).toContainText("süresi dolmuş")
   })
-  test("Kampanyalar sekmesi ana sitede kalır, bölüm çubuğundan haritaya dönülür", async ({ page }) => {
+  test("bölüm çubuğundan Kampanyalar sayfasına geçilir ve haritaya dönülür", async ({ page }) => {
     await page.goto("/harita/")
     await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
-    await expect(page).toHaveURL(/\/#g=kamp$/)
-    // ana sitenin olayları açılış verisi gelince bağlanır: dokunuş o zamana dek yanıtsız kalabilir
-    await expect(async () => {
-      await page.locator('nav.nav [data-tab="harita"]').click({ timeout: 2000 })
-      await expect(page).toHaveURL(/\/harita\/$/, { timeout: 2000 })
-    }).toPass({ timeout: 20_000 })
+    await expect(page).toHaveURL(/\/kampanya\/$/)
+    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
+    await expect(page).toHaveURL(/\/harita\/$/)
   })
   test("istasyon detayındaki Hata bildir geri bildirim formunu istasyonla açar", async ({ page }) => {
     await page.goto("/harita/")

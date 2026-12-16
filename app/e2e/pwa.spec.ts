@@ -55,3 +55,15 @@ test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
   await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
   await context.setOffline(false)
 })
+
+test("kampanyalar sayfası çevrimdışı açılır", async ({ page, context }) => {
+  await page.goto("/kampanya/")
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect(page.locator(".card").first()).toBeVisible()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator(".card").first()).toBeVisible()
+  await context.setOffline(false)
+})

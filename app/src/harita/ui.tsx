@@ -1,7 +1,6 @@
 // Ortak küçük parçalar: simge (<use>), bilgi kutusu (ⓘ) ve dış bağlantı sayımı
-import { useLayoutEffect, useRef } from "react"
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
-import { degisti } from "./motor"
 import { an } from "@/lib/olay"
 
 export const U = ({ id }: { id: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><use href={"#" + id} /></svg>
@@ -12,6 +11,11 @@ export const IC = {
 
 /* Bilgi kutusu: düğmenin hemen altında (yer yoksa üstünde) açılır; aynı düğme, dışarı dokunmak, kaydırma ya da Esc kapatır */
 export const TIP = { b: null as HTMLElement | null, metin: "", link: "", linkAd: "", kk: "" }
+// Bilgi kutusunun kendi durumu: harita motoruna bağlı değil (kampanyalar sayfası da kullanır)
+let tipSurum = 0
+const tipDinleyen = new Set<() => void>()
+const degisti = () => { tipSurum++; tipDinleyen.forEach(f => f()) }
+const tipAbone = (f: () => void) => { tipDinleyen.add(f); return () => { tipDinleyen.delete(f) } }
 export function closeTip(focus?: boolean) {
   const b = TIP.b; if (!b) return
   TIP.b = null; degisti()
@@ -28,6 +32,7 @@ export function TipDugme({ cls, tip, link, kk, label, linkAd, children }: { cls:
   )
 }
 export function TipKutu() {
+  useSyncExternalStore(tipAbone, () => tipSurum)
   const ref = useRef<HTMLDivElement>(null), b = TIP.b
   useLayoutEffect(() => {
     document.querySelectorAll("[aria-controls=tip]").forEach(x => x.setAttribute("aria-expanded", String(x === TIP.b)))

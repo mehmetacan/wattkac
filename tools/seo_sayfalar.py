@@ -244,7 +244,7 @@ def main():
                     f". {ag} istasyonlarında geçerli {len(own) + len(bank) + len(app)} kampanya" + (f", Türkiye'de {n} istasyon" if n else "") + ". Resmi kaynaklardan, her gün güncellenir.")
         govde = (f"<h1>{e(ag)} şarj fiyatı ve kampanyaları</h1><p class='lead'>{e(donem)} itibarıyla {e(ag)} istasyonlarında kWh fiyatı ve kredi kartıyla "
                  f"kazanabileceğin indirimler." + (f" Haritamızda {n} {e(ag)} istasyonu var." if n else "") + "</p>"
-                 f'<a class="btn" href="/">Yakınımdaki istasyonları gör</a><a class="btn ikincil" href="/#g=kamp&amp;ag={e(ag)}">Kampanyaları uygulamada aç</a>'
+                 f'<a class="btn" href="/">Yakınımdaki istasyonları gör</a><a class="btn ikincil" href="/kampanya/#ag={e(ag)}">Kampanyaları uygulamada aç</a>'
                  + fiyat_html + kamp_html + f'<p class="mut" style="margin-top:14px">Son güncelleme: {tarih(guncel)}</p>')
         ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "WattKaç", "item": ALAN + "/"},
@@ -346,7 +346,7 @@ def main():
                                f"{donem} geçerli {adet} elektrikli araç şarj kampanyası: kredi kartı bonus, iade ve indirimleri ile şarj ağlarının kendi kampanyaları. Resmi kaynaklardan, her gün güncellenir.",
                                f"<h1>Elektrikli araç şarj kampanyaları</h1><p class='lead'>{e(donem)} geçerli {adet} kampanya. Hangi kartla hangi şarj ağında ne kazanırsın? "
                                f"Her kampanya, kampanyayı yapan banka ya da şarj ağının resmi sayfasına bağlanır.</p>"
-                               f'<a class="btn" href="/#g=kamp">Kartıma uyanları uygulamada filtrele</a>' + "".join(kart)
+                               f'<a class="btn" href="/kampanya/">Kartıma uyanları uygulamada filtrele</a>' + "".join(kart)
                                + f'<p class="mut" style="margin-top:14px">Son güncelleme: {tarih(guncel)}</p>',
                                None, [("WattKaç", "/"), ("Kampanyalar", None)]))
 
