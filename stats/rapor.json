@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-15T14:42:51+00:00",
+ "zaman": "2026-12-16T08:56:47+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -10,17 +10,36 @@
   "id": "17841424717954969",
   "followers_count": 90,
   "follows_count": 64,
-  "media_count": 82,
+  "media_count": 83,
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 219,
-  "views": 1014,
-  "profile_views": 19,
+  "reach": 224,
+  "views": 1117,
+  "profile_views": 20,
   "accounts_engaged": 7,
-  "total_interactions": 31
+  "total_interactions": 35
  },
  "medya": [
+  {
+   "tur": "FEED",
+   "tip": "IMAGE",
+   "zaman": "2026-12-15T19:20:15+0000",
+   "begeni": 3,
+   "yorum": 0,
+   "link": "https://www.instagram.com/p/Dg-w99TD9wE/",
+   "baslik": "⚡ Varr'da yeni uygulamaya özel yıl sonu indirimi!  16–21 Aralık arasın",
+   "istatistik": {
+    "reach": 19,
+    "views": 39,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 3,
+    "profile_visits": 0,
+    "follows": 0
+   },
+   "olmayan": []
+  },
   {
    "tur": "FEED",
    "tip": "IMAGE",
@@ -30,8 +49,8 @@
    "link": "https://www.instagram.com/p/Dg9cSEKoPUG/",
    "baslik": "⚡ AOS Technology'de yıl sonu şarj kampanyası başladı!  15–31 Aralık ar",
    "istatistik": {
-    "reach": 20,
-    "views": 43,
+    "reach": 26,
+    "views": 47,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -49,13 +68,13 @@
    "link": "https://www.instagram.com/reel/Dg9OeyqxwVA/",
    "baslik": "Uzun yola mı çıkıyorsun? 🚗⚡ WattKaç'ın rota planlamasıyla aracına göre",
    "istatistik": {
-    "reach": 123,
-    "views": 144,
+    "reach": 131,
+    "views": 153,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 6163,
-    "ig_reels_video_view_total_time": 819685
+    "ig_reels_avg_watch_time": 6717,
+    "ig_reels_video_view_total_time": 947234
    },
    "olmayan": [
     "follows",
@@ -71,8 +90,8 @@
    "link": "https://www.instagram.com/p/Dg8DDkzjmox/",
    "baslik": "🌙 Shell Recharge'da gece şarjı %20'ye varan indirimli!  Aralık boyunca",
    "istatistik": {
-    "reach": 30,
-    "views": 73,
+    "reach": 33,
+    "views": 79,
     "saved": 0,
     "shares": 0,
     "total_interactions": 7,
@@ -90,8 +109,8 @@
    "link": "https://www.instagram.com/p/Dg7_7PBDmjo/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 22,
-    "views": 63,
+    "reach": 25,
+    "views": 71,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -128,8 +147,8 @@
    "link": "https://www.instagram.com/p/DgxbPO8nIA8/",
    "baslik": "⚡ Powerşarj'da yıl sonu fırsatı başladı!  10 Aralık'tan 2 Ocak 00.00'a",
    "istatistik": {
-    "reach": 42,
-    "views": 81,
+    "reach": 43,
+    "views": 82,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -166,7 +185,7 @@
    "link": "https://www.instagram.com/p/DgnLfdxj5qb/",
    "baslik": "⚡ Aralık'ın tüm şarj kampanyaları tek sayfada!  💳 Banka kartları • Gar",
    "istatistik": {
-    "reach": 59,
+    "reach": 61,
     "views": 100,
     "saved": 0,
     "shares": 0,
@@ -337,8 +356,8 @@
    "link": "https://www.instagram.com/p/DgcO_V1DRTS/",
    "baslik": "⚡ Paraf'la tüm şarj istasyonlarında 450 TL ParafPara!  1–31 Aralık 202",
    "istatistik": {
-    "reach": 26,
-    "views": 62,
+    "reach": 27,
+    "views": 63,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -722,7 +741,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 150,
+    "reach": 154,
     "views": 180,
     "saved": 1,
     "shares": 0,
@@ -993,28 +1012,6 @@
     "follows": 1
    },
    "olmayan": []
-  },
-  {
-   "tur": "REELS",
-   "tip": "VIDEO",
-   "zaman": "2026-11-13T16:11:13+0000",
-   "begeni": 7,
-   "yorum": 0,
-   "link": "https://www.instagram.com/reel/DfsAWXuoeyn/",
-   "baslik": "Her kampanya sana göre değil. 🎯  Kartlarını, şarj uygulamalarını ve ar",
-   "istatistik": {
-    "reach": 144,
-    "views": 192,
-    "saved": 0,
-    "shares": 0,
-    "total_interactions": 8,
-    "ig_reels_avg_watch_time": 3643,
-    "ig_reels_video_view_total_time": 608430
-   },
-   "olmayan": [
-    "follows",
-    "profile_visits"
-   ]
   }
  ]
 }
