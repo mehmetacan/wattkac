@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import { CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet"
+import { CircleMarker, MapContainer, Marker, Pane, Polyline, Popup, TileLayer, useMap } from "react-leaflet"
 import { Button } from "@/components/ui/button"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import { kisaAd, markaRenk } from "@/motor/veri"
+import type { Fiyat, Istasyon } from "@/motor/veri"
 import { km, pretty, saat, sayi } from "@/lib/bicim"
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!))
@@ -22,10 +23,15 @@ function Sigdir({ sinir, pad }: { sinir: L.LatLngBounds; pad: { tl: [number, num
   return null
 }
 
-export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad }: {
+export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad, noktalar, fiyat, durakEkle }: {
   yol: Yol; plan: Plan | null; acik: number; alts: Alt[]; durakAc: (i: number) => void; altSec: (id: string, i: number) => void; t0: number
   pad: { tl: [number, number]; br: [number, number] }
+  noktalar: Istasyon[]; fiyat: (s: Istasyon) => Fiyat | null; durakEkle: (id: string) => void
 }) {
+  // Yol yakınındaki tüm istasyonlar küçük yeşil nokta (tuval; dokunma payı geniş); dokununca durak olarak eklenebilir
+  const tuval = useMemo(() => L.canvas({ padding: .5, tolerance: 10, pane: "noktalar" }), [])
+  const [sec, setSec] = useState<Istasyon | null>(null)
+  const durakNo = sec && plan ? plan.dur.findIndex(z => z.x.s.id === sec.id) : -1
   const sinir = useMemo(() => {
     if (plan && acik >= 0 && plan.dur[acik]) {
       const on = acik ? plan.dur[acik - 1].x.s : null, z = plan.dur[acik].x.s
@@ -38,6 +44,18 @@ export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad }: 
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />
       <Polyline positions={yol.p} pathOptions={{ color: "#fff", weight: 8, opacity: .9 }} />
       <Polyline positions={yol.p} pathOptions={{ color: "#2563EB", weight: 5, opacity: .85 }} />
+      {/* Noktalar rota çizgisinin üstünde, durak/alternatif işaretlerinin altında */}
+      <Pane name="noktalar" style={{ zIndex: 450 }}>{noktalar.map(s => <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={{ color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }} eventHandlers={{ click: () => setSec(s) }} />)}</Pane>
+      {sec && (
+        <Popup position={[sec.lat, sec.lon]} autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br} eventHandlers={{ remove: () => setSec(null) }}>
+          <div className="wk-nokta w-56 space-y-1 font-sans">
+            <div className="text-[13.5px] font-bold leading-tight">{pretty(sec.brand)} · {sec.name}</div>
+            <div className="text-xs text-muted-foreground">{sec.kw ? `DC ${Math.round(sec.kw)} kW` : "gücü bilinmiyor"} · {(() => { const f = fiyat(sec); return f ? `${sayi(f.v)} TL/kWh` : "fiyat ?" })()}</div>
+            {durakNo >= 0 ? <div className="text-xs font-semibold text-foreground">Planda {durakNo + 1}. durak</div>
+              : <Button size="sm" className="mt-1.5 w-full rounded-full font-bold" onClick={() => { durakEkle(sec.id); setSec(null) }}>Durak olarak ekle</Button>}
+          </div>
+        </Popup>
+      )}
       <Marker position={yol.p[0]} icon={uIkon(false)} keyboard={false} />
       <Marker position={yol.p[yol.p.length - 1]} icon={uIkon(true)} keyboard={false} />
       {yol.nok.slice(1, -1).map((y, i) => <CircleMarker key={i} center={[y.lat, y.lon]} radius={6} pathOptions={{ color: "#fff", weight: 3, fillColor: "#77716A", fillOpacity: 1 }} />)}

@@ -6,6 +6,7 @@ import { ALL, fold, kampIdleri, gunlu, gunOk, gunTxt, kampKey, motorKur, profilO
 import type { Fiyat, Indirim, Kamp, Motor } from "@/motor/kampanya"
 import { durumIste as durumIsteListe } from "@/motor/durum"
 import { an, INAPP } from "@/lib/olay"
+import { photonAra } from "@/lib/yerAra"
 
 /* ---------- Türler ---------- */
 export type HIst = {
@@ -996,46 +997,6 @@ function yerBul(w: string[]) {
 }
 export function yerSec(i: number) { const y = YER.son[i]; if (y) { const { son: _s, ...yer } = y; yerAc(yer) } }
 const YA = { c: new Map<string, Yer[] | false>(), t: 0, ac: null as AbortController | null, q: "", enter: false }
-const PHOTON = "https://photon.komoot.io/api/"
-const YER_KAT: [RegExp, string, ...string[]][] = [[/havaliman|havaalan|airport/, "aeroway:aerodrome", "havalimanı"], [/otogar|terminal/, "amenity:bus_station", "otogar", "terminal"],
-  [/hastane/, "amenity:hospital", "hastane"], [/universite/, "amenity:university", "üniversite"], [/\bavm\b|alisveris merkez/, "shop:mall", "avm"],
-  [/\bgar\b|tren istasyon/, "railway:station", "gar"], [/iskele|feribot/, "amenity:ferry_terminal", "iskele"], [/\botel\b|hotel/, "tourism:hotel", "otel"],
-  [/stadyum|stadi\b/, "leisure:stadium", "stadyum"]]
-const YER_TUR: Record<string, string> = { hospital: "Hastane", clinic: "Klinik", pharmacy: "Eczane", school: "Okul", university: "Üniversite", fuel: "Akaryakıt", restaurant: "Restoran",
-  cafe: "Kafe", mall: "AVM", supermarket: "Market", hotel: "Otel", mosque: "Cami", place_of_worship: "İbadet yeri", park: "Park", stadium: "Stadyum",
-  aerodrome: "Havalimanı", bus_station: "Otogar", bus_stop: "Durak", station: "İstasyon", ferry_terminal: "İskele", city: "Şehir", town: "İlçe",
-  village: "Köy", suburb: "Mahalle", quarter: "Mahalle", neighbourhood: "Mahalle" }
-function photonYer(f: any): Yer | null {
-  const p = f.properties || {}, c = f.geometry && f.geometry.coordinates
-  if (!Array.isArray(c) || (p.countrycode && p.countrycode !== "TR")) return null
-  const sokak = p.street ? p.street + (p.housenumber ? " No:" + p.housenumber : "") : "", ad = p.name || sokak || p.district || p.city
-  if (!ad) return null
-  const alt: string[] = []; for (const x of [p.name ? sokak : "", p.locality, p.district, p.city, p.state]) if (x && x !== ad && !alt.includes(x)) alt.push(x)
-  const tur = YER_TUR[p.osm_value] || (p.type === "street" || p.osm_key === "highway" ? "Yol" : "Yer")
-  return { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", "), tur, lat: c[1], lon: c[0] }
-}
-async function photonAra(q: string, ref: { lat: number; lon: number } | null, signal: AbortSignal) {
-  const TR = "25.5,35.5,45,42.5", bias = ref ? `&lat=${ref.lat.toFixed(1)}&lon=${ref.lon.toFixed(1)}&location_bias_scale=0.3` : ""
-  const cek = (u: string) => fetch(PHOTON + "?lang=default&" + u, { signal }).then(r => r.ok ? r.json() : null).then(j => j && Array.isArray(j.features) ? j.features : null).catch(() => null)
-  const w = fold(q).split(/\s+/).filter(Boolean), kat = YER_KAT.find(k => k[0].test(w.join(" ")))
-  const yalin = kat && !w.filter(x => !kat[0].test(x) && !/^(en|yakin|yakindaki|otobus|sehirlerarasi|uluslararasi|devlet)$/.test(x)).length
-  const ist = [cek(`q=${encodeURIComponent(q)}&limit=12&bbox=${TR}${bias}`)]
-  if (kat && yalin && ref) {
-    const yer = [ref.lon - 0.8, ref.lat - 0.6, ref.lon + 0.8, ref.lat + 0.6].map(v => v.toFixed(1)).join(",")
-    for (const k of kat.slice(2) as string[]) ist.push(cek(`q=${encodeURIComponent(k)}&limit=8&osm_tag=${kat[1]}&bbox=${yer}`))
-  } else if (kat) ist.push(cek(`q=${encodeURIComponent(q)}&limit=8&osm_tag=${kat[1]}&bbox=${TR}${bias}`))
-  const [genel, ...tur] = await Promise.all(ist)
-  if (!genel && !tur.some(Boolean)) return null
-  const turlu = tur.flatMap(l => (l || []).map(photonYer)).filter((y): y is Yer => !!y)
-  if (yalin && ref) turlu.sort((a, b) => dist(ref, a) - dist(ref, b))
-  const l: Yer[] = []
-  for (const o of [...turlu, ...(genel || []).map(photonYer).filter((y: Yer | null): y is Yer => !!y)]) {
-    if (o.lat < 35.5 || o.lat > 42.5 || o.lon < 25.5 || o.lon > 45) continue
-    if (l.some(z => z.ad === o.ad && dist(z, o) < (o.tur === "Yol" ? 2000 : 300))) continue
-    l.push(o); if (l.length >= 8) break
-  }
-  return l
-}
 function yerUzak(q: string) {
   const k = fold(q); if (YA.c.has(k) || k.length < 3) return
   if (YA.q === k && !YA.enter) return
@@ -1045,7 +1006,7 @@ function yerUzak(q: string) {
     const ac = YA.ac = new AbortController(), ref = M.me || M.center
     fetch(`/api/yer?q=${encodeURIComponent(q)}${ref ? `&lat=${ref.lat.toFixed(1)}&lon=${ref.lon.toFixed(1)}` : ""}`, { signal: ac.signal })
       .then(r => r.ok ? r.json() : null).catch(() => null)
-      .then(j => j && j.ok && Array.isArray(j.l) ? j.l : ac.signal.aborted ? null : photonAra(q, ref, ac.signal))
+      .then(j => j && j.ok && Array.isArray(j.l) ? j.l : ac.signal.aborted ? null : photonAra(q, { ref }, ac.signal))
       .then(l => {
         if (ac.signal.aborted) return
         YA.q = ""

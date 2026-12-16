@@ -4,26 +4,36 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
+import { cizgiyeUzaklik, koridoraGore, photonAra, seyrelt } from "@/lib/yerAra"
 
-// Yer seçici: il/ilçe listesi anında, adres ve işyerleri /api/yer'den
-export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle, ilkAcik }: {
+// Yer seçici: il/ilçe listesi anında; adres, işyeri, havalimanı vb. /api/yer'den (olmazsa tarayıcıdan Photon).
+// koridor (ara durak): bilinen noktalardan geçen çizgi — sonuçlar bu yolun çevresinden gelir ve yola yakınlığa göre sıralanır
+export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle, ilkAcik, koridor }: {
   deger: Yer | null; yerler: Yer[]; yerTutucu: string; konumum?: boolean; nokta: "bas" | "son" | "ara"
-  sec: (y: Yer | null) => void; temizle?: () => void; ilkAcik?: boolean
+  sec: (y: Yer | null) => void; temizle?: () => void; ilkAcik?: boolean; koridor?: [number, number][] | null
 }) {
   // ilkAcik: yeni eklenen ara durakta arama penceresi hemen açılır
   const [acik, setAcik] = useState(!!ilkAcik), [q, setQ] = useState(""), [uzak, setUzak] = useState<Yer[]>([]), zaman = useRef(0)
   const yerel = useMemo(() => {
     const w = fold(q.trim()); if (w.length < 2) return []
-    return yerler.filter(y => fold(y.ad).startsWith(w)).sort((a, b) => (a.tur === "İl" ? 0 : 1) - (b.tur === "İl" ? 0 : 1)).slice(0, 6)
-  }, [q, yerler])
+    const l = yerler.filter(y => fold(y.ad).startsWith(w))
+    if (koridor && koridor.length > 1) { const k = seyrelt(koridor); return l.map(y => [y, cizgiyeUzaklik(y, k)] as const).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0]) }
+    return l.sort((a, b) => (a.tur === "İl" ? 0 : 1) - (b.tur === "İl" ? 0 : 1)).slice(0, 6)
+  }, [q, yerler, koridor])
+  const korAnah = koridor ? koridor.map(p => p.join(",")).join(";") : ""
   useEffect(() => {
     clearTimeout(zaman.current); setUzak([])
     if (q.trim().length < 3) return
     const ac = new AbortController()
-    zaman.current = window.setTimeout(() => fetch(`/api/yer?q=${encodeURIComponent(q.trim())}`, { signal: AbortSignal.any([ac.signal, AbortSignal.timeout(8000)]) }).then(r => r.ok ? r.json() : null)
-      .then(j => j && j.ok && Array.isArray(j.l) && setUzak(j.l.filter((y: Yer) => Number.isFinite(y.lat)).slice(0, 6))).catch(() => {}), 300)
+    const sinyal = AbortSignal.any([ac.signal, AbortSignal.timeout(8000)]), soz = q.trim(), kor = koridor && koridor.length ? koridor : null
+    const gecerli = (l: unknown) => Array.isArray(l) ? (l as Yer[]).filter(y => y && typeof y.ad === "string" && Number.isFinite(y.lat) && Number.isFinite(y.lon)) : null
+    // Yol boyu arama doğrudan Photon'a (kutu sınırlı); diğerleri önce kendi hizmetimiz
+    const bul = () => kor ? photonAra(soz, { koridor: kor }, sinyal)
+      : fetch(`/api/yer?q=${encodeURIComponent(soz)}`, { signal: sinyal }).then(r => r.ok ? r.json() : null).catch(() => null)
+        .then(j => j && j.ok && Array.isArray(j.l) ? j.l : sinyal.aborted ? null : photonAra(soz, {}, sinyal))
+    zaman.current = window.setTimeout(() => bul().then(l => { const g = gecerli(l); if (g && !ac.signal.aborted) setUzak((kor ? koridoraGore(g, kor, false) : g).slice(0, 6)) }).catch(() => {}), 300)
     return () => { clearTimeout(zaman.current); ac.abort() }
-  }, [q])
+  }, [q, korAnah]) // eslint-disable-line react-hooks/exhaustive-deps
   const ad = deger ? deger.ad : konumum ? "Konumum" : ""
   const liste = [...yerel, ...uzak.filter(u => !yerel.some(y => y.ad === u.ad))]
   const kapat = () => { setAcik(false); setQ("") }

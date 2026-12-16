@@ -2,18 +2,21 @@ import { expect, test } from "@playwright/test"
 import { mobil, plan, planla, profilliAc, yerSec } from "./yardimci"
 
 test.describe("Rota formu", () => {
-  test("tek ekrana sığar, bölüm çubuğunda Rota seçili", async ({ page }) => {
+  test("tek ekrana sığar; bölüm çubuğunda ayrı Rota sekmesi yok", async ({ page }) => {
     await profilliAc(page)
     await expect(page).toHaveTitle(/Rota planla/)
-    await expect(page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Rota planla" })).toHaveAttribute("aria-current", "page")
+    const nav = page.getByRole("navigation", { name: "Bölümler" })
+    await expect(nav.getByRole("link")).toHaveCount(3)
+    await expect(nav.getByRole("link", { name: "Rota planla" })).toHaveCount(0)
+    await expect(nav.getByRole("link", { name: "Harita" })).toBeVisible()
     await expect(page.getByRole("button", { name: /^Araç: Togg T10X/ })).toBeVisible()
     // Sayfa aşağı yukarı kaymaz (kullanıcı isteği: tek ekran)
     const tasma = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
     expect(tasma).toBeLessThanOrEqual(1)
     // Planla düğmesi ekranda, bölüm çubuğunun üstünde
     const pl = await page.getByRole("button", { name: "Planla" }).boundingBox()
-    const nav = await page.getByRole("navigation", { name: "Bölümler" }).boundingBox()
-    expect(pl!.y + pl!.height).toBeLessThanOrEqual(mobil(page) ? nav!.y + 1 : page.viewportSize()!.height)
+    const nk = await nav.boundingBox()
+    expect(pl!.y + pl!.height).toBeLessThanOrEqual(mobil(page) ? nk!.y + 1 : page.viewportSize()!.height)
   })
 
   test("varış seçilmeden planlanmaz, hata okunur", async ({ page }) => {
@@ -267,5 +270,67 @@ test.describe("Ana siteyle geçiş", () => {
     await page.goto("/#g=rota")
     await expect(page).toHaveURL(/\/rota\/$/)
     await expect(page.getByRole("button", { name: "Planla" })).toBeVisible()
+  })
+})
+
+// Haritadan "Rota planla", yol boyu ara durak araması, plan haritasındaki istasyon noktaları
+test.describe("Haritadan rota ve yol boyu arama", () => {
+  test("haritadan gelen varış noktası dolu gelir, adres çubuğu temizlenir", async ({ page }) => {
+    await profilliAc(page, "/rota/#b=41.21100,28.49600&bad=%C4%B0stanbul+Havaliman%C4%B1&btur=Havaliman%C4%B1")
+    await expect(page.getByRole("button", { name: "Nereye? İstanbul Havalimanı" })).toBeVisible()
+    await expect(page).toHaveURL(/\/rota\/$/)
+    await page.getByRole("button", { name: "Planla" }).click()
+    await expect(page.getByRole("region", { name: "Plan" }).or(page.getByRole("complementary", { name: "Plan" }))).toBeVisible()
+  })
+
+  test("ara durakta her yer aranır; yalnızca tür yazınca yoldan uzak sonuçlar çıkmaz", async ({ page }) => {
+    const istek: string[] = []
+    await page.route(/photon\.komoot\.io/, r => {
+      istek.push(r.request().url())
+      const f = (ad: string, lat: number, lon: number, il: string) => ({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { name: ad, osm_key: "aeroway", osm_value: "aerodrome", city: il, countrycode: "TR" } })
+      return r.fulfill({ json: { features: [f("Mardin Havalimanı", 37.223, 40.638, "Mardin"), f("Isparta Süleyman Demirel Havalimanı", 37.855, 30.368, "Isparta"), f("Sabiha Gökçen Havalimanı", 40.898, 29.309, "İstanbul")] } })
+    })
+    await profilliAc(page)
+    await yerSec(page, "Nereden?", "Antalya")
+    await yerSec(page, "Nereye?", "İstanbul")
+    await page.getByRole("button", { name: "Ara durak ekle" }).click()
+    const d = page.getByRole("dialog", { name: "Ara durak" })
+    await d.getByRole("combobox").fill("havalimanı")
+    await expect(d.getByRole("option", { name: /^Isparta Süleyman Demirel Havalimanı/ })).toBeVisible()
+    await expect(d.getByRole("option", { name: /^Sabiha Gökçen/ })).toBeVisible()
+    await expect(d.getByRole("option", { name: /Mardin/ })).toHaveCount(0)
+    // Arama yolun çevresiyle sınırlı (Antalya–İstanbul kutusu; Mardin dışarıda)
+    const bb = new URL(istek[0]).searchParams.get("bbox")!.split(",").map(Number)
+    expect(bb[2]).toBeLessThan(32)
+    await d.getByRole("option", { name: /^Isparta/ }).click()
+    await expect(page.getByRole("button", { name: /^Ara durak Isparta Süleyman Demirel Havalimanı/ })).toBeVisible()
+  })
+
+  test("plan haritasında yol yakınındaki istasyonlar küçük nokta; dokununca durak olarak eklenir", async ({ page }) => {
+    await profilliAc(page)
+    await planla(page)
+    const tuval = page.locator(".leaflet-noktalar-pane canvas")
+    await expect(tuval).toHaveCount(1)
+    // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun
+    const nokta = await page.waitForFunction(() => {
+      const c = document.querySelector<HTMLCanvasElement>(".leaflet-noktalar-pane canvas"); if (!c) return null
+      const g = c.getContext("2d")!, r = c.getBoundingClientRect(), d = g.getImageData(0, 0, c.width, c.height).data, sx = r.width / c.width, sy = r.height / c.height
+      for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) {
+        const i = (y * c.width + x) * 4
+        if (d[i] === 22 && d[i + 1] === 163 && d[i + 2] === 74) {
+          const px = r.left + x * sx, py = r.top + y * sy
+          if (document.elementFromPoint(px, py) === c && py > 140 && py < innerHeight * .45) return { x: px, y: py }
+        }
+      }
+      return null
+    })
+    const p = await nokta.jsonValue() as { x: number; y: number }
+    await page.mouse.click(p.x, p.y)
+    const pop = page.locator(".wk-nokta")
+    await expect(pop).toBeVisible()
+    const ad = (await pop.locator("div").first().innerText()).split(" · ").slice(1).join(" · ")
+    await pop.getByRole("button", { name: "Durak olarak ekle" }).click()
+    await expect(pop).toHaveCount(0)
+    await expect(plan(page)).toContainText(ad)
   })
 })

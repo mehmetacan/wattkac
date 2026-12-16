@@ -667,3 +667,9 @@ dialog.ob .chip svg{display:inline-block;width:16px;height:16px;vertical-align:-
 /* Detayda tutamak yalnızca çubuk: başlık satırı hemen altında başlar (başlık satırı da sürüklenir) */
 .sheet.det .sh-h{display:none}
 .sheet.det .handle{min-block-size:24px;padding:8px 14px 6px}
+/* Arama kutusu: odak halkası kutunun kendisinde (sarı çerçeve); içteki yazı alanına ayrıca siyah çerçeve çizilmez */
+.msearch input:focus-visible{outline:none}
+/* Aranan yer kartı: Rota planla (birincil) ve Yol üstü istasyonlar yan yana; dar ekranda alt alta */
+.yerk-d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.yerk-d .yerk-r{margin-top:0;min-width:0;text-decoration:none;padding-inline:10px;text-align:center;line-height:1.2}
+@media (max-width:359.98px){.yerk-d{grid-template-columns:1fr}}
