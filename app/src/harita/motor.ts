@@ -309,10 +309,12 @@ export function haritaKur(el: HTMLElement) {
     clearTimeout(t); t = window.setTimeout(() => {
       const c = map.getCenter(); M.center = { lat: c.lat, lon: c.lng }
       if (M.yol) { const st = E.shb?.scrollTop || 0; refresh(); requestAnimationFrame(() => { if (E.shb) E.shb.scrollTop = st }); return }
-      M.shown = PAGE; refresh()
+      const g = GERI; GERI = null
+      M.shown = g ? g.shown : PAGE; refresh()
+      if (g) requestAnimationFrame(() => { if (E.shb && !M.sel) E.shb.scrollTop = g.y })
     }, 120)
   })
-  map.on("click", () => { if (M.s !== "peek") { M.sel = null; M.group = null; sheetDurum("peek"); renderMarkers(true); degisti() } })
+  map.on("click", () => { ONCEKI = null; if (M.s !== "peek") { M.sel = null; M.group = null; sheetDurum("peek"); renderMarkers(true); degisti() } })
   M.center = { lat: 41.01, lon: 28.97 }
   loadAll().then(() => locate(true))
   setTimeout(() => map.invalidateSize(), 50)
@@ -534,7 +536,21 @@ export function dahaFazla() { M.shown += PAGE; listeHazirla(); degisti() }
 export function siralamaSec(v: string) { an("siralama", v); M.sort = v; if (M.s === "peek") sheetDurum("half"); refresh(); listeBasi() }
 
 /* ---------- Seçim ---------- */
+/* Listeye dönüş: istasyon açılmadan önceki harita görünümü, alt pencere yüksekliği, liste konumu ve gösterilen satır sayısı saklanır;
+   geri dönünce harita oraya döner, böylece aynı liste gelir (istasyona yaklaşılınca liste "haritadaki alan"a göre daralıyordu). */
+type Onceki = { c: L.LatLng; z: number; s: Durum; y: number; shown: number }
+let ONCEKI: Onceki | null = null, GERI: { y: number; shown: number } | null = null
+function oncekineDon() {
+  const o = ONCEKI; ONCEKI = null
+  if (!o || !M.map) return
+  sheetDurum(genis() || o.s !== "peek" ? o.s : "half")
+  const c = M.map.getCenter(), ayni = M.map.getZoom() === o.z && Math.abs(c.lat - o.c.lat) < 1e-7 && Math.abs(c.lng - o.c.lng) < 1e-7
+  if (ayni) { M.shown = Math.max(M.shown, o.shown); requestAnimationFrame(() => { if (E.shb && !M.sel) E.shb.scrollTop = o.y }); return }
+  GERI = { y: o.y, shown: o.shown }
+  M.map.setView(o.c, o.z, { animate: true })
+}
 export function selectStation(id: string, pan = true) {
+  if (!M.sel && M.map) ONCEKI = { c: M.map.getCenter(), z: M.map.getZoom(), s: M.s, y: E.shb?.scrollTop || 0, shown: M.shown }
   M.sel = id; const s = M.byId.get(id)
   if (M.group && !M.group.includes(id)) M.group = null
   if (!s) return
@@ -554,7 +570,9 @@ function focusStation(s: HIst, z = Math.max(M.map!.getZoom(), 15), deneme = 0) {
     if (g && g.items.length > 1 && z < 18 && deneme < 4) focusStation(s, z + 1, deneme + 1)
   }, deneme === 0 ? 650 : 350)
 }
-export function detayKapat() { M.sel = null; highlight(); degisti() }
+export function detayKapat() { M.sel = null; oncekineDon(); highlight(); degisti() }
+// Alt pencere aşağı çekilip kapatılınca harita yerinde kalır
+export function onceKiUnut() { ONCEKI = null }
 export function grupKapat() { M.group = null; listeHazirla(); degisti() }
 // Tutamak: dokununca seçimi / grubu kapatır, yoksa bir sonraki konuma geçer
 export function tutamakTik() {

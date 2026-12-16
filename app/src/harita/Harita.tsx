@@ -9,14 +9,14 @@ import { INAPP, an } from "@/lib/olay"
 import {
   BRAND, CEVRE, CEVRE_VAR, E, HASH, IOS, K, M, PAGE, YOL_KOR, YER, abone, akimSec, aramaHesap, aramaKapat, aramaTemizle, aramaUygula, aramaYaz, aramaKaldir,
   brandStyle, degisti, dist, filtreAc, fmtAdet, fmtKm, haritaKur, indSec, kampAd, kampBul, kampNot, kampSecili, kampUygula, kapali, kapatHepsi, konumDugme, korAd, korSec,
-  loadAll, motorYukle, mFiltreSay, mTemizle, markaSec, cevreSec, odak, pretty, readHash, refresh, selectStation, setMsg, sheetDurum, surumAl, tr, tumSec, tutamakTik, uygKampVar,
+  loadAll, motorYukle, onceKiUnut, mFiltreSay, mTemizle, markaSec, cevreSec, odak, pretty, readHash, refresh, selectStation, setMsg, sheetDurum, surumAl, tr, tumSec, tutamakTik, uygKampVar,
   yerSec, yerYukle, yolKaldir, yolYenile, yuAc, detayKapat, lsGet, lsSet, qWords,
 } from "./motor"
 import type { Durum, Yer } from "./motor"
 import { SEMBOLLER } from "./semboller"
 import { IC, TIP, TipDugme, TipKutu, U, closeTip } from "./ui"
 import { Liste, ListeBaslik, Menzil } from "./Liste"
-import { Detay } from "./Detay"
+import { Detay, DetayBaslik } from "./Detay"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 
 const IND: [("kag" | "kbk" | "kuy"), string, string][] = [["kag", "İstasyon indirimi", "s-yuzde"], ["kbk", "Kart indirimi", "s-kart"], ["kuy", "Uygulama indirimi", "s-uyg"]]
@@ -338,11 +338,12 @@ function useSurukle(sheet: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const sh = sheet.current, v = E.view; if (!sh || !v) return
     let y0 = 0, h0 = 0, moved = false, drag = false, last = 0, lastT = 0, vel = 0, el: HTMLElement | null = null
-    const stops = () => { const H = v.clientHeight; return { peek: 64, half: H * .46, full: H * .8 } as Record<Durum, number> }
+    // İstasyon detayı tam açılınca haritanın üstünü örter (arama ve süzgeçler gizlenir; kampanyalar tek sayfada görünür)
+    const stops = () => { const H = v.clientHeight; return { peek: 64, half: H * .46, full: sh.classList.contains("det") ? H : H * .8 } as Record<Durum, number> }
     // istasyon detayının başlık satırı (.dhead) da tutamak gibi sürüklenir; içindeki düğmelerden başlayan dokunuş düğmeye kalır
     const down = (e: PointerEvent) => {
       const t = e.target as Element, hd = t.closest<HTMLElement>(".handle, .dhead")
-      if (genis() || !hd || (hd.classList.contains("dhead") && t.closest("button"))) return
+      if (genis() || !hd || (hd.classList.contains("dhead") && t.closest("button, a"))) return
       drag = true; moved = false; y0 = last = e.clientY; lastT = performance.now(); vel = 0; h0 = sh.offsetHeight; el = hd
       try { hd.setPointerCapture(e.pointerId) } catch { /* yok */ }
     }
@@ -363,7 +364,7 @@ function useSurukle(sheet: React.RefObject<HTMLDivElement | null>) {
       if (vel < -0.5) target = order.find(k => st[k] > h + 1) || "full"
       else if (vel > 0.5) target = [...order].reverse().find(k => st[k] < h - 1) || "peek"
       SUR.on = false; v.classList.remove("dragging"); v.style.removeProperty("--sheet-h")
-      if (target === "peek") { M.sel = null; M.group = null }
+      if (target === "peek") { M.sel = null; M.group = null; onceKiUnut() }
       sheetDurum(target); refresh()
       SUR.dragged = true; setTimeout(() => { SUR.dragged = false }, 50)
       el = null
@@ -385,7 +386,7 @@ function AltPencere() {
     <div className={"sheet" + (s ? " det" : "")} id="sheet" ref={el => { sheet.current = el; E.sheet = el }}>
       <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={e => { e.stopPropagation(); if (!SUR.dragged) tutamakTik() }}>
         <span className="bar" /><span className="sh-h" id="sh-h"><ListeBaslik /></span></button>
-      {s && <div className="dhead" id="sh-dh"><button type="button" className="dhb" aria-label="Listeye dön" title="Listeye dön" onClick={geri}>{IC.geri}</button><span className="dds">{fmtKm(s.d)}</span></div>}
+      {s && <div className="dhead" id="sh-dh"><DetayBaslik s={s} geri={geri} /></div>}
       <Menzil />
       <div className="sh-b" id="sh-b" ref={el => { shb.current = el; E.shb = el }} onScroll={() => closeTip()}>
         {s ? <Detay key={s.id} s0={s} onYol={() => { M.yolTarifiAcik = true; degisti() }} /> : <Liste />}
@@ -442,7 +443,7 @@ export function Harita() {
       <BolumCubugu secili="harita" />
       <main className="min-h-0 flex-1">
         <h1 className="sr-only">Elektrikli araç şarj istasyonları haritası</h1>
-        <section id="v-harita" className={"view mapview" + (M.srch ? " srch" : "") + (SUR.on ? " dragging" : "")} aria-label="Harita" data-s={M.s} ref={el => { E.view = el }}>
+        <section id="v-harita" className={"view mapview" + (M.srch ? " srch" : "") + (M.sel ? " detay" : "") + (SUR.on ? " dragging" : "")} aria-label="Harita" data-s={M.s} ref={el => { E.view = el }}>
           <div id="map" ref={harita} role="application" aria-label="Şarj istasyonları haritası" />
           <div className="ov mtop">
             <AramaKutusu />

@@ -24,22 +24,34 @@ function Istasyon({ s }: { s: HIst }) {
   const v = useCard ? s.deal!.v : s.final
   const sd = durum(s) || "", ucz = M.ucuzId === s.id
   const dc = useCard ? s.deal!.c : null
+  const fy = (x: number) => <><b>{fmtNum(x)}</b><small>TL/kWh</small></>
+  const indirim = useCard || !!s.net
+  // Rozetler: kaç kampanya olduğu yazıyla (ör. "3 kart"); "Kartımla en ucuz"da fiyatı veren kartın / uygulamanın adı
+  const etiketler = <>
+    {kk.ag.length > 0 && !s.net && <span className="tag ag" title="Şarj ağının kendi indirimi var (koşullu)">{IC.ag}indirim</span>}
+    {dc ? (dc.tip === "uygulama" && !dc.kart
+      ? <span className="tag uy" title={`${dc.kurum} uygulamasıyla`}>{IC.uygulama}{dc.kurum.split(" ")[0]}</span>
+      : <span className="tag bk" title={dc.tip === "uygulama" ? `${dc.kurum} uygulaması + ${K.bankName(dc.kart!)} kartınla` : `${dc.kurum} kartınla`}>{IC.banka}{(dc.tip === "uygulama" ? K.bankName(dc.kart!) : dc.kurum).split(" ")[0]}</span>)
+      : kk.bk.length > 0 && <span className="tag bk" title={`Bu ağda geçerli ${kk.bk.length} banka kartı kampanyası`}>{IC.banka}{kk.bk.length} kart</span>}
+    {!useCard && kk.uy.length > 0 && <span className="tag uy" title={`Bugün bu ağda geçerli ${kk.uy.length} uygulama kampanyası`}>{IC.uygulama}{kk.uy.length} uygulama</span>}
+  </>
   return (
     <button type="button" className={`stn ${s.id === M.sel ? "sel" : ""}${ucz ? " ucuz" : ""}`} data-sid={s.id} onClick={() => selectStation(s.id)}>
-      <div className="r1"><span className="nm"><span className={"sdot " + sd} role="img" aria-label={SD_AD[sd]} title={SD_AD[sd]} />{head}{ucz && <span className="ucz">En ucuz</span>}</span>
-        <span className="ds" title={M.yol && s.yk !== null ? `Yol boyunca ${yolIleriTxt(s.yk)} ileride` : undefined}>{M.yol && s.yk !== null ? yolIleriTxt(s.yk) : fmtKm(s.d)}</span></div>
-      {sub && <div className="sub">{sub}</div>}
-      <div className="r2">
-        {(tb || s.kw) && <span className={`pill ${tb ? (s.hasDc ? "dc" : "ac") : ""}`}>{[tb, s.kw ? Math.round(s.kw) + " kW" : ""].filter(Boolean).join(" · ")}</span>}
-        {v === null || v === undefined ? null : useCard || s.net ? <><s>{fmtNum(s.price!.v)}</s><span className="deal">{fmtNum(v)} TL/kWh</span></> : <span className="pr">{fmtNum(v)} TL/kWh</span>}
-        {kk.ag.length > 0 && !s.net && <span className="tag ag" title="Şarj ağının kendi indirimi" aria-label="Şarj ağı indirimi">{IC.ag}</span>}
-        {dc ? (dc.tip === "uygulama" && !dc.kart
-          ? <span className="tag uy" title={`${dc.kurum} uygulamasıyla`}>{IC.uygulama}{dc.kurum.split(" ")[0]}</span>
-          : <span className="tag bk" title={dc.tip === "uygulama" ? `${dc.kurum} uygulaması + ${K.bankName(dc.kart!)} kartınla` : `${dc.kurum} kartınla`}>{IC.banka}{(dc.tip === "uygulama" ? K.bankName(dc.kart!) : dc.kurum).split(" ")[0]}</span>)
-          : kk.bk.length > 0 && <span className="tag bk" title="Bu ağda geçerli banka kartı kampanyası">{IC.banka}{kk.bk.length}</span>}
-        {!useCard && kk.uy.length > 0 && <span className="tag uy" title="Bugün bu ağda geçerli uygulama kampanyası">{IC.uygulama}{kk.uy.length}</span>}
+      <div className="sl">
+        <div className="r1"><span className="nm"><span className={"sdot " + sd} role="img" aria-label={SD_AD[sd]} title={SD_AD[sd]} />{head}{ucz && <span className="ucz">En ucuz</span>}</span></div>
+        {sub && <div className="sub">{sub}</div>}
+        <div className="r2">
+          {(tb || s.kw) && <span className={`pill ${tb ? (s.hasDc ? "dc" : "ac") : ""}`}>{[tb, s.kw ? Math.round(s.kw) + " kW" : ""].filter(Boolean).join(" · ")}</span>}
+          {etiketler}
+        </div>
+        {((M.yol && s.ys !== null) || !!s.y) && <div className="r3">{M.yol && s.ys !== null && <span title="İstasyona uğrayıp aynı yola dönünce yol bu kadar uzar">{sapmaTxt(s)}</span>}<CevreEmoji y={s.y} /></div>}
       </div>
-      {((M.yol && s.ys !== null) || !!s.y) && <div className="r3">{M.yol && s.ys !== null && <span title="İstasyona uğrayıp aynı yola dönünce yol bu kadar uzar">{sapmaTxt(s)}</span>}<CevreEmoji y={s.y} /></div>}
+      <div className="sr">
+        <span className="ds" title={M.yol && s.yk !== null ? `Yol boyunca ${yolIleriTxt(s.yk)} ileride` : undefined}>{M.yol && s.yk !== null ? yolIleriTxt(s.yk) : fmtKm(s.d)}</span>
+        {v === null || v === undefined ? null : <span className={"fy" + (indirim ? " ind" : "")}>
+          {indirim && <s aria-label={`Liste fiyatı ${fmtNum(s.price!.v)} TL/kWh`}>{fmtNum(s.price!.v)}</s>}
+          <span className={indirim ? "deal" : "pr"}>{fy(v)}</span></span>}
+      </div>
     </button>
   )
 }

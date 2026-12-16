@@ -32,8 +32,10 @@ test("istasyon detayı açılır, yol tarifi menüsü ve listeye dönüş çalı
   const sid = await page.locator(".stn").first().getAttribute("data-sid"), satir = page.locator(`.stn[data-sid="${sid}"]`)
   const ad = (await satir.locator(".nm").innerText()).replace("En ucuz", "").trim()
   await satir.click()
-  await expect(page.locator(".dtitle .dn")).toContainText(ad.split("\n")[0])
-  await expect(page.locator("dl.kv")).toBeVisible()
+  // Başlık alt pencerenin üst satırında; bilgiler etiketsiz kutularda ("Fiyat", "Tür / güç" yazmaz)
+  await expect(page.locator(".dhead .dn")).toContainText(ad.split("\n")[0])
+  await expect(page.locator(".dbil")).toBeVisible()
+  await expect(page.locator(".sh-b")).not.toContainText("Tür / güç")
   await page.getByRole("button", { name: "Yol tarifi al" }).click()
   const d = page.getByRole("dialog", { name: "Hangi uygulamayla gidelim?" })
   await expect(d).toBeVisible()
@@ -41,8 +43,80 @@ test("istasyon detayı açılır, yol tarifi menüsü ve listeye dönüş çalı
   await d.getByRole("button", { name: "Vazgeç" }).click()
   await expect(d).toBeHidden()
   await page.getByRole("button", { name: "Listeye dön" }).click()
-  await expect(page.locator(".dtitle")).toHaveCount(0)
+  await expect(page.locator(".dhead")).toHaveCount(0)
   await expect(page.locator(".stn").first()).toBeVisible()
+})
+
+// Konum gelince harita kayar: önce liste durulsun
+async function listeDurulsun(page: Page) {
+  const imza = () => page.evaluate(() => document.querySelector("#sh-h")!.textContent + "|" + [...document.querySelectorAll(".stn")].slice(0, 5).map(x => (x as HTMLElement).dataset.sid).join(","))
+  await expect(async () => { const a = await imza(); await page.waitForTimeout(800); expect(await imza()).toBe(a) }).toPass({ timeout: 20_000 })
+  return imza
+}
+
+test("listeden istasyon açılıp geri dönülünce harita eski görünüme döner, aynı liste gelir", async ({ page }) => {
+  await ac(page)
+  await listeyiAc(page)
+  const imza = await listeDurulsun(page), once = await imza()
+  await page.locator(".stn").nth(2).click()
+  await expect(page.locator(".dhead")).toBeVisible()
+  await page.waitForTimeout(1200)   // istasyona yaklaşma bitsin
+  await page.getByRole("button", { name: "Listeye dön" }).click()
+  await expect.poll(imza, { timeout: 10_000 }).toBe(once)
+})
+
+test("liste satırında fiyat sağda; kampanya rozetleri yazıyla", async ({ page }) => {
+  await ac(page)
+  await listeyiAc(page)
+  await listeDurulsun(page)
+  const satir = page.locator(".stn").filter({ has: page.locator(".fy") }).first()
+  const kutu = (await satir.boundingBox())!, fy = (await satir.locator(".fy").boundingBox())!
+  expect(kutu.x + kutu.width - (fy.x + fy.width)).toBeLessThan(24)
+  for (const t of await page.locator(".stn .tag.bk").allInnerTexts()) expect(t).toMatch(/^\d+ kart$|^\S+$/)
+})
+
+test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {
+  await page.route("**/api/durum/**", r => {
+    const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
+    return r.fulfill({ json: { ok: true, cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), "bos"])) } })
+  })
+  await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
+  await ac(page)
+  await listeyiAc(page)
+  await listeDurulsun(page)
+  let bulundu = false
+  for (let i = 0; i < 6 && !bulundu; i++) {
+    await page.locator(".stn").nth(i).click()
+    await expect(page.locator(".dhead")).toBeVisible()
+    const d = page.locator("#durum")
+    if (await d.count()) {
+      await expect(d).not.toHaveAttribute("aria-busy", "true")
+      if (await d.locator(".sk-k i.b").count()) {
+        await expect(d).toHaveAttribute("aria-label", /^Şimdi: \d+ boş/)
+        await expect(d.locator(".sk-t")).toContainText("boş")
+        bulundu = true
+      }
+    }
+    await page.getByRole("button", { name: "Listeye dön" }).click()
+    await expect(page.locator(".dhead")).toHaveCount(0)
+  }
+  expect(bulundu).toBe(true)
+})
+
+test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay tam ekran olur", async ({ page }) => {
+  test.skip((page.viewportSize()?.width || 0) >= 900, "masaüstünde detay yan panelde")
+  await ac(page)
+  await listeyiAc(page)
+  await page.locator(".stn").first().click()
+  const b = (await page.locator(".dhead .dtx").boundingBox())!
+  await page.mouse.move(b.x + 20, b.y + 10); await page.mouse.down()
+  await page.mouse.move(b.x + 20, b.y - 60, { steps: 4 }); await page.mouse.move(b.x + 20, 60, { steps: 8 }); await page.mouse.up()
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
+  await expect(page.locator("#msearch")).toBeHidden()
+  const v = (await page.locator("#v-harita").boundingBox())!, sh = (await page.locator("#sheet").boundingBox())!
+  expect(Math.abs(sh.y - v.y)).toBeLessThan(2)
+  await page.getByRole("button", { name: "Listeye dön" }).click()
+  await expect(page.locator("#msearch")).toBeVisible()
 })
 
 test("filtre penceresi: seçim sayısı, istasyon sayısı ve Esc ile kapanma", async ({ page }) => {
