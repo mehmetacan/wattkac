@@ -9,7 +9,7 @@ import { an } from "@/lib/olay"
 import { SEMBOLLER } from "@/harita/semboller"
 import { IC, TipDugme, TipKutu, U, closeTip } from "@/harita/ui"
 import { ARAC_EN_COK, HS, ILLER, IS_IOS, IS_STANDALONE, PUSH_OK, agSecili, aracAd, aracMarka, bosProfil, hsBitir, hsGonder, hsIstek, hsUygun, lsSet,
-  normalle, profilAta, profilCoz, profilDegisti, profilKodu, pushAcik, pushDegistir, uygChip, vg } from "./profil"
+  normalle, profilAta, profilCoz, profilDegisti, profilKodu, pushAcik, pushDegistir, uygChip, vg } from "./ortak"
 import { AracPenceresi, Pencere, SecimPenceresi } from "./Pencereler"
 import type { Secim } from "./Pencereler"
 

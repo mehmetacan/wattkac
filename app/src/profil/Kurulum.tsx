@@ -5,8 +5,8 @@ import { fold } from "@/motor/kampanya"
 import type { Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { IC } from "@/harita/ui"
-import { ARAC_EN_COK, agUyg, aracAd, aracKopya, aracMarka, aracVeri, lsSet, profilDegisti, tr, uygChip, vg } from "./profil"
-import type { AracKayit } from "./profil"
+import { ARAC_EN_COK, agUyg, aracAd, aracKopya, aracMarka, aracVeri, lsSet, profilDegisti, tr, uygChip, vg } from "./ortak"
+import type { AracKayit } from "./ortak"
 import { Pencere } from "./Pencereler"
 
 const ADIM: [string, string, "banka" | "ag" | "arac"][] = [

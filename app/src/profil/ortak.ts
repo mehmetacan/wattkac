@@ -1,4 +1,4 @@
-// Profilim: profil kaydı, profil kodu, hesap eşitleme (Google girişi) ve kampanya bildirimleri.
+// Profilim ortak işlevleri: profil kaydı, profil kodu, hesap eşitleme (Google girişi) ve kampanya bildirimleri.
 // Ana sitedeki (site/index.html) saveProfile, encodeProfile/decodeProfile, HS (hesap), push* ile aynı kurallar ve aynı localStorage anahtarları.
 import { ARACLAR, PKEY } from "@/motor/kampanya"
 import type { Motor, Profil, ProfilArac } from "@/motor/kampanya"

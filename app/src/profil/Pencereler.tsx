@@ -5,8 +5,8 @@ import { fold } from "@/motor/kampanya"
 import type { Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { IC, TipDugme, U, closeTip } from "@/harita/ui"
-import { ARAC_EN_COK, agSecili, aracKopya, aracMarka, aracVeri, otoAglar, secimDegistir, tr, uygAlt, uygChip, vg } from "./profil"
-import type { AracKayit } from "./profil"
+import { ARAC_EN_COK, agSecili, aracKopya, aracMarka, aracVeri, otoAglar, secimDegistir, tr, uygAlt, uygChip, vg } from "./ortak"
+import type { AracKayit } from "./ortak"
 
 export function Pencere({ acik, kapat, className, label, labelledby, ilkOdak, children }: { acik: boolean; kapat: () => void; className: string; label?: string; labelledby?: string; ilkOdak?: string; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
