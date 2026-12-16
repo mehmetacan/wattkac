@@ -259,7 +259,7 @@ test.describe("Ana siteyle geçiş", () => {
   test("bölüm çubuğundan haritaya gidilir", async ({ page }) => {
     await profilliAc(page)
     await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
-    await expect(page).toHaveURL(/\/#g=harita$/)
+    await expect(page).toHaveURL(/\/harita\/$/)
   })
 
   test("ana sitedeki Rota sekmesi React sayfasını açar", async ({ page }) => {

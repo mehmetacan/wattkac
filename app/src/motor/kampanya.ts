@@ -33,7 +33,7 @@ export const ARACLAR = ["Togg", "Tesla", "BYD", "Renault", "Hyundai", "Kia", "MG
 
 export const fold = (s: unknown) => String(s).toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
 export const tarKey = (n: string) => fold(n || "").replace(/[^a-z0-9]/g, "")
-const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+export const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const tr = (a: string, b: string) => a.localeCompare(b, "tr")
 export const todayIst = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10)
 
@@ -41,7 +41,13 @@ export const todayIst = () => new Date(Date.now() + 3 * 3600e3).toISOString().sl
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"]
 const bugunGun = () => GUNLER[new Date(todayIst() + "T00:00:00Z").getUTCDay()]
 const ayinSonGunu = () => { const t = new Date(todayIst() + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.getUTCDate() === 1 }
-const gunlu = (c: Kamp) => c.ayin_son_gunu === true || (Array.isArray(c.gunler) && c.gunler.length > 0 && c.gunler.length < 7)
+export const gunlu = (c: Kamp) => c.ayin_son_gunu === true || (Array.isArray(c.gunler) && c.gunler.length > 0 && c.gunler.length < 7)
+const GUN_AD: Record<string, string> = { pazar: "pazar", pazartesi: "pazartesi", sali: "salı", carsamba: "çarşamba", persembe: "perşembe", cuma: "cuma", cumartesi: "cumartesi" }
+export const gunTxt = (c: Kamp) => {
+  if (!gunlu(c)) return ""; if (c.ayin_son_gunu === true) return "Her ayın son günü"
+  const g = GUNLER.filter(x => c.gunler!.includes(x)).map(x => GUN_AD[x])
+  return "Her " + (g.length > 1 ? g.slice(0, -1).join(", ") + " ve " + g[g.length - 1] : g[0])
+}
 export const gunOk = (c: Kamp) => !gunlu(c) || (c.ayin_son_gunu === true ? ayinSonGunu() : c.gunler!.includes(bugunGun()))
 
 export type Kamp = {
@@ -61,7 +67,7 @@ export type KIst = {
   camp: Kamp[]; viaShell?: Kamp[]; gunDisi?: Kamp[]; shellTrugo?: boolean
 }
 export type Fiyat = { v: number; max: number; min?: number; kind: "ac" | "dc"; own?: boolean; range?: boolean; tou?: unknown; touNow?: unknown }
-type Hesap = KIst & { mode: "ac" | "dc" | null; price: Fiyat | null; net?: Indirim | null }
+export type Hesap = KIst & { mode: "ac" | "dc" | null; price: Fiyat | null; net?: Indirim | null }
 export type Indirim = { v: number; r: number; c: Kamp; ek?: boolean }
 
 export function kampanyalariDuzlestir(d: any): Kamp[] {
@@ -103,7 +109,7 @@ export function sabitFiyat(c: Kamp, mode: string | null) {
   return tek ? num(tek[1]) : null
 }
 const COND = /seçili|listedeki istasyon|sahiplerine|sahibi olan|yalnızca .*müşteri|müşterilerine|abonelerine|abonesi|üyelerine|çalışanlarına|öğrencilere|togg/i
-const modeOk = (c: Kamp, s: Hesap) => { const t = [c.big, c.det].join(" "), dc = /\bDC\b/.test(t), ac = /\bAC\b/.test(t); return dc === ac || (dc ? s.mode === "dc" : s.mode === "ac") }
+export const modeOk = (c: Kamp, s: Hesap) => { const t = [c.big, c.det].join(" "), dc = /\bDC\b/.test(t), ac = /\bAC\b/.test(t); return dc === ac || (dc ? s.mode === "dc" : s.mode === "ac") }
 const birlesmez = (c: Kamp) => /birleş(mez|tirilemez|tirilmez)/i.test([c.det, c.kosul].join(" "))
 const birlesir = (c: Kamp) => /\bbirleşir\b|birlikte (de )?(kullanılabilir|geçerli)/i.test([c.det, c.kosul].join(" "))
 export const kampKey = (c: Kamp) => fold(c.kurum).replace(/[^a-z0-9]/g, "")
@@ -323,7 +329,8 @@ export function motorKur(kamp: any, tar: any, uygv: any, profilHam: any) {
   }
 
   return { C, NETS, BANKS, UYGS, NETC, P, profileEmpty, agler, brandOf, tarOf, priceFor, stationPrice, stationOffers, netDiscount, bestDeal, enrich, rotaFiyat,
-    agEsit, uygulamalarOf, uygIdleri, benimUyg, dolasimAglar, agOzet, kullandigim, conditional }
+    agEsit, uygulamalarOf, uygIdleri, benimUyg, dolasimAglar, agOzet, kullandigim, conditional,
+    generalOffers, cardPrice, appPrice, uygBul, desenOk, UYGV, D, bankName: (id: string) => (BANKS.find(b => b.id === id) || { name: id }).name }
 }
 
 export function profilOku(): any {

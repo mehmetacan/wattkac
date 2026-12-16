@@ -49,10 +49,10 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - name: React sayfalarını derle (app/ → site/rota/)
+      - name: React sayfalarını derle (app/ → site/rota/, site/harita/, site/app-assets/)
         if: env.CF_HAZIR == 'true'
         working-directory: app
-        run: npm ci && npm run build && rm -rf ../site/rota && cp -r dist ../site/rota
+        run: npm ci && npm run build && rm -rf ../site/rota ../site/harita ../site/app-assets && cp -r dist/* ../site/
       - name: Kampanya verisini siteye kopyala
         if: env.CF_HAZIR == 'true'
         run: cp data/kampanyalar.json site/kampanyalar.json

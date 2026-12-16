@@ -7,9 +7,13 @@ import tailwindcss from "@tailwindcss/vite"
 const canli = { target: "https://wattkac.com", changeOrigin: true, secure: true }
 
 export default defineConfig({
-  // Canlıda https://wattkac.com/rota/ altında yayımlanır (yayın iş akışı dist/ → site/rota/)
-  base: "/rota/",
-  build: { target: "es2022" },
+  // Çok sayfalı: her taşınan bölüm kendi adresinde (rota/index.html → /rota/, harita/index.html → /harita/).
+  // Yayın iş akışı dist/ içeriğini site/'a kopyalar; ortak dosyalar /app-assets/ altında (site/ ile çakışmaz).
+  base: "/",
+  build: {
+    target: "es2022", assetsDir: "app-assets",
+    rollupOptions: { input: { rota: path.resolve(__dirname, "rota/index.html"), harita: path.resolve(__dirname, "harita/index.html") } },
+  },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   server: {

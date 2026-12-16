@@ -1,5 +1,5 @@
 // E2E test sunucusu: canlıdaki yerleşimi taklit eder.
-//   /rota/…            → app/dist (React rota sayfası, yayında site/rota/)
+//   /rota/, /harita/, /app-assets/ → app/dist (React sayfaları; yayında site/ altına kopyalanır)
 //   /kampanyalar.json  → data/kampanyalar.json (yayında iş akışı kopyalar)
 //   /api/rota          → e2e/veri/rota/<a>_<b>.json (kaydedilmiş yanıt; dış hizmete gidilmez, testler tekrarlanabilir)
 //   /api/*             → 404 / hata (yer arama vb.)
@@ -35,11 +35,12 @@ createServer(async (req, res) => {
   if (p === "/api/yer") return json(res, 200, { ok: false, hata: "yer hizmeti" })
   if (p.startsWith("/api/")) return json(res, 404, { ok: false })
   if (p === "/kampanyalar.json") return void (await dosya(res, join(KOK, "data/kampanyalar.json")))
-  if (p === "/rota" ) { res.writeHead(301, { location: "/rota/" }); return res.end() }
-  if (p.startsWith("/rota/")) {
-    const f = guvenli(DIST, p.slice(6))
+  const sayfa = ["/rota", "/harita"].find(x => p === x || p.startsWith(x + "/"))
+  if (sayfa && p === sayfa) { res.writeHead(301, { location: sayfa + "/" }); return res.end() }
+  if (sayfa || p.startsWith("/app-assets/")) {
+    const f = guvenli(DIST, p.slice(1))
     if (f && await dosya(res, f)) return
-    if (!extname(p)) return void (await dosya(res, join(DIST, "index.html")))
+    if (sayfa && !extname(p)) return void (await dosya(res, join(DIST, sayfa.slice(1), "index.html")))
   } else {
     const f = guvenli(SITE, p)
     if (f && await dosya(res, f)) return
