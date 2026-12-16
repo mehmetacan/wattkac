@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-15",
-  "son_kontrol": "2026-12-13",
+  "guncelleme": "2026-12-16",
+  "son_kontrol": "2026-12-16",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -965,19 +965,6 @@
       "name": "Voltrun",
       "own": [
         {
-          "big": "3.000 TL şarj kuponu",
-          "kisa": "Hankook lastiğe",
-          "herkese": false,
-          "det": "Tek seferde 4 adet Hankook iON ya da Ventus S1 evo3 EV lastik alana · Voltrun istasyonlarında",
-          "son": "15 Aralık",
-          "link": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
-          "bas": "2026-10-01",
-          "bit": "2026-12-15",
-          "join": "Faturayla birlikte kampanya sayfasındaki formu fatura tarihinden itibaren 30 gün içinde doldur; kod SMS ile gelir, Voltrun uygulamasında 'Puanlarım&İndirimlerim'e tanımlanır",
-          "kosul": "01.10.2026–15.12.2026 arasında tek seferde 4 adet Hankook iON veya Ventus S1 evo3 EV lastik alımına 3.000 TL şarj kuponu. Kupon yalnızca Voltrun'a ait istasyonlarda geçerli (roaming hariç), son kullanma 31.12.2026. Yalnızca son kullanıcılar; stoklarla sınırlı; nakde çevrilemez, başka promosyonla birleşmez.",
-          "eklendi": "2026-12-01"
-        },
-        {
           "big": "AC'de %15 indirim",
           "kisa": "Evim + İşyerim",
           "herkese": false,
@@ -1002,9 +989,9 @@
         ]
       ],
       "cover": {
-        "big": "3.000 TL şarj kuponu",
-        "sub": "4 Hankook EV lastiği alana",
-        "son": "15 Aralık"
+        "big": "AC'de %15 indirim",
+        "sub": "Evim + İşyerim istasyonlarında · DC'de %5",
+        "son": "Süreli değil"
       }
     },
     {
@@ -1634,13 +1621,12 @@
           "big": "DC 9,90 TL/kWh",
           "kisa": "Yeni uygulamada",
           "herkese": true,
-          "det": "AC 8,90 TL/kWh · yeni Varr uygulamasıyla tüm istasyonlarda, 16–21 Aralık (liste AC 9,90 / DC 14,90)",
-          "son": "21 Aralık",
-          "link": "https://www.instagram.com/varrcomtr/",
+          "det": "AC 8,90 TL/kWh · yeni Varr uygulamasıyla tüm istasyonlarda, 16–20 Aralık (liste AC 9,90 / DC 14,90)",
+          "son": "20 Aralık",
+          "link": "https://varr.com.tr/tr/kampanyaniz-varr-92",
           "bas": "2026-12-16",
-          "bit": "2026-12-21",
-          "kosul": "Yeni uygulamaya özel yıl sonu indirimi: 16–21 Aralık 2026 arasında yeni Varr uygulamasıyla başlatılan şarjda DC 9,90, AC 8,90 TL/kWh (liste AC 9,90 / DC 14,90). Kaşalt Sahil Sitesi ve Star Park Sitesi'nde kampanyalı AC 8,49 TL/kWh. Kaynak: Varr resmi Instagram hikâyesi (@varrcomtr, 15 Aralık 2026); varr.com.tr'de henüz yayımlanmadı.",
-          "kontrol": true,
+          "bit": "2026-12-20",
+          "kosul": "Yeni uygulamaya özel yıl sonu indirimi: 16–20 Aralık 2026 arasında yeni Varr uygulamasıyla başlatılan şarjda DC 9,90, AC 8,90 TL/kWh (liste AC 9,90 / DC 14,90). Kaşalt Sahil Sitesi ve Star Park Sitesi'nde kampanyalı AC 8,49 TL/kWh. Kaynak: varr.com.tr Kampanya ve Duyurular (16 Aralık 2026) ve @varrcomtr hikâyesi.",
           "eklendi": "2026-12-15"
         },
         {
@@ -1659,8 +1645,8 @@
       "banks": [],
       "cover": {
         "big": "DC 9,90 · AC 8,90",
-        "sub": "Yeni uygulamaya özel · 16–21 Aralık",
-        "son": "21 Aralık"
+        "sub": "Yeni uygulamaya özel · 16–20 Aralık",
+        "son": "20 Aralık"
       }
     },
     {
