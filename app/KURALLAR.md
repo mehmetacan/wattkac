@@ -32,7 +32,7 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 ```
 
 - Projeler: `masaustu-chrome`, `masaustu-firefox`, `masaustu-safari` (WebKit), `android-chrome` (Pixel 7), `iphone-safari` (iPhone 15, WebKit), `ipad-safari`, `pwa-android` (service worker + çevrimdışı).
-- Testler canlı yerleşimin aynısında çalışır (`e2e/sunucu.mjs`: `/rota/` → `dist`, diğerleri → `site/`). `/api/rota` kaydedilmiş yanıtı döner (`e2e/veri/rota/`); dış hizmete gidilmez. Yeni rota testi için yanıt `https://wattkac.com/api/rota?a=…&b=…` ile kaydedilir (koordinatlar 4 basamak).
+- Testler canlı yerleşimin aynısında çalışır (`e2e/sunucu.mjs`: `/rota/` → `dist`, diğerleri → `site/`). `/api/rota` kaydedilmiş yanıtı döner (`e2e/veri/rota/`); dış hizmete gidilmez. Yeni rota testi için yanıt `https://wattkac.com/api/rota?a=…&b=…` ile kaydedilir (koordinatlar 4 basamak). `39.8932,30.0846_41.2110,28.4960.json` (Yoldayım testi) İstanbul kaydının ikinci yarısından türetildi.
 - Seçiciler kullanıcının gördüğü şeyle: `getByRole(…, { name })`. Sınıf adıyla seçim yalnızca harita işaretlerinde.
 - Yeni hata türü bulununca (Safari, PWA, gizli pencere, izin reddi…) önce onu yakalayan E2E test yazılır.
 - GitHub Actions: `.github/workflows/e2e.yml` (Ubuntu'da Chromium/Firefox/WebKit, macOS'ta WebKit). Başarısız olursa rapor ve ekran görüntüleri iş akışı ekinde.
@@ -48,3 +48,7 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 
 ## Safari notu
 - macOS/iOS Safari tıklanan düğmeye odak vermez. Pencere açan düğmeler `acan()` ile önce odağı alır, böylece pencere kapanınca odak o düğmeye döner. Bu farkı yalnızca CI'daki macOS işi yakalar; Linux WebKit'te görünmez.
+
+## Anlık durum
+- `src/motor/durum.ts` ana sitedeki anlık durum sisteminin karşılığıdır (DURUM_AG, listeDurumIste, ocpiHarita). Harita sayfası taşınınca o da bunu kullanacak.
+- Testte `/api/durum/*` ve electroop `page.route` ile yanıtlanır (`e2e/yolda.spec.ts`); dış hizmete gidilmez.

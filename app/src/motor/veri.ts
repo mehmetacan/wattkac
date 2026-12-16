@@ -7,6 +7,7 @@ import type { KIst, Kamp, Motor } from "./kampanya"
 export type Istasyon = KIst & {
   id: string; lat: number; lon: number; known: boolean
   kw: number | null; pasif: boolean; ariza: number; y: number; tesis: string
+  cih: (string | number)[] | null; eid: string | null   // anlık durum (durum.ts): ağın cihaz kimlikleri, EPDK kaydı
 }
 export type Fiyat = { v: number; liste: number; c: Kamp | null }
 export type Arac = { id: string; marka: string; model: string; surum: string; kwh: number; wh: number; ac?: number | null; dc?: number | null; dk?: number; dka?: string; brut?: boolean; k?: string; menzil?: number; ad?: string; tk?: number }
@@ -36,6 +37,8 @@ function birlestir(l: Istasyon[]) {
     if (s.sk.length) m.sk = [...new Set([...m.sk, ...s.sk])]
     if (s.tz.length) m.tz = [...new Set([...m.tz, ...s.tz])]
     if (s.ts && !m.ts) m.ts = s.ts
+    if (s.cih) m.cih = [...new Set([...(m.cih || []), ...s.cih])]
+    if (s.eid && !m.eid) m.eid = s.eid
     if (m.pasif && !s.pasif) m.pasif = false
     m.kw = Math.max(m.kw || 0, s.kw || 0) || null
   }
@@ -52,7 +55,8 @@ export async function veriYukle(): Promise<Veri> {
     const b = motor.brandOf(t), nm = r.n || "", tf = typeFromName(nm)
     return { id: r.i, lat: r.a, lon: r.o, brand: b.name, known: b.known || (!!r.e && !!b.name), name: nm || b.name || "Şarj istasyonu", addr: r.ad || "",
       kw: r.k || null, hasAc: !!r.ac || (!r.ac && !r.dc && tf.ac), hasDc: !!r.dc || (!r.ac && !r.dc && tf.dc), pasif: !!r.pasif || !!r.bakim, ariza: r.ariza || 0,
-      y: r.y || 0, tesis: r.tesis || "", pr: r.pr || null, sk: r.sk || [], tz: r.tz || [], ts: r.ts || null, camp: [] }
+      y: r.y || 0, tesis: r.tesis || "", pr: r.pr || null, sk: r.sk || [], tz: r.tz || [], ts: r.ts || null, camp: [],
+      cih: Array.isArray(r.cih) && r.cih.length ? r.cih : null, eid: r.eid || null }
   }).filter((s: Istasyon) => !/^test\b/i.test(s.name)))
   st.forEach(motor.enrich)
   const yerler: Yer[] = []

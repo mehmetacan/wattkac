@@ -10,11 +10,12 @@ import { PlanHarita } from "@/components/PlanHarita"
 import { PlanPanel } from "@/components/PlanPanel"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
 import { Aralik, SecimGrubu, acan } from "@/components/yerli"
-import { adaylar, alternatif, at, coz, enerji, net, profil, sapmaAl, yolAl } from "@/motor/plan"
+import { adaylar, alternatif, at, coz, enerji, ilerle, net, profil, sapmaAl, yolAl } from "@/motor/plan"
+import { durumAg, durumDinle, durumIste, durum, DURUM_YAZI } from "@/motor/durum"
 import type { Ayar, Durum, SapC, Tur, Yol } from "@/motor/plan"
 import { AgSecimi } from "@/components/AgSecimi"
 import { veriYukle } from "@/motor/veri"
-import type { Arac, Veri, Yer } from "@/motor/veri"
+import type { Arac, Istasyon, Veri, Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
 
 const VARSAYILAN: Ayar = { s0: 80, sv: 15, si: 15, sx: 30, sa: 65, sm: 85, es: true, guc: 100, sap: 1, hz: 130, tk: null, t0: Date.now(), ag: false }
@@ -46,9 +47,11 @@ function useGenis() {
   return g
 }
 
-function konumAl(): Promise<GeolocationPosition | string> {
+// taze: yolda yeniden planlarken en çok 15 sn eski, yüksek doğruluklu konum
+function konumAl(taze = false): Promise<GeolocationPosition | string> {
   if (!("geolocation" in navigator)) return Promise.resolve("Tarayıcın konum desteklemiyor. Başlangıç noktası seç.")
-  return new Promise(ok => navigator.geolocation.getCurrentPosition(ok, e => ok(e.code === 1 ? "Konum izni verilmedi. Başlangıç noktası seç ya da tarayıcı ayarlarından izin ver." : "Konumun alınamadı. Başlangıç noktası seç."), { timeout: 10000, maximumAge: 300000 }))
+  return new Promise(ok => navigator.geolocation.getCurrentPosition(ok, e => ok(e.code === 1 ? "Konum izni verilmedi. Başlangıç noktası seç ya da tarayıcı ayarlarından izin ver." : "Konumun alınamadı. Başlangıç noktası seç."),
+    taze ? { enableHighAccuracy: true, maximumAge: 15000, timeout: 10000 } : { timeout: 10000, maximumAge: 300000 }))
 }
 
 export default function App() {
@@ -98,6 +101,11 @@ export default function App() {
   }, [D, plan])
   const alts = useMemo(() => D && plan && acik >= 0 && plan.dur[acik] ? alternatif(D, acik, plan, tur) : [], [D, plan, acik, tur])
   useEffect(() => { if (plan && acik >= plan.dur.length) setAcik(-1) }, [plan, acik])
+  // Duraklar ve açık durağın alternatifleri için anlık durum (planlama anı; 90 sn önbellek)
+  const [, setDurumSur] = useState(0)
+  useEffect(() => durumDinle(() => setDurumSur(n => n + 1)), [])
+  useEffect(() => { if (plan) durumIste([...plan.dur.map(z => z.x.s), ...alts.map(o => o.x.s)]) }, [plan, alts])
+  const durumYazi = (s: Istasyon) => { if (!durumAg(s)) return null; const v = durum(s); return v ? { metin: DURUM_YAZI[v] + " (planlama anı)", iyi: v === "bos" } : null }
 
   // Geri tuşu / hareketi planı kapatır
   useEffect(() => { const f = () => setEkran("form"); addEventListener("popstate", f); return () => removeEventListener("popstate", f) }, [])
@@ -116,12 +124,29 @@ export default function App() {
         if (typeof p === "string") return setMesaj(p)
         bas = { ad: "Konumum", lat: p.coords.latitude, lon: p.coords.longitude }
       }
-      const y0 = await yolAl([bas, ...ara.filter((y): y is Yer => !!y), b], veri.st)
-      if (!y0) return setMesaj("Rota alınamadı. Bağlantını kontrol edip yeniden dene.")
-      const y = { ...y0, pr: await profil(y0) }
-      sapC.current = new Map(); setZorla(new Set()); setHaric(new Set()); setAcik(-1); setYol(y)
+      const hata = await yolKur([bas, ...ara.filter((y): y is Yer => !!y), b])
+      if (hata) return setMesaj(hata)
       setEkran("plan"); history.pushState({ rp: 1 }, "")
     } finally { setYuk(false) }
+  }
+  async function yolKur(nok: Yer[]) {
+    const y0 = await yolAl(nok, veri!.st)
+    if (!y0) return "Rota alınamadı. Bağlantını kontrol edip yeniden dene."
+    const y = { ...y0, pr: await profil(y0) }
+    sapC.current = new Map(); setZorla(new Set()); setHaric(new Set()); setAcik(-1); setYol(y)
+    return ""
+  }
+  // Yoldayım: bulunduğun yerden, girilen şarjla aynı varışa; geçilen ara duraklar çıkar, çıkış şimdi
+  async function yoldayim(sarj: number) {
+    if (!veri || !yol) return ""
+    const p = await konumAl(true)
+    if (typeof p === "string") return "Konumun alınamadı; kalan yol için konum izni gerekiyor."
+    const me = { lat: p.coords.latitude, lon: p.coords.longitude }, gecti = ilerle(yol, me) ?? 0
+    const kalan = yol.nok.slice(1, -1).filter((_, i) => yol.kum[yol.ara[i]] > gecti + 2000)
+    const hata = await yolKur([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]])
+    if (hata) return hata
+    setA(null); setAra(kalan); set({ s0: Math.max(5, Math.round(sarj / 5) * 5) }); setAy(o => ({ ...o, t0: Date.now() }))
+    return ""
   }
 
   const durakCikar = (i: number) => { if (!plan) return; const id = plan.dur[i].x.s.id; setHaric(h => new Set(h).add(id)); setZorla(z => { const n = new Set(z); n.delete(id); return n }); setAcik(-1) }
@@ -179,6 +204,7 @@ export default function App() {
           <PlanPanel yol={yol} plan={plan} en={D.en} arac={arac} t0={ay.t0} s0={ay.s0} si={ay.si} sm={ay.sm} hz={ay.hz} acik={acik} alts={alts}
             durakAc={setAcik} durakCikar={durakCikar} altSec={altSec} tercihAc={() => setTercih(true)}
             sifirla={zorla.size || haric.size ? () => { setZorla(new Set()); setHaric(new Set()) } : null}
+            yoldayim={yoldayim} durumYazi={durumYazi}
             tk={ay.tk} profilBos={veri!.motor.profileEmpty()} agSuz={agSuz} ulasmaz={ulasmaz} sapBek={sapBek} />
         </PlanEkrani>
       )}

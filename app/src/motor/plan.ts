@@ -3,7 +3,7 @@
 import type { Arac, Fiyat, Istasyon, Yer } from "./veri"
 
 export type Ayar = { s0: number; sv: number; si: number; sx: number; sa: number; sm: number; es: boolean; guc: number; sap: number; hz: number; tk: number | null; t0: number; ag: boolean }
-export type Yol = { p: [number, number][]; km: number; dk: number; t: number[] | null; nok: Yer[]; kum: number[]; m: Map<string, [number, number]>; L: number; pr: Profil }
+export type Yol = { p: [number, number][]; km: number; dk: number; t: number[] | null; nok: Yer[]; ara: number[]; kum: number[]; m: Map<string, [number, number]>; L: number; pr: Profil }
 export type Profil = { pos: number[]; h: number[]; ts: number[]; yk: boolean }
 export type Enerji = { E: number[]; T: number[]; taban: number; gOrt: number; sicMin: number; sicMax: number; yuks: number; ort: number }
 export type Aday = { s: Istasyon; pos: number; off: number; f: Fiyat | null; kw: number; kwYok: boolean; det: number; detDk: number; v: number; gercek: boolean }
@@ -36,7 +36,8 @@ export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr">
   }
   const p: [number, number][] = []; let km = 0, dk = 0, sn = 0
   let t: number[] | null = parca.every(j => Array.isArray(j.t) && j.t.length === j.p.length) ? [] : null
-  parca.forEach((j, i) => { p.push(...(i ? j.p.slice(1) : j.p)); if (t) { t.push(...(i ? j.t.slice(1) : j.t).map((x: number) => x + sn)); sn = t[t.length - 1] } km += j.km; dk += j.dk })
+  const ara: number[] = []   // ara durakların p içindeki sırası
+  parca.forEach((j, i) => { if (i) ara.push(p.length - 1); p.push(...(i ? j.p.slice(1) : j.p)); if (t) { t.push(...(i ? j.t.slice(1) : j.t).map((x: number) => x + sn)); sn = t[t.length - 1] } km += j.km; dk += j.dk })
   const R = 111320, H = .1, kum = [0], seg = new Map<string, number[]>()
   for (let i = 1; i < p.length; i++) kum.push(kum[i - 1] + dist({ lat: p[i - 1][0], lon: p[i - 1][1] }, { lat: p[i][0], lon: p[i][1] }))
   for (let i = 0; i < p.length - 1; i++) {
@@ -55,7 +56,7 @@ export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr">
     }
     if (enU <= YOL_EN_COK) m.set(s.id, [enK, enU])
   }
-  return { p, km, dk, t, nok, kum, m, L: kum[kum.length - 1] }
+  return { p, km, dk, t, nok, ara, kum, m, L: kum[kum.length - 1] }
 }
 export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number): [number, number]
 export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number, yon: true): [number, number, number]
@@ -258,3 +259,17 @@ export function erisim(D: Durum, i: number, pl: Plan): Alt[] {
 export const alternatif = (D: Durum, i: number, pl: Plan, tur: Tur) => erisim(D, i, pl).filter(o => Math.abs(o.fark) <= 40000)
   .sort((p, q) => tur === "ucuz" ? p.x.v - q.x.v || Math.abs(p.fark) - Math.abs(q.fark) : q.x.kw - p.x.kw || Math.abs(p.fark) - Math.abs(q.fark)).slice(0, 6)
 export type { Durum }
+
+// Bulunulan yerin yol üzerindeki karşılığı (baştan kaç m ilerlendi); yoldan 3 km'den uzaktaysa null
+export function ilerle(y: { p: [number, number][]; kum: number[] }, me: { lat: number; lon: number }): number | null {
+  const p = y.p, R = 111320, kx = Math.cos(me.lat * Math.PI / 180) * R
+  let enU = Infinity, enK = 0
+  for (let i = 0; i < p.length - 1; i++) {
+    const [a1, o1] = p[i], [a2, o2] = p[i + 1]
+    const x1 = (o1 - me.lon) * kx, y1 = (a1 - me.lat) * R, dx = (o2 - o1) * kx, dy = (a2 - a1) * R, L = dx * dx + dy * dy
+    let t = L ? -(x1 * dx + y1 * dy) / L : 0; t = t < 0 ? 0 : t > 1 ? 1 : t
+    const u = Math.hypot(x1 + t * dx, y1 + t * dy)
+    if (u < enU) { enU = u; enK = y.kum[i] + t * (y.kum[i + 1] - y.kum[i]) }
+  }
+  return enU > 3000 ? null : enK
+}

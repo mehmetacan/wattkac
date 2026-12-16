@@ -119,7 +119,8 @@ test.describe("Plan sayfası", () => {
     const alt = kart.locator("button", { hasText: "TL" }).first()
     await expect(alt).toBeVisible()
     const altAd = (await alt.locator("span").first().innerText()).split("\n")[0]
-    await alt.click()
+    // Liste gerçek sapma yanıtı gelince yeniden sıralanabilir: okunan istasyonun kendisine tıklanır
+    await kart.locator("button", { hasText: altAd.trim() }).first().click()
     await expect(plan(page).locator("h3").filter({ hasText: altAd.trim() }).first()).toBeVisible()
     expect(altAd).not.toBe(ilk)
     await expect(plan(page).getByRole("button", { name: "Önerilen duraklara dön" })).toBeVisible()
