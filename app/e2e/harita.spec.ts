@@ -72,7 +72,19 @@ test("liste satırında fiyat sağda; kampanya rozetleri yazıyla", async ({ pag
   const satir = page.locator(".stn").filter({ has: page.locator(".fy") }).first()
   const kutu = (await satir.boundingBox())!, fy = (await satir.locator(".fy").boundingBox())!
   expect(kutu.x + kutu.width - (fy.x + fy.width)).toBeLessThan(24)
-  for (const t of await page.locator(".stn .tag.bk").allInnerTexts()) expect(t).toMatch(/^\d+ kart$|^\S+$/)
+  for (const t of await page.locator(".stn .tag.bk").allInnerTexts()) expect(t.trim()).toMatch(/^\d+$/)
+})
+
+test("listedeki kart rozetindeki sayı detaydaki banka kartı kampanyası sayısıyla aynı", async ({ page }) => {
+  await ac(page)
+  await listeyiAc(page)
+  await listeDurulsun(page)
+  const satir = page.locator(".stn").filter({ has: page.locator(".tag.bk") }).first()
+  const n = Number((await satir.locator(".tag.bk").innerText()).trim())
+  await satir.click()
+  await expect(page.locator(".dhead")).toBeVisible()
+  // "Banka kartıyla" başlığından sonraki satır grubu
+  await expect(page.locator(".lbl.bk + .cmps > .cmp")).toHaveCount(n)
 })
 
 test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {

@@ -1,10 +1,11 @@
 // Alt pencere (liste): başlık, aranan yer kartı, sıralama, istasyon satırları (ana sitedeki renderSheet / stationItem / yerKart)
 import { durum } from "@/motor/durum"
 import {
-  CEVRE, CEVRE_VAR, K, M, YOL_KOR, YMZ, campKinds, cevreSec, dahaFazla, fmtAdet, fmtKm, fmtNum, korAd, korSec, listeOgeleri, mFiltreVar, mTemizle,
+  CEVRE, CEVRE_VAR, K, M, YOL_KOR, YMZ, cevreSec, dahaFazla, fmtAdet, fmtKm, fmtNum, korAd, korSec, listeOgeleri, mFiltreVar, mTemizle,
   menzilAdim, menzilIndeks, menzilSec, odak, pretty, rotaAc, sapmaTxt, selectStation, siralamaSec, sureAd, tumSec, yerKartKapat, yolAltSec, yolIleriTxt, yolKalan, yolYenile,
 } from "./motor"
 import type { HIst } from "./motor"
+import { kampSayilari } from "./Detay"
 import { IC, U } from "./ui"
 
 const SD_AD: Record<string, string> = { bos: "Müsait", dolu: "Dolu", ariza: "Arızalı ya da bakımda", "": "Anlık durum bilinmiyor" }
@@ -20,20 +21,22 @@ function Istasyon({ s }: { s: HIst }) {
   const tb = typeBadge(s), head = pretty(s.brand) || s.name
   const sub = s.brand && s.named && s.name !== s.brand ? s.name : ""
   // Her istasyonda tek fiyat: "Kartımla en ucuz" sıralamasında kartlı fiyat, aksi hâlde istasyon fiyatı (indirim kesinse indirimli)
-  const useCard = M.sort === "kamp" && s.deal, kk = campKinds(s)
+  const useCard = M.sort === "kamp" && s.deal
   const v = useCard ? s.deal!.v : s.final
   const sd = durum(s) || "", ucz = M.ucuzId === s.id
   const dc = useCard ? s.deal!.c : null
   const fy = (x: number) => <><b>{fmtNum(x)}</b><small>TL/kWh</small></>
   const indirim = useCard || !!s.net
-  // Rozetler: kaç kampanya olduğu yazıyla (ör. "3 kart"); "Kartımla en ucuz"da fiyatı veren kartın / uygulamanın adı
+  // Rozetler: simge + sayı. Sayı, istasyon detayında o bölümde listelenen kampanya sayısıdır (kart: "Banka kartıyla", % : ağın indirimi,
+  // telefon: uygulama). "Kartımla en ucuz"da fiyatı veren kartın / uygulamanın adı yazar.
+  const n = kampSayilari(s)
   const etiketler = <>
-    {kk.ag.length > 0 && !s.net && <span className="tag ag" title="Şarj ağının kendi indirimi var (koşullu)">{IC.ag}indirim</span>}
+    {n.ag > 0 && <span className="tag ag" title={`Şarj ağının ${n.ag} indirimi (detayda "Şarj ağının indirimi")`} aria-label={`${n.ag} şarj ağı indirimi`}>{IC.ag}{n.ag}</span>}
     {dc ? (dc.tip === "uygulama" && !dc.kart
       ? <span className="tag uy" title={`${dc.kurum} uygulamasıyla`}>{IC.uygulama}{dc.kurum.split(" ")[0]}</span>
       : <span className="tag bk" title={dc.tip === "uygulama" ? `${dc.kurum} uygulaması + ${K.bankName(dc.kart!)} kartınla` : `${dc.kurum} kartınla`}>{IC.banka}{(dc.tip === "uygulama" ? K.bankName(dc.kart!) : dc.kurum).split(" ")[0]}</span>)
-      : kk.bk.length > 0 && <span className="tag bk" title={`Bu ağda geçerli ${kk.bk.length} banka kartı kampanyası`}>{IC.banka}{kk.bk.length} kart</span>}
-    {!useCard && kk.uy.length > 0 && <span className="tag uy" title={`Bugün bu ağda geçerli ${kk.uy.length} uygulama kampanyası`}>{IC.uygulama}{kk.uy.length} uygulama</span>}
+      : n.bk > 0 && <span className="tag bk" title={`${n.bk} banka kartı kampanyası (detayda "Banka kartıyla")`} aria-label={`${n.bk} banka kartı kampanyası`}>{IC.banka}{n.bk}</span>}
+    {!useCard && n.uy > 0 && <span className="tag uy" title={`${n.uy} uygulama kampanyası`} aria-label={`${n.uy} uygulama kampanyası`}>{IC.uygulama}{n.uy}</span>}
   </>
   return (
     <button type="button" className={`stn ${s.id === M.sel ? "sel" : ""}${ucz ? " ucuz" : ""}`} data-sid={s.id} onClick={() => selectStation(s.id)}>
