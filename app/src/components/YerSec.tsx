@@ -4,7 +4,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
-import { cizgiyeUzaklik, koridoraGore, photonAra, seyrelt } from "@/lib/yerAra"
+import { cizgiyeUzaklik, photonAra, seyrelt } from "@/lib/yerAra"
 
 // Yer seçici: il/ilçe listesi anında; adres, işyeri, havalimanı vb. /api/yer'den (olmazsa tarayıcıdan Photon).
 // koridor (ara durak): bilinen noktalardan geçen çizgi — sonuçlar bu yolun çevresinden gelir ve yola yakınlığa göre sıralanır
@@ -31,7 +31,7 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle,
     const bul = () => kor ? photonAra(soz, { koridor: kor }, sinyal)
       : fetch(`/api/yer?q=${encodeURIComponent(soz)}`, { signal: sinyal }).then(r => r.ok ? r.json() : null).catch(() => null)
         .then(j => j && j.ok && Array.isArray(j.l) ? j.l : sinyal.aborted ? null : photonAra(soz, {}, sinyal))
-    zaman.current = window.setTimeout(() => bul().then(l => { const g = gecerli(l); if (g && !ac.signal.aborted) setUzak((kor ? koridoraGore(g, kor, false) : g).slice(0, 6)) }).catch(() => {}), 300)
+    zaman.current = window.setTimeout(() => bul().then(l => { const g = gecerli(l); if (g && !ac.signal.aborted) setUzak(g.slice(0, 6)) }).catch(() => {}), 300)
     return () => { clearTimeout(zaman.current); ac.abort() }
   }, [q, korAnah]) // eslint-disable-line react-hooks/exhaustive-deps
   const ad = deger ? deger.ad : konumum ? "Konumum" : ""

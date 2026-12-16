@@ -288,7 +288,8 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
     await page.route(/photon\.komoot\.io/, r => {
       istek.push(r.request().url())
       const f = (ad: string, lat: number, lon: number, il: string) => ({ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] }, properties: { name: ad, osm_key: "aeroway", osm_value: "aerodrome", city: il, countrycode: "TR" } })
-      return r.fulfill({ json: { features: [f("Mardin Havalimanı", 37.223, 40.638, "Mardin"), f("Isparta Süleyman Demirel Havalimanı", 37.855, 30.368, "Isparta"), f("Sabiha Gökçen Havalimanı", 40.898, 29.309, "İstanbul")] } })
+      const metro = { type: "Feature", geometry: { type: "Point", coordinates: [30.62, 36.95] }, properties: { name: "Havalimanı Caddesi", osm_key: "highway", osm_value: "primary", type: "street", city: "Antalya", countrycode: "TR" } }
+      return r.fulfill({ json: { features: [metro, f("Mardin Havalimanı", 37.223, 40.638, "Mardin"), f("Isparta Süleyman Demirel Havalimanı", 37.855, 30.368, "Isparta"), f("Sabiha Gökçen Havalimanı", 40.898, 29.309, "İstanbul")] } })
     })
     await profilliAc(page)
     await yerSec(page, "Nereden?", "Antalya")
@@ -299,6 +300,8 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
     await expect(d.getByRole("option", { name: /^Isparta Süleyman Demirel Havalimanı/ })).toBeVisible()
     await expect(d.getByRole("option", { name: /^Sabiha Gökçen/ })).toBeVisible()
     await expect(d.getByRole("option", { name: /Mardin/ })).toHaveCount(0)
+    // Havalimanları yoldaki caddeden önce
+    await expect(d.getByRole("option").first()).toContainText("Havalimanı ·")
     // Arama yolun çevresiyle sınırlı (Antalya–İstanbul kutusu; Mardin dışarıda)
     const bb = new URL(istek[0]).searchParams.get("bbox")!.split(",").map(Number)
     expect(bb[2]).toBeLessThan(32)
@@ -311,23 +314,25 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
     await planla(page)
     const tuval = page.locator(".leaflet-noktalar-pane canvas")
     await expect(tuval).toHaveCount(1)
-    // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun
-    const nokta = await page.waitForFunction(() => {
-      const c = document.querySelector<HTMLCanvasElement>(".leaflet-noktalar-pane canvas"); if (!c) return null
-      const g = c.getContext("2d")!, r = c.getBoundingClientRect(), d = g.getImageData(0, 0, c.width, c.height).data, sx = r.width / c.width, sy = r.height / c.height
-      for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) {
-        const i = (y * c.width + x) * 4
-        if (d[i] === 22 && d[i + 1] === 163 && d[i + 2] === 74) {
-          const px = r.left + x * sx, py = r.top + y * sy
-          if (document.elementFromPoint(px, py) === c && py > 140 && py < innerHeight * .45) return { x: px, y: py }
-        }
-      }
-      return null
-    })
-    const p = await nokta.jsonValue() as { x: number; y: number }
-    await page.mouse.click(p.x, p.y)
+    // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun (harita sığdırma kaydırması bitmeden tıklama boşa gidebilir: yeniden dene)
     const pop = page.locator(".wk-nokta")
-    await expect(pop).toBeVisible()
+    await expect(async () => {
+      const p = await page.evaluate(() => {
+        const c = document.querySelector<HTMLCanvasElement>(".leaflet-noktalar-pane canvas"); if (!c) return null
+        const g = c.getContext("2d")!, r = c.getBoundingClientRect(), d = g.getImageData(0, 0, c.width, c.height).data, sx = r.width / c.width, sy = r.height / c.height
+        for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) {
+          const i = (y * c.width + x) * 4
+          if (d[i] === 22 && d[i + 1] === 163 && d[i + 2] === 74) {
+            const px = r.left + x * sx, py = r.top + y * sy
+            if (document.elementFromPoint(px, py) === c && py > 140 && py < innerHeight * .45) return { x: px, y: py }
+          }
+        }
+        return null
+      })
+      expect(p).not.toBeNull()
+      await page.mouse.click(p!.x, p!.y)
+      await expect(pop).toBeVisible({ timeout: 1500 })
+    }).toPass({ timeout: 20000 })
     const ad = (await pop.locator("div").first().innerText()).split(" · ").slice(1).join(" · ")
     await pop.getByRole("button", { name: "Durak olarak ekle" }).click()
     await expect(pop).toHaveCount(0)
