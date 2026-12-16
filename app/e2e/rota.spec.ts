@@ -264,8 +264,11 @@ test.describe("Ana siteyle geçiş", () => {
 
   test("ana sitedeki Rota sekmesi React sayfasını açar", async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
-    await page.goto("/#g=profil")   // harita ve kampanyalar React sayfalarında; Rota sekmesi ana sitede Profilim.den denenir
-    await page.locator('nav.nav [data-tab="rota"]').click()
+    await page.goto("/#g=geri")   // ana sitede yalnızca geri bildirim kaldı; Rota sekmesi oradan denenir
+    await expect(async () => {
+      await page.locator('nav.nav [data-tab="rota"]').click({ timeout: 2000 })
+      await expect(page).toHaveURL(/\/rota\/$/, { timeout: 2000 })
+    }).toPass({ timeout: 20_000 })
     await expect(page).toHaveURL(/\/rota\/$/)
     await expect(page.getByRole("button", { name: "Planla" })).toBeVisible()
   })

@@ -1,5 +1,5 @@
 // Harita sayfası: ana sitedeki v-harita'nın React karşılığı. Durum motor.ts'deki M'de; React useSyncExternalStore ile çizer.
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
 import { durumDinle } from "@/motor/durum"
@@ -8,7 +8,7 @@ import { INAPP, an } from "@/lib/olay"
 import {
   BRAND, CEVRE, CEVRE_VAR, E, HASH, IOS, K, M, PAGE, YOL_KOR, YER, abone, akimSec, aramaHesap, aramaKapat, aramaTemizle, aramaUygula, aramaYaz, aramaKaldir,
   brandStyle, degisti, dist, filtreAc, fmtAdet, fmtKm, haritaKur, indSec, kampAd, kampBul, kampNot, kampSecili, kampUygula, kapali, kapatHepsi, konumDugme, korAd, korSec,
-  loadAll, mFiltreSay, mTemizle, markaSec, cevreSec, odak, pretty, readHash, refresh, selectStation, setMsg, sheetDurum, surumAl, tr, tumSec, tutamakTik, uygKampVar,
+  loadAll, motorYukle, mFiltreSay, mTemizle, markaSec, cevreSec, odak, pretty, readHash, refresh, selectStation, setMsg, sheetDurum, surumAl, tr, tumSec, tutamakTik, uygKampVar,
   yerSec, yerYukle, yolKaldir, yolYenile, yuAc, detayKapat, lsGet, lsSet, qWords,
 } from "./motor"
 import type { Durum, Yer } from "./motor"
@@ -16,6 +16,7 @@ import { SEMBOLLER } from "./semboller"
 import { IC, TIP, TipDugme, TipKutu, U, closeTip } from "./ui"
 import { Liste, ListeBaslik, Menzil } from "./Liste"
 import { Detay } from "./Detay"
+import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 
 const IND: [("kag" | "kbk" | "kuy"), string, string][] = [["kag", "İstasyon indirimi", "s-yuzde"], ["kbk", "Kart indirimi", "s-kart"], ["kuy", "Uygulama indirimi", "s-uyg"]]
 const MB_ILK = 8   // marka listesinde varsayılan satır sayısı ("Tümünü göster" ile hepsi)
@@ -396,6 +397,9 @@ export function Harita() {
   useSyncExternalStore(abone, surumAl)
   useSyncExternalStore(durumDinle, durumSurum)
   const harita = useRef<HTMLDivElement>(null)
+  // İlk ziyarette hızlı kurulum (kartlar → uygulamalar → araç); kapanınca bir daha açılmaz
+  const [ob, setOb] = useState(false)
+  useEffect(() => { motorYukle().then(() => { if (kurulumGerekli(K)) setOb(true) }) }, [])
   useEffect(() => {
     if (harita.current) { E.map = harita.current; haritaKur(harita.current) }
     // Bağlantıdaki kampanya / istasyon (geri / ileri, elle yazılan adres)
@@ -451,6 +455,7 @@ export function Harita() {
           <Ileti />
           <AkimDugmeleri />
           <YukleOneri />
+          <Kurulum acik={ob} K={K} kapandi={() => setOb(false)} degisti={() => { if (M.yuklendi) { M.shown = PAGE; refresh() } else degisti() }} />
           <AltPencere />
         </section>
       </main>

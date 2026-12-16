@@ -14,8 +14,8 @@ export function AgSecimi({ ay, set, ozet }: { ay: Ayar; set: (p: Partial<Ayar>) 
           checked={ay.ag && !ozet.bos} disabled={ozet.bos} onChange={e => set({ ag: e.target.checked })} />
       </div>
       <p id={ip} className="pb-1 text-xs leading-snug text-muted-foreground">
-        {ozet.bos ? <>Profilinde şarj ağı ya da uygulama seçili değil. <a className="font-semibold text-gold underline" href="/#g=profil">Profilini güncelle</a></>
-          : <>Profilinde: {ozet.adlar.join(", ")}{ozet.ek ? ` · uygulamalarınla ${ozet.ek} ağ daha` : ""}. <a className="font-semibold text-gold underline" href="/#g=profil">Profilini güncelle</a></>}
+        {ozet.bos ? <>Profilinde şarj ağı ya da uygulama seçili değil. <a className="font-semibold text-gold underline" href="/profil/">Profilini güncelle</a></>
+          : <>Profilinde: {ozet.adlar.join(", ")}{ozet.ek ? ` · uygulamalarınla ${ozet.ek} ağ daha` : ""}. <a className="font-semibold text-gold underline" href="/profil/">Profilini güncelle</a></>}
       </p>
     </div>
   )

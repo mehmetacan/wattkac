@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
-import { ALL, fold, gunOk, gunTxt, kampIdleri, todayIst } from "@/motor/kampanya"
+import { ALL, fold, gunOk, gunTxt, kampIdleri, kampUyar, todayIst } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { SEMBOLLER } from "@/harita/semboller"
@@ -139,26 +139,10 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
     </Sayfa>
   )
 
-  const C = K.C, P = K.P
+  const C = K.C
   const useMine = S.bana ?? !K.profileEmpty()
   const agler = K.agler()
-  // Profile uyan kampanya (site/index.html → mine / uygMine)
-  const uygMine = (c: Kamp) => {
-    if (c.kart && P.banka.length && !P.banka.includes(c.kart)) return false
-    return P.uyg.includes(c.kid || "") || c.st.includes(ALL) || c.st.some(s => agler.includes(s)) || (!P.uyg.length && !P.ag.length)
-  }
-  const mine = (c: Kamp) => {
-    if (c.arac && c.arac.length && P.arac && !c.arac.includes(P.arac)) return false
-    if (c.iller && c.iller.length && P.il && !c.iller.includes(P.il)) return false
-    if (K.profileEmpty()) return true
-    if (c.tip === "banka") {
-      if (P.banka.length && !P.banka.includes(c.kid || "")) return false
-      if (agler.length && !(c.st.includes(ALL) || c.st.some(s => agler.includes(s)))) return false
-      return true
-    }
-    if (c.tip === "uygulama") return uygMine(c)
-    return agler.length ? agler.includes(c.kurum) : true
-  }
+  const mine = (c: Kamp) => kampUyar(K, c)
   const qw = fold(S.q).split(/\s+/).filter(Boolean)
   const match = (c: Kamp) => {
     if (S.banka.size && !S.banka.has(kartKid(c))) return false
@@ -197,7 +181,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
           onClick={e => { e.currentTarget.focus({ preventScroll: true }); setFiltre(true) }}><U id="c-filtre" /><i id="fcount" hidden={!n}>{n || ""}</i></button>
       </div>
       <div className="quick" id="quick">
-        {K.profileEmpty() ? <a className="chip setup" id="q-setup" href="/#g=profil">+ Kartlarını seç</a>
+        {K.profileEmpty() ? <a className="chip setup" id="q-setup" href="/profil/">+ Kartlarını seç</a>
           : <button type="button" className="chip" id="q-mine" aria-pressed={useMine} onClick={() => degis(() => ({ bana: !useMine }))}>Bana uyanlar</button>}
         {cip("tip", "banka", <>{IC.banka}Banka kartı</>)}
         {cip("tip", "ag", <>{IC.ag}Şarj ağı</>, "ag")}

@@ -30,8 +30,9 @@ var WK_KAMP = function (p) {
 };
 (function () {
   var p = new URLSearchParams(location.hash.slice(1)), g = p.get("g");
-  if ((!g || g === "harita") && !p.get("gb") && !WK_OB()) location.replace(WK_HARITA());
+  if ((!g || g === "harita") && !p.get("gb")) location.replace(WK_HARITA());
   else if (g === "kamp") location.replace(WK_KAMP(p));
+  else if (g === "profil") location.replace("/profil/" + location.search);
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2612,7 +2613,9 @@ function show(v) {
   // Rota planlama React sayfasına taşındı (/rota/, app/ klasörü; 16 Aralık 2026). Açılışta #g=rota geldiyse geçmişe kayıt bırakmadan geçilir.
   if (v === "rota") { const git = () => S.view === v ? location.replace("/rota/") : location.assign("/rota/"); git(); return; }
   // Harita da React sayfasında (/harita/). İlk ziyarette hızlı kurulum açıkken burada kalınır; kurulum kapanınca geçilir (closeSheets).
-  if (v === "harita" && !(WK_OB() && !OB.bitti)) { S.view === v || !S.view ? location.replace(WK_HARITA()) : location.assign(WK_HARITA()); return; }
+  // Profilim de React sayfasında (/profil/; hızlı kurulum artık /harita/'da açılır)
+  if (v === "profil") { S.view === v || !S.view ? location.replace("/profil/") : location.assign("/profil/"); return; }
+  if (v === "harita") { S.view === v || !S.view ? location.replace(WK_HARITA()) : location.assign(WK_HARITA()); return; }
   if (v === "kamp") {
     const p = new URLSearchParams(); ["banka", "ag", "tip"].forEach(k => S[k].size && p.set(k, [...S[k]].join(",")));
     S.q && p.set("q", S.q); S.sort !== "son" && p.set("sirala", S.sort); S.bana !== null && p.set("bana", S.bana ? "1" : "0");

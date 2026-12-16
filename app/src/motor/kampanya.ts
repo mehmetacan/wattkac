@@ -340,7 +340,25 @@ export function motorKur(kamp: any, tar: any, uygv: any, profilHam: any) {
 
   return { C, NETS, BANKS, UYGS, NETC, P, profileEmpty, agler, brandOf, tarOf, priceFor, stationPrice, stationOffers, netDiscount, bestDeal, enrich, rotaFiyat,
     agEsit, uygulamalarOf, uygIdleri, benimUyg, dolasimAglar, agOzet, kullandigim, conditional,
-    generalOffers, cardPrice, appPrice, uygBul, desenOk, UYGV, D, bankName: (id: string) => (BANKS.find(b => b.id === id) || { name: id }).name }
+    generalOffers, cardPrice, appPrice, uygBul, desenOk, UYGV, D, TAR, agTum, appNet, uygSecenek, agSecenek, aracNorm, normProfile, bankName: (id: string) => (BANKS.find(b => b.id === id) || { name: id }).name }
+}
+
+// Kampanya profile uyuyor mu (site/index.html → mine / uygMine): Kampanyalar'daki "Bana uyanlar" ve Profilim'deki sayı
+export function kampUyar(K: Motor, c: Kamp) {
+  const P = K.P, agler = K.agler()
+  if (c.arac && c.arac.length && P.arac && !c.arac.includes(P.arac)) return false
+  if (c.iller && c.iller.length && P.il && !c.iller.includes(P.il)) return false
+  if (K.profileEmpty()) return true
+  if (c.tip === "banka") {
+    if (P.banka.length && !P.banka.includes(c.kid || "")) return false
+    if (agler.length && !(c.st.includes(ALL) || c.st.some(s => agler.includes(s)))) return false
+    return true
+  }
+  if (c.tip === "uygulama") {
+    if (c.kart && P.banka.length && !P.banka.includes(c.kart)) return false
+    return P.uyg.includes(c.kid || "") || c.st.includes(ALL) || c.st.some(s => agler.includes(s)) || (!P.uyg.length && !P.ag.length)
+  }
+  return agler.length ? agler.includes(c.kurum) : true
 }
 
 export function profilOku(): any {

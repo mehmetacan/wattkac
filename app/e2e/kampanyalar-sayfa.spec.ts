@@ -25,7 +25,7 @@ test.describe("Kampanyalar sayfası", () => {
     expect(await kartlar(page).count()).toBe(await sayi(page))
     await expect(page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" })).toHaveAttribute("aria-current", "page")
     await expect(page.locator("#upd")).toHaveText(/kontrol/)
-    await expect(page.getByRole("link", { name: "+ Kartlarını seç" })).toHaveAttribute("href", "/#g=profil")
+    await expect(page.getByRole("link", { name: "+ Kartlarını seç" })).toHaveAttribute("href", "/profil/")
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wk.gorulen") || "[]").length)).toBe(await sayi(page))
     expect(hatalar).toEqual([])
   })
@@ -129,16 +129,14 @@ test.describe("Ana siteden kampanyalara", () => {
   })
   test("Profilim'deki Göster düğmesi profile uyan kampanyaları açar", async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1"); localStorage.setItem("wattkac.profil.v1", JSON.stringify({ v: 1, banka: ["garanti"] })) } catch { /* yok */ } })
-    await page.goto("/#g=profil")
-    await expect(async () => {
-      await page.locator("#p-go").click({ timeout: 2000 })
-      await expect(page).toHaveURL(/\/kampanya\/#bana=1$/, { timeout: 2000 })
-    }).toPass({ timeout: 20_000 })
+    await page.goto("/profil/")
+    await page.getByRole("link", { name: "Göster" }).click()
+    await expect(page).toHaveURL(/\/kampanya\/#bana=1$/)
     await expect(page.getByRole("button", { name: "Bana uyanlar" })).toHaveAttribute("aria-pressed", "true")
   })
   test("ana sitenin alt çubuğundaki Kampanyalar React sayfasını açar", async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
-    await page.goto("/#g=profil")
+    await page.goto("/#g=geri")
     await expect(async () => {
       await page.locator('nav.nav [data-tab="kamp"]').click({ timeout: 2000 })
       await expect(page).toHaveURL(/\/kampanya\/$/, { timeout: 2000 })

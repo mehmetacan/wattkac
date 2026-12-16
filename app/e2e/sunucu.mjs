@@ -35,7 +35,7 @@ createServer(async (req, res) => {
   if (p === "/api/yer") return json(res, 200, { ok: false, hata: "yer hizmeti" })
   if (p.startsWith("/api/")) return json(res, 404, { ok: false })
   if (p === "/kampanyalar.json") return void (await dosya(res, join(KOK, "data/kampanyalar.json")))
-  const sayfa = ["/rota", "/harita", "/kampanya"].find(x => p === x || p.startsWith(x + "/"))
+  const sayfa = ["/rota", "/harita", "/kampanya", "/profil"].find(x => p === x || p.startsWith(x + "/"))
   if (sayfa && p === sayfa) { res.writeHead(301, { location: sayfa + "/" }); return res.end() }
   if (sayfa || p.startsWith("/app-assets/")) {
     const f = guvenli(DIST, p.slice(1))

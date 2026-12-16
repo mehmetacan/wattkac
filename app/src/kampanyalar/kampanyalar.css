@@ -85,3 +85,5 @@ h1{font-weight:800;letter-spacing:-.03em}
 .foot .src svg{width:17px;height:17px}
 .src.mapgo{border:1px solid var(--pri-line);background:var(--card);color:var(--pri-strong);font:700 13px var(--font)}
 }
+/* Telefonda alt bölüm çubuğu sayfanın sonunu örtmesin (ana sitede body padding-bottom: var(--nav)) */
+@media (max-width: 899.98px) { .kamp-sayfa, .profil-sayfa { padding-bottom: calc(56px + var(--alt-bosluk, 0px) + 8px); } }

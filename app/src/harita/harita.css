@@ -591,3 +591,5 @@ dialog.yol { margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-wi
 dialog.yol::backdrop { background: transparent; }
 dialog.yol .yol-k { animation: none; display: flex; flex-direction: column; gap: 6px; }
 .wk-yol .yol-k > .btn, .yum .yol-k > .btn { width: 100%; }
+/* Hızlı kurulum (profil/Kurulum.tsx): uygulama çiplerindeki simge yazıyla aynı satırda */
+dialog.ob .chip svg{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px}
