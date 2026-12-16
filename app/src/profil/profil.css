@@ -82,3 +82,5 @@
 #ob.kb .fs-f,#ob.kb #ob-s{display:none}#ob .ob-q{position:sticky;top:0;z-index:1;box-shadow:0 -12px 0 var(--card)}
 .rp-tk{margin-top:12px}.rp-tkh{display:flex;align-items:center;gap:2px;margin-bottom:6px}.rp-h2{margin:0}.rp-h2 h2{margin:0}.rp-agk .rp-tkh{margin-bottom:0}.rp-agk .rp-tkh .rp-chk{flex:1}#p-bil-p,#p-app-p,#nocamp{display:flex;align-items:center;gap:2px;margin:0}.privacy{align-items:center}.fb .rp-tkh{margin-bottom:0}.rp-tk label{font:600 14px var(--font)}
 }
+/* Satır düğmesinin dokunma alanı bütün satırdır (.pt::after inset:0); 44px en küçük yükseklik kuralı (index.css) satırı uzatmasın */
+.pr .pt { min-block-size: 0; }
