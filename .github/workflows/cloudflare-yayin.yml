@@ -13,6 +13,7 @@ on:
       - "tools/seo_sayfalar.py"
       - "data/secili_istasyonlar.json"
       - "worker/**"
+      - "app/**"
       - ".github/workflows/cloudflare-yayin.yml"
   workflow_run:
     workflows: ["İstasyon verisini güncelle", "İstasyon çevresini güncelle"]
@@ -42,6 +43,16 @@ jobs:
         if: env.CF_HAZIR == 'true'
         with:
           ref: main
+      - uses: actions/setup-node@v4
+        if: env.CF_HAZIR == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: React sayfalarını derle (app/ → site/rota/)
+        if: env.CF_HAZIR == 'true'
+        working-directory: app
+        run: npm ci && npm run build && rm -rf ../site/rota && cp -r dist ../site/rota
       - name: Kampanya verisini siteye kopyala
         if: env.CF_HAZIR == 'true'
         run: cp data/kampanyalar.json site/kampanyalar.json

@@ -79,6 +79,11 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 ## Hesap etiketi (1 Aralık 2026)
 - Gönderide bir hesabı fotoğrafa etiketlemek için kuyruk öğesine `"etiketler": [{"kullanici": "astorsarj", "x": 0.64, "y": 0.3}]` yazılır (x/y görselde 0–1 konum; karuselde ilk görsele konur). `scripts/publish.py` bunu Instagram `user_tags` olarak gönderir; reddedilirse etiketsiz paylaşır. Hikâyede API etiket desteklemez; açıklamada @hesap yazılır.
 
+## Web uygulaması: React'e geçiş (16 Aralık 2026, kullanıcı kararı)
+- Site React + shadcn/ui'ye sayfa sayfa taşınır (`app/`); taşınan sayfa canlıya hemen alınır (ilk: Rota planla, `/rota/`). Taşınmayan bölümler `site/index.html`'de kalır.
+- Arayüz/CSS/istemci JS yazmadan önce modern-web-guidance kılavuzu okunur ve uygulanır; ayrıntılar ve bilinçli sapmalar `app/KURALLAR.md`'de (pencereler yerli `<dialog>`; sayfa yakınlaştırması harita dışında kapalı kalır).
+- Test yalnızca E2E (Playwright): masaüstü Chrome/Firefox/Safari, Android, iPhone, iPad ve PWA. `app/` ya da `site/` değişikliği push edilmeden önce `cd app && npm run build && npx playwright test` geçer.
+
 ## Bildirimler
 - Site, profiline uyan yeni kampanyada aboneye web push bildirimi gönderir (`worker/index.js` → "Bildirimler"): kampanya başına bir kez, kişi başına günde en fazla bir, yalnızca doğrulanmış ve abonelikten sonra eklenmiş kampanyalar.
 - Bildirim gönderimi tümüyle otomatiktir; tarama oturumu bildirim göndermez, yalnızca veriyi doğru doldurur (`eklendi`, `arac`, `iller`, `kontrol`).

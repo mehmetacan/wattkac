@@ -1,0 +1,60 @@
+import { useEffect, useMemo } from "react"
+import L from "leaflet"
+import "leaflet/dist/leaflet.css"
+import { CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet"
+import { Button } from "@/components/ui/button"
+import type { Alt, Plan, Yol } from "@/motor/plan"
+import { kisaAd, markaRenk } from "@/motor/veri"
+import { km, pretty, saat, sayi } from "@/lib/bicim"
+
+const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!))
+const durakIkon = (n: number, on: boolean) => L.divIcon({ className: "", html: `<div class="wk-durak${on ? " on" : ""}">${n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] })
+const uIkon = (son: boolean) => L.divIcon({ className: "", html: `<div class="wk-uc${son ? " son" : ""}"></div>`, iconSize: [20, 20], iconAnchor: [10, 10] })
+function altIkon(o: Alt) {
+  const [bg, fg] = markaRenk(o.x.s.brand)
+  return L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wk-mkw"><div class="wk-pin" style="--bg-b:${bg};--fg-b:${fg}"><span class="lb">${esc(kisaAd(o.x.s.brand))}</span><i class="pc${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</i></div></div>` })
+}
+
+// Haritayı plana / açık durağın alternatiflerine sığdırır; üst çubuk ve alttaki panel boşluk sayılır
+function Sigdir({ sinir, pad }: { sinir: L.LatLngBounds; pad: { tl: [number, number]; br: [number, number] } }) {
+  const map = useMap()
+  useEffect(() => { const t = setTimeout(() => { map.invalidateSize(); map.fitBounds(sinir, { paddingTopLeft: pad.tl, paddingBottomRight: pad.br }) }, 60); return () => clearTimeout(t) }, [map, sinir, pad.tl[0], pad.tl[1], pad.br[0], pad.br[1]])
+  return null
+}
+
+export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad }: {
+  yol: Yol; plan: Plan | null; acik: number; alts: Alt[]; durakAc: (i: number) => void; altSec: (id: string, i: number) => void; t0: number
+  pad: { tl: [number, number]; br: [number, number] }
+}) {
+  const sinir = useMemo(() => {
+    if (plan && acik >= 0 && plan.dur[acik]) {
+      const on = acik ? plan.dur[acik - 1].x.s : null, z = plan.dur[acik].x.s
+      return L.latLngBounds([on ? [on.lat, on.lon] : yol.p[0], [z.lat, z.lon], ...alts.map(o => [o.x.s.lat, o.x.s.lon] as [number, number])])
+    }
+    return L.latLngBounds(yol.p)
+  }, [yol, plan, acik, alts])
+  return (
+    <MapContainer className="absolute inset-0 z-0 bg-[#E3E6E9]" bounds={L.latLngBounds(yol.p)} zoomControl={false} zoomSnap={0.25} attributionControl>
+      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' />
+      <Polyline positions={yol.p} pathOptions={{ color: "#fff", weight: 8, opacity: .9 }} />
+      <Polyline positions={yol.p} pathOptions={{ color: "#2563EB", weight: 5, opacity: .85 }} />
+      <Marker position={yol.p[0]} icon={uIkon(false)} keyboard={false} />
+      <Marker position={yol.p[yol.p.length - 1]} icon={uIkon(true)} keyboard={false} />
+      {yol.nok.slice(1, -1).map((y, i) => <CircleMarker key={i} center={[y.lat, y.lon]} radius={6} pathOptions={{ color: "#fff", weight: 3, fillColor: "#77716A", fillOpacity: 1 }} />)}
+      {acik >= 0 && alts.map(o => (
+        <Marker key={o.x.s.id} position={[o.x.s.lat, o.x.s.lon]} icon={altIkon(o)} title={`${pretty(o.x.s.brand)} · varışta ≈ %${Math.round(o.v)}`}>
+          <Popup autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br}>
+            <div className="w-56 space-y-1 font-sans">
+              <div className="text-[13.5px] font-bold leading-tight">{pretty(o.x.s.brand)} · {o.x.s.name}</div>
+              <div className="text-xs text-muted-foreground">{o.x.kwYok ? "gücü bilinmiyor" : `DC ${Math.round(o.x.kw)} kW`} · {o.x.f ? `${sayi(o.x.f.v)} TL/kWh` : "fiyat ?"}</div>
+              <div className="text-xs text-muted-foreground">Varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b> şarjla · {Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${km(o.fark)} sonra` : `${km(-o.fark)} önce`}</div>
+              <Button size="sm" className="mt-1.5 w-full rounded-full font-bold" onClick={() => altSec(o.x.s.id, acik)}>{acik + 1}. durak yerine bunu seç</Button>
+            </div>
+          </Popup>
+        </Marker>
+      ))}
+      {plan?.dur.map((z, i) => <Marker key={z.x.s.id} position={[z.x.s.lat, z.x.s.lon]} icon={durakIkon(i + 1, acik === i)} zIndexOffset={1000} eventHandlers={{ click: () => durakAc(i) }} title={`${i + 1}. ${pretty(z.x.s.brand)}`} />)}
+      <Sigdir sinir={sinir} pad={pad} />
+    </MapContainer>
+  )
+}
