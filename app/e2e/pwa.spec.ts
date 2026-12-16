@@ -41,3 +41,17 @@ test("çevrimdışıyken planlamada anlaşılır hata", async ({ page, context }
   await expect(page.getByRole("alert").filter({ hasText: "Rota alınamadı" })).toBeVisible()
   await context.setOffline(false)
 })
+
+test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+  await page.goto("/harita/")
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  await context.setOffline(false)
+})

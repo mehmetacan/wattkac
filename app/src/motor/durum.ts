@@ -7,10 +7,14 @@
 export type DurumDeger = "bos" | "dolu" | "ariza" | null
 export type DIst = { id: string; brand: string; pasif: boolean; cih: (string | number)[] | null; eid: string | null }
 
-type Ag = { birim: string; yol?: "tarayici" | "sunucu"; slug?: string; marka?: string; enCok?: number }
-const DURUM_AG: Record<string, Ag> = {
-  bigstation: { birim: "cihazın" }, acropol: { birim: "soketin" }, solinved: { birim: "soketin" }, ovolt: { birim: "istasyonun" },
-  astor: { birim: "soketin", enCok: 40 },
+type Ag = { birim: string; yol?: "tarayici" | "sunucu"; slug?: string; marka?: string; enCok?: number; kaynak?: string; dolu?: string }
+export const DURUM_AG: Record<string, Ag> = {
+  bigstation: { birim: "cihazın", kaynak: "Anlık durum BIG Station sisteminden, üçüncü taraf bir hizmet aracılığıyla" },
+  acropol: { birim: "soketin", kaynak: "Anlık durum Acropol Şarj'ın kendi haritasından" },
+  solinved: { birim: "soketin", kaynak: "Anlık durum ağın kendi haritasından" },
+  // Ovolt istasyon başına müsait/toplam soket sayısı verir; müsait olmayan soket şarjda ya da hizmet dışı olabilir
+  ovolt: { birim: "istasyonun", kaynak: "Anlık durum Ovolt'un kendi haritasından (ovolt.com.tr)", dolu: "müsait değil" },
+  astor: { birim: "soketin", kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden", enCok: 40 },
   otopriz: { birim: "ünitenin", yol: "tarayici", slug: "otopriz" }, neva: { birim: "ünitenin", yol: "tarayici", slug: "nevasarj" },
   epsis: { birim: "ünitenin", yol: "tarayici", slug: "epsis" }, lumicle: { birim: "ünitenin", yol: "tarayici", slug: "lumicle" },
   ecojet: { birim: "ünitenin", yol: "tarayici", slug: "ecojet" }, eka: { birim: "ünitenin", yol: "tarayici", slug: "ekaenerji", marka: "EKA Enerji" },
@@ -21,7 +25,7 @@ export const durumAg = (s: DIst) => {
   return s.eid ? "epdk" : null
 }
 
-type Ham = "bos" | "sarj" | "bilinmiyor" | { bos?: number; dolu?: number; ariza?: number }
+export type Ham = "bos" | "sarj" | "bilinmiyor" | { bos?: number; dolu?: number; ariza?: number }
 export function durumOzet(vals: Ham[]): DurumDeger {
   let b = 0, d = 0, a = 0
   for (const x of vals) {
@@ -106,3 +110,28 @@ export function durumIste(items: DIst[]) {
 }
 
 export const DURUM_YAZI: Record<string, string> = { dolu: "Şu an tüm soketler dolu", ariza: "Şu an arızalı ya da bakımda görünüyor", bos: "Şu an müsait soket var" }
+
+/* İstasyon detayı: BİR istek (yoklama yok). Sonuç {cihazlar} ya da null (alınamadı); listedeki durum da güncellenir.
+   Tarayıcı yolunda 6 sn zaman aşımı; iptal edilirse (detay kapandı) null. */
+export type Detay = { cihazlar: Record<string, Ham> } | null
+export async function durumDetay(s: DIst, signal: AbortSignal): Promise<Detay> {
+  const ag = durumAg(s); if (!ag) return null
+  const a = DURUM_AG[ag]
+  let d: Detay = null
+  try {
+    if (a.yol === "tarayici") {
+      // AbortSignal.any eski Safari'de yok: zaman aşımı ve iptal tek denetleyicide
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 6000)
+      signal.addEventListener("abort", () => ac.abort(), { once: true })
+      const h = await ocpiHarita(a.slug!, ac.signal).finally(() => clearTimeout(t)), l: Ham[] = []
+      for (const id of s.cih || []) for (const v of h.get(String(id)) || []) l.push(v)
+      d = { cihazlar: Object.fromEntries(l.map((v, i) => [String(i), v])) }
+    } else {
+      const r = await fetch(`/api/durum/${ag}?c=` + (ag === "epdk" ? [s.eid!] : (s.cih || []).map(String)).slice(0, a.enCok || 20).map(encodeURIComponent).join(","), { signal })
+      const j = r.ok ? await r.json() : null
+      d = j && j.ok && j.cihazlar ? { cihazlar: j.cihazlar } : null
+    }
+  } catch { d = null }
+  if (d && !signal.aborted) yaz(s.id, durumOzet(Object.values(d.cihazlar)))
+  return d
+}

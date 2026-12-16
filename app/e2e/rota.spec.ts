@@ -259,12 +259,12 @@ test.describe("Ana siteyle geçiş", () => {
   test("bölüm çubuğundan haritaya gidilir", async ({ page }) => {
     await profilliAc(page)
     await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
-    await expect(page).toHaveURL(/\/#g=harita$/)
+    await expect(page).toHaveURL(/\/harita\/$/)
   })
 
   test("ana sitedeki Rota sekmesi React sayfasını açar", async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
-    await page.goto("/")
+    await page.goto("/#g=kamp")   // ana sayfa artık haritaya (/harita/) gider; Rota sekmesi Kampanyalar'dan denenir
     await page.locator('nav.nav [data-tab="rota"]').click()
     await expect(page).toHaveURL(/\/rota\/$/)
     await expect(page.getByRole("button", { name: "Planla" })).toBeVisible()
