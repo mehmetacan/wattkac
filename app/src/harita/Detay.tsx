@@ -58,14 +58,35 @@ const Resmi = ({ c }: { c: Kamp }) => <p><a href={safeUrl(c.link)} target="_blan
 const grupla = (l: Kamp[]) => { const m = new Map<string, Kamp[]>(); for (const c of l) { const k = c.kid || ""; (m.get(k) || m.set(k, []).get(k)!).push(c) } return m }
 const oran = (l: Kamp[]) => Math.max(0, ...l.map(c => campRate(c) || 0))
 
-function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boolean }) {
+// Detaydaki kampanya satırları; listedeki rozet sayıları da buradan sayılır (iki yer hep aynı sayıyı gösterir)
+function gruplar(s: HIst, list: Kamp[]) {
   const P = K.P
   // Ağın kendi kampanyaları birbiriyle birleşmez: her biri liste fiyatına tek başına uygulanır
   const agl = list.filter(c => c.tip === "ag" && !(s.net && s.net.c === c)).filter(c => akimOk(c, s))
   const banks = [...grupla(list.filter(c => c.tip === "banka"))].sort((a, b) => +P.banka.includes(b[0]) - +P.banka.includes(a[0]) || oran(b[1]) - oran(a[1]))
   const appMy = (l: Kamp[]) => l.some(c => P.uyg.includes(c.kid || "") || (!!c.kart && P.banka.includes(c.kart)))
   const appList = [...grupla(list.filter(c => c.tip === "uygulama")).values()].sort((a, b) => +appMy(b) - +appMy(a) || oran(b) - oran(a))
-  const appKartli = appList.filter(l => l.some(c => c.kart)), appKartsiz = appList.filter(l => !l.some(c => c.kart))
+  return { agl, banks, appList, appKartli: appList.filter(l => l.some(c => c.kart)), appKartsiz: appList.filter(l => !l.some(c => c.kart)) }
+}
+// Detayın gösterdiği istasyon ve kampanyalar: seçili uygulamaya göre (başka uygulamada ağın indirimi uygulanmaz)
+function detayHazirla(s0: HIst) {
+  const general = K.generalOffers()
+  const uygs = K.uygulamalarOf(s0 as any) as UygX[], secim = uygs.length ? uygSecimi(uygs) : null, kendi = !secim || secim.tip === "kendi"
+  const s: HIst = kendi ? { ...s0 } : { ...s0, net: null }
+  if (secim && secim.akim && s0.hasAc && s0.hasDc) { s.hasAc = secim.akim === "ac"; s.hasDc = secim.akim === "dc"; s.mode = secim.akim as "ac" | "dc"; s.price = K.stationPrice(s0 as any, secim.akim as "ac" | "dc") as HIst["price"] }
+  const hereAll = [...s.camp.filter(c => !(s.viaShell || []).includes(c)), ...general.filter(c => !s.camp.includes(c)), ...(s.gunDisi || []).filter(c => c.tip === "uygulama")].filter(c => !c.kontrol)
+  const here = uygs.length < 2 ? hereAll : kendi ? hereAll.filter(c => c.tip !== "uygulama" || c.kid === secim!.app.id) : uygKampanyalari(s0, secim!)
+  return { uygs, secim, kendi, s, here }
+}
+// Listedeki rozetler: detayda "Şarj ağının indirimi", "Banka kartıyla" altındaki satır sayıları
+export function kampSayilari(s0: HIst) {
+  const { s, here } = detayHazirla(s0), g = gruplar(s, here)
+  return { ag: g.agl.length, uy: g.appKartsiz.length, bk: g.appKartli.length + g.banks.length }
+}
+
+function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boolean }) {
+  const P = K.P
+  const { agl, banks, appList, appKartli, appKartsiz } = gruplar(s, list)
   if (!agl.length && !appList.length && !banks.length) return null
 
   const AgSatir = ({ c }: { c: Kamp }) => {
@@ -202,14 +223,9 @@ const Simsek = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 
 export function Detay({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   const ag = durumAg(s0), dd = useDurum(s0)
   const t = s0.tags || {}
-  const general = K.generalOffers()
   // Hangi uygulamayla? Başka uygulamada ağın indirimi uygulanmaz; yalnızca DC'de geçerli uygulamada fiyat DC fiyatıdır
-  const uygs = K.uygulamalarOf(s0 as any) as UygX[], secim = uygs.length ? uygSecimi(uygs) : null, kendi = !secim || secim.tip === "kendi"
-  const s: HIst = kendi ? s0 : { ...s0, net: null }
-  if (secim && secim.akim && s0.hasAc && s0.hasDc) { s.hasAc = secim.akim === "ac"; s.hasDc = secim.akim === "dc"; s.mode = secim.akim as "ac" | "dc"; s.price = K.stationPrice(s0 as any, secim.akim as "ac" | "dc") as HIst["price"] }
+  const { uygs, secim, kendi, s, here } = detayHazirla(s0)
   const pr = s.price && K.tarOf(s.brand) as any
-  const hereAll = [...s.camp.filter(c => !(s.viaShell || []).includes(c)), ...general.filter(c => !s.camp.includes(c)), ...(s.gunDisi || []).filter(c => c.tip === "uygulama")].filter(c => !c.kontrol)
-  const here = uygs.length < 2 ? hereAll : kendi ? hereAll.filter(c => c.tip !== "uygulama" || c.kid === secim!.app.id) : uygKampanyalari(s0, secim!)
   const kampVar = here.some(c => c.tip !== "ag" || (akimOk(c, s) && !(s.net && s.net.c === c)))
   const uygDot = (x: UygX) => x.app.tur === "coklu" ? IC.uygulama
     : <span className="bdot" style={{ "--bg-b": (BRAND[x.app.ag] || (x.tip === "kendi" && brandStyle(s0)) || ["var(--ico)"])[0] } as React.CSSProperties} />

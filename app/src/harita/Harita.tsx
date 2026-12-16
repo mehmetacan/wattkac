@@ -297,6 +297,7 @@ const YARDIM: [ReactNode, string, string][] = [
   [pin(<i className="pc ag">%</i>, "own"), "Şarj ağının indirimi", "Yeşil % rozeti: ağın kendi indirimi bu istasyonda geçerli."],
   [pin(<i className="pc bk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /></svg></i>), "Banka kartı kampanyası", "Sarı kart rozeti: bu ağda geçerli kart kampanyası var."],
   [pin(<i className="pc uy"><U id="c-uyg" /></i>), "Uygulama kampanyası", "Mor telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) indirim var."],
+  [<span className="tag bk gtag"><U id="c-kart" />5</span>, "Listedeki sayı", "Kart simgesinin yanındaki sayı, istasyona dokununca \"Banka kartıyla\" altında listelenen kampanya sayısıdır; % ağın kendi indirimlerini, telefon uygulama kampanyalarını sayar."],
   [<span className="gline"><U id="c-bilgi" /></span>, "İndirimli fiyat", "Üstü çizili liste fiyatı, yanında indirimli fiyat. Bilgi simgesine dokun: indirimin koşulu."],
   [<span className="gline" aria-hidden="true"><U id="s-yol" /></span>, "Yol üstü", "Üstteki kutuda gideceğin yeri ara, “Şarj istasyonlarıyla rota”ya dokun: yolun yakınındaki istasyonlar yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit."],
   [<span className="gnum">12</span>, "Birden çok istasyon", "Dokun, harita yakınlaşsın."],
