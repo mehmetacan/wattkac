@@ -2,6 +2,29 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Harita React sayfasına taşındı (/harita/, app/ klasörü; 16 Aralık 2026). Açılış ekranı harita olan bağlantılar (#g yok ya da #g=harita,
+   #kamp=…, #ist=…) sayfa yüklenmeden oraya gider. İlk ziyarette hızlı kurulum burada kalır; kurulum kapanınca /harita/'ya geçilir.
+   Geri bildirim çözüldü bildirimi (#gb=…) burada açılır. */
+var WK_OB = function () {
+  try {
+    if (localStorage.getItem("wk.kurulum")) return false;
+    var p = JSON.parse(localStorage.getItem("wattkac.profil.v1") || "null") || {};
+    return !(p.banka || []).length && !(p.ag || []).length && !(p.uyg || []).length && !p.arac && !(p.araclar || []).length;
+  } catch (e) { return false; }
+};
+var WK_HARITA = function () {
+  var p = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams();
+  if (p.get("kamp")) q.set("kamp", p.get("kamp"));
+  if (p.get("ist")) q.set("ist", p.get("ist"));
+  var h = q.toString();
+  return "/harita/" + location.search + (h ? "#" + h : "");
+};
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), g = p.get("g");
+  if ((!g || g === "harita") && !p.get("gb") && !WK_OB()) location.replace(WK_HARITA());
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>WattKaç · Elektrikli araç şarj istasyonları, fiyatları ve kampanyaları</title>
 <meta name="description" content="Yakınındaki elektrikli araç şarj istasyonlarını haritada gör; Trugo, ZES, Eşarj, Shell Recharge ve diğer ağların kWh fiyatlarını ve kredi kartı kampanyalarını karşılaştır. Her gün güncellenir.">
@@ -2366,6 +2389,8 @@ function readHash() {
   S.kamp = (p.get("kamp") || "").slice(0, 80);
   // Tek istasyon: #g=harita&ist=<istasyon kimliği> (geri bildirim panelinden "WattKaç haritasında aç")
   S.ist = (p.get("ist") || "").slice(0, 120);
+  // Haritadaki (React, /harita/) "Hata bildir": #g=geri&fbs=<istasyon kimliği>&fbc=<marka · ad · adres>&fbl=<enlem,boylam>
+  if (p.get("fbs")) { FB.sid = p.get("fbs").slice(0, 120); FB.ctx = (p.get("fbc") || "").slice(0, 200); FB.ll = /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(p.get("fbl") || "") ? p.get("fbl") : ""; FB.tur = FB.tur || "istasyon"; }
 }
 function writeHash() {
   const p = new URLSearchParams();
@@ -2478,7 +2503,7 @@ const campKey = c => `${c.kid}|${c.big}|${c.bas || ""}`;
 function seenSet() { try { return new Set(JSON.parse(lsGet("wk.gorulen") || "[]")); } catch { return new Set(); } }
 function updateUnseen() { const g = seenSet(), n = C.filter(c => !g.has(campKey(c))).length; $("kamp-n").textContent = n || ""; }
 function markSeen() { lsSet("wk.gorulen", JSON.stringify(C.map(campKey))); updateUnseen(); }
-function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("rpt").hidden = true; $("bd").hidden = true; }
+function closeSheets() { closeTip(); $("ps").hidden = true; if (!$("ob").hidden) { lsSet("wk.kurulum", "1"); $("ob").hidden = true; OB.bitti = true; if (S.view === "harita") setTimeout(() => location.replace(WK_HARITA()), 0); } $("fs").hidden = true; $("mfs").hidden = true; $("gs").hidden = true; $("as").hidden = true; $("yum").hidden = true; $("rpt").hidden = true; $("bd").hidden = true; }
 // Hızlı kurulum: ilk girişte bir kez. Seçimler doğrudan profile yazılır (aynı düğmeler: data-pk / data-arac).
 const OB = { i: 0, adim: [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
@@ -2577,6 +2602,8 @@ document.addEventListener("wheel", e => { if (e.ctrlKey && !haritaIci(e)) e.prev
 function show(v) {
   // Rota planlama React sayfasına taşındı (/rota/, app/ klasörü; 16 Aralık 2026). Açılışta #g=rota geldiyse geçmişe kayıt bırakmadan geçilir.
   if (v === "rota") { const git = () => S.view === v ? location.replace("/rota/") : location.assign("/rota/"); git(); return; }
+  // Harita da React sayfasında (/harita/). İlk ziyarette hızlı kurulum açıkken burada kalınır; kurulum kapanınca geçilir (closeSheets).
+  if (v === "harita" && !(WK_OB() && !OB.bitti)) { S.view === v || !S.view ? location.replace(WK_HARITA()) : location.assign(WK_HARITA()); return; }
   const changed = S.view !== v;
   KILIT.y = 0;
   S.view = v;
@@ -3953,13 +3980,8 @@ function kampUygula(id, odakla = true) {
 // Kampanyalar sekmesindeki "Haritada gör": harita sekmesine geçer, filtre etkin olur; geri tuşu Kampanyalar'a döner
 function kampHaritada(id) {
   const c = kampBul(id); if (!c) return;
-  M.f.brands.clear(); M.f.q = ""; $("mq").value = ""; $("mqx").hidden = true; aramaKapat();
-  M.f.kamp = c.kampId; M.shown = PAGE; M.sel = null; M.group = null;
   an("filtre", "haritada gör: " + c.kurum);
-  try { history.pushState(null, "", "#g=harita&kamp=" + encodeURIComponent(c.kampId)); } catch {}
-  S.pushed = false; show("harita");
-  // harita gizliyken boyutu ölçülemez: görünür olunca yenile ve sonuçlara yaklaş (istasyonlar henüz yükleniyorsa loadAll yapar)
-  if (M.map && M.all.length) setTimeout(() => { M.map.invalidateSize(); refresh(); odak(false); }, 60);
+  location.assign("/harita/#kamp=" + encodeURIComponent(c.kampId));
 }
 // Süzülmüş istasyonlar haritadaki alanda yoksa (ya da 3'ten azsa): hepsinin sınırına; çok geniş bir alana yayılıyorsa konuma (yoksa harita
 // ortasına) en yakın istasyonlara yaklaşılır. zorla: alanda sonuç olsa da yaklaş (arama "Haritada göster", "En yakın istasyonlara git")

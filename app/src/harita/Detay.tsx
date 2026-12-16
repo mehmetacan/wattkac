@@ -217,7 +217,7 @@ export function Detay({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   return (
     <>
       <div className="dtitle"><div className="dtx"><div className="dn">{pretty(s.brand) || s.name}</div>{alt && <div className="alt">{alt}</div>}{ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}</div>
-        <a className="dhb fbk" href={`/#g=geri&fbs=${encodeURIComponent(s.id)}`} aria-label="Hata bildir" title="Hata bildir">{IC.mesaj}</a></div>
+        <a className="dhb fbk" href={"/#" + new URLSearchParams({ g: "geri", fbs: s.id, fbc: [pretty(s.brand) || "", s.name, s.addr].filter(Boolean).join(" · "), fbl: s.lat.toFixed(5) + "," + s.lon.toFixed(5) })} aria-label="Hata bildir" title="Hata bildir">{IC.mesaj}</a></div>
       {ag && <DurumSatir ag={ag} d={dd} />}
       {s.pasif && (canliCalisiyor(dd) ? <p className="dnote" id="pasifnot">Ağın listesinde pasif / bakımda yazıyor, ama anlık durum çalıştığını gösteriyor.</p> : <p className="dnote bad" id="pasifnot">Şu an pasif ya da bakımda görünüyor.</p>)}
       {!s.pasif && !!s.ariza && !(ag && dd) && <p className="dnote" id="arizanot">Ağın listesinde {s.ariza} soket arızalı görünüyor (sabah listesi).</p>}

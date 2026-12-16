@@ -26,8 +26,12 @@ test("harita açılır: istasyonlar haritada ve listede", async ({ page }) => {
 test("istasyon detayı açılır, yol tarifi menüsü ve listeye dönüş çalışır", async ({ page }) => {
   await ac(page)
   await listeyiAc(page)
-  const ad = (await page.locator(".stn .nm").first().innerText()).replace("En ucuz", "").trim()
-  await page.locator(".stn").first().click()
+  // Konum gelince harita oraya kayar ve liste değişir: önce liste durulsun, sonra satır kimliğiyle seçilir
+  const ilk = () => page.locator(".stn").first().getAttribute("data-sid")
+  await expect(async () => { const a = await ilk(); await page.waitForTimeout(800); expect(await ilk()).toBe(a) }).toPass({ timeout: 20_000 })
+  const sid = await page.locator(".stn").first().getAttribute("data-sid"), satir = page.locator(`.stn[data-sid="${sid}"]`)
+  const ad = (await satir.locator(".nm").innerText()).replace("En ucuz", "").trim()
+  await satir.click()
   await expect(page.locator(".dtitle .dn")).toContainText(ad.split("\n")[0])
   await expect(page.locator("dl.kv")).toBeVisible()
   await page.getByRole("button", { name: "Yol tarifi al" }).click()
@@ -105,4 +109,40 @@ test("ilk ziyarette hızlı kurulum için ana siteye gider", async ({ page }) =>
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
   await page.goto("/harita/")
   await expect(page).toHaveURL(/localhost:\d+\/(#.*)?$/)
+})
+
+test.describe("Ana siteden yönlendirme", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+    await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+  })
+  test("ana sayfa haritayı açar", async ({ page }) => {
+    await page.goto("/")
+    await expect(page).toHaveURL(/\/harita\/$/)
+    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  })
+  test("eski kampanya bağlantısı kampanyayla birlikte geçer", async ({ page }) => {
+    await page.goto("/#g=harita&kamp=yok-boyle-bir-kampanya")
+    await expect(page).toHaveURL(/\/harita\/#kamp=yok-boyle-bir-kampanya$/)
+    await expect(page.locator("#mapmsg")).toContainText("süresi dolmuş")
+  })
+  test("Kampanyalar sekmesi ana sitede kalır, bölüm çubuğundan haritaya dönülür", async ({ page }) => {
+    await page.goto("/harita/")
+    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
+    await expect(page).toHaveURL(/\/#g=kamp$/)
+    // ana sitenin olayları açılış verisi gelince bağlanır: dokunuş o zamana dek yanıtsız kalabilir
+    await expect(async () => {
+      await page.locator('nav.nav [data-tab="harita"]').click({ timeout: 2000 })
+      await expect(page).toHaveURL(/\/harita\/$/, { timeout: 2000 })
+    }).toPass({ timeout: 20_000 })
+  })
+  test("istasyon detayındaki Hata bildir geri bildirim formunu istasyonla açar", async ({ page }) => {
+    await page.goto("/harita/")
+    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+    await listeyiAc(page)
+    await page.locator(".stn").first().click()
+    await page.getByRole("link", { name: "Hata bildir" }).click()
+    await expect(page).toHaveURL(/\/#g=geri&fbs=/)
+    await expect(page.locator("#fb-ctx")).toContainText("İstasyon:")
+  })
 })
