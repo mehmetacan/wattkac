@@ -9,7 +9,7 @@ import {
   BRAND, CEVRE, DUYG, K, M, STATIC, ZINCIR, ZINCIR_UST, AY, akimOk, brandStyle, dateTr, duygSec, fmtKm, fmtNum, hazirK, kisaDeger, pretty, priceStr, safeUrl, sapmaTxt, yolIleriTxt, degisti,
 } from "./motor"
 import type { HIst } from "./motor"
-import { IC, TipDugme } from "./ui"
+import { IC, TipDugme, U } from "./ui"
 import { an } from "@/lib/olay"
 
 // İstasyon bilgisinin alındığı ağ sitesi ("Bilgi kaynağı")
@@ -117,25 +117,42 @@ function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boo
 
 // Anlık durum: ağın listesindeki "pasif / bakımda" bilgisi günde bir kez alınır; anlık durum çalıştığını gösteriyorsa uyarı yumuşatılır
 const canliCalisiyor = (d: DurumSonuc | undefined) => !!d && Object.values(d.cihazlar || {}).some(x => x === "bos" || x === "sarj" || (!!x && typeof x === "object" && ((x.bos || 0) > 0 || (x.dolu || 0) > 0)))
-function DurumSatir({ ag, d }: { ag: string; d: DurumSonuc | undefined }) {
-  const sn = (t: string) => <p className="durum sn" id="durum" aria-live="polite">{t}</p>
-  if (d === undefined) return sn("Durum alınıyor…")
-  if (!d) return sn("Anlık durum alınamadı")
+// Soket durumu: her soket bir kutu (yeşil boş, turuncu dolu, kırmızı arızalı, gri bilinmiyor); yanında yalnızca sayılar
+type Sayac = { bos: number; dolu: number; ar: number; bil: number }
+function sayac(ag: string, d: NonNullable<DurumSonuc>): Sayac | null {
   if (ag === "epdk") {
     const v = Object.values(d.cihazlar || {})[0]
-    if (v !== "bos" && v !== "sarj") return sn("Anlık durum bilinmiyor")
-    const mu = v === "bos"
-    return <p className="durum" id="durum" aria-live="polite"><span className={"nk" + (mu ? "" : " dolu")} aria-hidden="true" />{mu ? "Müsait" : "Dolu / Şarjda"}</p>
+    return v === "bos" ? { bos: 1, dolu: 0, ar: 0, bil: 0 } : v === "sarj" ? { bos: 0, dolu: 1, ar: 0, bil: 0 } : null
   }
-  let bos = 0, sarj = 0, bil = 0, ar = 0
+  const n: Sayac = { bos: 0, dolu: 0, ar: 0, bil: 0 }
   for (const x of Object.values(d.cihazlar || {}) as Ham[]) {
-    if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { bos += x.bos!; sarj += x.dolu!; if (Number.isInteger(x.ariza)) ar += x.ariza! }
-    else if (x === "bos") bos++; else if (x === "sarj") sarj++; else bil++
+    if (x && typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)) { n.bos += x.bos!; n.dolu += x.dolu!; if (Number.isInteger(x.ariza)) n.ar += x.ariza! }
+    else if (x === "bos") n.bos++; else if (x === "sarj") n.dolu++; else n.bil++
   }
-  const arTxt = ar ? <> <span className="sn">· {ar} soket arızalı</span></> : null
-  if (!bos && !sarj) return ar ? <p className="durum" id="durum" aria-live="polite"><span className="nk dolu" aria-hidden="true" />Şimdi: {ar} soket arızalı</p> : sn("Anlık durum bilinmiyor")
-  const sayi = [bos ? `${bos} boşta` : "", sarj ? `${sarj} ${DURUM_AG[ag].dolu || "şarj ediyor"}` : ""].filter(Boolean).join(" · ")
-  return <p className="durum" id="durum" aria-live="polite"><span className={"nk" + (bos ? "" : " dolu")} aria-hidden="true" />Şimdi: {sayi}{bil > 0 && <> <span className="sn">· {bil} {DURUM_AG[ag].birim} durumu bilinmiyor</span></>}{arTxt}</p>
+  return n.bos || n.dolu || n.ar ? n : null
+}
+const SK_EN_COK = 12
+function SoketKutulari({ n }: { n: Sayac }) {
+  const l: string[] = [...Array(n.bos).fill("b"), ...Array(n.dolu).fill("d"), ...Array(n.ar).fill("a"), ...Array(n.bil).fill("u")]
+  const fazla = l.length - SK_EN_COK
+  return <span className="sk-k" aria-hidden="true">{l.slice(0, SK_EN_COK).map((k, i) => <i key={i} className={k} />)}{fazla > 0 && <small>+{fazla}</small>}</span>
+}
+function DurumSatir({ ag, d, adet }: { ag: string; d: DurumSonuc | undefined; adet: number }) {
+  if (d === undefined) return <div className="sk bekle" id="durum" aria-live="polite" aria-busy="true"><span className="sk-k" aria-hidden="true">{Array.from({ length: Math.min(Math.max(adet, 1), SK_EN_COK) }, (_, i) => <i key={i} className="u" />)}</span><span className="sk-t sn">Durum alınıyor…</span></div>
+  const n = d ? sayac(ag, d) : null
+  if (!n) return <div className="sk" id="durum" aria-live="polite"><span className="sk-t sn">{d ? "Anlık durum bilinmiyor" : "Anlık durum alınamadı"}</span></div>
+  const birim = DURUM_AG[ag].birim, dolu = ag === "epdk" ? "dolu" : DURUM_AG[ag].dolu || "şarj ediyor"
+  const ad = [n.bos ? `${n.bos} boş` : "", n.dolu ? `${n.dolu} ${dolu}` : "", n.ar ? `${n.ar} arızalı` : "", n.bil ? `${n.bil} ${birim} durumu bilinmiyor` : ""].filter(Boolean).join(", ")
+  return (
+    <div className="sk" id="durum" aria-live="polite" role="status" aria-label={"Şimdi: " + ad} title={"Şimdi: " + ad}>
+      <SoketKutulari n={n} />
+      <span className="sk-t" aria-hidden="true">
+        {n.bos > 0 && <span className="b"><b>{n.bos}</b> boş</span>}
+        {n.dolu > 0 && <span className="d"><b>{n.dolu}</b> {dolu === "şarj ediyor" ? "dolu" : dolu}</span>}
+        {n.ar > 0 && <span className="a"><b>{n.ar}</b> arızalı</span>}
+      </span>
+    </div>
+  )
 }
 
 function ZincirListe({ z0 }: { z0: [string, number][] }) {
@@ -169,6 +186,19 @@ function useDurum(s0: HIst) {
   return d.id === s0.id ? d.d : undefined
 }
 
+const hataLink = (s: HIst) => "/geri/#" + new URLSearchParams({ fbs: s.id, fbc: [pretty(s.brand) || "", s.name, s.addr].filter(Boolean).join(" · "), fbl: s.lat.toFixed(5) + "," + s.lon.toFixed(5) })
+// Alt pencerenin üst satırı: geri, marka + istasyon adı, uzaklık, hata bildir
+export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
+  const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
+  return <>
+    <button type="button" className="dhb" aria-label="Listeye dön" title="Listeye dön" onClick={geri}>{IC.geri}</button>
+    <div className="dtx"><h2 className="dn">{pretty(s.brand) || s.name}</h2>{alt && <div className="alt">{alt}</div>}</div>
+    <span className="dds">{fmtKm(s.d)}</span>
+    <a className="dhb fbk" href={hataLink(s)} aria-label="Hata bildir" title="Hata bildir">{IC.mesaj}</a>
+  </>
+}
+const Simsek = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" /></svg>
+
 export function Detay({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   const ag = durumAg(s0), dd = useDurum(s0)
   const t = s0.tags || {}
@@ -186,14 +216,18 @@ export function Detay({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   const uygBilgi = "Bu istasyonda şarj başlatabileceğin uygulamalar. Kampanyalar ödemeyi alan uygulamaya göre listelenir; koşullarını uygulamada kontrol et." + (kendi ? "" : " " + secim!.app.ad + " uygulamasını mağazadan indirebilirsin.")
   const uygLink = kendi ? "" : (secim!.app.play || secim!.app.app_store || "")
 
-  const rows: [string, ReactNode, string?][] = [], srcTxt: ReactNode[] = []
+  const srcTxt: ReactNode[] = []
+  let fiyat: ReactNode = null
   if (s.price) {
     const p = s.price as any
     const gece = !p.own && p.tou ? p.tou.filter((z: any) => z.v !== p.v).map((z: any) => `${z.bas}–${z.etiket || z.bit} ${fmtNum(z.v)}`).join(" · ") : ""
-    const tur = <small>{p.kind.toUpperCase()}{gece ? ` · ${gece}` : ""}</small>
-    rows.push(["Fiyat", s.net
-      ? <><s>{fmtNum(p.v)}</s> <b className="deal">{fmtNum(s.net.v)} TL/kWh</b> {tur}<TipDugme cls="ibtn" tip={netCumle(s.net)} link={s.net.c.link} kk={s.net.c.kurum} label="İndirim bilgisi">{IC.bilgi}</TipDugme></>
-      : <><b>{p.own ? priceStr(p) : fmtNum(p.v) + " TL/kWh"}</b> {tur}</>, "fy"])
+    const tek = (v: number) => <><b>{fmtNum(v)}</b><small>TL/kWh</small></>
+    fiyat = <div className={"dfy" + (s.net ? " ind" : "")} aria-label="Fiyat">
+      {s.net ? <><s aria-label={`Liste fiyatı ${fmtNum(p.v)} TL/kWh`}>{fmtNum(p.v)}</s><span className="v deal">{tek(s.net.v)}
+        <TipDugme cls="ibtn" tip={netCumle(s.net)} link={s.net.c.link} kk={s.net.c.kurum} label="İndirim bilgisi">{IC.bilgi}</TipDugme></span></>
+        : <span className="v">{p.own && priceStr(p) !== fmtNum(p.v) + " TL/kWh" ? <b className="ozf">{priceStr(p)}</b> : tek(p.v)}</span>}
+      <span className="k">{p.kind.toUpperCase()}{gece && <> · {gece}</>}</span>
+    </div>
     const bsx = /^bigstation/.test(s.id)
     if (p.own) srcTxt.push(bsx ? "Bu istasyonun fiyatı BIG Station sisteminden." : `Bu istasyonun fiyatı, ağın resmi sayfasından${s.prn ? " (" + s.prn + ")" : ""}.`)
     else {
@@ -204,25 +238,30 @@ export function Detay({ s0, onYol }: { s0: HIst; onYol: () => void }) {
     }
   }
   const tur = s.hasAc && s.hasDc ? "AC ve DC" : s.hasDc ? "DC" : s.hasAc ? "AC" : ""
-  if (tur || s.kw) rows.push(["Tür / güç", [tur, s.kw ? `${Math.round(s.kw)} kW` : ""].filter(Boolean).join(" · ")])
-  if (s.types.length) rows.push(["Soket", <>{s.types.join(", ")}{s.count ? <> <small>({s.count} araç)</small></> : null}</>])
-  if (t.opening_hours) rows.push(["Saatler", t.opening_hours])
-  if (s.y) rows.push(["Yakında", <><span className="cvd">{CEVRE.filter(([bit]) => s.y & bit).map(([bit, em, ad]) => <span key={bit}>{em.length === 3 ? <span className={"zlg " + em} aria-hidden="true" /> : em} {ad}</span>)}</span>{s.z && <ZincirListe z0={s.z} />}</>])
-  if (M.yol && s.yk !== null) rows.push(["Yolda", <><span>{yolIleriTxt(s.yk)}</span> ileride · <span>{sapmaTxt(s)}</span></>])
+  const guc = [tur, s.kw ? `${Math.round(s.kw)} kW` : ""].filter(Boolean).join(" · ")
   const webHam = t.website || (t as any)["contact:website"] || "", web = /^https?:\/\//i.test(webHam) ? webHam : ""
-  if (web) rows.push(["Web", <a href={safeUrl(web)} target="_blank" rel="noopener nofollow">Site ↗</a>])
-  const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
+  const ekler: [string, ReactNode, ReactNode][] = []
+  if (t.opening_hours) ekler.push(["Saatler", <U id="c-saat" />, t.opening_hours])
+  if (M.yol && s.yk !== null) ekler.push(["Yolda", <U id="s-yol" />, <><span>{yolIleriTxt(s.yk)}</span> ileride · <span>{sapmaTxt(s)}</span></>])
+  if (web) ekler.push(["Web", <U id="c-harita" />, <a href={safeUrl(web)} target="_blank" rel="noopener nofollow">İstasyonun sitesi ↗</a>])
   const dAg = ag ? DURUM_AG[ag] : null
 
   return (
     <>
-      <div className="dtitle"><div className="dtx"><div className="dn">{pretty(s.brand) || s.name}</div>{alt && <div className="alt">{alt}</div>}{ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}</div>
-        <a className="dhb fbk" href={"/geri/#" + new URLSearchParams({ fbs: s.id, fbc: [pretty(s.brand) || "", s.name, s.addr].filter(Boolean).join(" · "), fbl: s.lat.toFixed(5) + "," + s.lon.toFixed(5) })} aria-label="Hata bildir" title="Hata bildir">{IC.mesaj}</a></div>
-      {ag && <DurumSatir ag={ag} d={dd} />}
+      {ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}
+      {ag && <DurumSatir ag={ag} d={dd} adet={s.count || 0} />}
       {s.pasif && (canliCalisiyor(dd) ? <p className="dnote" id="pasifnot">Ağın listesinde pasif / bakımda yazıyor, ama anlık durum çalıştığını gösteriyor.</p> : <p className="dnote bad" id="pasifnot">Şu an pasif ya da bakımda görünüyor.</p>)}
       {!s.pasif && !!s.ariza && !(ag && dd) && <p className="dnote" id="arizanot">Ağın listesinde {s.ariza} soket arızalı görünüyor (sabah listesi).</p>}
       {s.approx && <p className="dnote">Konum yaklaşık.</p>}
-      {rows.length > 0 && <dl className="kv">{rows.map(([k, v, cls]) => <div key={k} style={{ display: "contents" }}><dt>{k}</dt><dd className={cls}>{v}</dd></div>)}</dl>}
+      {(fiyat || guc || s.types.length > 0) && <div className="dbil">
+        {fiyat}
+        {(guc || s.types.length > 0) && <div className="dtk">
+          {guc && <span className={"dg " + (s.hasDc ? "dc" : "ac")} title="Akım türü ve en yüksek güç"><Simsek />{guc}</span>}
+          {s.types.length > 0 && <span className="ds2" title="Soket türü ve aynı anda şarj edilebilen araç sayısı"><U id={s.hasDc ? "s-dc" : "s-ac"} /><span>{s.types.join(", ")}{s.count ? <small> · {s.count} araç</small> : null}</span></span>}
+        </div>}
+      </div>}
+      {!!s.y && <div className="dyk" aria-label="Yakında"><span className="cvd">{CEVRE.filter(([bit]) => s.y & bit).map(([bit, em, ad]) => <span key={bit}>{em.length === 3 ? <span className={"zlg " + em} aria-hidden="true" /> : <span aria-hidden="true">{em}</span>} {ad}</span>)}</span>{s.z && <ZincirListe z0={s.z} />}</div>}
+      {ekler.length > 0 && <ul className="dek">{ekler.map(([k, i, v]) => <li key={k} aria-label={k}><span className="gi" aria-hidden="true">{i}</span><span>{v}</span></li>)}</ul>}
       <div className="dacts"><button type="button" className="btn primary dir" aria-haspopup="dialog" onClick={onYol}>Yol tarifi al</button></div>
       {uygs.length >= 2 && <>
         <div className="lbl dsec uygbas"><span id="uygsec-l">Hangi uygulamayla?</span><TipDugme cls="ibtn" tip={uygBilgi} link={uygLink} linkAd="Uygulamayı indir" label="Uygulama seçimi hakkında bilgi">{IC.bilgi}</TipDugme></div>
