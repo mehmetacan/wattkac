@@ -1,18 +1,18 @@
 {
-"guncelleme": "2026-12-15",
+"guncelleme": "2026-12-16",
 "ozet": {
 "denetlenen": {
-"e": 13341,
-"r": 6805,
-"o": 801,
+"e": 13332,
+"r": 6807,
+"o": 803,
 "c": 2227
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 126,
-"il_uyumsuz": 15,
-"il_uzak": 33,
-"turkiye_disi": 2,
+"ilce_uyumsuz": 129,
+"il_uyumsuz": 14,
+"il_uzak": 30,
+"turkiye_disi": 1,
 "bozuk": 1
 },
 "r": {
@@ -28,17 +28,17 @@
 }
 },
 "duzeltme": {
-"yer_degistirme": 22,
+"yer_degistirme": 20,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 27,
-"adres": 2,
+"kaynak": 23,
+"adres": 1,
 "ilce_merkezi": 5,
 "cikarildi": 11,
 "birakildi": 6
 },
 "korunan": {
-"ilce_uyumsuz": 108,
+"ilce_uyumsuz": 113,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
 "diger_kaynak_il": 78
@@ -72,23 +72,6 @@
 "birakildi": "ilinin dışında görünüyor ama doğrulayan kaynak yok; olduğu gibi bırakıldı (elle bakılmalı)"
 },
 "kayitlar": [
-{
-"id": "ŞRJ/24095",
-"kaynak": "e",
-"ad": "Eryıl Akaryakıt, Sur - DC",
-"il": "Diyarbakır",
-"eski": [
-40.44435,
-38.09876
-],
-"yeni": [
-37.94507,
-40.29814
-],
-"kural": "adres",
-"neden": "il_uzak",
-"km": 336.4
-},
 {
 "id": "ŞRJ/7909",
 "kaynak": "e",
@@ -666,24 +649,6 @@
 "km": 130.2
 },
 {
-"id": "ŞRJ/21851",
-"kaynak": "e",
-"ad": "ANADOLU OSB DC - 2",
-"il": "Ankara",
-"eski": [
-39.792843,
-32.395708
-],
-"yeni": [
-39.795374,
-32.39913
-],
-"kural": "kaynak",
-"neden": "ilce_uyumsuz",
-"dayanak": "epsisep06909dc800001",
-"km": 0.4
-},
-{
 "id": "ŞRJ/22140",
 "kaynak": "e",
 "ad": "Köfteci Yusuf Çay",
@@ -702,24 +667,6 @@
 "km": 270.4
 },
 {
-"id": "ŞRJ/22188",
-"kaynak": "e",
-"ad": "Can Kardeşler Akaryakıt, Isparta Merkez - DC",
-"il": "Isparta",
-"eski": [
-40.146681,
-37.775043
-],
-"yeni": [
-37.774981,
-30.512252
-],
-"kural": "kaynak",
-"neden": "il_uzak",
-"dayanak": "otopriz1032000301",
-"km": 680.8
-},
-{
 "id": "ŞRJ/22379",
 "kaynak": "e",
 "ad": "ÇORLU KÜLTÜR MERKEZİ OTOPARK",
@@ -736,24 +683,6 @@
 "neden": "ilce_uyumsuz",
 "dayanak": "ocm517453",
 "km": 27.4
-},
-{
-"id": "ŞRJ/22399",
-"kaynak": "e",
-"ad": "ÇORLU PİR SULTAN PARKI",
-"il": "Tekirdağ",
-"eski": [
-41.092919,
-27.511268
-],
-"yeni": [
-41.1581,
-27.8536
-],
-"kural": "kaynak",
-"neden": "ilce_uyumsuz",
-"dayanak": "ocm517455",
-"km": 29.6
 },
 {
 "id": "ŞRJ/22463",
@@ -790,24 +719,6 @@
 "neden": "il_uzak",
 "dayanak": "wat4164002",
 "km": 461.9
-},
-{
-"id": "ŞRJ/23488",
-"kaynak": "e",
-"ad": "Abidin Usta Restoran - Uludağ Üniversitesi, Nilüfer - DC",
-"il": "Bursa",
-"eski": [
-39.570118,
-27.89977
-],
-"yeni": [
-40.220254,
-28.865951
-],
-"kural": "kaynak",
-"neden": "il_uyumsuz",
-"dayanak": "otopriz1039000401",
-"km": 109.6
 },
 {
 "id": "ŞRJ/23650",
@@ -1040,23 +951,6 @@
 "km": 110.9
 },
 {
-"id": "ŞRJ/22688",
-"kaynak": "e",
-"ad": "Fırat Bulvarı, Kayapınar - DC",
-"il": "Diyarbakır",
-"eski": [
-40.12897,
-37.94063
-],
-"yeni": [
-37.94063,
-40.12897
-],
-"kural": "yer_degistirme",
-"neden": "il_uzak",
-"km": 308.1
-},
-{
 "id": "ŞRJ/23198",
 "kaynak": "e",
 "ad": "AZD Konutları",
@@ -1191,23 +1085,6 @@
 "kural": "yer_degistirme",
 "neden": "il_uzak",
 "km": 564.9
-},
-{
-"id": "ŞRJ/23878",
-"kaynak": "e",
-"ad": "Andera Park AVM, Siirt Merkez - DC",
-"il": "Siirt",
-"eski": [
-41.94368,
-37.93837
-],
-"yeni": [
-37.93837,
-41.94368
-],
-"kural": "yer_degistirme",
-"neden": "turkiye_disi",
-"km": 561.1
 },
 {
 "id": "ŞRJ/23889",
