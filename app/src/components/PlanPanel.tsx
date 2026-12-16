@@ -1,9 +1,8 @@
-import { forwardRef } from "react"
-import { Info, MapPinned, Navigation, RotateCcw, Trash2, Repeat2, TriangleAlert } from "lucide-react"
+import { forwardRef, useId, useState } from "react"
+import { Info, Loader2, MapPinned, Navigation, RotateCcw, Trash2, Repeat2, TriangleAlert } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import { at, avmAcik, avmMi, avmTxt } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
@@ -14,6 +13,16 @@ import { aracAd } from "./AracSec"
 type P = {
   yol: Yol; plan: Plan | null; en: Enerji; arac: Arac; t0: number; s0: number; si: number; sm: number; hz: number; acik: number; alts: Alt[]
   durakAc: (i: number) => void; durakCikar: (i: number) => void; altSec: (id: string, i: number) => void; sifirla: (() => void) | null; tercihAc: () => void
+  tk: number | null; profilBos: boolean; agSuz: boolean; ulasmaz: number | null; sapBek: number
+}
+
+// (i) düğmesi: dokununca açıklama metni altta açılır (hover'a bağlı ipucu yerine; dokunmatikte de çalışır)
+function Bilgi({ metin }: { metin: string }) {
+  const [acik, setAcik] = useState(false), id = useId()
+  return (<>
+    <button type="button" className="wk-ikon ml-0.5 size-8 align-middle" aria-label="Hesap hakkında bilgi" aria-expanded={acik} aria-controls={id} onClick={() => setAcik(!acik)}><Info className="size-4" aria-hidden="true" /></button>
+    <span id={id} hidden={!acik} className="mt-1.5 block rounded-xl bg-secondary p-2.5 text-xs leading-relaxed">{metin}</span>
+  </>)
 }
 
 function Profil({ yol, plan }: { yol: Yol; plan: Plan | null }) {
@@ -42,7 +51,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
   const ayak = (m0: number, m1: number) => m1 - m0 < 1000 ? null : <p className="text-xs text-muted-foreground">Önceki noktadan {adet((m1 - m0) / 1000)} km · ort. {vg((at(en.E, m1) - at(en.E, m0)) / (m1 - m0) * 1e5)} kWh/100 km</p>
   const ilk = plan?.dur[0]
   const not = (ilk && ilk.var < p.si ? `Başlangıç şarjın düşük: ilk durağa yaklaşık %${Math.max(0, Math.round(ilk.var))} şarjla varırsın. ` : "") + (plan?.avmCikan ? `${plan.avmCikan} AVM istasyonu kapalı saatte olduğu için plana alınmadı. ` : "") +
-    `Yaklaşık hesap. Tüketim yolun hızına (otoyolda ${p.hz} km/s), eğimine ve hava sıcaklığına göre düzeltildi. Fiyat: liste fiyatı ve ağın herkese açık indirimi (prototipte kart/uygulama kampanyası yok).`
+    `Yaklaşık hesap. Tüketim: ${p.tk ? `bildiğin ortalama (${vg(p.tk)} kWh/100 km)` : "aracın WLTP değeri"}; yolun hızına (otoyolda ${p.hz}, duble yolda ${Math.min(p.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${p.profilBos ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır" : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"}. Yola çıkmadan istasyonların çalıştığını kontrol et.`
   return (
     <div ref={ref} className="space-y-3">
       {plan && (
@@ -54,15 +63,18 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
       )}
       <p className="text-[12.5px] leading-relaxed text-muted-foreground">
         Bu yolda ortalama <b className="text-foreground">{vg(en.ort * 100)} kWh/100 km</b> · hava ≈ {sic} · toplam tırmanış {adet(Math.round(en.yuks / 10) * 10)} m · otoyolda {p.hz} km/s
-        <Tooltip><TooltipTrigger asChild><button className="ml-1 inline-grid size-6 place-items-center rounded-full align-middle text-muted-foreground"><Info className="size-4" /></button></TooltipTrigger><TooltipContent className="max-w-72">{not}</TooltipContent></Tooltip>
+        <Bilgi metin={not} />
       </p>
       {plan?.siG != null && (
         <div className="flex gap-2 rounded-xl bg-warn-soft p-3 text-[13px] leading-snug text-warn"><TriangleAlert className="mt-0.5 size-4 shrink-0" />
-          <span>Ayarlarınla plan çıkmadı: istasyonlara en az %{p.si} yerine <b>%{plan.siG}</b> şarjla varılacak şekilde planlandı. <button className="font-bold underline" onClick={p.tercihAc}>Tercihleri aç</button></span></div>
+          <span>Ayarlarınla plan çıkmadı: istasyonlara en az %{p.si} yerine <b>%{plan.siG}</b> şarjla varılacak şekilde planlandı. <button type="button" className="font-bold underline" onClick={p.tercihAc}>Tercihleri aç</button></span></div>
       )}
+      {p.sapBek > 0 && <p role="status" className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2 text-[13px] text-muted-foreground"><Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />İstasyonlara gerçek sapmalar hesaplanıyor; plan birazdan güncellenecek…</p>}
       <Profil yol={yol} plan={plan} />
       {!plan ? (
-        <Card className="rounded-2xl p-4"><h3 className="font-bold">Bu ayarlarla plan bulunamadı</h3><p className="text-sm text-muted-foreground">Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt.</p>
+        <Card className="rounded-2xl p-4"><h3 className="font-bold">Bu ayarlarla plan bulunamadı</h3><p className="text-sm text-muted-foreground">{p.ulasmaz != null
+          ? `Başlangıç şarjınla (%${p.s0}) yol üstündeki ilk hızlı şarj istasyonuna (${adet(p.ulasmaz)}. km) güvenli şarjla ulaşılamıyor. Başlangıç şarjını yükselt ya da yola çıkmadan şarj et.`
+          : `Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${p.agSuz ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.`}</p>
           <div className="flex gap-2"><Button variant="secondary" onClick={p.tercihAc}>Tercihleri aç</Button>{p.sifirla && <Button variant="ghost" onClick={p.sifirla}><RotateCcw />Durakları sıfırla</Button>}</div></Card>
       ) : (
         <ol className="relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[13px] before:w-0.5 before:bg-border">
@@ -90,13 +102,13 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
                   <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-[13px]"><span>{vg(z.kwh)} kWh</span><span>~{Math.round(z.sarjDk)} dk şarj</span><span>{f ? `≈ ${tl(z.tl)}` : "fiyat bilinmiyor"}</span>{f && <span>{sayi(f.v)} TL/kWh{f.c && <em className="text-ok not-italic"> · {f.c.kurum} indirimi</em>}</span>}</div>
                   {z.cik > Math.max(p.sm, Math.ceil(z.var / 5) * 5) && <p className="rounded-lg bg-secondary px-2.5 py-1.5 text-xs text-muted-foreground">Bir durağı kurtarmak için sınırın (%{p.sm}) üstünde şarj edilir: %{z.cik}.</p>}
                   <div className="flex flex-wrap gap-2">
-                    <Button size="sm" variant={on ? "default" : "outline"} className="rounded-full" onClick={() => p.durakAc(on ? -1 : i)}><Repeat2 />Değiştir</Button>
+                    <Button size="sm" variant={on ? "default" : "outline"} className="rounded-full" aria-expanded={on} onClick={() => p.durakAc(on ? -1 : i)}><Repeat2 />Değiştir</Button>
                     <Button size="sm" variant="outline" className="rounded-full" onClick={() => p.durakCikar(i)}><Trash2 />Durağı çıkar</Button>
                   </div>
                   {on && (
                     <div className="-mx-1 divide-y divide-border border-t border-border pt-1">
                       {p.alts.length ? [...p.alts].sort((a, b) => a.x.v - b.x.v).slice(0, 6).map(o => (
-                        <button key={o.x.s.id} className="flex w-full items-start justify-between gap-3 px-1 py-2.5 text-left hover:bg-secondary/60" onClick={() => p.altSec(o.x.s.id, i)}>
+                        <button type="button" key={o.x.s.id} className="flex w-full items-start justify-between gap-3 px-1 py-2.5 text-left hover:bg-secondary/60" onClick={() => p.altSec(o.x.s.id, i)}>
                           <span className="min-w-0"><span className="block text-[13.5px] font-semibold leading-snug">{pretty(o.x.s.brand)} · {o.x.s.name}</span>
                             <span className="block text-xs text-muted-foreground">{Math.abs(o.fark) < 1000 ? "aynı yerde" : o.fark > 0 ? `${km(o.fark)} sonra` : `${km(-o.fark)} önce`} · {o.x.kwYok ? "gücü bilinmiyor" : `${Math.round(o.x.kw)} kW`} · varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b></span></span>
                           <span className="shrink-0 text-[13px] font-extrabold">{o.x.f ? `${sayi(o.x.f.v)} TL` : "fiyat ?"}</span>

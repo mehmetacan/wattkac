@@ -7,7 +7,9 @@ import tailwindcss from "@tailwindcss/vite"
 const canli = { target: "https://wattkac.com", changeOrigin: true, secure: true }
 
 export default defineConfig({
-  base: "./",
+  // Canlıda https://wattkac.com/rota/ altında yayımlanır (yayın iş akışı dist/ → site/rota/)
+  base: "/rota/",
+  build: { target: "es2022" },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   server: {
@@ -20,6 +22,8 @@ export default defineConfig({
       "/araclar.json": canli,
       "/yerler.json": canli,
       "/yukseklik": canli,
+      "/icons": canli,
+      "/manifest.webmanifest": canli,
     },
   },
 })

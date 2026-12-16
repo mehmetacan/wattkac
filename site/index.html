@@ -2575,6 +2575,8 @@ document.addEventListener("wheel", e => { if (e.ctrlKey && !haritaIci(e)) e.prev
 
 /* ---------- Görünümler ---------- */
 function show(v) {
+  // Rota planlama React sayfasına taşındı (/rota/, app/ klasörü; 16 Aralık 2026). Açılışta #g=rota geldiyse geçmişe kayıt bırakmadan geçilir.
+  if (v === "rota") { const git = () => S.view === v ? location.replace("/rota/") : location.assign("/rota/"); git(); return; }
   const changed = S.view !== v;
   KILIT.y = 0;
   S.view = v;

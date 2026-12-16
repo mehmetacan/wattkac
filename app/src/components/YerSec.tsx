@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { LocateFixed, MapPin, Search, X } from "lucide-react"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { AramaPenceresi } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
 
@@ -19,43 +19,43 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle 
     clearTimeout(zaman.current); setUzak([])
     if (q.trim().length < 3) return
     const ac = new AbortController()
-    zaman.current = window.setTimeout(() => fetch(`api/yer?q=${encodeURIComponent(q.trim())}`, { signal: ac.signal }).then(r => r.ok ? r.json() : null)
+    zaman.current = window.setTimeout(() => fetch(`/api/yer?q=${encodeURIComponent(q.trim())}`, { signal: AbortSignal.any([ac.signal, AbortSignal.timeout(8000)]) }).then(r => r.ok ? r.json() : null)
       .then(j => j && j.ok && Array.isArray(j.l) && setUzak(j.l.filter((y: Yer) => Number.isFinite(y.lat)).slice(0, 6))).catch(() => {}), 300)
     return () => { clearTimeout(zaman.current); ac.abort() }
   }, [q])
   const ad = deger ? deger.ad : konumum ? "Konumum" : ""
+  const liste = [...yerel, ...uzak.filter(u => !yerel.some(y => y.ad === u.ad))]
+  const kapat = () => { setAcik(false); setQ("") }
+  const baslik = nokta === "bas" ? "Nereden?" : nokta === "son" ? "Nereye?" : "Ara durak"
   return (
     <div className="flex items-center gap-3">
-      <span className={cn("size-3 shrink-0 rounded-full border-[3px]", nokta === "bas" && "border-gold bg-card", nokta === "son" && "rounded-[3px] border-foreground bg-foreground", nokta === "ara" && "border-muted-foreground bg-card")} />
-      <Popover open={acik} onOpenChange={setAcik}>
-        <PopoverTrigger asChild>
-          <button className="flex h-12 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3.5 text-left text-[15px] outline-none focus-visible:ring-3 focus-visible:ring-ring/40">
-            {deger || konumum ? <span className="truncate font-medium">{ad}</span> : <span className="text-muted-foreground">{yerTutucu}</span>}
-            {deger && temizle && <X className="ml-auto size-4 text-muted-foreground" onClick={e => { e.stopPropagation(); temizle() }} />}
-          </button>
-        </PopoverTrigger>
-        <PopoverContent className="w-[--radix-popover-trigger-width] min-w-[280px] p-0" align="start">
-          <Command shouldFilter={false}>
-            <CommandInput placeholder="Adres, yer, il, ilçe" value={q} onValueChange={setQ} />
-            <CommandList>
-              {konumum && !q && <CommandGroup><CommandItem onSelect={() => { sec(null); setAcik(false) }}><LocateFixed className="text-gold" />Konumum<span className="ml-auto text-xs text-muted-foreground">Şu an bulunduğun yer</span></CommandItem></CommandGroup>}
-              {q.trim().length >= 2 && !yerel.length && !uzak.length && <CommandEmpty>Yer bulunamadı</CommandEmpty>}
-              {[...yerel, ...uzak.filter(u => !yerel.some(y => y.ad === u.ad))].length > 0 && (
-                <CommandGroup>
-                  {[...yerel, ...uzak.filter(u => !yerel.some(y => y.ad === u.ad))].map((y, i) => (
-                    <CommandItem key={y.ad + i} onSelect={() => { sec(y); setAcik(false); setQ("") }}>
-                      <MapPin className="text-muted-foreground" />
-                      <span className="truncate">{y.ad}</span>
-                      <span className="ml-auto shrink-0 text-xs text-muted-foreground">{[y.tur, y.alt].filter(Boolean).join(" · ")}</span>
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              )}
-              {!q && !konumum && <div className="flex items-center gap-2 px-3 py-6 text-sm text-muted-foreground"><Search className="size-4" />Bir yer yaz</div>}
-            </CommandList>
-          </Command>
-        </PopoverContent>
-      </Popover>
+      <span aria-hidden="true" className={cn("size-3 shrink-0 rounded-full border-[3px]", nokta === "bas" && "border-gold bg-card", nokta === "son" && "rounded-[3px] border-foreground bg-foreground", nokta === "ara" && "border-muted-foreground bg-card")} />
+      <button type="button" aria-label={`${baslik} ${ad || "seçilmedi"}`} onClick={() => setAcik(true)}
+        className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3.5 text-left text-[15px]">
+        {deger || konumum ? <span className="truncate font-medium">{ad}</span> : <span className="text-muted-foreground">{yerTutucu}</span>}
+      </button>
+      {deger && temizle && <button type="button" className="wk-ikon -ml-1" aria-label={`${baslik}: ${deger.ad} kaldır`} onClick={temizle}><X aria-hidden="true" /></button>}
+      <AramaPenceresi acik={acik} kapat={kapat} baslik={baslik}>
+        <Command shouldFilter={false} className="bg-card">
+          <CommandInput placeholder="Adres, yer, il, ilçe" value={q} onValueChange={setQ} enterKeyHint="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} />
+          <CommandList>
+            {konumum && !q && <CommandGroup><CommandItem onSelect={() => { sec(null); kapat() }}><LocateFixed className="text-gold" aria-hidden="true" />Konumum<span className="ml-auto text-xs text-muted-foreground">Şu an bulunduğun yer</span></CommandItem></CommandGroup>}
+            {q.trim().length >= 2 && !liste.length && <CommandEmpty>Yer bulunamadı</CommandEmpty>}
+            {liste.length > 0 && (
+              <CommandGroup>
+                {liste.map((y, i) => (
+                  <CommandItem key={y.ad + i} value={y.ad + i} onSelect={() => { sec(y); kapat() }}>
+                    <MapPin className="text-muted-foreground" aria-hidden="true" />
+                    <span className="truncate">{y.ad}</span>
+                    <span className="ml-auto shrink-0 text-xs text-muted-foreground">{[y.tur, y.alt].filter(Boolean).join(" · ")}</span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
+            {!q && !konumum && <p className="flex items-center gap-2 px-3 py-6 text-sm text-muted-foreground"><Search className="size-4" aria-hidden="true" />Bir yer yaz</p>}
+          </CommandList>
+        </Command>
+      </AramaPenceresi>
     </div>
   )
 }

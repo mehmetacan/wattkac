@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test"
+import { profilliAc } from "./yardimci"
+
+// PWA: ana ekrana eklenen uygulama; bağlantı yokken de açılmalı
+test("manifest kurulabilir uygulama için gerekenleri taşır", async ({ page, request }) => {
+  await page.goto("/rota/")
+  const href = await page.locator('link[rel="manifest"]').getAttribute("href")
+  const r = await request.get(href!)
+  expect(r.ok()).toBeTruthy()
+  const m = await r.json()
+  expect(m.name).toBeTruthy()
+  expect(["standalone", "fullscreen", "minimal-ui"]).toContain(m.display)
+  expect(m.start_url).toBeTruthy()
+  const boy = (m.icons as { sizes: string; src: string }[]).map(i => i.sizes)
+  expect(boy).toContain("192x192"); expect(boy).toContain("512x512")
+  for (const i of m.icons) expect((await request.get(new URL(i.src, r.url()).href)).ok(), i.src).toBeTruthy()
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1)
+})
+
+test("service worker kurulur, rota sayfası çevrimdışı açılır", async ({ page, context }) => {
+  await profilliAc(page)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  // İlk açılışta denetim yoksa (ilk ziyaret) bir kez yenilenince sayfa ve dosyaları önbelleğe girer
+  await page.reload()
+  await expect(page.getByRole("button", { name: "Planla" })).toBeEnabled()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole("button", { name: "Planla" })).toBeEnabled()
+  await expect(page.getByRole("button", { name: /Togg T10X/ })).toBeVisible()
+  await context.setOffline(false)
+})
+
+test("çevrimdışıyken planlamada anlaşılır hata", async ({ page, context }) => {
+  await profilliAc(page)
+  await page.getByRole("button", { name: /^Nereye\?/ }).click()
+  await page.getByRole("dialog").getByRole("combobox").fill("İstanbul")
+  await page.getByRole("dialog").getByRole("option").first().click()
+  await context.setOffline(true)
+  await page.getByRole("button", { name: "Planla" }).click()
+  await expect(page.getByRole("alert").filter({ hasText: "Rota alınamadı" })).toBeVisible()
+  await context.setOffline(false)
+})

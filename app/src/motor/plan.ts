@@ -1,12 +1,12 @@
 // Rota planlama motoru: sitedeki (site/index.html → rpEnerji, rpCoz1, rpCozG, rpErisim…) hesabın TS karşılığı.
-// Fark: kart/uygulama kampanyaları ve gerçek (OSRM) sapma bu prototipte yok; fiyat = liste + ağın herkese açık indirimi, sapma yaklaşık.
+// Fiyat: liste + ağın indirimi + profildeki kart / uygulama kampanyası (kampanya.ts). Sapma önce yaklaşık, /api/sapma yanıtı gelince gerçek.
 import type { Arac, Fiyat, Istasyon, Yer } from "./veri"
 
-export type Ayar = { s0: number; sv: number; si: number; sx: number; sa: number; sm: number; es: boolean; guc: number; sap: number; hz: number; tk: number | null; t0: number }
+export type Ayar = { s0: number; sv: number; si: number; sx: number; sa: number; sm: number; es: boolean; guc: number; sap: number; hz: number; tk: number | null; t0: number; ag: boolean }
 export type Yol = { p: [number, number][]; km: number; dk: number; t: number[] | null; nok: Yer[]; kum: number[]; m: Map<string, [number, number]>; L: number; pr: Profil }
 export type Profil = { pos: number[]; h: number[]; ts: number[]; yk: boolean }
 export type Enerji = { E: number[]; T: number[]; taban: number; gOrt: number; sicMin: number; sicMax: number; yuks: number; ort: number }
-export type Aday = { s: Istasyon; pos: number; off: number; f: Fiyat | null; kw: number; kwYok: boolean; det: number; detDk: number; v: number }
+export type Aday = { s: Istasyon; pos: number; off: number; f: Fiyat | null; kw: number; kwYok: boolean; det: number; detDk: number; v: number; gercek: boolean }
 export type Durak = { x: Aday; var: number; cik: number; kwh: number; tl: number; sarjDk: number; var_t: number; cik_t: number }
 export type Plan = { tur: Tur; dur: Durak[]; varis: number; tl: number; surusDk: number; sarjDk: number; s0: number; kwh: number; varis_t: number; siG?: number; avmCikan: number }
 export type Tur = "ucuz" | "hizli"
@@ -30,7 +30,7 @@ export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr">
   const parca: any[] = []
   for (let i = 0; i < nok.length - 1; i++) {
     const a = nok[i], b = nok[i + 1]
-    const j = await fetch(`api/rota?a=${a.lat.toFixed(4)},${a.lon.toFixed(4)}&b=${b.lat.toFixed(4)},${b.lon.toFixed(4)}`).then(r => r.ok ? r.json() : null).catch(() => null)
+    const j = await fetch(`/api/rota?a=${a.lat.toFixed(4)},${a.lon.toFixed(4)}&b=${b.lat.toFixed(4)},${b.lon.toFixed(4)}`).then(r => r.ok ? r.json() : null).catch(() => null)
     if (!j || !j.ok || !Array.isArray(j.p) || j.p.length < 2) return null
     parca.push(j)
   }
@@ -57,11 +57,15 @@ export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr">
   }
   return { p, km, dk, t, nok, kum, m, L: kum[kum.length - 1] }
 }
-export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number): [number, number] {
+export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number): [number, number]
+export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number, yon: true): [number, number, number]
+export function yolNokta(y: { kum: number[]; p: [number, number][] }, m: number, yon?: boolean): number[] {
   const k = y.kum, p = y.p; m = Math.max(0, Math.min(m, k[k.length - 1])); let lo = 0, hi = k.length - 1
   while (hi - lo > 1) { const md = (lo + hi) >> 1; if (k[md] <= m) lo = md; else hi = md }
   const [a1, o1] = p[lo], [a2, o2] = p[hi], t = k[hi] > k[lo] ? (m - k[lo]) / (k[hi] - k[lo]) : 0
-  return [a1 + t * (a2 - a1), o1 + t * (o2 - o1)]
+  if (!yon) return [a1 + t * (a2 - a1), o1 + t * (o2 - o1)]
+  // yön (derece): sapma hesabında istasyondan önceki/sonraki noktada yolun gidiş yönü
+  return [a1 + t * (a2 - a1), o1 + t * (o2 - o1), Math.round((Math.atan2((o2 - o1) * Math.cos(a1 * Math.PI / 180), a2 - a1) * 180 / Math.PI + 360) % 360)]
 }
 
 // Yükseklik (site/yukseklik/<enlem>_<boylam>.bin, 100×100 Int16) ve sürüş süresi profili
@@ -72,7 +76,7 @@ async function ykYukle(nok: [number, number][]) {
     if (YK.has(a)) return YK.get(a)
     const pr = (async () => {
       try {
-        const r = await fetch(`yukseklik/${a}.bin`)
+        const r = await fetch(`/yukseklik/${a}.bin`)
         const b = r.ok ? await r.arrayBuffer() : null, v = b && b.byteLength === 20000 ? new Int16Array(b) : r.status === 404 ? 0 : null
         if (v === null) YK.delete(a); else YK.set(a, v); return v
       } catch { YK.delete(a); return null }
@@ -131,22 +135,52 @@ function tepe(a: Arac) {
 function sure(tp: number, kwh: number, kw: number) { const T = [0]; for (let s = 0; s < 100; s++) T.push(T[s] + kwh / 100 / Math.max(3, Math.min(kw * .95, tp * egri(s + .5)))); return T }
 const tt = (T: number[], x: number) => { const i = Math.min(99, Math.floor(x)); return T[i] + (T[i + 1] - T[i]) * (x - i) }
 
-// Adaylar: sapma sınırı içinde, çalışan DC istasyonlar; aynı ağın aynı yerdeki cihazlarından en güçlüsü
-export function adaylar(y: Yol, st: Istasyon[], fiyat: (s: Istasyon) => Fiyat | null, ay: Ayar): Aday[] {
+// Gerçek sapma: [ek yol m, ek süre sn] | false (alınamadı); yoksa yaklaşık (yola düz uzaklığın ~2,4 katı)
+export type SapC = Map<string, [number, number] | false>
+const SAPMA_PAY = 5000   // istasyondan önceki ve sonraki yol noktası (m)
+const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => { const r = y.m.get(s.id); return r && r[1] <= sapM / 2 + 300 && s.hasDc && !s.pasif && s.known ? r : null }
+
+// Adaylar: sapma sınırı içinde, çalışan DC istasyonlar; aynı ağın aynı yerdeki cihazlarından en güçlüsü.
+// suz: "yalnızca kullandığım ağlar ve uygulamalar" (profil) seçiliyse istasyon süzgeci
+export function adaylar(y: Yol, st: Istasyon[], fiyat: (s: Istasyon) => Fiyat | null, ay: Ayar, sapC: SapC, suz: ((s: Istasyon) => boolean) | null): Aday[] {
   const byk = new Map<string, { s: Istasyon; pos: number; off: number }>(), sapM = ay.sap * 1000
   for (const s of st) {
-    const r = y.m.get(s.id); if (!r || r[1] > sapM / 2 + 300 || r[1] * 2.4 > sapM || !s.hasDc || s.pasif || !s.known) continue
+    const r = ilkSuz(y, s, sapM); if (!r) continue
+    const g = sapC.get(s.id)
+    if (Array.isArray(g) ? g[0] > sapM : r[1] * 2.4 > sapM) continue
     if ((s.kw || 50) < ay.guc) continue
+    if (suz && !suz(s)) continue
     const k = s.brand + "|" + (s.lat * 700 | 0) + "|" + (s.lon * 550 | 0), o = byk.get(k)
     if (!o || (s.kw || 0) > (o.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] })
   }
   const l = [...byk.values()].sort((a, b) => a.pos - b.pos).map(o => {
-    const det = Math.max(300, o.off * 2.4)
-    return { ...o, f: fiyat(o.s), kw: o.s.kw || 50, kwYok: !o.s.kw, det, detDk: det / 1000 / 40 * 60 + 2, v: 0 }
+    const g = sapC.get(o.s.id), gercek = Array.isArray(g)
+    const det = gercek ? g[0] : Math.max(300, o.off * 2.4), detDk = gercek ? g[1] / 60 + 2 : det / 1000 / 40 * 60 + 2   // +2 dk: istasyona girip park etmek
+    return { ...o, f: fiyat(o.s), kw: o.s.kw || 50, kwYok: !o.s.kw, det, detDk, v: 0, gercek }
   })
   const fy = l.filter(x => x.f).map(x => x.f!.v).sort((a, b) => a - b), orta = fy.length ? fy[fy.length >> 1] : 12
   for (const x of l) x.v = x.f ? x.f.v : orta
   return l
+}
+
+// Adayların gerçek sapması (/api/sapma, 40'lık gruplar, aynı anda 3 istek). Her grup bitince haber verilir.
+export async function sapmaAl(y: Yol, st: Istasyon[], ay: Ayar, sapC: SapC, haber: (kalan: number) => void, sinyal: AbortSignal) {
+  const sapM = ay.sap * 1000, iste = st.filter(s => ilkSuz(y, s, sapM) && !sapC.has(s.id))
+  if (!iste.length) return
+  const gr: Istasyon[][] = []; for (let i = 0; i < iste.length; i += 40) gr.push(iste.slice(i, i + 40))
+  let kalan = gr.length; haber(kalan)
+  const isle = async () => {
+    for (let g; (g = gr.shift());) {
+      const l = g.map(s => { const k = y.m.get(s.id)![0], a = yolNokta(y, k - SAPMA_PAY, true), b = yolNokta(y, k + SAPMA_PAY, true)
+        return [s.lat, s.lon, a[0], a[1], a[2], b[0], b[1], b[2]].map(v => Math.round(v * 1e5) / 1e5) })
+      const j = await fetch("/api/sapma", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ l }), signal: AbortSignal.any([sinyal, AbortSignal.timeout(20000)]) })
+        .then(r => r.ok ? r.json() : null).catch(() => null)
+      if (sinyal.aborted) return
+      g.forEach((s, n) => sapC.set(s.id, j && j.ok && Array.isArray(j.l) && Array.isArray(j.l[n]) ? j.l[n] as [number, number] : false))
+      haber(--kalan)
+    }
+  }
+  await Promise.all([isle(), isle(), isle()])
 }
 
 export const AVM = /\bavm\b|al[ıi][şs]veri[şs] merkez|\bmall\b|outlet|shopping/i

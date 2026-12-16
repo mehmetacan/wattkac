@@ -1,16 +1,20 @@
-# Rota planlama — React + shadcn/ui prototipi
+# WattKaç — React uygulaması
 
-Canlı siteden (`site/`) bağımsız deneme. Canlıya yayımlanmaz.
+Sitenin React + shadcn/ui ile yeniden yazılan bölümleri. Şu an canlıda: **Rota planla** → https://wattkac.com/rota/
 
 ```bash
-cd app && npm install && npm run dev   # http://localhost:5173
+cd app && npm install
+npm run dev          # http://localhost:5173/rota/ (veri ve /api canlı siteden)
+npm run build        # dist/ (yayında site/rota/)
+npm run e2e          # E2E testler (önce build)
 ```
 
-Veri ve `/api/*` geliştirme sunucusunda wattkac.com'a yönlendirilir (`vite.config.ts`).
+Kurallar, test düzeni ve yayın: [KURALLAR.md](KURALLAR.md).
 
-Yapı: React 19 + Vite + Tailwind v4 + shadcn/ui (radix), harita react-leaflet.
-- `src/motor/` — veri yükleme ve rota planlayıcı (`site/index.html` içindeki hesabın TS karşılığı)
-- `src/components/` — YerSec, AracSec, Tercihler, PlanHarita, PlanPanel; `ui/` shadcn bileşenleri
+- `src/motor/` — veri yükleme ve rota planlayıcı (site/index.html'deki hesabın TS karşılığı)
+- `src/components/yerli.tsx` — yerli `<dialog>`, kaydırıcı, anahtar, seçim grubu (shadcn görünümünde)
+- `src/components/` — YerSec, AracSec, Tercihler, PlanHarita, PlanPanel, Kabuk (üst çubuk + bölüm çubuğu)
+- `e2e/` — Playwright testleri ve test sunucusu
 
-Prototipte eksik: kart/uygulama kampanyaları (yalnızca liste fiyatı + ağın herkese açık indirimi),
-gerçek sapma hesabı (yaklaşık), "kullandığım ağlar" süzgeci, anlık soket durumu.
+Ana sitedeki rota planlamadan farkları: kart/uygulama kampanyaları henüz yok (liste fiyatı + ağın herkese açık indirimi),
+yoldan sapma yaklaşık, "kullandığım ağlar" süzgeci ve anlık soket durumu yok.

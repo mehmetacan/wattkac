@@ -1,0 +1,71 @@
+name: E2E testler (tarayıcılar ve cihazlar)
+
+# React sayfaları (app/) ve ana site (site/) her değişiklikte gerçek tarayıcı motorlarında denenir:
+#   Chromium → Chrome / Edge / Android, Firefox, WebKit → Safari / iPhone / iPad, ayrıca PWA (service worker, çevrimdışı).
+# WebKit ayrıca macOS'ta da çalışır: Safari'ye özgü yazı tipi/çizim farklarını yakalamak için.
+on:
+  push:
+    paths: ["app/**", "site/**", ".github/workflows/e2e.yml"]
+  pull_request:
+    paths: ["app/**", "site/**", ".github/workflows/e2e.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.ad }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: Chrome + Android + PWA
+            os: ubuntu-latest
+            tarayici: chromium
+            projeler: masaustu-chrome,android-chrome,pwa-android
+          - ad: Firefox
+            os: ubuntu-latest
+            tarayici: firefox
+            projeler: masaustu-firefox
+          - ad: Safari + iPhone + iPad (WebKit, Linux)
+            os: ubuntu-latest
+            tarayici: webkit
+            projeler: masaustu-safari,iphone-safari,ipad-safari
+          - ad: Safari + iPhone (WebKit, macOS)
+            os: macos-latest
+            tarayici: webkit
+            projeler: masaustu-safari,iphone-safari
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Tarayıcıyı kur
+        run: npx playwright install --with-deps ${{ matrix.tarayici }}
+      - name: Testleri çalıştır
+        run: npx playwright test
+        env:
+          CI: "1"
+          PW_PROJELER: ${{ matrix.projeler }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rapor-${{ matrix.tarayici }}-${{ matrix.os }}
+          path: |
+            app/playwright-report
+            app/test-results
+          retention-days: 7

@@ -58,6 +58,8 @@ function Button({
       data-variant={variant}
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
+      // Form içinde istemeden gönderim olmasın: asChild değilse varsayılan type="button" (gönderme düğmesi type="submit" yazar)
+      {...(asChild ? {} : { type: "button" as const })}
       {...props}
     />
   )
