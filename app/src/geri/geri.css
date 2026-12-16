@@ -1,0 +1,13 @@
+/* Geri bildirim sayfası: ana sitedeki (site/index.html) geri bildirim formu CSS'inin aynısı. Ortak kurallar harita.css, kampanyalar.css ve profil.css'ten gelir. */
+@layer components {
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin-top:6px;cursor:pointer;min-height:44px}
+.fb label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.fb textarea,.fb input[type=text],.fb input[type=email]{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:12px;padding:12px;font:15px var(--font)}
+.fb textarea{min-height:130px;resize:vertical}
+.fb .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.fb .ctx{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px}
+.fbmsg{margin-top:12px;font-weight:700}.fbmsg.ok{color:var(--g)}.fbmsg.err{color:var(--r)}
+.search,select,.field,.fb textarea,.fb input[type=text],.fb input[type=email]{border-radius:var(--r-md);border:1px solid var(--line2);background:var(--ctl);color:var(--txt);font-family:var(--font)}
+.search::placeholder,.field::placeholder,.fb textarea::placeholder,.fb input::placeholder{color:var(--mut);opacity:1}.fbtn{border-radius:var(--r-md);min-width:48px;justify-content:center}
+.search:focus,select:focus,.field:focus,.fb textarea:focus,.fb input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+}

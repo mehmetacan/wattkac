@@ -79,3 +79,15 @@ test("profilim sayfası çevrimdışı açılır", async ({ page, context }) => 
   await expect(page.getByRole("button", { name: "Kartlarım", exact: true })).toBeVisible()
   await context.setOffline(false)
 })
+
+test("geri bildirim sayfası çevrimdışı açılır", async ({ page, context }) => {
+  await page.goto("/geri/")
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect(page.getByRole("heading", { name: "Geri bildirim" })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole("heading", { name: "Geri bildirim" })).toBeVisible()
+  await context.setOffline(false)
+})

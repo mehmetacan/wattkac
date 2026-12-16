@@ -1,5 +1,6 @@
 // Profilim sayfası (/profil/): ana sitedeki v-profil'in React karşılığı (renderProfile, psAc/psCiz, aracAc, hs*, push*, profil kodu).
 // Sınıf adları ve görünüm birebir. Seçimler localStorage'daki "wattkac.profil.v1"e yazılır; diğer sayfalar aynı kaydı okur.
+import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useCallback, useEffect, useReducer, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
@@ -101,6 +102,7 @@ export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
         </div>
         <div className="fs-f"><button type="button" className="btn primary" id="gs-ok" onClick={kapatY}>Tamam</button></div>
       </Pencere>
+      <GeriBildirimKarti />
       <TipKutu />
     </div>
   )
@@ -200,7 +202,7 @@ export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
         else setIosKur(true) }}>Ana ekrana ekle</button>}
     </div>}
     {iosKur && <p className="note" role="status"><b>Ana ekrana ekle</b> Safari'de alttaki Paylaş düğmesine, sonra «Ana Ekrana Ekle»ye dokun.</p>}
-    <div className="row plinks"><a className="linkbtn" href="/#g=geri">Geri bildirim gönder</a>
+    <div className="row plinks"><a className="linkbtn" href="/geri/">Geri bildirim gönder</a>
       <button type="button" className="linkbtn danger" id="p-reset" onClick={() => { if (confirm("Seçtiğin kartlar, uygulamalar ve araçlar silinsin mi?")) { profilAta(K, bosProfil()); degisti(); pmsg("Seçimlerin silindi.") } }}>Seçimlerimi sıfırla</button></div>
 
     <SecimPenceresi k={ps} K={K} kapat={kapatPs} degisti={degisti} />

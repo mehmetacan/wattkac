@@ -1,4 +1,5 @@
 // Harita sayfası: ana sitedeki v-harita'nın React karşılığı. Durum motor.ts'deki M'de; React useSyncExternalStore ile çizer.
+import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
@@ -463,6 +464,7 @@ export function Harita() {
       <YolMenusu />
       <YolTarifi />
       <Yardim />
+      <GeriBildirimKarti />
       <TipKutu />
     </div>
   )

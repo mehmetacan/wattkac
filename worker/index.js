@@ -284,7 +284,7 @@ async function bildirim(request, url, env) {
     const y = await env.DB.prepare("SELECT gb_id, yanit FROM gb_takip WHERE endpoint = ? AND push = 'gonderildi' ORDER BY gb_id LIMIT 1").bind(endpoint).first();
     if (y) {
       await env.DB.prepare("UPDATE gb_takip SET push = 'okundu' WHERE gb_id = ?").bind(y.gb_id).run();
-      return json({ ok: true, baslik: "WattKaç: geri bildirimin çözüldü ✅", metin: temiz(y.yanit || GB_YANIT, 140), url: "./#gb=" + y.gb_id, tag: "wk-gb" });
+      return json({ ok: true, baslik: "WattKaç: geri bildirimin çözüldü ✅", metin: temiz(y.yanit || GB_YANIT, 140), url: "./harita/#gb=" + y.gb_id, tag: "wk-gb" });
     }
     const r = await env.DB.prepare("SELECT bekleyen FROM abone WHERE endpoint = ?").bind(endpoint).first();
     let d = null; try { d = r && r.bekleyen ? JSON.parse(r.bekleyen) : null; } catch {}

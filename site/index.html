@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* Harita React sayfasına taşındı (/harita/, app/ klasörü; 16 Aralık 2026). Açılış ekranı harita olan bağlantılar (#g yok ya da #g=harita,
-   #kamp=…, #ist=…) sayfa yüklenmeden oraya gider. İlk ziyarette hızlı kurulum burada kalır; kurulum kapanınca /harita/'ya geçilir.
-   Geri bildirim çözüldü bildirimi (#gb=…) burada açılır. */
+   #kamp=…, #ist=…, #gb=… geri bildirim çözüldü bildirimi) sayfa yüklenmeden oraya gider. */
 var WK_OB = function () {
   try {
     if (localStorage.getItem("wk.kurulum")) return false;
@@ -17,6 +16,7 @@ var WK_HARITA = function () {
   var p = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams();
   if (p.get("kamp")) q.set("kamp", p.get("kamp"));
   if (p.get("ist")) q.set("ist", p.get("ist"));
+  if (p.get("gb")) q.set("gb", p.get("gb"));
   var h = q.toString();
   return "/harita/" + location.search + (h ? "#" + h : "");
 };
@@ -28,11 +28,21 @@ var WK_KAMP = function (p) {
   var h = q.toString();
   return "/kampanya/" + location.search + (h ? "#" + h : "");
 };
+/* Geri bildirim de React sayfasında (/geri/; 16 Aralık 2026): haritadaki "Hata bildir" istasyonu fbs/fbc/fbl ile taşır.
+   Böylece ana sitenin bütün bölümleri React sayfalarında; bu sayfa yalnızca eski bağlantıları yönlendirir. */
+var WK_GERI = function (p) {
+  var q = new URLSearchParams();
+  ["fbs", "fbc", "fbl"].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
+  var h = q.toString();
+  return "/geri/" + location.search + (h ? "#" + h : "");
+};
 (function () {
   var p = new URLSearchParams(location.hash.slice(1)), g = p.get("g");
-  if ((!g || g === "harita") && !p.get("gb")) location.replace(WK_HARITA());
-  else if (g === "kamp") location.replace(WK_KAMP(p));
+  if (g === "kamp") location.replace(WK_KAMP(p));
   else if (g === "profil") location.replace("/profil/" + location.search);
+  else if (g === "rota") location.replace("/rota/" + location.search);
+  else if (g === "geri") location.replace(WK_GERI(p));
+  else location.replace(WK_HARITA());
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -2614,6 +2624,8 @@ function show(v) {
   if (v === "rota") { const git = () => S.view === v ? location.replace("/rota/") : location.assign("/rota/"); git(); return; }
   // Harita da React sayfasında (/harita/). İlk ziyarette hızlı kurulum açıkken burada kalınır; kurulum kapanınca geçilir (closeSheets).
   // Profilim de React sayfasında (/profil/; hızlı kurulum artık /harita/'da açılır)
+  if (v === "geri") { const p = new URLSearchParams(); FB.sid && p.set("fbs", FB.sid); FB.ctx && p.set("fbc", FB.ctx); FB.ll && p.set("fbl", FB.ll);
+    S.view === v || !S.view ? location.replace(WK_GERI(p)) : location.assign(WK_GERI(p)); return; }
   if (v === "profil") { S.view === v || !S.view ? location.replace("/profil/") : location.assign("/profil/"); return; }
   if (v === "harita") { S.view === v || !S.view ? location.replace(WK_HARITA()) : location.assign(WK_HARITA()); return; }
   if (v === "kamp") {
