@@ -35,6 +35,16 @@ export const fold = (s: unknown) => String(s).toLocaleLowerCase("tr").replace(/�
 export const tarKey = (n: string) => fold(n || "").replace(/[^a-z0-9]/g, "")
 export const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 const tr = (a: string, b: string) => a.localeCompare(b, "tr")
+// Kampanya kimliği (bağlantılarda #kamp=…): veride "id" varsa o; yoksa kurum kimliği + kısa ad, sadeleştirilmiş; aynı ad ikinci kez geçerse "-2"
+const slug = (x?: string) => fold(x || "").replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "")
+export function kampIdleri(C: Kamp[]) {
+  const n = new Map<string, number>(), m = new WeakMap<Kamp, string>()
+  C.forEach(c => {
+    const id = (c as Kamp & { id?: string }).id, b = id ? String(id) : `${c.kid}-${slug(c.tip === "ag" ? (c.kisa || c.big) : c.big)}`, k = (n.get(b) || 0) + 1
+    n.set(b, k); m.set(c, k > 1 ? `${b}-${k}` : b)
+  })
+  return m
+}
 export const todayIst = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10)
 
 // Haftanın belli günleri / ayın son günü (Türkiye saati)

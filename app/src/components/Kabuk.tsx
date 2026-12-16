@@ -3,7 +3,7 @@ const Ikon = ({ d }: { d: React.ReactNode }) => <svg viewBox="0 0 24 24" fill="n
 const BOLUM: { id: string; ad: string; href: string; ikon: React.ReactNode }[] = [
   { id: "harita", ad: "Harita", href: "/harita/", ikon: <Ikon d={<><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z" /><path d="M9 4v13.5M15 6.5V20" /></>} /> },
   { id: "rota", ad: "Rota planla", href: "/rota/", ikon: <Ikon d={<><path d="M1.5 22 6.5 3" /><path d="M14 22 10 3" /><path d="M7.8 21.5v-2.4M8 15.6v-2.2M8.2 10.2V8.4M8.3 5.6v-1" strokeWidth={1.7} /><path d="M19 14.6s-3.8-3.3-3.8-6.4a3.8 3.8 0 0 1 7.6 0c0 3.1-3.8 6.4-3.8 6.4z" /><path d="m19.6 6.2-1.4 2.1H20l-1.4 2.1" strokeWidth={1.4} /></>} /> },
-  { id: "kamp", ad: "Kampanyalar", href: "/#g=kamp", ikon: <Ikon d={<><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><path d="M7.5 7.5h.01" /></>} /> },
+  { id: "kamp", ad: "Kampanyalar", href: "/kampanya/", ikon: <Ikon d={<><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" /><path d="M7.5 7.5h.01" /></>} /> },
   { id: "profil", ad: "Profilim", href: "/#g=profil", ikon: <Ikon d={<><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" /></>} /> },
 ]
 

@@ -359,7 +359,7 @@ async function bildirimGonder(env, gonder = fetch) {
       islemler.push(env.DB.prepare("DELETE FROM gonderim WHERE abone_id = ?").bind(a.id), env.DB.prepare("DELETE FROM abone WHERE id = ?").bind(a.id));
     } else if (durum >= 200 && durum < 300) {
       giden++;
-      const icerik = JSON.stringify({ baslik: temiz(`${c.kurum}: ${c.big}`, 80), metin: temiz(c.det, 140), url: "./#g=kamp&bana=1" });
+      const icerik = JSON.stringify({ baslik: temiz(`${c.kurum}: ${c.big}`, 80), metin: temiz(c.det, 140), url: "./kampanya/#bana=1" });
       islemler.push(env.DB.prepare("INSERT OR IGNORE INTO gonderim (abone_id, kampanya, gun) VALUES (?, ?, ?)").bind(a.id, c.anahtar, gun),
         env.DB.prepare("UPDATE abone SET son_gun = ?1, bakildi = ?1, bekleyen = ?2 WHERE id = ?3").bind(gun, icerik, a.id));
     } // başka hata: dokunma, sonraki çalışmada yeniden denenir

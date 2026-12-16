@@ -2,7 +2,7 @@
    Durum tek bir değişebilir nesnede (M) tutulur; her değişiklikten sonra degisti() React'e haber verir (useSyncExternalStore).
    İşaretler ve yol çizgisi Leaflet katmanlarına doğrudan çizilir (binlerce işaret: React ağacına girmez). */
 import L from "leaflet"
-import { ALL, fold, gunlu, gunOk, gunTxt, kampKey, motorKur, profilOku, reEsc, seciliKamp, tarKey } from "@/motor/kampanya"
+import { ALL, fold, kampIdleri, gunlu, gunOk, gunTxt, kampKey, motorKur, profilOku, reEsc, seciliKamp, tarKey } from "@/motor/kampanya"
 import type { Fiyat, Indirim, Kamp, Motor } from "@/motor/kampanya"
 import { durumIste as durumIsteListe } from "@/motor/durum"
 import { an, INAPP } from "@/lib/olay"
@@ -566,16 +566,9 @@ export function tutamakTik() {
 /* ---------- Kampanya filtresi ----------
    Kampanya kimliği (kampId): veride "id" varsa o; yoksa kurum kimliği + kampanyanın kısa adı, sadeleştirilmiş. Aynı ad iki kez geçerse ikincisine "-2".
    Bağlantıda yalnızca kurum kimliği de yazılabilir (#kamp=rotawatt): kurumun tek kampanyası varsa o seçilir. */
-const slug = (x?: string) => fold(x || "").replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "")
-const KID = new WeakMap<Kamp, string>()
+let KID = new WeakMap<Kamp, string>()
 export const kampId = (c: Kamp) => KID.get(c) || ""
-function kampIdler() {
-  const n = new Map<string, number>()
-  K.C.forEach(c => {
-    const b = (c as Kamp & { id?: string }).id ? String((c as Kamp & { id?: string }).id) : `${c.kid}-${slug(c.tip === "ag" ? (c.kisa || c.big) : c.big)}`, k = (n.get(b) || 0) + 1
-    n.set(b, k); KID.set(c, k > 1 ? `${b}-${k}` : b)
-  })
-}
+function kampIdler() { KID = kampIdleri(K.C) }
 export function kampBul(id: string) {
   if (!id) return null
   const c = K.C.find(x => kampId(x) === id); if (c) return c
