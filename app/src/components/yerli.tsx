@@ -115,3 +115,7 @@ export function AramaPenceresi({ acik, kapat, baslik, children }: { acik: boolea
     </dialog>
   )
 }
+
+// Pencereyi açan düğme önce odağı alır: macOS/iOS Safari tıklanan düğmeye odak vermez; o zaman pencere kapanınca
+// odak sayfa gövdesine düşer (VoiceOver ve klavye kullanıcısı yerini kaybeder). Yerli <dialog> kapanınca odağı buraya döndürür.
+export const acan = (ac: () => void) => (e: { currentTarget: HTMLElement }) => { e.currentTarget.focus({ preventScroll: true }); ac() }

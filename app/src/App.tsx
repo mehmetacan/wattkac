@@ -9,7 +9,7 @@ import { Tercihler } from "@/components/Tercihler"
 import { PlanHarita } from "@/components/PlanHarita"
 import { PlanPanel } from "@/components/PlanPanel"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
-import { Aralik, SecimGrubu } from "@/components/yerli"
+import { Aralik, SecimGrubu, acan } from "@/components/yerli"
 import { adaylar, alternatif, at, coz, enerji, net, profil, sapmaAl, yolAl } from "@/motor/plan"
 import type { Ayar, Durum, SapC, Tur, Yol } from "@/motor/plan"
 import { AgSecimi } from "@/components/AgSecimi"
@@ -174,7 +174,7 @@ export default function App() {
           ust={<>
             <Button variant="secondary" className="h-10 rounded-full bg-card shadow-md" onClick={kapat}><ArrowLeft aria-hidden="true" />Düzenle</Button>
             <SecimGrubu ad="Plan türü" gizliBaslik className="flex-1 md:flex-none" l={["ucuz", "hizli"] as Tur[]} deger={tur} degis={v => { setTur(v); setAcik(-1) }} yaz={v => v === "ucuz" ? "En ucuz" : "En hızlı"} hap />
-            <Button variant="secondary" size="icon" className="size-10 shrink-0 rounded-full bg-card shadow-md" aria-label="Tercihler" aria-haspopup="dialog" onClick={() => setTercih(true)}><SlidersHorizontal aria-hidden="true" /></Button>
+            <Button variant="secondary" size="icon" className="size-10 shrink-0 rounded-full bg-card shadow-md" aria-label="Tercihler" aria-haspopup="dialog" onClick={acan(() => setTercih(true))}><SlidersHorizontal aria-hidden="true" /></Button>
           </>}>
           <PlanPanel yol={yol} plan={plan} en={D.en} arac={arac} t0={ay.t0} s0={ay.s0} si={ay.si} sm={ay.sm} hz={ay.hz} acik={acik} alts={alts}
             durakAc={setAcik} durakCikar={durakCikar} altSec={altSec} tercihAc={() => setTercih(true)}

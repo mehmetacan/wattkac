@@ -45,3 +45,6 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 - Ana site tümüyle taşınana kadar iki kopya vardır: `site/index.html`'de bir kural değişirse aynı değişiklik `kampanya.ts`'e de yapılır.
 - 16 Aralık 2026'da iki motor 7.727 DC istasyonda boş ve dolu profille karşılaştırıldı; fiyat ve kampanya sahibi bire bir aynı çıktı.
 - Testte günlük veriye bağlı kalmamak için kart kampanyası `page.route` ile eklenen örnek bir bankayla denenir (`e2e/kampanya.spec.ts`).
+
+## Safari notu
+- macOS/iOS Safari tıklanan düğmeye odak vermez. Pencere açan düğmeler `acan()` ile önce odağı alır, böylece pencere kapanınca odak o düğmeye döner. Bu farkı yalnızca CI'daki macOS işi yakalar; Linux WebKit'te görünmez.

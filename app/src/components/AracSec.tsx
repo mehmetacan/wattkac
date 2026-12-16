@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Car, Check, ChevronsUpDown } from "lucide-react"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Button } from "@/components/ui/button"
-import { AramaPenceresi } from "@/components/yerli"
+import { AramaPenceresi, acan } from "@/components/yerli"
 import type { Arac } from "@/motor/veri"
 import { vg } from "@/lib/bicim"
 
@@ -13,7 +13,7 @@ export function AracSec({ araclar, benim, secili, sec }: { araclar: Arac[]; beni
   const [acik, setAcik] = useState(false), ad = secili ? `${aracAd(secili)} · ${secili.surum}` : "Aracını seç"
   return (
     <div className="space-y-1.5">
-      <Button variant="outline" aria-haspopup="dialog" aria-label={`Araç: ${ad}`} className="h-12 w-full justify-between rounded-xl bg-card px-3.5 text-[15px] font-semibold" onClick={() => setAcik(true)}>
+      <Button variant="outline" aria-haspopup="dialog" aria-label={`Araç: ${ad}`} className="h-12 w-full justify-between rounded-xl bg-card px-3.5 text-[15px] font-semibold" onClick={acan(() => setAcik(true))}>
         <span className="flex min-w-0 items-center gap-2"><Car className="size-4 text-gold" aria-hidden="true" /><span className="truncate">{ad}</span></span>
         <ChevronsUpDown className="size-4 opacity-50" aria-hidden="true" />
       </Button>

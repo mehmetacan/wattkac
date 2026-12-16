@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import type { Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import { at, avmAcik, avmMi, avmTxt } from "@/motor/plan"
+import { acan } from "@/components/yerli"
 import type { Arac } from "@/motor/veri"
 import { adet, cevre, km, pretty, saat, sayi, sure, tl, vg } from "@/lib/bicim"
 import { cn } from "@/lib/utils"
@@ -67,7 +68,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
       </p>
       {plan?.siG != null && (
         <div className="flex gap-2 rounded-xl bg-warn-soft p-3 text-[13px] leading-snug text-warn"><TriangleAlert className="mt-0.5 size-4 shrink-0" />
-          <span>Ayarlarınla plan çıkmadı: istasyonlara en az %{p.si} yerine <b>%{plan.siG}</b> şarjla varılacak şekilde planlandı. <button type="button" className="font-bold underline" onClick={p.tercihAc}>Tercihleri aç</button></span></div>
+          <span>Ayarlarınla plan çıkmadı: istasyonlara en az %{p.si} yerine <b>%{plan.siG}</b> şarjla varılacak şekilde planlandı. <button type="button" className="font-bold underline" onClick={acan(p.tercihAc)}>Tercihleri aç</button></span></div>
       )}
       {p.sapBek > 0 && <p role="status" className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2 text-[13px] text-muted-foreground"><Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />İstasyonlara gerçek sapmalar hesaplanıyor; plan birazdan güncellenecek…</p>}
       <Profil yol={yol} plan={plan} />
@@ -75,7 +76,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
         <Card className="rounded-2xl p-4"><h3 className="font-bold">Bu ayarlarla plan bulunamadı</h3><p className="text-sm text-muted-foreground">{p.ulasmaz != null
           ? `Başlangıç şarjınla (%${p.s0}) yol üstündeki ilk hızlı şarj istasyonuna (${adet(p.ulasmaz)}. km) güvenli şarjla ulaşılamıyor. Başlangıç şarjını yükselt ya da yola çıkmadan şarj et.`
           : `Yol üzerinde menzilin içinde uygun istasyon yok. Başlangıç şarjını ya da durakta en fazla şarj sınırını yükselt, istasyonun en düşük gücünü azalt, yoldan sapma sınırını büyüt${p.agSuz ? " veya “yalnızca kullandığım şarj ağları” seçeneğini kapat" : ""}.`}</p>
-          <div className="flex gap-2"><Button variant="secondary" onClick={p.tercihAc}>Tercihleri aç</Button>{p.sifirla && <Button variant="ghost" onClick={p.sifirla}><RotateCcw />Durakları sıfırla</Button>}</div></Card>
+          <div className="flex gap-2"><Button variant="secondary" onClick={acan(p.tercihAc)}>Tercihleri aç</Button>{p.sifirla && <Button variant="ghost" onClick={p.sifirla}><RotateCcw />Durakları sıfırla</Button>}</div></Card>
       ) : (
         <ol className="relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[13px] before:w-0.5 before:bg-border">
           <li className="relative pl-10"><span className="absolute top-1 left-0 size-7 rounded-full border-[3px] border-fill-strong bg-card" />

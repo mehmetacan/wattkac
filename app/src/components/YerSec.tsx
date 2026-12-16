@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { LocateFixed, MapPin, Search, X } from "lucide-react"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { AramaPenceresi } from "@/components/yerli"
+import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
 
@@ -30,7 +30,7 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle 
   return (
     <div className="flex items-center gap-3">
       <span aria-hidden="true" className={cn("size-3 shrink-0 rounded-full border-[3px]", nokta === "bas" && "border-gold bg-card", nokta === "son" && "rounded-[3px] border-foreground bg-foreground", nokta === "ara" && "border-muted-foreground bg-card")} />
-      <button type="button" aria-label={`${baslik} ${ad || "seçilmedi"}`} onClick={() => setAcik(true)}
+      <button type="button" aria-label={`${baslik} ${ad || "seçilmedi"}`} onClick={acan(() => setAcik(true))}
         className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3.5 text-left text-[15px]">
         {deger || konumum ? <span className="truncate font-medium">{ad}</span> : <span className="text-muted-foreground">{yerTutucu}</span>}
       </button>
