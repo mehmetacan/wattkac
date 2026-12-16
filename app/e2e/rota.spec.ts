@@ -33,13 +33,38 @@ test.describe("Rota formu", () => {
     await expect(alan).toBeFocused()
   })
 
-  test("ara durak eklenir ve kaldırılır", async ({ page }) => {
+  test("ara durak eklenir (arama hemen açılır) ve kaldırılır", async ({ page }) => {
     await profilliAc(page)
     await page.getByRole("button", { name: "Ara durak ekle" }).click()
-    await yerSec(page, "Ara durak", "Burdur")
-    await expect(page.getByRole("button", { name: /Burdur kaldır/ })).toBeVisible()
+    const d = page.getByRole("dialog", { name: "Ara durak" })
+    await expect(d.getByRole("combobox")).toBeFocused()
+    await d.getByRole("combobox").fill("Burdur")
+    await d.getByRole("option", { name: /^Burdur/ }).first().click()
+    await expect(d).toBeHidden()
     await page.getByRole("button", { name: /Burdur kaldır/ }).click()
     await expect(page.getByRole("button", { name: /^Ara durak (seçilmedi|Burdur)$/ })).toHaveCount(0)
+  })
+
+  test("yer seçilmemiş ara durak da kaldırılır", async ({ page }) => {
+    await profilliAc(page)
+    await page.getByRole("button", { name: "Ara durak ekle" }).click()
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("button", { name: "Ara durak seçilmedi" })).toBeVisible()
+    await page.getByRole("button", { name: "Boş ara durak kaldır" }).click()
+    await expect(page.getByRole("button", { name: "Ara durak seçilmedi" })).toHaveCount(0)
+  })
+
+  test("üç ara durakla sayfa kaymaz, Planla görünür kalır", async ({ page }) => {
+    await profilliAc(page)
+    for (let i = 0; i < 3; i++) { await page.getByRole("button", { name: "Ara durak ekle" }).click(); await page.keyboard.press("Escape") }
+    await expect(page.getByRole("button", { name: "Ara durak seçilmedi" })).toHaveCount(3)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(1)
+    await expect(page.getByRole("button", { name: "Planla" })).toBeInViewport()
+    // Kartın altındaki alanlar kartın içinde kaydırılarak erişilir
+    const s0 = page.getByRole("slider", { name: "Başlangıçta şarjım" })
+    await s0.scrollIntoViewIfNeeded()
+    await expect(s0).toBeInViewport()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
   })
 
   test("araç seçme penceresinde arama", async ({ page }) => {

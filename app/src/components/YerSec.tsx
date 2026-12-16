@@ -6,11 +6,12 @@ import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
 
 // Yer seçici: il/ilçe listesi anında, adres ve işyerleri /api/yer'den
-export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle }: {
+export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle, ilkAcik }: {
   deger: Yer | null; yerler: Yer[]; yerTutucu: string; konumum?: boolean; nokta: "bas" | "son" | "ara"
-  sec: (y: Yer | null) => void; temizle?: () => void
+  sec: (y: Yer | null) => void; temizle?: () => void; ilkAcik?: boolean
 }) {
-  const [acik, setAcik] = useState(false), [q, setQ] = useState(""), [uzak, setUzak] = useState<Yer[]>([]), zaman = useRef(0)
+  // ilkAcik: yeni eklenen ara durakta arama penceresi hemen açılır
+  const [acik, setAcik] = useState(!!ilkAcik), [q, setQ] = useState(""), [uzak, setUzak] = useState<Yer[]>([]), zaman = useRef(0)
   const yerel = useMemo(() => {
     const w = fold(q.trim()); if (w.length < 2) return []
     return yerler.filter(y => fold(y.ad).startsWith(w)).sort((a, b) => (a.tur === "İl" ? 0 : 1) - (b.tur === "İl" ? 0 : 1)).slice(0, 6)
@@ -34,7 +35,7 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle 
         className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3.5 text-left text-[15px]">
         {deger || konumum ? <span className="truncate font-medium">{ad}</span> : <span className="text-muted-foreground">{yerTutucu}</span>}
       </button>
-      {deger && temizle && <button type="button" className="wk-ikon -ml-1" aria-label={`${baslik}: ${deger.ad} kaldır`} onClick={temizle}><X aria-hidden="true" /></button>}
+      {temizle && <button type="button" className="wk-ikon -ml-1" aria-label={deger ? `${baslik}: ${deger.ad} kaldır` : `Boş ${baslik.toLocaleLowerCase("tr")} kaldır`} onClick={temizle}><X aria-hidden="true" /></button>}
       <AramaPenceresi acik={acik} kapat={kapat} baslik={baslik}>
         <Command shouldFilter={false} className="bg-card">
           <CommandInput placeholder="Adres, yer, il, ilçe" value={q} onValueChange={setQ} enterKeyHint="search" autoCorrect="off" autoCapitalize="none" spellCheck={false} />

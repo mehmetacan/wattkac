@@ -58,6 +58,8 @@ export default function App() {
   const [veri, setVeri] = useState<Veri | null>(null), [hata, setHata] = useState("")
   const [a, setA] = useState<Yer | null>(null), [b, setB] = useState<Yer | null>(null), [ara, setAra] = useState<(Yer | null)[]>([])
   const [arac, setArac] = useState<Arac | null>(null)
+  // Ara durakların kalıcı anahtarları (ortadaki silinince diğerlerinin penceresi/odağı karışmasın)
+  const araSay = useRef(0), [araK, setAraK] = useState<number[]>([]), [yeniAra, setYeniAra] = useState(-1)
   const [ay, setAy] = useState<Ayar>(() => ({ ...VARSAYILAN, ...ayarOku(), t0: Date.now() }))
   const [yol, setYol] = useState<Yol | null>(null), [tur, setTur] = useState<Tur>("ucuz"), [acik, setAcik] = useState(-1)
   const [zorla, setZorla] = useState<Set<string>>(new Set()), [haric, setHaric] = useState<Set<string>>(new Set())
@@ -145,7 +147,7 @@ export default function App() {
     const kalan = yol.nok.slice(1, -1).filter((_, i) => yol.kum[yol.ara[i]] > gecti + 2000)
     const hata = await yolKur([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]])
     if (hata) return hata
-    setA(null); setAra(kalan); set({ s0: Math.max(5, Math.round(sarj / 5) * 5) }); setAy(o => ({ ...o, t0: Date.now() }))
+    setA(null); setAra(kalan); setAraK(kalan.map(() => araSay.current++)); set({ s0: Math.max(5, Math.round(sarj / 5) * 5) }); setAy(o => ({ ...o, t0: Date.now() }))
     return ""
   }
 
@@ -160,15 +162,17 @@ export default function App() {
       <main className={cn("mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col p-4 pb-[calc(72px+var(--alt-bosluk))] md:pb-4", ekran === "plan" && "hidden")}>
         <form className="flex min-h-0 flex-1 flex-col gap-3" onSubmit={planla} aria-labelledby="rota-baslik" noValidate>
           <h1 id="rota-baslik" className="sr-only">Rota planla</h1>
+          {/* Kart ekrana sığmazsa (ara duraklar, küçük ekran) yalnızca kart kendi içinde kayar; sayfa ve Planla düğmesi yerinde kalır */}
           {hata ? <p role="alert" className="rounded-2xl bg-warn-soft p-4 text-sm font-semibold text-warn">{hata}</p> : (
+            <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pb-1">
             <Card className="gap-3 rounded-3xl p-4">
               <fieldset className="relative min-w-0 space-y-2">
                 <legend className="sr-only">Güzergâh</legend>
                 <YerSec nokta="bas" deger={a} yerler={veri?.yerler ?? []} yerTutucu="Konumum" konumum sec={setA} />
-                {ara.map((y, i) => <YerSec key={i} nokta="ara" deger={y} yerler={veri?.yerler ?? []} yerTutucu="Ara durak" sec={v => setAra(l => l.with(i, v))} temizle={() => setAra(l => l.toSpliced(i, 1))} />)}
+                {ara.map((y, i) => <YerSec key={araK[i]} ilkAcik={araK[i] === yeniAra} nokta="ara" deger={y} yerler={veri?.yerler ?? []} yerTutucu="Ara durak" sec={v => setAra(l => l.with(i, v))} temizle={() => { setAra(l => l.toSpliced(i, 1)); setAraK(l => l.toSpliced(i, 1)) }} />)}
                 <YerSec nokta="son" deger={b} yerler={veri?.yerler ?? []} yerTutucu="Nereye?" sec={setB} />
               </fieldset>
-              {ara.length < 3 && <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={() => setAra(l => [...l, null])}><Plus aria-hidden="true" />Ara durak ekle</Button>}
+              {ara.length < 3 && <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={() => { const k = araSay.current++; setAra(l => [...l, null]); setAraK(l => [...l, k]); setYeniAra(k) }}><Plus aria-hidden="true" />Ara durak ekle</Button>}
               <div className="grid gap-1">
                 <label htmlFor={cikisId} className="text-xs font-medium text-muted-foreground">Yola çıkış</label>
                 <Input id={cikisId} name="cikis" type="datetime-local" className="h-11 rounded-xl" value={yerelZaman(ay.t0)} onChange={e => { const t = new Date(e.target.value).getTime(); if (t) setAy(o => ({ ...o, t0: t })) }} />
@@ -183,8 +187,8 @@ export default function App() {
               </div>
               {!agOzet.bos && <AgSecimi ay={ay} set={set} ozet={agOzet} />}
             </Card>
+            </div>
           )}
-          <div className="flex-1" />
           <p id={mesajId} role="alert" aria-live="assertive" className="min-h-5 text-center text-sm font-semibold text-warn">{mesaj}</p>
           <Button type="submit" size="lg" aria-describedby={mesajId} className="h-13 shrink-0 rounded-full text-base font-extrabold shadow-sm" disabled={!veri || yuk}>
             {(yuk || (!veri && !hata)) && <Loader2 className="animate-spin" aria-hidden="true" />}{!veri && !hata ? "Veri yükleniyor…" : yuk ? "Hesaplanıyor…" : "Planla"}
