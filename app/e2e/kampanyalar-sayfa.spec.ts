@@ -134,12 +134,8 @@ test.describe("Ana siteden kampanyalara", () => {
     await expect(page).toHaveURL(/\/kampanya\/#bana=1$/)
     await expect(page.getByRole("button", { name: "Bana uyanlar" })).toHaveAttribute("aria-pressed", "true")
   })
-  test("ana sitenin alt çubuğundaki Kampanyalar React sayfasını açar", async ({ page }) => {
-    await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
-    await page.goto("/#g=geri")
-    await expect(async () => {
-      await page.locator('nav.nav [data-tab="kamp"]').click({ timeout: 2000 })
-      await expect(page).toHaveURL(/\/kampanya\/$/, { timeout: 2000 })
-    }).toPass({ timeout: 20_000 })
+  test("eski #g=kamp bağlantısı süzgeçsiz de Kampanyalar sayfasını açar", async ({ page }) => {
+    await page.goto("/#g=kamp")
+    await expect(page).toHaveURL(/\/kampanya\/$/)
   })
 })

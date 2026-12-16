@@ -81,12 +81,12 @@ export const pushOn = () => lsGet("wk.bildirim") === "1"
 export const pushAcik = () => PUSH_OK && pushOn() && Notification.permission === "granted"
 const pushBody = (sub: PushSubscription, K: Motor) => JSON.stringify({ abonelik: sub.toJSON(), profil: { banka: K.P.banka, ag: K.agler(), uyg: K.P.uyg, arac: K.P.arac, il: K.P.il } })
 const pushPost = (yol: string, body: string) => fetch("/api/bildirim/" + yol, { method: "POST", headers: { "content-type": "application/json" }, body })
-async function pushSub() { try { return await (await navigator.serviceWorker.ready).pushManager.getSubscription() } catch { return null } }
+export async function pushSub() { try { return await (await navigator.serviceWorker.ready).pushManager.getSubscription() } catch { return null } }
 export async function pushSync(K: Motor) { // profil değişince sunucudaki kayıt da güncellenir
   if (!PUSH_OK || !pushOn() || location.protocol !== "https:") return
   const s = await pushSub(); if (s) pushPost("abone", pushBody(s, K)).catch(() => {})
 }
-async function pushAbonelik() {
+export async function pushAbonelik() {
   if ((await Notification.requestPermission()) !== "granted") return null
   const reg = await navigator.serviceWorker.ready, eski = await reg.pushManager.getSubscription()
   if (eski) return eski

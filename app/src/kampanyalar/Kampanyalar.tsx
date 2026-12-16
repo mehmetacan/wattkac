@@ -1,5 +1,6 @@
 // Kampanyalar sayfası (/kampanya/): ana sitedeki v-kamp'ın React karşılığı (site/index.html → readHash/writeHash, buildFilters,
 // renderQuick, match, card, render, markSeen). Sınıf adları ve görünüm birebir; durum adres çubuğunda (#banka=…&ag=…&tip=…&q=…&sirala=…&bana=…).
+import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
@@ -203,7 +204,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
         <TipDugme cls="rp-ib" tip={`Bu dönem resmi sayfasında doğrulanmış şarj kampanyası olmayan: ${yok.join(", ")}.`} label="Kampanyası olmayanlar">{IC.bilgi}</TipDugme></p>}
       <footer>
         Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir; katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir.
-        <br /><a className="linkbtn" href="/#g=geri">Hata mı gördün? Bildir</a>
+        <br /><a className="linkbtn" href="/geri/">Hata mı gördün? Bildir</a>
         <nav className="seolinks" aria-label="Şarj ağları"><a href="/kampanyalar/">Tüm kampanyalar</a> · <a href="/sarj-agi/">Şarj ağları ve fiyatlar</a> ·{" "}
           {([["trugo", "Trugo"], ["zes", "ZES"], ["esarj", "Eşarj"], ["shell-recharge", "Shell Recharge"], ["voltrun", "Voltrun"], ["otopriz", "Otopriz"], ["ovolt", "Ovolt"], ["wat-mobilite", "WAT Mobilite"], ["astor-sarj", "ASTOR"]] as const)
             .map(([u, a], i) => <span key={u}>{i > 0 && " · "}<a href={`/sarj-agi/${u}/`}>{a}</a></span>)}</nav>
@@ -251,6 +252,7 @@ function Sayfa({ onYardim, children }: { onYardim: () => void; children: ReactNo
         onClick={e => { e.currentTarget.focus({ preventScroll: true }); onYardim() }}><span aria-hidden="true" className="text-lg font-extrabold">?</span></button>} />
       <BolumCubugu secili="kamp" />
       <main className="view wrap kamp-sayfa" aria-label="Kampanyalar">{children}</main>
+      <GeriBildirimKarti />
       <TipKutu />
     </div>
   )

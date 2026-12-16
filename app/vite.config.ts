@@ -12,7 +12,7 @@ export default defineConfig({
   base: "/",
   build: {
     target: "es2022", assetsDir: "app-assets",
-    rollupOptions: { input: { rota: path.resolve(__dirname, "rota/index.html"), harita: path.resolve(__dirname, "harita/index.html"), kampanya: path.resolve(__dirname, "kampanya/index.html"), profil: path.resolve(__dirname, "profil/index.html") } },
+    rollupOptions: { input: { rota: path.resolve(__dirname, "rota/index.html"), harita: path.resolve(__dirname, "harita/index.html"), kampanya: path.resolve(__dirname, "kampanya/index.html"), profil: path.resolve(__dirname, "profil/index.html"), geri: path.resolve(__dirname, "geri/index.html") } },
   },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
