@@ -675,3 +675,16 @@ dialog.ob .chip svg{display:inline-block;width:16px;height:16px;vertical-align:-
 @media (max-width:359.98px){.yerk-d{grid-template-columns:1fr}}
 /* Ağın saat bazlı indirimi (detay satırı): adın önünde küçük saat simgesi */
 .nl .nk .nsa{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--mut)}.nl .nk .nsa svg{width:15px;height:15px}
+
+/* Konum noktası dokunulabilir ("Bu konumu kaydet"); kayıtlı yer penceresi */
+.mek{cursor:pointer}
+#kay-l{display:flex;flex-direction:column;align-items:stretch}
+.yol button.dir{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:12px;border:0;background:none;color:var(--txt);font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer}
+.yol button.dir:hover,.yol button.dir:focus-visible{background:var(--ctl)}
+.yol button.dir i{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--gold,#F5B700);color:#1a1a1a}
+.yol button.dir i svg{width:19px;height:19px}
+.yol button.dir small{display:block;font-weight:500;font-size:12.5px;color:var(--mut,#64748B)}
+.kay-d{display:flex;gap:8px;padding:8px 2px 2px}.kay-d .field{flex:1;min-width:0}
+.kay-n{font-size:12.5px;color:var(--mut,#64748B);margin:8px 6px 0}
+.mqi .yi svg{width:18px;height:18px}
+.kay-d .field{background:var(--card2,var(--ctl));color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 15px var(--font,inherit)}

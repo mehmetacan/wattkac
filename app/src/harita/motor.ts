@@ -7,6 +7,7 @@ import type { Fiyat, Indirim, Kamp, Motor } from "@/motor/kampanya"
 import { durumIste as durumIsteListe } from "@/motor/durum"
 import { an, INAPP } from "@/lib/olay"
 import { photonAra } from "@/lib/yerAra"
+import { kayitliAbone, kayitliOku, type KTur } from "@/lib/kayitliYer"
 
 /* ---------- Türler ---------- */
 export type HIst = {
@@ -20,7 +21,7 @@ export type HIst = {
   d: number; mode: "ac" | "dc" | null; price: (Fiyat & { kind: "ac" | "dc" }) | null; net: Indirim | null; final: number | null; deal: Indirim | null
   yk: number | null; ys: number | null; hay?: string
 }
-export type Yer = { ad: string; alt?: string; tur?: string; lat: number; lon: number; b?: number[]; son?: boolean; il?: string }
+export type Yer = { ad: string; alt?: string; tur?: string; lat: number; lon: number; b?: number[]; son?: boolean; il?: string; kay?: KTur }
 type YerKayit = { ad: string; il: string; c: [number, number]; b: number[]; f: string[]; fi: string[]; tam: string; n?: number }
 export type Yol = {
   ad: string; yer: Yer; duz: boolean; km: number; dk: number | null; p: [number, number][]; kor: number; menzil: number | null
@@ -65,7 +66,7 @@ export const M = {
   yer: null as Yer | null, yerMsg: null as { t: string; bad: boolean } | null, yol: null as Yol | null, takip: false,
   yolKor: 500, s: "peek" as Durum, msg: null as Mesaj | null, mbq: "", mbAll: false, mq: "", mqr: false, srch: false,
   mbAra: false, korAc: false, filtreAcik: false, yumAcik: false, yolTarifiAcik: false, yardimAcik: false, kampYok: false, statikHata: "", yuklendi: false, konumBekle: false,
-  meYon: null as number | null,
+  meYon: null as number | null, kaydetAc: null as { lat: number; lon: number } | null,
 }
 export let K: Motor = motorKur(null, null, null, null)
 export let STATIC: any = null
@@ -75,6 +76,7 @@ const dinleyen = new Set<() => void>()
 export const abone = (f: () => void) => { dinleyen.add(f); return () => { dinleyen.delete(f) } }
 export const surumAl = () => surum
 export function degisti() { surum++; dinleyen.forEach(f => f()) }
+kayitliAbone(() => degisti())
 
 // React bileşenlerinin bildirdiği DOM öğeleri (ölçü, odak, kaydırma için)
 export const E = { view: null as HTMLElement | null, map: null as HTMLElement | null, sheet: null as HTMLElement | null, shb: null as HTMLElement | null, mq: null as HTMLInputElement | null, mfOpen: null as HTMLButtonElement | null, loc: null as HTMLButtonElement | null }
@@ -238,8 +240,11 @@ function konumYaz(pos: GeolocationPosition) {
 function konumIsaret() {
   if (!M.map || !M.me) return
   if (!M.map.getPane("konum")) { const p = M.map.createPane("konum"); p.style.zIndex = "650"; p.style.pointerEvents = "none" }
-  if (!meMark) meMark = L.marker([M.me.lat, M.me.lon], { pane: "konum", interactive: false, keyboard: false,
+  // Dokununca "Bu konumu kaydet" (Ev, İşyeri, Okul…) penceresi açılır
+  if (!meMark) { meMark = L.marker([M.me.lat, M.me.lon], { pane: "konum", interactive: true, keyboard: true, title: "Konumum: kaydetmek için dokun", alt: "Konumum",
     icon: L.divIcon({ className: "mek", html: `<i class="mok"></i><i class="mnok"></i>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(M.map)
+    meMark.on("click", () => { if (M.me) { M.kaydetAc = { ...M.me }; degisti() } })
+    const el = meMark.getElement(); if (el) { el.setAttribute("role", "button"); el.setAttribute("aria-label", "Konumum: bu konumu kaydet") } }
   else meMark.setLatLng([M.me.lat, M.me.lon])
   const el = meMark.getElement(); if (!el) return
   el.classList.toggle("yon", typeof M.meYon === "number")
@@ -690,6 +695,8 @@ export function korSec(m: number, yerden: boolean) {
   if (M.yol) { M.yol.kor = M.yolKor; M.shown = PAGE; sapmaTumu(); refresh() }
   kapatHepsi()
 }
+// Kayıtlı yerler (Ev, İşyeri, Okul…; bu cihazda, lib/kayitliYer)
+export const kayitliYer = (): Yer[] => kayitliOku().map(k => ({ ad: k.ad, alt: k.alt, tur: "Kayıtlı yer", lat: k.lat, lon: k.lon, kay: k.tur }))
 // Son gidilen / aranan yerler (bu cihazda)
 const yolSon = (): any[] => { try { const l = JSON.parse(localStorage.getItem("wk.yolson") || "[]"); return Array.isArray(l) ? l.filter(x => x && typeof x.ad === "string") : [] } catch { return [] } }
 export function yolSonYer(): Yer[] {
@@ -1018,11 +1025,16 @@ function yerUzak(q: string) {
 export type AramaSonuc = { tur: "son" | "sonuc"; l: Yer[]; w: string[]; durum: string; aranıyor: boolean }
 export function aramaHesap(): AramaSonuc {
   const q = M.mq.trim(), w = qWords(q)
-  if (!w.length) { const son = YER.son = yolSonYer(); return { tur: "son", l: son, w, durum: "", aranıyor: false } }
+  const kay = kayitliYer()
+  if (!w.length) {
+    const son = YER.son = [...kay, ...yolSonYer().filter(y => !kay.some(k => k.ad === y.ad && dist(k, y) < 200))]
+    return { tur: "son", l: son, w, durum: "", aranıyor: false }
+  }
+  const kayEs = kay.filter(k => fold(k.ad).startsWith(w.join(" ")))
   const yerel = yerBul(w).map(yerYerel)
   const k = fold(q), uz = YA.c.get(k)
   const uzak = (uz || []).filter(y => !yerel.some(z => fold(z.ad) === fold(y.ad) && dist(z, y) < 25000))
-  const l = YER.son = [...yerel.slice(0, 4), ...uzak]
+  const l = YER.son = [...kayEs, ...yerel.slice(0, 4), ...uzak]
   const aranıyor = uz === undefined && k.length >= 3
   if (aranıyor) yerUzak(q)
   const durum = aranıyor || l.length ? "" : k.length < 3 ? "Aramak için biraz daha yaz." : uz === false ? "Arama şu an yapılamadı. Bir harf ekleyip silerek yeniden dene." : `“${q}” bulunamadı. Adresi, yerin adını ya da ilçeyi yaz.`

@@ -12,6 +12,7 @@ import { IC, TipDugme, TipKutu, U, closeTip } from "@/harita/ui"
 import { ARAC_EN_COK, HS, ILLER, IS_IOS, IS_STANDALONE, PUSH_OK, agSecili, aracAd, aracMarka, bosProfil, hsBitir, hsGonder, hsIstek, hsUygun, lsSet,
   normalle, profilAta, profilCoz, profilDegisti, profilKodu, pushAcik, pushDegistir, uygListesi, vg } from "./ortak"
 import { AracPenceresi, Pencere, SecimPenceresi } from "./Pencereler"
+import { KayitliYerler } from "./KayitliYerler"
 import type { Secim } from "./Pencereler"
 
 type GIS = { accounts: { id: { initialize: (o: object) => void; renderButton: (el: HTMLElement, o: object) => void; disableAutoSelect: () => void } } }
@@ -171,6 +172,7 @@ export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
         <select id="p-il" value={P.il} onChange={e => { P.il = ILLER.includes(e.target.value) ? e.target.value : ""; degisti() }}><option value="">Seç</option>{ILLER.map(i => <option key={i}>{i}</option>)}</select></div>
       {!bos && <div className="sumbox"><b id="p-n">{uyanSay}</b><span id="p-sum">kampanya sana uyuyor</span><a className="btn primary" id="p-go" href="/kampanya/#bana=1">Göster</a></div>}
     </div>
+    <KayitliYerler mesaj={pmsg} />
     <div className={"sec rowsec" + (bilAcik ? " on" : "")} id="p-bil">
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style={{ flex: "none" }}><use href="#c-zil" /></svg>
       <p id="p-bil-p"><span id="p-bil-t">{bilMsg || (bilAcik ? "Bildirimler açık" : "Kampanya bildirimleri")}</span>
