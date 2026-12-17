@@ -6,7 +6,7 @@ import type { Detay as DurumSonuc, Ham } from "@/motor/durum"
 import { ALL, campRate, fold, gunOk, gunTxt, kampKey, sabitFiyat, seciliKamp, modeOk, reEsc } from "@/motor/kampanya"
 import type { Kamp } from "@/motor/kampanya"
 import {
-  BRAND, CEVRE, DUYG, K, M, STATIC, ZINCIR, ZINCIR_UST, AY, akimOk, brandStyle, dateTr, duygSec, fmtKm, fmtNum, hazirK, kisaDeger, pretty, priceStr, safeUrl, sapmaTxt, yolIleriTxt, degisti,
+  BRAND, CEVRE, DUYG, K, M, STATIC, ZINCIR, ZINCIR_UST, AY, akimOk, saatli, brandStyle, dateTr, duygSec, fmtKm, fmtNum, hazirK, kisaDeger, pretty, priceStr, safeUrl, sapmaTxt, yolIleriTxt, degisti,
 } from "./motor"
 import type { HIst } from "./motor"
 import { IC, TipDugme, U } from "./ui"
@@ -78,10 +78,10 @@ function detayHazirla(s0: HIst) {
   const here = uygs.length < 2 ? hereAll : kendi ? hereAll.filter(c => c.tip !== "uygulama" || c.kid === secim!.app.id) : uygKampanyalari(s0, secim!)
   return { uygs, secim, kendi, s, here }
 }
-// Listedeki rozetler: detayda "Şarj ağının indirimi", "Banka kartıyla" altındaki satır sayıları
+// Listedeki rozetler: detayda "Şarj uygulamasıyla" ve "Banka kartıyla" altındaki satır sayıları (saat: saat bazlı indirim var)
 export function kampSayilari(s0: HIst) {
   const { s, here } = detayHazirla(s0), g = gruplar(s, here)
-  return { ag: g.agl.length, uy: g.appKartsiz.length, bk: g.appKartli.length + g.banks.length }
+  return { uy: g.agl.length + g.appKartsiz.length, saat: g.agl.some(saatli), bk: g.appKartli.length + g.banks.length }
 }
 
 function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boolean }) {
@@ -93,7 +93,7 @@ function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boo
     const r = campRate(c), base = !fiyatli ? null : modeOk(c, s as any) ? s.price : K.stationPrice(s as any, s.mode === "dc" ? "ac" : "dc")
     const sf = fiyatli && s.price ? sabitFiyat(c, s.price.kind || s.mode) : null
     const val = sf ? `${fmtNum(sf)} TL/kWh` : r && base ? `${fmtNum(base.v * (1 - r))} TL/kWh` : c.big
-    return <TipDugme cls="nl" tip={c.det || ""} link={c.link} kk={c.kurum}><span className="nk">{kisaAd(c)}</span><span className="nv">{val}</span><span className="ni" aria-hidden="true">{IC.bilgi}</span></TipDugme>
+    return <TipDugme cls="nl" tip={c.det || ""} link={c.link} kk={c.kurum}><span className="nk">{saatli(c) && <span className="nsa" aria-label="Saat bazlı">{IC.saat}</span>}{kisaAd(c)}</span><span className="nv">{val}</span><span className="ni" aria-hidden="true">{IC.bilgi}</span></TipDugme>
   }
   const Teklif = ({ c }: { c: Kamp }) => {
     const r = campRate(c), k = fiyatli && r && s.price ? K.cardPrice(s as any, c, r) : null
@@ -125,7 +125,7 @@ function Kampanyalar({ s, list, fiyatli }: { s: HIst; list: Kamp[]; fiyatli: boo
   }
   return <>
     {(agl.length > 0 || appKartsiz.length > 0) && <>
-      <div className="lbl sec2 ag">{IC.ag}{agl.length ? "Şarj ağının indirimi" : "Uygulamanın indirimi"}</div>
+      <div className="lbl sec2 ag">{IC.uygulama}Şarj uygulamasıyla</div>
       {agl.length > 0 && <div className="nls">{agl.map((c, i) => <AgSatir key={i} c={c} />)}</div>}
       {appKartsiz.length > 0 && <div className={"cmps" + (agl.length ? " ek" : "")}>{appKartsiz.map((l, i) => <UygSatir key={i} l={l} />)}</div>}
     </>}

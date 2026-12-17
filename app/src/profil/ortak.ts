@@ -1,6 +1,6 @@
 // Profilim ortak işlevleri: profil kaydı, profil kodu, hesap eşitleme (Google girişi) ve kampanya bildirimleri.
 // Ana sitedeki (site/index.html) saveProfile, encodeProfile/decodeProfile, HS (hesap), push* ile aynı kurallar ve aynı localStorage anahtarları.
-import { ARACLAR, PKEY } from "@/motor/kampanya"
+import { ARACLAR, PKEY, fold } from "@/motor/kampanya"
 import type { Motor, Profil, ProfilArac } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 
@@ -126,6 +126,15 @@ export const agUyg = (K: Motor) => [...new Set(K.UYGV.filter(a => a.tur === "ag"
 // "Şarj uygulamalarım" seçenekleri → [değer, ad, profil anahtarı]
 export const uygChip = (K: Motor): [string, string, "uyg" | "ag"][] =>
   [...K.uygSecenek().map(u => [u.id, u.name, "uyg"] as [string, string, "uyg"]), ...agUyg(K).map(n => [n, n, "ag"] as [string, string, "ag"])].sort((a, b) => tr(a[1], b[1]))
+// Tek "Şarj uygulamaları" listesi: uygulamalar + kendi uygulaması olan her şarj ağı (ağ seçimi P.ag'de saklanır, kullanıcı ağ seçmez).
+// Öne çıkanlar (kullanıcı kararı, 17 Aralık 2026): istasyon sayısına göre en çok kullanılan ağların uygulamaları ve çok ağlı uygulamalar
+export const ONE_CIKAN = ["ZES", "Trugo", "Eşarj", "WAT Mobilite", "Otopriz", "ASTOR", "Voltrun", "Ovolt", "Shell Recharge", "Rotawatt", "Voltla", "ChargeMate"]
+const oneSira = (ad: string) => { const f = fold(ad); return ONE_CIKAN.findIndex(x => f === fold(x) || f.startsWith(fold(x) + " ")) }
+export function uygListesi(K: Motor): { v: string; ad: string; pk: "uyg" | "ag"; one: number }[] {
+  const l = uygChip(K).map(([v, ad, pk]) => ({ v, ad, pk })), var_ = new Set(l.map(x => fold(x.ad)))
+  for (const n of K.agTum()) if (!var_.has(fold(n)) && !K.appNet(n)) { var_.add(fold(n)); l.push({ v: n, ad: n, pk: "ag" }) }
+  return l.map(x => ({ ...x, one: oneSira(x.ad) })).sort((a, b) => tr(a.ad, b.ad))
+}
 // Uygulamalardan gelen ağlar: ağ adı → [uygulama etiketi; "" = ağın kendi uygulaması]
 export function otoAglar(K: Motor) {
   const tum = K.agTum(), m = new Map<string, string[]>()

@@ -5,7 +5,7 @@ import { fold } from "@/motor/kampanya"
 import type { Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { IC, TipDugme, U, closeTip } from "@/harita/ui"
-import { ARAC_EN_COK, agSecili, aracKopya, aracMarka, aracVeri, otoAglar, secimDegistir, tr, uygAlt, uygChip, vg } from "./ortak"
+import { ARAC_EN_COK, agSecili, aracKopya, aracMarka, aracVeri, otoAglar, secimDegistir, tr, uygAlt, uygListesi, vg } from "./ortak"
 import type { AracKayit } from "./ortak"
 
 export function Pencere({ acik, kapat, className, label, labelledby, ilkOdak, children }: { acik: boolean; kapat: () => void; className: string; label?: string; labelledby?: string; ilkOdak?: string; children: ReactNode }) {
@@ -37,18 +37,22 @@ function Satir({ k, v, ad, alt, sec, oto, onSec }: { k: string; v: string; ad: s
 
 /* Kart / uygulama / ağ seçimi: tikli liste ve arama. Uygulamadan gelen ağlar yeşil tikle "Otomatik" görünür. */
 export function SecimPenceresi({ k, K, kapat, degisti }: { k: Secim | null; K: Motor; kapat: () => void; degisti: () => void }) {
-  const [q, setQ] = useState(""), [f, setF] = useState<"hepsi" | "secili">("hepsi"), [ilk, setIlk] = useState<Set<string>>(new Set())
+  const [q, setQ] = useState(""), [f, setF] = useState<"hepsi" | "secili">("hepsi"), [ilk, setIlk] = useState<Set<string>>(new Set()), [tum, setTum] = useState(false)
   // açılışta: arama boş, "Tümü"; ağ listesinde açılıştaki seçili ağlar en üstte (seçim değişse de pencere kapanana dek yerinde kalır)
-  useEffect(() => { if (k) { setQ(""); setF("hepsi"); setIlk(new Set(k === "ag" ? agSecili(K) : [])) } }, [k, K])
+  useEffect(() => { if (k) { setQ(""); setF("hepsi"); setTum(false); setIlk(new Set(k === "ag" ? agSecili(K) : [])) } }, [k, K])
   const sec = (kk: string, v: string) => { secimDegistir(K, kk as "banka", v); degisti() }
   const qq = fold(q.trim()), uy = (s: string) => !qq || fold(s).includes(qq), P = K.P
   let govde: ReactNode = null
   if (k === "banka") govde = K.BANKS.filter(b => uy(b.name)).map(b => <Satir key={b.id} k="banka" v={b.id} ad={b.name} sec={P.banka.includes(b.id)} onSec={sec} />)
   else if (k === "uyg") {
-    const L = uygChip(K).map(([v, ad, pk]) => ({ v, ad, pk, alt: uygAlt(K, v, pk) })).filter(x => uy(x.ad) || uy(x.alt))
+    // Tek liste: önce en çok kullanılanlar; diğer uygulamalar ve küçük ağlar "Tümünü göster"le (aramada hepsi)
+    const L = uygListesi(K).map(x => ({ ...x, alt: uygAlt(K, x.v, x.pk) })).filter(x => uy(x.ad) || uy(x.alt))
     const sat = (x: typeof L[0]) => <Satir key={x.pk + x.v} k={x.pk === "ag" ? "uag" : "uyg"} v={x.v} ad={x.ad} alt={x.alt} sec={P[x.pk].includes(x.v)} onSec={sec} />
-    const cok = L.filter(x => /[,+]|ağda/.test(x.alt)), dig = L.filter(x => !cok.includes(x))
-    govde = L.length ? <>{cok.length > 0 && <><p className="psg">Birden çok ağda çalışanlar</p>{cok.map(sat)}</>}{dig.length > 0 && <><p className="psg">Diğer</p>{dig.map(sat)}</>}</> : null
+    const one = L.filter(x => x.one >= 0).sort((a, b) => a.one - b.one), dig = L.filter(x => x.one < 0), acik = tum || !!qq
+    const secDig = dig.filter(x => P[x.pk].includes(x.v))
+    govde = L.length ? <>{one.length > 0 && <><p className="psg">En çok kullanılanlar</p>{one.map(sat)}</>}
+      {acik ? dig.length > 0 && <><p className="psg">Diğer uygulamalar ve şarj ağları</p>{dig.map(sat)}</>
+        : <>{secDig.map(sat)}<button type="button" className="chip setup ps-tum" id="ps-tum" onClick={() => setTum(true)}>Tümünü göster ({dig.length - secDig.length} daha)</button></>}</> : null
   } else if (k === "ag") {
     const oto = otoAglar(K), secili = (n: string) => oto.has(n) || P.ag.includes(n)
     const sat = (n: string) => { const o = oto.get(n), l = o ? o.filter(Boolean) : []
@@ -70,7 +74,7 @@ export function SecimPenceresi({ k, K, kapat, degisti }: { k: Secim | null; K: M
       <div className="fs-h"><span id="ps-t">{k ? BASLIK[k] : ""}</span><button type="button" className="ps-ok" id="ps-x" onClick={kapat}>Tamam</button></div>
       <div className="ps-ust">
         <label className="ps-ara"><U id="s-ara" /><input id="ps-q" type="search" autoComplete="off" aria-label="Ara" value={q} onChange={e => setQ(e.target.value)}
-          placeholder={k === "banka" ? "Banka ara" : k === "uyg" ? "Uygulama ya da ağ ara" : `${K.agTum().length} ağ içinde ara`} /></label>
+          placeholder={k === "banka" ? "Banka ara" : k === "uyg" ? "Uygulama ara" : `${K.agTum().length} ağ içinde ara`} /></label>
         {k === "ag" && <div className="ps-seg" id="ps-seg">
           <button type="button" aria-pressed={f === "hepsi"} onClick={() => setF("hepsi")}>Tümü</button>
           <button type="button" aria-pressed={f === "secili"} onClick={() => setF("secili")}>Yalnızca seçili</button></div>}

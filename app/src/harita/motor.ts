@@ -2,7 +2,7 @@
    Durum tek bir değişebilir nesnede (M) tutulur; her değişiklikten sonra degisti() React'e haber verir (useSyncExternalStore).
    İşaretler ve yol çizgisi Leaflet katmanlarına doğrudan çizilir (binlerce işaret: React ağacına girmez). */
 import L from "leaflet"
-import { ALL, fold, kampIdleri, gunlu, gunOk, gunTxt, kampKey, motorKur, profilOku, reEsc, seciliKamp, tarKey } from "@/motor/kampanya"
+import { ALL, saatli, fold, kampIdleri, gunlu, gunOk, gunTxt, kampKey, motorKur, profilOku, reEsc, seciliKamp, tarKey } from "@/motor/kampanya"
 import type { Fiyat, Indirim, Kamp, Motor } from "@/motor/kampanya"
 import { durumIste as durumIsteListe } from "@/motor/durum"
 import { an, INAPP } from "@/lib/olay"
@@ -338,8 +338,9 @@ export const campKinds = (s: HIst) => {
   return { ag: l.filter(c => c.tip === "ag" && !K.conditional(c) && akimOk(c, s)), bk: l.filter(c => c.tip === "banka" || (c.tip === "uygulama" && !!c.kart)),
     uy: l.filter(c => c.tip === "uygulama" && !c.kart), ua: l.filter(c => c.tip === "uygulama") }
 }
+export { saatli }
 export const akimOk = (c: Kamp, s: { hasAc: boolean; hasDc: boolean }) => { const t = [c.big, c.det].join(" "), dc = /\bDC\b/.test(t), ac = /\bAC\b/.test(t); return dc === ac || (dc ? s.hasDc : s.hasAc) }
-const indSecili = () => !!(M.f.kag || M.f.kbk || M.f.kuy)
+const indSecili = () => !!(M.f.kbk || M.f.kuy)
 const stationMine = (b: string) => K.agler().some(n => K.agEsit(n, b))
 export const istUyg = (s: HIst, id: string) => K.uygIdleri(s).has(id)
 export const hay = (s: HIst) => s.hay || (s.hay = fold([pretty(s.brand), s.name, s.addr, s.tags && s.tags.operator, s.tesis].filter(Boolean).join(" · ")))
@@ -355,10 +356,11 @@ export function refresh() {
   const n = Math.max(p1.lat, p2.lat), sth = Math.min(p1.lat, p2.lat), we = Math.min(p1.lng, p2.lng), e = Math.max(p1.lng, p2.lng)
   const inC = (s: HIst) => s.lat <= n && s.lat >= sth && s.lon >= we && s.lon <= e
   const HPC = 120, hizli = (s: HIst) => s.hasDc && (s.kw || 0) >= HPC, A = M.f.akim, B = M.f.brands, U = M.f.uyg, ind = indSecili()
-  const { kag, kbk, kuy } = M.f, kc = kampSecili(), qw = M.f.q ? qWords(M.f.q) : null
+  const { kbk, kuy } = M.f, kc = kampSecili(), qw = M.f.q ? qWords(M.f.q) : null
   const akOk = (s: HIst) => (A.has("ac") && s.hasAc) || (A.has("dc") && s.hasDc && !hizli(s)) || (A.has("hpc") && hizli(s))
   type KK = ReturnType<typeof campKinds>
-  const indK = (k: KK, uid?: string) => (kag && k.ag.length > 0) || (kbk && k.bk.length > 0) || (kuy && (uid ? k.ua.some(c => c.kid === uid) : k.ua.length > 0))
+  // Şarj ağının kendi indirimi de uygulama indirimi sayılır (ağın uygulamasıyla şarjda geçerli)
+  const indK = (k: KK, uid?: string) => (kbk && k.bk.length > 0) || (kuy && (uid ? k.ua.some(c => c.kid === uid) : k.ua.length > 0 || k.ag.length > 0))
   const pre: HIst[] = [], fil: HIst[] = [], list: HIst[] = []
   const c: Record<string, number> = { all: 0, unk: 0, ac: 0, dc: 0, hpc: 0, kag: 0, kbk: 0, kuy: 0 }, bc = new Map<string, number>(), uc = new Map<string, number>(), cv: Record<number, number> = {}
   const Y = M.yol, CV = M.f.cevre, cvOk = (s: HIst) => !CV || (s.y & CV) === CV
@@ -377,7 +379,7 @@ export function refresh() {
     if (!alan || (qw && !qOk(s, qw))) continue
     c.all++
     if (i && u && b) { if (s.hasAc) c.ac++; if (s.hasDc) { if (hizli(s)) c.hpc++; else c.dc++ } }
-    if (a && u && b) { k = k || campKinds(s); c.kag += +(k.ag.length > 0); c.kbk += +(k.bk.length > 0); c.kuy += +(U ? k.ua.some(x => x.kid === U) : k.ua.length > 0) }
+    if (a && u && b) { k = k || campKinds(s); c.kag += +(k.ag.length > 0); c.kbk += +(k.bk.length > 0); c.kuy += +(U ? k.ua.some(x => x.kid === U) : k.ua.length > 0 || k.ag.length > 0) }
     if (a && i && b) for (const id of K.uygIdleri(s)) if (!ind || indK(k = k || campKinds(s), id)) uc.set(id, (uc.get(id) || 0) + 1)
     if (a && i && u && s.known) bc.set(s.brand, (bc.get(s.brand) || 0) + 1)
   }
@@ -398,7 +400,7 @@ export function refresh() {
 export const renderMap = () => refresh()
 // Bağlantılı filtre: seçili değil ve sayısı 0 ise devre dışı
 export const kapali = (k: string, on: boolean) => !on && !!M.cnt && !M.cnt[k]
-export const mFiltreSay = () => M.f.akim.size + +M.f.kag + +M.f.kbk + +M.f.kuy + +M.f.bana + +M.f.tum + +!!M.f.uyg + M.f.brands.size + +!!M.f.kamp + cevreSay(M.f.cevre) + +!!M.yol
+export const mFiltreSay = () => M.f.akim.size + +M.f.kbk + +M.f.kuy + +M.f.bana + +M.f.tum + +!!M.f.uyg + M.f.brands.size + +!!M.f.kamp + cevreSay(M.f.cevre) + +!!M.yol
 export const mFiltreVar = () => !!(mFiltreSay() || M.f.q)
 export function mTemizle() {
   M.f = bosFiltre()
@@ -466,6 +468,7 @@ export function brandStyle(s: { known: boolean; brand: string }): [string, strin
   return [PALETTE[h % PALETTE.length], "#fff", (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toLocaleUpperCase("tr")]
 }
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!))
+const PC_SAAT = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`
 const PC_UYG = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>`
 const PC_CARD = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>`
 function markerHtml(g: Grup) {
@@ -474,8 +477,8 @@ function markerHtml(g: Grup) {
     const st = brandStyle(s0), k = campKinds(s0)
     const cls = `pinb ${k.ag.length ? "own" : ""} ${sel ? "sel" : ""} ${s0.pasif ? "pasif" : ""} ${st ? "" : "unk"}`
     const style = st ? `style="--bg-b:${st[0]};--fg-b:${st[1]}"` : ""
-    const tip = esc(pretty(s0.brand) || s0.name) + (k.ag.length ? " · ağ indirimi" : "") + (k.bk.length ? " · kart kampanyası" : "") + (k.uy.length ? " · uygulama kampanyası" : "")
-    return `<div class="mkw"><div class="${cls}" ${style} title="${tip}"><span class="lb">${st ? esc(shortName(s0.brand)) : ""}</span>${k.ag.length ? `<i class="pc ag">%</i>` : ""}${k.bk.length ? `<i class="pc bk">${PC_CARD}</i>` : ""}${k.uy.length ? `<i class="pc uy">${PC_UYG}</i>` : ""}</div></div>`
+    const tip = esc(pretty(s0.brand) || s0.name) + (k.ag.length || k.uy.length ? " · uygulama kampanyası" : "") + (k.bk.length ? " · kart kampanyası" : "")
+    return `<div class="mkw"><div class="${cls}" ${style} title="${tip}"><span class="lb">${st ? esc(shortName(s0.brand)) : ""}</span>${k.ag.length ? `<i class="pc ag">${k.ag.some(saatli) ? PC_SAAT : PC_UYG}</i>` : ""}${k.bk.length ? `<i class="pc bk">${PC_CARD}</i>` : ""}${k.uy.length && !k.ag.length ? `<i class="pc uy">${PC_UYG}</i>` : ""}</div></div>`
   }
   const sw = [...new Set(g.items.map(s => (brandStyle(s) || ["#9CA3AF"])[0]))].slice(0, 4).map(c => `<i style="background:${c}"></i>`).join("")
   const n = g.items.length > 999 ? "999+" : g.items.length

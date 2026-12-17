@@ -20,7 +20,7 @@ import { Liste, ListeBaslik, Menzil } from "./Liste"
 import { Detay, DetayBaslik } from "./Detay"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 
-const IND: [("kag" | "kbk" | "kuy"), string, string][] = [["kag", "İstasyon indirimi", "s-yuzde"], ["kbk", "Kart indirimi", "s-kart"], ["kuy", "Uygulama indirimi", "s-uyg"]]
+const IND: [("kbk" | "kuy"), string, string][] = [["kbk", "Kart indirimi", "s-kart"], ["kuy", "Uygulama indirimi", "s-uyg"]]
 const MB_ILK = 8   // marka listesinde varsayılan satır sayısı ("Tümünü göster" ile hepsi)
 const genis = () => matchMedia("(min-width: 900px)").matches
 
@@ -295,10 +295,11 @@ const pin = (ek: ReactNode, cls = "") => <span className={"pinb gpin " + cls} st
 const gbtn = (id: string) => <span className="gbtn"><U id={id} /></span>
 const YARDIM: [ReactNode, string, string][] = [
   [pin(null), "Şarj istasyonu", "Üzerinde şarj ağının kısa adı yazar, rengi ağa göredir. Dokun: fiyat ve yol tarifi."],
-  [pin(<i className="pc ag">%</i>, "own"), "Şarj ağının indirimi", "Yeşil % rozeti: ağın kendi indirimi bu istasyonda geçerli."],
+  [pin(<i className="pc ag"><U id="c-uyg" /></i>, "own"), "Herkese uygulama indirimi", "Yeşil telefon rozeti: bu istasyonda şarj ağının uygulamasıyla şarj eden herkese indirim var; fiyat indirimli yazılır."],
+  [pin(<i className="pc ag"><U id="c-saat" /></i>, "own"), "Saat bazlı indirim", "Yeşil saat rozeti: indirim belli saatlerde geçerli (ör. gece tarifesi)."],
   [pin(<i className="pc bk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19" /></svg></i>), "Banka kartı kampanyası", "Sarı kart rozeti: bu ağda geçerli kart kampanyası var."],
-  [pin(<i className="pc uy"><U id="c-uyg" /></i>), "Uygulama kampanyası", "Mor telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) indirim var."],
-  [<span className="tag bk gtag"><U id="c-kart" />5</span>, "Listedeki sayı", "Kart simgesinin yanındaki sayı, istasyona dokununca \"Banka kartıyla\" altında listelenen kampanya sayısıdır; % ağın kendi indirimlerini, telefon uygulama kampanyalarını sayar."],
+  [pin(<i className="pc uy"><U id="c-uyg" /></i>), "Uygulama kampanyası", "Turkuaz telefon rozeti: bugün bu istasyonda bir şarj uygulamasıyla (ör. Rotawatt) ya da koşullu indirim var."],
+  [<span className="tag bk gtag"><U id="c-kart" />5</span>, "Listedeki sayı", "Kart simgesinin yanındaki sayı, istasyona dokununca \"Banka kartıyla\" altında listelenen kampanya sayısıdır; telefon simgesininki \"Şarj uygulamasıyla\" altındakileri (ağın kendi indirimleri de burada) sayar. Saat simgesi saat bazlı indirim demektir."],
   [<span className="gline"><U id="c-bilgi" /></span>, "İndirimli fiyat", "Üstü çizili liste fiyatı, yanında indirimli fiyat. Bilgi simgesine dokun: indirimin koşulu."],
   [<span className="gline" aria-hidden="true"><Route /></span>, "Rota planla", "Üstteki kutuda gideceğin yeri ara, “Rota planla”ya dokun: aracını ve şarjını gir, şarj durakları planlansın. Ara durak ekleyebilir, plan haritasındaki küçük yeşil noktalardan istediğin istasyonu durak yapabilirsin."],
   [<span className="gline" aria-hidden="true"><U id="s-yol" /></span>, "Yol üstü", "Üstteki kutuda gideceğin yeri ara, “Yol üstü istasyonlar”a dokun ve yoldan ne kadar sapabileceğini seç: yolun yakınındaki istasyonların tamamı yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit."],
@@ -308,7 +309,6 @@ const YARDIM: [ReactNode, string, string][] = [
   [gbtn("s-hpc"), "Çok hızlı DC", "120 kW ve üzeri istasyonlar (şimşekli fiş). AC, DC ve çok hızlı DC birlikte de seçilebilir."],
   [gbtn("s-ara"), "Yer ara", "Adres, yer, il ya da ilçe yaz; sonuca dokun, harita oraya gitsin."],
   [gbtn("s-filtre"), "Filtre", "Kampanyaya, uygulamaya ya da şarj ağına (markaya) göre süz. Seçili kampanya haritanın üstünde çip olarak durur; ✕ ile kaldırılır."],
-  [gbtn("s-yuzde"), "İstasyon indirimi", "Şarj ağının kendi indirimi olan istasyonlar."],
   [gbtn("s-kart"), "Kart indirimi", "Banka kartı kampanyası geçerli olan istasyonlar."],
   [gbtn("s-uyg"), "Uygulama indirimi", "Bugün bir şarj uygulamasıyla indirim olan istasyonlar."],
   [gbtn("s-konum"), "Konumum", "Haritayı bulunduğun yere getirir."],
