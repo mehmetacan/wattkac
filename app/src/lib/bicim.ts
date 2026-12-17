@@ -10,6 +10,8 @@ export const vg = (n: number) =>
     maximumFractionDigits: 1,
     minimumFractionDigits: 1,
   })
+/** En çok bir ondalık, gereksiz sıfırsız: 60 → "60", 58.25 → "58,3". */
+export const kisaOndalik = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",")
 export const tl = (n: number) => adet(n) + " TL"
 /** Dakikayı "1 sa 25 dk" biçiminde yazar. */
 export function sure(dk: number) {

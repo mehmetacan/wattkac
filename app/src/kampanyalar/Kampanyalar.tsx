@@ -1,11 +1,8 @@
 // Kampanyalar sayfası (/kampanya/): süzgeçler, arama, sıralama ve kampanya kartları.
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react"
 import type { ReactNode } from "react"
-import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
-import { TipDugme, TipKutu } from "@/components/ipucu"
-import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
+import { TipDugme } from "@/components/ipucu"
 import { IC, U } from "@/components/simge"
-import { SEMBOLLER } from "@/harita/semboller"
 import { jsonYaz } from "@/lib/depo"
 import { ALL, kampIdleri } from "@/motor/kampanya"
 import type { Kamp, KampanyaDosyasi, Motor } from "@/motor/kampanya"
@@ -24,7 +21,8 @@ import {
   type SecimAlani,
 } from "./durum"
 import { Kart } from "./Kart"
-import { FiltrePenceresi, YardimPenceresi } from "./Pencereler"
+import { FiltrePenceresi, KAMPANYA_REHBERI } from "./Pencereler"
+import { odaklaVe, SayfaKabugu } from "@/components/SayfaKabugu"
 
 const TURLER: [string, string][] = [
   ["banka", "Banka kartı"],
@@ -218,11 +216,6 @@ function Cip({ alan, v, S, degis, cls = "", children }: CipOz) {
   )
 }
 
-const odaklaVe = (f: () => void) => (e: React.MouseEvent<HTMLElement>) => {
-  e.currentTarget.focus({ preventScroll: true })
-  f()
-}
-
 type AramaOz = { S: Durum; degis: CipOz["degis"]; n: number; filtreAc: () => void }
 
 function Arama({ S, degis, n, filtreAc }: AramaOz) {
@@ -351,50 +344,10 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
 }
 
 export function Kampanyalar({ K, D }: { K: Motor | null; D: KampanyaDosyasi | false | null }) {
-  const [yardim, setYardim] = useState(false)
-  const kapat = useCallback(() => setYardim(false), [])
   useGorulen(K)
   return (
-    <Sayfa onYardim={() => setYardim(true)}>
+    <SayfaKabugu bolum="kamp" ad="Kampanyalar" sinif="kamp-sayfa" rehber={KAMPANYA_REHBERI}>
       {K && D ? <Icerik K={K} D={D} /> : <Yukleniyor hata={D === false} />}
-      <YardimPenceresi acik={yardim} kapat={kapat} />
-    </Sayfa>
-  )
-}
-
-function Sayfa({ onYardim, children }: { onYardim: () => void; children: ReactNode }) {
-  return (
-    <div className="min-h-full bg-background text-foreground">
-      <svg
-        width="0"
-        height="0"
-        style={{ position: "absolute" }}
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: SEMBOLLER }}
-      />
-      <UstCubuk
-        sag={
-          <button
-            type="button"
-            className="wk-ikon ml-auto"
-            id="help"
-            aria-label="Yardım: bu ekranda ne var?"
-            title="Yardım"
-            aria-haspopup="dialog"
-            onClick={odaklaVe(onYardim)}
-          >
-            <span aria-hidden="true" className="text-lg font-extrabold">
-              ?
-            </span>
-          </button>
-        }
-      />
-      <BolumCubugu secili="kamp" />
-      <main className="view wrap kamp-sayfa" aria-label="Kampanyalar">
-        {children}
-      </main>
-      <GeriBildirimKarti />
-      <TipKutu />
-    </div>
+    </SayfaKabugu>
   )
 }
