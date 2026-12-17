@@ -312,3 +312,33 @@ test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarif
     await expect(page.locator(".sh-b")).toContainText("Gece tarifesi")
   }
 })
+
+test.describe("Son konum ve bölüm çubuğu", () => {
+  test("harita son bilinen konumdan açılır (İstanbul'dan değil); güncel konum gelince kaydedilir", async ({ page, context }) => {
+    const z13: string[] = []
+    page.on("request", r => { const m = r.url().match(/tile\.openstreetmap\.org\/(\d+)\/(\d+)\//); if (m) z13.push(m[1] + "/" + m[2]) })
+    await context.clearPermissions()   // konum izni yok: harita yalnızca kayıtlı son konumdan açılabilir
+    await page.addInitScript(() => { try { localStorage.setItem("wk.sonKonum", JSON.stringify({ lat: 36.8866, lon: 30.703, t: 1 })) } catch { /* yok */ } })
+    await ac(page)
+    // Antalya döşemesi (z13, x≈4794) istenir; İstanbul (x≈4755) istenmez
+    await expect(() => expect(z13.some(t => /^13\/479[2-7]$/.test(t))).toBe(true)).toPass()
+    expect(z13.some(t => /^1[1-3]\/(475\d|118\d|237\d)$/.test(t))).toBe(false)
+  })
+
+  test("konum alınınca son konum olarak saklanır", async ({ page }) => {
+    await ac(page)
+    await expect(async () => {
+      const k = await page.evaluate(() => JSON.parse(localStorage.getItem("wk.sonKonum") || "null"))
+      expect(k?.lat).toBeCloseTo(41.043, 2)
+    }).toPass()
+  })
+
+  test("haritadayken Harita düğmesine ya da logoya basmak sayfayı yenilemez", async ({ page }) => {
+    await ac(page)
+    await page.evaluate(() => { (window as any).__ayni = 1 })
+    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
+    await page.getByRole("link", { name: /WattKaç/ }).first().click()
+    await page.waitForTimeout(500)
+    expect(await page.evaluate(() => (window as any).__ayni)).toBe(1)
+  })
+})

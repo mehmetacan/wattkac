@@ -207,6 +207,18 @@ export function writeHash() {
 }
 
 /* ---------- Konum ---------- */
+// Son bilinen konum: harita bir sonraki açılışta İstanbul yerine buradan başlar, güncel konum gelince gerekirse kayar
+const SK = "wk.sonKonum"
+let SK_T = 0
+function sonKonumOku(): { lat: number; lon: number } | null {
+  try { const o = JSON.parse(localStorage.getItem(SK) || "null"); return o && isFinite(o.lat) && isFinite(o.lon) ? { lat: +o.lat, lon: +o.lon } : null } catch { return null }
+}
+function sonKonumYaz(k: { lat: number; lon: number }) {
+  if (Date.now() - SK_T < 30000) return
+  SK_T = Date.now()
+  try { localStorage.setItem(SK, JSON.stringify({ lat: +k.lat.toFixed(5), lon: +k.lon.toFixed(5), t: Date.now() })) } catch { /* yok */ }
+}
+let ACILIS: { k: { lat: number; lon: number }; oynadi: boolean } | null = null
 const KZ = { id: null as number | null, son: null as { lat: number; lon: number } | null, t: 0 }
 export function locate(first = false) {
   if (!navigator.geolocation) { locMsg(); if (first) refresh(); return }
@@ -214,7 +226,9 @@ export function locate(first = false) {
   navigator.geolocation.getCurrentPosition(pos => {
     M.konumBekle = false
     konumYaz(pos); KZ.son = { ...M.me! }; KZ.t = Date.now(); konumIzle()
-    M.map?.setView([M.me!.lat, M.me!.lon], 13, { animate: false })
+    // Harita son konumdan açıldıysa ve kişi o arada kaydırmadıysa: yeni konum yakınsa yerinde kalır, uzaksa oraya geçer
+    const bas = ACILIS; ACILIS = null
+    if (!first || !bas || (!bas.oynadi && dist(bas.k, M.me!) > 300)) M.map?.setView([M.me!.lat, M.me!.lon], 13, { animate: false })
     if (first) an("konum", "izin verildi")
     if (first && (M.f.kamp || M.f.q)) { refresh(); odak(false) }
     degisti()
@@ -229,6 +243,7 @@ let meMark: L.Marker | null = null
 function konumYaz(pos: GeolocationPosition) {
   const once = M.me, c = pos.coords
   M.me = { lat: c.latitude, lon: c.longitude }
+  sonKonumYaz(M.me)
   // Yön: cihazın verdiği (hareket hâlinde), yoksa son iki konumdan (en az 15 m gidildiyse)
   if (typeof c.heading === "number" && !isNaN(c.heading) && (c.speed === null || c.speed > 1)) M.meYon = c.heading
   else if (once && dist(once, M.me) > 15) M.meYon = (Math.atan2((M.me.lon - once.lon) * Math.cos(M.me.lat * Math.PI / 180), M.me.lat - once.lat) * 180 / Math.PI + 360) % 360
@@ -306,7 +321,10 @@ const TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStre
 export function haritaKur(el: HTMLElement) {
   if (M.map) return
   const w = genis()
-  const map = M.map = L.map(el, { zoomControl: w, attributionControl: true, minZoom: 6, zoomSnap: 1, wheelPxPerZoomLevel: 90 }).setView([41.01, 28.97], 11)
+  const son = sonKonumOku()
+  ACILIS = son ? { k: son, oynadi: false } : null
+  const map = M.map = L.map(el, { zoomControl: w, attributionControl: true, minZoom: 6, zoomSnap: 1, wheelPxPerZoomLevel: 90 }).setView(son ? [son.lat, son.lon] : [41.01, 28.97], son ? 13 : 11)
+  map.on("dragstart zoomstart", () => { if (ACILIS && !YU.oto) ACILIS.oynadi = true })
   L.tileLayer(TILE, { maxZoom: 19, attribution: TILE_ATTR, updateWhenIdle: false, updateWhenZooming: false, updateInterval: 120, keepBuffer: 4 }).addTo(map)
   M.layer = L.layerGroup().addTo(map)
   map.on("dragstart", takipBirak)
@@ -321,7 +339,7 @@ export function haritaKur(el: HTMLElement) {
     }, 120)
   })
   map.on("click", () => { ONCEKI = null; if (M.s !== "peek") { M.sel = null; M.group = null; sheetDurum("peek"); renderMarkers(true); degisti() } })
-  M.center = { lat: 41.01, lon: 28.97 }
+  M.center = son ?? { lat: 41.01, lon: 28.97 }
   loadAll().then(() => locate(true))
   setTimeout(() => map.invalidateSize(), 50)
 }
