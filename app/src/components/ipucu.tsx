@@ -1,5 +1,5 @@
 // Bilgi kutusu (ⓘ): düğmenin hemen altında (yer yoksa üstünde) açılır; aynı düğme, dışarı dokunmak, kaydırma ya da Esc kapatır.
-import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react"
 import { safeUrl } from "@/lib/metin"
 import { an } from "@/lib/olay"
 
@@ -32,9 +32,10 @@ export function closeTip(odakla?: boolean) {
   bildir()
   if (odakla && b.isConnected) b.focus()
 }
-function openTip(b: HTMLElement, metin: string, link = "", linkAd = "", kk = "") {
-  if (TIP.b === b) return closeTip()
-  Object.assign(TIP, { b, metin, link, linkAd, kk })
+/** Kutuyu düğmenin yanında açar; aynı düğmeye ikinci dokunuş kapatır. */
+function openTip(x: Ipucu & { b: HTMLElement }) {
+  if (TIP.b === x.b) return closeTip()
+  Object.assign(TIP, x)
   bildir()
 }
 
@@ -57,7 +58,7 @@ export function TipDugme({ cls, tip, link, kk, label, linkAd, children }: DugmeO
       aria-label={label}
       onClick={e => {
         e.stopPropagation()
-        openTip(e.currentTarget, tip, link ? safeUrl(link) : "", linkAd, kk)
+        openTip({ b: e.currentTarget, metin: tip, link: link ? safeUrl(link) : "", linkAd: linkAd || "", kk: kk || "" })
       }}
     >
       {children}
@@ -78,6 +79,28 @@ function yerlestir(el: HTMLElement, b: HTMLElement) {
   el.style.top = y + "px"
 }
 
+const disarida = (e: MouseEvent) =>
+  e.target instanceof Element && !e.target.closest("#tip, [aria-controls=tip]") && closeTip()
+const esc = (e: KeyboardEvent) => e.key === "Escape" && !document.querySelector("dialog[open]") && closeTip(true)
+const kapat = () => closeTip()
+
+/** Kutu açıkken dışarı dokunmak, Esc (açık pencere yoksa), sayfayı kaydırmak ya da boyutlandırmak kapatır. */
+function useKapatma(acik: boolean) {
+  useEffect(() => {
+    if (!acik) return
+    document.addEventListener("click", disarida)
+    document.addEventListener("keydown", esc)
+    addEventListener("scroll", kapat, { passive: true })
+    addEventListener("resize", kapat)
+    return () => {
+      document.removeEventListener("click", disarida)
+      document.removeEventListener("keydown", esc)
+      removeEventListener("scroll", kapat)
+      removeEventListener("resize", kapat)
+    }
+  }, [acik])
+}
+
 export function TipKutu() {
   useSyncExternalStore(abone, () => surum)
   const ref = useRef<HTMLDivElement>(null)
@@ -86,9 +109,10 @@ export function TipKutu() {
     for (const x of document.querySelectorAll("[aria-controls=tip]")) x.setAttribute("aria-expanded", String(x === b))
     if (ref.current && b) yerlestir(ref.current, b)
   }, [b])
+  useKapatma(!!b)
   if (!b) return null
   return (
-    <div className="tip" id="tip" role="dialog" aria-label="Bilgi" ref={ref} onClick={e => e.stopPropagation()}>
+    <div className="tip" id="tip" role="dialog" aria-label="Bilgi" ref={ref}>
       <p>{TIP.metin}</p>
       {TIP.link && (
         <a href={TIP.link} target="_blank" rel="noopener nofollow" onClick={() => TIP.kk && an("kampanya", TIP.kk)}>

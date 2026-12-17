@@ -1,7 +1,7 @@
 // Harita sayfası. Durum cekirdek/depo.ts'deki M'de tutulur; bileşenler useHarita ile yalnızca okudukları değere abone olur.
 import { useEffect, useMemo, useRef, useState } from "react"
 import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
-import { TIP, TipKutu, closeTip } from "@/components/ipucu"
+import { TIP, TipKutu } from "@/components/ipucu"
 import { U } from "@/components/simge"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
@@ -29,10 +29,9 @@ function hashDegisti() {
   if (HASH.ist && M.byId.has(HASH.ist) && M.sel !== HASH.ist) selectStation(HASH.ist)
 }
 
-/** Esc: önce bilgi kutusu, sonra arama sonuçları (pencereleri <dialog> kendisi kapatır). */
+/** Esc arama sonuçlarını kapatır; bilgi kutusu açıksa önce o kapanır (TipKutu), pencereleri <dialog> kendisi kapatır. */
 function tus(e: KeyboardEvent) {
-  if (e.key !== "Escape" || document.querySelector("dialog[open]")) return
-  if (TIP.b) return closeTip(true)
+  if (e.key !== "Escape" || document.querySelector("dialog[open]") || TIP.b) return
   if (!M.mqr && document.activeElement !== E.mq) return
   const sonuctaydi = document.getElementById("mqr")?.contains(document.activeElement)
   aramaKapat()
@@ -42,26 +41,20 @@ function tus(e: KeyboardEvent) {
   degisti()
 }
 
-/** Dışarı dokunmak bilgi kutusunu ve arama sonuçlarını kapatır. */
+/** Dışarı dokunmak arama sonuçlarını kapatır. */
 function tik(e: MouseEvent) {
-  const t = e.target
-  if (!(t instanceof Element)) return
-  if (TIP.b && !t.closest("#tip, [aria-controls=tip]")) closeTip()
-  if (M.mqr && !t.closest("#mqr, #msearch")) aramaKapat()
+  if (M.mqr && e.target instanceof Element && !e.target.closest("#mqr, #msearch")) aramaKapat()
 }
 
 function useSayfaOlaylari() {
   useEffect(() => {
-    const boyut = () => closeTip()
     addEventListener("hashchange", hashDegisti)
     document.addEventListener("keydown", tus)
     document.addEventListener("click", tik)
-    addEventListener("resize", boyut)
     return () => {
       removeEventListener("hashchange", hashDegisti)
       document.removeEventListener("keydown", tus)
       document.removeEventListener("click", tik)
-      removeEventListener("resize", boyut)
     }
   }, [])
 }

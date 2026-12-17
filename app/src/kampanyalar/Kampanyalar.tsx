@@ -689,22 +689,6 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
 }
 
 function Sayfa({ onYardim, children }: { onYardim: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const tik = (e: MouseEvent) => {
-      const t = e.target as Element
-      if (!t.closest("#tip") && !t.closest("[aria-controls=tip]")) closeTip()
-    }
-    const tus = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeTip(true)
-    }
-    document.addEventListener("click", tik)
-    document.addEventListener("keydown", tus)
-    addEventListener("scroll", () => closeTip(), { passive: true })
-    return () => {
-      document.removeEventListener("click", tik)
-      document.removeEventListener("keydown", tus)
-    }
-  }, [])
   return (
     <div className="min-h-full bg-background text-foreground">
       <svg

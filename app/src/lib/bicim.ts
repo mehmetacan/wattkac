@@ -11,20 +11,22 @@ export const vg = (n: number) =>
     minimumFractionDigits: 1,
   })
 export const tl = (n: number) => adet(n) + " TL"
+/** Dakikayı "1 sa 25 dk" biçiminde yazar. */
 export function sure(dk: number) {
-  const s = Math.floor(dk / 60),
-    d = Math.round(dk % 60)
-  return s ? (d ? `${s} sa ${d} dk` : `${s} sa`) : `${d} dk`
+  const s = Math.floor(dk / 60)
+  const d = Math.round(dk % 60)
+  if (!s) return `${d} dk`
+  return d ? `${s} sa ${d} dk` : `${s} sa`
 }
+
+/** Saati yazar; t0'dan sonraki günlerde "yarın" ya da tarih eklenir. */
 export function saat(ms: number, t0: number) {
-  const d = new Date(ms),
-    s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+  const d = new Date(ms)
+  const s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
   const g = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(t0).setHours(0, 0, 0, 0)) / 864e5)
-  return g === 0
-    ? s
-    : g === 1
-      ? `yarın ${s}`
-      : `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} ${s}`
+  if (g === 0) return s
+  if (g === 1) return `yarın ${s}`
+  return `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} ${s}`
 }
 export const km = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${vg(m / 1000)} km`)
 

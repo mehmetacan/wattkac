@@ -176,23 +176,9 @@ export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
     }
     addEventListener("beforeinstallprompt", bip)
     addEventListener("appinstalled", kuruldu)
-    const tik = (e: MouseEvent) => {
-      const t = e.target as Element
-      if (!t.closest("#tip") && !t.closest("[aria-controls=tip]")) closeTip()
-    }
-    const tus = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeTip(true)
-    }
-    const kay = () => closeTip()
-    document.addEventListener("click", tik)
-    document.addEventListener("keydown", tus)
-    addEventListener("scroll", kay, { passive: true })
     return () => {
       removeEventListener("beforeinstallprompt", bip)
       removeEventListener("appinstalled", kuruldu)
-      document.removeEventListener("click", tik)
-      document.removeEventListener("keydown", tus)
-      removeEventListener("scroll", kay)
     }
   }, [])
 

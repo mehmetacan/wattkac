@@ -1,7 +1,7 @@
 // Yerli HTML denetimleri, shadcn görünümünde (modern-web-guidance: native dialog, range, switch, radio).
 // Radix'in div tabanlı Dialog/Sheet/Slider/Switch/ToggleGroup bileşenleri yerine bunlar kullanılır.
 import { useEffect, useId, useRef } from "react"
-import type { ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -77,6 +77,8 @@ export function AltPencere({
   )
 }
 
+const yuzde = (v: number) => `%${v}`
+
 /* Kaydırıcı: <input type="range">, değeri yanında yazılı ve aria-valuetext ile okunur */
 export function Aralik({
   ad,
@@ -85,7 +87,7 @@ export function Aralik({
   min = 5,
   max = 100,
   adim = 5,
-  bicim = (v: number) => `%${v}`,
+  bicim = yuzde,
 }: {
   ad: string
   deger: number
@@ -126,7 +128,28 @@ export function Aralik({
   )
 }
 
-/* Açık/kapalı anahtar: <input type="checkbox" switch> (Safari yerli; diğerlerinde role="switch" ve CSS ile aynı görünüm) */
+type AnahtarOz = Omit<ComponentProps<"input">, "type" | "checked" | "onChange"> & {
+  deger: boolean
+  degis: (v: boolean) => void
+}
+
+/** Açık/kapalı anahtar: <input type="checkbox" switch> (Safari yerli; diğerlerinde role="switch" ve CSS ile aynı görünüm). */
+export function AnahtarKutusu({ deger, degis, ...oz }: AnahtarOz) {
+  return (
+    <input
+      {...oz}
+      type="checkbox"
+      role="switch"
+      aria-checked={deger}
+      className="wk-anahtar"
+      {...({ switch: "" } as object)}
+      checked={deger}
+      onChange={e => degis(e.target.checked)}
+    />
+  )
+}
+
+/** Etiketli anahtar satırı. */
 export function Anahtar({ ad, deger, degis }: { ad: ReactNode; deger: boolean; degis: (v: boolean) => void }) {
   const id = useId()
   return (
@@ -134,15 +157,7 @@ export function Anahtar({ ad, deger, degis }: { ad: ReactNode; deger: boolean; d
       <label htmlFor={id} className="text-[13.5px] leading-snug">
         {ad}
       </label>
-      <input
-        id={id}
-        type="checkbox"
-        role="switch"
-        className="wk-anahtar"
-        {...({ switch: "" } as object)}
-        checked={deger}
-        onChange={e => degis(e.target.checked)}
-      />
+      <AnahtarKutusu id={id} deger={deger} degis={degis} />
     </div>
   )
 }
