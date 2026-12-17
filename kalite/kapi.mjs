@@ -77,7 +77,7 @@ function oxlintAyari(tur) {
   return yol
 }
 
-const TEST = d => d.startsWith("app/e2e/")
+const TEST = d => d.startsWith("app/e2e/") || d.startsWith("worker/test/")
 const ARAC = d => /^(tools|kalite)\//.test(d) || /^app\/[^/]+\.config\.ts$/.test(d)
 const oxlint = dosya => {
   const bin = path.join(BIN, "oxlint")
