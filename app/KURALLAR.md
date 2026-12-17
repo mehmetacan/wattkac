@@ -38,12 +38,10 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 - GitHub Actions: `.github/workflows/e2e.yml` (Ubuntu'da Chromium/Firefox/WebKit, macOS'ta WebKit). Başarısız olursa rapor ve ekran görüntüleri iş akışı ekinde.
 
 ## Yayın
-`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/rota/assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır.
+`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır.
 
 ## Kampanya ve fiyat motoru
-- `src/motor/kampanya.ts`, ana sitedeki (`site/index.html`) kampanya kurallarının birebir karşılığıdır: marka eşleştirme (ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.
-- Ana site tümüyle taşınana kadar iki kopya vardır: `site/index.html`'de bir kural değişirse aynı değişiklik `kampanya.ts`'e de yapılır.
-- 16 Aralık 2026'da iki motor 7.727 DC istasyonda boş ve dolu profille karşılaştırıldı; fiyat ve kampanya sahibi bire bir aynı çıktı.
+- `src/motor/kampanya/` sitenin tek kampanya ve fiyat motorudur: marka eşleştirme (`eslestirme.ts` → ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.
 - Testte günlük veriye bağlı kalmamak için kart kampanyası `page.route` ile eklenen örnek bir bankayla denenir (`e2e/kampanya.spec.ts`).
 
 ## Safari notu

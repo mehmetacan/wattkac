@@ -19,7 +19,7 @@ SERVERS = [
     "https://overpass.private.coffee/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
 ]
-# tür → Overpass seçicileri (Türkiye alanında, nwr). Sıra ve bitler site/index.html → CEVRE ile aynı olmalı.
+# tür → Overpass seçicileri (Türkiye alanında, nwr). Sıra ve bitler app/src/lib/cevre.ts → CEVRE ile aynı olmalı.
 TURLER = {
     "market": ['["shop"~"^(supermarket|convenience|grocery)$"]'],
     "wc": ['["amenity"="toilets"]', '["toilets"="yes"]'],
@@ -35,7 +35,7 @@ EN_AZ = {"market": 2000, "wc": 300, "restoran": 3000, "kafe": 1000, "akaryakit":
 YAKIN_M = 500   # istasyona bu kadar yakın noktalar saklanır (birleştirmede kullanılan yarıçaptan büyük)
 HUCRE = 0.01    # ~1,1 km ızgara
 # Restoran / kafe zincirleri: restoran ve kafe sorgularındaki "name" / "brand" etiketinden tanınır (ek sorgu yok).
-# Kimlikler site/index.html → ZINCIR ile aynı. Zincirin kendi listesi olanlar (Starbucks) ayrıca zincir_cek.py'den gelir.
+# Kimlikler app/src/lib/cevre.ts → ZINCIR ile aynı. Zincirin kendi listesi olanlar (Starbucks) ayrıca zincir_cek.py'den gelir.
 ZINCIRLER = {
     "starbucks": r"starbucks", "kofteciyusuf": r"kofteci yusuf", "burgerking": r"burger ?king", "mcdonalds": r"mc ?donald",
     "kahvedunyasi": r"kahve dunyasi", "kfc": r"\bkfc\b", "popeyes": r"popeyes", "simitsarayi": r"simit sarayi",

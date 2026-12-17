@@ -1,7 +1,7 @@
 # WattKaç tasarım sistemi (v4 · açık gri tema)
 
 Arayüz, [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) veri setindeki "EV/Charging Ecosystem" ve
-"harita merkezli uygulama" önerilerine göre kuruldu. Belirteçler `site/index.html` içindeki `:root` bloğunda tanımlıdır; yeni bileşen
+"harita merkezli uygulama" önerilerine göre kuruldu. Belirteçler `app/src/index.css` içindeki `:root` bloğunda tanımlıdır; yeni bileşen
 yazarken sabit renk yerine bu belirteçler kullanılır. **Tüm yüzey, çerçeve ve metin renkleri belirteçten okunur**; CSS'te, HTML `style="…"`
 içinde ya da JS şablonlarında `#fff`, açık gri gibi sabit renk yazılmaz. Sabit renk yalnızca harita içeriğinde kalır (marka renkli işaretçiler,
 `--map-ink` / `--map-halo`, konum noktası), çünkü onlar temadan bağımsız olarak açık harita döşemelerinin üstünde durur.
@@ -70,7 +70,7 @@ gri yüzeylerle uyumlu hafif kısık açık tonlardır. `color-scheme: light`; k
 - `prefers-reduced-motion` açıkken geçiş ve animasyon yok.
 
 ## Simgeler
-Tüm simgeler `site/index.html` başındaki `#spr` simge kümesinden `<use href="#…">` ile gelir; yeni simge eklerken oraya, aynı kurallarla eklenir.
+Tüm simgeler `app/src/harita/semboller.ts` simge kümesinden `<use href="#…">` ile gelir; yeni simge eklerken oraya, aynı kurallarla eklenir.
 - **Tek çizim alanı:** 24×24 viewBox, simge alanı yaklaşık 2–22 arası; köşe ve uçlar yuvarlak.
 - **Sayfa içi (`c-*`):** çizgisel, 2 px kalınlık, `stroke-linecap/linejoin: round`, dolgu yok. Rengi bulunduğu metnin rengidir (`currentColor`).
   Alt çubuk, yardım, kampanya kartı türü, çipler, etiketler, zil, kilit, geri bildirim, bilgi (`c-bilgi`, indirim koşulu), kapat (✕ yerine `c-x`) ve geri (← yerine `c-geri`) bunlardır.

@@ -4,6 +4,15 @@ import { haritaAc as ac, listeDurulsun, listeyiAc } from "./yardimci"
 
 test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
 
+/** Eski tek sayfalık sitenin #g=… bağlantıları ve beklenen yeni adresleri. */
+const BAGLANTILAR: [string, RegExp][] = [
+  ["/#g=kamp&banka=akbank&bilinmeyen=1", /\/kampanya\/#banka=akbank$/],
+  ["/?kaynak=a#g=profil", /\/profil\/\?kaynak=a$/],
+  ["/#g=rota", /\/rota\/$/],
+  ["/#g=geri&fbs=Zes&fbc=1", /\/geri\/#fbs=Zes&fbc=1$/],
+  ["/#g=uydurma&gb=5", /\/harita\/#gb=5$/],
+]
+
 test.describe("Ana siteden yönlendirme", () => {
   test.beforeEach(async ({ page }) => {
     await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
@@ -25,6 +34,11 @@ test.describe("Ana siteden yönlendirme", () => {
     await expect(page).toHaveURL(/\/harita\/#kamp=yok-boyle-bir-kampanya$/)
     await expect(page.locator("#mapmsg")).toContainText("süresi dolmuş")
   })
+  for (const [eski, yeni] of BAGLANTILAR)
+    test(`${eski} bağlantısı taşıdığı süzgeçlerle yönlenir`, async ({ page }) => {
+      await page.goto(eski)
+      await expect(page).toHaveURL(yeni)
+    })
   test("bölüm çubuğundan Kampanyalar sayfasına geçilir ve haritaya dönülür", async ({ page }) => {
     await page.goto("/harita/")
     await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()

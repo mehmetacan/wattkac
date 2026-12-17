@@ -1,4 +1,4 @@
-// Ana siteyle (site/index.html) aynı üst çubuk ve bölüm çubuğu. Diğer bölümler henüz ana sitede olduğu için bağlantılar oraya gider.
+// Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar, Profilim).
 const Ikon = ({ d }: { d: React.ReactNode }) => (
   <svg
     viewBox="0 0 24 24"

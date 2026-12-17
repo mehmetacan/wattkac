@@ -1,11 +1,9 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
-/* Depolama notu: başka alan adından "no-cors" ile alınan yanıtlar (opak yanıt) önbellekte saklanırsa tarayıcı her birini
-   kota hesabında birkaç MB sayar. Eskiden harita karoları böyle saklandığı için uygulama telefonda GB'larca yer gösteriyordu.
-   Artık harita karoları önbelleğe alınmaz (tarayıcının kendi HTTP önbelleği yeterli) ve kütüphaneler CORS ile, gerçek boyutlarıyla saklanır. */
-const SURUM = "wk-v109"
+/* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
+   tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
+const SURUM = "wk-v110"
 const KABUK = [
   "./",
-  "./index.html",
   "./harita/",
   "./kampanya/",
   "./profil/",
@@ -17,14 +15,11 @@ const KABUK = [
   "./icons/zincir-starbucks.png",
   "./icons/zincir-kofteciyusuf.png",
   "./icons/icon-512.png",
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
 ]
 const VERI = /\/(kampanyalar|istasyonlar|tarifeler|uygulamalar|yerler|araclar)\.json$/
 
 /** Kabuk dosyasını önbelleğe alır; alınamayan dosya kurulumu durdurmaz (ilk istekte ağdan gelir). */
-const kabugaEkle = (c, u) =>
-  c.add(new Request(u, { mode: u.startsWith("http") ? "cors" : "same-origin" })).catch(() => {})
+const kabugaEkle = (c, u) => c.add(u).catch(() => {})
 
 async function kur() {
   const c = await caches.open(SURUM)
@@ -48,7 +43,7 @@ async function agOnce(req, ad) {
     if (r.ok) (await caches.open(ad)).put(req, r.clone())
     return r
   } catch {
-    return (await caches.match(req)) || (await caches.match("./index.html")) || Response.error()
+    return (await caches.match(req)) || (await caches.match("./")) || Response.error()
   }
 }
 async function agOnceVeri(req) {
@@ -66,7 +61,7 @@ async function agOnceVeri(req) {
   }
 }
 async function onbellekOnce(req, ad) {
-  // kütüphaneler, simgeler, yazı tipleri (opak yanıt asla saklanmaz)
+  // derlenmiş dosyalar, simgeler, yazı tipleri (opak yanıt saklanmaz)
   const c = await caches.open(ad),
     h = await c.match(req)
   if (h) return h
@@ -85,10 +80,7 @@ self.addEventListener("fetch", e => {
   // React sayfalarının (rota, harita) derlenmiş dosyaları: adlarında içerik özeti var, değişmez; ilk açılışta saklanır, sonra çevrimdışı da açılır
   if (u.origin === location.origin && u.pathname.startsWith("/app-assets/"))
     return e.respondWith(onbellekOnce(req, SURUM))
-  if (
-    u.hostname === "cdnjs.cloudflare.com" ||
-    (u.origin === location.origin && /\.(png|webmanifest|woff2|bin)$/.test(u.pathname))
-  )
+  if (u.origin === location.origin && /\.(png|webmanifest|woff2|bin)$/.test(u.pathname))
     return e.respondWith(onbellekOnce(req, SURUM))
 })
 

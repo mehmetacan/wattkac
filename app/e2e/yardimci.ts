@@ -14,7 +14,7 @@ const ARACLAR: Record<string, unknown>[] = JSON.parse(
   readFileSync(new URL("../../site/araclar.json", import.meta.url), "utf8"),
 ).araclar
 
-// Ana sitedeki Profilim'in araca kaydettiği kopya (site/index.html → aracNorm alanları)
+// Ana sitedeki Profilim'in araca kaydettiği kopya (app/src/motor/kampanya/profil.ts → aracNorm alanları)
 export function profilAraci(id: string, ad?: string) {
   const a = kesin(
     ARACLAR.find(x => x.id === id),

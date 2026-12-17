@@ -1,4 +1,4 @@
-// Geri bildirim takibi (site/index.html → gbListe, gbKaydet, gbKodUret, gbKontrol): gönderilenler bu cihazda {id, kod, m (mesajın başı), t}
+// Geri bildirim takibi: gönderilenler bu cihazda {id, kod, m (mesajın başı), t}
 // olarak tutulur (en çok 10, 90 gün). Sayfa açılınca sunucuya yalnızca id + kod sorulur; panelde "Çözüldü" yapılmışsa yanıt metniyle
 // teşekkür kartı çıkar ve kayıt silinir.
 const GB_LS = "wk.gb"
