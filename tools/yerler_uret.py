@@ -21,7 +21,7 @@ URL = "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/rel
 # geoBoundaries / OSM yazımı → sitedeki il listesindeki yazım
 IL_AD = {"Afyon": "Afyonkarahisar", "Icel": "Mersin", "İçel": "Mersin", "K. Maras": "Kahramanmaraş", "Kahramanmaras": "Kahramanmaraş", "Hakkâri": "Hakkari"}
 # OSM'deki İngilizce / bozuk ilçe adları
-ILCE_AD = {"Prince Islands": "Adalar", "Giresun District": "Merkez", "Gediz Merkez": "Gediz"}
+ILCE_AD = {"Prince Islands": "Adalar", "Giresun District": "Merkez", "Gediz Merkez": "Gediz", "Imbros": "Gökçeada", "Karakeçeli": "Karakeçili"}
 MERKEZ = re.compile(r"\s*\(?\s*merkez(i|\s+ilçe)?\s*\)?\s*$", re.I)
 
 
@@ -116,6 +116,13 @@ def main():
     ilceler = sorted(tek.values(), key=lambda r: (r[1], r[0]))
     out = {"kaynak": "geoBoundaries gbOpen TUR ADM1/ADM2 (OpenStreetMap, osm-boundaries.com)", "lisans": "ODbL 1.0 · © OpenStreetMap katkıcıları",
            "iller": iller, "ilceler": ilceler}
+    # İl / ilçe noktası: sınırın ağırlık merkezi çoğu zaman şehrin dışına düşer (Burdur → bir köy); şehir merkezi
+    # data/yer_merkez.json'dan alınır (tools/yer_merkez.py üretir)
+    mk = os.path.join(KOK, "data", "yer_merkez.json")
+    if os.path.exists(mk):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from yer_merkez import uygula
+        uygula(out, json.load(open(mk, encoding="utf-8")))
     yol = os.path.join(KOK, "site", "yerler.json")
     with open(yol, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
