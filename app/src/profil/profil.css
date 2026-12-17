@@ -84,3 +84,8 @@
 }
 /* Satır düğmesinin dokunma alanı bütün satırdır (.pt::after inset:0); 44px en küçük yükseklik kuralı (index.css) satırı uzatmasın */
 .pr .pt { min-block-size: 0; }
+
+/* Kayıtlı yerlerim */
+#p-yerler .ky-not { margin: 2px 0 10px; font-size: 13px; color: var(--muted-foreground, #6b6560); line-height: 1.45 }
+#p-yerler .ky-l { display: grid; gap: 8px }
+#p-yerler .ky-yeni { display: grid; gap: 8px }

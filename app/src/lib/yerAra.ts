@@ -56,6 +56,16 @@ function photonYer(f: any): YerSonuc | null {
   return { ad: String(ad).slice(0, 90), alt: alt.slice(-3).join(", "), tur, lat: c[1], lon: c[0] }
 }
 
+// Yazılırken son sözcük yarımsa ("Antalyaspor stad", "Konya hast") tür sözcüğüyle tamamlanır; tam yazılmasını beklemeden aranır
+function tamamla(w: string[]) {
+  const s = w[w.length - 1]
+  if (!s || s.length < 3 || YER_KAT.some(k => k[0].test(w.join(" ")))) return w
+  for (const k of YER_KAT) {
+    const t = (k.slice(2) as string[]).map(fold).find(x => !x.includes(" ") && x.startsWith(s))
+    if (t) return [...w.slice(0, -1), t]
+  }
+  return w
+}
 type Kutu = [number, number, number, number]   // batı, güney, doğu, kuzey
 const kutuYaz = (k: number[]) => k.map(v => v.toFixed(2)).join(",")
 const cevre = (p: Nk, dLa: number, dLo = dLa * 1.25): Kutu => [p.lon - dLo, p.lat - dLa, p.lon + dLo, p.lat + dLa]
@@ -77,7 +87,7 @@ export async function photonAra(q: string, o: { ref?: Nk | null; koridor?: [numb
     return bir().then(r => r.status === 503 || r.status === 429 ? new Promise<Response>(ok => setTimeout(ok, 500)).then(() => signal.aborted ? r : bir()) : r)
       .then(r => r.ok ? r.json() : null).then(j => j && Array.isArray(j.features) ? j.features : null).catch(() => null)
   }
-  const w = fold(q).split(/\s+/).filter(Boolean), kat = YER_KAT.find(k => k[0].test(w.join(" ")))
+  const w = tamamla(fold(q).split(/\s+/).filter(Boolean)), kat = YER_KAT.find(k => k[0].test(w.join(" ")))
   const kalan = kat ? w.filter(x => !kat[0].test(x) && !DOLGU.test(x)) : [], yalin = !!kat && !kalan.length
   // Arama kutusu: koridorun çevresi (0,4° pay), yoksa Türkiye
   let kutu: number[] = TR
@@ -140,3 +150,15 @@ export function koridoraGore<T extends Nk>(l: T[], kor: [number, number][], siki
   return l.filter(y => !siki || u.get(y)! <= 75000).sort((a, b) => u.get(a)! - u.get(b)!)
 }
 export const turYalin = (q: string) => { const w = fold(q).split(/\s+/).filter(Boolean), kat = YER_KAT.find(k => k[0].test(w.join(" "))); return !!kat && w.every(x => kat[0].test(x)) }
+
+// Ters arama: noktanın adresi ("Yeni Doğan, Kepez, Antalya"); kayıtlı yerin altına yazılır
+export async function adresBul(p: Nk, signal?: AbortSignal): Promise<string> {
+  try {
+    const r = await fetch(`https://photon.komoot.io/reverse?lang=default&limit=1&lat=${p.lat.toFixed(6)}&lon=${p.lon.toFixed(6)}`, { signal })
+    const j = r.ok ? await r.json() : null, f = j && Array.isArray(j.features) ? j.features[0] : null, q = f && f.properties
+    if (!q || (q.countrycode && q.countrycode !== "TR")) return ""
+    const sokak = q.street ? q.street + (q.housenumber ? " No:" + q.housenumber : "") : ""
+    const l: string[] = []; for (const x of [sokak || q.name, q.locality || q.district, q.county || q.city, q.state]) if (x && !l.includes(x)) l.push(x)
+    return l.slice(0, 3).join(", ").slice(0, 120)
+  } catch { return "" }
+}

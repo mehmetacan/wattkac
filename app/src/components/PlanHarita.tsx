@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import { CircleMarker, MapContainer, Marker, Pane, Polyline, Popup, TileLayer, useMap } from "react-leaflet"
+import { CircleMarker, MapContainer, Marker, Pane, Polyline, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet"
 import { Button } from "@/components/ui/button"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import { kisaAd, markaRenk } from "@/motor/veri"
@@ -14,6 +14,28 @@ const uIkon = (son: boolean) => L.divIcon({ className: "", html: `<div class="wk
 function altIkon(o: Alt) {
   const [bg, fg] = markaRenk(o.x.s.brand)
   return L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wk-mkw"><div class="wk-pin" style="--bg-b:${bg};--fg-b:${fg}"><span class="lb">${esc(kisaAd(o.x.s.brand))}</span><i class="pc${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</i></div></div>` })
+}
+
+// Yakınlaşınca yol üstü noktaların yanında ağın kısa adı (normal haritadaki etiket gibi; noktayla aynı yeşil).
+// Uzaktayken yazılmaz (üst üste biner); AD_ZOOM'dan itibaren ekrandaki noktalara yazılır, birbirine binenlerden ilki kalır.
+export const AD_ZOOM = 14
+const adIkon = (ad: string) => L.divIcon({ className: "", html: `<span class="wk-nad">${esc(ad)}</span>`, iconSize: [0, 0], iconAnchor: [-7, 10] })
+function NoktaAdlari({ noktalar, haric, sec }: { noktalar: Istasyon[]; haric: Set<string>; sec: (s: Istasyon) => void }) {
+  const map = useMap(), [g, setG] = useState(0)
+  useMapEvents({ zoomend: () => setG(x => x + 1), moveend: () => setG(x => x + 1) })
+  const l = useMemo(() => {
+    if (map.getZoom() < AD_ZOOM) return []
+    const b = map.getBounds().pad(.1), kutu: [number, number][] = [], out: Istasyon[] = []
+    for (const s of noktalar) {
+      if (haric.has(s.id) || !b.contains([s.lat, s.lon])) continue
+      const p = map.latLngToLayerPoint([s.lat, s.lon])
+      if (kutu.some(([x, y]) => Math.abs(p.x - x) < 76 && Math.abs(p.y - y) < 20)) continue
+      kutu.push([p.x, p.y]); out.push(s)
+      if (out.length >= 60) break
+    }
+    return out
+  }, [g, noktalar, haric, map])   // eslint-disable-line react-hooks/exhaustive-deps
+  return <>{l.map(s => <Marker key={s.id} position={[s.lat, s.lon]} icon={adIkon(kisaAd(s.brand))} pane="noktalar" keyboard={false} title={`${pretty(s.brand)} · ${s.name}`} eventHandlers={{ click: () => sec(s) }} />)}</>
 }
 
 // Haritayı plana / açık durağın alternatiflerine sığdırır; üst çubuk ve alttaki panel boşluk sayılır
@@ -32,6 +54,7 @@ export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad, no
   const tuval = useMemo(() => L.canvas({ padding: .5, tolerance: 10, pane: "noktalar" }), [])
   const [sec, setSec] = useState<Istasyon | null>(null)
   const durakNo = sec && plan ? plan.dur.findIndex(z => z.x.s.id === sec.id) : -1
+  const duraklar = useMemo(() => new Set((plan?.dur || []).map(z => z.x.s.id)), [plan])
   const sinir = useMemo(() => {
     if (plan && acik >= 0 && plan.dur[acik]) {
       const on = acik ? plan.dur[acik - 1].x.s : null, z = plan.dur[acik].x.s
@@ -45,7 +68,8 @@ export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad, no
       <Polyline positions={yol.p} pathOptions={{ color: "#fff", weight: 8, opacity: .9 }} />
       <Polyline positions={yol.p} pathOptions={{ color: "#2563EB", weight: 5, opacity: .85 }} />
       {/* Noktalar rota çizgisinin üstünde, durak/alternatif işaretlerinin altında */}
-      <Pane name="noktalar" style={{ zIndex: 450 }}>{noktalar.map(s => <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={{ color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }} eventHandlers={{ click: () => setSec(s) }} />)}</Pane>
+      <Pane name="noktalar" style={{ zIndex: 450 }}>{noktalar.map(s => <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={{ color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }} eventHandlers={{ click: () => setSec(s) }} />)}
+        <NoktaAdlari noktalar={noktalar} haric={duraklar} sec={setSec} /></Pane>
       {sec && (
         <Popup position={[sec.lat, sec.lon]} autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br} eventHandlers={{ remove: () => setSec(null) }}>
           <div className="wk-nokta w-56 space-y-1 font-sans">

@@ -120,6 +120,7 @@
 .wk-pin .pc{position:absolute;z-index:2;top:-9px;right:-14px;height:19px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font:800 10.5px/1 var(--font-sans);font-style:normal;border:2px solid #fff;background:#fff;color:#211E19;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .wk-pin .pc.d{background:#D97706;color:#fff}
 .wk-durak{width:28px;height:28px;border-radius:50%;background:#FFC72C;color:#211E19;font:800 12.5px/22px var(--font-sans);text-align:center;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .15s}
+.wk-nad{display:inline-block;white-space:nowrap;padding:1px 7px;border-radius:999px;background:#fff;color:#15803D;border:1.5px solid #16A34A;font:800 11.5px/16px var(--font-sans);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
 .wk-durak.on{background:#211E19;color:#FFC72C;transform:scale(1.15)}
 .wk-uc{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #F5B400;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .wk-uc.son{background:#211E19;border-color:#fff;border-radius:6px;width:20px;height:20px}

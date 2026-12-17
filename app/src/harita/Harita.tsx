@@ -1,5 +1,8 @@
 // Harita sayfası: ana sitedeki v-harita'nın React karşılığı. Durum motor.ts'deki M'de; React useSyncExternalStore ile çizer.
 import { Route } from "lucide-react"
+import { KAY_IKON } from "@/components/YerSec"
+import { KTUR, kayitliAdres, kayitliKaydet, kayitliOku } from "@/lib/kayitliYer"
+import { adresBul } from "@/lib/yerAra"
 import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import type { ReactNode } from "react"
@@ -52,7 +55,7 @@ function isaretle(txt: string, w: string[] | null) {
 function YerSatir({ y, i, w, ic }: { y: Yer; i: number; w: string[] | null; ic: string }) {
   return (
     <button type="button" className="mqi yer" aria-label={[y.ad, y.alt].filter(Boolean).join(", ") + ": haritada göster"} onClick={() => yerSec(i)}>
-      <span className="yi" aria-hidden="true"><U id={ic} /></span>
+      <span className="yi" aria-hidden="true">{y.kay ? (() => { const Ik = KAY_IKON[y.kay]; return <Ik /> })() : <U id={ic} />}</span>
       <span className="mt"><span className="t1">{isaretle(y.ad, w)}</span><span className="t2">{[y.tur, y.alt].filter(Boolean).join(" · ")}</span></span>
       {M.me && <span className="ds">{fmtKm(dist(M.me, y))}</span>}
     </button>
@@ -69,7 +72,8 @@ function AramaSonuclari() {
   return (
     <div className="ov mqr" id="mqr" role="region" aria-label="Arama sonuçları" hidden={!acik} onKeyDown={tus}>
       {acik && (r.tur === "son"
-        ? <><div className="mqs">Son gidilenler</div>{r.l.map((y, i) => <YerSatir key={i} y={y} i={i} w={null} ic="s-yol" />)}</>
+        ? <>{r.l.some(y => y.kay) && <div className="mqs">Kayıtlı yerlerim</div>}{r.l.map((y, i) => y.kay ? <YerSatir key={i} y={y} i={i} w={null} ic="c-pin" /> : null)}
+          {r.l.some(y => !y.kay) && <div className="mqs">Son gidilenler</div>}{r.l.map((y, i) => y.kay ? null : <YerSatir key={i} y={y} i={i} w={null} ic="s-yol" />)}</>
         : <>{r.l.map((y, i) => <YerSatir key={i} y={y} i={i} w={r.w} ic="c-pin" />)}
           {r.aranıyor ? <div className="mqe" role="status">Aranıyor…</div> : r.durum && <div className="mqe" role="status">{r.durum}</div>}</>)}
     </div>
@@ -290,6 +294,33 @@ function YolTarifi() {
   )
 }
 
+/* ---------- Konumu kaydet: haritada konum noktasına dokununca (Ev, İşyeri, Okul, adıyla başka yer) ---------- */
+function KonumKaydet() {
+  const p = M.kaydetAc, [ad, setAd] = useState("")
+  const kapat = () => { M.kaydetAc = null; setAd(""); degisti() }
+  const var_ = kayitliOku()
+  const kaydet = (tur: typeof KTUR[number]["tur"]) => {
+    if (!p) return
+    const k = kayitliKaydet(tur, { ...p, alt: "" }, ad)
+    adresBul(p).then(a => kayitliAdres(k, a))
+    kapat(); setMsg(`${k.ad} kaydedildi. Aramada ve rota planlarken en üstte çıkar.`)
+  }
+  return (
+    <Pencere acik={!!p} kapat={kapat} className="yol wk-yol wk-kay" labelledby="kay-t" ilkOdak="#kay-l button">
+      <div className="yol-bg" onClick={kapat} />
+      <div className="yol-k"><div className="yol-b" id="kay-t">Bu konumu kaydet</div>
+        <div id="kay-l">{KTUR.filter(t => t.tur !== "diger").map(t => { const Ik = KAY_IKON[t.tur], eski = var_.find(x => x.tur === t.tur); return (
+          <button key={t.tur} type="button" className="dir" onClick={() => kaydet(t.tur)}>
+            <i aria-hidden="true"><Ik /></i><span>{t.ad}{eski && <small>Kayıtlı {t.ad.toLocaleLowerCase("tr")} bu konumla değişir</small>}</span></button>) })}
+          <form className="kay-d" onSubmit={e => { e.preventDefault(); if (ad.trim()) kaydet("diger") }}>
+            <input className="field" placeholder="Başka bir ad (ör. Annem)" aria-label="Başka bir adla kaydet" maxLength={40} value={ad} onChange={e => setAd(e.target.value)} />
+            <button type="submit" className="btn primary" disabled={!ad.trim()}>Kaydet</button></form></div>
+        <p className="kay-n">Yalnızca bu cihazda saklanır (adres OpenStreetMap üzerinden bulunur). Profilim → Kayıtlı yerlerim'den değiştirebilirsin.</p>
+        <button type="button" className="btn yol-i" onClick={kapat}>Vazgeç</button></div>
+    </Pencere>
+  )
+}
+
 /* ---------- Yardım: bu ekrandaki simgeler + alt çubuk ---------- */
 const pin = (ek: ReactNode, cls = "") => <span className={"pinb gpin " + cls} style={{ "--bg-b": "#E11D2E", "--fg-b": "#fff" } as React.CSSProperties}><span className="lb">ZES</span>{ek}</span>
 const gbtn = (id: string) => <span className="gbtn"><U id={id} /></span>
@@ -311,7 +342,7 @@ const YARDIM: [ReactNode, string, string][] = [
   [gbtn("s-filtre"), "Filtre", "Kampanyaya, uygulamaya ya da şarj ağına (markaya) göre süz. Seçili kampanya haritanın üstünde çip olarak durur; ✕ ile kaldırılır."],
   [gbtn("s-kart"), "Kart indirimi", "Banka kartı kampanyası geçerli olan istasyonlar."],
   [gbtn("s-uyg"), "Uygulama indirimi", "Bugün bir şarj uygulamasıyla indirim olan istasyonlar."],
-  [gbtn("s-konum"), "Konumum", "Haritayı bulunduğun yere getirir."],
+  [gbtn("s-konum"), "Konumum", "Haritayı bulunduğun yere getirir. Haritadaki mavi konum noktana dokunursan burayı Ev, İşyeri, Okul ya da istediğin adla kaydedebilirsin; kayıtlı yerler aramada ve rota planlarken en üstte çıkar."],
   [<span className="gbar" />, "İstasyon listesi", "Haritada gördüğün alandaki istasyonlar. Haritayı kaydır ya da yakınlaş, liste değişir."],
 ]
 function Yardim() {
@@ -466,6 +497,7 @@ export function Harita() {
       <FiltrePenceresi />
       <YolMenusu />
       <YolTarifi />
+      <KonumKaydet />
       <Yardim />
       <GeriBildirimKarti />
       <TipKutu />
