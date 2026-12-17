@@ -170,6 +170,8 @@ function Yoldayim({ calistir }: { calistir: (sarj: number) => Promise<string> })
 
 function googleUrl(yol: Yol, pl: Plan) {
   const ll = (y: { lat: number; lon: number }) => `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`, son = yol.nok[yol.nok.length - 1]
-  const wp = pl.dur.map(z => ll(z.x.s))
+  // Şarj durakları ve kullanıcının ara durakları yol üzerindeki sırasıyla (ara durak atlanırsa Google başka yoldan götürür)
+  const wp = [...pl.dur.map(z => ({ k: z.x.pos, y: ll(z.x.s) })), ...yol.nok.slice(1, -1).map((y, i) => ({ k: yol.kum[yol.ara[i]] ?? 0, y: ll(y) }))]
+    .sort((a, b) => a.k - b.k).map(o => o.y)
   return `https://www.google.com/maps/dir/?api=1&origin=${ll(yol.nok[0])}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`
 }

@@ -65,6 +65,13 @@ test.describe("Rota formu", () => {
       expect(k.h).toBeGreaterThanOrEqual(24)
       expect(k.bg).toBe("rgb(33, 30, 25)")
     }).toPass()
+    // Google Haritalar'a aktarılan yolda ara durak da var, şarj duraklarıyla yol sırasında (Burdur ilk şarj durağından sonra)
+    const href = await page.getByRole("link", { name: /Google Haritalar'da başlat/ }).getAttribute("href")
+    const wp = new URL(href!).searchParams.get("waypoints")!.split("|")
+    const bi = wp.indexOf("37.72480,30.28870")
+    expect(bi).toBeGreaterThan(-1)
+    const enlem = wp.map(w => Number(w.split(",")[0]))
+    expect(enlem).toEqual([...enlem].sort((a, b) => a - b))
   })
 
   test("yer seçilmemiş ara durak da kaldırılır", async ({ page }) => {
