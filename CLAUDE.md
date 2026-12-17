@@ -82,7 +82,8 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 ## Web uygulaması: React'e geçiş (16 Aralık 2026, kullanıcı kararı)
 - Site React + shadcn/ui'ye sayfa sayfa taşınır (`app/`); taşınan sayfa canlıya hemen alınır (ilk: Rota planla, `/rota/`). Taşınmayan bölümler `site/index.html`'de kalır.
 - Arayüz/CSS/istemci JS yazmadan önce modern-web-guidance kılavuzu okunur ve uygulanır; ayrıntılar ve bilinçli sapmalar `app/KURALLAR.md`'de (pencereler yerli `<dialog>`; sayfa yakınlaştırması harita dışında kapalı kalır).
-- Test yalnızca E2E (Playwright): masaüstü Chrome/Firefox/Safari, Android, iPhone, iPad ve PWA. `app/` ya da `site/` değişikliği push edilmeden önce `cd app && npm run build && npx playwright test` geçer.
+- Test yalnızca E2E (Playwright): masaüstü Chrome/Firefox/Safari, Android, iPhone, iPad ve PWA.
+- Test sıklığı (17 Aralık 2026, kullanıcı kararı): Her işten sonra kapsamlı test çalıştırılmaz. `app/` ya da `site/` değişikliği push edilmeden önce `cd app && npm run build` geçer ve yalnızca değişikliğe ait küçük testler (ilgili spec dosyası / `-g` ile) çalıştırılır. Kapsamlı test (`e2e.yml`, tüm tarayıcı ve cihazlar) o gün `app/` ya da `site/` değiştiyse gün sonunda (23:41) GitHub Actions'ta bir kez çalışır; kırmızıysa ertesi gün ilk iş düzeltilir.
 
 ## Bildirimler
 - Site, profiline uyan yeni kampanyada aboneye web push bildirimi gönderir (`worker/index.js` → "Bildirimler"): kampanya başına bir kez, kişi başına günde en fazla bir, yalnızca doğrulanmış ve abonelikten sonra eklenmiş kampanyalar.
