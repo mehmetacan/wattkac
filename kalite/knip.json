@@ -1,6 +1,26 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/*/main.tsx", "src/main.tsx", "e2e/**/*.ts", "e2e/sunucu.mjs", "vite.config.ts", "playwright.config.ts", "vitest.config.ts"],
+  "entry": [
+    "src/*/main.tsx",
+    "src/main.tsx",
+    "e2e/**/*.ts",
+    "e2e/sunucu.mjs",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "vitest.config.ts"
+  ],
   "project": ["src/**/*.{ts,tsx}", "e2e/**/*.{ts,mjs}"],
-  "ignoreDependencies": ["tailwindcss", "tw-animate-css", "shadcn", "@fontsource-variable/plus-jakarta-sans", "modern-web-guidance", "prettier", "stylelint", "stylelint-config-standard", "jscpd", "oxlint", "html-validate"]
+  "ignoreDependencies": [
+    "tailwindcss",
+    "tw-animate-css",
+    "shadcn",
+    "@fontsource-variable/plus-jakarta-sans",
+    "modern-web-guidance",
+    "prettier",
+    "stylelint",
+    "stylelint-config-standard",
+    "jscpd",
+    "oxlint",
+    "html-validate"
+  ]
 }

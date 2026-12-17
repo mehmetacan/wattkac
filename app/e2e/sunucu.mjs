@@ -52,30 +52,43 @@ const guvenli = (kok, p) => {
   return y.startsWith(kok) ? y : null
 }
 
-createServer(async (req, res) => {
-  const u = new URL(req.url, "http://x"),
-    p = decodeURIComponent(u.pathname)
+/** /api/* isteklerini yanıtlar. */
+async function api(res, p, u) {
   if (p === "/api/rota") {
     const f = guvenli(join(VERI, "rota"), `${u.searchParams.get("a")}_${u.searchParams.get("b")}.json`)
     if (f && (await dosya(res, f))) return
     return json(res, 503, { ok: false, hata: "test verisi yok" })
   }
   if (p === "/api/yer") return json(res, 200, { ok: false, hata: "yer hizmeti" })
-  if (p.startsWith("/api/")) return json(res, 404, { ok: false })
-  if (p === "/kampanyalar.json") return void (await dosya(res, join(KOK, "data/kampanyalar.json")))
-  const sayfa = ["/rota", "/harita", "/kampanya", "/profil", "/geri"].find(x => p === x || p.startsWith(x + "/"))
-  if (sayfa && p === sayfa) {
-    res.writeHead(301, { location: sayfa + "/" })
+  return json(res, 404, { ok: false })
+}
+
+const SAYFALAR = ["/rota", "/harita", "/kampanya", "/profil", "/geri"]
+
+/** React sayfaları app/dist'ten: dosya yoksa sayfanın index.html'i, eğik çizgisiz adres yönlendirilir. */
+async function sayfa(res, p, kok) {
+  if (p === kok) {
+    res.writeHead(301, { location: kok + "/" })
     return res.end()
   }
-  if (sayfa || p.startsWith("/app-assets/")) {
-    const f = guvenli(DIST, p.slice(1))
-    if (f && (await dosya(res, f))) return
-    if (sayfa && !extname(p)) return void (await dosya(res, join(DIST, sayfa.slice(1), "index.html")))
-  } else {
-    const f = guvenli(SITE, p)
-    if (f && (await dosya(res, f))) return
-  }
+  const f = guvenli(DIST, p.slice(1))
+  if (f && (await dosya(res, f))) return true
+  return !extname(p) && dosya(res, join(DIST, kok.slice(1), "index.html"))
+}
+
+async function yanitla(req, res) {
+  const u = new URL(req.url, "http://x")
+  const p = decodeURIComponent(u.pathname)
+  if (p.startsWith("/api/")) return api(res, p, u)
+  if (p === "/kampanyalar.json") return dosya(res, join(KOK, "data/kampanyalar.json"))
+  const kok = SAYFALAR.find(x => p === x || p.startsWith(x + "/"))
+  if (kok) return sayfa(res, p, kok)
+  const f = p.startsWith("/app-assets/") ? guvenli(DIST, p.slice(1)) : guvenli(SITE, p)
+  return f ? dosya(res, f) : false
+}
+
+createServer(async (req, res) => {
+  if ((await yanitla(req, res)) !== false || res.headersSent) return
   res.writeHead(404, { "content-type": "text/plain" })
   res.end("yok")
 }).listen(PORT, () => console.log(`E2E sunucusu: http://localhost:${PORT}`))

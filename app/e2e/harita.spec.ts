@@ -1,28 +1,9 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
+import { haritaAc as ac, kutu, listeDurulsun, listeyiAc } from "./yardimci"
+import { yalnizcaBurada } from "./kosul"
 
 // Harita sayfası (/harita/): konum İstanbul (Beşiktaş). Harita döşemeleri dış sunucudan alınmaz (boş yanıt).
 test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
-
-async function ac(page: Page, yol = "/harita/", kurulum = true) {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-  if (kurulum)
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem("wk.kurulum", "1")
-      } catch {
-        /* yok */
-      }
-    })
-  await page.goto(yol)
-  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
-}
-// Telefonda liste kapalı başlar: tutamağa dokununca yarıya açılır
-async function listeyiAc(page: Page) {
-  const s = await page.locator("#v-harita").getAttribute("data-s")
-  if (s === "peek" && (await page.locator("#handle").isVisible()) && (page.viewportSize()?.width || 0) < 900)
-    await page.locator("#handle").click()
-  await expect(page.locator(".stn").first()).toBeVisible()
-}
 
 test("harita açılır: istasyonlar haritada ve listede", async ({ page }) => {
   await ac(page)
@@ -62,26 +43,6 @@ test("istasyon detayı açılır, yol tarifi menüsü ve listeye dönüş çalı
   await expect(page.locator(".stn").first()).toBeVisible()
 })
 
-// Konum gelince harita kayar: önce liste durulsun
-async function listeDurulsun(page: Page) {
-  const imza = () =>
-    page.evaluate(
-      () =>
-        document.querySelector("#sh-h")!.textContent +
-        "|" +
-        [...document.querySelectorAll(".stn")]
-          .slice(0, 5)
-          .map(x => (x as HTMLElement).dataset.sid)
-          .join(","),
-    )
-  await expect(async () => {
-    const a = await imza()
-    await page.waitForTimeout(800)
-    expect(await imza()).toBe(a)
-  }).toPass({ timeout: 20_000 })
-  return imza
-}
-
 test("listeden istasyon açılıp geri dönülünce harita eski görünüme döner, aynı liste gelir", async ({ page }) => {
   await ac(page)
   await listeyiAc(page)
@@ -102,9 +63,9 @@ test("liste satırında fiyat sağda; kampanya rozetleri yazıyla", async ({ pag
     .locator(".stn")
     .filter({ has: page.locator(".fy") })
     .first()
-  const kutu = (await satir.boundingBox())!,
-    fy = (await satir.locator(".fy").boundingBox())!
-  expect(kutu.x + kutu.width - (fy.x + fy.width)).toBeLessThan(24)
+  const sk = await kutu(satir),
+    fy = await kutu(satir.locator(".fy"))
+  expect(sk.x + sk.width - (fy.x + fy.width)).toBeLessThan(24)
   for (const t of await page.locator(".stn .tag.bk").allInnerTexts()) expect(t.trim()).toMatch(/^\d+$/)
 })
 
@@ -157,11 +118,11 @@ test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {
 })
 
 test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay tam ekran olur", async ({ page }) => {
-  test.skip((page.viewportSize()?.width || 0) >= 900, "masaüstünde detay yan panelde")
+  yalnizcaBurada((page.viewportSize()?.width || 0) >= 900, "masaustuYanPanel")
   await ac(page)
   await listeyiAc(page)
   await page.locator(".stn").first().click()
-  const b = (await page.locator(".dhead .dtx").boundingBox())!
+  const b = await kutu(page.locator(".dhead .dtx"))
   await page.mouse.move(b.x + 20, b.y + 10)
   await page.mouse.down()
   await page.mouse.move(b.x + 20, b.y - 60, { steps: 4 })
@@ -169,8 +130,8 @@ test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay ta
   await page.mouse.up()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await expect(page.locator("#msearch")).toBeHidden()
-  const v = (await page.locator("#v-harita").boundingBox())!,
-    sh = (await page.locator("#sheet").boundingBox())!
+  const v = await kutu(page.locator("#v-harita")),
+    sh = await kutu(page.locator("#sheet"))
   expect(Math.abs(sh.y - v.y)).toBeLessThan(2)
   await page.getByRole("button", { name: "Listeye dön" }).click()
   await expect(page.locator("#msearch")).toBeVisible()
@@ -275,51 +236,6 @@ test("ilk ziyarette hızlı kurulum açılır; seçimler profile yazılır, bir 
   await expect(page.getByRole("dialog", { name: "Hızlı kurulum" })).toBeHidden()
 })
 
-test.describe("Ana siteden yönlendirme", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem("wk.kurulum", "1")
-      } catch {
-        /* yok */
-      }
-    })
-  })
-  test("ana sayfa haritayı açar", async ({ page }) => {
-    await page.goto("/")
-    await expect(page).toHaveURL(/\/harita\/$/)
-    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
-  })
-  test("eski kampanya bağlantısı kampanyayla birlikte geçer", async ({ page }) => {
-    await page.goto("/#g=harita&kamp=yok-boyle-bir-kampanya")
-    await expect(page).toHaveURL(/\/harita\/#kamp=yok-boyle-bir-kampanya$/)
-    await expect(page.locator("#mapmsg")).toContainText("süresi dolmuş")
-  })
-  test("bölüm çubuğundan Kampanyalar sayfasına geçilir ve haritaya dönülür", async ({ page }) => {
-    await page.goto("/harita/")
-    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
-    await expect(page).toHaveURL(/\/kampanya\/$/)
-    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
-    await expect(page).toHaveURL(/\/harita\/$/)
-  })
-  test("istasyon detayındaki Hata bildir geri bildirim formunu istasyonla açar", async ({ page }) => {
-    await page.goto("/harita/")
-    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
-    await listeyiAc(page)
-    await listeDurulsun(page)
-    // Liste yük altında yeniden sıralanırsa ilk tıklama boşa gidebilir: detay açılana dek dene
-    await expect(async () => {
-      await page.locator(".stn").first().click()
-      await expect(page.getByRole("link", { name: "Hata bildir" })).toBeVisible({ timeout: 2000 })
-    }).toPass()
-    await page.getByRole("link", { name: "Hata bildir" }).click()
-    await expect(page).toHaveURL(/\/geri\/#fbs=/)
-    await expect(page.locator("#fb-ctx")).toContainText("İstasyon:")
-    await expect(page.getByRole("button", { name: "İstasyon / konum" })).toHaveAttribute("aria-pressed", "true")
-  })
-})
-
 test("arama kutusu odakta içte siyah çerçeve çizmez; yer kartında Rota planla ve Yol üstü istasyonlar", async ({
   page,
 }) => {
@@ -370,7 +286,7 @@ test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarif
 }) => {
   // Shell Yeniköy (Antalya, Trugo): Shell Recharge uygulamasıyla açılabiliyor ama gece tarifesi Shell'in istasyon listesinde değil
   const ist = await (await page.request.get("/istasyonlar.json")).json()
-  test.skip(!ist.istasyonlar.some((x: { i: string }) => x.i === "trugo5659"), "istasyon verisinde yok")
+  yalnizcaBurada(!ist.istasyonlar.some((x: { i: string }) => x.i === "trugo5659"), "istasyonVerisindeYok")
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
   await page.addInitScript(() => {
     try {
@@ -396,51 +312,4 @@ test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarif
     await expect(page.locator(".dhead .dn")).toContainText("Shell")
     await expect(page.locator(".sh-b")).toContainText("Gece tarifesi")
   }
-})
-
-test.describe("Son konum ve bölüm çubuğu", () => {
-  test("harita son bilinen konumdan açılır (İstanbul'dan değil); güncel konum gelince kaydedilir", async ({
-    page,
-    context,
-  }) => {
-    const z13: string[] = []
-    page.on("request", r => {
-      const m = r.url().match(/tile\.openstreetmap\.org\/(\d+)\/(\d+)\//)
-      if (m) z13.push(m[1] + "/" + m[2])
-    })
-    await context.clearPermissions() // konum izni yok: harita yalnızca kayıtlı son konumdan açılabilir
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem("wk.sonKonum", JSON.stringify({ lat: 36.8866, lon: 30.703, t: 1 }))
-      } catch {
-        /* yok */
-      }
-    })
-    await ac(page)
-    // Antalya döşemesi (z13, x≈4794) istenir; İstanbul (x≈4755) istenmez
-    await expect(() => expect(z13.some(t => /^13\/479[2-7]$/.test(t))).toBe(true)).toPass()
-    expect(z13.some(t => /^1[1-3]\/(475\d|118\d|237\d)$/.test(t))).toBe(false)
-  })
-
-  test("konum alınınca son konum olarak saklanır", async ({ page }) => {
-    await ac(page)
-    await expect(async () => {
-      const k = await page.evaluate(() => JSON.parse(localStorage.getItem("wk.sonKonum") || "null"))
-      expect(k?.lat).toBeCloseTo(41.043, 2)
-    }).toPass()
-  })
-
-  test("haritadayken Harita düğmesine ya da logoya basmak sayfayı yenilemez", async ({ page }) => {
-    await ac(page)
-    await page.evaluate(() => {
-      ;(window as any).__ayni = 1
-    })
-    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
-    await page
-      .getByRole("link", { name: /WattKaç/ })
-      .first()
-      .click()
-    await page.waitForTimeout(500)
-    expect(await page.evaluate(() => (window as any).__ayni)).toBe(1)
-  })
 })

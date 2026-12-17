@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { yalnizcaBurada } from "./kosul"
 
 // Profilim sayfası (/profil/): ana sitedeki Profilim ile aynı seçimler, aynı kayıt (localStorage "wattkac.profil.v1")
 
@@ -156,10 +157,10 @@ test.describe("Profilim", () => {
     expect((await profil(page)).banka).toEqual([])
   })
 
-  test("bildirim: profil boşken önce seçim istenir", async ({ page, browserName }) => {
+  test("bildirim: profil boşken önce seçim istenir", async ({ page }) => {
     await ac(page)
     const b = page.locator("#p-bil-b")
-    test.skip(!(await b.count()), `${browserName}: bu tarayıcıda web push yok`)
+    yalnizcaBurada(!(await b.count()), "webPushYok")
     await b.click()
     await expect(page.locator("#p-bil-t")).toContainText("Önce yukarıdan kartını")
   })

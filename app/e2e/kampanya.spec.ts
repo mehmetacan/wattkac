@@ -80,10 +80,7 @@ test.describe("Kullandığım ağlar", () => {
 test.describe("Gerçek sapma", () => {
   test("adayların sapması istenir, gelince plan güncellenir", async ({ page }) => {
     const istekler: number[][][] = []
-    let bitir: () => void = () => {}
-    const bekle = new Promise<void>(r => {
-      bitir = r
-    })
+    const { promise: bekle, resolve: bitir } = Promise.withResolvers<void>()
     await page.route("**/api/sapma", async r => {
       const l: number[][] = r.request().postDataJSON().l
       istekler.push(l)

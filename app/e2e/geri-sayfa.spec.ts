@@ -88,8 +88,7 @@ test.describe("Geri bildirim", () => {
   test("geçersiz konum yazılmaz; gizli alan (bot tuzağı) gövdeye gider", async ({ page }) => {
     const { govdeler } = await ac(page, "/geri/#fbs=x1&fbc=Deneme&fbl=javascript:1")
     await page.locator("#fb-w").evaluate((el: HTMLInputElement) => {
-      const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!
-      s.call(el, "bot")
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(el, "bot")
       el.dispatchEvent(new Event("input", { bubbles: true }))
     })
     await page.getByLabel("Mesajın").fill("Bir şey yanlış")
@@ -123,11 +122,13 @@ test.describe("Geri bildirim", () => {
   })
 })
 
+/** Bu cihazda saklanan iki geri bildirim kaydı. */
+const kayit = (t: number) => [
+  { id: 7, kod: "k7", m: "Fiyat yanlış", t },
+  { id: 8, kod: "k8", m: "Öneri", t },
+]
+
 test.describe("Geri bildirimin çözüldü kartı", () => {
-  const kayit = (t: number) => [
-    { id: 7, kod: "k7", m: "Fiyat yanlış", t },
-    { id: 8, kod: "k8", m: "Öneri", t },
-  ]
   for (const adres of ["/harita/", "/kampanya/", "/profil/", "/geri/"]) {
     test(`${adres} açılınca çözülen bildirim gösterilir, açık olan saklanır`, async ({ page }) => {
       await page.addInitScript(x => {

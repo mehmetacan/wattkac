@@ -1,0 +1,117 @@
+// Rota: haritadan rota planlama, ara durak araması ve plan haritasındaki yol yakını istasyonlar.
+import { expect, test } from "@playwright/test"
+import { kesin, plan, planla, profilliAc, yerSec } from "./yardimci"
+
+/** Photon yanıtında bir havalimanı sonucu. */
+const havalimani = (ad: string, lat: number, lon: number, il: string) => ({
+  type: "Feature",
+  geometry: { type: "Point", coordinates: [lon, lat] },
+  properties: {
+    name: ad,
+    osm_key: "aeroway",
+    osm_value: "aerodrome",
+    city: il,
+    countrycode: "TR",
+  },
+})
+
+/** Tuvaldeki yeşil (istasyon) noktalardan üstünde başka öğe olmayan birinin ekran konumu; tarayıcıda çalışır. */
+function yesilNokta() {
+  const c = document.querySelector<HTMLCanvasElement>(".leaflet-noktalar-pane canvas")
+  const g = c?.getContext("2d")
+  if (!c || !g) return null
+  const r = c.getBoundingClientRect()
+  const d = g.getImageData(0, 0, c.width, c.height).data
+  const yesil = (i: number) => d[i] === 22 && d[i + 1] === 163 && d[i + 2] === 74
+  const bos = (x: number, y: number) => document.elementFromPoint(x, y) === c && y > 140 && y < innerHeight * 0.45
+  for (let y = 0; y < c.height; y += 2)
+    for (let x = 0; x < c.width; x += 2) {
+      const px = r.left + (x * r.width) / c.width
+      const py = r.top + (y * r.height) / c.height
+      if (yesil((y * c.width + x) * 4) && bos(px, py)) return { x: px, y: py }
+    }
+  return null
+}
+
+test.describe("Haritadan rota ve yol boyu arama", () => {
+  test("haritadan gelen varış noktası dolu gelir, adres çubuğu temizlenir", async ({ page }) => {
+    await profilliAc(page, "/rota/#b=41.21100,28.49600&bad=%C4%B0stanbul+Havaliman%C4%B1&btur=Havaliman%C4%B1")
+    await expect(page.getByRole("button", { name: "Nereye? İstanbul Havalimanı" })).toBeVisible()
+    await expect(page).toHaveURL(/\/rota\/$/)
+    await page.getByRole("button", { name: "Planla" }).click()
+    await expect(
+      page.getByRole("region", { name: "Plan" }).or(page.getByRole("complementary", { name: "Plan" })),
+    ).toBeVisible()
+  })
+
+  test("ara durakta her yer aranır; yalnızca tür yazınca yoldan uzak sonuçlar çıkmaz", async ({ page }) => {
+    const istek: string[] = []
+    await page.route(/photon\.komoot\.io/, r => {
+      istek.push(r.request().url())
+      const metro = {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [30.62, 36.95] },
+        properties: {
+          name: "Havalimanı Caddesi",
+          osm_key: "highway",
+          osm_value: "primary",
+          type: "street",
+          city: "Antalya",
+          countrycode: "TR",
+        },
+      }
+      return r.fulfill({
+        json: {
+          features: [
+            metro,
+            havalimani("Mardin Havalimanı", 37.223, 40.638, "Mardin"),
+            havalimani("Isparta Süleyman Demirel Havalimanı", 37.855, 30.368, "Isparta"),
+            havalimani("Sabiha Gökçen Havalimanı", 40.898, 29.309, "İstanbul"),
+          ],
+        },
+      })
+    })
+    await profilliAc(page)
+    await yerSec(page, "Nereden?", "Antalya")
+    await yerSec(page, "Nereye?", "İstanbul")
+    await page.getByRole("button", { name: "Ara durak ekle" }).click()
+    const d = page.getByRole("dialog", { name: "Ara durak" })
+    await d.getByRole("combobox").fill("havalimanı")
+    await expect(d.getByRole("option", { name: /^Isparta Süleyman Demirel Havalimanı/ })).toBeVisible()
+    await expect(d.getByRole("option", { name: /^Sabiha Gökçen/ })).toBeVisible()
+    await expect(d.getByRole("option", { name: /Mardin/ })).toHaveCount(0)
+    // Havalimanları yoldaki caddeden önce
+    await expect(d.getByRole("option").first()).toContainText("Havalimanı ·")
+    // Arama yolun çevresiyle sınırlı (Antalya–İstanbul kutusu; Mardin dışarıda)
+    // ("Antalya"/"İstanbul" yazılırken giden yol boyu olmayan aramalar sayılmaz)
+    const hv = istek.map(u => new URL(u)).filter(u => /havaliman/i.test(u.searchParams.get("q") || ""))
+    expect(hv.length).toBeGreaterThan(0)
+    const bb = kesin(hv[0].searchParams.get("bbox"), "bbox").split(",").map(Number)
+    expect(bb[2]).toBeLessThan(32)
+    await d.getByRole("option", { name: /^Isparta/ }).click()
+    await expect(
+      page.getByRole("button", {
+        name: /^Ara durak Isparta Süleyman Demirel Havalimanı/,
+      }),
+    ).toBeVisible()
+  })
+
+  test("plan haritasında yol yakınındaki istasyonlar küçük nokta; dokununca durak olarak eklenir", async ({ page }) => {
+    await profilliAc(page)
+    await planla(page)
+    const tuval = page.locator(".leaflet-noktalar-pane canvas")
+    await expect(tuval).toHaveCount(1)
+    // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun (harita sığdırma kaydırması bitmeden tıklama boşa gidebilir: yeniden dene)
+    const pop = page.locator(".wk-nokta")
+    await expect(async () => {
+      const p = await page.evaluate(yesilNokta)
+      const n = kesin(p, "nokta")
+      await page.mouse.click(n.x, n.y)
+      await expect(pop).toBeVisible({ timeout: 1500 })
+    }).toPass({ timeout: 20000 })
+    const ad = (await pop.locator("div").first().innerText()).split(" · ").slice(1).join(" · ")
+    await pop.getByRole("button", { name: "Durak olarak ekle" }).click()
+    await expect(pop).toHaveCount(0)
+    await expect(plan(page)).toContainText(ad)
+  })
+})

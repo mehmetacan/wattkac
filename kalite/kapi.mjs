@@ -28,8 +28,12 @@ function calistir(komut, argumanlar, cwd = KOK) {
   return r.status === 0
 }
 
-/** Eşiklerden oxlint ayarını üretir: kurallar uyarı değil hatadır. Araç betikleri (tools/, kalite/, e2e) konsola yazabilir ve sırayla istek atabilir. */
-function oxlintAyari(arac) {
+/**
+ * Eşiklerden oxlint ayarını üretir: kurallar uyarı değil hatadır. tur: "uyg" (uygulama ve worker), "arac" (tools/, kalite/:
+ * konsola yazabilir, sırayla istek atabilir) ya da "test" (e2e: araç kuralları ve aşağıdaki ek).
+ */
+function oxlintAyari(tur) {
+  const arac = tur !== "uyg"
   const ayar = {
     plugins: ["typescript", "react", "unicorn", "oxc", "import", "jsx-a11y"],
     categories: { correctness: "error", suspicious: "error", perf: "error" },
@@ -64,21 +68,26 @@ function oxlintAyari(arac) {
       "jsx-a11y/prefer-tag-over-role": "off",
     },
   }
+  // E2E: describe/test gövdeleri işlev değil test kapsayıcısıdır; page.evaluate içindeki geri çağırmalar tarayıcıda çalışır.
+  // Karmaşıklık, dosya uzunluğu ve diğer kurallar testlerde de geçerlidir.
+  if (tur === "test") Object.assign(ayar.rules, { "max-lines-per-function": "off", "max-nested-callbacks": "off" })
   mkdirSync(GECICI, { recursive: true })
-  const yol = path.join(GECICI, arac ? "oxlint-arac.json" : "oxlint.json")
+  const yol = path.join(GECICI, `oxlint-${tur}.json`)
   writeFileSync(yol, JSON.stringify(ayar))
   return yol
 }
 
-const ARAC = d => /^(tools|kalite|app\/e2e)\//.test(d) || /^app\/[^/]+\.config\.ts$/.test(d)
+const TEST = d => d.startsWith("app/e2e/")
+const ARAC = d => /^(tools|kalite)\//.test(d) || /^app\/[^/]+\.config\.ts$/.test(d)
 const oxlint = dosya => {
-  if (!dosya.length) return true
-  const arac = dosya.filter(ARAC),
-    uyg = dosya.filter(d => !ARAC(d))
   const bin = path.join(BIN, "oxlint")
-  const a = !uyg.length || calistir(bin, ["-c", oxlintAyari(false), "--deny-warnings", ...uyg])
-  const b = !arac.length || calistir(bin, ["-c", oxlintAyari(true), "--deny-warnings", ...arac])
-  return a && b
+  const grup = (l, ayar) => !l.length || calistir(bin, ["-c", ayar, "--deny-warnings", ...l])
+  const test = dosya.filter(TEST),
+    arac = dosya.filter(ARAC),
+    uyg = dosya.filter(d => !TEST(d) && !ARAC(d))
+  return [grup(uyg, oxlintAyari("uyg")), grup(arac, oxlintAyari("arac")), grup(test, oxlintAyari("test"))].every(
+    Boolean,
+  )
 }
 
 function jscpdAyari() {
@@ -124,86 +133,51 @@ const listeYaz = hatalar => {
   return hatalar.length === 0
 }
 
+const arac = (ad, argumanlar, cwd) => calistir(path.join(BIN, ad), argumanlar, cwd)
+const ayarDosyasi = ad => path.join(KALITE, ad)
+
+const TSC_SIKI = [
+  "--noEmit",
+  "--strict",
+  "--noImplicitOverride",
+  "--noImplicitReturns",
+  "--noFallthroughCasesInSwitch",
+  "--noUnusedLocals",
+  "--noUnusedParameters",
+]
+const TSCONFIG = ["tsconfig.app.json", "tsconfig.node.json", "tsconfig.test.json", "tsconfig.e2e.json"]
+const tsc = () => TSCONFIG.every(p => arac("tsc", ["-p", p, ...TSC_SIKI], APP))
+
+const bicim = l => arac("prettier", ["--config", ayarDosyasi("prettier.json"), "--check", ...l])
+const stil = css => arac("stylelint", ["--config", ayarDosyasi("stylelint.json"), "--max-warnings", "0", ...css])
+const html = l => arac("html-validate", ["--config", ayarDosyasi("htmlvalidate.json"), ...l])
+const kopya = l => arac("jscpd", ["--config", jscpdAyari(), ...l.filter(d => !d.includes("components/ui/"))])
+const kullanilmayan = () => arac("knip", ["--config", ayarDosyasi("knip.json"), "--no-progress"], APP)
+const python = py =>
+  calistir("ruff", ["check", "--no-cache", ...ruffAyari(), ...py]) &&
+  calistir("ruff", ["format", "--check", "--no-cache", ...ruffAyari(), ...py])
+
+const HTML_KOK = ["site", "app/harita", "app/rota", "app/kampanya", "app/profil", "app/geri"]
+
 function denetimler() {
   const tum = dosyalar()
   const ts = sec(tum, [".ts", ".tsx"], TS_KOK)
   const js = sec(tum, [".js", ".mjs"], JS_KOK)
   const css = sec(tum, [".css"], ["app/src"])
-  const html = sec(tum, [".html"], ["site", "app/harita", "app/rota", "app/kampanya", "app/profil", "app/geri"])
   const py = sec(tum, [".py"], PY_KOK)
   return [
     ["Susturma yasağı", () => listeYaz(yasakDenetle())],
     ["Eşik gevşetme", () => listeYaz(gevsetmeDenetle())],
-    [
-      "Biçim (prettier)",
-      () =>
-        calistir(path.join(BIN, "prettier"), [
-          "--config",
-          path.join(KALITE, "prettier.json"),
-          "--check",
-          ...ts,
-          ...js,
-          ...css,
-        ]),
-    ],
-    [
-      "Tür denetimi (tsc strict)",
-      () =>
-        ["tsconfig.app.json", "tsconfig.node.json", "tsconfig.test.json"].every(p =>
-          calistir(
-            path.join(BIN, "tsc"),
-            [
-              "-p",
-              p,
-              "--noEmit",
-              "--strict",
-              "--noImplicitOverride",
-              "--noImplicitReturns",
-              "--noFallthroughCasesInSwitch",
-              "--noUnusedLocals",
-              "--noUnusedParameters",
-            ],
-            APP,
-          ),
-        ),
-    ],
+    ["Biçim (prettier)", () => bicim([...ts, ...js, ...css])],
+    ["Tür denetimi (tsc strict)", tsc],
     ["Lint ve karmaşıklık (oxlint)", () => oxlint([...ts, ...js])],
-    [
-      "CSS (stylelint)",
-      () =>
-        calistir(path.join(BIN, "stylelint"), [
-          "--config",
-          path.join(KALITE, "stylelint.json"),
-          "--max-warnings",
-          "0",
-          ...css,
-        ]),
-    ],
-    [
-      "HTML (html-validate)",
-      () => calistir(path.join(BIN, "html-validate"), ["--config", path.join(KALITE, "htmlvalidate.json"), ...html]),
-    ],
-    [
-      "Kopya kod (jscpd)",
-      () =>
-        calistir(path.join(BIN, "jscpd"), [
-          "--config",
-          jscpdAyari(),
-          ...[...ts, ...js, ...css, ...py].filter(d => !d.includes("components/ui/")),
-        ]),
-    ],
-    [
-      "Kullanılmayan kod (knip)",
-      () => calistir(path.join(BIN, "knip"), ["--config", path.join(KALITE, "knip.json"), "--no-progress"], APP),
-    ],
-    [
-      "Python (ruff)",
-      () =>
-        calistir("ruff", ["check", "--no-cache", ...ruffAyari(), ...py]) &&
-        calistir("ruff", ["format", "--check", "--no-cache", ...ruffAyari(), ...py]),
-    ],
+    ["CSS (stylelint)", () => stil(css)],
+    ["HTML (html-validate)", () => html(sec(tum, [".html"], HTML_KOK))],
+    ["Kopya kod (jscpd)", () => kopya([...ts, ...js, ...css, ...py])],
+    ["Kullanılmayan kod (knip)", kullanilmayan],
+    ["Python (ruff)", () => python(py)],
     ["Modern web (legacy-scan)", () => listeYaz(modernWebDenetle(["app/src", "worker", "site"]))],
-    ["Birim testler (vitest)", () => calistir(path.join(BIN, "vitest"), ["run"], APP)],
+    ["Birim testler (vitest)", () => arac("vitest", ["run"], APP)],
   ]
 }
 
@@ -212,7 +186,10 @@ const derleme = () => [
   ["Paket boyutu bütçesi", () => listeYaz(boyutDenetle(path.join(APP, "dist"), E.paketBoyutuKB))],
 ]
 
-const sadece = process.argv.find(a => a.startsWith("--sadece="))?.slice(9).toLowerCase()
+const sadece = process.argv
+  .find(a => a.startsWith("--sadece="))
+  ?.slice(9)
+  .toLowerCase()
 const tumu = [...denetimler(), ...(process.argv.includes("--derle") ? derleme() : [])]
 const liste = sadece ? tumu.filter(([ad]) => ad.toLowerCase().includes(sadece)) : tumu
 const kalan = []

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
-import { mobil, planla, profilliAc } from "./yardimci"
+import { yalnizcaBurada } from "./kosul"
+import { kesin, kutu, mobil, planla, profilliAc } from "./yardimci"
 
 // Kayıtlı yerler (Ev, İşyeri, Okul…): yalnızca bu cihazda (localStorage "wk.yerlerim").
 // Photon (OSM) taklit: ters aramada adres, aramada tek bir yer döner.
@@ -160,15 +161,15 @@ test.describe("Rota", () => {
   test("plan haritası: uzaktayken yalnızca nokta; yakınlaşınca ana haritadaki gibi ağ renginde iğne", async ({
     page,
   }) => {
-    test.skip(mobil(page), "telefonda duraklar alt panelin altında; masaüstü ve tablette sınanır")
+    yalnizcaBurada(mobil(page), "telefondaAltPanel")
     await profilliAc(page)
     await planla(page)
     await expect(page.locator(".wk-durak").nth(1)).toBeVisible()
     await expect(page.locator(".wk-nad .lb")).toHaveCount(0)
     // 2. durağın üstünde fare tekerleğiyle yakınlaş
     await expect(async () => {
-      const k = await page.locator(".wk-durak").nth(1).boundingBox()
-      await page.mouse.move(k!.x + 14, k!.y + 14)
+      const k = await kutu(page.locator(".wk-durak").nth(1))
+      await page.mouse.move(k.x + 14, k.y + 14)
       await page.mouse.wheel(0, -120)
       await page.waitForTimeout(450)
       expect(await page.locator(".wk-nad .lb").count()).toBeGreaterThan(0)
@@ -191,7 +192,8 @@ test.describe("Rota", () => {
       .first()
       .evaluate(el => getComputedStyle(el).backgroundColor)
     expect(zemin).not.toBe("rgb(255, 255, 255)")
-    await page.mouse.click(nokta!.x, nokta!.y)
+    const n = kesin(nokta, "konum noktası")
+    await page.mouse.click(n.x, n.y)
     await expect(page.locator(".wk-nokta")).toBeVisible()
   })
 })

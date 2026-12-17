@@ -1,1 +1,4 @@
-{ "extends": ["html-validate:recommended"], "rules": { "no-inline-style": "off", "void-style": "off", "attribute-boolean-style": "off" } }
+{
+  "extends": ["html-validate:recommended"],
+  "rules": { "no-inline-style": "off", "void-style": "off", "attribute-boolean-style": "off" }
+}

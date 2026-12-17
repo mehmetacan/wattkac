@@ -23,7 +23,7 @@ const ORNEK_BANKA = {
 const ornekKampanya = (page: Page) =>
   page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
 const kartlar = (page: Page) => page.locator("#list .card")
-const sayi = async (page: Page) => Number((await page.locator("#count").textContent())!.match(/^\d+/)![0])
+const sayi = async (page: Page) => Number(/^\d+/.exec((await page.locator("#count").textContent()) ?? "")?.[0])
 
 async function ac(page: Page, yol = "/kampanya/", profil?: Record<string, unknown>) {
   if (profil)
@@ -145,7 +145,7 @@ test.describe("Kampanyalar sayfası", () => {
     await k.getByText("Nasıl katılırım?").click()
     await expect(k.locator("details.how")).toHaveAttribute("open", "")
     await expect(k.getByRole("link", { name: "Resmi sayfa ↗" })).toHaveAttribute("href", /^https?:\/\//)
-    const kurum = (await k.locator(".kurum").textContent())!
+    const kurum = (await k.locator(".kurum").textContent()) ?? ""
     await k.getByRole("link", { name: /haritada gör$/ }).click()
     await expect(page).toHaveURL(/\/harita\/#kamp=[\w-]+$/)
     await expect(page.locator(".fchip")).toContainText(kurum)

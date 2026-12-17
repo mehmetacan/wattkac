@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
-import { planla, profilliAc } from "./yardimci"
+import { haritaAc as ac, planla, profilliAc } from "./yardimci"
 
 // Yer arama: il / ilçe şehir merkezine gider; "Antalya otogar" gibi tür + yer aramasında o yerin otogarı bulunur.
 // Photon (OSM) dış hizmet olduğu için gerçeğe benzeyen bir taklitle yanıtlanır: etiket (osm_tag) ve kutu (bbox) süzgeci uygulanır,
@@ -156,10 +156,10 @@ test.describe("Rota: yer seçimi", () => {
     })
     await profilliAc(page)
     await planla(page, "Burdur")
-    expect(rota.at(-1)!.searchParams.get("b")).toBe("37.7248,30.2887")
+    expect(rota.at(-1)?.searchParams.get("b")).toBe("37.7248,30.2887")
     await page.goto("/rota/")
     await planla(page, "İstanbul")
-    expect(rota.at(-1)!.searchParams.get("b")).toBe("41.0064,28.9759")
+    expect(rota.at(-1)?.searchParams.get("b")).toBe("41.0064,28.9759")
   })
 
   test('"Antalya otogar" şehirlerarası terminali, "Antalyaspor stadyum" Antalya\'daki stadyumları bulur', async ({
@@ -192,19 +192,6 @@ test.describe("Rota: yer seçimi", () => {
 
 test.describe("Harita: yer arama", () => {
   test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
-  async function ac(page: Page) {
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem("wk.kurulum", "1")
-      } catch {
-        /* yok */
-      }
-    })
-    await page.goto("/harita/")
-    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
-  }
-
   test("\"Antalya otogar\" ilk sonuç şehirlerarası terminal; konum İstanbul'dayken de Antalya'da aranır", async ({
     page,
   }) => {

@@ -22,20 +22,16 @@ const KABUK = [
 ]
 const VERI = /\/(kampanyalar|istasyonlar|tarifeler|uygulamalar|yerler|araclar)\.json$/
 
-self.addEventListener("install", e => {
-  e.waitUntil(
-    caches
-      .open(SURUM)
-      .then(c =>
-        Promise.all(
-          KABUK.map(u =>
-            c.add(new Request(u, { mode: u.startsWith("http") ? "cors" : "same-origin" })).catch(() => {}),
-          ),
-        ),
-      )
-      .then(() => self.skipWaiting()),
-  )
-})
+/** Kabuk dosyasını önbelleğe alır; alınamayan dosya kurulumu durdurmaz (ilk istekte ağdan gelir). */
+const kabugaEkle = (c, u) =>
+  c.add(new Request(u, { mode: u.startsWith("http") ? "cors" : "same-origin" })).catch(() => {})
+
+async function kur() {
+  const c = await caches.open(SURUM)
+  await Promise.all(KABUK.map(u => kabugaEkle(c, u)))
+  await self.skipWaiting()
+}
+self.addEventListener("install", e => e.waitUntil(kur()))
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches

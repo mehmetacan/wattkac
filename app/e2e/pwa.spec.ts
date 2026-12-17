@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test"
-import { profilliAc } from "./yardimci"
+import { kesin, profilliAc } from "./yardimci"
 
 // PWA: ana ekrana eklenen uygulama; bağlantı yokken de açılmalı
 test("manifest kurulabilir uygulama için gerekenleri taşır", async ({ page, request }) => {
   await page.goto("/rota/")
   const href = await page.locator('link[rel="manifest"]').getAttribute("href")
-  const r = await request.get(href!)
+  const r = await request.get(kesin(href, "manifest bağlantısı"))
   expect(r.ok()).toBeTruthy()
   const m = await r.json()
   expect(m.name).toBeTruthy()

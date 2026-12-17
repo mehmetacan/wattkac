@@ -30,7 +30,11 @@ const DESENLER = [
     /\b(test|it|describe)\.(skip|only|fixme)\b|\btest\.describe\.(skip|only|fixme)\b/,
     [".ts", ".tsx", ".mjs", ".js"],
   ],
+  ["koşulsuz test atlama", /yalnizcaBurada\(\s*(true|!0|1)\s*,/, [".ts"]],
 ]
+
+/** Ortama bağlı atlamanın tek yeri: gerekçeleri sabit listeden alır (app/e2e/kosul.ts). */
+const ATLAMA_YERI = "app/e2e/kosul.ts"
 
 /** Kapı ayarlarını geçersiz kılabilecek, kalite/ dışındaki ayar dosyaları. */
 const YASAK_AYAR =
@@ -51,8 +55,10 @@ export function yasakDenetle() {
       continue
     }
     metin.split("\n").forEach((satir, i) => {
-      for (const [ad, re, uz] of DESENLER)
+      for (const [ad, re, uz] of DESENLER) {
+        if (ad === "atlanan test" && d === ATLAMA_YERI && /^\s*test\.skip\(atla, /.test(satir)) continue
         if ((!uz || uz.some(u => d.endsWith(u))) && re.test(satir)) hatalar.push(`${d}:${i + 1}: ${ad}`)
+      }
     })
   }
   return hatalar

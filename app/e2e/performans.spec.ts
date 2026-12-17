@@ -1,6 +1,7 @@
 // Alt pencere performansı (harita ve rota planı): orta seviye bir telefonu taklit etmek için işlemci 4 kat yavaşlatılır,
 // alt pencere tutamaktan defalarca sürüklenir ve uzun animasyon kareleri (Long Animation Frames) ölçülür.
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { yalnizcaBurada } from "./kosul"
 import { plan, planla, profilliAc } from "./yardimci"
 
 /** İşlemci yavaşlatma katı (Chrome DevTools'taki "4x slowdown"). */
@@ -10,8 +11,10 @@ const EN_UZUN_KARE_MS = 120
 /** Sürükleme sırasında 50 ms'yi aşan kare sayısı. */
 const EN_COK_UZUN_KARE = 6
 
-test.skip(({ browserName }) => browserName !== "chromium", "işlemci yavaşlatma ve LoAF yalnızca Chromium'da")
-test.skip(({ isMobile }) => !isMobile, "alt pencere sürüklemesi telefonda")
+test.beforeEach(({ browserName, isMobile }) => {
+  yalnizcaBurada(browserName !== "chromium", "yalnizcaChromium")
+  yalnizcaBurada(!isMobile, "yalnizcaTelefon")
+})
 
 const karoYok = (page: Page) => page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
 
@@ -33,13 +36,13 @@ async function haritaAc(page: Page) {
 /** Ölçümü başlatır: bundan sonraki uzun animasyon karelerinin süreleri window.__kareler'e yazılır. */
 const olcumBaslat = (page: Page) =>
   page.evaluate(() => {
-    const w = window as unknown as { __kareler: number[] }
-    w.__kareler = []
-    new PerformanceObserver(l => {
-      for (const e of l.getEntries()) w.__kareler.push(e.duration)
+    const l: number[] = []
+    window.__kareler = l
+    new PerformanceObserver(g => {
+      for (const e of g.getEntries()) l.push(e.duration)
     }).observe({ type: "long-animation-frame" })
   })
-const kareler = (page: Page) => page.evaluate(() => (window as unknown as { __kareler: number[] }).__kareler)
+const kareler = (page: Page) => page.evaluate(() => window.__kareler ?? [])
 
 /** Tutamağı tutup verilen yüksekliğe sürükler (adım adım, parmak hareketi gibi). */
 async function surukle(page: Page, hedefY: number, tutamak: Locator = page.locator("#handle")) {

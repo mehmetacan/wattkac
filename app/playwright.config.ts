@@ -40,7 +40,7 @@ export default defineConfig({
   },
   projects: tum
     .filter(p => !sec || sec.includes(p.name))
-    .map(p => (p.name.startsWith("pwa") ? p : { ...p, testIgnore: /pwa\.spec\.ts/ })),
+    .map(p => (p.name.startsWith("pwa") ? p : Object.assign({}, p, { testIgnore: /pwa\.spec\.ts/ }))),
   webServer: {
     command: "node e2e/sunucu.mjs",
     url: `http://localhost:${PORT}/rota/`,
