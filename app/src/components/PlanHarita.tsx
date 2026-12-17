@@ -35,7 +35,7 @@ function NoktaAdlari({ noktalar, haric, sec }: { noktalar: Istasyon[]; haric: Se
     }
     return out
   }, [g, noktalar, haric, map])   // eslint-disable-line react-hooks/exhaustive-deps
-  return <>{l.map(s => <Marker key={s.id} position={[s.lat, s.lon]} icon={adIkon(kisaAd(s.brand))} pane="noktalar" keyboard={false} title={`${pretty(s.brand)} · ${s.name}`} eventHandlers={{ click: () => sec(s) }} />)}</>
+  return <>{l.map(s => <Marker key={s.id} position={[s.lat, s.lon]} icon={adIkon(kisaAd(s.brand))} keyboard={false} title={`${pretty(s.brand)} · ${s.name}`} eventHandlers={{ click: () => sec(s) }} />)}</>
 }
 
 // Haritayı plana / açık durağın alternatiflerine sığdırır; üst çubuk ve alttaki panel boşluk sayılır
@@ -68,8 +68,9 @@ export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad, no
       <Polyline positions={yol.p} pathOptions={{ color: "#fff", weight: 8, opacity: .9 }} />
       <Polyline positions={yol.p} pathOptions={{ color: "#2563EB", weight: 5, opacity: .85 }} />
       {/* Noktalar rota çizgisinin üstünde, durak/alternatif işaretlerinin altında */}
-      <Pane name="noktalar" style={{ zIndex: 450 }}>{noktalar.map(s => <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={{ color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }} eventHandlers={{ click: () => setSec(s) }} />)}
-        <NoktaAdlari noktalar={noktalar} haric={duraklar} sec={setSec} /></Pane>
+      <Pane name="noktalar" style={{ zIndex: 450 }}>{noktalar.map(s => <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={{ color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }} eventHandlers={{ click: () => setSec(s) }} />)}</Pane>
+      {/* Adlar tuvalin üstünde ayrı katmanda (tuval dokunmayı yutmasın), durak işaretlerinin altında */}
+      <Pane name="noktaadlari" style={{ zIndex: 460 }}><NoktaAdlari noktalar={noktalar} haric={duraklar} sec={setSec} /></Pane>
       {sec && (
         <Popup position={[sec.lat, sec.lon]} autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br} eventHandlers={{ remove: () => setSec(null) }}>
           <div className="wk-nokta w-56 space-y-1 font-sans">

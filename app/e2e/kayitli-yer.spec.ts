@@ -83,19 +83,26 @@ test.describe("Rota", () => {
     test.skip(mobil(page), "telefonda duraklar alt panelin altında; masaüstü ve tablette sınanır")
     await profilliAc(page)
     await planla(page)
-    await expect(page.locator(".wk-durak").first()).toBeVisible()
+    await expect(page.locator(".wk-durak").nth(1)).toBeVisible()
     await expect(page.locator(".wk-nad")).toHaveCount(0)
-    // 2. durağın üstünde yakınlaş (fare tekerleği)
+    // 2. durağın üstünde fare tekerleğiyle yakınlaş
     await expect(async () => {
       const k = await page.locator(".wk-durak").nth(1).boundingBox()
       await page.mouse.move(k!.x + 14, k!.y + 14); await page.mouse.wheel(0, -120)
-      await page.waitForTimeout(350)
+      await page.waitForTimeout(450)
       expect(await page.locator(".wk-nad").count()).toBeGreaterThan(0)
-    }).toPass({ timeout: 20_000 })
-    const ad = page.locator(".wk-nad").first()
-    await expect(ad).toHaveText(/\S/)
-    // Ada dokununca noktanın penceresi açılır
-    await ad.click()
+    }).toPass({ timeout: 30_000 })
+    await page.waitForTimeout(600)
+    // Ekranda (yan panelin altında kalmayan) ilk ada dokununca noktanın penceresi açılır
+    const nokta = await page.evaluate(() => {
+      for (const el of document.querySelectorAll(".wk-nad")) {
+        const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2
+        if (el.contains(document.elementFromPoint(x, y))) return { x, y, ad: el.textContent }
+      }
+      return null
+    })
+    expect(nokta?.ad).toMatch(/\S/)
+    await page.mouse.click(nokta!.x, nokta!.y)
     await expect(page.locator(".wk-nokta")).toBeVisible()
   })
 })
