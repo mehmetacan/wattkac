@@ -14,7 +14,7 @@ import { kampAd, kampSecili } from "../cekirdek/kampanya"
 import { kapali, mFiltreSay } from "../cekirdek/suzme"
 import { MarkaArama } from "./MarkaArama"
 import { MARKA_ILK, markaSatirlari, uygSatirlari } from "./filtreSecenek"
-import { KapatDugme, Pencere } from "./Pencere"
+import { KapatDugme, Pencere } from "@/components/Pencere"
 import { AKIM, INDIRIM, kampSimge } from "./Ustler"
 
 const Bilgi = ({ metin, ad }: { metin: string; ad: string }) => (

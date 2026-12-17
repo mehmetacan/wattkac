@@ -42,6 +42,11 @@ export type KampanyaDosyasi = {
   bankalar?: Kurum[]
   istasyonlar?: { id: string; name: string; own?: Teklif[] }[]
   uygulamalar?: Kurum[]
+  /** Bu dönem doğrulanmış kampanyası olmayan bankalar ("Ad (not)"). */
+  kampanyasiz_bankalar?: string[]
+  /** Son tarama ve son veri değişikliği, YYYY-AA-GG. */
+  son_kontrol?: string
+  guncelleme?: string
 }
 
 /** Bir akım türünün tarifesi: sabit fiyat, aralık ya da saatli fiyat. */

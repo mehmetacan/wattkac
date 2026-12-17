@@ -1,4 +1,4 @@
-// Harita sayfasının yerli <dialog> pencereleri.
+// Sayfaların yerli <dialog> pencereleri: açılınca bilgi kutusu kapanır; arka plana dokunmak kapatmaz.
 import type { ReactNode } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"

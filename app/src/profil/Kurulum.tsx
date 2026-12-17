@@ -7,7 +7,7 @@ import { an } from "@/lib/olay"
 import { IC } from "@/components/simge"
 import { ARAC_EN_COK, aracAd, aracKopya, aracMarka, aracVeri, lsSet, profilDegisti, tr, uygListesi, vg } from "./ortak"
 import type { AracKayit } from "./ortak"
-import { Pencere } from "./Pencereler"
+import { Pencere } from "@/components/Pencere"
 
 const ADIM: [string, string, "banka" | "ag" | "arac"][] = [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],

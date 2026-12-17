@@ -35,7 +35,8 @@ import {
   uygListesi,
   vg,
 } from "./ortak"
-import { AracPenceresi, Pencere, SecimPenceresi } from "./Pencereler"
+import { Pencere } from "@/components/Pencere"
+import { AracPenceresi, SecimPenceresi } from "./Pencereler"
 import { KayitliYerler } from "./KayitliYerler"
 import type { Secim } from "./Pencereler"
 

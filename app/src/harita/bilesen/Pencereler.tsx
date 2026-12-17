@@ -9,7 +9,7 @@ import { E, M, degisti, setMsg, useHarita } from "../cekirdek/depo"
 import type { HIst } from "../cekirdek/tipler"
 import { YOL_KOR } from "../cekirdek/yolHesap"
 import { korAd, korSec, yolKaldir, yolYenile } from "../cekirdek/yol"
-import { Pencere } from "./Pencere"
+import { Pencere } from "@/components/Pencere"
 
 /** Alt pencere kalıbı: arka plana dokununca kapanır (klavyede Esc pencerenin kendisinde). */
 function Kart({ kapat, children }: { kapat: () => void; children: ReactNode }) {

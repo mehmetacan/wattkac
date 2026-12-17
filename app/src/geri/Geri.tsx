@@ -9,7 +9,7 @@ import { gbKaydet, gbKodUret } from "@/lib/gb"
 import { SEMBOLLER } from "@/harita/semboller"
 import { IC, U } from "@/components/simge"
 import { TipDugme, TipKutu } from "@/components/ipucu"
-import { Pencere } from "@/profil/Pencereler"
+import { Pencere } from "@/components/Pencere"
 import { PUSH_OK, pushAbonelik, pushOn, pushSub } from "@/profil/ortak"
 
 const TURLER: [string, string][] = [

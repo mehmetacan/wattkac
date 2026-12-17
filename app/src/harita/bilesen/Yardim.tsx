@@ -3,7 +3,7 @@ import { Route } from "lucide-react"
 import type { ReactNode } from "react"
 import { U } from "@/components/simge"
 import { M, degisti, useHarita } from "../cekirdek/depo"
-import { KapatDugme, Pencere } from "./Pencere"
+import { KapatDugme, Pencere } from "@/components/Pencere"
 
 const Pin = ({ cls = "", children }: { cls?: string; children?: ReactNode }) => (
   <span className={"pinb gpin " + cls} style={{ "--bg-b": "#E11D2E", "--fg-b": "#fff" } as React.CSSProperties}>

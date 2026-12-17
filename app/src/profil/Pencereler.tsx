@@ -5,7 +5,8 @@ import { fold } from "@/motor/kampanya"
 import type { Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { IC, U } from "@/components/simge"
-import { TipDugme, closeTip } from "@/components/ipucu"
+import { TipDugme } from "@/components/ipucu"
+import { Pencere } from "@/components/Pencere"
 import {
   ARAC_EN_COK,
   agSecili,
@@ -20,50 +21,6 @@ import {
   vg,
 } from "./ortak"
 import type { AracKayit } from "./ortak"
-
-export function Pencere({
-  acik,
-  kapat,
-  className,
-  label,
-  labelledby,
-  ilkOdak,
-  children,
-}: {
-  acik: boolean
-  kapat: () => void
-  className: string
-  label?: string
-  labelledby?: string
-  ilkOdak?: string
-  children: ReactNode
-}) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    if (acik && !d.open) {
-      d.showModal()
-      const f = ilkOdak ? d.querySelector<HTMLElement>(ilkOdak) : null
-      if (f) f.focus()
-    } else if (!acik && d.open) d.close()
-  }, [acik, ilkOdak])
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    const f = () => {
-      closeTip()
-      kapat()
-    }
-    d.addEventListener("close", f)
-    return () => d.removeEventListener("close", f)
-  }, [kapat])
-  return (
-    <dialog ref={ref} className={className} aria-label={label} aria-labelledby={labelledby}>
-      {children}
-    </dialog>
-  )
-}
 
 export type Secim = "banka" | "uyg" | "ag"
 const BASLIK = {
