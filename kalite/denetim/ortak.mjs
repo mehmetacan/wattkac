@@ -9,10 +9,13 @@ export const esikler = () => JSON.parse(readFileSync(path.join(KOK, "kalite/esik
 
 /** Depodaki izlenen ve henüz eklenmemiş (yok sayılmayan) dosyalar, köke göre yollarıyla. */
 export function dosyalar() {
-  const cikti = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], { cwd: KOK, encoding: "utf8" })
+  const cikti = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
+    cwd: KOK,
+    encoding: "utf8",
+  })
   return [...new Set(cikti.split("\0").filter(Boolean))]
 }
 
 /** Uzantısı ve kökü verilen listeye uyan dosyalar. */
 export const sec = (liste, uzantilar, kokler) =>
-  liste.filter((d) => uzantilar.some((u) => d.endsWith(u)) && kokler.some((k) => d === k || d.startsWith(k + "/")))
+  liste.filter(d => uzantilar.some(u => d.endsWith(u)) && kokler.some(k => d === k || d.startsWith(k + "/")))

@@ -11,8 +11,17 @@ export default defineConfig({
   // Yayın iş akışı dist/ içeriğini site/'a kopyalar; ortak dosyalar /app-assets/ altında (site/ ile çakışmaz).
   base: "/",
   build: {
-    target: "es2022", assetsDir: "app-assets",
-    rollupOptions: { input: { rota: path.resolve(import.meta.dirname, "rota/index.html"), harita: path.resolve(import.meta.dirname, "harita/index.html"), kampanya: path.resolve(import.meta.dirname, "kampanya/index.html"), profil: path.resolve(import.meta.dirname, "profil/index.html"), geri: path.resolve(import.meta.dirname, "geri/index.html") } },
+    target: "es2022",
+    assetsDir: "app-assets",
+    rollupOptions: {
+      input: {
+        rota: path.resolve(import.meta.dirname, "rota/index.html"),
+        harita: path.resolve(import.meta.dirname, "harita/index.html"),
+        kampanya: path.resolve(import.meta.dirname, "kampanya/index.html"),
+        profil: path.resolve(import.meta.dirname, "profil/index.html"),
+        geri: path.resolve(import.meta.dirname, "geri/index.html"),
+      },
+    },
   },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },

@@ -1,20 +1,26 @@
 // Aralık 2026: Halkbank Paraf 450 TL ParafPara (post + hikâye; Paraf Doğal oranı %5/%10 netleşmediği için girmedi) → halkbank/
 // Kullanım: node tools/ozel/aralik_2026_12_halkbank.mjs <çıktı-klasörü>
-import { createRequire } from "node:module";
-import fs from "node:fs";
-import path from "node:path";
-const { chromium } = createRequire(import.meta.url)("playwright");
+import { createRequire } from "node:module"
+import fs from "node:fs"
+import path from "node:path"
+const { chromium } = createRequire(import.meta.url)("playwright")
 
-const cikti = process.argv[2];
-const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-const LDIR = path.join(KOK, "tools/ozel/logolar");
-const MIME = { svg: "image/svg+xml", png: "image/png", webp: "image/webp" };
-const logo = id => { const f = fs.readdirSync(LDIR).find(x => x.split(".")[0] === id);
-  return `data:${MIME[f.split(".").pop()]};base64,` + fs.readFileSync(path.join(LDIR, f)).toString("base64"); };
-const FONT = ["latin-ext", "latin"].map(s => {
-  const f = path.join(KOK, `site/fonts/plus-jakarta-sans-${s}-wght-normal.woff2`);
-  return fs.existsSync(f) ? `@font-face{font-family:PJS;src:url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format('woff2');font-weight:200 800}` : "";
-}).join("");
+const cikti = process.argv[2]
+const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..")
+const LDIR = path.join(KOK, "tools/ozel/logolar")
+const MIME = { svg: "image/svg+xml", png: "image/png", webp: "image/webp" }
+const logo = id => {
+  const f = fs.readdirSync(LDIR).find(x => x.split(".")[0] === id)
+  return `data:${MIME[f.split(".").pop()]};base64,` + fs.readFileSync(path.join(LDIR, f)).toString("base64")
+}
+const FONT = ["latin-ext", "latin"]
+  .map(s => {
+    const f = path.join(KOK, `site/fonts/plus-jakarta-sans-${s}-wght-normal.woff2`)
+    return fs.existsSync(f)
+      ? `@font-face{font-family:PJS;src:url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format('woff2');font-weight:200 800}`
+      : ""
+  })
+  .join("")
 
 const CSS = `${FONT}
 *{box-sizing:border-box;margin:0;padding:0}html,body{overflow:hidden;font-family:PJS,'Plus Jakarta Sans',sans-serif;color:#0F1B3D;background:#fff}
@@ -39,35 +45,45 @@ const CSS = `${FONT}
 .tb td{font-size:29px;padding:15px 0;border-bottom:2px solid #EEF1F6;text-align:right;white-space:nowrap}
 .tb td:first-child{text-align:left;font-weight:800}
 .tb td s{color:#94A3B8;font-size:23px;margin-right:8px}.tb td b{color:#047857;font-weight:800}
-.tb td.y{color:#94A3B8}`;
+.tb td.y{color:#94A3B8}`
 
-const UST = (lg, gen = 46) => `<div class="ust"><div class="wk"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>${lg}</div>`;
-const ALT = kaynak => `<div class="alt">Kaynak: ${kaynak}. Koşullar değişebilir; <b>şarjdan önce uygulamadan kontrol edin.</b> Reklam veya iş birliği değildir. @wattkac</div>`;
+const UST = (lg, gen = 46) =>
+  `<div class="ust"><div class="wk"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>${lg}</div>`
+const ALT = kaynak =>
+  `<div class="alt">Kaynak: ${kaynak}. Koşullar değişebilir; <b>şarjdan önce uygulamadan kontrol edin.</b> Reklam veya iş birliği değildir. @wattkac</div>`
 
-
-
-const ADIM = (v) => `<div style="flex:1;background:#F4F7FB;border:2px solid #E3E8F0;border-radius:20px;padding:16px 4px;text-align:center;font-size:34px;font-weight:800;letter-spacing:-1px">${v}</div>`;
-const pk = h => `<div class="s" style="width:1080px;height:${h ? 1920 : 1350}px;${h ? "padding-top:190px" : ""}">${UST(`<img src="${logo("halkbank")}" style="height:48px">`)}
+const ADIM = v =>
+  `<div style="flex:1;background:#F4F7FB;border:2px solid #E3E8F0;border-radius:20px;padding:16px 4px;text-align:center;font-size:34px;font-weight:800;letter-spacing:-1px">${v}</div>`
+const pk =
+  h => `<div class="s" style="width:1080px;height:${h ? 1920 : 1350}px;${h ? "padding-top:190px" : ""}">${UST(`<img src="${logo("halkbank")}" style="height:48px">`)}
   <div style="margin-top:${h ? 110 : 44}px"><span class="chip" style="font-size:30px;padding:10px 26px">1–31 Aralık · Paraf</span></div>
   <div style="font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1.08;margin-top:24px">Tüm şarj istasyonlarında<br><span class="vur" style="padding:0 16px 6px">450 TL</span> ParafPara</div>
   <div style="font-size:29px;color:#334155;margin-top:32px;font-weight:600">Tek seferde <b style="color:#0F1B3D">350 TL ve üzeri</b> her şarja <b style="color:#0F1B3D">75 TL</b>, 6 kez:</div>
-  <div style="display:flex;gap:10px;margin-top:18px">${[1,2,3,4,5,6].map(() => ADIM("75 TL")).join("")}</div>
+  <div style="display:flex;gap:10px;margin-top:18px">${[1, 2, 3, 4, 5, 6].map(() => ADIM("75 TL")).join("")}</div>
   <div class="mad" style="margin-top:40px"><i>✓</i><span>Harcamadan önce <b>Paraf Mobil ya da Halkbank Mobil'den "Hemen Katıl"</b></span></div>
   <div class="mad"><i>!</i><span>Aynı gün aynı iş yerinde yalnızca ilk harcama; Paraf Genç, banka ve ticari kartlar hariç</span></div>
-  ${h ? `<div style="position:absolute;left:60px;right:60px;bottom:230px;font-size:30px;font-weight:800;text-align:center">Tüm şarj kampanyaları: <span style="color:#0E7490">wattkac.com</span></div>` : ALT("paraf.com.tr kampanya sayfaları · 1 Aralık 2026 itibarıyla")}</div>`;
-const b = await chromium.launch();
+  ${h ? `<div style="position:absolute;left:60px;right:60px;bottom:230px;font-size:30px;font-weight:800;text-align:center">Tüm şarj kampanyaları: <span style="color:#0E7490">wattkac.com</span></div>` : ALT("paraf.com.tr kampanya sayfaları · 1 Aralık 2026 itibarıyla")}</div>`
+const b = await chromium.launch()
 async function cek(W, H, govde, dosya) {
-  fs.mkdirSync(path.dirname(dosya), { recursive: true });
-  const p = await b.newPage({ viewport: { width: W, height: H } });
-  await p.setContent(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${govde}</body></html>`, { waitUntil: "load" });
-  await p.evaluate(() => document.fonts.ready);
-  const tas = await p.evaluate(() => { const a = document.querySelector(".alt"); if (!a) return false;
-    return [...document.querySelectorAll(".mad,.kart")].some(e => e.getBoundingClientRect().bottom > a.getBoundingClientRect().top - 6); });
-  if (tas) console.log("UYARI: taşma", dosya);
-  await p.screenshot({ path: dosya, type: "jpeg", quality: 93 });
-  await p.close();
+  fs.mkdirSync(path.dirname(dosya), { recursive: true })
+  const p = await b.newPage({ viewport: { width: W, height: H } })
+  await p.setContent(
+    `<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${govde}</body></html>`,
+    { waitUntil: "load" },
+  )
+  await p.evaluate(() => document.fonts.ready)
+  const tas = await p.evaluate(() => {
+    const a = document.querySelector(".alt")
+    if (!a) return false
+    return [...document.querySelectorAll(".mad,.kart")].some(
+      e => e.getBoundingClientRect().bottom > a.getBoundingClientRect().top - 6,
+    )
+  })
+  if (tas) console.log("UYARI: taşma", dosya)
+  await p.screenshot({ path: dosya, type: "jpeg", quality: 93 })
+  await p.close()
 }
-await cek(1080, 1350, pk(false), path.join(cikti, "halkbank/post.jpg"));
-await cek(1080, 1920, pk(true), path.join(cikti, "halkbank/hikaye.jpg"));
-await b.close();
-console.log("bitti:", cikti);
+await cek(1080, 1350, pk(false), path.join(cikti, "halkbank/post.jpg"))
+await cek(1080, 1920, pk(true), path.join(cikti, "halkbank/hikaye.jpg"))
+await b.close()
+console.log("bitti:", cikti)

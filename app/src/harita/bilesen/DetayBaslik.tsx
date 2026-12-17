@@ -1,0 +1,25 @@
+// İstasyon detayının üst satırı: listeye dön, marka ve istasyon adı, uzaklık, hata bildir.
+import { IC } from "@/components/simge"
+import { uzaklik } from "@/lib/bicim"
+import { pretty } from "@/lib/metin"
+import type { HIst } from "../cekirdek/tipler"
+import { hataLink } from "./detayMetin"
+
+export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
+  const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
+  return (
+    <>
+      <button type="button" className="dhb" aria-label="Listeye dön" title="Listeye dön" onClick={geri}>
+        {IC.geri}
+      </button>
+      <div className="dtx">
+        <h2 className="dn">{pretty(s.brand) || s.name}</h2>
+        {alt && <div className="alt">{alt}</div>}
+      </div>
+      <span className="dds">{uzaklik(s.d)}</span>
+      <a className="dhb fbk" href={hataLink(s)} aria-label="Hata bildir" title="Hata bildir">
+        {IC.mesaj}
+      </a>
+    </>
+  )
+}

@@ -1,0 +1,204 @@
+// Harita sayfasının tek durum nesnesi (M) ve React'e haber verme düzeni.
+// Binlerce istasyon ve Leaflet katmanları React ağacının dışında tutulur; bileşenler useHarita ile
+// yalnızca okudukları değer değişince yeniden çizilir.
+import type L from "leaflet"
+import { useRef, useSyncExternalStore } from "react"
+import { motorKur, type Motor } from "@/motor/kampanya"
+import type { IstasyonDosyasi } from "@/motor/istasyon"
+import type { Durum, Filtre, HIst, Mesaj, Sayim, Siralama, Yer, Yol } from "./tipler"
+
+/** Listede bir seferde gösterilen istasyon sayısı. */
+export const PAGE = 40
+export const VARSAYILAN_MERKEZ = { lat: 41.01, lon: 28.97 }
+
+export const bosFiltre = (): Filtre => ({
+  akim: new Set(),
+  kag: false,
+  kbk: false,
+  kuy: false,
+  bana: false,
+  tum: false,
+  brands: new Set(),
+  uyg: "",
+  kamp: "",
+  q: "",
+  cevre: 0,
+})
+
+export const M = {
+  map: null as L.Map | null,
+  layer: null as L.LayerGroup | null,
+  /** Bütün istasyonlar ve kimliğe göre dizini. */
+  all: [] as HIst[],
+  byId: new Map<string, HIst>(),
+  /** Filtrelere uyan istasyonlar (harita işaretleri). */
+  filtered: [] as HIst[],
+  /** Arama dışındaki filtrelere uyanlar. */
+  pre: [] as HIst[],
+  /** Haritadaki alanda kalan ve sıralanmış liste. */
+  view: [] as HIst[],
+  /** Bağlantılı filtre sayıları (haritadaki alan). */
+  cnt: null as Sayim | null,
+  uygCnt: new Map<string, number>(),
+  cvCnt: {} as Record<number, number>,
+  brands: [] as [string, number][],
+  f: bosFiltre(),
+  sort: "yakin" as Siralama,
+  shown: PAGE,
+  /** Seçili istasyon ve açılan işaret grubu. */
+  sel: null as string | null,
+  group: null as string[] | null,
+  ucuzId: null as string | null,
+  me: null as { lat: number; lon: number } | null,
+  meYon: null as number | null,
+  center: { ...VARSAYILAN_MERKEZ },
+  yer: null as Yer | null,
+  yerMsg: null as { t: string; bad: boolean } | null,
+  yol: null as Yol | null,
+  takip: false,
+  yolKor: 500,
+  s: "peek" as Durum,
+  msg: null as Mesaj | null,
+  /** Marka filtresindeki arama metni, "tümünü göster" ve arama kutusu odağı. */
+  mbq: "",
+  mbAll: false,
+  mbAra: false,
+  /** Üstteki yer arama kutusu: metin, sonuçlar açık mı, kutu odakta mı. */
+  mq: "",
+  mqr: false,
+  srch: false,
+  korAc: false,
+  filtreAcik: false,
+  yumAcik: false,
+  yolTarifiAcik: false,
+  yardimAcik: false,
+  kampYok: false,
+  statikHata: "",
+  yuklendi: false,
+  konumBekle: false,
+  kaydetAc: null as { lat: number; lon: number } | null,
+  /** Her fiyat / filtre hesabında artar: istasyon nesneleri yerinde güncellendiği için satırlar buna bakar. */
+  hesap: 0,
+}
+
+/** Kampanya ve fiyat motoru; veri yüklenince ve profil değişince yeniden kurulur. */
+export const motor = { K: motorKur(null, null, null, null) as Motor, surum: 0 }
+export const motorAyarla = (K: Motor) => {
+  motor.K = K
+  motor.surum++
+}
+/** istasyonlar.json (yüklendiyse). */
+export const veri = { statik: null as IstasyonDosyasi | null, cevreVar: false }
+
+/** Bileşenlerin bildirdiği DOM öğeleri (ölçü, odak ve kaydırma için). */
+export const E = {
+  view: null as HTMLElement | null,
+  map: null as HTMLElement | null,
+  sheet: null as HTMLElement | null,
+  shb: null as HTMLElement | null,
+  mq: null as HTMLInputElement | null,
+  mfOpen: null as HTMLButtonElement | null,
+}
+
+let surum = 0
+let bekliyor = false
+const dinleyen = new Set<() => void>()
+export const abone = (f: () => void) => {
+  dinleyen.add(f)
+  return () => {
+    dinleyen.delete(f)
+  }
+}
+const bildir = () => {
+  bekliyor = false
+  surum++
+  for (const f of dinleyen) f()
+}
+/** Durum değişti: aynı görevdeki bütün değişiklikler tek bildirimde toplanır. */
+export function degisti() {
+  if (bekliyor) return
+  bekliyor = true
+  queueMicrotask(bildir)
+}
+export const surumAl = () => surum
+
+/** Dizilerin ve düz nesnelerin ilk düzeyde eşitliği. */
+export function sigEsit<T>(a: T, b: T): boolean {
+  if (Object.is(a, b)) return true
+  if (!a || !b || typeof a !== "object" || typeof b !== "object") return false
+  const ka = Object.keys(a)
+  const kb = Object.keys(b)
+  if (ka.length !== kb.length) return false
+  return ka.every(k => Object.is((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]))
+}
+
+/** Durumdan seçilen değer; yalnızca o değer değişince bileşen yeniden çizilir. */
+export function useHarita<T>(sec: () => T, esit: (a: T, b: T) => boolean = sigEsit): T {
+  const son = useRef<{ v: T } | null>(null)
+  const al = () => {
+    const v = sec()
+    if (son.current && esit(son.current.v, v)) return son.current.v
+    son.current = { v }
+    return v
+  }
+  return useSyncExternalStore(abone, al)
+}
+
+/** Alt pencerenin konumunu değiştirir; DOM'a hemen yazılır ki geçiş animasyonu aynı karede başlasın. */
+export function sheetDurum(s: Durum) {
+  M.s = s
+  if (E.view) E.view.dataset.s = s
+  degisti()
+}
+export const listeBasi = () => {
+  if (E.shb) E.shb.scrollTop = 0
+}
+
+/** Ekran geniş mi (masaüstü yerleşimi: liste solda). */
+export const genis = () => matchMedia("(min-width: 900px)").matches
+
+/** Alt pencerenin yüksekliği: tutamak 64 px; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
+export const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
+export const TUTAMAK_PX = 64
+export function panelYuksekligi(s: Durum, H: number) {
+  if (s === "peek") return TUTAMAK_PX
+  if (s === "half") return H * PANEL_ORAN.half
+  return H * (M.sel ? PANEL_ORAN.detay : PANEL_ORAN.full)
+}
+/** Alt pencerenin haritayı örttüğü yükseklik (en çok haritanın `oran` kadarı); masaüstünde 0. */
+export function altPanel(oran = 0.5) {
+  if (genis()) return 0
+  const H = E.map?.clientHeight || 0
+  return Math.min(panelYuksekligi(M.s, H), H * oran)
+}
+
+let msgT = 0
+export function setMsg(t: string, bad = false, retry = false) {
+  M.msg = t ? { t, bad, retry } : null
+  clearTimeout(msgT)
+  if (t && !bad && !retry) msgT = window.setTimeout(() => setMsg(""), 4000)
+  degisti()
+}
+/** Konum alınamadı iletisi (metni bileşen seçer: uygulama içi tarayıcıya göre). */
+export function konumIletisi(sureMs: number) {
+  M.msg = { t: "", tur: "konum" }
+  clearTimeout(msgT)
+  msgT = window.setTimeout(() => setMsg(""), sureMs)
+  degisti()
+}
+
+export function kapatHepsi() {
+  M.filtreAcik = false
+  M.yumAcik = false
+  M.yardimAcik = false
+  degisti()
+}
+export function filtreAc() {
+  kapatHepsi()
+  M.mbAll = false
+  M.filtreAcik = true
+  degisti()
+}
+
+/** Yol üstü menzil kaydırıcısı sürükleniyor mu (sürüklenirken liste yenilenmez). */
+export const YMZ = { surukle: false, t: 0, ts: 0 }

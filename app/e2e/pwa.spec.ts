@@ -12,7 +12,8 @@ test("manifest kurulabilir uygulama için gerekenleri taşır", async ({ page, r
   expect(["standalone", "fullscreen", "minimal-ui"]).toContain(m.display)
   expect(m.start_url).toBeTruthy()
   const boy = (m.icons as { sizes: string; src: string }[]).map(i => i.sizes)
-  expect(boy).toContain("192x192"); expect(boy).toContain("512x512")
+  expect(boy).toContain("192x192")
+  expect(boy).toContain("512x512")
   for (const i of m.icons) expect((await request.get(new URL(i.src, r.url()).href)).ok(), i.src).toBeTruthy()
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1)
 })
@@ -44,7 +45,13 @@ test("çevrimdışıyken planlamada anlaşılır hata", async ({ page, context }
 
 test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-  await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("wk.kurulum", "1")
+    } catch {
+      /* yok */
+    }
+  })
   await page.goto("/harita/")
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()

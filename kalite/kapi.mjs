@@ -70,7 +70,8 @@ function oxlintAyari(arac) {
 const ARAC = d => /^(tools|kalite|app\/e2e)\//.test(d) || /^app\/[^/]+\.config\.ts$/.test(d)
 const oxlint = dosya => {
   if (!dosya.length) return true
-  const arac = dosya.filter(ARAC), uyg = dosya.filter(d => !ARAC(d))
+  const arac = dosya.filter(ARAC),
+    uyg = dosya.filter(d => !ARAC(d))
   const bin = path.join(BIN, "oxlint")
   const a = !uyg.length || calistir(bin, ["-c", oxlintAyari(false), "--deny-warnings", ...uyg])
   const b = !arac.length || calistir(bin, ["-c", oxlintAyari(true), "--deny-warnings", ...arac])
@@ -115,7 +116,10 @@ max-statements = ${p.ifade}
   return ["--config", yol]
 }
 
-const listeYaz = (hatalar) => { hatalar.forEach(h => console.error("  " + h)); return hatalar.length === 0 }
+const listeYaz = hatalar => {
+  hatalar.forEach(h => console.error("  " + h))
+  return hatalar.length === 0
+}
 
 function denetimler() {
   const tum = dosyalar()
@@ -127,15 +131,74 @@ function denetimler() {
   return [
     ["Susturma yasağı", () => listeYaz(yasakDenetle())],
     ["Eşik gevşetme", () => listeYaz(gevsetmeDenetle())],
-    ["Biçim (prettier)", () => calistir(path.join(BIN, "prettier"), ["--config", path.join(KALITE, "prettier.json"), "--check", ...ts, ...js, ...css])],
-    ["Tür denetimi (tsc strict)", () => ["tsconfig.app.json", "tsconfig.node.json"].every(p =>
-      calistir(path.join(BIN, "tsc"), ["-p", p, "--noEmit", "--strict", "--noImplicitOverride", "--noImplicitReturns", "--noFallthroughCasesInSwitch", "--noUnusedLocals", "--noUnusedParameters"], APP))],
+    [
+      "Biçim (prettier)",
+      () =>
+        calistir(path.join(BIN, "prettier"), [
+          "--config",
+          path.join(KALITE, "prettier.json"),
+          "--check",
+          ...ts,
+          ...js,
+          ...css,
+        ]),
+    ],
+    [
+      "Tür denetimi (tsc strict)",
+      () =>
+        ["tsconfig.app.json", "tsconfig.node.json", "tsconfig.test.json"].every(p =>
+          calistir(
+            path.join(BIN, "tsc"),
+            [
+              "-p",
+              p,
+              "--noEmit",
+              "--strict",
+              "--noImplicitOverride",
+              "--noImplicitReturns",
+              "--noFallthroughCasesInSwitch",
+              "--noUnusedLocals",
+              "--noUnusedParameters",
+            ],
+            APP,
+          ),
+        ),
+    ],
     ["Lint ve karmaşıklık (oxlint)", () => oxlint([...ts, ...js])],
-    ["CSS (stylelint)", () => calistir(path.join(BIN, "stylelint"), ["--config", path.join(KALITE, "stylelint.json"), "--max-warnings", "0", ...css])],
-    ["HTML (html-validate)", () => calistir(path.join(BIN, "html-validate"), ["--config", path.join(KALITE, "htmlvalidate.json"), ...html])],
-    ["Kopya kod (jscpd)", () => calistir(path.join(BIN, "jscpd"), ["--config", jscpdAyari(), ...[...ts, ...js, ...css, ...py].filter(d => !d.includes("components/ui/"))])],
-    ["Kullanılmayan kod (knip)", () => calistir(path.join(BIN, "knip"), ["--config", path.join(KALITE, "knip.json"), "--no-progress"], APP)],
-    ["Python (ruff)", () => calistir("ruff", ["check", "--no-cache", ...ruffAyari(), ...py]) && calistir("ruff", ["format", "--check", "--no-cache", ...ruffAyari(), ...py])],
+    [
+      "CSS (stylelint)",
+      () =>
+        calistir(path.join(BIN, "stylelint"), [
+          "--config",
+          path.join(KALITE, "stylelint.json"),
+          "--max-warnings",
+          "0",
+          ...css,
+        ]),
+    ],
+    [
+      "HTML (html-validate)",
+      () => calistir(path.join(BIN, "html-validate"), ["--config", path.join(KALITE, "htmlvalidate.json"), ...html]),
+    ],
+    [
+      "Kopya kod (jscpd)",
+      () =>
+        calistir(path.join(BIN, "jscpd"), [
+          "--config",
+          jscpdAyari(),
+          ...[...ts, ...js, ...css, ...py].filter(d => !d.includes("components/ui/")),
+        ]),
+    ],
+    [
+      "Kullanılmayan kod (knip)",
+      () => calistir(path.join(BIN, "knip"), ["--config", path.join(KALITE, "knip.json"), "--no-progress"], APP),
+    ],
+    [
+      "Python (ruff)",
+      () =>
+        calistir("ruff", ["check", "--no-cache", ...ruffAyari(), ...py]) &&
+        calistir("ruff", ["format", "--check", "--no-cache", ...ruffAyari(), ...py]),
+    ],
     ["Modern web (legacy-scan)", () => listeYaz(modernWebDenetle(["app/src", "worker", "site"]))],
     ["Birim testler (vitest)", () => calistir(path.join(BIN, "vitest"), ["run"], APP)],
   ]

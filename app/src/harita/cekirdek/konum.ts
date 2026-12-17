@@ -1,0 +1,206 @@
+// Kişinin konumu: ilk konum, izleme, haritadaki konum noktası ve son bilinen konum.
+import L from "leaflet"
+import { jsonOku, jsonYaz } from "@/lib/depo"
+import { mesafe, yon, type Nokta } from "@/lib/konum"
+import { INAPP, an } from "@/lib/olay"
+import { E, M, YMZ, degisti, konumIletisi } from "./depo"
+import { prep } from "./hesap"
+import { kamera } from "./kamera"
+import { odak, refresh } from "./suzme"
+
+const SON_KONUM = "wk.sonKonum"
+const SON_KONUM_ARALIK_MS = 30_000
+let sonYazim = 0
+
+/** Son bilinen konum: harita bir sonraki açılışta oradan başlar. */
+export function sonKonumOku(): Nokta | null {
+  const o = jsonOku(SON_KONUM) as { lat?: unknown; lon?: unknown } | null
+  const lat = Number(o?.lat)
+  const lon = Number(o?.lon)
+  return o && Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null
+}
+function sonKonumYaz(k: Nokta) {
+  if (Date.now() - sonYazim < SON_KONUM_ARALIK_MS) return
+  sonYazim = Date.now()
+  jsonYaz(SON_KONUM, {
+    lat: +k.lat.toFixed(5),
+    lon: +k.lon.toFixed(5),
+    t: Date.now(),
+  })
+}
+
+/** Harita son konumdan açıldıysa: kişi o arada haritayı oynattı mı. */
+export const acilis = { k: null as Nokta | null, oynadi: false }
+
+const dinleyenler: (() => void)[] = []
+/** Her yeni konumda çağrılır (yol üstü: yoldaki ilerleme, izleme). */
+export const konumDinle = (f: () => void) => dinleyenler.push(f)
+
+let meMark: L.Marker | null = null
+function konumIsaretiKur(map: L.Map, me: Nokta) {
+  if (!map.getPane("konum")) {
+    const p = map.createPane("konum")
+    p.style.zIndex = "650"
+    p.style.pointerEvents = "none"
+  }
+  const icon = L.divIcon({
+    className: "mek",
+    html: `<i class="mok"></i><i class="mnok"></i>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+  })
+  const mk = L.marker([me.lat, me.lon], {
+    pane: "konum",
+    interactive: true,
+    keyboard: true,
+    title: "Konumum: kaydetmek için dokun",
+    alt: "Konumum",
+    icon,
+  })
+  mk.on("click", () => {
+    if (!M.me) return
+    M.kaydetAc = { ...M.me }
+    degisti()
+  })
+  mk.addTo(map)
+  mk.getElement()?.setAttribute("role", "button")
+  mk.getElement()?.setAttribute("aria-label", "Konumum: bu konumu kaydet")
+  return mk
+}
+/** Konum noktası (rota çizgisinin ve işaretlerin üstünde); yön biliniyorsa ok. Dokununca "Bu konumu kaydet" açılır. */
+function konumIsaret() {
+  if (!M.map || !M.me) return
+  if (meMark) meMark.setLatLng([M.me.lat, M.me.lon])
+  else meMark = konumIsaretiKur(M.map, M.me)
+  const el = meMark.getElement()
+  if (!el) return
+  el.classList.toggle("yon", typeof M.meYon === "number")
+  const ok = el.querySelector<HTMLElement>(".mok")
+  if (ok && typeof M.meYon === "number") ok.style.transform = `rotate(${Math.round(M.meYon)}deg)`
+}
+
+const YON_EN_AZ_M = 15
+function konumYaz(pos: GeolocationPosition) {
+  const once = M.me
+  const c = pos.coords
+  M.me = { lat: c.latitude, lon: c.longitude }
+  sonKonumYaz(M.me)
+  // Yön: cihazın verdiği (hareket hâlinde), yoksa son iki konumdan
+  if (typeof c.heading === "number" && !Number.isNaN(c.heading) && (c.speed === null || c.speed > 1))
+    M.meYon = c.heading
+  else if (once && mesafe(once, M.me) > YON_EN_AZ_M) M.meYon = yon(once.lat, once.lon, M.me.lat, M.me.lon)
+  konumIsaret()
+  for (const f of dinleyenler) f()
+}
+
+/** Son yenilemedeki konum: küçük kıpırdanmalarda liste yeniden hesaplanmaz. */
+const KZ = { id: null as number | null, son: null as Nokta | null, t: 0 }
+const yenilemeNoktasi = () => {
+  KZ.son = M.me && { ...M.me }
+  KZ.t = Date.now()
+}
+
+const MENZIL_SURUKLE_EN_COK_MS = 4000
+function konumYenile() {
+  if (YMZ.surukle && Date.now() - YMZ.ts > MENZIL_SURUKLE_EN_COK_MS) YMZ.surukle = false
+  if (YMZ.surukle || !M.map) return
+  if (M.sel) {
+    const s = M.byId.get(M.sel)
+    if (s) {
+      prep(s)
+      M.hesap++
+      degisti()
+    }
+    return
+  }
+  const y = E.shb?.scrollTop || 0
+  refresh()
+  requestAnimationFrame(() => {
+    if (E.shb) E.shb.scrollTop = y
+  })
+}
+
+function konumIzle() {
+  if (KZ.id !== null || !navigator.geolocation || document.hidden) return
+  KZ.id = navigator.geolocation.watchPosition(
+    pos => {
+      konumYaz(pos)
+      const uz = KZ.son && M.me ? mesafe(KZ.son, M.me) : Infinity
+      if (uz < 30 || (uz < 200 && Date.now() - KZ.t < 10_000)) return
+      yenilemeNoktasi()
+      konumYenile()
+    },
+    () => undefined,
+    { enableHighAccuracy: true, maximumAge: 10_000, timeout: 30_000 },
+  )
+}
+function konumBirak() {
+  if (KZ.id === null) return
+  navigator.geolocation.clearWatch(KZ.id)
+  KZ.id = null
+}
+/** Sayfa arka plandayken konum izlenmez. */
+export function gorunurlukDegisti() {
+  if (document.hidden) konumBirak()
+  else if (M.me) konumIzle()
+}
+
+const ACILIS_ESIK_M = 300
+function ilkKonum(first: boolean) {
+  const bas = acilis.k
+  acilis.k = null
+  // Harita son konumdan açıldıysa ve kişi o arada kaydırmadıysa: yeni konum yakınsa yerinde kalır, uzaksa oraya geçer
+  if (M.me && (!first || !bas || (!acilis.oynadi && mesafe(bas, M.me) > ACILIS_ESIK_M)))
+    M.map?.setView([M.me.lat, M.me.lon], 13, { animate: false })
+  if (!first) return
+  an("konum", "izin verildi")
+  if (M.f.kamp || M.f.q) {
+    refresh()
+    odak(false)
+  }
+}
+function konumYok(first: boolean, err?: GeolocationPositionError) {
+  M.konumBekle = false
+  if (first) an("konum", INAPP ? "uygulama içi (yok)" : err?.code === 1 ? "izin verilmedi" : "alınamadı")
+  konumIletisi(INAPP ? 12_000 : 5000)
+  if (!first) return
+  refresh()
+  odak(false)
+}
+
+/** Konumu alır ve haritayı oraya getirir; ilk açılışta izin ve sonuç kaydedilir. */
+export function locate(first = false) {
+  if (!navigator.geolocation) return konumYok(first)
+  M.konumBekle = true
+  degisti()
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      M.konumBekle = false
+      konumYaz(pos)
+      yenilemeNoktasi()
+      konumIzle()
+      kamera.oto = true
+      ilkKonum(first)
+      kamera.oto = false
+      degisti()
+    },
+    err => konumYok(first, err),
+    { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
+  )
+}
+
+/** Yol hesaplanmadan önce taze konum (en çok 15 sn eski); alınamazsa eldeki konumla devam edilir. */
+export const konumTaze = () =>
+  new Promise<void>(res => {
+    if (!navigator.geolocation) return res()
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        konumYaz(pos)
+        yenilemeNoktasi()
+        konumIzle()
+        res()
+      },
+      () => res(),
+      { enableHighAccuracy: true, maximumAge: 15_000, timeout: 7000 },
+    )
+  })

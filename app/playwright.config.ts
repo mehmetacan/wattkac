@@ -38,6 +38,13 @@ export default defineConfig({
     trace: "off",
     screenshot: "only-on-failure",
   },
-  projects: tum.filter(p => !sec || sec.includes(p.name)).map(p => p.name.startsWith("pwa") ? p : { ...p, testIgnore: /pwa\.spec\.ts/ }),
-  webServer: { command: "node e2e/sunucu.mjs", url: `http://localhost:${PORT}/rota/`, reuseExistingServer: !process.env.CI, env: { PORT: String(PORT) } },
+  projects: tum
+    .filter(p => !sec || sec.includes(p.name))
+    .map(p => (p.name.startsWith("pwa") ? p : { ...p, testIgnore: /pwa\.spec\.ts/ })),
+  webServer: {
+    command: "node e2e/sunucu.mjs",
+    url: `http://localhost:${PORT}/rota/`,
+    reuseExistingServer: !process.env.CI,
+    env: { PORT: String(PORT) },
+  },
 })

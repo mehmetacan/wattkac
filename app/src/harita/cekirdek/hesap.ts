@@ -1,0 +1,71 @@
+// İstasyonun görünüme göre fiyat hesabı ve kampanya türleri.
+import { mesafe } from "@/lib/konum"
+import { fold, pretty } from "@/lib/metin"
+import { akimOk, type Akim, type Kamp } from "@/motor/kampanya"
+import { M, motor } from "./depo"
+import type { HIst } from "./tipler"
+
+/**
+ * Gösterilecek akım türü: yalnızca AC seçiliyse AC, yalnızca DC türleri seçiliyse DC; filtre yoksa
+ * istasyonun kendi türü (ikisi de varsa DC).
+ */
+function akimSec(s: HIst): Akim | null {
+  const A = M.f.akim
+  if (A.size && !A.has("ac") && s.hasDc) return "dc"
+  if (A.size === 1 && s.hasAc) return "ac"
+  if (s.hasDc) return "dc"
+  return s.hasAc ? "ac" : null
+}
+
+/** Referans noktasına uzaklık, yol üstü konumu, fiyat ve indirimleri hesaplar. */
+export function prep(s: HIst) {
+  const K = motor.K
+  const ref = (!M.yol && M.yer) || M.me || M.center
+  s.d = mesafe(ref, s)
+  const yr = M.yol?.m.get(s.id)
+  s.yk = yr ? yr[0] - (M.yol?.ilk || 0) : null
+  s.ys = yr ? yr[1] : null
+  s.mode = akimSec(s)
+  s.price = K.stationPrice(s, s.mode)
+  s.net = K.netDiscount(s)
+  s.final = s.net ? s.net.v : (s.price?.v ?? null)
+  s.deal = K.bestDeal(s)
+  if (s.deal && s.final !== null && s.deal.v >= s.final) s.deal = null
+  return s
+}
+
+export type Turler = { ag: Kamp[]; bk: Kamp[]; uy: Kamp[]; ua: Kamp[] }
+const TURLER = new WeakMap<HIst, { surum: number; t: Turler }>()
+
+/**
+ * İstasyondaki kampanyalar türlerine göre: ag herkese açık ağ indirimi, bk kart (kartlı uygulama dahil),
+ * uy kartsız uygulama, ua bütün uygulama kampanyaları. Motor değişene kadar saklanır.
+ */
+export function campKinds(s: HIst): Turler {
+  const onceki = TURLER.get(s)
+  if (onceki && onceki.surum === motor.surum) return onceki.t
+  const l = s.camp.filter(c => !s.viaShell?.includes(c))
+  const t = {
+    ag: l.filter(c => c.tip === "ag" && !motor.K.conditional(c) && akimOk(c, s)),
+    bk: l.filter(c => c.tip === "banka" || (c.tip === "uygulama" && !!c.kart)),
+    uy: l.filter(c => c.tip === "uygulama" && !c.kart),
+    ua: l.filter(c => c.tip === "uygulama"),
+  }
+  TURLER.set(s, { surum: motor.surum, t })
+  return t
+}
+
+/** Sıralamaya göre listede gösterilen fiyat ("Kartımla en ucuz"da kartlı fiyat). */
+export const gosterilenFiyat = (s: HIst) => (M.sort === "kamp" && s.deal ? s.deal.v : s.final)
+
+export const istUyg = (s: HIst, id: string) => motor.K.uygIdleri(s).has(id)
+export const stationMine = (marka: string) => motor.K.agler().some(n => motor.K.agEsit(n, marka))
+
+/** İstasyonun aranabilir metni: marka, ad, adres, işletmeci ve tesis. */
+export const hay = (s: HIst) =>
+  (s.hay ??= fold([pretty(s.brand), s.name, s.addr, s.tags?.operator, s.tesis].filter(Boolean).join(" · ")))
+export const qWords = (q: string) => fold(q).split(/\s+/).filter(Boolean)
+export const qOk = (s: HIst, w: string[]) => {
+  const h = hay(s)
+  return w.every(x => h.includes(x))
+}

@@ -9,7 +9,11 @@ const git = (...a) => execFileSync("git", a, { cwd: KOK, encoding: "utf8", stdio
 function tabanOku() {
   const adaylar = [process.env.KALITE_TABAN, "origin/main", "HEAD"].filter(Boolean)
   for (const ref of adaylar) {
-    try { return { ref, veri: JSON.parse(git("show", `${ref}:kalite/esikler.json`)) } } catch { /* sonraki aday */ }
+    try {
+      return { ref, veri: JSON.parse(git("show", `${ref}:kalite/esikler.json`)) }
+    } catch {
+      /* sonraki aday */
+    }
   }
   return null
 }
@@ -18,7 +22,8 @@ function karsilastir(eski, yeni, yol, hatalar) {
   for (const [k, v] of Object.entries(eski)) {
     const ad = yol ? `${yol}.${k}` : k
     if (!(k in yeni)) hatalar.push(`${ad}: eşik silinmiş`)
-    else if (typeof v === "number" && !(typeof yeni[k] === "number" && yeni[k] <= v)) hatalar.push(`${ad}: ${v} → ${yeni[k]} (gevşetilemez)`)
+    else if (typeof v === "number" && !(typeof yeni[k] === "number" && yeni[k] <= v))
+      hatalar.push(`${ad}: ${v} → ${yeni[k]} (gevşetilemez)`)
     else if (v && typeof v === "object") karsilastir(v, yeni[k] ?? {}, ad, hatalar)
   }
 }
@@ -28,11 +33,11 @@ export function gevsetmeDenetle() {
   if (!taban) return []
   const hatalar = []
   karsilastir(taban.veri, esikler(), "", hatalar)
-  return hatalar.map((h) => `kalite/esikler.json (${taban.ref} ile): ${h}`)
+  return hatalar.map(h => `kalite/esikler.json (${taban.ref} ile): ${h}`)
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const h = gevsetmeDenetle()
-  h.forEach((x) => console.error(x))
+  h.forEach(x => console.error(x))
   process.exit(h.length ? 1 : 0)
 }

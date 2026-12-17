@@ -1,0 +1,56 @@
+// İstasyon çevresi (istasyonlar.json → "y": yakındaki tesislerin bit maskesi, "z": yakındaki zincirler).
+
+/** [bit, simge, ad]; üç harfli simge zincirin logosudur (CSS sınıfı). */
+export const CEVRE: [number, string, string][] = [
+  [1, "🛒", "Market"],
+  [4, "🍽️", "Restoran"],
+  [8, "☕", "Kafe"],
+  [128, "sbk", "Starbucks"],
+  [256, "kyb", "Köfteci Yusuf"],
+  [16, "⛽", "Akaryakıt istasyonu"],
+  [32, "🛍️", "AVM"],
+  [64, "🕌", "Mescit"],
+]
+export const logoMu = (simge: string) => simge.length === 3
+
+/** İstasyonun yakınındakiler. */
+export const cevre = (y: number) => CEVRE.filter(([bit]) => y & bit)
+/** Yakındakilerin yalnızca emoji ile gösterilenleri (zincir logoları hariç). */
+export const cevreEmoji = (y: number) => cevre(y).filter(([, simge]) => !logoMu(simge))
+/** Bit maskesindeki seçim sayısı. */
+export const cevreSay = (y: number) => cevre(y).length
+
+/** Yakındaki zincir restoran ve kafeler: anahtar → [simge, ad]. */
+export const ZINCIR: Record<string, [string, string]> = {
+  starbucks: ["sbk", "Starbucks"],
+  kofteciyusuf: ["kyb", "Köfteci Yusuf"],
+  burgerking: ["🍔", "Burger King"],
+  mcdonalds: ["🍔", "McDonald's"],
+  kahvedunyasi: ["☕", "Kahve Dünyası"],
+  kfc: ["🍗", "KFC"],
+  popeyes: ["🍗", "Popeyes"],
+  simitsarayi: ["🥯", "Simit Sarayı"],
+  tavukdunyasi: ["🍗", "Tavuk Dünyası"],
+  espressolab: ["☕", "Espressolab"],
+  gloriajeans: ["☕", "Gloria Jean's"],
+  caribou: ["☕", "Caribou"],
+  mado: ["🍨", "Mado"],
+  bigchefs: ["🍽️", "Big Chefs"],
+  dominos: ["🍕", "Domino's"],
+  pizzahut: ["🍕", "Pizza Hut"],
+  littlecaesars: ["🍕", "Little Caesars"],
+  subway: ["🥪", "Subway"],
+  arbys: ["🥪", "Arby's"],
+  sbarro: ["🍕", "Sbarro"],
+  komagene: ["🌯", "Komagene"],
+  baydoner: ["🌯", "BayDöner"],
+  ustadonerci: ["🌯", "Usta Dönerci"],
+  hdiskender: ["🍽️", "HD İskender"],
+  dunkin: ["🍩", "Dunkin'"],
+  coffy: ["☕", "Coffy"],
+  bereketdoner: ["🌯", "Bereket Döner"],
+  tchibo: ["☕", "Tchibo"],
+  midpoint: ["🍽️", "Midpoint"],
+}
+/** Ayrı bitle (logoyla) gösterilen zincirler; listede tekrar edilmez. */
+export const ZINCIR_UST = new Set(["starbucks", "kofteciyusuf"])

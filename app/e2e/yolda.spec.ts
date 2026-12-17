@@ -8,7 +8,12 @@ test.describe("Anlık durum", () => {
     // Her istasyonda bütün soketler şarjda: "dolu"
     await page.route("**/api/durum/**", r => {
       const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
-      return r.fulfill({ json: { ok: true, cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), "sarj"])) } })
+      return r.fulfill({
+        json: {
+          ok: true,
+          cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), "sarj"])),
+        },
+      })
     })
     await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
     await profilliAc(page)
@@ -32,8 +37,16 @@ test.describe("Yoldayım", () => {
     await profilliAc(page)
     await planla(page)
     // Yolun ortasına (Eskişehir yakını) gelindi. Tarayıcı 15 sn'den yeni konumu önbellekten verebildiği için konum doğrudan verilir.
-    await page.evaluate(() => { navigator.geolocation.getCurrentPosition = ok => ok({ coords: { latitude: 39.8932, longitude: 30.0846, accuracy: 10 }, timestamp: Date.now() } as GeolocationPosition) })
-    const ac = plan(page).getByRole("button", { name: "Yoldayım: kalan yolu yeniden planla" })
+    await page.evaluate(() => {
+      navigator.geolocation.getCurrentPosition = ok =>
+        ok({
+          coords: { latitude: 39.8932, longitude: 30.0846, accuracy: 10 },
+          timestamp: Date.now(),
+        } as GeolocationPosition)
+    })
+    const ac = plan(page).getByRole("button", {
+      name: "Yoldayım: kalan yolu yeniden planla",
+    })
     await ac.click()
     await expect(ac).toHaveAttribute("aria-expanded", "true")
     const sarj = plan(page).getByRole("slider", { name: "Şu anki şarjım" })
@@ -52,7 +65,10 @@ test.describe("Yoldayım", () => {
     await profilliAc(page)
     await planla(page)
     // İzin sonradan reddedildi (tarayıcıdan bağımsız: konum isteği "izin yok" hatasıyla döner)
-    await page.evaluate(() => { navigator.geolocation.getCurrentPosition = (_ok, hata) => hata?.({ code: 1, message: "izin yok" } as GeolocationPositionError) })
+    await page.evaluate(() => {
+      navigator.geolocation.getCurrentPosition = (_ok, hata) =>
+        hata?.({ code: 1, message: "izin yok" } as GeolocationPositionError)
+    })
     await plan(page).getByRole("button", { name: "Yoldayım: kalan yolu yeniden planla" }).click()
     await plan(page).getByRole("button", { name: "Kalan yolu planla" }).click()
     await expect(plan(page).getByRole("alert").filter({ hasText: "kalan yol için konum izni gerekiyor" })).toBeVisible()
