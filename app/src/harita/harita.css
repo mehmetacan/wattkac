@@ -673,3 +673,5 @@ dialog.ob .chip svg{display:inline-block;width:16px;height:16px;vertical-align:-
 .yerk-d{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .yerk-d .yerk-r{margin-top:0;min-width:0;text-decoration:none;padding-inline:10px;text-align:center;line-height:1.2}
 @media (max-width:359.98px){.yerk-d{grid-template-columns:1fr}}
+/* Ağın saat bazlı indirimi (detay satırı): adın önünde küçük saat simgesi */
+.nl .nk .nsa{display:inline-flex;vertical-align:-2px;margin-right:4px;color:var(--mut)}.nl .nk .nsa svg{width:15px;height:15px}

@@ -76,6 +76,8 @@ export type KIst = {
   pr: { ac?: number; dc?: number } | null; sk: string[]; tz: string[]; ts: Record<string, { bas: string; bit: string; v: number }[]> | null
   camp: Kamp[]; viaShell?: Kamp[]; gunDisi?: Kamp[]; shellTrugo?: boolean
 }
+// Saat bazlı kampanya (ör. "22:00–04:59", gece tarifesi): rozet ve listede saat simgesi
+export const saatli = (c: Kamp) => /\d{1,2}[:.]\d{2}\s*[–-]\s*\d{1,2}[:.]\d{2}/.test([c.kisa, c.big].join(" ")) || /\bgece\b/i.test(c.big || "")
 export type Fiyat = { v: number; max: number; min?: number; kind: "ac" | "dc"; own?: boolean; range?: boolean; tou?: unknown; touNow?: unknown }
 export type Hesap = KIst & { mode: "ac" | "dc" | null; price: Fiyat | null; net?: Indirim | null }
 export type Indirim = { v: number; r: number; c: Kamp; ek?: boolean }
@@ -83,7 +85,7 @@ export type Indirim = { v: number; r: number; c: Kamp; ek?: boolean }
 export function kampanyalariDuzlestir(d: any): Kamp[] {
   const out: Kamp[] = []
   ;(d.bankalar || []).forEach((b: any) => (b.offers || []).forEach((o: any) => out.push({ kid: b.id, kurum: b.name, alt: b.sub, tip: "banka", ...o })))
-  ;(d.istasyonlar || []).forEach((s: any) => (s.own || []).forEach((o: any) => out.push({ kid: s.id, kurum: s.name, alt: "Şarj ağının kendi kampanyası", tip: "ag", st: [s.name], join: o.kosul, ...o })))
+  ;(d.istasyonlar || []).forEach((s: any) => (s.own || []).forEach((o: any) => out.push({ kid: s.id, kurum: s.name, alt: "Kendi uygulamasıyla şarjda", tip: "ag", st: [s.name], join: o.kosul, ...o })))
   ;(d.uygulamalar || []).forEach((u: any) => (u.offers || []).forEach((o: any) => out.push({ kid: u.id, kurum: u.name, tip: "uygulama", st: [], ...o,
     alt: "Uygulama kampanyası" + (o.kart ? ` · ${((d.bankalar || []).find((b: any) => b.id === o.kart) || {}).name || o.kart} kartıyla` : "") })))
   const today = todayIst()

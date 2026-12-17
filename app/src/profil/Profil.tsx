@@ -10,7 +10,7 @@ import { an } from "@/lib/olay"
 import { SEMBOLLER } from "@/harita/semboller"
 import { IC, TipDugme, TipKutu, U, closeTip } from "@/harita/ui"
 import { ARAC_EN_COK, HS, ILLER, IS_IOS, IS_STANDALONE, PUSH_OK, agSecili, aracAd, aracMarka, bosProfil, hsBitir, hsGonder, hsIstek, hsUygun, lsSet,
-  normalle, profilAta, profilCoz, profilDegisti, profilKodu, pushAcik, pushDegistir, uygChip, vg } from "./ortak"
+  normalle, profilAta, profilCoz, profilDegisti, profilKodu, pushAcik, pushDegistir, uygListesi, vg } from "./ortak"
 import { AracPenceresi, Pencere, SecimPenceresi } from "./Pencereler"
 import type { Secim } from "./Pencereler"
 
@@ -150,11 +150,9 @@ export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
     </div>}
     <div className="sec pl">
       {satir("banka", "c-kart", "Kartlarım", pv(K.BANKS.filter(b => P.banka.includes(b.id)).map(b => b.name)))}
-      {satir("uyg", "c-uyg", "Şarj uygulamalarım", pv(uygChip(K).filter(([v, , k]) => P[k].includes(v)).map(x => x[1])),
-        ib("Telefonunda yüklü şarj ve ödeme uygulamaları. Bir uygulamayı seçince o uygulamayla şarj başlatabildiğin ağlar da kendiliğinden seçilir (ör. Trugo → Eşarj, Oncharge, Shell Recharge).", "Şarj uygulamalarım hakkında"), undefined, "p-uyg-h")}
-      {satir("ag", "c-fis", "Şarj ağlarım", pv(agl),
-        ib("Kullandığın şarj ağları. Yeşil tikliler seçtiğin uygulamalardan gelir; rota planlamada o ağlarda da şarj edebileceğin hesaba katılır.", "Şarj ağlarım hakkında"),
-        agl.length ? <span className="pn" id="pn-ag">{agl.length}</span> : null)}
+      {satir("uyg", "c-uyg", "Şarj uygulamalarım", pv(uygListesi(K).filter(x => P[x.pk].includes(x.v)).map(x => x.ad)),
+        ib("Telefonunda yüklü şarj uygulamaları: şarj ağlarının kendi uygulamaları (ZES, Trugo…) ve birçok ağda geçenler (Rotawatt…). Seçtiğin uygulamanın ağlarındaki kampanyaları gösteririz; o uygulamayla şarj başlatabildiğin ağlar da kendiliğinden hesaba katılır (ör. Trugo → Eşarj, Oncharge, Shell Recharge).", "Şarj uygulamalarım hakkında"),
+        agl.length ? <span className="pn" id="pn-ag" title={`Bu uygulamalarla ${agl.length} şarj ağında şarj başlatabilirsin`}>{agl.length} ağ</span> : null, "p-uyg-h")}
     </div>
     <div className="sec">
       <div className="ph"><span className="pi"><U id="c-araba" /></span><h2>Araçlarım</h2>{ib("Rota planlamada batarya ve tüketim için kullanılır. Varsayılan aracın markası kampanya eşleşmesinde de sayılır.", "Araçlarım hakkında")}</div>

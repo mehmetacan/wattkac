@@ -28,16 +28,15 @@ function Istasyon({ s }: { s: HIst }) {
   const dc = useCard ? s.deal!.c : null
   const fy = (x: number) => <><b>{fmtNum(x)}</b><small>TL/kWh</small></>
   const indirim = useCard || !!s.net
-  // Rozetler: simge + sayı. Sayı, istasyon detayında o bölümde listelenen kampanya sayısıdır (kart: "Banka kartıyla", % : ağın indirimi,
-  // telefon: uygulama). "Kartımla en ucuz"da fiyatı veren kartın / uygulamanın adı yazar.
+  // Rozetler: simge + sayı. Sayı, istasyon detayında o bölümde listelenen kampanya sayısıdır (kart: "Banka kartıyla",
+  // telefon: "Şarj uygulamasıyla" — ağın kendi indirimi de burada; saat bazlı indirim varsa saat simgesi). "Kartımla en ucuz"da fiyatı veren kartın / uygulamanın adı yazar.
   const n = kampSayilari(s)
   const etiketler = <>
-    {n.ag > 0 && <span className="tag ag" title={`Şarj ağının ${n.ag} indirimi (detayda "Şarj ağının indirimi")`} aria-label={`${n.ag} şarj ağı indirimi`}>{IC.ag}{n.ag}</span>}
     {dc ? (dc.tip === "uygulama" && !dc.kart
       ? <span className="tag uy" title={`${dc.kurum} uygulamasıyla`}>{IC.uygulama}{dc.kurum.split(" ")[0]}</span>
       : <span className="tag bk" title={dc.tip === "uygulama" ? `${dc.kurum} uygulaması + ${K.bankName(dc.kart!)} kartınla` : `${dc.kurum} kartınla`}>{IC.banka}{(dc.tip === "uygulama" ? K.bankName(dc.kart!) : dc.kurum).split(" ")[0]}</span>)
       : n.bk > 0 && <span className="tag bk" title={`${n.bk} banka kartı kampanyası (detayda "Banka kartıyla")`} aria-label={`${n.bk} banka kartı kampanyası`}>{IC.banka}{n.bk}</span>}
-    {!useCard && n.uy > 0 && <span className="tag uy" title={`${n.uy} uygulama kampanyası`} aria-label={`${n.uy} uygulama kampanyası`}>{IC.uygulama}{n.uy}</span>}
+    {!useCard && n.uy > 0 && <span className="tag uy" title={`${n.uy} uygulama kampanyası${n.saat ? " (saat bazlı indirim var)" : ""} (detayda "Şarj uygulamasıyla")`} aria-label={`${n.uy} uygulama kampanyası${n.saat ? ", saat bazlı" : ""}`}>{n.saat ? IC.saat : IC.uygulama}{n.uy}</span>}
   </>
   return (
     <button type="button" className={`stn ${s.id === M.sel ? "sel" : ""}${ucz ? " ucuz" : ""}`} data-sid={s.id} onClick={() => selectStation(s.id)}>

@@ -4,7 +4,7 @@ import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
-import { ALL, fold, gunOk, gunTxt, kampIdleri, kampUyar, todayIst } from "@/motor/kampanya"
+import { ALL, fold, gunOk, gunTxt, kampIdleri, kampUyar, saatli, todayIst } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { SEMBOLLER } from "@/harita/semboller"
@@ -30,7 +30,8 @@ const campKey = (c: Kamp) => `${c.kid}|${c.big}|${c.bas || ""}`
 type Durum = { banka: Set<string>; ag: Set<string>; tip: Set<string>; q: string; sort: string; bana: boolean | null }
 function hashOku(): Durum {
   const p = new URLSearchParams(location.hash.slice(1)), k = (x: string) => new Set((p.get(x) || "").split(",").filter(Boolean))
-  return { banka: k("banka"), ag: k("ag"), tip: k("tip"), q: p.get("q") || "", sort: ["son", "yeni", "kurum"].includes(p.get("sirala") || "") ? p.get("sirala")! : "son",
+  return { banka: k("banka"), ag: k("ag"), tip: new Set([...k("tip")].map(t => t === "ag" ? "uygulama" : t)),   // eski tip=ag → Şarj uygulaması
+    q: p.get("q") || "", sort: ["son", "yeni", "kurum"].includes(p.get("sirala") || "") ? p.get("sirala")! : "son",
     bana: p.get("bana") === "1" ? true : p.get("bana") === "0" ? false : null }
 }
 function hashYaz(S: Durum) {
@@ -77,11 +78,11 @@ function Kart({ c, K, S, kid }: { c: Kamp; K: Motor; S: Durum; kid: string }) {
   const myKart = !!kartKid(c) && P.banka.includes(kartKid(c)), myUyg = c.tip === "uygulama" && P.uyg.includes(c.kid || ""), my = myKart || myUyg
   const gt = gunTxt(c), bugun = !!gt && gunOk(c)
   const how = c.tip !== "ag" ? c.join : (c.join && c.join !== c.kosul ? c.join : "")
-  const tipAd = { banka: "Banka kartı kampanyası", ag: "Şarj ağının kendi indirimi", uygulama: "Uygulama kampanyası: uygulamadan başlatılan şarjda" }[c.tip as "banka"]
-  const ic = c.tip === "ag" ? IC.ag : c.tip === "uygulama" ? IC.uygulama : IC.banka
+  const tipAd = { banka: "Banka kartı kampanyası", ag: "Şarj uygulaması kampanyası: ağın kendi uygulamasıyla şarjda", uygulama: "Uygulama kampanyası: uygulamadan başlatılan şarjda" }[c.tip as "banka"] + (saatli(c) ? " (saat bazlı)" : "")
+  const ic = saatli(c) ? IC.saat : c.tip === "ag" || c.tip === "uygulama" ? IC.uygulama : IC.banka
   return (
     <article className={"card " + (my ? "mine" : "")}>
-      <div className="ct"><span className={"ico " + c.tip} title={tipAd}>{ic}</span>
+      <div className="ct"><span className={"ico " + (c.tip === "ag" ? "uygulama" : c.tip)} title={tipAd}>{ic}</span>
         <div className="who"><div className="kurum">{c.kurum}</div><div className="alt">{c.alt}</div></div>
         {isNew(c) && <span className="bdg new">Yeni</span>}
         {c.kontrol && <span className="bdg wait" title="Resmi sayfa otomatik açılamadı">Doğrulanıyor</span>}
@@ -112,8 +113,8 @@ function Kart({ c, K, S, kid }: { c: Kamp; K: Motor; S: Durum; kid: string }) {
 
 const YARDIM: [ReactNode, string, string][] = [
   [<span className="ico"><U id="c-kart" /></span>, "Banka kartı kampanyası", "Belirtilen kartla ödeyince kazanırsın."],
-  [<span className="ico ag"><U id="c-yuzde" /></span>, "Şarj ağının kendi indirimi", "O ağda şarj eden herkese ya da belirtilen gruba."],
-  [<span className="ico uygulama"><U id="c-uyg" /></span>, "Uygulama kampanyası", "Birçok ağda geçerli; şarjı o uygulamadan başlatınca kazanırsın."],
+  [<span className="ico uygulama"><U id="c-uyg" /></span>, "Şarj uygulaması kampanyası", "Şarjı o uygulamadan başlatınca kazanırsın: şarj ağının kendi uygulaması (ZES, Trugo…) ya da birçok ağda geçen uygulama (Rotawatt…)."],
+  [<span className="ico uygulama"><U id="c-saat" /></span>, "Saat bazlı", "Yalnızca belli saatlerde geçerli indirim (ör. gece tarifesi)."],
   [<span className="bdg gun">Her salı</span>, "Belli günlerde", "Yalnızca yazan günlerde geçerli; haritada da yalnızca o gün uygulanır."],
   [<span className="bdg new">Yeni</span>, "Yeni", "Son 7 günde eklenen kampanya."],
   [<span className="bdg wait">?</span>, "Doğrulanıyor", "Resmi sayfa otomatik açılamadı; ayrıntıyı resmi sayfadan teyit et."],
@@ -148,7 +149,8 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
   const match = (c: Kamp) => {
     if (S.banka.size && !S.banka.has(kartKid(c))) return false
     if (S.ag.size && !(c.st.includes(ALL) || c.st.some(s => S.ag.has(s)))) return false
-    if (S.tip.size && !S.tip.has(c.tip) && !(c.kart && S.tip.has("banka"))) return false
+    // "Uygulama" türü şarj ağlarının kendi kampanyalarını da kapsar
+    if (S.tip.size && !S.tip.has(c.tip) && !(c.kart && S.tip.has("banka")) && !(c.tip === "ag" && S.tip.has("uygulama"))) return false
     if (useMine && !mine(c)) return false
     if (qw.length) { const h = fold([c.kurum, c.alt, c.big, c.det, c.join, c.kosul, ...c.st].join(" ")); if (!qw.every(w => h.includes(w))) return false }
     return true
@@ -160,11 +162,11 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
   const list = C.filter(match).sort((a, b) => yeni ? eklenme(b).localeCompare(eklenme(a)) || (a.bit || "9").localeCompare(b.bit || "9") || tr(a.kurum, b.kurum)
     : rel(a) - rel(b) || (S.sort === "kurum" ? tr(a.kurum, b.kurum) : (a.bit || "9").localeCompare(b.bit || "9") || tr(a.kurum, b.kurum)))
   const n = S.banka.size + S.ag.size + S.tip.size
-  const uy = list.filter(c => c.tip === "uygulama"), di = list.filter(c => c.tip !== "uygulama")
+  const uyMi = (c: Kamp) => c.tip === "ag" || (c.tip === "uygulama" && !c.kart)
+  const uy = list.filter(uyMi), di = list.filter(c => !uyMi(c))
   const kart = (c: Kamp) => <Kart key={kid.get(c)} c={c} K={K} S={S} kid={kid.get(c) || ""} />
   const lh = (cls: string, ic: ReactNode, t: string) => <h2 className={"lh " + cls}>{ic}{t}</h2>
-  const uygVar = C.some(c => c.tip === "uygulama")
-  const tipler: [string, string][] = [["banka", "Banka kartı"], ["ag", "Şarj ağı"], ...(uygVar ? [["uygulama", "Uygulama"] as [string, string]] : [])]
+  const tipler: [string, string][] = [["banka", "Banka kartı"], ["uygulama", "Şarj uygulaması"]]
   const aglar = [...new Set(C.flatMap(c => c.st.filter(s => s !== ALL)))].sort(tr)
   const yok: string[] = (D.kampanyasiz_bankalar || []).map((x: string) => x.split(" (")[0])
   const sk: string = D.son_kontrol || D.guncelleme || "", fark = sk ? -daysLeft(sk) : 0, [, ay, gun] = sk.split("-")
@@ -185,8 +187,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
         {K.profileEmpty() ? <a className="chip setup" id="q-setup" href="/profil/">+ Kartlarını seç</a>
           : <button type="button" className="chip" id="q-mine" aria-pressed={useMine} onClick={() => degis(() => ({ bana: !useMine }))}>Bana uyanlar</button>}
         {cip("tip", "banka", <>{IC.banka}Banka kartı</>)}
-        {cip("tip", "ag", <>{IC.ag}Şarj ağı</>, "ag")}
-        {uygVar && cip("tip", "uygulama", <>{IC.uygulama}Uygulama</>)}
+        {cip("tip", "uygulama", <>{IC.uygulama}Uygulama</>)}
       </div>
       <div className="bar">
         <div className="count" id="count" aria-live="polite">{list.length === C.length ? `${C.length} kampanya` : <>{list.length} kampanya <span>/ {C.length}</span></>}</div>
@@ -197,8 +198,8 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
       <div className="list" id="list">
         {!list.length ? <div className="empty">Bu seçime uyan kampanya yok.<br /><button type="button" className="btn" id="reset" onClick={sifirla}>Filtreleri temizle</button></div>
           : yeni ? list.map(kart)
-            : uy.length && di.length ? <>{lh("uy", IC.uygulama, "Uygulama kampanyaları")}{uy.map(kart)}{lh("", IC.banka, "Banka kartı ve şarj ağı kampanyaları")}{di.map(kart)}</>
-              : <>{uy.length > 0 && lh("uy", IC.uygulama, "Uygulama kampanyaları")}{list.map(kart)}</>}
+            : uy.length && di.length ? <>{lh("uy", IC.uygulama, "Şarj uygulaması kampanyaları")}{uy.map(kart)}{lh("", IC.banka, "Banka kartı kampanyaları")}{di.map(kart)}</>
+              : <>{lh(uy.length ? "uy" : "", uy.length ? IC.uygulama : IC.banka, uy.length ? "Şarj uygulaması kampanyaları" : "Banka kartı kampanyaları")}{list.map(kart)}</>}
       </div>
       {yok.length > 0 && <p className="note" id="nocamp"><span>Kampanyası olmayanlar</span>
         <TipDugme cls="rp-ib" tip={`Bu dönem resmi sayfasında doğrulanmış şarj kampanyası olmayan: ${yok.join(", ")}.`} label="Kampanyası olmayanlar">{IC.bilgi}</TipDugme></p>}
@@ -214,7 +215,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
         <div className="fs-h"><span>Filtreler</span><button type="button" aria-label="Kapat" onClick={kapatF}>{IC.x}</button></div>
         <div className="fs-b">
           <h3>Kartım</h3><div className="chips" id="f-banka">{K.BANKS.map(b => cip("banka", b.id, b.name))}</div>
-          <h3>Şarj ettiğim ağ</h3><div className="chips" id="f-ag">{aglar.map(a => cip("ag", a, a, "ag"))}</div>
+          <h3>Geçerli olduğu şarj ağı</h3><div className="chips" id="f-ag">{aglar.map(a => cip("ag", a, a, "ag"))}</div>
           <h3>Kampanya türü</h3><div className="chips" id="f-tip">{tipler.map(([v, a]) => cip("tip", v, a))}</div>
         </div>
         <div className="fs-f"><button type="button" className="btn" id="fs-clear" onClick={() => degis(() => ({ banka: new Set(), ag: new Set(), tip: new Set() }))}>Temizle</button>

@@ -5,13 +5,13 @@ import { fold } from "@/motor/kampanya"
 import type { Motor } from "@/motor/kampanya"
 import { an } from "@/lib/olay"
 import { IC } from "@/harita/ui"
-import { ARAC_EN_COK, agUyg, aracAd, aracKopya, aracMarka, aracVeri, lsSet, profilDegisti, tr, uygChip, vg } from "./ortak"
+import { ARAC_EN_COK, aracAd, aracKopya, aracMarka, aracVeri, lsSet, profilDegisti, tr, uygListesi, vg } from "./ortak"
 import type { AracKayit } from "./ortak"
 import { Pencere } from "./Pencereler"
 
 const ADIM: [string, string, "banka" | "ag" | "arac"][] = [
   ["Hangi kartların var?", "Kartına özel şarj kampanyalarını öne çıkaralım.", "banka"],
-  ["Hangi şarj uygulamalarını kullanıyorsun?", "Birçok ağda geçen uygulamalar (Rotawatt gibi) ve tek bir ağın kendi uygulaması. Seçtiklerinin indirimlerini gösterelim.", "ag"],
+  ["Hangi şarj uygulamalarını kullanıyorsun?", "Seçtiğin uygulamaların ve şarj ettikleri ağların indirimlerini gösterelim.", "ag"],
   ["Aracın hangisi?", "Modelini ve sürümünü seç; aracına özel indirimleri gösterelim, rota planlamada tüketimini kullanalım.", "arac"]]
 // Türkiye'de en çok satanlar (ODMD 2026), araclar.json'da olanlar gösterilir
 const POP = ["Togg T10X", "Togg T10F", "Tesla Model Y", "Mini Countryman", "Volvo EX30", "Volvo EX40", "BMW iX1", "Kia EV3", "Hyundai IONIQ 5", "Hyundai IONIQ 3", "BYD Sealion 7", "Škoda Elroq", "BYD Atto 2", "Ford Explorer EV", "Kia EV2", "BMW iX3", "Mercedes-Benz CLA EV", "Renault 5 E-Tech", "BYD Seal U", "Peugeot e-3008", "Citroën ë-C3", "Tesla Model 3"]
@@ -20,7 +20,7 @@ const yilYaz = (y: [number, number]) => y[0] === y[1] ? `${y[0]}` : `${y[0]}–$
 export const kurulumGerekli = (K: Motor) => { try { return !localStorage.getItem("wk.kurulum") && K.profileEmpty() && !K.P.arac } catch { return false } }
 
 export function Kurulum({ acik, K, kapandi, degisti }: { acik: boolean; K: Motor; kapandi: () => void; degisti: () => void }) {
-  const [i, setI] = useState(0), [q, setQ] = useState(""), [m, setM] = useState(""), [L, setL] = useState<AracKayit[] | null>(null), [hata, setHata] = useState(false)
+  const [i, setI] = useState(0), [tum, setTum] = useState(false), [q, setQ] = useState(""), [m, setM] = useState(""), [L, setL] = useState<AracKayit[] | null>(null), [hata, setHata] = useState(false)
   const [, setSurum] = useState(0)
   const yenile = () => { setSurum(x => x + 1); degisti() }
   const kapat = () => { lsSet("wk.kurulum", "1"); kapandi() }
@@ -37,12 +37,13 @@ export function Kurulum({ acik, K, kapandi, degisti }: { acik: boolean; K: Motor
   }
   let icerik
   if (k !== "arac") {
-    const au = agUyg(K)
-    const L2: [string, string, "banka" | "uyg" | "ag"][] = k === "banka" ? K.BANKS.map(b => [b.id, b.name, "banka"])
-      : [...uygChip(K), ...K.agSecenek().filter(n => !K.appNet(n) && !au.includes(n)).sort(tr).map(n => [n, n, "ag"] as [string, string, "ag"])]
+    // Uygulamalar: önce en çok kullanılanlar; diğerleri (küçük ağların uygulamaları) "Tümünü göster"le
+    const U = uygListesi(K), one = U.filter(x => x.one >= 0).sort((a, b) => a.one - b.one), dig = U.filter(x => x.one < 0 && (tum || P[x.pk].includes(x.v)))
+    const L2: [string, string, "banka" | "uyg" | "ag"][] = k === "banka" ? K.BANKS.map(b => [b.id, b.name, "banka"]) : [...one, ...dig].map(x => [x.v, x.ad, x.pk])
     icerik = <div className="chips" id="ob-c">{L2.map(([v, l, pk]) =>
-      <button type="button" key={pk + v} className={"chip " + (pk === "ag" && !au.includes(v) ? "ag" : "")} aria-pressed={P[pk].includes(v)} onClick={() => tg(pk, v)}>
-        {pk === "uyg" || au.includes(v) ? IC.uygulama : null}{l}</button>)}</div>
+      <button type="button" key={pk + v} className="chip" aria-pressed={P[pk].includes(v)} onClick={() => tg(pk, v)}>
+        {k !== "banka" ? IC.uygulama : null}{l}</button>)}
+      {k !== "banka" && !tum && <button type="button" className="chip setup" id="ob-tum" onClick={() => setTum(true)}>Tümünü göster</button>}</div>
   } else {
     const ad = (x: { marka: string; model: string }) => `${x.marka} ${x.model}`, sec = P.araclar[0]
     let ar

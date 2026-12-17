@@ -303,7 +303,10 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
     // Havalimanları yoldaki caddeden önce
     await expect(d.getByRole("option").first()).toContainText("Havalimanı ·")
     // Arama yolun çevresiyle sınırlı (Antalya–İstanbul kutusu; Mardin dışarıda)
-    const bb = new URL(istek[0]).searchParams.get("bbox")!.split(",").map(Number)
+    // ("Antalya"/"İstanbul" yazılırken giden yol boyu olmayan aramalar sayılmaz)
+    const hv = istek.map(u => new URL(u)).filter(u => /havaliman/i.test(u.searchParams.get("q") || ""))
+    expect(hv.length).toBeGreaterThan(0)
+    const bb = hv[0].searchParams.get("bbox")!.split(",").map(Number)
     expect(bb[2]).toBeLessThan(32)
     await d.getByRole("option", { name: /^Isparta/ }).click()
     await expect(page.getByRole("button", { name: /^Ara durak Isparta Süleyman Demirel Havalimanı/ })).toBeVisible()

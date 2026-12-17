@@ -181,7 +181,10 @@ test("yardım penceresi açılır ve kapanır", async ({ page }) => {
   await page.getByRole("button", { name: /^Yardım/ }).click()
   const d = page.getByRole("dialog", { name: "Yardım" })
   await expect(d).toBeVisible()
-  await expect(d.getByText("Şarj ağının indirimi")).toBeVisible()
+  await expect(d.getByText("Herkese uygulama indirimi", { exact: true })).toBeVisible()
+  await expect(d.getByText("Saat bazlı indirim", { exact: true })).toBeVisible()
+  // Ağın kendi indirimi yüzdeyle değil uygulama simgesiyle gösterilir
+  await expect(d.getByText("İstasyon indirimi", { exact: true })).toHaveCount(0)
   await d.getByRole("button", { name: "Tamam" }).click()
   await expect(d).toBeHidden()
 })
@@ -277,4 +280,13 @@ test("yer kartından Rota planla: rota sayfası varış dolu açılır", async (
   await page.locator(".yerk").getByRole("link", { name: "Rota planla" }).click()
   await expect(page).toHaveURL(/\/rota\/$/)
   await expect(page.getByRole("button", { name: /^Nereye\? Kadıköy/ })).toBeVisible()
+})
+
+test("ağın indirimi haritada ve listede % ile değil uygulama simgesiyle; ayrı İstasyon indirimi filtresi yok", async ({ page }) => {
+  await ac(page)
+  await expect(page.locator(".pinb .pc").first()).toBeAttached()
+  await expect(page.locator(".pinb .pc").filter({ hasText: "%" })).toHaveCount(0)
+  await expect(page.getByRole("group", { name: "Hızlı filtreler" }).getByRole("button")).toHaveCount(2)
+  await listeyiAc(page)
+  await expect(page.locator(".stn .tag.ag")).toHaveCount(0)
 })
