@@ -131,7 +131,7 @@ const BOLGE = {
 const ALT = `<div class="alt">Güncelleme: 20 Kasım 2026 · Koşullar değişebilir, <b>şarjdan önce En Yakıt uygulamasından kontrol edin.</b> @wattkac</div>`
 
 const tarayici = await chromium.launch()
-async function cek([W, H], govde, dosya, hazirla) {
+async function cek(W, H, govde, dosya, hazirla) {
   const p = await tarayici.newPage({ viewport: { width: W, height: H } })
   await p.setContent(sayfa(W, H, govde), { waitUntil: "networkidle" })
   await p.evaluate(() => document.fonts.ready)
@@ -242,7 +242,8 @@ const starbucks = (
 
 if (process.argv.includes("--kartlar")) {
   await cek(
-    [1080, 1920],
+    1080,
+    1920,
     `<div class="ust" style="top:150px">${WK}<img class="ey" src="${logo}"></div>
     <div style="position:absolute;left:80px;right:80px;top:420px">
       <span class="chip" style="font-size:32px;padding:10px 26px">20–30 Kasım</span>
@@ -253,7 +254,8 @@ if (process.argv.includes("--kartlar")) {
     kapakHazir,
   )
   await cek(
-    [1080, 1920],
+    1080,
+    1920,
     `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px">
       ${FINCAN(240)}<div style="font-size:80px;font-weight:800;line-height:1.1;letter-spacing:-2px;margin-top:44px">Bu fiyatların üstüne<br>bir sıcak kahve içelim</div>
       <div style="font-size:38px;font-weight:600;color:#5B6680;margin-top:40px;line-height:1.45">En Yakıt'ta 200 kWh şarja<br><b style="color:#00704A">15 Starbucks yıldızı</b><br>1 Kasım – 30 Nisan</div>
@@ -263,29 +265,25 @@ if (process.argv.includes("--kartlar")) {
   await tarayici.close()
   process.exit(0)
 }
-await cek([1080, 1350], kapak(1080, 1350, false), "1_kapak.jpg", kapakHazir)
-for (const b of [1, 2, 3]) await cek([1080, 1350], bolgeSayfa(b), `${b + 1}_bolge${b}.jpg`, bolgeHazir)
-await cek([1080, 1350], starbucks(1080, 1350, false), "5_starbucks.jpg")
-await cek([1080, 1920], kapak(1080, 1920, true), "hikaye.jpg", kapakHazir)
-await cek([1080, 1920], starbucks(1080, 1920, true), "hikaye_starbucks.jpg")
-
-/** İstasyonun video durağı: [anahtar, kartta görünen ad]. Otoyol tek durak, Antalya ilçe ilçe, diğerleri il il. */
-function durakAdi(s) {
-  if (s.b === 1) return ["İstanbul", "İstanbul · Kuzey Marmara Otoyolu"]
-  if (s.il === "Antalya") return [s.ilce, `${s.ilce} / ${s.il}`]
-  return [s.il, s.il]
-}
+await cek(1080, 1350, kapak(1080, 1350, false), "1_kapak.jpg", kapakHazir)
+for (const b of [1, 2, 3]) await cek(1080, 1350, bolgeSayfa(b), `${b + 1}_bolge${b}.jpg`, bolgeHazir)
+await cek(1080, 1350, starbucks(1080, 1350, false), "5_starbucks.jpg")
+await cek(1080, 1920, kapak(1080, 1920, true), "hikaye.jpg", kapakHazir)
+await cek(1080, 1920, starbucks(1080, 1920, true), "hikaye_starbucks.jpg")
 
 if (VIDEO) {
   // Batıdan doğuya duraklar (aynı şehirdeki noktalar tek durak)
   const grup = {}
   ST.forEach((s, i) => {
-    const [k, ad] = durakAdi(s)
-    ;(grup[k] ||= { ad, ids: [] }).ids.push(i)
+    const k = s.b === 1 ? "İstanbul" : s.il === "Antalya" ? s.ilce : s.il
+    ;(grup[k] ||= {
+      ad: k === s.ilce ? `${s.ilce} / ${s.il}` : k === "İstanbul" ? "İstanbul · Kuzey Marmara Otoyolu" : s.il,
+      ids: [],
+    }).ids.push(i)
   })
   const duraklar = Object.values(grup)
-    .map(g => Object.assign(g, { lon: Math.min(...g.ids.map(i => ST[i].lon)) }))
-    .toSorted((a, b) => a.lon - b.lon)
+    .map(g => ({ ...g, lon: Math.min(...g.ids.map(i => ST[i].lon)) }))
+    .sort((a, b) => a.lon - b.lon)
   const FPS = 30,
     GIRIS = 2.6,
     DURAK = 1.25,
@@ -307,8 +305,96 @@ if (VIDEO) {
   const p = await tarayici.newPage({ viewport: { width: 1080, height: 1920 } })
   await p.setContent(sayfa(1080, 1920, govde), { waitUntil: "networkidle" })
   await p.evaluate(() => document.fonts.ready)
-  await p.addScriptTag({ path: path.join(KOK, "tools/ozel/enyakit_2026_11_kare.js") })
-  await p.evaluate(([d, z]) => window.kareKur(d, z), [duraklar, { GIRIS, TUR, CIKIS, DURAK, SAYI }])
+  await p.evaluate(
+    ([duraklar, z]) => {
+      const el = document.getElementById("h"),
+        W = el.clientWidth,
+        H = el.clientHeight
+      const tum = sigdir(
+        ST.map((_, i) => i),
+        W,
+        H,
+        0.02,
+      )
+      tum.cy -= (40 * tum.w) / W
+      const kamlar = duraklar.map(d => {
+        const k = sigdir(d.ids, W, H, 0.3)
+        k.w = Math.max(k.w, d.ids.length > 3 ? 150 : 420)
+        k.cy += (70 * k.w) / W
+        return k
+      })
+      const e = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+        ara = (a, b, t) => a + (b - a) * t
+      const gec = (a, b, t) => {
+        const u = e(Math.min(1, Math.max(0, t))),
+          m = Math.hypot(b.cx - a.cx, b.cy - a.cy)
+        return {
+          cx: ara(a.cx, b.cx, u),
+          cy: ara(a.cy, b.cy, u),
+          w: Math.exp(ara(Math.log(a.w), Math.log(b.w), u)) * (1 + Math.min(1.2, m / 400) * Math.sin(Math.PI * u)),
+        }
+      }
+      const kart = d =>
+        `<div style="font-size:26px;font-weight:800;color:#E30A17;letter-spacing:.5px">${d.ad.toLocaleUpperCase("tr")}</div>` +
+        `<div style="display:grid;grid-template-columns:${d.ids.length > 4 ? "1fr 1fr" : "1fr"};gap:6px 24px;margin-top:12px">` +
+        d.ids
+          .map(i => `<div style="font-size:${d.ids.length > 4 ? 25 : 34}px;font-weight:700">${ST[i].n}</div>`)
+          .join("") +
+        "</div>"
+      window.kare = t => {
+        const son = document.getElementById("son"),
+          bas = document.getElementById("bas"),
+          kd = document.getElementById("kart")
+        let kam = tum,
+          pin = [],
+          kartD = null
+        const tt = t - z.GIRIS
+        if (t < z.GIRIS) {
+          kam = tum
+          pin = ST.map((_, i) => ({ i, olcek: Math.min(1, Math.max(0, (t - 0.6 - i * 0.03) * 4)) * 0.7 }))
+          bas.style.opacity = 1
+        } else if (tt < z.TUR) {
+          const n = Math.floor(tt / z.DURAK),
+            f = (tt - n * z.DURAK) / z.DURAK,
+            onceki = n ? kamlar[n - 1] : tum
+          kam = gec(onceki, kamlar[n], f / 0.45)
+          kartD = duraklar[n]
+          bas.style.opacity = Math.max(0, 1 - tt * 2)
+          const gor = new Set(duraklar.slice(0, n).flatMap(d => d.ids))
+          pin = ST.map((_, i) =>
+            gor.has(i)
+              ? { i, olcek: 0.7 }
+              : duraklar[n].ids.includes(i)
+                ? {
+                    i,
+                    olcek: f < 0.4 ? 0 : Math.min(1.15, (f - 0.4) * 6),
+                    halka: f < 0.4 ? 0 : 30 + (f - 0.4) * 140,
+                    hop: Math.max(0, 1 - (f - 0.4) * 1.8),
+                  }
+                : null,
+          ).filter(Boolean)
+        } else {
+          const u = (tt - z.TUR) / z.CIKIS
+          kam = gec(kamlar[kamlar.length - 1], tum, u)
+          pin = ST.map((_, i) => ({ i, olcek: 0.8 }))
+          kartD = { ad: "Toplam " + z.SAYI + " istasyon", ids: [] }
+          son.style.opacity = Math.max(0, Math.min(1, (t - (z.GIRIS + z.TUR + z.CIKIS)) * 2.5))
+        }
+        harita(el, kam, pin)
+        if (kartD) {
+          kd.style.opacity = 1
+          const h = kart(kartD)
+          if (kd.dataset.h !== h) {
+            kd.innerHTML = h
+            kd.dataset.h = h
+          }
+        } else kd.style.opacity = 0
+        if (kartD && !kartD.ids.length)
+          kd.innerHTML = `<div style="font-size:40px;font-weight:800">${kartD.ad}</div><div style="font-size:30px;color:#5B6680;margin-top:8px">20–30 Kasım · DC 10,90 TL/kWh</div>`
+      }
+    },
+    [duraklar, { GIRIS, TUR, CIKIS, DURAK, SAYI }],
+  )
   const kareler = path.join(cikti, "_kareler")
   fs.mkdirSync(kareler, { recursive: true })
   const n = Math.round(TOPLAM * FPS)

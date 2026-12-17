@@ -29,7 +29,7 @@ const IST = shell.istasyonlar.map(i => ({
   gece: i.saatli.dc[0].v,
   gun: i.saatli.dc[1].v,
 }))
-const BAS = [...new Map(IST.map(i => [i.gece, i.gun])).entries()].toSorted((a, b) => a[0] - b[0]) // [gece, gündüz]
+const BAS = [...new Map(IST.map(i => [i.gece, i.gun])).entries()].sort((a, b) => a[0] - b[0]) // [gece, gündüz]
 const ILLER = new Set(IST.map(i => i.il)).size
 
 const CSS = `${FONT}
@@ -59,31 +59,29 @@ h1{font-weight:800;letter-spacing:-2px;line-height:1.05;position:relative}h1 spa
 .il{font-weight:800;color:${KIRMIZI};letter-spacing:1px;margin:0 0 5px;break-after:avoid}.il small{color:#8792A8;font-weight:600;letter-spacing:0}
 .lej{color:#5B6680;font-weight:600;position:relative}.lej b{color:#fff;background:${GECE};border-radius:7px;padding:1px 8px}.lej s{text-decoration-color:${KIRMIZI}}`
 const wk = `<div class="wk"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`
-const marka = (lg, yazi) =>
-  `<div class="marka"><img src="${L("shell.png")}" style="width:${lg}px;height:${lg}px"><b style="font-size:${yazi}px">Shell<span>Recharge</span></b></div>`
+const marka = (lg, fs) =>
+  `<div class="marka"><img src="${L("shell.png")}" style="width:${lg}px;height:${lg}px"><b style="font-size:${fs}px">Shell<span>Recharge</span></b></div>`
 const ay = `<svg viewBox="0 0 24 24" width="34" height="34"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="${SARI}"/></svg>`
 
-/** Kapaktaki fiyat basamağı: [gece, gündüz] */
-const basamak = ([g, d]) =>
-  `<div class="bh" style="padding:16px 6px"><div class="eski" style="font-size:21px"><s>${tl(d)}</s></div><div class="yeni" style="font-size:38px">${tl(g)}</div></div>`
-
 function kapak() {
+  const h = ([g, d]) =>
+    `<div class="bh" style="padding:16px 6px"><div class="eski" style="font-size:21px"><s>${tl(d)}</s></div><div class="yeni" style="font-size:38px">${tl(g)}</div></div>`
   return `<div class="s" style="width:1080px;height:1350px;padding:150px 56px 0">${wk}
     ${marka(150, 74)}
     <div class="saat" style="font-size:40px;padding:12px 34px;margin-top:34px">${ay} 22:00 – 04:59</div>
     <h1 style="font-size:84px;margin-top:24px">Gece şarjında<br><span>%20'ye varan indirim</span></h1>
     <div class="alt1" style="font-size:26px;margin:22px 0 28px">Aralık boyunca ${ILLER} ilde ${IST.length} istasyonda DC · TL/kWh</div>
-    <div class="tb"><div class="bas">${BAS.map(basamak).join("")}</div></div>
+    <div class="tb"><div class="bas">${BAS.map(h).join("")}</div></div>
     <div class="bonus" style="width:100%;margin-top:26px;padding:20px 26px;font-size:28px"><span>+ Garanti BBVA kartıyla 500 TL+ şarjda <b style="color:${KIRMIZI}">%50 bonus</b> (750 TL'ye kadar)</span></div>
     <div class="not" style="font-size:19px;margin-top:24px">Üstü çizili: gündüz fiyatı (05:00–21:59) · İl il istasyon fiyatları sonraki sayfalarda 👉<br>Kaynak: Shell Recharge uygulaması · Şarjdan önce uygulamadan kontrol edin · Reklam veya iş birliği değildir</div></div>`
 }
 
 // İstasyon listesi: il il (alfabetik), her istasyonun karşısında gece fiyatı ve üstü çizili gündüz fiyatı; 3 sütun, sayfalara bölünür
 function listeSayfalari(boyut) {
-  const iller = [...new Set(IST.map(i => i.il))].toSorted((a, b) => a.localeCompare(b, "tr"))
+  const iller = [...new Set(IST.map(i => i.il))].sort((a, b) => a.localeCompare(b, "tr"))
   const gruplar = iller.map(il => ({
     il,
-    ist: IST.filter(i => i.il === il).toSorted((a, b) => a.gece - b.gece || a.ad.localeCompare(b.ad, "tr")),
+    ist: IST.filter(i => i.il === il).sort((a, b) => a.gece - b.gece || a.ad.localeCompare(b.ad, "tr")),
   }))
   const satir = i =>
     `<div class="ist" style="font-size:${boyut.f}px;margin:0 0 ${boyut.ara}px"><div class="ia"><b>${i.ad}</b>${i.ilce && i.ilce !== "Merkez" ? `<span>${i.ilce}</span>` : ""}</div><div class="if"><b>${tl(i.gece)}</b><s>${tl(i.gun)}</s></div></div>`
@@ -147,10 +145,12 @@ async function cek(W, H, govde, dosya) {
   )
   await p.evaluate(() => document.fonts.ready)
   const t = await p.evaluate(() => {
-    // Sütunlu sayfada yatay taşma, diğerlerinde son notun alt kenarı denetlenir
     const k = document.querySelector(".kol")
-    if (!k) return [...document.querySelectorAll(".not")].pop().getBoundingClientRect().bottom
-    return k.scrollWidth > k.clientWidth + 2 ? 9999 : 0
+    return k
+      ? k.scrollWidth > k.clientWidth + 2
+        ? 9999
+        : 0
+      : [...document.querySelectorAll(".not")].pop().getBoundingClientRect().bottom
   })
   if (t > H - 30) console.log("UYARI taşma", dosya, t)
   await p.screenshot({ path: dosya, type: "jpeg", quality: 93 })

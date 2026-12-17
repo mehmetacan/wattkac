@@ -8,6 +8,9 @@ const { chromium } = createRequire(import.meta.url)("playwright")
 
 const cikti = process.argv[2]
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..")
+const L = f =>
+  (f.endsWith(".png") ? "data:image/png;base64," : "data:image/svg+xml;base64,") +
+  fs.readFileSync(path.join(KOK, "tools/ozel/logolar", f)).toString("base64")
 const FONT = ["latin-ext", "latin"]
   .map(s => {
     const f = path.join(KOK, `site/fonts/plus-jakarta-sans-${s}-wght-normal.woff2`)

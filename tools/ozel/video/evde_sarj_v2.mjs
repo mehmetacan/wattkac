@@ -99,15 +99,15 @@ S.push(`<div class="sc" id="s3">
     <div class="p" style="margin-top:22px;width:860px;text-align:left">Yılda <b class="cnt" data-at="0.6" data-dur="1.2" data-from="0" data-to="2400" data-dec="0" data-suf=" kWh">0</b> <span class="a yesil" data-at="1.8" data-fx="fade" style="font-weight:800">· ev</span></div>
     <div class="p a" data-at="3.2" data-fx="fade" style="width:860px;text-align:left">Araçla <b class="cnt" data-at="3.2" data-dur="1.4" data-from="2400" data-to="4800" data-dec="0" data-suf=" kWh">2.400</b> <b class="kirmizi a" data-at="4.6" data-fx="pop">· sınır aşıldı</b></div></div>
   <div class="kart a" data-at="5.4" data-fx="up" style="margin-top:56px"><div class="p">Aylık fatura</div><div class="h1"><span class="cnt" data-at="5.6" data-dur="1.8" data-from="648" data-to="2788" data-dec="0" data-suf=" TL">648 TL</span></div></div></div>`)
-const yb = ([ad, v, renk], at, vur) =>
+const yb = (ad, v, renk, at, vur) =>
   `<div class="r a" data-at="${at}" data-fx="fade"><div class="l"><span${vur ? ' style="color:#0F1B3D;font-weight:800"' : ""}>${ad}</span><b style="color:${renk}"><span class="cnt" data-at="${at + 0.1}" data-dur="0.8" data-from="0" data-to="${v}" data-dec="2" data-suf=" TL">0</span></b></div><div class="t"><div class="f" data-w="${Math.round((v / 11.5) * 940)}" data-at="${at + 0.1}" data-dur="0.8" style="background:${renk}"></div></div></div>`
 S.push(`<div class="sc" id="s4">
   <div class="h2 a" data-at="0.1" data-fx="up" style="margin-bottom:56px">Aracın 1 kWh'i kaça geliyor?</div>
   <div class="yb">
-    ${yb(["Evde (SKTT)", 10.7, "#DC2626"], 0.4)}
-    ${yb(["Dışarıda AC · kampanyasız", 9.9, "#94A3B8"], 2.6)}
-    ${yb(["WattKaç · kampanyalı AC", 7.9, "#059669"], 3.8, true)}
-    ${yb(["WattKaç · kampanyalı DC", 11.0, "#0E7490"], 5.0, true)}</div></div>`)
+    ${yb("Evde (SKTT)", 10.7, "#DC2626", 0.4)}
+    ${yb("Dışarıda AC · kampanyasız", 9.9, "#94A3B8", 2.6)}
+    ${yb("WattKaç · kampanyalı AC", 7.9, "#059669", 3.8, true)}
+    ${yb("WattKaç · kampanyalı DC", 11.0, "#0E7490", 5.0, true)}</div></div>`)
 S.push(`<div class="sc" id="s5">
   <div class="a" data-at="0.1" data-fx="fade"><span class="chip" style="background:#059669">Çözüm</span></div>
   <div class="h2 a" data-at="0.4" data-fx="up" style="margin-top:40px">Evde <span class="y">3.000'in altında</span> kal,<br>kalanı kampanyalı istasyonda</div>
@@ -169,7 +169,7 @@ async function sayfa() {
 if (mod === "kare") {
   const p = await sayfa()
   for (const [i, s] of SAHNE.entries()) {
-    await p.evaluate(([no, t]) => setT(no, t), [i, s.d - 0.4])
+    await p.evaluate(([i, t]) => setT(i, t), [i, s.d - 0.4])
     await p.screenshot({ path: path.join(cikti, `kare_${i}_${s.ad}.png`) })
   }
   await b.close()
@@ -211,7 +211,7 @@ async function sahne(i) {
     { stdio: ["pipe", "inherit", "inherit"] },
   )
   for (let f = 0; f < n; f++) {
-    await p.evaluate(([no, t]) => setT(no, t), [i, f / FPS])
+    await p.evaluate(([i, t]) => setT(i, t), [i, f / FPS])
     const buf = await p.screenshot({ type: "jpeg", quality: 92 })
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once("drain", r))
   }
