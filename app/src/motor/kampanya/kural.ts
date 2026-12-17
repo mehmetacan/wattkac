@@ -142,45 +142,53 @@ export function kampIdleri(C: Kamp[]) {
   return kimlik
 }
 
+const bankaKampanyalari = (d: KampanyaDosyasi): Kamp[] =>
+  (d.bankalar || []).flatMap(b =>
+    (b.offers || []).map(o =>
+      Object.assign({ kid: b.id, kurum: b.name, alt: b.sub, tip: "banka" as const, st: [] }, o),
+    ),
+  )
+
+const agKampanyalari = (d: KampanyaDosyasi): Kamp[] =>
+  (d.istasyonlar || []).flatMap(s =>
+    (s.own || []).map(o =>
+      Object.assign(
+        {
+          kid: s.id,
+          kurum: s.name,
+          alt: "Kendi uygulamasıyla şarjda",
+          tip: "ag" as const,
+          st: [s.name],
+          join: o.kosul,
+        },
+        o,
+      ),
+    ),
+  )
+
+/** Uygulama kampanyası; kartla sınırlıysa alt başlıkta bankanın adı yazar. */
+function uygulamaKampanyalari(d: KampanyaDosyasi): Kamp[] {
+  const bankaAdi = (id: string) => d.bankalar?.find(b => b.id === id)?.name || id
+  return (d.uygulamalar || []).flatMap(u =>
+    (u.offers || []).map(o =>
+      Object.assign({ kid: u.id, kurum: u.name, tip: "uygulama" as const, st: [] }, o, {
+        alt: "Uygulama kampanyası" + (o.kart ? ` · ${bankaAdi(o.kart)} kartıyla` : ""),
+      }),
+    ),
+  )
+}
+
+/** Süresi dolmamış ve resmi kaynaklı (derleme sitesine bağlanmayan) kampanya. */
+const yayinda = (c: Kamp, bugun: string) =>
+  (!c.bit || c.bit >= bugun) && !!c.link && !DERLEME.some(h => c.link?.includes(h))
+
 /** Dosyadaki kurum ve teklifleri tek kampanya listesine çevirir; süresi dolanlar ve derleme sitesi kaynaklılar atılır. */
 export function kampanyalariDuzlestir(d: KampanyaDosyasi): Kamp[] {
-  const out: Kamp[] = []
-  const bankaAdi = (id: string) => d.bankalar?.find(b => b.id === id)?.name || id
-  for (const b of d.bankalar || [])
-    for (const o of b.offers || [])
-      out.push({
-        kid: b.id,
-        kurum: b.name,
-        alt: b.sub,
-        tip: "banka",
-        st: [],
-        ...o,
-      })
-  for (const s of d.istasyonlar || [])
-    for (const o of s.own || [])
-      out.push({
-        kid: s.id,
-        kurum: s.name,
-        alt: "Kendi uygulamasıyla şarjda",
-        tip: "ag",
-        st: [s.name],
-        join: o.kosul,
-        ...o,
-      })
-  for (const u of d.uygulamalar || [])
-    for (const o of u.offers || []) {
-      const alt = "Uygulama kampanyası" + (o.kart ? ` · ${bankaAdi(o.kart)} kartıyla` : "")
-      out.push({
-        kid: u.id,
-        kurum: u.name,
-        tip: "uygulama",
-        st: [],
-        ...o,
-        alt,
-      })
-    }
   const bugun = todayIst()
+  const out = [...bankaKampanyalari(d), ...agKampanyalari(d), ...uygulamaKampanyalari(d)].filter(c => yayinda(c, bugun))
+  for (const c of out) {
+    c.st ||= []
+    c.resmi = true
+  }
   return out
-    .filter(c => (!c.bit || c.bit >= bugun) && c.link && !DERLEME.some(h => c.link?.includes(h)))
-    .map(c => ({ ...c, st: c.st || [], resmi: true }))
 }

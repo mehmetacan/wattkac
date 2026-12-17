@@ -103,6 +103,8 @@ export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
   return best
 }
 
+const saatliListe = (p: unknown) => (p && typeof p === "object" && "saatli_liste" in p ? p.saatli_liste : null)
+
 /**
  * Saat bazlı ağ kampanyası (ör. gece tarifesi) ağın tarifesinde bir istasyon listesine bağlıysa (saatli_liste)
  * yalnızca o listedeki istasyonlarda (tz) geçerlidir.
@@ -110,8 +112,7 @@ export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
 export function listeDisi(b: VeriBaglami, c: Kamp, s: { tz?: string[] | null }) {
   if (c.tip !== "ag" || !saatli(c)) return false
   const x = b.tarifeBul(c.kurum)
-  const nesne = (p: unknown) => (p && typeof p === "object" && "saatli_liste" in p ? p.saatli_liste : null)
-  const l = nesne(x?.dc) || nesne(x?.ac) || null
+  const l = saatliListe(x?.dc) || saatliListe(x?.ac) || null
   return typeof l === "string" && !(s.tz || []).includes(l)
 }
 
@@ -161,11 +162,15 @@ function uygulamaUyar(b: Baglam, c: Kamp, aglar: string[]) {
   return P.uyg.includes(c.kid) || kapsar(c, aglar) || (!P.uyg.length && !P.ag.length)
 }
 
+/** Araca ya da ile özel kampanyada profildeki araç ve il (seçiliyse) listede olmalı. */
+function aracVeIlUyar(P: Baglam["profil"], c: Kamp) {
+  if (c.arac?.length && P.arac && !c.arac.includes(P.arac)) return false
+  return !(c.iller?.length && P.il && !c.iller.includes(P.il))
+}
+
 /** Kampanya profile uyuyor mu ("Bana uyanlar" ve profildeki sayı). */
 export function kampUyar(b: Baglam, c: Kamp) {
-  const P = b.profil
-  if (c.arac?.length && P.arac && !c.arac.includes(P.arac)) return false
-  if (c.iller?.length && P.il && !c.iller.includes(P.il)) return false
+  if (!aracVeIlUyar(b.profil, c)) return false
   if (profileEmpty(b)) return true
   const aglar = agler(b)
   if (c.tip === "banka") return bankaUyar(b, c, aglar)

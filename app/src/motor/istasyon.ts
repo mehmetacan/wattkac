@@ -117,84 +117,127 @@ const adTuru = (n: string) => ({
 })
 const KONUM_YAKLASIK = new Set(["i", "m"])
 
-/** Ham kaydı istasyona çevirir; marka, kampanya motorunun eşleştirmesiyle bulunur. */
-export function kayitOku(r: HamKayit, isletmeciler: string[], markaBul: MarkaBul): Istasyon {
-  const operator = typeof r.p === "number" ? isletmeciler[r.p] : r.p
-  const tags: Etiketler = {
+/** Boş değerler (0, "", undefined) null olur. */
+const yoksaNull = <T>(x: T | undefined) => x || null
+const doluListe = <T>(l: T[] | undefined) => (l?.length ? l : null)
+
+function etiketler(r: HamKayit, isletmeciler: string[]): Etiketler {
+  return {
     brand: r.b,
-    operator,
+    operator: typeof r.p === "number" ? isletmeciler[r.p] : r.p,
     network: r.w,
     name: r.n,
     opening_hours: r.h,
     website: r.u,
   }
-  const marka = markaBul(tags)
+}
+
+/** Akım türü kayıtta yoksa istasyon adından ("... DC") çıkarılır. */
+function akimlar(r: HamKayit, ad: string) {
+  const tahmin = !r.ac && !r.dc ? adTuru(ad) : { ac: false, dc: false }
+  return { hasAc: !!r.ac || tahmin.ac, hasDc: !!r.dc || tahmin.dc }
+}
+
+/** Anlık durum, fiyat ve çevre alanları. */
+function ekAlanlar(r: HamKayit) {
+  return {
+    pr: yoksaNull(r.pr),
+    ariza: r.ariza || 0,
+    prn: r.prn || "",
+    cih: doluListe(r.cih),
+    sk: r.sk || [],
+    tz: r.tz || [],
+    ts: yoksaNull(r.ts),
+    count: yoksaNull(r.c),
+    eid: yoksaNull(r.eid),
+    y: r.y || 0,
+    z: doluListe(r.z),
+  }
+}
+
+/** Marka, bilinen ağ mı (EPDK'de kayıtlı ve markası bulunan da bilinir) ve gösterilen ad. */
+function kimlik(r: HamKayit, marka: { name: string; known: boolean }) {
   const ad = r.n || ""
-  const akimYok = !r.ac && !r.dc
+  return {
+    brand: marka.name,
+    known: marka.known || (!!r.e && !!marka.name),
+    named: !!ad,
+    name: ad || marka.name || "Şarj istasyonu",
+  }
+}
+
+/** Ham kaydı istasyona çevirir; marka, kampanya motorunun eşleştirmesiyle bulunur. */
+export function kayitOku(r: HamKayit, isletmeciler: string[], markaBul: MarkaBul): Istasyon {
+  const tags = etiketler(r, isletmeciler)
+  const ad = r.n || ""
   return {
     id: r.i,
     lat: r.a,
     lon: r.o,
-    brand: marka.name,
-    known: marka.known || (!!r.e && !!marka.name),
+    ...kimlik(r, markaBul(tags)),
     epdk: r.q === "e",
-    named: !!ad,
-    name: ad || marka.name || "Şarj istasyonu",
-    kw: r.k || null,
+    kw: yoksaNull(r.k),
     types: r.t ? [...r.t] : [],
-    hasAc: !!r.ac || (akimYok && adTuru(ad).ac),
-    hasDc: !!r.dc || (akimYok && adTuru(ad).dc),
+    ...akimlar(r, ad),
     tags,
     addr: r.ad || "",
     approx: KONUM_YAKLASIK.has(r.q ?? ""),
     official: r.q === "r",
     rl: !!r.rl,
     rk: !!r.rk,
-    pr: r.pr || null,
     tesis: r.tesis || "",
     pasif: !!r.pasif || !!r.bakim,
-    ariza: r.ariza || 0,
-    prn: r.prn || "",
-    cih: r.cih?.length ? r.cih : null,
-    sk: r.sk || [],
-    tz: r.tz || [],
-    ts: r.ts || null,
     camp: [],
-    count: r.c || null,
-    eid: r.eid || null,
-    y: r.y || 0,
-    z: r.z?.length ? r.z : null,
+    ...ekAlanlar(r),
   }
 }
 
 const birlesim = <T>(a: T[] | null, b: T[]) => [...new Set([...(a || []), ...b])]
+const enBuyuk = (a: number | null, b: number | null) => Math.max(a || 0, b || 0) || null
+const toplam = (a: number | null, b: number | null) => (a || 0) + (b || 0) || null
+
+/** Yakındaki zincirlerin her biri için en kısa mesafe. */
+function yakinlar(a: [string, number][] | null, b: [string, number][]) {
+  const enYakin = new Map(a || [])
+  for (const [k, v] of b) if (v < (enYakin.get(k) ?? Infinity)) enYakin.set(k, v)
+  return [...enYakin].toSorted((x, y) => x[1] - y[1])
+}
+
+/** Eksik tekil alanlar ikinci kayıttan tamamlanır. */
+function eksikleriTamamla(m: Istasyon, s: Istasyon) {
+  if (s.pr) m.pr = { ...s.pr, ...m.pr }
+  if (s.prn && !m.prn) m.prn = s.prn
+  if (s.eid && !m.eid) m.eid = s.eid
+  if (s.ts && !m.ts) m.ts = s.ts
+}
+
+function adTamamla(m: Istasyon, s: Istasyon) {
+  if (!m.addr && s.addr) m.addr = s.addr
+  if (!m.named && s.named) {
+    m.name = s.name
+    m.named = true
+  }
+}
+
+function listeleriBirlestir(m: Istasyon, s: Istasyon) {
+  if (s.cih) m.cih = birlesim(m.cih, s.cih)
+  if (s.z) m.z = yakinlar(m.z, s.z)
+  if (s.sk.length) m.sk = birlesim(m.sk, s.sk)
+  if (s.tz.length) m.tz = birlesim(m.tz, s.tz)
+  for (const x of s.types) if (!m.types.includes(x)) m.types.push(x)
+}
 
 /** Aynı istasyonun ikinci kaydını birincisine katar: bilinen bilgi kaybolmaz, eksikler tamamlanır. */
 function kat(m: Istasyon, s: Istasyon) {
   m.hasAc ||= s.hasAc
   m.hasDc ||= s.hasDc
-  if (s.pr) m.pr = { ...s.pr, ...m.pr }
-  if (s.prn && !m.prn) m.prn = s.prn
-  if (s.cih) m.cih = birlesim(m.cih, s.cih)
-  if (s.eid && !m.eid) m.eid = s.eid
   m.y |= s.y
-  if (s.z) {
-    const enYakin = new Map(m.z || [])
-    for (const [k, v] of s.z) if (!enYakin.has(k) || v < (enYakin.get(k) ?? Infinity)) enYakin.set(k, v)
-    m.z = [...enYakin].toSorted((a, b) => a[1] - b[1])
-  }
-  if (s.sk.length) m.sk = birlesim(m.sk, s.sk)
-  if (s.tz.length) m.tz = birlesim(m.tz, s.tz)
-  if (s.ts && !m.ts) m.ts = s.ts
-  if (m.pasif && !s.pasif) m.pasif = false
-  m.kw = Math.max(m.kw || 0, s.kw || 0) || null
-  for (const x of s.types) if (!m.types.includes(x)) m.types.push(x)
-  m.count = (m.count || 0) + (s.count || 0) || null
-  if (!m.named && s.named) {
-    m.name = s.name
-    m.named = true
-  }
-  if (!m.addr && s.addr) m.addr = s.addr
+  m.pasif &&= s.pasif
+  m.kw = enBuyuk(m.kw, s.kw)
+  m.count = toplam(m.count, s.count)
+  eksikleriTamamla(m, s)
+  adTamamla(m, s)
+  listeleriBirlestir(m, s)
   m.tags = { ...s.tags, ...m.tags }
 }
 

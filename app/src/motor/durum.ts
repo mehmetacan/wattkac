@@ -1,8 +1,7 @@
-// Anlık durum: istasyonun soketleri şu an müsait / dolu / arızalı mı? Ana sitedeki (site/index.html → DURUM_AG, listeDurumIste,
-// ocpiHarita, durumOzet) kuralların karşılığı; harita sayfası taşınınca o da bunu kullanır.
+// Anlık durum: istasyonun soketleri şu an müsait, dolu ya da arızalı mı.
 //  · Sunucu üzerinden (/api/durum/<ağ>): ağın kendi sistemi (BIG Station, Acropol, Solinved, Ovolt, ASTOR) ve EPDK (Şarj@TR).
-//  · Tarayıcıdan (electroop OCPI 2.2, giriş yok; electroop onayı 14 Kasım 2026): Otopriz, Neva, EPSIS, Lumicle, Ecojet, EKA.
-// Sonuç istasyon başına 90 sn saklanır. EPDK'ya tek tek istek dakikada en çok 12 (api.wattkac.com sınırı dakikada 60).
+//  · Tarayıcıdan (electroop OCPI 2.2, giriş gerektirmez): Otopriz, Neva, EPSIS, Lumicle, Ecojet, EKA.
+// Sonuç istasyon başına 90 sn saklanır. EPDK'ya tek tek istek dakikada en çok 12 (sunucunun sınırı dakikada 60).
 
 export type DurumDeger = "bos" | "dolu" | "ariza" | null
 export type DIst = {
@@ -13,112 +12,139 @@ export type DIst = {
   eid: string | null
 }
 
-type Ag = {
+type AgOrtak = {
+  /** Sayılan birim ("3 soketin 2'si"). */
   birim: string
-  yol?: "tarayici" | "sunucu"
-  slug?: string
+  /** Eşleşme kimlik önekiyle değil marka adıyla yapılırsa. */
   marka?: string
+  /** Bir istekte en çok kaç cihaz sorulur (varsayılan 20). */
   enCok?: number
+  /** Detayda gösterilen kaynak cümlesi. */
   kaynak?: string
+  /** Müsait olmayan soketin adı (varsayılan "şarj ediyor"). */
   dolu?: string
 }
+type Ag = AgOrtak & ({ yol?: "sunucu" } | { yol: "tarayici"; slug: string })
+
 export const DURUM_AG: Record<string, Ag> = {
   bigstation: {
     birim: "cihazın",
     kaynak: "Anlık durum BIG Station sisteminden, üçüncü taraf bir hizmet aracılığıyla",
   },
-  acropol: {
-    birim: "soketin",
-    kaynak: "Anlık durum Acropol Şarj'ın kendi haritasından",
-  },
+  acropol: { birim: "soketin", kaynak: "Anlık durum Acropol Şarj'ın kendi haritasından" },
   solinved: { birim: "soketin", kaynak: "Anlık durum ağın kendi haritasından" },
-  // Ovolt istasyon başına müsait/toplam soket sayısı verir; müsait olmayan soket şarjda ya da hizmet dışı olabilir
+  // Ovolt istasyon başına müsait/toplam soket sayısı verir; müsait olmayan soket şarjda ya da hizmet dışı olabilir.
   ovolt: {
     birim: "istasyonun",
     kaynak: "Anlık durum Ovolt'un kendi haritasından (ovolt.com.tr)",
     dolu: "müsait değil",
   },
-  astor: {
-    birim: "soketin",
-    kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden",
-    enCok: 40,
-  },
+  astor: { birim: "soketin", kaynak: "Anlık durum Astor Şarj'ın kendi sisteminden", enCok: 40 },
   otopriz: { birim: "ünitenin", yol: "tarayici", slug: "otopriz" },
   neva: { birim: "ünitenin", yol: "tarayici", slug: "nevasarj" },
   epsis: { birim: "ünitenin", yol: "tarayici", slug: "epsis" },
   lumicle: { birim: "ünitenin", yol: "tarayici", slug: "lumicle" },
   ecojet: { birim: "ünitenin", yol: "tarayici", slug: "ecojet" },
-  eka: {
-    birim: "ünitenin",
-    yol: "tarayici",
-    slug: "ekaenerji",
-    marka: "EKA Enerji",
-  },
+  eka: { birim: "ünitenin", yol: "tarayici", slug: "ekaenerji", marka: "EKA Enerji" },
   epdk: { birim: "istasyonun", yol: "sunucu", enCok: 1 },
 }
-export const durumAg = (s: DIst) => {
-  if (s.cih) {
-    const k = Object.keys(DURUM_AG).find(
-      k => k !== "epdk" && (DURUM_AG[k].marka ? s.brand === DURUM_AG[k].marka : s.id.startsWith(k)),
-    )
-    if (k) return k
-  }
-  return s.eid ? "epdk" : null
+
+/** İstasyonun anlık durumu hangi kaynaktan alınır: cihaz kimliği olan ağ, yoksa EPDK kaydı. */
+export function durumAg(s: DIst) {
+  const ag = s.cih
+    ? Object.keys(DURUM_AG).find(k => {
+        const m = DURUM_AG[k].marka
+        return k !== "epdk" && (m ? s.brand === m : s.id.startsWith(k))
+      })
+    : undefined
+  return ag ?? (s.eid ? "epdk" : null)
 }
 
 export type Ham = "bos" | "sarj" | "bilinmiyor" | { bos?: number; dolu?: number; ariza?: number }
-export function durumOzet(vals: Ham[]): DurumDeger {
-  let b = 0,
-    d = 0,
-    a = 0
-  for (const x of vals) {
-    if (x === "bos") b++
-    else if (x === "sarj") d++
-    else if (x && typeof x === "object") {
-      b += x.bos || 0
-      d += x.dolu || 0
-      a += x.ariza || 0
-    }
+
+type Sayac = { bos: number; dolu: number; ariza: number }
+function say(n: Sayac, x: Ham | null) {
+  if (x === "bos") n.bos++
+  else if (x === "sarj") n.dolu++
+  else if (x && typeof x === "object") {
+    n.bos += x.bos || 0
+    n.dolu += x.dolu || 0
+    n.ariza += x.ariza || 0
   }
-  return b ? "bos" : d ? "dolu" : a ? "ariza" : null
 }
 
-const LD_SN = 90,
-  LD_EPDK = 6
-const LD = new Map<string, { v: DurumDeger; t: number }>(),
-  BEK = new Set<string>(),
-  EPDK_T: number[] = []
+/** Cihaz durumlarından istasyonun durumu: bir müsait soket yeterli; yoksa dolu, o da yoksa arızalı. */
+export function durumOzet(vals: Ham[]): DurumDeger {
+  const n = { bos: 0, dolu: 0, ariza: 0 }
+  for (const x of vals) say(n, x)
+  if (n.bos) return "bos"
+  if (n.dolu) return "dolu"
+  return n.ariza ? "ariza" : null
+}
+
+const SAKLA_MS = 90_000
+/** EPDK toplu ucu olmazsa listenin ilk kaç istasyonu tek tek sorulur. */
+const EPDK_TEK = 6
+const EPDK_DAKIKA = 12
+const EPDK_TOPLU = 40
+const OCPI_SAKLA_MS = 60_000
+
+const LD = new Map<string, { v: DurumDeger; t: number }>()
+const BEK = new Set<string>()
+const EPDK_T: number[] = []
 const dinle = new Set<() => void>()
 let surum = 0
-const yaz = (id: string, v: DurumDeger) => {
+
+function yaz(id: string, v: DurumDeger) {
   LD.set(id, { v, t: Date.now() })
   surum++
-  dinle.forEach(f => f())
+  for (const f of dinle) f()
 }
-export const durumDinle = (f: () => void) => {
+
+export function durumDinle(f: () => void) {
   dinle.add(f)
   return () => {
     dinle.delete(f)
   }
 }
+
 /** Her yeni durum bilgisinde artar (useSyncExternalStore için). */
 export const durumSurumu = () => surum
-// Son bilinen durum; anlık durum yoksa ağın günlük listesindeki pasif bilgisi
-export function durum(s: DIst): DurumDeger {
-  const c = LD.get(s.id)
-  return (c && Date.now() - c.t < LD_SN * 1000 && c.v) || (s.pasif ? "ariza" : null)
+
+function taze(id: string, simdi: number) {
+  const c = LD.get(id)
+  return c && simdi - c.t < SAKLA_MS ? c : null
 }
 
-// electroop (OCPI 2.2): yanıt hemen "lokasyon kimliği → EVSE durumları"na indirgenir, ağ başına 60 sn bellekte kalır
-const OCPI = new Map<string, { t: number; h: Map<string, Ham[]> }>()
-const OCPI_DURUM: Record<string, Ham> = {
-  AVAILABLE: "bos",
-  CHARGING: "sarj",
-  BLOCKED: "sarj",
+/** Son bilinen durum; anlık durum yoksa ağın günlük listesindeki pasif bilgisi. */
+export function durum(s: DIst): DurumDeger {
+  return taze(s.id, Date.now())?.v || (s.pasif ? "ariza" : null)
 }
+
+const OCPI = new Map<string, { t: number; h: Map<string, Ham[]> }>()
+const OCPI_DURUM: Record<string, Ham> = { AVAILABLE: "bos", CHARGING: "sarj", BLOCKED: "sarj" }
+
+type OcpiYer = { id?: unknown; evses?: { status?: string }[] }
+
+/** Lokasyonun kaldırılmamış EVSE durumları. */
+function evseDurumlari(x: OcpiYer): Ham[] {
+  if (!Array.isArray(x.evses)) return []
+  return x.evses.flatMap(e => (e && e.status !== "REMOVED" ? [OCPI_DURUM[e.status ?? ""] || "bilinmiyor"] : []))
+}
+
+function yerHaritasi(l: (OcpiYer | null)[]) {
+  const harita = new Map<string, Ham[]>()
+  for (const x of l) {
+    const d = x && x.id != null ? evseDurumlari(x) : []
+    if (x && d.length) harita.set(String(x.id), d)
+  }
+  return harita
+}
+
+/** electroop (OCPI 2.2) yanıtı "lokasyon kimliği → EVSE durumları"na indirgenir, ağ başına 60 sn saklanır. */
 async function ocpiHarita(slug: string, signal: AbortSignal) {
   const h = OCPI.get(slug)
-  if (h && Date.now() - h.t < 60e3) return h.h
+  if (h && Date.now() - h.t < OCPI_SAKLA_MS) return h.h
   const r = await fetch(`https://${slug}.mapcontentpartners.service.electroop.io/2.2/locations`, {
     signal,
     mode: "cors",
@@ -127,77 +153,92 @@ async function ocpiHarita(slug: string, signal: AbortSignal) {
     headers: { accept: "application/json" },
   })
   if (!r.ok) throw new Error("HTTP " + r.status)
-  const j = await r.json()
+  const j = (await r.json()) as { data?: unknown } | null
   if (!j || !Array.isArray(j.data)) throw new Error("biçim")
-  const harita = new Map<string, Ham[]>()
-  for (const x of j.data) {
-    if (!x || typeof x !== "object" || x.id == null || !Array.isArray(x.evses)) continue
-    const d = x.evses
-      .filter((e: { status?: string }) => e && e.status !== "REMOVED")
-      .map((e: { status: string }) => OCPI_DURUM[e.status] || "bilinmiyor")
-    if (d.length) harita.set(String(x.id), d)
-  }
+  const harita = yerHaritasi(j.data as (OcpiYer | null)[])
   OCPI.set(slug, { t: Date.now(), h: harita })
   return harita
 }
-const jsonAl = (u: string) => fetch(u, { signal: AbortSignal.timeout(10000) }).then(r => (r.ok ? r.json() : null))
 
-// Listedeki istasyonların anlık durumunu iste (önbellekte tazesi olan ve beklenen atlanır); gelince dinleyenlere haber verilir
-export function durumIste(items: DIst[]) {
-  const simdi = Date.now(),
-    gruplar: Record<string, DIst[]> = {}
+type Yanit = { ok?: boolean; cihazlar?: Record<string, Ham> } | null
+const jsonAl = (u: string): Promise<Yanit> =>
+  fetch(u, { signal: AbortSignal.timeout(10_000) }).then(r => (r.ok ? r.json() : null))
+const kodla = (l: (string | number)[]) => l.map(x => encodeURIComponent(String(x))).join(",")
+const cihazlari = (s: DIst) => s.cih || []
+
+/** Grubun beklemesi biter; her istasyona f'nin sonucu (f yoksa "bilinmiyor") yazılır. */
+function bitir(ss: DIst[], f: ((s: DIst) => DurumDeger) | null) {
+  for (const s of ss) {
+    BEK.delete(s.id)
+    yaz(s.id, f ? f(s) : null)
+  }
+}
+
+function tarayicidan(slug: string, ss: DIst[]) {
+  ocpiHarita(slug, AbortSignal.timeout(6000))
+    .then(h => bitir(ss, s => durumOzet(cihazlari(s).flatMap(id => h.get(String(id)) || []))))
+    .catch(() => bitir(ss, null))
+}
+
+function sunucudan(ag: string, enCok: number, ss: DIst[]) {
+  const ids = [...new Set(ss.flatMap(cihazlari))].slice(0, enCok)
+  jsonAl(`/api/durum/${ag}?c=` + kodla(ids))
+    .then(j => {
+      const c = j?.ok ? j.cihazlar || {} : null
+      bitir(ss, c ? s => durumOzet(cihazlari(s).flatMap(id => c[id] ?? [])) : null)
+    })
+    .catch(() => bitir(ss, null))
+}
+
+/** EPDK tek tek: listenin ilk 6'sı, son bir dakikada 12 istek olmadıkça. */
+function epdkTekTek(ss: DIst[]) {
+  for (const s of ss) BEK.delete(s.id)
+  const t = Date.now()
+  while (EPDK_T.length && t - EPDK_T[0] > 60_000) EPDK_T.shift()
+  for (const s of ss.slice(0, EPDK_TEK)) {
+    if (EPDK_T.length >= EPDK_DAKIKA) break
+    EPDK_T.push(t)
+    BEK.add(s.id)
+    jsonAl(`/api/durum/epdk?c=${encodeURIComponent(s.eid ?? "")}`)
+      .then(j => bitir([s], () => (j?.ok ? durumOzet(Object.values(j.cihazlar || {})) : null)))
+      .catch(() => bitir([s], null))
+  }
+}
+
+/** EPDK: önce toplu uç (40 istasyona kadar tek istek), olmazsa tek tek. */
+function epdkden(ss: DIst[]) {
+  jsonAl(`/api/durum/epdkt?c=` + kodla(ss.map(s => s.eid ?? "")))
+    .then(j => {
+      const c = j?.ok ? j.cihazlar || {} : null
+      if (c) bitir(ss, s => durumOzet(s.eid && c[s.eid] ? [c[s.eid]] : []))
+      else epdkTekTek(ss)
+    })
+    .catch(() => epdkTekTek(ss))
+}
+
+/** Sorulacak istasyonlar ağa göre; tazesi olan ve beklenen atlanır, EPDK'den en çok 40. */
+function grupla(items: DIst[]) {
+  const simdi = Date.now()
+  const gruplar = new Map<string, DIst[]>()
   let epdk = 0
   for (const s of items) {
-    const c = LD.get(s.id)
-    if ((c && simdi - c.t < LD_SN * 1000) || BEK.has(s.id)) continue
-    const ag = durumAg(s)
-    if (!ag || (ag === "epdk" && ++epdk > 40)) continue
-    ;(gruplar[ag] ||= []).push(s)
+    const ag = taze(s.id, simdi) || BEK.has(s.id) ? null : durumAg(s)
+    if (!ag || (ag === "epdk" && ++epdk > EPDK_TOPLU)) continue
+    const l = gruplar.get(ag)
+    if (l) l.push(s)
+    else gruplar.set(ag, [s])
   }
-  for (const [ag, ss] of Object.entries(gruplar)) {
-    ss.forEach(s => BEK.add(s.id))
-    const a = DURUM_AG[ag],
-      bitir = (f: ((s: DIst) => DurumDeger) | null) =>
-        ss.forEach(s => {
-          BEK.delete(s.id)
-          yaz(s.id, f ? f(s) : null)
-        })
-    if (a.yol === "tarayici") {
-      ocpiHarita(a.slug!, AbortSignal.timeout(6000))
-        .then(h => bitir(s => durumOzet((s.cih || []).flatMap(id => h.get(String(id)) || []))))
-        .catch(() => bitir(null))
-    } else if (ag === "epdk") {
-      // Önce toplu uç (40 istasyona kadar tek istek); olmazsa istasyon başına, listenin ilk 6'sı, dakikada en çok 12 istek
-      jsonAl(`/api/durum/epdkt?c=` + ss.map(s => encodeURIComponent(s.eid!)).join(","))
-        .then(j => {
-          if (!j || !j.ok) throw 0
-          bitir(s => durumOzet([j.cihazlar[s.eid!]].filter(Boolean)))
-        })
-        .catch(() => {
-          ss.forEach(s => BEK.delete(s.id))
-          const t = Date.now()
-          while (EPDK_T.length && t - EPDK_T[0] > 60000) EPDK_T.shift()
-          for (const s of ss.slice(0, LD_EPDK)) {
-            if (EPDK_T.length >= 12) break
-            EPDK_T.push(t)
-            BEK.add(s.id)
-            jsonAl(`/api/durum/epdk?c=${encodeURIComponent(s.eid!)}`)
-              .then(j => {
-                BEK.delete(s.id)
-                yaz(s.id, j && j.ok ? durumOzet(Object.values(j.cihazlar || {})) : null)
-              })
-              .catch(() => {
-                BEK.delete(s.id)
-                yaz(s.id, null)
-              })
-          }
-        })
-    } else {
-      const ids = [...new Set(ss.flatMap(s => s.cih || []))].slice(0, a.enCok || 20)
-      jsonAl(`/api/durum/${ag}?c=` + ids.map(x => encodeURIComponent(String(x))).join(","))
-        .then(j => bitir(j && j.ok ? s => durumOzet((s.cih || []).map(id => j.cihazlar[id]).filter(Boolean)) : null))
-        .catch(() => bitir(null))
-    }
+  return gruplar
+}
+
+/** Listedeki istasyonların anlık durumunu ister; gelince dinleyenlere haber verilir. */
+export function durumIste(items: DIst[]) {
+  for (const [ag, ss] of grupla(items)) {
+    for (const s of ss) BEK.add(s.id)
+    const a = DURUM_AG[ag]
+    if (a.yol === "tarayici") tarayicidan(a.slug, ss)
+    else if (ag === "epdk") epdkden(ss)
+    else sunucudan(ag, a.enCok || 20, ss)
   }
 }
 
@@ -207,39 +248,33 @@ export const DURUM_YAZI: Record<string, string> = {
   bos: "Şu an müsait soket var",
 }
 
-/* İstasyon detayı: BİR istek (yoklama yok). Sonuç {cihazlar} ya da null (alınamadı); listedeki durum da güncellenir.
-   Tarayıcı yolunda 6 sn zaman aşımı; iptal edilirse (detay kapandı) null. */
 export type Detay = { cihazlar: Record<string, Ham> } | null
+
+/** Tarayıcıdan: 6 sn zaman aşımı ve iptal tek denetleyicide (AbortSignal.any eski Safari'de yok). */
+async function tarayiciDetay(s: DIst, slug: string, signal: AbortSignal): Promise<Detay> {
+  const ac = new AbortController()
+  const t = setTimeout(() => ac.abort(), 6000)
+  signal.addEventListener("abort", () => ac.abort(), { once: true })
+  const h = await ocpiHarita(slug, ac.signal).finally(() => clearTimeout(t))
+  const l = cihazlari(s).flatMap(id => h.get(String(id)) || [])
+  return { cihazlar: Object.fromEntries(l.map((v, i) => [String(i), v])) }
+}
+
+async function sunucuDetay(s: DIst, ag: string, signal: AbortSignal): Promise<Detay> {
+  const ids = ag === "epdk" ? [s.eid ?? ""] : cihazlari(s)
+  const r = await fetch(`/api/durum/${ag}?c=` + kodla(ids.slice(0, DURUM_AG[ag].enCok || 20)), { signal })
+  const j = (r.ok ? await r.json() : null) as Yanit
+  return j?.ok && j.cihazlar ? { cihazlar: j.cihazlar } : null
+}
+
+/** İstasyon detayı için tek istek (yoklama yok): {cihazlar} ya da null; listedeki durum da güncellenir. İptalde null. */
 export async function durumDetay(s: DIst, signal: AbortSignal): Promise<Detay> {
   const ag = durumAg(s)
   if (!ag) return null
   const a = DURUM_AG[ag]
-  let d: Detay = null
-  try {
-    if (a.yol === "tarayici") {
-      // AbortSignal.any eski Safari'de yok: zaman aşımı ve iptal tek denetleyicide
-      const ac = new AbortController(),
-        t = setTimeout(() => ac.abort(), 6000)
-      signal.addEventListener("abort", () => ac.abort(), { once: true })
-      const h = await ocpiHarita(a.slug!, ac.signal).finally(() => clearTimeout(t)),
-        l: Ham[] = []
-      for (const id of s.cih || []) for (const v of h.get(String(id)) || []) l.push(v)
-      d = { cihazlar: Object.fromEntries(l.map((v, i) => [String(i), v])) }
-    } else {
-      const r = await fetch(
-        `/api/durum/${ag}?c=` +
-          (ag === "epdk" ? [s.eid!] : (s.cih || []).map(String))
-            .slice(0, a.enCok || 20)
-            .map(encodeURIComponent)
-            .join(","),
-        { signal },
-      )
-      const j = r.ok ? await r.json() : null
-      d = j && j.ok && j.cihazlar ? { cihazlar: j.cihazlar } : null
-    }
-  } catch {
-    d = null
-  }
+  const d = await (a.yol === "tarayici" ? tarayiciDetay(s, a.slug, signal) : sunucuDetay(s, ag, signal)).catch(
+    () => null,
+  )
   if (d && !signal.aborted) yaz(s.id, durumOzet(Object.values(d.cihazlar)))
   return d
 }

@@ -233,12 +233,14 @@ test.describe("Plan sayfası", () => {
     test.skip(!mobil(page), "masaüstünde panel solda sabit")
     await profilliAc(page)
     await planla(page)
-    const p = plan(page),
-      h0 = (await p.boundingBox())!.height
+    // Panel transform ile kayar: görünen yükseklik, ekranın altından panelin üst kenarına kadardır
+    const p = plan(page)
+    const gorunen = async () => page.viewportSize()!.height - (await p.boundingBox())!.y
+    const h0 = await gorunen()
     await p.getByRole("button", { name: "Paneli büyüt" }).click()
-    await expect.poll(async () => (await p.boundingBox())!.height).toBeGreaterThan(h0 + 50)
+    await expect.poll(gorunen).toBeGreaterThan(h0 + 50)
     await page.getByRole("button", { name: "Paneli küçült" }).first().click()
-    await expect.poll(async () => (await p.boundingBox())!.height).toBeLessThan(h0 + 50)
+    await expect.poll(gorunen).toBeLessThan(h0 + 50)
   })
 })
 

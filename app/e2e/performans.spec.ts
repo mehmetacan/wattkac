@@ -1,6 +1,7 @@
-// Alt pencere performansı: orta seviye bir telefonu taklit etmek için işlemci 4 kat yavaşlatılır,
+// Alt pencere performansı (harita ve rota planı): orta seviye bir telefonu taklit etmek için işlemci 4 kat yavaşlatılır,
 // alt pencere tutamaktan defalarca sürüklenir ve uzun animasyon kareleri (Long Animation Frames) ölçülür.
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
+import { plan, planla, profilliAc } from "./yardimci"
 
 /** İşlemci yavaşlatma katı (Chrome DevTools'taki "4x slowdown"). */
 const YAVASLATMA = 4
@@ -12,8 +13,10 @@ const EN_COK_UZUN_KARE = 6
 test.skip(({ browserName }) => browserName !== "chromium", "işlemci yavaşlatma ve LoAF yalnızca Chromium'da")
 test.skip(({ isMobile }) => !isMobile, "alt pencere sürüklemesi telefonda")
 
+const karoYok = (page: Page) => page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+
 async function haritaAc(page: Page) {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await karoYok(page)
   await page.addInitScript(() => {
     try {
       localStorage.setItem("wk.kurulum", "1")
@@ -39,8 +42,8 @@ const olcumBaslat = (page: Page) =>
 const kareler = (page: Page) => page.evaluate(() => (window as unknown as { __kareler: number[] }).__kareler)
 
 /** Tutamağı tutup verilen yüksekliğe sürükler (adım adım, parmak hareketi gibi). */
-async function surukle(page: Page, hedefY: number) {
-  const b = await page.locator("#handle").boundingBox()
+async function surukle(page: Page, hedefY: number, tutamak: Locator = page.locator("#handle")) {
+  const b = await tutamak.boundingBox()
   if (!b) throw new Error("tutamak yok")
   await page.mouse.move(b.x + b.width / 2, b.y + 12)
   await page.mouse.down()
@@ -49,11 +52,22 @@ async function surukle(page: Page, hedefY: number) {
   await page.waitForTimeout(300)
 }
 
-test("alt pencere yavaş telefonda takılmadan sürüklenir", async ({ page }) => {
-  await haritaAc(page)
+async function yavaslat(page: Page) {
   const cdp = await page.context().newCDPSession(page)
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: YAVASLATMA })
   await olcumBaslat(page)
+}
+
+async function karelerUygun(page: Page) {
+  const l = await kareler(page)
+  console.log(`uzun kareler (ms): ${l.map(Math.round).join(", ") || "yok"}`)
+  expect(Math.max(0, ...l)).toBeLessThan(EN_UZUN_KARE_MS)
+  expect(l.length).toBeLessThanOrEqual(EN_COK_UZUN_KARE)
+}
+
+test("alt pencere yavaş telefonda takılmadan sürüklenir", async ({ page }) => {
+  await haritaAc(page)
+  await yavaslat(page)
   const v = await page.locator("#v-harita").boundingBox()
   if (!v) throw new Error("harita yok")
   for (let i = 0; i < 3; i++) {
@@ -64,8 +78,28 @@ test("alt pencere yavaş telefonda takılmadan sürüklenir", async ({ page }) =
     await surukle(page, v.y + v.height - 20)
     await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
   }
-  const l = await kareler(page)
-  console.log(`uzun kareler (ms): ${l.map(Math.round).join(", ") || "yok"}`)
-  expect(Math.max(0, ...l)).toBeLessThan(EN_UZUN_KARE_MS)
-  expect(l.length).toBeLessThanOrEqual(EN_COK_UZUN_KARE)
+  await karelerUygun(page)
+})
+
+test("rota planı alt penceresi yavaş telefonda takılmadan sürüklenir", async ({ page }) => {
+  await karoYok(page)
+  await profilliAc(page)
+  await planla(page)
+  await page.waitForTimeout(1500)
+  await yavaslat(page)
+  const p = plan(page)
+  const tutamak = p.getByRole("button", { name: /^Paneli (büyüt|küçült)$/ })
+  const H = page.viewportSize()?.height ?? 0
+  /** Panelin ekranda görünen yüksekliğinin ekrana oranı. */
+  const oran = async () => (H - ((await p.boundingBox())?.y ?? H)) / H
+  for (let i = 0; i < 3; i++) {
+    await surukle(page, H * 0.1, tutamak)
+    await expect.poll(oran).toBeGreaterThan(0.8)
+    await surukle(page, H * 0.5, tutamak)
+    await expect.poll(oran).toBeLessThan(0.6)
+    await expect.poll(oran).toBeGreaterThan(0.35)
+    await surukle(page, H - 20, tutamak)
+    await expect.poll(oran).toBeLessThan(0.3)
+  }
+  await karelerUygun(page)
 })

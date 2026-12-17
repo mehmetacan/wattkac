@@ -1,5 +1,5 @@
 // Rota planlama motoru: yol, yükseklik profili, enerji, aday istasyonlar ve durak seçimi.
-export type { Aday, Alt, Ayar, Durum, Enerji, Plan, SapC, Tur, Yol } from "./tipler"
+export type { Aday, Alt, Ayar, Durak, Durum, Enerji, Plan, SapC, Tur, Yol } from "./tipler"
 export { ilerle, yolAl } from "./yol"
 export { profil } from "./profil"
 export { at, enerji, net } from "./enerji"

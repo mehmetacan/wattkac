@@ -657,3 +657,20 @@ dialog.wk-arama [cmdk-item] {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
+
+/* Rota planı alt penceresi: yüksekliği hep ekranın tamamı, görünen kısmı (--h) transform ile; konum değişince yalnızca
+   transform canlanır, yerleşim yeniden hesaplanmaz. Sürüklerken (.surukle) geçiş kapalı. */
+.wk-plan-sheet {
+  height: 100%;
+  transform: translate3d(0, calc(100% - var(--h)), 0);
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+.wk-plan-sheet.surukle {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-plan-sheet {
+    transition: none;
+  }
+}

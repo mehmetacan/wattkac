@@ -107,11 +107,17 @@ async function grupSapmasi(y: Yol, g: Istasyon[], sinyal: AbortSignal) {
   return j?.ok && Array.isArray(j.l) ? j.l : null
 }
 
-type SapmaIstegi = { ay: Ayar; sapC: SapC; haber: (kalan: number) => void; sinyal: AbortSignal }
+type SapmaIstegi = {
+  /** Yoldan en fazla sapma, km. */
+  sap: number
+  sapC: SapC
+  haber: (kalan: number) => void
+  sinyal: AbortSignal
+}
 
 /** Adayların gerçek sapması (40'lık gruplar, aynı anda 3 istek); her grup bitince kalan grup sayısı bildirilir. */
 export async function sapmaAl(y: Yol, st: Istasyon[], o: SapmaIstegi) {
-  const sapM = o.ay.sap * 1000
+  const sapM = o.sap * 1000
   const iste = st.filter(s => ilkSuz(y, s, sapM) && !o.sapC.has(s.id))
   if (!iste.length) return
   const gr: Istasyon[][] = []

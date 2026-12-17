@@ -1,0 +1,73 @@
+// Rota sayfasının kayıtlı tercihleri ve aracı.
+import { jsonOku, jsonYaz } from "@/lib/depo"
+import type { Ayar } from "@/motor/plan"
+import type { Arac, Veri } from "@/motor/veri"
+
+const AYAR = "wk.rota.ayar"
+const ESKI_AYAR = "wk.rota"
+const ARAC = "wk.rota.arac"
+
+export const VARSAYILAN: Ayar = {
+  s0: 80,
+  sv: 15,
+  si: 15,
+  sx: 30,
+  sa: 65,
+  sm: 85,
+  es: true,
+  guc: 100,
+  sap: 1,
+  hz: 130,
+  tk: null,
+  t0: 0,
+  ag: false,
+}
+
+const SAYILAR = ["s0", "sv", "si", "sx", "sa", "sm", "guc", "sap", "hz"] as const
+const SECIMLER = ["es", "ag"] as const
+
+/** Ana sitedeki eski rota planlamanın kaydı ("wk.rota", sürüm 2): bilinen alanlar türü tutuyorsa alınır. */
+function eskiAyar(e: Record<string, unknown>): Partial<Ayar> {
+  const o: Partial<Ayar> = {}
+  for (const k of SAYILAR) if (typeof e[k] === "number") o[k] = e[k]
+  for (const k of SECIMLER) if (typeof e[k] === "boolean") o[k] = e[k]
+  return o
+}
+
+const nesneMi = (x: unknown): x is Record<string, unknown> => !!x && typeof x === "object"
+
+function kayitliAyar(): Partial<Ayar> {
+  const y = jsonOku(AYAR)
+  if (nesneMi(y)) return y as Partial<Ayar>
+  const e = jsonOku(ESKI_AYAR)
+  return nesneMi(e) && e.v === 2 ? eskiAyar(e) : {}
+}
+
+/** Kayıtlı tercihler (çıkış zamanı kaydedilmez, her açılışta şimdi olur). */
+export const ayarOku = (): Ayar => ({ ...VARSAYILAN, ...kayitliAyar(), t0: Date.now() })
+
+export function ayarYaz(a: Ayar) {
+  const { t0: _, ...kayit } = a
+  jsonYaz(AYAR, kayit)
+}
+
+/** Profildeki araç: araclar.json'daki güncel kaydı, yoksa profildeki kopyası; takma ad korunur. */
+export function aracBul(v: Veri, id: string): Arac | null {
+  const p = v.motor.profil.araclar.find(x => x.id === id)
+  const x = v.araclar.find(r => r.id === id)
+  if (x) return p?.ad ? { ...x, ad: p.ad } : x
+  return p?.wh ? { ...p, wh: p.wh } : null
+}
+
+/** Son seçilen araç, yoksa profildeki ilk araç. */
+export function kayitliArac(v: Veri) {
+  const id = jsonOku(ARAC)
+  const sec = typeof id === "string" ? id : v.motor.profil.araclar[0]?.id
+  return sec ? aracBul(v, sec) : null
+}
+
+export const aracYaz = (a: Arac) => jsonYaz(ARAC, a.id)
+
+/** datetime-local alanının yerel saatli değeri. */
+export const yerelZaman = (ms: number) =>
+  new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16)

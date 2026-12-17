@@ -1,8 +1,9 @@
 // Alt pencere (masaüstünde soldaki liste): tutamak ve başlık, yol üstü menzil çubuğu, liste ya da istasyon detayı.
-import { useRef, useSyncExternalStore, type RefObject } from "react"
+import { useRef, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { adet } from "@/lib/bicim"
+import { useMedya } from "@/lib/medya"
 import { E, M, YMZ, degisti, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
@@ -14,13 +15,8 @@ import { DetayBaslik } from "./DetayBaslik"
 import { Liste } from "./Liste"
 import { surukleme, useSurukle } from "./surukle"
 
-const DAR = matchMedia("(max-width: 899px)")
-const darAbone = (f: () => void) => {
-  DAR.addEventListener("change", f)
-  return () => DAR.removeEventListener("change", f)
-}
 /** Dar ekran mı (alt pencere yerleşimi). */
-const useDar = () => useSyncExternalStore(darAbone, () => DAR.matches)
+const useDar = () => useMedya("(max-width: 899px)")
 
 const Ok = ({ acik }: { acik: boolean }) =>
   acik ? null : (

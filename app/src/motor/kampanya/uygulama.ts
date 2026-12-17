@@ -46,14 +46,19 @@ export function uygulamalarOf(b: VeriBaglami, s: KIst): IstasyonUygulamasi[] {
   }
   const out: IstasyonUygulamasi[] = [{ app: own || ortuk, tip: "kendi", akim: null, ok: true }]
   for (const a of b.uygulamalar) {
-    if (a === own) continue
-    const m = a.aglar?.find(x => agEsit(b, x.ag, s.brand) && desenOk(x.ad_desen, s))
-    if (!m) continue
-    const akim = akimAl(m.akim)
-    const ok = !akim || (akim === "dc" ? !!s.hasDc : !!s.hasAc)
-    out.push({ app: a, tip: a.tur === "coklu" ? "coklu" : "ortak", akim, ok })
+    const u = a === own ? null : ortakUygulama(b, a, s)
+    if (u) out.push(u)
   }
   return out
+}
+
+/** Başka bir uygulama bu istasyonun ağında geçerliyse kaydı; akım türüyle sınırlıysa istasyonda o akım olmalı. */
+function ortakUygulama(b: VeriBaglami, a: Uygulama, s: KIst): IstasyonUygulamasi | null {
+  const m = a.aglar?.find(x => agEsit(b, x.ag, s.brand) && desenOk(x.ad_desen, s))
+  if (!m) return null
+  const akim = akimAl(m.akim)
+  const ok = !akim || (akim === "dc" ? !!s.hasDc : !!s.hasAc)
+  return { app: a, tip: a.tur === "coklu" ? "coklu" : "ortak", akim, ok }
 }
 
 const UYGULAMA_IDLERI = new WeakMap<VeriBaglami, WeakMap<KIst, Set<string>>>()
