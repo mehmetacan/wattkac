@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-17T00:57:49+00:00",
+ "zaman": "2026-12-17T22:53:00+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -14,27 +14,27 @@
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 232,
-  "views": 1157,
-  "profile_views": 23,
+  "reach": 230,
+  "views": 995,
+  "profile_views": 21,
   "accounts_engaged": 7,
-  "total_interactions": 35
+  "total_interactions": 31
  },
  "medya": [
   {
    "tur": "FEED",
    "tip": "IMAGE",
    "zaman": "2026-12-15T19:20:15+0000",
-   "begeni": 3,
+   "begeni": 4,
    "yorum": 0,
    "link": "https://www.instagram.com/p/Dg-w99TD9wE/",
    "baslik": "⚡ Varr'da yeni uygulamaya özel yıl sonu indirimi!  16–21 Aralık arasın",
    "istatistik": {
-    "reach": 23,
-    "views": 46,
+    "reach": 26,
+    "views": 53,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 3,
+    "total_interactions": 5,
     "profile_visits": 0,
     "follows": 0
    },
@@ -49,8 +49,8 @@
    "link": "https://www.instagram.com/p/Dg9cSEKoPUG/",
    "baslik": "⚡ AOS Technology'de yıl sonu şarj kampanyası başladı!  15–31 Aralık ar",
    "istatistik": {
-    "reach": 31,
-    "views": 54,
+    "reach": 33,
+    "views": 63,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -68,13 +68,13 @@
    "link": "https://www.instagram.com/reel/Dg9OeyqxwVA/",
    "baslik": "Uzun yola mı çıkıyorsun? 🚗⚡ WattKaç'ın rota planlamasıyla aracına göre",
    "istatistik": {
-    "reach": 132,
-    "views": 153,
+    "reach": 135,
+    "views": 159,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 6717,
-    "ig_reels_video_view_total_time": 947234
+    "ig_reels_avg_watch_time": 7016,
+    "ig_reels_video_view_total_time": 1017371
    },
    "olmayan": [
     "follows",
@@ -90,8 +90,8 @@
    "link": "https://www.instagram.com/p/Dg8DDkzjmox/",
    "baslik": "🌙 Shell Recharge'da gece şarjı %20'ye varan indirimli!  Aralık boyunca",
    "istatistik": {
-    "reach": 34,
-    "views": 87,
+    "reach": 35,
+    "views": 97,
     "saved": 0,
     "shares": 0,
     "total_interactions": 7,
@@ -109,8 +109,8 @@
    "link": "https://www.instagram.com/p/Dg7_7PBDmjo/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 26,
-    "views": 72,
+    "reach": 27,
+    "views": 76,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -128,8 +128,8 @@
    "link": "https://www.instagram.com/p/Dg0pQ5wjHwv/",
    "baslik": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!  Sadece 12 Aralık'ta tüm Ovol",
    "istatistik": {
-    "reach": 31,
-    "views": 106,
+    "reach": 32,
+    "views": 108,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -185,8 +185,8 @@
    "link": "https://www.instagram.com/p/DgnLfdxj5qb/",
    "baslik": "⚡ Aralık'ın tüm şarj kampanyaları tek sayfada!  💳 Banka kartları • Gar",
    "istatistik": {
-    "reach": 61,
-    "views": 100,
+    "reach": 63,
+    "views": 101,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -375,8 +375,8 @@
    "link": "https://www.instagram.com/p/DgauaYKksAU/",
    "baslik": "🏆 Kasım'ın şarj ağı kampanya şampiyonu: @astorsarj!  Kasım'da en çok b",
    "istatistik": {
-    "reach": 54,
-    "views": 119,
+    "reach": 55,
+    "views": 120,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
@@ -575,12 +575,12 @@
    "baslik": "📲 WattKaç artık telefonunda bir uygulama gibi! (Android)  Play Store'a",
    "istatistik": {
     "reach": 67,
-    "views": 110,
+    "views": 111,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 7264,
-    "ig_reels_video_view_total_time": 653792
+    "ig_reels_avg_watch_time": 7195,
+    "ig_reels_video_view_total_time": 654746
    },
    "olmayan": [
     "follows",
@@ -741,7 +741,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 158,
+    "reach": 161,
     "views": 180,
     "saved": 1,
     "shares": 0,
@@ -927,8 +927,8 @@
    "link": "https://www.instagram.com/p/Dfyt1QuEcIK/",
    "baslik": "⚡ Her salı Rotawatt uygulamasıyla şarjda %20 indirim!  🔋 Salı günü en ",
    "istatistik": {
-    "reach": 44,
-    "views": 98,
+    "reach": 46,
+    "views": 105,
     "saved": 0,
     "shares": 0,
     "total_interactions": 8,
