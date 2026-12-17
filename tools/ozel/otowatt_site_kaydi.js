@@ -149,14 +149,14 @@ const ACIK_AD = "Başkent Üniversitesi Hastanesi Seyhan"
   )
   await bekle(250)
   await p.evaluate(
-    ([a, b, z, ms]) =>
+    ([bas, bit, z, ms]) =>
       new Promise(r => {
         const t0 = performance.now()
         let son = 0
         ;(function adim(t) {
           const u = Math.min(1, (t - t0) / ms),
             e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2
-          M.map.setView([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], z, { animate: false })
+          M.map.setView([bas[0] + (bit[0] - bas[0]) * e, bas[1] + (bit[1] - bas[1]) * e], z, { animate: false })
           // kayarken yeni giren noktalar çizilsin
           if (t - son > 120) {
             son = t
@@ -176,14 +176,14 @@ const ACIK_AD = "Başkent Üniversitesi Hastanesi Seyhan"
     168,
   )
   const id = await p.evaluate(ad => (M.filtered.find(s => s.name.includes(ad)) || M.filtered[0]).id, ACIK_AD)
-  await p.evaluate(id => {
-    const s = M.byId.get(id)
+  await p.evaluate(kimlik => {
+    const s = M.byId.get(kimlik)
     return new Promise(r => {
       M.map.once("moveend", () => setTimeout(r, 200))
       M.map.flyTo([s.lat, s.lon], 15, { duration: 0.9 })
     })
   }, id)
-  await p.evaluate(id => selectStation(id), id)
+  await p.evaluate(kimlik => selectStation(kimlik), id)
   await bekle(2300)
   await cdp.send("Page.stopScreencast")
   await bekle(300)

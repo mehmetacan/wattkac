@@ -71,21 +71,23 @@ h1,h2{font-weight:800;letter-spacing:-2px;line-height:1.05;position:relative}h1 
 .dev{font-weight:800;letter-spacing:-4px;line-height:.95}`
 const wk = `<div class="wk"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`
 
+/** Fiyat satırı: [soket türü, eski fiyat, yeni fiyat] */
+const fiyatSatiri = ([t, e, y]) => `<div class="tr" style="grid-template-columns:1.5fr 1fr 1.2fr;padding:26px 40px">
+  <div class="tip" style="font-size:30px">${t}</div><div class="eski" style="font-size:30px"><s>${e}</s></div>
+  <div class="yeni" style="font-size:58px;color:${MAVI}">${y}<small>TL/kWh</small></div></div>`
+
 function sayfa1() {
-  const satir = ([t, e, y]) => `<div class="tr" style="grid-template-columns:1.5fr 1fr 1.2fr;padding:26px 40px">
-    <div class="tip" style="font-size:30px">${t}</div><div class="eski" style="font-size:30px"><s>${e}</s></div>
-    <div class="yeni" style="font-size:58px;color:${MAVI}">${y}<small>TL/kWh</small></div></div>`
   return `<div class="s" style="width:1080px;height:1350px;padding:110px 64px 0">${wk}
     <div class="logo" style="width:400px;position:relative"><img src="${L("ovolt.svg")}"></div>
     <div class="rozet" style="font-size:22px;padding:10px 26px;margin-top:36px">BUGÜN · 12 ARALIK CUMARTESİ</div>
     <h1 style="font-size:92px;margin-top:22px">Ovolt'ta Şarj Günü:<br><span>%12 indirim!</span></h1>
     <div class="alt1" style="font-size:26px;margin:22px 0 34px">Tüm Ovolt istasyonlarında, sadece 12 Aralık'a özel</div>
-    <div class="tb"><div class="tr th" style="grid-template-columns:1.5fr 1fr 1.2fr;padding:18px 40px;font-size:22px"><div style="text-align:left">SOKET</div><div>TARİFE</div><div>12 ARALIK</div></div>${TARIFE.map(satir).join("")}</div>
+    <div class="tb"><div class="tr th" style="grid-template-columns:1.5fr 1fr 1.2fr;padding:18px 40px;font-size:22px"><div style="text-align:left">SOKET</div><div>TARİFE</div><div>12 ARALIK</div></div>${TARIFE.map(fiyatSatiri).join("")}</div>
     <div class="not" style="font-size:20px;margin-top:30px">Banka kartıyla daha da ucuz: kart kart net fiyat 2. sayfada 👉<br>Kaynak: Ovolt resmi duyurusu · Seçili istasyon listesi Ovolt sitesinde · Reklam veya iş birliği değildir</div></div>`
 }
 
 function sayfa2() {
-  const satir =
+  const bankaSatiri =
     b => `<div class="tr${b.en ? " en" : ""}" style="grid-template-columns:2.3fr 1fr 1fr 1fr;padding:22px 30px">
     <div class="bk"><img src="${L(b.logo)}" style="width:92px;height:52px"><div><b style="font-size:25px">${b.ad}</b><span style="font-size:19px">${b.kos}</span></div></div>
     <div class="fy" style="font-size:34px">${b.ac}</div><div class="fy" style="font-size:34px;color:${b.en ? "#C2410C" : "#0F1B3D"}">${b.dc}</div><div class="fy" style="font-size:34px">${b.sdc}</div></div>`
@@ -95,7 +97,7 @@ function sayfa2() {
     <div class="alt1" style="font-size:24px;margin:20px 0 30px">12 Aralık indirimli tarifeye kart puanı/iadesi eklenince (TL/kWh)</div>
     <div class="tb"><div class="tr th" style="grid-template-columns:2.3fr 1fr 1fr 1fr;padding:18px 30px;font-size:21px"><div style="text-align:left">KART · KOŞUL</div><div>AC</div><div>DC</div><div>SEÇİLİ DC</div></div>
       <div class="tr" style="grid-template-columns:2.3fr 1fr 1fr 1fr;padding:18px 30px;background:#F7F9FC"><div class="bk"><div><b style="font-size:24px">Kartsız · %12 indirimle</b></div></div><div class="fy" style="font-size:30px;color:#5B6680">8,79</div><div class="fy" style="font-size:30px;color:#5B6680">10,55</div><div class="fy" style="font-size:30px;color:#5B6680">12,75</div></div>
-      ${BANKA.map(satir).join("")}</div>
+      ${BANKA.map(bankaSatiri).join("")}</div>
     <div class="not" style="font-size:18px;margin-top:26px;max-width:960px">Net fiyat = %12 indirimli tarife − kartın puan/bonus/iadesi. Sabit tutarlı kampanyalarda alt sınır kadar (350 / 750 TL) şarj varsayıldı; daha büyük şarjda net fiyat yükselir. Garanti günde 1 kez; kampanyalar 1–31 Aralık, katılım koşulları bankada. İş Bankası (başka şarj kampanyasıyla birleşmez), VakıfBank Recycle ve Paraf Doğal hesaba katılmadı. Reklam veya iş birliği değildir · wattkac.com</div></div>`
 }
 

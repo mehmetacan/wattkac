@@ -1,10 +1,11 @@
 // "Yarın salı, alarmını kur" — Rotawatt %20 + WAT %10 salı indirimleri (2 sayfa post + ağ başına hikâye)
-// Kullanım: node tools/ozel/aralik_2026_12_sali.mjs <çıktı-klasörü>
+// Kullanım: node tools/ozel/aralik_2026_12_sali.mjs <çıktı-klasörü> <salının ayın kaçı olduğu, ör. 15>
 import { createRequire } from "node:module"
 import fs from "node:fs"
 import path from "node:path"
 const { chromium } = createRequire(import.meta.url)("playwright")
-const cikti = process.argv[2]
+const [cikti, gun] = process.argv.slice(2)
+const ROZET = `YARIN · SALI ${gun} ARALIK`
 const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..")
 const MIME = { svg: "image/svg+xml", png: "image/png", webp: "image/webp" }
 const L = f =>
@@ -38,8 +39,7 @@ const KART = [
 
 const AGLAR = JSON.parse(fs.readFileSync(path.join(KOK, "data/kampanyalar.json"), "utf8"))
   .uygulamalar.find(u => u.id === "rotawatt")
-  .offers[0].st.slice()
-  .sort((a, b) => a.localeCompare(b, "tr"))
+  .offers[0].st.toSorted((a, b) => a.localeCompare(b, "tr"))
 
 // Zil sesi çizgileriyle çalar saat
 const saat = s => `<svg viewBox="0 0 260 250" width="${s}" height="${(s * 250) / 260}">
@@ -83,7 +83,7 @@ function sayfa(H, o) {
   return `<div class="s" style="width:1080px;height:${H}px;padding:${o.ust}px 56px 0">
     <div class="wk"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>
     ${saat(o.saat)}
-    <div class="rozet" style="font-size:${o.rz}px;padding:10px 26px;margin-top:${o.rzm}px">YARIN · SALI 8 ARALIK</div>
+    <div class="rozet" style="font-size:${o.rz}px;padding:10px 26px;margin-top:${o.rzm}px">${ROZET}</div>
     <h1 style="font-size:${o.h1}px;margin-top:${o.h1m}px">Alarmını kur,<br><span>salı şarj et!</span></h1>
     <div class="alt1" style="font-size:${o.a1}px;margin:${o.a1m}px 0 ${o.km}px">Salı günleri iki indirim birden seni bekliyor</div>
     <div style="display:flex;gap:${o.g}px;width:100%">${KART.map(kart).join("")}</div>
@@ -103,19 +103,29 @@ function sayfa2() {
     <div class="not" style="font-size:18px;margin-top:30px">İndirim ödeme adımında otomatik düşer · 31 Aralık'a kadar her salı<br>Rotawatt'ın kampanya sayfasındaki liste · Reklam veya iş birliği değildir · wattkac.com</div></div>`
 }
 
+/** Hikâye ölçüleri: Rotawatt hikâyesine anlaşmalı ağların ızgarası da sığsın diye öğeleri küçüktür. */
+const HIKAYE = [
+  { ust: 140, saat: 190, h1: 84, km: 36, kp: 36, lw: 380, lh: 100, yz: 170, tb: 30, ts: 25, ntm: 28 },
+  { ust: 260, saat: 260, h1: 100, km: 60, kp: 56, lw: 300, lh: 130, yz: 220, tb: 36, ts: 28, ntm: 50 },
+]
+const HIKAYE_NOT = [
+  "31 Aralık'a kadar her salı",
+  "29 Aralık'a kadar her salı · roaming, kurumsal ve filo hariç · başka indirimle birleşmez",
+]
+
 function hikaye(i) {
   const k = KART[i],
-    rota = i === 0
-  return `<div class="s" style="width:1080px;height:1920px;padding:${rota ? 140 : 260}px 64px 0">${ust}
-    ${saat(rota ? 190 : 260)}
-    <div class="rozet" style="font-size:26px;padding:10px 28px;margin-top:20px">YARIN · SALI 8 ARALIK</div>
-    <h1 style="font-size:${rota ? 84 : 100}px;margin-top:22px">Alarmını kur,<br><span>salı şarj et!</span></h1>
-    <div class="k" style="flex:none;width:100%;margin-top:${rota ? 36 : 60}px;padding:${rota ? 36 : 56}px 40px;gap:14px;border-top:12px solid ${k.renk}">
-      <div class="lg" style="width:${rota ? 380 : 300}px;height:${rota ? 100 : 130}px"><img src="${L(k.logo)}"></div>
-      <div class="yz" style="font-size:${rota ? 170 : 220}px;color:${k.renk}">${k.yuzde}<small>${k.ust}</small></div>
-      <div class="tx"><b style="font-size:${rota ? 30 : 36}px">${k.a}</b><span style="font-size:${rota ? 25 : 28}px">${k.b}</span></div></div>
-    ${rota ? `<div class="ara2">Anlaşmalı ağlar</div>${izgara(21, 50, 10)}` : ""}
-    <div class="not" style="font-size:22px;margin-top:${rota ? 28 : 50}px">${rota ? "31 Aralık'a kadar her salı" : "29 Aralık'a kadar her salı · roaming, kurumsal ve filo hariç · başka indirimle birleşmez"}<br>Reklam veya iş birliği değildir · wattkac.com</div></div>`
+    o = HIKAYE[i]
+  return `<div class="s" style="width:1080px;height:1920px;padding:${o.ust}px 64px 0">${ust}
+    ${saat(o.saat)}
+    <div class="rozet" style="font-size:26px;padding:10px 28px;margin-top:20px">${ROZET}</div>
+    <h1 style="font-size:${o.h1}px;margin-top:22px">Alarmını kur,<br><span>salı şarj et!</span></h1>
+    <div class="k" style="flex:none;width:100%;margin-top:${o.km}px;padding:${o.kp}px 40px;gap:14px;border-top:12px solid ${k.renk}">
+      <div class="lg" style="width:${o.lw}px;height:${o.lh}px"><img src="${L(k.logo)}"></div>
+      <div class="yz" style="font-size:${o.yz}px;color:${k.renk}">${k.yuzde}<small>${k.ust}</small></div>
+      <div class="tx"><b style="font-size:${o.tb}px">${k.a}</b><span style="font-size:${o.ts}px">${k.b}</span></div></div>
+    ${i === 0 ? `<div class="ara2">Anlaşmalı ağlar</div>${izgara(21, 50, 10)}` : ""}
+    <div class="not" style="font-size:22px;margin-top:${o.ntm}px">${HIKAYE_NOT[i]}<br>Reklam veya iş birliği değildir · wattkac.com</div></div>`
 }
 
 const POST = {
@@ -139,28 +149,6 @@ const POST = {
   ts: 21,
   nt: 18,
   ntm: 26,
-}
-const HIK = {
-  ust: 210,
-  saat: 280,
-  rz: 26,
-  rzm: 22,
-  h1: 104,
-  h1m: 24,
-  a1: 32,
-  a1m: 26,
-  km: 48,
-  g: 24,
-  kh: 560,
-  kp: 30,
-  kg: 18,
-  lw: 280,
-  lh: 96,
-  yz: 170,
-  tb: 28,
-  ts: 23,
-  nt: 21,
-  ntm: 44,
 }
 
 const b = await chromium.launch()

@@ -59,9 +59,15 @@ const CSS = `${FONT}
 .t span{display:block;color:#5B6680;font-weight:600;line-height:1.25;margin-top:3px}
 .alt{color:#94A3B8;font-weight:600;line-height:1.4;text-align:center}`
 
+/** Logo yanındaki yazı küçük; logosuz uzun ad biraz küçültülür. */
+function yaziBoyu(ly, logo, yazi) {
+  if (logo) return ly * 0.75
+  return yazi.length > 6 ? ly * 0.68 : ly
+}
+
 function sayfa(H, o) {
   const kart = ([logo, b, s, yazi]) => `<div class="k" style="height:${o.kh}px;padding:0 ${o.pad}px;gap:${o.gap}px">
-    <div class="lg" style="width:${o.lw}px;height:${o.lh}px;gap:6px">${logo ? `<img src="${L(logo)}"${yazi ? ` style="max-width:45%"` : ""}>` : ""}${yazi ? `<i style="font-size:${logo ? o.ly * 0.75 : yazi.length > 6 ? o.ly * 0.68 : o.ly}px;color:${logo ? "#0B7A55" : "#0F1B3D"}">${yazi}</i>` : ""}</div>
+    <div class="lg" style="width:${o.lw}px;height:${o.lh}px;gap:6px">${logo ? `<img src="${L(logo)}"${yazi ? ` style="max-width:45%"` : ""}>` : ""}${yazi ? `<i style="font-size:${yaziBoyu(o.ly, logo, yazi)}px;color:${logo ? "#0B7A55" : "#0F1B3D"}">${yazi}</i>` : ""}</div>
     <div class="t"><b style="font-size:${o.b}px">${b}</b><span style="font-size:${o.sp}px">${s}</span></div></div>`
   return `<div class="s" style="width:1080px;height:${H}px;padding:${o.ust}px 48px 0">
     <div class="bas"><h1 style="font-size:${o.h1}px">Aralık'ın <span>şarj kampanyaları</span></h1>

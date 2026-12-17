@@ -146,6 +146,11 @@ h1 span{background:#FFD400;border-radius:12px;padding:0 12px}
 .alt2 .n{font-size:15px;color:#7A869C;line-height:1.4;max-width:560px;text-align:right}`
 
 const WK = `<div class="wk"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`
+/** Logo kutusunun ek sınıfı: logo yoksa ad yazılır, kare simge logolarda ad altına eklenir. */
+const logoSinifi = (l, id) => {
+  if (!l) return " yazi"
+  return SIMGE.has(id) ? " simge" : ""
+}
 const SIMGE = new Set(["otopriz", "esarj"]) // logosu yalnızca simge olan markalar: altına ad yazılır
 const sayfa = (
   baslik,
@@ -157,7 +162,7 @@ const sayfa = (
   <div class="liste">${liste
     .map(([id, ad, sat]) => {
       const l = logo(id)
-      return `<div class="sat"><div class="lg${l ? (SIMGE.has(id) ? " simge" : "") : " yazi"}">${l ? `<img src="${l}" alt="${ad}">${SIMGE.has(id) ? `<small>${ad}</small>` : ""}` : ad}</div><div class="tk">${sat
+      return `<div class="sat"><div class="lg${logoSinifi(l, id)}">${l ? `<img src="${l}" alt="${ad}">${SIMGE.has(id) ? `<small>${ad}</small>` : ""}` : ad}</div><div class="tk">${sat
         .map(([t, s]) => `<div><span>${t}</span><i class="${/^2[0-6] Kas$/.test(s) ? "yakin" : ""}">${s}</i></div>`)
         .join("")}</div></div>`
     })

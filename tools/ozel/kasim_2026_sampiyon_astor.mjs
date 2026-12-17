@@ -41,7 +41,6 @@ const CSS = `${FONT}
 .sb i{flex:none;width:58px;height:58px;border-radius:18px;background:#E8F7F0;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:30px}
 .sb h3{font-size:33px;font-weight:800;letter-spacing:-.5px}.sb p{font-size:24.5px;color:#475569;line-height:1.4;margin-top:4px}`
 
-const WK = `<div class="wk"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M13.5 2 4 13.5h6.2L9.5 22 20 9.8h-6.4z" fill="#E5A800"/></svg><span>Watt<b>Kaç</b></span></div>`
 const LG = (ik, yz) =>
   `<div class="logo"><img src="${LOGO}" style="height:${ik}px"><span style="font-size:${yz}px">ASTOR ŞARJ</span></div>`
 const FIYAT = top =>
@@ -57,19 +56,6 @@ const kapak = `<div class="s" style="width:1080px;height:1350px;padding:0">
   <div style="position:relative;height:160px">${FIYAT("top:26px")}</div>
   <div style="font-size:28px;font-weight:800;color:#334155;margin-top:12px">Şart yok · kupon yok · seçili istasyon yok</div>
   <div style="font-size:24px;color:#5B6680;font-weight:600;margin-top:8px">31 Aralık'a kadar · güncel Astor uygulamasıyla</div>
-  ${ALT}</div>`
-
-const neden = `<div class="s" style="width:1080px;height:1350px;padding:56px 70px 0">
-  ${LG(88, 62)}
-  <div style="font-size:52px;font-weight:800;letter-spacing:-1.6px;margin-top:22px">Neden <span style="background:#FFD400;border-radius:18px;padding:0 14px 4px">Astor Şarj</span>?</div>
-  <div style="font-size:25px;color:#5B6680;font-weight:600;margin-top:10px">Kasım'da en çok biz de Astor Şarj'ı seçtik</div>
-  <div style="margin-top:22px">
-   <div class="sb"><i>✅</i><div><h3>Şart yok</h3><p>Kod, kupon, banka kartı ya da seçili istasyon şartı yok. Güncel Astor uygulamasıyla şarjı başlatman yeterli.</p></div></div>
-   <div class="sb"><i>💰</i><div><h3>Sabit fiyat: DC 10,90 · AC 8,99</h3><p>Liste fiyatı DC 13,99 / AC 9,89 TL/kWh. Gün, saat ya da istasyon fark etmiyor; 31 Aralık'a kadar her şarjda aynı.</p></div></div>
-   <div class="sb"><i>⚡</i><div><h3>Yeni istasyonlar, tam güç</h3><p>Şarj ettiğimiz Astor istasyonları yeniydi ve beklediğimiz güçte şarj etti.</p></div></div>
-   <div class="sb"><i>📍</i><div><h3>Her zaman ulaşılabilir</h3><p>İndirimi yakalamak için belli bir günü ya da istasyonu beklemene gerek yok.</p></div></div>
-  </div>
-  <div style="margin-top:26px;background:linear-gradient(135deg,#FFF6CC,#FFE98A);border-radius:28px;padding:24px 30px;font-size:29px;font-weight:800">Senin Kasım şampiyonun hangisiydi? Yorumlara yaz 👇</div>
   ${ALT}</div>`
 
 const hikaye = `<div class="s" style="width:1080px;height:1920px;padding:0">

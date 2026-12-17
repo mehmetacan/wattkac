@@ -120,16 +120,16 @@ S.push(`<div class="sc" id="s5">
   <div class="h2 a" data-at="2.4" data-fx="fade" style="margin-top:6px">TL'ye geliyor</div>
   <div class="kart a" data-at="3.6" data-fx="up" style="margin-top:70px;width:900px"><div class="p">Çünkü evin kendi elektriği de<br><b>3,24 → 6,97 TL</b>'ye çıkıyor</div></div>
   <div class="p a" data-at="5.4" data-fx="fade" style="margin-top:40px;font-size:32px;color:#5B6680">(2.788 − 648) ÷ 200 kWh = 10,70 TL</div></div>`)
-const yb = (ad, v, renk, at, vur) =>
+const yb = ([ad, v, renk], at, vur) =>
   `<div class="r a" data-at="${at}" data-fx="fade"><div class="l"><span${vur ? ' style="color:#0F1B3D;font-weight:800"' : ""}>${ad}</span><b style="color:${renk}"><span class="cnt" data-at="${at + 0.1}" data-dur="1" data-from="0" data-to="${v}" data-dec="2" data-suf=" TL">0</span></b></div><div class="t"><div class="f" data-w="${Math.round((v / 15) * 940)}" data-at="${at + 0.1}" data-dur="1" style="background:${renk}"></div></div></div>`
 S.push(`<div class="sc" id="s6">
   <div class="h2 a" data-at="0.1" data-fx="up" style="margin-bottom:56px">1 kWh şarj kaç TL?</div>
   <div class="yb">
-    ${yb("Evde · SKTT'ye geçince", 10.7, "#DC2626", 0.5)}
-    ${yb("Dışarıda AC · kampanyasız", 9.9, "#94A3B8", 2.2)}
-    ${yb("Dışarıda AC · WattKaç kampanyalı", 7.9, "#059669", 3.6, true)}
-    ${yb("Dışarıda DC · WattKaç kampanyalı", 11.0, "#0E7490", 4.8, true)}
-    ${yb("Dışarıda DC · kampanyasız", 15.0, "#94A3B8", 6.0)}</div>
+    ${yb(["Evde · SKTT'ye geçince", 10.7, "#DC2626"], 0.5)}
+    ${yb(["Dışarıda AC · kampanyasız", 9.9, "#94A3B8"], 2.2)}
+    ${yb(["Dışarıda AC · WattKaç kampanyalı", 7.9, "#059669"], 3.6, true)}
+    ${yb(["Dışarıda DC · WattKaç kampanyalı", 11.0, "#0E7490"], 4.8, true)}
+    ${yb(["Dışarıda DC · kampanyasız", 15.0, "#94A3B8"], 6.0)}</div>
   <div class="kart a" data-at="8.0" data-fx="pop" style="margin-top:56px;border-color:#059669"><div class="h2">Kampanyalı AC, evden <span class="yesil">%26 ucuz</span></div></div>
   <div class="kaynak">Dışarıdaki fiyatlar ortalama değerlerdir; istasyona göre değişir</div></div>`)
 S.push(`<div class="sc" id="s7">
@@ -197,7 +197,7 @@ async function sayfa() {
 if (mod === "kare") {
   const p = await sayfa()
   for (const [i, s] of SAHNE.entries()) {
-    await p.evaluate(([i, t]) => setT(i, t), [i, s.d - 0.4])
+    await p.evaluate(([no, t]) => setT(no, t), [i, s.d - 0.4])
     await p.screenshot({ path: path.join(cikti, `kare_${i}_${s.ad}.png`) })
   }
   await b.close()
@@ -239,7 +239,7 @@ async function sahne(i) {
     { stdio: ["pipe", "inherit", "inherit"] },
   )
   for (let f = 0; f < n; f++) {
-    await p.evaluate(([i, t]) => setT(i, t), [i, f / FPS])
+    await p.evaluate(([no, t]) => setT(no, t), [i, f / FPS])
     const buf = await p.screenshot({ type: "jpeg", quality: 92 })
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once("drain", r))
   }

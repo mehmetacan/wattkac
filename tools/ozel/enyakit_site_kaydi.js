@@ -163,10 +163,10 @@ const DURAK = [
   await ders(`<span class="y">Batıdan doğuya 27 istasyon</span>`, 168)
   for (const [la, lo, z] of DURAK) {
     await p.evaluate(
-      ([la, lo, z]) =>
+      ([enlem, boylam, yakinlik]) =>
         new Promise(r => {
           M.map.once("moveend", () => setTimeout(r, 50))
-          M.map.flyTo([la, lo], z, { duration: 1 })
+          M.map.flyTo([enlem, boylam], yakinlik, { duration: 1 })
         }),
       [la, lo, z],
     )
@@ -187,7 +187,7 @@ const DURAK = [
         168,
       )
       const id = await p.evaluate(() => M.filtered.find(s => /Podium/.test(s.name)).id)
-      await p.evaluate(id => selectStation(id), id)
+      await p.evaluate(kimlik => selectStation(kimlik), id)
       await bekle(4200)
       await p.evaluate(() => {
         M.sel = null
