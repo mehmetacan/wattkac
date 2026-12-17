@@ -33,8 +33,16 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "html-validate": "^11.29.0",
+    "jscpd": "^5.4.3",
+    "knip": "^6.56.2",
+    "modern-web-guidance": "^1.0.5",
     "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   }
 }
