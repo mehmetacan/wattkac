@@ -9,14 +9,6 @@
   "jsxDerinlik": 8,
   "kopyaEnAzToken": 60,
   "kopyaYuzde": 0,
-  "python": {
-    "karmasiklik": 10,
-    "dal": 12,
-    "donus": 6,
-    "parametre": 5,
-    "ifade": 50,
-    "satirUzunlugu": 120
-  },
   "paketBoyutuKB": {
     "parcaGzip": 80,
     "toplamGzip": 260

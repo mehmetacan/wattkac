@@ -68,7 +68,7 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Watt<b>Kaç</b> · Panel</h1><span class="sp"></span><button class="btn" id="out" hidden>Çıkış</button></header>
+  <header><h1>Watt<b>Kaç</b> · Panel</h1><span class="sp"></span><button type="button" class="btn" id="out" hidden>Çıkış</button></header>
 
   <form class="card login" id="login" hidden>
     <h2>Operatör girişi</h2>
@@ -80,9 +80,9 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
 
   <main id="app" hidden>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <div class="seg" id="per" role="group" aria-label="Dönem"><button data-g="7">7 gün</button><button data-g="30">30 gün</button><button data-g="90">90 gün</button></div>
+      <div class="seg" id="per" role="group" aria-label="Dönem"><button type="button" data-g="7">7 gün</button><button type="button" data-g="30">30 gün</button><button type="button" data-g="90">90 gün</button></div>
       <span class="sp"></span><span style="color:var(--mut);font-size:12.5px" id="per-t"></span>
-      <button class="btn" id="yenile">Yenile</button>
+      <button type="button" class="btn" id="yenile">Yenile</button>
     </div>
 
     <div class="kpis" id="kpis"></div>
@@ -98,7 +98,7 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
 
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><h2 style="margin:0">Geri bildirimler</h2><span class="sp"></span>
-        <div class="seg" id="fbf"><button data-f="acik" aria-pressed="true">Açık</button><button data-f="tum" aria-pressed="false">Tümü</button></div></div>
+        <div class="seg" id="fbf"><button type="button" data-f="acik" aria-pressed="true">Açık</button><button type="button" data-f="tum" aria-pressed="false">Tümü</button></div></div>
       <ul class="fb" id="fb"></ul>
     </div>
 
@@ -227,8 +227,8 @@ async function loadFb() {
       ${f.istasyon ? istSatiri(f.istasyon) : ""}
       ${f.durum === "cozuldu" && f.yanit ? `<div class="meta">💬 ${esc(f.yanit)}${f.push === "okundu" ? " · bildirim görüldü" : f.push === "gonderildi" ? " · bildirim gönderildi" : ""}</div>` : ""}
       <div class="yanit" hidden><textarea maxlength="300" aria-label="Kişiye gidecek yanıt">${esc(GB_YANIT)}</textarea>
-        <div class="act"><button class="btn" data-y="gonder">Çözüldü olarak işaretle ve gönder</button><button class="btn" data-y="vazgec">Vazgeç</button></div></div>
-      <div class="act">${f.durum !== "okundu" ? `<button class="btn" data-d="okundu">Okundu</button>` : ""}${f.durum !== "cozuldu" ? `<button class="btn" data-d="cozuldu">Çözüldü</button>` : ""}<button class="btn" data-d="cop">Sil</button></div></li>`).join("")
+        <div class="act"><button type="button" class="btn" data-y="gonder">Çözüldü olarak işaretle ve gönder</button><button type="button" class="btn" data-y="vazgec">Vazgeç</button></div></div>
+      <div class="act">${f.durum !== "okundu" ? `<button type="button" class="btn" data-d="okundu">Okundu</button>` : ""}${f.durum !== "cozuldu" ? `<button type="button" class="btn" data-d="cozuldu">Çözüldü</button>` : ""}<button type="button" class="btn" data-d="cop">Sil</button></div></li>`).join("")
       : `<li class="empty">${ST.f === "acik" ? "Açık geri bildirim yok." : "Henüz geri bildirim yok."}</li>`;
     konumDoldur();
   } catch {}

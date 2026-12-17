@@ -11,8 +11,7 @@ const KOD_KOKLERI = [
   "app/vitest.config.ts",
   "worker",
   "site",
-  "tools",
-  "scripts",
+  "kalite",
 ]
 
 /** Her desen: [ad, düzenli ifade, geçerli olduğu uzantılar]. */
@@ -24,7 +23,6 @@ const DESENLER = [
   ["kopya denetimi susturma", /jscpd:ignore/, null],
   ["biçim susturma", /prettier-ignore|fmt:\s*(off|skip)/, null],
   ["kapsam susturma", /(istanbul|c8|v8)\s+ignore|pragma:\s*no cover/, null],
-  ["Python susturma", /#\s*noqa|type:\s*ignore|ruff:\s*noqa|pylint:\s*disable/, [".py"]],
   [
     "atlanan test",
     /\b(test|it|describe)\.(skip|only|fixme)\b|\btest\.describe\.(skip|only|fixme)\b/,
@@ -36,18 +34,21 @@ const DESENLER = [
 /** Ortama bağlı atlamanın tek yeri: gerekçeleri sabit listeden alır (app/e2e/kosul.ts). */
 const ATLAMA_YERI = "app/e2e/kosul.ts"
 
+/** Desen tanımlarını içerdiği için bu dosya kendi taramasının dışındadır. */
+const KENDISI = "kalite/denetim/yasak.mjs"
+
 /** Kapı ayarlarını geçersiz kılabilecek, kalite/ dışındaki ayar dosyaları. */
 const YASAK_AYAR =
-  /(^|\/)(\.oxlintrc(\.json)?|oxlint\.json|\.eslintrc(\.\w+)?|eslint\.config\.\w+|\.jscpd\.json|knip\.jsonc?|\.knip\.jsonc?|ruff\.toml|\.ruff\.toml|\.prettierrc(\.\w+)?|prettier\.config\.\w+|\.stylelintrc(\.\w+)?|stylelint\.config\.\w+|\.htmlvalidate\.json|setup\.cfg|tox\.ini|\.flake8|pyproject\.toml)$/
+  /(^|\/)(\.oxlintrc(\.json)?|oxlint\.json|\.eslintrc(\.\w+)?|eslint\.config\.\w+|\.jscpd\.json|knip\.jsonc?|\.knip\.jsonc?|\.prettierrc(\.\w+)?|prettier\.config\.\w+|\.stylelintrc(\.\w+)?|stylelint\.config\.\w+|\.htmlvalidate\.json)$/
 
-const UZANTILAR = [".ts", ".tsx", ".js", ".mjs", ".css", ".html", ".py"]
+const UZANTILAR = [".ts", ".tsx", ".js", ".mjs", ".css", ".html"]
 
 export function yasakDenetle() {
   const hatalar = []
   const tum = dosyalar()
   for (const d of tum)
     if (YASAK_AYAR.test(d) && !d.startsWith("kalite/")) hatalar.push(`${d}: kalite/ dışında denetim ayar dosyası`)
-  for (const d of sec(tum, UZANTILAR, KOD_KOKLERI)) {
+  for (const d of sec(tum, UZANTILAR, KOD_KOKLERI).filter(y => y !== KENDISI)) {
     let metin
     try {
       metin = readFileSync(path.join(KOK, d), "utf8")

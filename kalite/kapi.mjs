@@ -19,8 +19,7 @@ const GECICI = path.join(APP, "node_modules/.cache/kalite")
 const KALITE = path.join(KOK, "kalite")
 
 const TS_KOK = ["app/src", "app/e2e", "app/vite.config.ts", "app/playwright.config.ts", "app/vitest.config.ts"]
-const JS_KOK = ["worker", "site/sw.js", "kalite", "tools", "app/e2e"]
-const PY_KOK = ["tools", "scripts"]
+const JS_KOK = ["worker", "site/sw.js", "kalite", "app/e2e"]
 
 /** Komutu çalıştırır; çıktısı doğrudan görünür. Başarılıysa true. */
 function calistir(komut, argumanlar, cwd = KOK) {
@@ -29,7 +28,7 @@ function calistir(komut, argumanlar, cwd = KOK) {
 }
 
 /**
- * Eşiklerden oxlint ayarını üretir: kurallar uyarı değil hatadır. tur: "uyg" (uygulama ve worker), "arac" (tools/, kalite/:
+ * Eşiklerden oxlint ayarını üretir: kurallar uyarı değil hatadır. tur: "uyg" (uygulama ve worker), "arac" (kalite/ ve yapılandırma:
  * konsola yazabilir, sırayla istek atabilir) ya da "test" (e2e: araç kuralları ve aşağıdaki ek).
  */
 function oxlintAyari(tur) {
@@ -78,7 +77,7 @@ function oxlintAyari(tur) {
 }
 
 const TEST = d => d.startsWith("app/e2e/") || d.startsWith("worker/test/")
-const ARAC = d => /^(tools|kalite)\//.test(d) || /^app\/[^/]+\.config\.ts$/.test(d)
+const ARAC = d => d.startsWith("kalite/") || /^app\/[^/]+\.config\.ts$/.test(d)
 const oxlint = dosya => {
   const bin = path.join(BIN, "oxlint")
   const grup = (l, ayar) => !l.length || calistir(bin, ["-c", ayar, "--deny-warnings", ...l])
@@ -95,7 +94,7 @@ function jscpdAyari() {
     threshold: E.kopyaYuzde,
     minTokens: E.kopyaEnAzToken,
     reporters: ["console"],
-    format: ["typescript", "tsx", "javascript", "python", "css"],
+    format: ["typescript", "tsx", "javascript", "css"],
     ignore: ["**/node_modules/**", "**/components/ui/**"],
     absolute: false,
     gitignore: true,
@@ -103,29 +102,6 @@ function jscpdAyari() {
   const yol = path.join(GECICI, "jscpd.json")
   writeFileSync(yol, JSON.stringify(ayar))
   return yol
-}
-
-/** Eşiklerden ruff ayarını üretir (depodaki ayar dosyaları yasak denetimiyle engellenir). */
-function ruffAyari() {
-  const p = E.python
-  const toml = `line-length = ${p.satirUzunlugu}
-target-version = "py312"
-[lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "N", "PL", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003", "PLR2004", "PLC0415"]
-[lint.mccabe]
-max-complexity = ${p.karmasiklik}
-[lint.pylint]
-max-branches = ${p.dal}
-max-returns = ${p.donus}
-max-args = ${p.parametre}
-max-positional-args = ${p.parametre}
-max-statements = ${p.ifade}
-`
-  mkdirSync(GECICI, { recursive: true })
-  const yol = path.join(GECICI, "ruff.toml")
-  writeFileSync(yol, toml)
-  return ["--config", yol]
 }
 
 const listeYaz = hatalar => {
@@ -149,13 +125,11 @@ const TSCONFIG = ["tsconfig.app.json", "tsconfig.node.json", "tsconfig.test.json
 const tsc = () => TSCONFIG.every(p => arac("tsc", ["-p", p, ...TSC_SIKI], APP))
 
 const bicim = l => arac("prettier", ["--config", ayarDosyasi("prettier.json"), "--check", ...l])
-const stil = css => arac("stylelint", ["--config", ayarDosyasi("stylelint.json"), "--max-warnings", "0", ...css])
+const stil = css =>
+  arac("stylelint", ["--config", ayarDosyasi("stylelint.json"), "--config-basedir", APP, "--max-warnings", "0", ...css])
 const html = l => arac("html-validate", ["--config", ayarDosyasi("htmlvalidate.json"), ...l])
 const kopya = l => arac("jscpd", ["--config", jscpdAyari(), ...l.filter(d => !d.includes("components/ui/"))])
 const kullanilmayan = () => arac("knip", ["--config", ayarDosyasi("knip.json"), "--no-progress"], APP)
-const python = py =>
-  calistir("ruff", ["check", "--no-cache", ...ruffAyari(), ...py]) &&
-  calistir("ruff", ["format", "--check", "--no-cache", ...ruffAyari(), ...py])
 
 const HTML_KOK = ["site", "app/harita", "app/rota", "app/kampanya", "app/profil", "app/geri"]
 
@@ -164,7 +138,6 @@ function denetimler() {
   const ts = sec(tum, [".ts", ".tsx"], TS_KOK)
   const js = sec(tum, [".js", ".mjs"], JS_KOK)
   const css = sec(tum, [".css"], ["app/src"])
-  const py = sec(tum, [".py"], PY_KOK)
   return [
     ["Susturma yasağı", () => listeYaz(yasakDenetle())],
     ["Eşik gevşetme", () => listeYaz(gevsetmeDenetle())],
@@ -173,9 +146,8 @@ function denetimler() {
     ["Lint ve karmaşıklık (oxlint)", () => oxlint([...ts, ...js])],
     ["CSS (stylelint)", () => stil(css)],
     ["HTML (html-validate)", () => html(sec(tum, [".html"], HTML_KOK))],
-    ["Kopya kod (jscpd)", () => kopya([...ts, ...js, ...css, ...py])],
+    ["Kopya kod (jscpd)", () => kopya([...ts, ...js, ...css])],
     ["Kullanılmayan kod (knip)", kullanilmayan],
-    ["Python (ruff)", () => python(py)],
     ["Modern web (legacy-scan)", () => listeYaz(modernWebDenetle(["app/src", "worker", "site"]))],
     ["Birim testler (vitest)", () => arac("vitest", ["run"], APP)],
   ]

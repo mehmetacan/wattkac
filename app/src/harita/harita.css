@@ -6,24 +6,28 @@
      (--fill) üstünde sıcak siyah yazı; yazı/çizgi vurgusu koyu altın (--pri); lacivert kullanılmaz. Uygulama kategorisi turkuaz,
      indirim yeşil, banka kartı kehribar. Koyu tema için <html data-theme="dark"> (aşağıdaki blok, yedek). */
     --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
     color-scheme: light;
+
     /* yüzeyler */
     --bg: #f7f5f0;
-    --card: #ffffff;
+    --card: #fff;
     --card2: #f8f6f1;
     --ctl: #f5f3ee;
-    --pop: #ffffff;
-    --bar: rgba(255, 255, 255, 0.95);
+    --pop: #fff;
+    --bar: rgb(255 255 255 / 95%);
     --line: #eeeae0;
     --line2: #bdb6a4;
     --grip: #ddd7c9;
-    --scrim: rgba(33, 30, 25, 0.38);
+    --scrim: rgb(33 30 25 / 38%);
+
     /* metin: sıcak siyah (lacivert yok) */
     --txt: #211e19;
     --txt2: #45403a;
     --ink: #211e19;
     --mut: #77716a;
     --ico: #958f86;
+
     /* ana renk: logo sarısı dolgu (--fill, üstünde sıcak siyah yazı); yazı/çizgi vurgusu koyu altın (--pri) */
     --fill: #ffc72c;
     --fill-d: #f5b400;
@@ -33,7 +37,8 @@
     --pri-soft: #fff3cf;
     --pri-line: #f6d88a;
     --on-pri: #211e19;
-    --pri-sh: rgba(245, 180, 0, 0.35);
+    --pri-sh: rgb(245 180 0 / 35%);
+
     /* durum renkleri */
     --y: #ffc800;
     --brand-y: #f5b400;
@@ -49,58 +54,50 @@
     --amber-fg: #7c4a03;
     --amber-line: #e2cc8e;
     --amber-dot: #b45309;
+
     /* uygulama kategorisi: turkuaz */
     --blue-bg: #ddf3f3;
     --blue-fg: #0b7a80;
     --ac: #2563eb;
     --dc: #ea580c;
     --acdc: #7c3aed;
+
     /* harita: denetimler beyaz cam, sıcak siyah simge; işaretçiler temadan bağımsız */
-    --glass: rgba(255, 255, 255, 0.94);
+    --glass: rgb(255 255 255 / 94%);
     --glass-h: #fff;
-    --glass-line: rgba(33, 30, 25, 0.08);
+    --glass-line: rgb(33 30 25 / 8%);
     --map-bg: #e3e6e9;
     --on-glass: #211e19;
     --map-ink: #211e19;
     --map-halo: #fff;
-    --dot-ring: rgba(33, 30, 25, 0.14);
+    --dot-ring: rgb(33 30 25 / 14%);
     --r-sm: 10px;
     --r-md: 16px;
     --r-lg: 22px;
     --r-xl: 30px;
-    --sh-1: 0 1px 2px rgba(33, 30, 25, 0.04), 0 2px 8px rgba(33, 30, 25, 0.05);
-    --sh-2: 0 6px 20px rgba(33, 30, 25, 0.08);
-    --sh-3: 0 -8px 30px rgba(33, 30, 25, 0.08);
-    --sh-pop: 0 10px 30px rgba(33, 30, 25, 0.12);
-    --sh-ctl: 0 2px 10px rgba(33, 30, 25, 0.08);
+    --sh-1: 0 1px 2px rgb(33 30 25 / 4%), 0 2px 8px rgb(33 30 25 / 5%);
+    --sh-2: 0 6px 20px rgb(33 30 25 / 8%);
+    --sh-3: 0 -8px 30px rgb(33 30 25 / 8%);
+    --sh-pop: 0 10px 30px rgb(33 30 25 / 12%);
+    --sh-ctl: 0 2px 10px rgb(33 30 25 / 8%);
     --sat: env(safe-area-inset-top, 0px);
     --sa: env(safe-area-inset-bottom, 0px);
     --top: calc(54px + var(--sat));
     --nav: calc(56px + var(--sa));
   }
-  a {
-    color: var(--pri);
-  }
+
   button,
   input,
   select {
     font-family: inherit;
     color: inherit;
   }
+
   button {
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
-  :focus-visible {
-    outline: 2px solid var(--pri);
-    outline-offset: 2px;
-  }
-  body.kilit {
-    position: fixed;
-    left: 0;
-    right: 0;
-    overflow: hidden;
-  }
+
   button,
   .top,
   .sheet .handle,
@@ -112,6 +109,7 @@
     user-select: none;
     -webkit-touch-callout: none;
   }
+
   .install {
     position: absolute;
     left: 10px;
@@ -120,19 +118,21 @@
     background: var(--pop);
     color: var(--txt);
     border: 1px solid var(--line);
-    border-radius: 16px;
     padding: 12px 12px 12px 14px;
     display: flex;
     gap: 10px;
     align-items: center;
     box-shadow: var(--sh-pop);
+    border-radius: var(--r-lg);
   }
+
   .install img {
     width: 40px;
     height: 40px;
     border-radius: 10px;
     flex: none;
   }
+
   .install p {
     flex: 1;
     min-width: 0;
@@ -140,19 +140,12 @@
     line-height: 1.35;
     margin: 0;
   }
+
   .install p b {
     display: block;
     font-size: 14.5px;
   }
-  .install .ok {
-    background: var(--fill);
-    color: var(--on-fill);
-    border: 0;
-    border-radius: 10px;
-    font: 800 14px var(--font);
-    padding: 9px 12px;
-    white-space: nowrap;
-  }
+
   .install .x {
     background: none;
     border: 0;
@@ -164,28 +157,17 @@
     place-items: center;
     border-radius: 50%;
   }
+
   .ios-share {
     display: inline-block;
     width: 16px;
     height: 16px;
     vertical-align: -3px;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 2;
   }
-  @media (display-mode: standalone) {
-    .ig {
-      display: none;
-    }
-  }
-  .topin {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 auto;
-    padding: 0 10px;
-  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -199,55 +181,42 @@
     padding: 4px 2px;
     color: var(--txt);
   }
+
   .brand b {
     color: var(--brand-y);
   }
+
   .chips {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .chip {
-    flex: none;
-    border: 1px solid var(--line2);
-    background: var(--ctl);
-    color: var(--txt);
-    border-radius: 999px;
-    padding: 9px 14px;
-    min-height: 40px;
-    font: 600 14px var(--font);
-  }
-  .chip.setup {
-    border-style: dashed;
-  }
+
   .chip svg {
     width: 16px;
     height: 16px;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
     vertical-align: -3px;
     margin-right: 6px;
   }
+
   .alt {
     color: var(--mut);
     font-size: 13px;
     font-weight: 500;
   }
+
   .ozel {
     color: var(--r);
     font-size: 12.5px;
     font-weight: 600;
     margin-top: 3px;
   }
-  .det {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--txt2);
-    line-height: 1.4;
-  }
+
   .lbl {
     font-size: 11px;
     font-weight: 800;
@@ -256,18 +225,22 @@
     text-transform: uppercase;
     margin-bottom: 5px;
   }
+
   details {
     font-size: 13px;
     color: var(--mut);
   }
+
   details summary {
     cursor: pointer;
     font-weight: 700;
     padding: 4px 0;
   }
+
   details p {
     margin-top: 6px;
   }
+
   .how summary {
     color: var(--txt);
     list-style: none;
@@ -275,18 +248,22 @@
     align-items: center;
     gap: 4px;
   }
+
   .how summary::-webkit-details-marker {
     display: none;
   }
+
   .how summary::after {
     content: "›";
     font-size: 16px;
     line-height: 1;
     transition: transform 0.15s;
   }
+
   .how[open] summary::after {
     transform: rotate(90deg);
   }
+
   .how h4 {
     font-size: 11px;
     letter-spacing: 0.6px;
@@ -294,75 +271,53 @@
     color: var(--mut);
     margin-top: 10px;
   }
+
   .how p {
     color: var(--txt2);
     margin-top: 2px;
     line-height: 1.45;
   }
-  .btn {
-    border-radius: 12px;
-    padding: 11px 16px;
-    min-height: 44px;
-    font: 700 14px var(--font);
-  }
+
   .btn.danger {
     color: var(--r);
   }
+
   .note {
     margin: 6px 0 18px;
     font-size: 13px;
     color: var(--mut);
     line-height: 1.45;
   }
+
   /* Çekmeceler */
-  .bd {
-    position: fixed;
-    inset: 0;
-    background: var(--scrim);
-    z-index: 1300;
-  }
+
   .fsheet {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 1310;
-    max-height: 88vh;
     max-height: 88dvh;
     background: var(--card);
     color: var(--txt);
-    border-radius: 22px 22px 0 0;
     display: flex;
     flex-direction: column;
     padding-bottom: var(--sa);
     box-shadow: var(--sh-3);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
   }
-  .fs-h {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 18px 8px;
-    font-size: 18px;
-    font-weight: 800;
-  }
-  .fs-h button {
-    background: none;
-    border: 0;
-    color: var(--mut);
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-  }
+
   .fs-h button svg {
     width: 22px;
     height: 22px;
   }
+
   .fs-b {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 18px 12px;
   }
+
   .fs-b h3,
   .sec h3 {
     font-size: 12px;
@@ -372,15 +327,18 @@
     color: var(--mut);
     margin: 16px 0 8px;
   }
+
   .fs-f {
     display: flex;
     gap: 10px;
     padding: 12px 18px;
     border-top: 1px solid var(--line);
   }
+
   .fs-f .primary {
     flex: 1;
   }
+
   .chk {
     display: flex;
     align-items: center;
@@ -391,43 +349,40 @@
     cursor: pointer;
     min-height: 44px;
   }
+
   .chk input {
     width: 22px;
     height: 22px;
     accent-color: var(--fill-d);
     flex: none;
   }
-  @media (min-width: 900px) {
+
+  @media (width >= 900px) {
     .fsheet {
-      left: 50%;
-      right: auto;
-      bottom: auto;
-      top: 50%;
+      inset: 50% auto auto 50%;
       transform: translate(-50%, -50%);
       width: 520px;
-      border-radius: 22px;
     }
   }
 
   /* Harita */
-  .mapview {
-    position: relative;
-    height: calc(100vh - var(--top) - var(--nav));
-    height: calc(100dvh - var(--top) - var(--nav));
-  }
+
   #map {
     position: absolute;
     inset: 0;
     background: var(--map-bg);
   }
+
   .leaflet-container {
     font-family: inherit;
     background: var(--map-bg);
   }
+
   .ov {
     position: absolute;
     z-index: 1000;
   }
+
   .mtop {
     top: 10px;
     left: 10px;
@@ -437,9 +392,11 @@
     align-items: flex-start;
     pointer-events: none;
   }
+
   .mtop > * {
     pointer-events: auto;
   }
+
   /* Harita denetimleri: tek biçim (bkz. TASARIM.md → Simgeler). Hepsi aynı 46×46 yarı saydam "cam" kare: alt pencere ve alt çubukla aynı
    yüzey rengi (--card), ince kenar ve yumuşak gölge; saf beyaz kutu yok. İçinde 22 px koyu (--on-glass) dolu simge (24×24 çizim alanı,
    #spr içindeki s-* simgeleri). Seçili: düz --pri zemin + --on-pri (beyaz) simge.
@@ -459,35 +416,42 @@
       inset 0 0 0 1px var(--glass-line),
       var(--sh-ctl);
   }
+
   .mbtn svg,
   .gbtn svg {
     width: 22px;
     height: 22px;
   }
+
   @media (hover: hover) {
     .mbtn:hover {
       background: var(--glass-h);
     }
   }
+
   .mbtn:disabled {
     opacity: 0.45;
     cursor: default;
     box-shadow: none;
   }
+
   .mbtn:disabled:active {
     transform: none;
   }
+
   .mbtn[aria-pressed="true"],
   .mbtn.on {
     background: var(--fill);
     color: var(--on-fill);
     box-shadow: 0 2px 10px var(--pri-sh);
   }
+
   .mbtn:focus-visible {
     outline: 2.5px solid var(--pri);
     outline-offset: 2px;
     border-radius: var(--r-md);
   }
+
   .mbtn i {
     position: absolute;
     top: -5px;
@@ -502,9 +466,11 @@
     font-style: normal;
     text-align: center;
   }
+
   .mbtn:not(.locbtn) {
     position: relative;
   }
+
   /* Akım türü (AC · DC · DC+): haritanın sol altında, konum düğmesi sağ altta; simgenin altında kısa adı */
   .seg {
     position: absolute;
@@ -513,6 +479,7 @@
     display: flex;
     gap: 8px;
   }
+
   .seg .mbtn {
     width: 52px;
     height: 52px;
@@ -522,10 +489,12 @@
     justify-content: center;
     gap: 3px;
   }
+
   .seg .mbtn svg {
     width: 22px;
     height: 22px;
   }
+
   .seg .mbtn i {
     position: static;
     min-width: 0;
@@ -539,12 +508,15 @@
     letter-spacing: 0.02em;
     opacity: 0.85;
   }
+
   .seg .mbtn[aria-pressed="true"] i {
     opacity: 1;
   }
+
   #mf-open {
     margin-left: auto;
   }
+
   /* Hızlı filtreler: filtre düğmesinin altında, yalnızca simge. İstasyon · kart · uygulama indirimi (filtre penceresindeki "İndirim" ile aynı) */
   .qf {
     top: 64px;
@@ -553,12 +525,14 @@
     flex-direction: column;
     gap: 8px;
   }
+
   .guide {
     list-style: none;
     display: grid;
     gap: 16px;
     padding: 8px 0 6px;
   }
+
   .guide li {
     display: flex;
     align-items: center;
@@ -567,12 +541,14 @@
     line-height: 1.4;
     color: var(--mut);
   }
+
   .guide li b {
     display: block;
     font-size: 15px;
     font-weight: 800;
     color: var(--txt);
   }
+
   .gi {
     flex: none;
     width: 52px;
@@ -581,6 +557,7 @@
     place-items: center;
     position: relative;
   }
+
   .gnum {
     width: 34px;
     height: 34px;
@@ -591,8 +568,9 @@
     display: grid;
     place-items: center;
     font: 800 13px var(--font);
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 1px 4px rgb(15 23 42 / 35%);
   }
+
   /* Yardım örnekleri: .gbtn = haritadaki cam denetim; .gline = sayfa içi çizgisel simge */
   .gbtn {
     width: 42px;
@@ -604,23 +582,28 @@
     display: grid;
     place-items: center;
   }
+
   .gline {
     color: var(--txt);
     display: grid;
     place-items: center;
   }
+
   .gline svg {
     width: 24px;
     height: 24px;
   }
+
   .ob-s {
     color: var(--mut);
     font-size: 14px;
     margin: 0 0 14px;
   }
-  #ob-c:has(#ob-q) {
+
+  #ob-c:has(.ob-q) {
     display: block;
   }
+
   .ob-q {
     width: 100%;
     box-sizing: border-box;
@@ -633,66 +616,81 @@
     font: 500 15px var(--font);
     margin: 0 0 14px;
   }
+
   .ob-ar .ob-s {
     margin: 0 0 10px;
   }
+
   .ob-ar .chips {
     margin-bottom: 14px;
   }
+
   .ob-f {
     align-items: center;
   }
+
   .ob-f .primary {
     flex: none;
     min-width: 110px;
   }
+
   .ob-d {
     flex: 1;
     display: flex;
     justify-content: center;
     gap: 6px;
   }
+
   .ob-d i {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--grip);
   }
+
   .ob-d i.on {
     background: var(--fill);
     width: 18px;
     border-radius: 4px;
   }
+
   .gbar {
     width: 36px;
     height: 5px;
     border-radius: 3px;
     background: var(--grip);
   }
+
   .guide + h3 {
     margin-top: 22px;
   }
+
   .guide[hidden] + h3 {
     margin-top: 0;
   }
+
   .locbtn {
     position: absolute;
     right: 10px;
     bottom: 14px;
   }
+
   .locbtn.takip {
     background: var(--fill);
     color: var(--on-fill);
     box-shadow: 0 2px 10px var(--pri-sh);
   }
+
   .locbtn.busy svg {
     animation: spin 1s linear infinite;
   }
+
   @keyframes spin {
     to {
       transform: rotate(360deg);
     }
   }
+
   .mapmsg {
     position: absolute;
     left: 12px;
@@ -701,26 +699,30 @@
     background: var(--card);
     color: var(--txt);
     border: 1px solid var(--line);
-    border-radius: 14px;
     padding: 12px 14px;
     font-size: 14px;
     font-weight: 600;
     text-align: center;
+    border-radius: var(--r-md);
     box-shadow: var(--sh-2);
   }
+
   .mapmsg.bad {
     border-color: var(--rline);
     color: var(--r);
   }
+
   .mapmsg .btn {
     margin-top: 8px;
   }
+
   .mapmsg.soft {
     font-weight: 500;
     color: var(--txt);
     padding: 10px 40px 10px 14px;
     text-align: left;
   }
+
   .mapmsg .mx {
     position: absolute;
     top: 2px;
@@ -734,11 +736,13 @@
     place-items: center;
     border-radius: 50%;
   }
+
   .mapmsg .mx svg,
   .install .x svg {
     width: 18px;
     height: 18px;
   }
+
   .mapmsg a.btn {
     display: inline-block;
     text-decoration: none;
@@ -746,19 +750,26 @@
     padding: 8px 12px;
     min-height: 0;
   }
+
   /* Alt pencere: yüksekliği hep haritanın tamamı, görünen kısmı (--h) transform ile; konum değişince yalnızca transform canlanır,
    yerleşim yeniden hesaplanmaz. Üstündeki düğmeler (.panel-ust) pencereyle birlikte kayar. Sürüklerken (.surukle) geçiş kapalı. */
   .mapview {
+    position: relative;
+    height: calc(100dvh - var(--top) - var(--nav));
     container-type: size;
     overflow: clip;
+
     --h: 64px;
   }
+
   .mapview[data-s="half"] {
     --h: 46cqh;
   }
+
   .mapview[data-s="full"] {
     --h: 80cqh;
   }
+
   .panel-ust {
     position: absolute;
     left: 0;
@@ -768,6 +779,7 @@
     transform: translate3d(0, calc(-1 * var(--h)), 0);
     transition: transform 0.22s ease;
   }
+
   .sheet {
     position: absolute;
     left: 0;
@@ -782,10 +794,11 @@
     flex-direction: column;
     background: var(--card);
     color: var(--txt);
-    border-radius: 20px 20px 0 0;
-    box-shadow: var(--sh-3);
     padding-bottom: var(--sa);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    box-shadow: var(--sh-3);
   }
+
   .handle {
     flex: none;
     background: none;
@@ -802,30 +815,18 @@
     gap: 6px;
     text-align: left;
   }
-  .handle .bar {
-    width: 48px;
-    height: 5px;
-    border-radius: 3px;
-    background: var(--grip);
-  }
-  .sh-h {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--mut);
-  }
+
   .sh-h b {
     color: var(--txt);
     font-weight: 800;
   }
+
   .sh-h .tg {
     margin-left: auto;
     color: var(--pri);
     font-weight: 800;
   }
+
   .back {
     background: none;
     border: 0;
@@ -836,11 +837,13 @@
     align-items: center;
     gap: 2px;
   }
+
   .back svg {
     width: 18px;
     height: 18px;
     margin-left: -4px;
   }
+
   /* İstasyon detayının başlık satırı (tutamağın altında, düğme içinde düğme olmasın diye ayrı): geri · mesafe · geri bildirim */
   .dhead {
     flex: none;
@@ -850,6 +853,7 @@
     padding: 0 12px 6px;
     touch-action: none;
   }
+
   .dhb {
     flex: none;
     width: 44px;
@@ -862,82 +866,72 @@
     display: grid;
     place-items: center;
   }
+
   .dhb svg {
     width: 22px;
     height: 22px;
   }
-  .dtitle {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
+
   .dtx {
     min-width: 0;
     flex: 1;
   }
+
   .dhb.fbk {
     color: var(--r);
     background: var(--rbg);
     border-color: var(--rline);
   }
+
   .dhb.fbk:hover {
     border-color: var(--r);
   }
+
   @media (hover: hover) {
     .dhb:hover {
       background: var(--card2);
     }
   }
+
   .dhb:focus-visible {
     outline: 2.5px solid var(--pri);
     outline-offset: 2px;
     border-radius: var(--r-md);
   }
+
   .dhead .dds {
     margin-left: auto;
     font-size: 13.5px;
     font-weight: 700;
     color: var(--mut);
   }
+
   .sheet.det .handle {
     padding-bottom: 4px;
   }
+
   /* "Hangi uygulamayla?": tek seçimli, yatay kaydırılan çipler */
   .lbl.dsec {
     margin: 16px 0 8px;
   }
+
   .uygbas {
     display: flex;
     align-items: center;
     gap: 4px;
   }
-  .ibtn {
-    display: inline-grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin: -8px 0 -8px 4px;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--mut);
-    cursor: pointer;
-    padding: 0;
-  }
-  .ibtn svg {
-    width: 16px;
-    height: 16px;
-  }
+
   .ibtn:hover,
   .ibtn[aria-expanded="true"] {
     color: var(--pri);
     background: var(--pri-soft);
   }
+
   .ibtn:focus-visible {
     outline: 2px solid var(--pri);
     outline-offset: 1px;
   }
+
   .uygsec {
     display: flex;
     gap: 8px;
@@ -946,48 +940,59 @@
     padding: 5px 12px 7px;
     scrollbar-width: none;
   }
+
   .uygsec::-webkit-scrollbar {
     display: none;
   }
+
   .uygsec .chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     white-space: nowrap;
   }
+
   .uygsec .chip .bdot {
     margin: 0;
   }
+
   .uygsec .chip svg {
     width: 16px;
     height: 16px;
   }
+
   .uygsec .chip small {
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.3px;
     opacity: 0.8;
   }
+
   .uygsec .chip[aria-disabled="true"] {
     opacity: 0.45;
     cursor: not-allowed;
   }
+
   .uygsec .chip[aria-disabled="true"]:active {
     transform: none;
   }
+
   .dnote.unot {
     margin: 6px 0 0;
     font-weight: 500;
   }
+
   .dnote.unot a {
     font-weight: 700;
     white-space: nowrap;
   }
+
   /* Yol üstü menzil çubuğu: sürüşte kolay tutulsun diye iri tutamak */
   .ymz {
     flex: none;
     padding: 0 16px 4px;
   }
+
   .sortbar .sbay {
     flex: none;
     width: 1px;
@@ -995,6 +1000,7 @@
     margin: 4px 2px;
     background: var(--line);
   }
+
   .ymz label {
     display: flex;
     justify-content: space-between;
@@ -1004,10 +1010,12 @@
     font-weight: 600;
     color: var(--mut);
   }
+
   .ymz label b {
     font-size: 15px;
     color: var(--txt);
   }
+
   .ymz input {
     display: block;
     width: 100%;
@@ -1019,11 +1027,13 @@
     cursor: pointer;
     touch-action: pan-y;
   }
+
   .ymz input::-webkit-slider-runnable-track {
     height: 8px;
     border-radius: 4px;
     background: linear-gradient(to right, var(--pri) var(--p, 100%), var(--line) var(--p, 100%));
   }
+
   .ymz input::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 30px;
@@ -1032,29 +1042,34 @@
     border-radius: 50%;
     background: #fff;
     border: 3px solid var(--pri);
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 30%);
   }
+
   .ymz input::-moz-range-track {
     height: 8px;
     border-radius: 4px;
     background: var(--line);
   }
+
   .ymz input::-moz-range-progress {
     height: 8px;
     border-radius: 4px;
     background: var(--fill);
   }
+
   .ymz input::-moz-range-thumb {
     width: 26px;
     height: 26px;
     border-radius: 50%;
     background: #fff;
     border: 3px solid var(--pri);
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 5px rgb(0 0 0 / 30%);
   }
+
   .sheet.det .ymz {
     display: none;
   }
+
   .ydis {
     display: flex;
     flex-wrap: wrap;
@@ -1067,9 +1082,11 @@
     font-size: 14px;
     font-weight: 600;
   }
+
   .ydis .btn {
     min-height: 40px;
   }
+
   /* Pencerenin görünmeyen alt kısmı kadar boşluk: listenin sonu görünür kalır */
   .sh-b {
     flex: 1;
@@ -1077,16 +1094,19 @@
     overscroll-behavior: contain;
     padding: 4px 12px calc(14px + 100cqh - var(--h));
   }
+
   .sheet.surukle,
   .panel-ust.surukle {
     transition: none;
   }
+
   /* İşaretçiler: marka renginde yuvarlak rozet; kampanyalı istasyonda yanıp sönen yeşil halka; aynı noktadakiler tek rozette sayıyla */
   .mkw {
     position: absolute;
     left: 0;
     top: 0;
   }
+
   .mk {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -1101,12 +1121,14 @@
     justify-content: center;
     font: 800 12px/1 var(--font);
     letter-spacing: -0.3px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 1px 4px rgb(15 23 42 / 35%);
     cursor: pointer;
   }
+
   .mk.pasif {
     opacity: 0.5;
   }
+
   /* tek istasyon: marka renginde, üzerinde ağın kısa adı yazan rozet; altında konumu gösteren uç.
    Yeşil % rozeti = şarj ağının kendi indirimi (rozet yeşil halkayla da vurgulanır), sarı kart rozeti = banka kartı kampanyası */
   .pinb {
@@ -1114,8 +1136,9 @@
     transform: translate(-50%, -100%);
     padding-bottom: 7px;
     cursor: pointer;
-    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.38));
+    filter: drop-shadow(0 2px 3px rgb(15 23 42 / 38%));
   }
+
   .pinb .lb {
     position: relative;
     z-index: 1;
@@ -1131,6 +1154,7 @@
     border: 2px solid var(--map-halo);
     white-space: nowrap;
   }
+
   .pinb::after {
     content: "";
     position: absolute;
@@ -1142,15 +1166,18 @@
     border-right: 2px solid var(--map-halo);
     border-bottom: 2px solid var(--map-halo);
     transform: translateX(-50%) rotate(45deg);
-    border-radius: 0 0 2px 0;
+    border-radius: 0 0 2px;
   }
+
   .pinb.own .lb {
     border-color: #22c55e;
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.4);
+    box-shadow: 0 0 0 3px rgb(34 197 94 / 40%);
   }
+
   .pinb.own::after {
     border-color: #22c55e;
   }
+
   .pinb .pc {
     position: absolute;
     z-index: 2;
@@ -1165,27 +1192,32 @@
     font-style: normal;
     border: 2px solid var(--map-halo);
   }
+
   .pinb .pc.ag {
     background: #16a34a;
     color: #fff;
   }
+
   .pinb .pc.bk {
     background: #ffc800;
     color: #78350f;
   }
+
   .pinb .pc svg {
     width: 11px;
     height: 11px;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
   .pinb .pc.ag + .pc.bk {
     right: auto;
     left: -9px;
   }
+
   .pinb .pc.uy {
     background: #14a8b0;
     color: #fff;
@@ -1193,22 +1225,28 @@
     bottom: -3px;
     right: -11px;
   }
+
   .pinb.sel {
     z-index: 5;
   }
+
   .pinb.sel .lb {
     border-color: var(--map-ink);
     box-shadow: 0 0 0 2px var(--map-ink);
   }
+
   .pinb.sel::after {
     border-color: var(--map-ink);
   }
+
   .pinb.pasif {
     opacity: 0.55;
   }
+
   .pinb.unk {
     padding-bottom: 5px;
   }
+
   .pinb.unk .lb {
     min-width: 0;
     padding: 0;
@@ -1216,27 +1254,31 @@
     height: 14px;
     border-radius: 50%;
   }
+
   .pinb.unk::after {
     width: 7px;
     height: 7px;
   }
+
   .gpin {
     position: relative;
     transform: none;
     display: inline-block;
     filter: none;
   }
+
   .mk.grp.big {
     width: 42px;
     height: 42px;
     font-size: 12px;
   }
+
   .sortbar {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     margin: -4px -12px 8px;
-    padding: 6px 12px 6px;
+    padding: 6px 12px;
     scrollbar-width: none;
     position: sticky;
     top: -4px;
@@ -1244,6 +1286,7 @@
     background: var(--card);
     box-shadow: 0 1px 0 var(--line);
   }
+
   /* Listede istasyonun anlık durumu: yeşil müsait, sarı dolu, kırmızı arızalı / pasif, gri bilinmiyor */
   .sdot {
     display: inline-block;
@@ -1256,20 +1299,25 @@
     background: #c3cad5;
     border: 1px solid var(--dot-ring);
   }
+
   .sdot.bos {
     background: #16a34a;
   }
+
   .sdot.dolu {
     background: #f5b700;
   }
+
   .sdot.ariza {
     background: #dc2626;
   }
+
   .stn.ucuz {
     border: 2px solid #d4a017;
     padding: 11px;
-    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.16);
+    box-shadow: 0 0 0 3px rgb(212 160 23 / 16%);
   }
+
   .ucz {
     display: inline-block;
     font-size: 11px;
@@ -1282,48 +1330,54 @@
     margin-left: 6px;
     vertical-align: 2px;
   }
+
   .sortbar::-webkit-scrollbar {
     display: none;
   }
-  .sortbar .chip {
-    min-height: 34px;
-    padding: 6px 12px;
-    font-size: 13px;
-  }
+
   .mk.unk {
     width: 16px;
     height: 16px;
     font-size: 0;
+
     --bg-b: #94a3b8;
   }
+
   .mk.camp {
     animation: pulse 1.6s ease-in-out infinite;
   }
+
   @keyframes pulse {
     0%,
     100% {
       box-shadow:
         0 0 0 2px #16a34a,
-        0 1px 4px rgba(15, 23, 42, 0.35);
+        0 1px 4px rgb(15 23 42 / 35%);
     }
+
     50% {
       box-shadow:
-        0 0 0 6px rgba(22, 163, 74, 0.25),
+        0 0 0 6px rgb(22 163 74 / 25%),
         0 0 0 2px #16a34a;
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .mk.camp {
       animation: none;
       box-shadow: 0 0 0 3px #16a34a;
     }
   }
+
   .mk.grp {
     width: 34px;
     height: 34px;
+
     --bg-b: var(--map-ink);
+
     font-size: 13px;
   }
+
   .mk.grp .cnt {
     position: absolute;
     top: -6px;
@@ -1334,8 +1388,9 @@
     font-size: 10.5px;
     font-weight: 800;
     padding: 1px 5px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 1px 3px rgb(15 23 42 / 35%);
   }
+
   .mk.grp .sw {
     position: absolute;
     bottom: -3px;
@@ -1344,12 +1399,14 @@
     display: flex;
     gap: 1px;
   }
+
   .mk.grp .sw i {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     border: 1px solid var(--map-halo);
   }
+
   .mk.sel {
     width: 38px;
     height: 38px;
@@ -1357,12 +1414,14 @@
     border-width: 3px;
     border-color: var(--map-ink);
   }
+
   .mk.small {
     width: 18px;
     height: 18px;
     font-size: 0;
     border-width: 2px;
   }
+
   .bdot {
     display: inline-block;
     width: 12px;
@@ -1373,41 +1432,42 @@
     background: var(--bg-b);
     border: 1px solid var(--dot-ring);
   }
+
   .cmps {
     border: 1px solid var(--line);
-    border-radius: 14px;
     overflow: hidden;
     background: var(--card);
+    border-radius: var(--r-md);
   }
+
   .cmp {
     border-top: 1px solid var(--line);
   }
+
   .cmp:first-child {
     border-top: 0;
   }
+
   .cmp summary {
     list-style: none;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 12px;
+    padding: 12px;
     cursor: pointer;
     min-height: 48px;
   }
+
   .cmp summary::-webkit-details-marker {
     display: none;
   }
-  .cmp .cn {
-    font-weight: 800;
-    font-size: 14.5px;
-    flex: 1;
-    min-width: 0;
-  }
+
   .cmp .cn i.wait {
     color: var(--amber-fg);
     background: var(--amber-bg);
     border-color: var(--amber-line);
   }
+
   .cmp .cn i {
     font-style: normal;
     font-size: 11px;
@@ -1419,6 +1479,7 @@
     padding: 0 5px;
     margin-left: 4px;
   }
+
   .cmp .cn i.app {
     color: var(--blue-fg);
     background: var(--blue-bg);
@@ -1428,40 +1489,41 @@
     gap: 3px;
     white-space: nowrap;
   }
+
   .cmp .cn i.app svg {
     width: 11px;
     height: 11px;
   }
+
   .cmps.ek {
     margin-top: 8px;
   }
-  .cmp .cr {
-    font-weight: 800;
-    font-size: 14px;
-    color: var(--g);
-    text-align: right;
-    max-width: 55%;
-  }
+
   .cmp .ch {
     color: var(--mut);
     font-size: 20px;
     line-height: 1;
     transition: transform 0.15s;
   }
+
   .cmp[open] .ch {
     transform: rotate(90deg);
   }
+
   .cmp[open] summary {
     background: var(--card2);
   }
+
   .cmp .cb {
     padding: 4px 14px 14px;
     font-size: 13.5px;
     color: var(--txt);
   }
+
   .cmp .cb p {
     margin: 6px 0;
   }
+
   .cmp .cb h4 {
     font-size: 11.5px;
     letter-spacing: 0.6px;
@@ -1469,32 +1531,20 @@
     color: var(--mut);
     margin: 12px 0 2px;
   }
-  .cmp .go {
-    display: flex;
-    justify-content: center;
-    margin-top: 12px;
-    text-decoration: none;
-    color: var(--ink);
-  }
+
   .cmp.mine .cn {
     color: var(--g);
   }
+
   /* Fiyat satırı: üstü çizili liste fiyatı + yeşil indirimli fiyat + bilgi düğmesi (dokununca tek cümlelik açıklama) */
-  .kv dd.fy {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-  }
-  .kv s,
+
   .stn s {
     color: var(--mut);
     font-weight: 600;
   }
-  .kv .deal {
-    font-size: 15px;
-  }
+
   .ibtn {
+    cursor: pointer;
     flex: none;
     width: 44px;
     height: 44px;
@@ -1507,13 +1557,16 @@
     place-items: center;
     border-radius: 50%;
   }
+
   .ibtn svg {
     width: 18px;
     height: 18px;
   }
+
   .ibtn[aria-expanded="true"] {
     color: var(--pri);
   }
+
   /* Yol tarifi uygulama seçimi: alttan açılan küçük menü */
   .yol {
     position: fixed;
@@ -1523,9 +1576,11 @@
     align-items: flex-end;
     justify-content: center;
   }
+
   .yol[hidden] {
     display: none;
   }
+
   .yol-bg {
     position: absolute;
     inset: 0;
@@ -1534,6 +1589,7 @@
     background: var(--scrim);
     cursor: default;
   }
+
   .yol-k {
     position: relative;
     width: min(420px, 100%);
@@ -1546,17 +1602,20 @@
     padding: 14px 12px 12px;
     animation: yolac 0.18s ease-out;
   }
+
   @keyframes yolac {
     from {
       transform: translateY(24px);
       opacity: 0;
     }
   }
+
   .yol-b {
     font-weight: 800;
     font-size: 15px;
     padding: 2px 6px 10px;
   }
+
   .yol a {
     display: flex;
     width: 100%;
@@ -1572,10 +1631,12 @@
     font-weight: 700;
     font-size: 15px;
   }
+
   .yol a:hover,
   .yol a:focus-visible {
     background: var(--ctl);
   }
+
   .yol a i {
     flex: none;
     width: 34px;
@@ -1589,16 +1650,19 @@
     font-size: 13px;
     color: #fff;
   }
+
   .yol a small {
     display: block;
     font-weight: 500;
     font-size: 12.5px;
     color: var(--mut, #64748b);
   }
+
   .yol-i {
     width: 100%;
     margin-top: 8px;
   }
+
   .tip {
     position: fixed;
     z-index: 1400;
@@ -1613,6 +1677,7 @@
     font-weight: 600;
     line-height: 1.4;
   }
+
   .tip a {
     display: inline-block;
     margin-top: 4px;
@@ -1620,6 +1685,7 @@
     font-size: 13px;
     text-decoration: none;
   }
+
   /* Ağın diğer kampanyaları: tek satır; solda kısa koşul, sağda o kampanyayla fiyat */
   .nls {
     border: 1px solid var(--line);
@@ -1627,6 +1693,7 @@
     overflow: hidden;
     background: var(--card);
   }
+
   .nl {
     display: flex;
     align-items: center;
@@ -1641,18 +1708,22 @@
     text-align: left;
     font: 600 14.5px var(--font);
   }
+
   .nl:first-child {
     border-top: 0;
   }
+
   .nl .nk {
     flex: 1;
     min-width: 0;
   }
+
   .nl .nv {
     font-weight: 800;
     color: var(--g);
     white-space: nowrap;
   }
+
   .nl .ni {
     flex: none;
     width: 28px;
@@ -1660,22 +1731,27 @@
     place-items: center;
     color: var(--mut);
   }
+
   .nl .ni svg {
     width: 17px;
     height: 17px;
   }
+
   .nl[aria-expanded="true"] {
     background: var(--card2);
   }
+
   .dnote {
     font-size: 13px;
     font-weight: 600;
     color: var(--mut);
     margin: 4px 0 0;
   }
+
   .dnote.bad {
     color: var(--r);
   }
+
   /* Anlık durum satırı (anlık durumu alınabilen ağlar): renkli nokta + kısa sayılar; bilinmeyen / yükleniyor / hata soluk */
   .durum {
     font-size: 13.5px;
@@ -1685,6 +1761,7 @@
     margin: 6px 0 0;
     min-height: 20px;
   }
+
   .durum .nk {
     display: inline-block;
     width: 9px;
@@ -1694,75 +1771,56 @@
     margin: 0 7px 1px 0;
     vertical-align: middle;
   }
+
   .durum .nk.dolu {
     background: var(--amber-dot);
   }
+
   .durum .sn {
     color: var(--mut);
     font-weight: 600;
   }
+
   .durum.sn {
     color: var(--mut);
     font-weight: 600;
   }
-  .stn {
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: var(--card);
-    color: var(--txt);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 8px;
-  }
+
   .stn .r1 {
     display: flex;
     gap: 8px;
     align-items: baseline;
   }
-  .stn .nm {
-    font-weight: 800;
-    font-size: 16px;
-    line-height: 1.25;
-    flex: 1;
-    min-width: 0;
-    letter-spacing: -0.2px;
-  }
-  .stn .ds {
-    flex: none;
-    font-weight: 800;
-    color: var(--ink);
-    font-size: 14px;
-  }
+
   .stn .sub {
     font-size: 12.5px;
     color: var(--mut);
     font-weight: 500;
     margin-top: 2px;
     line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+
   .stn .sub b {
     color: var(--txt);
     font-weight: 600;
   }
-  .old {
-    text-decoration: line-through;
-    color: var(--mut);
-    font-weight: 600;
-    font-size: 12px;
-  }
+
   .deal {
     font-size: 13px;
     font-weight: 800;
     color: var(--g);
   }
+
   .eff {
     margin-top: 4px;
     font-size: 13px;
     font-weight: 800;
     color: var(--g);
   }
+
   .stn .r2 {
     display: flex;
     gap: 6px;
@@ -1770,145 +1828,134 @@
     margin-top: 8px;
     align-items: center;
   }
-  .pill {
-    font-size: 12px;
-    font-weight: 800;
-    border-radius: 7px;
-    padding: 2px 8px;
-    background: var(--card2);
-    color: var(--txt);
-  }
+
   .pill.dc {
     background: var(--amber-bg);
     color: var(--amber-fg);
   }
+
   .pill.ac {
     background: var(--blue-bg);
     color: var(--blue-fg);
   }
+
   .pr {
     font-size: 13px;
     font-weight: 800;
   }
+
   .tag {
     font-size: 11.5px;
     font-weight: 800;
     border-radius: 7px;
     padding: 2px 7px;
-  }
-  .tag {
     display: inline-flex;
     align-items: center;
     gap: 4px;
   }
+
   .tag svg {
     width: 13px;
     height: 13px;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
   .tag.ag {
     background: var(--gbg);
     color: var(--g);
     border: 1px solid var(--gline);
   }
+
   .tag.bk {
     background: var(--amber-bg);
     color: var(--amber-fg);
     border: 1px solid var(--amber-line);
   }
+
   .tag.uy {
     background: var(--blue-bg);
     color: var(--blue-fg);
   }
+
   .lbl.sec2 {
     display: flex;
     align-items: center;
     gap: 6px;
     margin: 16px 0 6px;
   }
+
   .lbl.sec2 svg {
     width: 15px;
     height: 15px;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+
   .lbl.sec2.ag {
     color: var(--g);
   }
+
   .lbl.sec2.bk {
     color: var(--amber-fg);
   }
+
   .lbl.sec2.uy {
     color: var(--blue-fg);
   }
+
   .of .gn {
     color: var(--mut);
     font-weight: 600;
   }
+
   .of {
     padding: 10px 0;
     border-top: 1px solid var(--line);
   }
+
   .of:first-child {
     border-top: 0;
     padding-top: 4px;
   }
+
   .of b {
     font-weight: 800;
     font-size: 15px;
   }
+
   .of p {
     margin: 3px 0 !important;
   }
+
   .of .how {
     color: var(--mut);
   }
+
   .of a {
     font-weight: 800;
     font-size: 13px;
     text-decoration: none;
   }
+
   .tag.me {
     background: var(--amber-bg);
     color: var(--amber-fg);
     border: 1px solid var(--amber-line);
   }
+
   .more {
     display: block;
     width: 100%;
     margin: 4px 0 10px;
   }
-  .dn {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    line-height: 1.2;
-  }
-  .kv {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px 14px;
-    margin: 12px 0;
-    font-size: 14px;
-  }
-  .kv dt {
-    color: var(--mut);
-    font-weight: 600;
-  }
-  .kv dd {
-    font-weight: 700;
-  }
-  .kv small {
-    color: var(--mut);
-    font-weight: 500;
-  }
+
   .mc {
     background: var(--card2);
     border: 1px solid var(--line);
@@ -1919,10 +1966,12 @@
     flex-direction: column;
     gap: 4px;
   }
+
   .mc.mine {
     border-color: var(--g);
     background: var(--gbg);
   }
+
   .dir {
     display: flex;
     align-items: center;
@@ -1932,51 +1981,56 @@
     margin-top: 12px;
     color: var(--ink);
   }
+
   .credit {
     font-size: 11px;
     color: var(--mut);
     text-align: center;
     padding: 8px 0 2px;
   }
-  .stn .sub {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+
   .bkay {
     margin: 12px 0 4px;
     font-size: 12.5px;
     color: var(--mut);
   }
+
   .bkay summary {
     cursor: pointer;
     font-weight: 700;
     list-style: none;
   }
+
   .bkay summary::-webkit-details-marker {
     display: none;
   }
+
   .bkay p {
     margin: 6px 0 0;
     line-height: 1.45;
   }
+
   .bkay a {
     color: inherit;
   }
+
   .dacts {
     display: flex;
     gap: 8px;
     margin-bottom: 6px;
   }
+
   .dacts .primary {
     flex: 1;
   }
+
   .fb label {
     display: block;
     font-weight: 700;
     font-size: 14px;
     margin: 14px 0 6px;
   }
+
   .fb textarea,
   .fb input[type="text"],
   .fb input[type="email"] {
@@ -1988,10 +2042,12 @@
     padding: 12px;
     font: 15px var(--font);
   }
+
   .fb textarea {
     min-height: 130px;
     resize: vertical;
   }
+
   .fb .hp {
     position: absolute;
     left: -5000px;
@@ -1999,6 +2055,7 @@
     height: 1px;
     overflow: hidden;
   }
+
   .fb .ctx {
     background: var(--card2);
     border-radius: 10px;
@@ -2006,23 +2063,28 @@
     font-size: 13px;
     margin-top: 10px;
   }
+
   .seolinks {
     margin-top: 10px;
     font-size: 12.5px;
     line-height: 1.9;
   }
+
   .seolinks a {
     color: var(--mut);
   }
+
   .linkbtn {
     background: none;
     border: 0;
     padding: 8px 0 0;
     font: 700 13px var(--font);
-    color: var(--txt);
-    text-decoration: underline;
     text-underline-offset: 3px;
+    color: var(--pri);
+    text-decoration: none;
+    font-weight: 700;
   }
+
   .gbk {
     position: fixed;
     left: 12px;
@@ -2041,13 +2103,16 @@
     align-items: flex-start;
     box-shadow: var(--sh-pop);
   }
+
   .gbk[hidden] {
     display: none;
   }
+
   .gbk .gi {
     font-size: 24px;
     line-height: 1;
   }
+
   .gbk p {
     flex: 1;
     min-width: 0;
@@ -2055,16 +2120,19 @@
     font-size: 14px;
     line-height: 1.4;
   }
+
   .gbk p b {
     display: block;
     font-size: 15px;
     margin-bottom: 2px;
   }
+
   .gbk small {
     display: block;
     color: var(--mut);
     margin-top: 4px;
   }
+
   .gbk .x {
     background: none;
     border: 0;
@@ -2077,77 +2145,84 @@
     border-radius: 50%;
     margin: -8px -4px 0 0;
   }
+
   .gbk .x svg {
     width: 18px;
     height: 18px;
   }
+
   .fbmsg {
     margin-top: 12px;
     font-weight: 700;
   }
+
   .fbmsg.ok {
     color: var(--g);
   }
+
   .fbmsg.err {
     color: var(--r);
   }
 
-  @media (min-width: 900px) {
-    .sheet {
-      left: 12px;
-      right: auto;
-      top: 12px;
-      bottom: 12px;
-      width: 390px;
-      height: auto;
-      border-radius: 18px;
-    }
+  @media (width >= 900px) {
     .mapview[data-s] {
       --h: 0px;
     }
+
     .sheet {
+      inset: 12px auto 12px 12px;
+      width: 390px;
+      height: auto;
       transform: none;
       will-change: auto;
     }
+
     .panel-ust {
       transform: none;
     }
+
     .sh-b {
       padding-bottom: 14px;
     }
+
     .handle .bar,
     .sh-h .tg {
       display: none;
     }
+
     .sheet.det .handle {
       display: none;
     }
+
     .sheet.det .dhead {
       padding-top: 12px;
     }
+
     .mtop {
       left: 414px;
     }
+
     .locbtn {
       bottom: 14px;
     }
+
     .seg {
       left: 424px;
       bottom: 14px;
     }
+
     .mapmsg {
       left: 424px;
       right: 12px;
       bottom: 76px;
     }
+
     :root {
       --nav: 0px;
     }
+
     .nav {
-      left: auto;
-      right: 58px;
-      top: var(--sat);
-      bottom: auto;
+      inset: var(--sat) 58px auto auto;
       height: calc(var(--top) - var(--sat));
       width: auto;
       border: 0;
@@ -2156,6 +2231,7 @@
       gap: 4px;
       z-index: 1201;
     }
+
     .nav button {
       flex: none;
       width: 64px;
@@ -2166,18 +2242,19 @@
   a {
     color: var(--pri);
   }
-  :focus-visible {
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2.5px solid var(--pri);
     outline-offset: 2px;
     border-radius: 6px;
   }
+
   /* dokunma geri bildirimi: yerleşimi kaydırmadan hafif küçülme */
   .btn,
   .chip,
   .mbtn,
   .dhb,
   .nav button,
-  .hbtn,
   .stn,
   .fbtn {
     transition:
@@ -2187,17 +2264,19 @@
       color 0.15s ease,
       box-shadow 0.15s ease;
   }
+
   .btn:active,
   .chip:active,
   .mbtn:active,
   .dhb:active,
-  .fbtn:active,
-  .hbtn:active {
+  .fbtn:active {
     transform: scale(0.96);
   }
+
   .stn:active {
     transform: scale(0.99);
   }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -2206,8 +2285,11 @@
       animation: none !important;
     }
   }
+
   /* üst çubuk */
+
   /* alt çubuk */
+
   /* düğmeler */
   .btn {
     border-radius: var(--r-md);
@@ -2218,29 +2300,31 @@
     background: var(--ctl);
     color: var(--txt);
   }
+
   .btn.primary {
     background: var(--fill);
     border-color: var(--fill);
     color: var(--on-fill);
     box-shadow: 0 1px 2px var(--pri-sh);
   }
+
   .btn.primary:active {
     background: var(--fill-d);
     border-color: var(--fill-d);
   }
+
   .btn:disabled {
     opacity: 0.5;
   }
-  .linkbtn {
-    color: var(--pri);
-    text-decoration: none;
-    font-weight: 700;
-  }
+
   .linkbtn.danger {
     color: var(--r);
   }
+
   /* çipler */
   .chip {
+    flex: none;
+    color: var(--txt);
     min-height: 44px;
     padding: 10px 16px;
     border-radius: 999px;
@@ -2248,139 +2332,198 @@
     font: 600 14px var(--font);
     background: var(--ctl);
   }
+
   .chip[aria-pressed="true"] {
     background: var(--fill);
     border-color: var(--fill);
     color: var(--on-fill);
   }
+
   .chip.ag[aria-pressed="true"] {
     background: var(--g-fill);
     border-color: var(--g-fill);
     color: var(--on-g);
   }
+
   .chip.setup {
+    border-style: dashed;
     color: var(--pri);
     border-color: var(--pri-line);
     background: var(--pri-soft);
   }
+
   .sortbar .chip {
+    font-size: 13px;
     min-height: 38px;
     padding: 7px 14px;
   }
+
   /* giriş alanları */
+
   /* kartlar ve bölümler */
   .det {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--txt2);
   }
+
   /* harita üstü ileti */
-  .mapmsg {
-    border-radius: var(--r-md);
-    box-shadow: var(--sh-2);
-  }
+
   /* alt pencere ve çekmeceler */
-  .sheet {
-    border-radius: var(--r-xl) var(--r-xl) 0 0;
-    box-shadow: var(--sh-3);
-  }
+
   .handle .bar {
+    border-radius: 3px;
     width: 40px;
     height: 4px;
     background: var(--grip);
   }
+
   .sh-h {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--mut);
     font-weight: 600;
   }
-  .sh-h b {
-    font-weight: 800;
-  }
+
   .sh-h .tg,
   .back {
     color: var(--pri);
   }
-  .fsheet {
-    border-radius: var(--r-xl) var(--r-xl) 0 0;
-  }
+
   .fs-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 8px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
+
   .fs-h button {
+    background: none;
+    border: 0;
+    color: var(--mut);
+    display: grid;
+    place-items: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
   }
-  .bd {
-    background: var(--scrim);
-  }
+
   .stn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    color: var(--txt);
+    margin-bottom: 8px;
     border-radius: var(--r-md);
     padding: 14px;
     border: 1px solid var(--line);
   }
+
   .stn.sel {
     border-color: var(--pri);
     box-shadow: 0 0 0 1px var(--pri);
   }
+
   .stn .nm {
+    font-size: 16px;
+    line-height: 1.25;
+    flex: 1;
+    min-width: 0;
+    letter-spacing: -0.2px;
     font-weight: 800;
   }
+
   .stn .ds {
+    flex: none;
+    font-size: 14px;
     font-weight: 700;
     color: var(--mut);
   }
+
   .pill {
+    font-size: 12px;
+    padding: 2px 8px;
+    background: var(--card2);
+    color: var(--txt);
     border-radius: 8px;
     font-weight: 700;
   }
+
   .dn {
+    font-size: 19px;
+    line-height: 1.2;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
-  .cmps {
-    border-radius: var(--r-md);
-  }
+
   .cmp .cn {
+    font-size: 14.5px;
+    flex: 1;
+    min-width: 0;
     font-weight: 700;
   }
+
   .cmp .cr {
+    font-size: 14px;
+    color: var(--g);
+    text-align: right;
+    max-width: 55%;
     font-weight: 800;
   }
-  .install {
-    border-radius: var(--r-lg);
-  }
+
   .install .ok {
+    border: 0;
+    border-radius: 10px;
+    font: 800 14px var(--font);
+    padding: 9px 12px;
+    white-space: nowrap;
     background: var(--fill);
     color: var(--on-fill);
     font-family: var(--font);
   }
+
   /* telefonda pencere tam açıkken hızlı filtreler gizlenir; arama kutusu üst sırada tek başına (akım düğmeleri altta) */
-  @media (max-width: 899px) {
+  @media (width <= 899px) {
     .mapview[data-s="full"] .qf {
       display: none;
     }
+
     .mtop .msearch {
       max-width: none;
     }
   }
-  @media (min-width: 900px) {
+
+  @media (width >= 900px) {
     .sheet {
       border-radius: var(--r-lg);
     }
+
     .fsheet {
       border-radius: var(--r-xl);
     }
   }
+
   /* Leaflet denetimleri temaya uyar (döşemelere dokunulmaz): atıf ve yakınlaştırma da harita denetimleriyle aynı cam */
   .leaflet-container .leaflet-control-attribution {
     background: var(--glass);
     color: var(--txt2);
-    border-radius: 8px 0 0 0;
+    border-radius: 8px 0 0;
     padding: 1px 7px;
     font-size: 11px;
   }
+
   .leaflet-container .leaflet-control-attribution a {
     color: var(--pri);
   }
+
   .leaflet-touch .leaflet-bar,
   .leaflet-bar {
     border: 0;
@@ -2390,21 +2533,25 @@
     border-radius: var(--r-md);
     overflow: hidden;
   }
+
   .leaflet-bar a,
   .leaflet-touch .leaflet-bar a {
     background: var(--glass);
     color: var(--on-glass);
     border-bottom: 1px solid var(--glass-line);
   }
+
   .leaflet-bar a:hover,
   .leaflet-bar a:focus {
     background: var(--glass-h);
     color: var(--on-glass);
   }
+
   .leaflet-bar a.leaflet-disabled {
     background: var(--glass);
     color: var(--mut);
   }
+
   /* Harita araması: üst sıradaki cam denetimlerle aynı biçimde alan. Odaklanınca telefonda akım düğmelerinin yerini alır;
    sonuçlar alanın hemen altındaki listede (klavye açıkken de görünür), dokunulan istasyona gidilir ve detayı açılır. */
   .msearch {
@@ -2422,11 +2569,13 @@
       inset 0 0 0 1px var(--glass-line),
       var(--sh-ctl);
   }
+
   .msearch:focus-within {
     box-shadow:
       inset 0 0 0 2px var(--pri),
       var(--sh-ctl);
   }
+
   .msearch > svg {
     flex: none;
     width: 20px;
@@ -2434,6 +2583,7 @@
     margin: 0 0 0 12px;
     color: var(--on-glass);
   }
+
   .msearch input {
     flex: 1;
     min-width: 0;
@@ -2447,13 +2597,16 @@
     -webkit-appearance: none;
     appearance: none;
   }
+
   .msearch input::placeholder {
     color: var(--mut);
     opacity: 1;
   }
+
   .msearch input::-webkit-search-cancel-button {
     display: none;
   }
+
   .msearch .mqx {
     flex: none;
     width: 44px;
@@ -2465,16 +2618,19 @@
     place-items: center;
     border-radius: 50%;
   }
+
   .msearch .mqx svg {
     width: 18px;
     height: 18px;
   }
+
   .msearch.on {
     background: var(--pri-soft);
     box-shadow:
       inset 0 0 0 1px var(--pri-line),
       var(--sh-ctl);
   }
+
   .mqr {
     top: 64px;
     left: 10px;
@@ -2489,40 +2645,7 @@
     box-shadow: var(--sh-pop);
     overscroll-behavior: contain;
   }
-  .mqh {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 8px 8px 14px;
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    background: var(--card);
-    z-index: 1;
-  }
-  .mqh .n {
-    flex: 1;
-    min-width: 0;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--mut);
-  }
-  .mqh .n b {
-    color: var(--txt);
-    font-weight: 800;
-  }
-  .mqh .btn {
-    min-height: 44px;
-    padding: 8px 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-  }
-  .mqh .btn svg {
-    width: 18px;
-    height: 18px;
-  }
+
   .mqi {
     display: flex;
     align-items: center;
@@ -2537,17 +2660,17 @@
     text-align: left;
     font: inherit;
   }
-  .mqh + .mqi {
-    border-top: 0;
-  }
+
   .mqi:hover,
   .mqi:focus-visible {
     background: var(--card2);
   }
+
   .mqi .mt {
     flex: 1;
     min-width: 0;
   }
+
   .mqi .t1 {
     display: block;
     font-weight: 800;
@@ -2557,6 +2680,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
   .mqi .t2 {
     display: block;
     font-size: 12.5px;
@@ -2567,33 +2691,31 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
   .mqi mark {
     background: none;
     color: var(--pri-strong);
     font-weight: 800;
   }
+
   .mqi .ds {
     flex: none;
     font-size: 13px;
     font-weight: 700;
     color: var(--mut);
   }
+
   .mqe {
     padding: 14px;
     font-size: 14px;
     color: var(--mut);
     font-weight: 600;
   }
+
   .mqe .btn {
     margin-top: 10px;
   }
-  .mqmore {
-    padding: 10px 14px 12px;
-    font-size: 13px;
-    color: var(--mut);
-    font-weight: 600;
-    border-top: 1px solid var(--line);
-  }
+
   /* Etkin harita filtresi (kampanya / arama): haritanın üstünde kaldırılabilir çip. Seçili denetim gibi --pri zemin. */
   .fchips {
     top: 64px;
@@ -2605,6 +2727,7 @@
     gap: 6px;
     pointer-events: none;
   }
+
   .fchip {
     pointer-events: auto;
     max-width: 100%;
@@ -2616,6 +2739,7 @@
     color: var(--on-fill);
     box-shadow: 0 2px 10px var(--pri-sh);
   }
+
   .fchip .fl {
     flex: 1;
     min-width: 0;
@@ -2630,17 +2754,21 @@
     gap: 7px;
     min-height: 44px;
   }
+
   .fchip .fl svg {
     flex: none;
     width: 17px;
     height: 17px;
   }
+
   .fchip .ft {
     min-width: 0;
   }
+
   .fchip .ft b {
     font-weight: 800;
   }
+
   .fchip .ft span {
     display: block;
     font-size: 12px;
@@ -2650,6 +2778,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
   .fchip .fx {
     flex: none;
     width: 44px;
@@ -2661,43 +2790,43 @@
     place-items: center;
     border-radius: var(--r-md);
   }
+
   .fchip .fx svg {
     width: 18px;
     height: 18px;
   }
+
   .fchip button:focus-visible {
     outline: 2.5px solid var(--on-pri);
     outline-offset: -4px;
   }
+
   .mapview.srch .fchips,
   .mapview.srch .qf {
     display: none;
   }
+
   /* Filtre penceresi: akım türü, göster, uygulama ve marka çipleri (ana ekrandaki #seg / #qf düğmeleriyle aynı durum) */
   .fs-b .chips .chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
   }
+
   .fs-b .chips .chip svg {
     width: 18px;
     height: 18px;
     margin: 0;
-    fill: currentColor;
+    fill: currentcolor;
     stroke: none;
   }
+
   .fs-b .chip small {
     font-size: 12px;
     font-weight: 700;
     opacity: 0.75;
   }
-  .fs-b .chip .fxs {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.4;
-  }
+
   .fs-b h3 small {
     font-weight: 600;
     letter-spacing: 0;
@@ -2705,23 +2834,29 @@
     font-size: 12.5px;
     margin-left: 4px;
   }
+
   .fs-b h3 + .note {
     margin: -4px 0 8px;
   }
+
   /* Harita filtreleri penceresi: ayarlar ekranı gibi gruplanmış satırlar (kart içinde ince ayraçlı), ince ve küçük yazı; açıklamalar ⓘ'de */
   .mfs {
     --grp: #fff;
   }
+
   :root[data-theme="dark"] .mfs {
     --grp: var(--card2);
   }
+
   .mfs .fs-h {
     padding: 12px 12px 4px 18px;
   }
+
   .mfs .fs-b {
     position: relative;
     padding: 0 16px 14px;
   }
+
   .mfs .fsh {
     display: flex;
     align-items: center;
@@ -2729,9 +2864,11 @@
     margin: 16px 4px 6px;
     min-height: 28px;
   }
+
   .mfs .fs-b > .fsh:first-child {
     margin-top: 4px;
   }
+
   .mfs .fsh h3 {
     margin: 0;
     font-size: 11px;
@@ -2740,23 +2877,27 @@
     text-transform: uppercase;
     color: var(--mut);
   }
+
   .mfs .fsh .ibtn {
     width: 32px;
     height: 32px;
-    margin: -6px 0 -6px 0;
+    margin: -6px 0;
     border-radius: 50%;
   }
+
   .mfs .fsh .ibtn svg,
   .mfs .tg .ibtn svg {
     width: 15px;
     height: 15px;
   }
+
   .mfs .flist {
     background: var(--grp);
     border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
   }
+
   .mfs .frow {
     display: flex;
     align-items: center;
@@ -2772,6 +2913,7 @@
     cursor: pointer;
     position: relative;
   }
+
   .mfs .frow + .frow::before {
     content: "";
     position: absolute;
@@ -2780,18 +2922,22 @@
     right: 0;
     border-top: 1px solid var(--line);
   }
+
   .mfs .frow[hidden] {
     display: none;
   }
+
   .mfs .frow:active {
     background: var(--ctl);
     transform: none;
   }
+
   .mfs .frow:focus-visible {
     outline: 2px solid var(--pri);
     outline-offset: -2px;
     border-radius: 14px;
   }
+
   .mfs .fic {
     flex: none;
     width: 20px;
@@ -2799,15 +2945,18 @@
     place-items: center;
     color: var(--ico);
   }
+
   .mfs .fic svg {
     width: 17px;
     height: 17px;
   }
+
   .mfs .fic .bdot {
     margin: 0;
     width: 10px;
     height: 10px;
   }
+
   .mfs .fad {
     flex: 1;
     min-width: 0;
@@ -2815,6 +2964,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
   .mfs .fn {
     flex: none;
     font-size: 13px;
@@ -2822,6 +2972,7 @@
     color: var(--mut);
     font-variant-numeric: tabular-nums;
   }
+
   .mfs .fck {
     flex: none;
     width: 18px;
@@ -2829,6 +2980,7 @@
     display: grid;
     place-items: center;
   }
+
   .mfs .frow[aria-pressed="true"] .fck::after {
     content: "";
     width: 10px;
@@ -2837,45 +2989,55 @@
     border-width: 0 0 2px 2px;
     transform: translateY(-2px) rotate(-45deg);
   }
+
   .mfs .frow[aria-pressed="true"] .fic {
     color: var(--pri);
   }
+
   .mfs .frow[aria-pressed="true"] .fad {
     color: var(--pri-strong);
     font-weight: 800;
   }
+
   .mfs .frow:disabled {
     cursor: default;
   }
+
   .mfs .frow:disabled > * {
     opacity: 0.4;
   }
+
   .mfs .frow .fx {
     flex: none;
     display: grid;
     place-items: center;
     color: var(--mut);
   }
+
   .mfs .frow .fx svg {
     width: 16px;
     height: 16px;
   }
+
   .mfs .fmore .fad {
     color: var(--pri-strong);
     font-weight: 700;
   }
+
   .mfs .fmore .fck::after {
     content: "›";
     font-size: 18px;
     line-height: 1;
     color: var(--mut);
   }
+
   .mfs .fbos {
     margin: 2px 4px 0;
     font-size: 13px;
     font-weight: 600;
     color: var(--mut);
   }
+
   /* Akım türü: üç parçalı ince düğme grubu */
   .mfs .segc {
     display: grid;
@@ -2886,6 +3048,7 @@
     border: 1px solid var(--line);
     border-radius: 12px;
   }
+
   .mfs .segc button {
     min-height: 36px;
     border: 0;
@@ -2899,30 +3062,36 @@
     padding: 0 6px;
     align-items: center;
   }
+
   .mfs .segc button small {
     font-size: 11px;
     font-weight: 700;
     color: var(--mut);
   }
+
   .mfs .segc button:disabled {
     opacity: 0.4;
     cursor: default;
   }
+
   .mfs .segc button[aria-pressed="true"] {
     background: var(--grp);
     color: var(--pri-strong);
     font-weight: 800;
     box-shadow:
-      0 1px 3px rgba(15, 23, 42, 0.14),
+      0 1px 3px rgb(15 23 42 / 14%),
       inset 0 0 0 1px var(--pri-line);
   }
+
   .mfs .segc button[aria-pressed="true"] small {
     color: var(--pri);
   }
+
   .mfs .segc button:focus-visible {
     outline: 2px solid var(--pri);
     outline-offset: 1px;
   }
+
   /* Marka araması: yapışkan kutu (liste altından akar) */
   .mfs .mbqw {
     position: sticky;
@@ -2935,6 +3104,7 @@
     padding: 4px 16px 6px;
     background: var(--card);
   }
+
   .mfs .mbqw svg {
     position: absolute;
     left: 28px;
@@ -2943,6 +3113,7 @@
     color: var(--mut);
     pointer-events: none;
   }
+
   .mfs .mbq {
     width: 100%;
     height: 40px;
@@ -2953,23 +3124,28 @@
     color: var(--txt);
     font: 600 16px var(--font);
   }
+
   #mq::placeholder {
     font-size: 15px;
   }
+
   .mfs .mbq:focus {
     outline: 2px solid var(--pri);
     outline-offset: -1px;
     border-color: transparent;
   }
+
   /* Yol üstü penceresi: yer önerileri arama sonuçlarıyla aynı satır biçiminde */
   .fyi {
     display: inline-grid;
     place-items: center;
   }
+
   .fyi svg {
     width: 20px;
     height: 20px;
   }
+
   /* Aranan yer kartı (listenin üstünde) ve rota menüsü: sapma seçimi yatay kaydırılan çipler */
   .yerk {
     margin: 0 0 12px;
@@ -2978,11 +3154,13 @@
     border-radius: var(--r-md);
     background: var(--card);
   }
+
   .yerk-h {
     display: flex;
     align-items: center;
     gap: 10px;
   }
+
   .yerk-h .yi {
     flex: none;
     width: 36px;
@@ -2993,19 +3171,23 @@
     background: #ffedd5;
     color: #ea580c;
   }
+
   .yerk-h .yi svg {
     width: 20px;
     height: 20px;
   }
+
   .yerk-h .mt {
     flex: 1;
     min-width: 0;
   }
+
   .yerk-h b {
     display: block;
     font-size: 16px;
     line-height: 1.25;
   }
+
   .yerk-h small {
     display: block;
     color: var(--mut);
@@ -3013,6 +3195,7 @@
     line-height: 1.35;
     margin-top: 1px;
   }
+
   .yerk-h .yx {
     flex: none;
     width: 40px;
@@ -3025,10 +3208,12 @@
     place-items: center;
     border-radius: 50%;
   }
+
   .yerk-h .yx svg {
     width: 18px;
     height: 18px;
   }
+
   .yerk-r {
     width: 100%;
     min-height: 48px;
@@ -3039,10 +3224,12 @@
     gap: 8px;
     font-size: 15px;
   }
+
   .yerk-r svg {
     width: 22px;
     height: 22px;
   }
+
   .ysh2 {
     margin: 12px 0 4px;
     font-size: 12px;
@@ -3051,6 +3238,7 @@
     text-transform: uppercase;
     color: var(--mut);
   }
+
   .ysk {
     display: flex;
     gap: 6px;
@@ -3059,24 +3247,30 @@
     margin: 0 -12px;
     padding: 2px 12px 4px;
   }
+
   .ysk::-webkit-scrollbar {
     display: none;
   }
+
   .ysk .chip {
     flex: none;
   }
+
   .ysm {
     margin: 6px 0 0;
     font-size: 13.5px;
     color: var(--mut);
     font-weight: 600;
   }
+
   .ysm:empty {
     display: none;
   }
+
   .ysm.bad {
     color: var(--bad, #b91c1c);
   }
+
   .yum .btn {
     display: flex;
     width: 100%;
@@ -3086,18 +3280,22 @@
     justify-content: center;
     font-size: 15px;
   }
+
   .yum .ysh2 {
     margin-top: 2px;
     padding: 0 6px;
   }
+
   .yum .ysk {
     margin: 0 -12px;
     padding: 2px 12px 4px;
   }
+
   /* Konum işareti: rota çizgisinin ve istasyon işaretlerinin üstünde (ayrı katman); yön biliniyorsa ok */
   .mek {
     position: relative;
   }
+
   .mek .mnok {
     position: absolute;
     left: 5px;
@@ -3108,9 +3306,10 @@
     background: #2563eb;
     border: 3px solid #fff;
     box-shadow:
-      0 0 0 6px rgba(37, 99, 235, 0.22),
-      0 2px 6px rgba(15, 23, 42, 0.45);
+      0 0 0 6px rgb(37 99 235 / 22%),
+      0 2px 6px rgb(15 23 42 / 45%);
   }
+
   .mek .mok {
     position: absolute;
     left: 0;
@@ -3119,9 +3318,11 @@
     height: 28px;
     display: none;
   }
+
   .mek.yon .mok {
     display: block;
   }
+
   .mek .mok::before {
     content: "";
     position: absolute;
@@ -3131,21 +3332,25 @@
     border-bottom: 13px solid #2563eb;
     filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff);
   }
+
   .yerpin svg {
     width: 34px;
     height: 34px;
     color: #ea580c;
-    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.45));
+    filter: drop-shadow(0 2px 3px rgb(15 23 42 / 45%));
   }
+
   .ys .ysm {
     margin: 12px 0 0;
     font-size: 13px;
     color: var(--mut);
     line-height: 1.45;
   }
+
   .ys .ysm.bad {
     color: var(--bad, #b91c1c);
   }
+
   /* İstasyon çevresi (market, restoran…): listede küçük emojiler, detayda adlarıyla */
   .stn .r3 {
     display: flex;
@@ -3157,6 +3362,7 @@
     color: var(--mut);
     font-weight: 600;
   }
+
   .cvr {
     display: inline-flex;
     gap: 3px;
@@ -3165,6 +3371,7 @@
     letter-spacing: 1px;
     align-items: center;
   }
+
   .zlg {
     display: inline-block;
     width: 16px;
@@ -3173,27 +3380,33 @@
     vertical-align: -3px;
     flex: none;
   }
+
   .zlg.sbk {
-    background-image: url(/icons/zincir-starbucks.png);
+    background-image: url("/icons/zincir-starbucks.png");
     border-radius: 4px;
   }
+
   .zlg.kyb {
-    background-image: url(/icons/zincir-kofteciyusuf.png);
+    background-image: url("/icons/zincir-kofteciyusuf.png");
     border-radius: 50%;
   }
+
   .cvchips.yalt .chip small {
     font-weight: 600;
     opacity: 0.75;
     margin-left: 2px;
   }
+
   .zl {
     margin-top: 2px;
   }
+
   .zl summary {
     cursor: pointer;
     color: var(--pri);
     font-weight: 600;
   }
+
   .zl ul {
     margin: 6px 0 0;
     padding: 0;
@@ -3201,58 +3414,70 @@
     display: grid;
     gap: 4px;
   }
+
   .zl li {
     display: flex;
     justify-content: space-between;
     gap: 10px;
   }
+
   .zl li small {
     color: var(--muted, #64748b);
   }
+
   .cvd {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
   }
+
   .cvd span {
     white-space: nowrap;
   }
+
   .cvchips {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     margin: 0 -12px 8px;
-    padding: 2px 12px 2px;
+    padding: 2px 12px;
     scrollbar-width: none;
   }
+
   .cvchips::-webkit-scrollbar {
     display: none;
   }
+
   .cvchips .chip {
     min-height: 32px;
     padding: 5px 10px;
     font-size: 13px;
     flex: none;
   }
+
   /* Tanımsız istasyonlar: anahtar satırı */
   .mfs .ftek {
     margin-top: 16px;
   }
+
   .mfs .tg {
     cursor: default;
     gap: 4px;
   }
+
   .mfs .tg label {
     cursor: pointer;
     align-self: stretch;
     display: flex;
     align-items: center;
   }
+
   .mfs .tg .ibtn {
     width: 32px;
     height: 32px;
     margin: 0;
   }
+
   .mfs .sw {
     flex: none;
     appearance: none;
@@ -3266,6 +3491,7 @@
     cursor: pointer;
     transition: background-color 0.15s;
   }
+
   .mfs .sw::after {
     content: "";
     position: absolute;
@@ -3275,43 +3501,44 @@
     height: 18px;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.3);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 30%);
     transition: transform 0.15s;
   }
+
   .mfs .sw:checked {
     background: var(--fill);
   }
+
   .mfs .sw:checked::after {
     transform: translateX(16px);
   }
+
   .mfs .sw:focus-visible {
     outline: 2px solid var(--pri);
     outline-offset: 2px;
   }
+
   /* Alt çubuk: daha ince; marka araması sırasında pencere tam boy, klavye açıkken gizli */
   .mfs .fs-f {
     padding: 8px 16px;
     gap: 8px;
   }
+
   .mfs .fs-f .btn {
     min-height: 42px;
     padding: 8px 14px;
   }
+
   .mfs.ara {
-    height: 88vh;
     height: 88dvh;
   }
-  .mfs.kb {
-    height: auto;
-  }
-  .mfs.kb .fs-f {
-    display: none;
-  }
-  @media (min-width: 900px) {
+
+  @media (width >= 900px) {
     .mfs.ara {
       height: auto;
     }
   }
+
   /* Arama sonuçları: yerler (il / ilçe) ve istasyonlar ayrı başlıkla */
   .mqs {
     padding: 10px 14px 4px;
@@ -3321,9 +3548,11 @@
     text-transform: uppercase;
     color: var(--mut);
   }
+
   .mqi.yer {
     min-height: 50px;
   }
+
   .mqi .yi {
     flex: none;
     width: 32px;
@@ -3334,17 +3563,12 @@
     background: var(--pri-soft);
     color: var(--pri-strong);
   }
+
   .mqi .yi svg {
     width: 17px;
     height: 17px;
   }
-  .mqi .t3 {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 6px;
-    margin-top: 4px;
-  }
+
   .mqi .ag {
     display: inline-flex;
     align-items: center;
@@ -3354,52 +3578,35 @@
     color: var(--txt);
     max-width: 100%;
   }
+
   .mqi .ag .bdot {
     margin: 0;
     width: 10px;
     height: 10px;
   }
+
   .mqi .pill {
     font-size: 11px;
     padding: 1px 6px;
   }
+
   .mqi .pr {
     font-size: 12px;
     font-weight: 700;
     color: var(--txt);
   }
+
   .mqi .pr.deal {
     color: var(--g);
   }
-  .mqi.stn2 {
-    align-items: flex-start;
-  }
-  .mqi.stn2 .ds {
-    margin-top: 2px;
-  }
-  .mqall {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    min-height: 48px;
-    border: 0;
-    border-top: 1px solid var(--line);
-    background: none;
-    color: var(--pri-strong);
-    font: 700 14px var(--font);
-  }
-  .mqall svg {
-    width: 18px;
-    height: 18px;
-  }
+
   /* Kampanya kartı: "Haritada gör" ve "Resmi sayfa" yan yana; ikisi de 44 px dokunma hedefi */
-  @media (min-width: 900px) {
+  @media (width >= 900px) {
     .fchips {
       left: 414px;
       right: 66px;
     }
+
     .mqr {
       left: 414px;
       right: auto;
@@ -3412,56 +3619,68 @@
 html.harita-sayfa body {
   overflow: hidden;
 }
+
 .mapview {
   height: calc(100dvh - var(--top) - var(--nav));
 }
+
 .sh-h .tg.grp {
   color: var(--mut);
 }
+
 .mbq-bos {
   height: 60dvh;
 }
-@media (min-width: 900px) {
+
+@media (width >= 900px) {
   :root {
     --nav: 0px;
   }
 }
+
 /* Pencereler (<dialog>): içerik ana sitedeki çekmece düzeniyle */
 dialog.mfs .fs-b,
 dialog.wk-yardim .fs-b {
   flex: 1;
   min-height: 0;
 }
+
 dialog.mfs .fs-f,
 dialog.wk-yardim .fs-f {
   padding-bottom: max(12px, var(--sa));
 }
+
 dialog.mfs.ara {
   height: 88dvh;
 }
+
 /* Çekmece pencereleri (.fsheet) ve uygulama menüsü (.yol) <dialog> olarak */
 dialog.fsheet {
   margin: 0;
   padding: 0 0 var(--sa);
   border: 0;
-  inset: auto 0 0 0;
+  inset: auto 0 0;
   width: 100%;
   max-width: 100%;
   max-height: 88dvh;
 }
+
 dialog.fsheet:not([open]),
 dialog.yol:not([open]) {
   display: none;
 }
+
 dialog.fsheet::backdrop {
-  background: var(--scrim, rgb(15 23 42 / 0.4));
+  background: var(--scrim, rgb(15 23 42 / 40%));
 }
-@media (min-width: 900px) {
+
+@media (width >= 900px) {
   dialog.fsheet {
     inset: 50% auto auto 50%;
     width: 520px;
   }
 }
+
 dialog.yol {
   margin: 0;
   padding: 0;
@@ -3472,19 +3691,23 @@ dialog.yol {
   max-height: 100%;
   background: transparent;
 }
+
 dialog.yol::backdrop {
   background: transparent;
 }
+
 dialog.yol .yol-k {
   animation: none;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
+
 .wk-yol .yol-k > .btn,
 .yum .yol-k > .btn {
   width: 100%;
 }
+
 /* Hızlı kurulum (profil/Kurulum.tsx): uygulama çiplerindeki simge yazıyla aynı satırda */
 dialog.ob .chip svg {
   display: inline-block;
@@ -3499,10 +3722,12 @@ dialog.ob .chip svg {
   gap: 10px;
   align-items: center;
 }
+
 .dhead .dtx {
   flex: 1;
   min-width: 0;
 }
+
 .dhead .dn {
   margin: 0;
   font-size: 18px;
@@ -3511,19 +3736,23 @@ dialog.ob .chip svg {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .dhead .alt {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 1px;
 }
+
 .dhead .dds {
   margin-left: 0;
   flex: none;
 }
+
 .sheet.det .sh-b {
   padding-top: 2px;
 }
+
 /* Soket durumu: her soket bir kutu */
 .sk {
   display: flex;
@@ -3533,12 +3762,14 @@ dialog.ob .chip svg {
   margin: 4px 0 12px;
   min-height: 24px;
 }
+
 .sk-k {
   display: inline-flex;
   gap: 4px;
   align-items: center;
   flex-wrap: wrap;
 }
+
 .sk-k i {
   display: block;
   width: 18px;
@@ -3547,6 +3778,7 @@ dialog.ob .chip svg {
   background: var(--line2);
   position: relative;
 }
+
 .sk-k i::after {
   content: "";
   position: absolute;
@@ -3555,39 +3787,48 @@ dialog.ob .chip svg {
   bottom: 4px;
   height: 3px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgb(255 255 255 / 75%);
 }
+
 .sk-k i.b {
   background: var(--g);
 }
+
 .sk-k i.d {
   background: var(--amber-dot);
 }
+
 .sk-k i.a {
   background: var(--r);
 }
+
 .sk-k i.u {
   background: var(--line2);
 }
+
 .sk-k small {
   font-size: 12px;
   font-weight: 700;
   color: var(--mut);
   margin-left: 2px;
 }
+
 .sk.bekle .sk-k i {
   animation: skNabiz 1.2s ease-in-out infinite;
 }
+
 @keyframes skNabiz {
   50% {
     opacity: 0.45;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .sk.bekle .sk-k i {
     animation: none;
   }
 }
+
 .sk-t {
   display: inline-flex;
   gap: 10px;
@@ -3595,22 +3836,28 @@ dialog.ob .chip svg {
   font-weight: 600;
   color: var(--mut);
 }
+
 .sk-t b {
   font-size: 16px;
   font-weight: 800;
 }
+
 .sk-t .b b {
   color: var(--g);
 }
+
 .sk-t .d b {
   color: var(--amber-dot);
 }
+
 .sk-t .a b {
   color: var(--r);
 }
+
 .sk-t.sn {
   font-size: 13px;
 }
+
 /* Fiyat + tür/güç/soket kutuları */
 .dbil {
   display: grid;
@@ -3619,6 +3866,7 @@ dialog.ob .chip svg {
   align-items: stretch;
   margin: 0 0 12px;
 }
+
 .dfy {
   display: flex;
   flex-direction: column;
@@ -3630,51 +3878,61 @@ dialog.ob .chip svg {
   padding: 10px 14px;
   min-width: 132px;
 }
+
 .dfy s {
   color: var(--mut);
   font-weight: 700;
   font-size: 14px;
   line-height: 1.1;
 }
+
 .dfy .v {
   display: flex;
   align-items: baseline;
   gap: 4px;
   color: var(--txt);
 }
+
 .dfy .v b {
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
+
 .dfy .v small {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--mut);
 }
+
 .dfy .v.deal b,
 .dfy .v.deal small {
   color: var(--g);
 }
+
 .dfy .v .ibtn {
   align-self: center;
   margin: -10px -8px -10px -2px;
 }
+
 .dfy .v b.ozf {
   font-size: 16px;
   line-height: 1.3;
 }
+
 .dfy .k {
   font-size: 12px;
   font-weight: 800;
   color: var(--mut);
   letter-spacing: 0.02em;
 }
+
 .dfy.ind {
   background: var(--gbg);
   border-color: var(--gline);
 }
+
 .dtk {
   display: flex;
   flex-direction: column;
@@ -3682,6 +3940,7 @@ dialog.ob .chip svg {
   gap: 8px;
   min-width: 0;
 }
+
 .dtk > span {
   display: flex;
   align-items: center;
@@ -3691,37 +3950,45 @@ dialog.ob .chip svg {
   min-width: 0;
   line-height: 1.25;
 }
+
 .dtk svg {
   flex: none;
   width: 20px;
   height: 20px;
 }
+
 .dtk .dg svg {
   fill: #ffc800;
   stroke: #e0a100;
   stroke-width: 1;
   stroke-linejoin: round;
 }
+
 .dtk .dg.ac svg {
   fill: var(--blue-fg);
   stroke: none;
 }
+
 .dtk .ds2 svg {
   fill: none;
   stroke: var(--txt2);
   stroke-width: 1.6;
 }
+
 .dtk small {
   color: var(--mut);
   font-weight: 600;
   font-size: 13px;
 }
+
 .dyk {
   margin: 0 0 12px;
 }
+
 .dyk .cvd {
   gap: 6px;
 }
+
 .dyk .cvd > span {
   display: inline-flex;
   align-items: center;
@@ -3733,9 +4000,11 @@ dialog.ob .chip svg {
   font-size: 13px;
   font-weight: 600;
 }
+
 .dyk .zl {
   margin-top: 8px;
 }
+
 .dek {
   list-style: none;
   margin: 0 0 12px;
@@ -3746,36 +4015,43 @@ dialog.ob .chip svg {
   font-size: 14px;
   font-weight: 600;
 }
+
 .dek li {
   display: flex;
   gap: 8px;
   align-items: center;
 }
+
 .dek .gi {
   display: grid;
   place-items: center;
   color: var(--mut);
 }
+
 .dek .gi svg {
   width: 18px;
   height: 18px;
   fill: none;
-  stroke: currentColor;
+  stroke: currentcolor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .sheet.det .dacts {
   margin-top: 0;
 }
+
 /* Detay tam açılınca haritanın üstünü örter: arama, süzgeçler ve harita düğmeleri gizlenir */
-@media (max-width: 899.98px) {
+@media (width <= 899.98px) {
   .mapview.detay[data-s="full"] {
     --h: 100cqh;
   }
+
   .mapview.detay[data-s="full"] .ov {
     visibility: hidden;
   }
+
   .mapview.detay[data-s="full"] .sheet {
     border-radius: 0;
     box-shadow: none;
@@ -3789,9 +4065,11 @@ dialog.ob .chip svg {
   column-gap: 12px;
   align-items: start;
 }
+
 .stn .sl {
   min-width: 0;
 }
+
 .stn .sr {
   display: flex;
   flex-direction: column;
@@ -3799,55 +4077,67 @@ dialog.ob .chip svg {
   gap: 2px;
   text-align: right;
 }
+
 .stn .sr .ds {
   font-size: 13px;
   line-height: 1.3;
 }
+
 .stn .fy {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   margin-top: 4px;
 }
+
 .stn .fy s {
   font-size: 12.5px;
   line-height: 1.1;
 }
+
 .stn .fy > span {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   line-height: 1.1;
 }
+
 .stn .fy b {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
 .stn .fy small {
   font-size: 11px;
   font-weight: 700;
   color: var(--mut);
 }
+
 .stn .fy .pr {
   color: var(--txt);
 }
+
 .stn .fy .deal b,
 .stn .fy .deal small {
   color: var(--g);
 }
+
 /* Detayda tutamak yalnızca çubuk: başlık satırı hemen altında başlar (başlık satırı da sürüklenir) */
 .sheet.det .sh-h {
   display: none;
 }
+
 .sheet.det .handle {
   min-block-size: 24px;
   padding: 8px 14px 6px;
 }
+
 /* Arama kutusu: odak halkası kutunun kendisinde (sarı çerçeve); içteki yazı alanına ayrıca siyah çerçeve çizilmez */
 .msearch input:focus-visible {
   outline: none;
 }
+
 /* Aranan yer kartı: Rota planla (birincil) ve Yol üstü istasyonlar yan yana; dar ekranda alt alta */
 .yerk-d {
   display: grid;
@@ -3855,6 +4145,7 @@ dialog.ob .chip svg {
   gap: 8px;
   margin-top: 10px;
 }
+
 .yerk-d .yerk-r {
   margin-top: 0;
   min-width: 0;
@@ -3863,11 +4154,13 @@ dialog.ob .chip svg {
   text-align: center;
   line-height: 1.2;
 }
-@media (max-width: 359.98px) {
+
+@media (width <= 359.98px) {
   .yerk-d {
     grid-template-columns: 1fr;
   }
 }
+
 /* Ağın saat bazlı indirimi (detay satırı): adın önünde küçük saat simgesi */
 .nl .nk .nsa {
   display: inline-flex;
@@ -3875,6 +4168,7 @@ dialog.ob .chip svg {
   margin-right: 4px;
   color: var(--mut);
 }
+
 .nl .nk .nsa svg {
   width: 15px;
   height: 15px;
@@ -3884,11 +4178,13 @@ dialog.ob .chip svg {
 .mek {
   cursor: pointer;
 }
+
 #kay-l {
   display: flex;
   flex-direction: column;
   align-items: stretch;
 }
+
 .yol button.dir {
   display: flex;
   width: 100%;
@@ -3907,10 +4203,12 @@ dialog.ob .chip svg {
   text-align: left;
   cursor: pointer;
 }
+
 .yol button.dir:hover,
 .yol button.dir:focus-visible {
   background: var(--ctl);
 }
+
 .yol button.dir i {
   flex: none;
   width: 34px;
@@ -3922,39 +4220,43 @@ dialog.ob .chip svg {
   background: var(--gold, #f5b700);
   color: #1a1a1a;
 }
+
 .yol button.dir i svg {
   width: 19px;
   height: 19px;
 }
+
 .yol button.dir small {
   display: block;
   font-weight: 500;
   font-size: 12.5px;
   color: var(--mut, #64748b);
 }
+
 .kay-d {
   display: flex;
   gap: 8px;
   padding: 8px 2px 2px;
 }
+
 .kay-d .field {
   flex: 1;
   min-width: 0;
-}
-.kay-n {
-  font-size: 12.5px;
-  color: var(--mut, #64748b);
-  margin: 8px 6px 0;
-}
-.mqi .yi svg {
-  width: 18px;
-  height: 18px;
-}
-.kay-d .field {
   background: var(--card2, var(--ctl));
   color: var(--txt);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 10px 12px;
   font: 500 15px var(--font, inherit);
+}
+
+.kay-n {
+  font-size: 12.5px;
+  color: var(--mut, #64748b);
+  margin: 8px 6px 0;
+}
+
+.mqi .yi svg {
+  width: 18px;
+  height: 18px;
 }

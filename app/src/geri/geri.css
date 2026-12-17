@@ -10,12 +10,14 @@
     cursor: pointer;
     min-height: 44px;
   }
+
   .fb label {
     display: block;
     font-weight: 700;
     font-size: 14px;
     margin: 14px 0 6px;
   }
+
   .fb textarea,
   .fb input[type="text"],
   .fb input[type="email"] {
@@ -27,10 +29,12 @@
     padding: 12px;
     font: 15px var(--font);
   }
+
   .fb textarea {
     min-height: 130px;
     resize: vertical;
   }
+
   .fb .hp {
     position: absolute;
     left: -5000px;
@@ -38,6 +42,7 @@
     height: 1px;
     overflow: hidden;
   }
+
   .fb .ctx {
     background: var(--card2);
     border-radius: 10px;
@@ -45,16 +50,20 @@
     font-size: 13px;
     margin-top: 10px;
   }
+
   .fbmsg {
     margin-top: 12px;
     font-weight: 700;
   }
+
   .fbmsg.ok {
     color: var(--g);
   }
+
   .fbmsg.err {
     color: var(--r);
   }
+
   .search,
   select,
   .field,
@@ -67,6 +76,7 @@
     color: var(--txt);
     font-family: var(--font);
   }
+
   .search::placeholder,
   .field::placeholder,
   .fb textarea::placeholder,
@@ -74,11 +84,13 @@
     color: var(--mut);
     opacity: 1;
   }
+
   .fbtn {
     border-radius: var(--r-md);
     min-width: 48px;
     justify-content: center;
   }
+
   .search:focus,
   select:focus,
   .field:focus,
