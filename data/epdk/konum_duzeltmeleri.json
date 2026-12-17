@@ -1,15 +1,15 @@
 {
-"guncelleme": "2026-12-16",
+"guncelleme": "2026-12-17",
 "ozet": {
 "denetlenen": {
-"e": 13332,
-"r": 6807,
+"e": 13321,
+"r": 6983,
 "o": 803,
-"c": 2227
+"c": 2228
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 129,
+"ilce_uyumsuz": 130,
 "il_uyumsuz": 14,
 "il_uzak": 30,
 "turkiye_disi": 1,
@@ -31,7 +31,7 @@
 "yer_degistirme": 20,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 23,
+"kaynak": 24,
 "adres": 1,
 "ilce_merkezi": 5,
 "cikarildi": 11,
@@ -426,12 +426,12 @@
 28.101666
 ],
 "yeni": [
-41.0,
-28.658
+41.0005,
+28.6575
 ],
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
-"km": 105.1
+"km": 105.2
 },
 {
 "id": "ŞRJ/8460",
@@ -685,6 +685,24 @@
 "km": 27.4
 },
 {
+"id": "ŞRJ/22399",
+"kaynak": "e",
+"ad": "ÇORLU PİR SULTAN PARKI",
+"il": "Tekirdağ",
+"eski": [
+41.092919,
+27.511268
+],
+"yeni": [
+41.1581,
+27.8536
+],
+"kural": "kaynak",
+"neden": "ilce_uyumsuz",
+"dayanak": "ocm517455",
+"km": 29.6
+},
+{
 "id": "ŞRJ/22463",
 "kaynak": "e",
 "ad": "ÇORLU MASAL PARK",
@@ -838,13 +856,13 @@
 32.5557
 ],
 "yeni": [
-39.889694,
-32.927323
+39.891009,
+32.931485
 ],
 "kural": "kaynak",
 "neden": "ilce_uyumsuz",
-"dayanak": "trugo9461",
-"km": 50.9
+"dayanak": "trugo9462",
+"km": 51.2
 },
 {
 "id": "ŞRJ/9175",
