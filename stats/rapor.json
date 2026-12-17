@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-16T08:56:47+00:00",
+ "zaman": "2026-12-17T00:57:49+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -14,9 +14,9 @@
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 224,
-  "views": 1117,
-  "profile_views": 20,
+  "reach": 232,
+  "views": 1157,
+  "profile_views": 23,
   "accounts_engaged": 7,
   "total_interactions": 35
  },
@@ -30,8 +30,8 @@
    "link": "https://www.instagram.com/p/Dg-w99TD9wE/",
    "baslik": "⚡ Varr'da yeni uygulamaya özel yıl sonu indirimi!  16–21 Aralık arasın",
    "istatistik": {
-    "reach": 19,
-    "views": 39,
+    "reach": 23,
+    "views": 46,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -49,8 +49,8 @@
    "link": "https://www.instagram.com/p/Dg9cSEKoPUG/",
    "baslik": "⚡ AOS Technology'de yıl sonu şarj kampanyası başladı!  15–31 Aralık ar",
    "istatistik": {
-    "reach": 26,
-    "views": 47,
+    "reach": 31,
+    "views": 54,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -68,7 +68,7 @@
    "link": "https://www.instagram.com/reel/Dg9OeyqxwVA/",
    "baslik": "Uzun yola mı çıkıyorsun? 🚗⚡ WattKaç'ın rota planlamasıyla aracına göre",
    "istatistik": {
-    "reach": 131,
+    "reach": 132,
     "views": 153,
     "saved": 0,
     "shares": 0,
@@ -90,8 +90,8 @@
    "link": "https://www.instagram.com/p/Dg8DDkzjmox/",
    "baslik": "🌙 Shell Recharge'da gece şarjı %20'ye varan indirimli!  Aralık boyunca",
    "istatistik": {
-    "reach": 33,
-    "views": 79,
+    "reach": 34,
+    "views": 87,
     "saved": 0,
     "shares": 0,
     "total_interactions": 7,
@@ -109,8 +109,8 @@
    "link": "https://www.instagram.com/p/Dg7_7PBDmjo/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 25,
-    "views": 71,
+    "reach": 26,
+    "views": 72,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -166,12 +166,12 @@
    "link": "https://www.instagram.com/p/DgpwU3Sjna7/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 25,
-    "views": 84,
+    "reach": 26,
+    "views": 87,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "profile_visits": 1,
+    "profile_visits": 2,
     "follows": 0
    },
    "olmayan": []
@@ -261,8 +261,8 @@
    "link": "https://www.instagram.com/p/DgfFFiLj6Ec/",
    "baslik": "⚡ Voltrun'da en çok kullandığın 2 istasyonu seç, her şarjda indirim al",
    "istatistik": {
-    "reach": 27,
-    "views": 71,
+    "reach": 28,
+    "views": 72,
     "saved": 0,
     "shares": 0,
     "total_interactions": 3,
@@ -574,7 +574,7 @@
    "link": "https://www.instagram.com/reel/DgSauToqwaq/",
    "baslik": "📲 WattKaç artık telefonunda bir uygulama gibi! (Android)  Play Store'a",
    "istatistik": {
-    "reach": 66,
+    "reach": 67,
     "views": 110,
     "saved": 0,
     "shares": 0,
@@ -741,7 +741,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 154,
+    "reach": 158,
     "views": 180,
     "saved": 1,
     "shares": 0,
