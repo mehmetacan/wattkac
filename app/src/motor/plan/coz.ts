@@ -1,0 +1,272 @@
+// Durak seçimi: yol üzerindeki adaylar ve varış şarjları (%5 adımlı) üzerinde en düşük maliyetli yol (dinamik programlama).
+// "ucuz" planda maliyet TL ağırlıklı, "hızlı" planda dakika ağırlıklı.
+import type { Aday, Alt, Durak, Durum, Plan, Tur } from "./tipler"
+import { avmAcik, avmMi } from "./avm"
+import { at, net, sure, tepe, tt } from "./enerji"
+
+/** Durakta şarja hazırlanma (kablo, ödeme), dk. */
+const HAZ = 6
+/** Durakta en az eklenecek şarj, %. */
+const EN_AZ = 10
+/** Şarj kaybı çarpanı. */
+const KAYIP = 1.06
+/** Zorlanan ya da alternatif istasyona en az bu şarjla varılmalı, %. */
+const ERIS = 5
+
+type Gevseme = { gev?: boolean; dusuk?: boolean; siG?: number }
+type Hal = { c: number; tl: number; onc: [number, number] | null; var?: number; kwh?: number; sarjDk?: number }
+type Son = { c: number; tl: number; onc: [number, number]; var: number }
+
+type Baglam = {
+  D: Durum
+  tur: Tur
+  g: Gevseme
+  ad: Aday[]
+  n: number
+  kwh: number
+  si: number
+  sx: number
+  sa: number
+  Ep: number[]
+  menzil: number
+  /** Şarj gücüne göre doluluk-süre tablosu. */
+  sureT: (kw: number) => number[]
+  /** S[i]: i. noktadan (0 başlangıç, n+1 varış) çıkış şarjına göre en iyi hal. */
+  S: Map<number, Hal>[]
+  son: Son | null
+}
+
+function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
+  const { a, en, ay } = D
+  const kwh = net(a)
+  const tp = tepe(a)
+  const ad = D.ad.filter(x => !D.haric.has(x.s.id) && !ex.has(x.s.id))
+  const TS = new Map<number, number[]>()
+  const sureT = (kw: number) => {
+    const t = TS.get(kw) ?? sure(tp, kwh, kw)
+    TS.set(kw, t)
+    return t
+  }
+  const S: Map<number, Hal>[] = Array.from({ length: ad.length + 2 }, () => new Map())
+  S[0].set(ay.s0, { c: 0, tl: 0, onc: null })
+  return {
+    D,
+    tur,
+    g,
+    ad,
+    n: ad.length,
+    kwh,
+    si: g.siG ?? ay.si,
+    sx: g.gev ? 100 : ay.sx,
+    sa: Math.min(ay.sa, ay.sm),
+    Ep: ad.map(x => at(en.E, x.pos)),
+    menzil: (kwh / (en.taban * 0.7)) * 1000 * 1.3,
+    sureT,
+    S,
+    son: null,
+  }
+}
+
+const ucMu = (C: Baglam, i: number) => i === 0 || i === C.n + 1
+function pos(C: Baglam, i: number) {
+  if (i === 0) return 0
+  return i === C.n + 1 ? C.D.y.L : C.ad[i - 1].pos
+}
+function Eof(C: Baglam, i: number) {
+  if (i === 0) return 0
+  const E = C.D.en.E
+  return i === C.n + 1 ? E[E.length - 1] : C.Ep[i - 1]
+}
+/** Adaya sapmanın enerjisi, kWh. */
+const sapmaE = (en: Durum["en"], x: Aday) => (x.det / 1000) * en.taban * 0.85 * en.gOrt
+const detE = (C: Baglam, i: number) => (ucMu(C, i) ? 0 : sapmaE(C.D.en, C.ad[i - 1]))
+const zor = (C: Baglam, i: number) => i > 0 && i <= C.n && C.D.zorla.has(C.ad[i - 1].s.id)
+
+/** i noktasından d şarjla çıkınca j noktasına varış şarjı. */
+const varis = (C: Baglam, i: number, d: number, j: number) =>
+  d - ((Eof(C, j) - Eof(C, i) + detE(C, i) / 2 + detE(C, j) / 2) / C.kwh) * 100
+
+/** j durağına varışta en az şarj: düşük başlangıçta ilk durakta yarı başlangıç, zorlananda ERIS. */
+function altSinir(C: Baglam, i: number, j: number) {
+  const s0 = C.D.ay.s0
+  if (i === 0 && C.g.dusuk) return Math.min(C.si, Math.max(1, Math.floor(s0 / 2)))
+  return zor(C, j) ? Math.min(C.si, ERIS) : C.si
+}
+
+/** Durakta şarj edilecek hedefler: alt sınırdan üst sınıra %5 adımla; "olağan"ın üstü cezalıdır. */
+function hedefler(C: Baglam, v: number) {
+  const ay = C.D.ay
+  const olagan = Math.max(ay.sm, Math.ceil(v / 5) * 5)
+  const yukari = ay.es ? Math.max(olagan, 90) : olagan
+  const ust = C.g.siG != null ? 100 : yukari
+  const alt = Math.min(100, Math.max(C.sa, Math.ceil((v + EN_AZ) / 5) * 5))
+  return { olagan, alt, ust: Math.min(100, Math.max(ust, alt)) }
+}
+
+type Sarj = { x: Aday; kw: number; tl: number; dk: number; fazla: number }
+const maliyet = (tur: Tur, s: Sarj) =>
+  tur === "ucuz"
+    ? s.tl + (s.x.f ? 0 : s.kw * 1.5) + s.dk * 1.5 + 100 + s.fazla * 3
+    : s.dk + 10 + s.tl * 0.002 + s.fazla * 0.2
+
+/** j durağında v şarjla varıp her hedefe şarj etmeyi dener; daha ucuz hali saklar. */
+function durakta(C: Baglam, kaynak: [number, number, Hal], j: number, v: number) {
+  const [i, d, st] = kaynak
+  const x = C.ad[j - 1]
+  const T = C.sureT(x.kw)
+  const h = hedefler(C, v)
+  for (let t = h.alt; t <= h.ust; t += 5) {
+    const sh = tt(T, t) - tt(T, Math.min(99.9, v))
+    const kw = ((t - v) / 100) * C.kwh * KAYIP
+    const tl = kw * x.v
+    const c = st.c + maliyet(C.tur, { x, kw, tl, dk: sh * 60 + x.detDk + HAZ, fazla: Math.max(0, t - h.olagan) })
+    const o = C.S[j].get(t)
+    if (!o || c < o.c) C.S[j].set(t, { c, tl: st.tl + tl, onc: [i, d], var: v, kwh: kw, sarjDk: sh * 60 })
+  }
+}
+
+/** Varışa v şarjla ulaşan yol, sınırı karşılıyorsa ve öncekinden ucuzsa en iyi varış olur. */
+function vardi(C: Baglam, [i, d, st]: [number, number, Hal], v: number) {
+  if (v >= C.D.ay.sv && (!C.son || st.c < C.son.c)) C.son = { c: st.c, tl: st.tl, onc: [i, d], var: v }
+}
+
+/** i noktasından d şarjla çıkışın menzil içindeki tüm sonraki noktalara geçişi. Zorlanan durak atlanamaz. */
+function ilerlet(C: Baglam, i: number, d: number, st: Hal) {
+  for (let j = i + 1; j <= C.n + 1; j++) {
+    if (pos(C, j) - pos(C, i) > C.menzil) return
+    const v = varis(C, i, d, j)
+    if (j === C.n + 1) return vardi(C, [i, d, st], v)
+    if (v >= altSinir(C, i, j) && (v <= C.sx || zor(C, j))) durakta(C, [i, d, st], j, v)
+    if (zor(C, j)) return
+  }
+}
+
+/** En iyi varıştan geriye durakları toplar. */
+function duraklar(C: Baglam, son: Son): Durak[] {
+  const dur: Durak[] = []
+  let [i, d] = son.onc
+  while (i > 0) {
+    const st = C.S[i].get(d)
+    const x = C.ad[i - 1]
+    if (!st?.onc || st.var == null || st.kwh == null || st.sarjDk == null) break
+    dur.unshift({ x, var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * x.v, sarjDk: st.sarjDk, var_t: 0, cik_t: 0 })
+    ;[i, d] = st.onc
+  }
+  return dur
+}
+
+/** Duraklara varış ve çıkış zamanı: sürüş süresine önceki durakların sapma, şarj ve hazırlık süreleri eklenir. */
+function zamanla(D: Durum, dur: Durak[]) {
+  let ek = 0
+  for (const z of dur) {
+    z.var_t = D.ay.t0 + (at(D.en.T, z.x.pos) + ek * 60 + z.x.detDk * 30) * 1000
+    ek += z.x.detDk + z.sarjDk + HAZ
+    z.cik_t = D.ay.t0 + (at(D.en.T, z.x.pos) + ek * 60 - z.x.detDk * 30) * 1000
+  }
+}
+
+function coz1(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme = {}): Plan | null {
+  const C = baglam(D, tur, ex, g)
+  for (let i = 0; i <= C.n; i++) for (const [d, st] of C.S[i]) ilerlet(C, i, d, st)
+  const son = C.son
+  if (!son) return null
+  const dur = duraklar(C, son)
+  zamanla(D, dur)
+  const detDk = dur.reduce((t, z) => t + z.x.detDk, 0)
+  const sarjDk = dur.reduce((t, z) => t + z.sarjDk + HAZ, 0)
+  const surusDk = D.en.T[D.en.T.length - 1] / 60 + detDk
+  return {
+    tur,
+    dur,
+    varis: son.var,
+    tl: son.tl,
+    surusDk,
+    sarjDk,
+    s0: D.ay.s0,
+    kwh: C.kwh,
+    varis_t: D.ay.t0 + (surusDk + sarjDk) * 60000,
+    avmCikan: 0,
+  }
+}
+
+/** Plan çıkmazsa sınırlar sırayla gevşetilir: önce durakta üst sınır, sonra düşük başlangıç, sonra varış sınırı. */
+function gevsekCoz(D: Durum, tur: Tur, ex: Set<string>) {
+  const dusuk = D.ay.s0 < D.ay.si + 10
+  const pl =
+    coz1(D, tur, ex) || coz1(D, tur, ex, { gev: true }) || (dusuk ? coz1(D, tur, ex, { gev: true, dusuk }) : null)
+  if (pl) return pl
+  for (let g = D.ay.si - 5; g >= 5; g -= 5) {
+    const p = coz1(D, tur, ex, { gev: true, dusuk, siG: g })
+    if (p) return Object.assign(p, { siG: g })
+  }
+  return null
+}
+
+/** Kapalı saatte varılan (zorlanmamış) AVM durağı. */
+const kapaliAvm = (D: Durum, pl: Plan) =>
+  pl.dur.find(z => avmMi(z.x.s) && !D.zorla.has(z.x.s.id) && !avmAcik(z.var_t, z.cik_t))
+
+/** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur (en çok 8 kez). */
+export function coz(D: Durum, tur: Tur): Plan | null {
+  const ex = new Set<string>()
+  let pl: Plan | null = null
+  for (let k = 0; k < 8; k++) {
+    pl = gevsekCoz(D, tur, ex)
+    const kot = pl && kapaliAvm(D, pl)
+    if (!kot) break
+    ex.add(kot.x.s.id)
+  }
+  if (pl) pl.avmCikan = ex.size
+  return pl
+}
+
+/** i. durağın yerini alabilecek istasyonların aralığı ve önceki duraktan (ya da başlangıçtan) çıkış hali. */
+function pencere(D: Durum, i: number, pl: Plan) {
+  const on = i ? pl.dur[i - 1] : null
+  const sn = pl.dur[i + 1]
+  const pi = pl.dur[i].x.pos
+  const p0 = on ? on.x.pos : 0
+  const bitis = sn ? sn.x.pos : D.y.L
+  return {
+    on,
+    pi,
+    p0,
+    lo: (p0 + pi) / 2,
+    hi: (pi + bitis) / 2,
+    s0: on ? on.cik : pl.s0,
+    t0: on ? on.cik_t : D.ay.t0,
+    ids: new Set(pl.dur.map(d => d.x.s.id)),
+  }
+}
+
+/** "Değiştir": i. durağın yerine gidilebilecek istasyonlar (önceki ve sonraki durakla orta noktalar arası). */
+function erisim(D: Durum, i: number, pl: Plan): Alt[] {
+  const en = D.en
+  const w = pencere(D, i, pl)
+  const E0 = at(en.E, w.p0)
+  const T0 = at(en.T, w.p0)
+  const onE = w.on ? sapmaE(en, w.on.x) : 0
+  const onDk = w.on ? w.on.x.detDk : 0
+  const disarida = (o: Aday) =>
+    o.pos <= w.p0 || o.pos < w.lo || o.pos > w.hi || w.ids.has(o.s.id) || D.haric.has(o.s.id)
+  const l: Alt[] = []
+  for (const o of D.ad) {
+    if (disarida(o)) continue
+    const v = w.s0 - ((at(en.E, o.pos) - E0 + onE / 2 + sapmaE(en, o) / 2) / pl.kwh) * 100
+    if (v < ERIS) continue
+    const t = w.t0 + (at(en.T, o.pos) - T0 + (onDk + o.detDk) * 30) * 1000
+    l.push({ x: o, v, fark: o.pos - w.pi, t })
+  }
+  return l
+}
+
+/** En çok 6 alternatif, durağa en çok 40 km: ucuz planda fiyata, hızlı planda güce göre. */
+export const alternatif = (D: Durum, i: number, pl: Plan, tur: Tur) =>
+  erisim(D, i, pl)
+    .filter(o => Math.abs(o.fark) <= 40000)
+    .toSorted((p, q) =>
+      tur === "ucuz"
+        ? p.x.v - q.x.v || Math.abs(p.fark) - Math.abs(q.fark)
+        : q.x.kw - p.x.kw || Math.abs(p.fark) - Math.abs(q.fark),
+    )
+    .slice(0, 6)

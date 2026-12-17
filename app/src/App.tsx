@@ -210,7 +210,7 @@ export default function App() {
       a: arac,
       y: yol,
       en: enerji(arac, yol, ay),
-      ad: adaylar(yol, veri.st, veri.fiyat, ay, sapC.current, suz, zorla),
+      ad: adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapC.current, suz, zor: zorla }),
       ay,
       zorla,
       haric,
@@ -222,19 +222,12 @@ export default function App() {
     sapIptal.current?.abort()
     const ac = new AbortController()
     sapIptal.current = ac
-    sapmaAl(
-      yol,
-      veri.st,
-      ay,
-      sapC.current,
-      k => {
-        if (!ac.signal.aborted) {
-          setSapBek(k)
-          setSapSur(n => n + 1)
-        }
-      },
-      ac.signal,
-    ).finally(() => {
+    const haber = (k: number) => {
+      if (ac.signal.aborted) return
+      setSapBek(k)
+      setSapSur(n => n + 1)
+    }
+    sapmaAl(yol, veri.st, { ay, sapC: sapC.current, haber, sinyal: ac.signal }).finally(() => {
       if (!ac.signal.aborted) setSapBek(0)
     })
     return () => ac.abort()
