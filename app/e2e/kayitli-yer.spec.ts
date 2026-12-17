@@ -79,29 +79,32 @@ test.describe("Rota", () => {
     await expect(page.getByRole("button", { name: "Nereye? Ev" })).toBeVisible()
   })
 
-  test("plan haritası: uzaktayken yalnızca nokta; yakınlaşınca istasyonların kısa adı yazar", async ({ page }) => {
+  test("plan haritası: uzaktayken yalnızca nokta; yakınlaşınca ana haritadaki gibi ağ renginde iğne", async ({ page }) => {
     test.skip(mobil(page), "telefonda duraklar alt panelin altında; masaüstü ve tablette sınanır")
     await profilliAc(page)
     await planla(page)
     await expect(page.locator(".wk-durak").nth(1)).toBeVisible()
-    await expect(page.locator(".wk-nad")).toHaveCount(0)
+    await expect(page.locator(".wk-nad .lb")).toHaveCount(0)
     // 2. durağın üstünde fare tekerleğiyle yakınlaş
     await expect(async () => {
       const k = await page.locator(".wk-durak").nth(1).boundingBox()
       await page.mouse.move(k!.x + 14, k!.y + 14); await page.mouse.wheel(0, -120)
       await page.waitForTimeout(450)
-      expect(await page.locator(".wk-nad").count()).toBeGreaterThan(0)
+      expect(await page.locator(".wk-nad .lb").count()).toBeGreaterThan(0)
     }).toPass({ timeout: 30_000 })
     await page.waitForTimeout(600)
     // Ekranda (yan panelin altında kalmayan) ilk ada dokununca noktanın penceresi açılır
     const nokta = await page.evaluate(() => {
-      for (const el of document.querySelectorAll(".wk-nad")) {
+      for (const el of document.querySelectorAll(".wk-nad .lb")) {
         const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2
         if (el.contains(document.elementFromPoint(x, y))) return { x, y, ad: el.textContent }
       }
       return null
     })
     expect(nokta?.ad).toMatch(/\S/)
+    // Ana haritadaki iğne: ağın renginde zemin (beyaz değil)
+    const zemin = await page.locator(".wk-nad .lb").first().evaluate(el => getComputedStyle(el).backgroundColor)
+    expect(zemin).not.toBe("rgb(255, 255, 255)")
     await page.mouse.click(nokta!.x, nokta!.y)
     await expect(page.locator(".wk-nokta")).toBeVisible()
   })

@@ -48,6 +48,25 @@ test.describe("Rota formu", () => {
     await expect(page.getByRole("button", { name: /^Ara durak (seçilmedi|Burdur)$/ })).toHaveCount(0)
   })
 
+  test("ara durak plan haritasında adı yazan belirgin iğneyle görünür", async ({ page }) => {
+    await profilliAc(page)
+    await page.getByRole("button", { name: "Ara durak ekle" }).click()
+    const d = page.getByRole("dialog", { name: "Ara durak" })
+    await d.getByRole("combobox").fill("Burdur")
+    await d.getByRole("option", { name: /^Burdur/ }).first().click()
+    await planla(page)
+    const igne = page.locator(".wk-ara > span")
+    await expect(igne).toHaveCount(1)
+    await expect(igne).toContainText("Burdur")
+    await expect(page.locator(".leaflet-marker-icon[title^='Ara durak: Burdur']")).toHaveCount(1)
+    // Küçük nokta değil: en az 24 px yüksek, koyu zeminli
+    await expect(async () => {
+      const k = await igne.evaluate(el => ({ h: el.getBoundingClientRect().height, bg: getComputedStyle(el).backgroundColor }))
+      expect(k.h).toBeGreaterThanOrEqual(24)
+      expect(k.bg).toBe("rgb(33, 30, 25)")
+    }).toPass()
+  })
+
   test("yer seçilmemiş ara durak da kaldırılır", async ({ page }) => {
     await profilliAc(page)
     await page.getByRole("button", { name: "Ara durak ekle" }).click()

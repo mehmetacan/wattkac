@@ -3,9 +3,11 @@ name: E2E testler (tarayıcılar ve cihazlar)
 # React sayfaları (app/) ve ana site (site/) her değişiklikte gerçek tarayıcı motorlarında denenir:
 #   Chromium → Chrome / Edge / Android, Firefox, WebKit → Safari / iPhone / iPad, ayrıca PWA (service worker, çevrimdışı).
 # WebKit ayrıca macOS'ta da çalışır: Safari'ye özgü yazı tipi/çizim farklarını yakalamak için.
+# Kapsamlı test gün sonunda bir kez çalışır (17 Aralık 2026, kullanıcı kararı): o gün app/ ya da site/ değiştiyse.
+# Gün içinde her işten sonra yalnızca değişikliğe ait küçük testler yerelde çalıştırılır.
 on:
-  push:
-    paths: ["app/**", "site/**", ".github/workflows/e2e.yml"]
+  schedule:
+    - cron: "41 20 * * *"   # her gün 23:41 (Türkiye saati)
   pull_request:
     paths: ["app/**", "site/**", ".github/workflows/e2e.yml"]
   workflow_dispatch:
@@ -18,8 +20,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  degisti:
+    name: Bugün değişiklik var mı
+    runs-on: ubuntu-latest
+    outputs:
+      var: ${{ steps.b.outputs.var }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - id: b
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "var=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(git log --since="24 hours ago" --oneline -- app site .github/workflows/e2e.yml | wc -l)
+          echo "Son 24 saatte app/site değişikliği: $n commit"
+          [ "$n" -gt 0 ] && echo "var=1" >> "$GITHUB_OUTPUT" || echo "var=0" >> "$GITHUB_OUTPUT"
+
   test:
     name: ${{ matrix.ad }}
+    needs: degisti
+    if: needs.degisti.outputs.var == '1'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:

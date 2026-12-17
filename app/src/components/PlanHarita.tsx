@@ -10,16 +10,23 @@ import { km, pretty, saat, sayi } from "@/lib/bicim"
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!))
 const durakIkon = (n: number, on: boolean) => L.divIcon({ className: "", html: `<div class="wk-durak${on ? " on" : ""}">${n}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] })
+// Ara durak: yolun üstünde kaybolmasın diye koyu zeminli, bayraklı ve adı yazan iğne
+const BAYRAK = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.67V14q-1.67.67-3.67.67C13 14.67 11 12.67 8 12.67a6 6 0 0 0-4 1.33"/></svg>`
+const araOnb = new Map<string, L.DivIcon>()
+const araIkon = (ad: string) => araOnb.get(ad) ?? araOnb.set(ad, L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wk-ara"><span>${BAYRAK}<b>${esc(ad.length > 22 ? ad.slice(0, 21) + "…" : ad)}</b></span></div>` })).get(ad)!
 const uIkon = (son: boolean) => L.divIcon({ className: "", html: `<div class="wk-uc${son ? " son" : ""}"></div>`, iconSize: [20, 20], iconAnchor: [10, 10] })
 function altIkon(o: Alt) {
   const [bg, fg] = markaRenk(o.x.s.brand)
   return L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wk-mkw"><div class="wk-pin" style="--bg-b:${bg};--fg-b:${fg}"><span class="lb">${esc(kisaAd(o.x.s.brand))}</span><i class="pc${o.v < 15 ? " d" : ""}">%${Math.round(o.v)}</i></div></div>` })
 }
 
-// Yakınlaşınca yol üstü noktaların yanında ağın kısa adı (normal haritadaki etiket gibi; noktayla aynı yeşil).
-// Uzaktayken yazılmaz (üst üste biner); AD_ZOOM'dan itibaren ekrandaki noktalara yazılır, birbirine binenlerden ilki kalır.
-export const AD_ZOOM = 14
-const adIkon = (ad: string) => L.divIcon({ className: "", html: `<span class="wk-nad">${esc(ad)}</span>`, iconSize: [0, 0], iconAnchor: [-7, 10] })
+// Yakınlaşınca yol üstü noktalar ana haritadaki gibi ağın renginde, kısa adı yazan iğne olur.
+// Uzaktayken gösterilmez (üst üste biner); AD_ZOOM'dan itibaren ekrandaki noktalara konur, birbirine binenlerden ilki kalır.
+export const AD_ZOOM = 12
+function adIkon(brand: string) {
+  const [bg, fg] = markaRenk(brand)
+  return L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="wk-mkw wk-nad"><div class="wk-pin" style="--bg-b:${bg};--fg-b:${fg}"><span class="lb">${esc(kisaAd(brand))}</span></div></div>` })
+}
 function NoktaAdlari({ noktalar, haric, sec }: { noktalar: Istasyon[]; haric: Set<string>; sec: (s: Istasyon) => void }) {
   const map = useMap(), [g, setG] = useState(0)
   useMapEvents({ zoomend: () => setG(x => x + 1), moveend: () => setG(x => x + 1) })
@@ -29,13 +36,13 @@ function NoktaAdlari({ noktalar, haric, sec }: { noktalar: Istasyon[]; haric: Se
     for (const s of noktalar) {
       if (haric.has(s.id) || !b.contains([s.lat, s.lon])) continue
       const p = map.latLngToLayerPoint([s.lat, s.lon])
-      if (kutu.some(([x, y]) => Math.abs(p.x - x) < 76 && Math.abs(p.y - y) < 20)) continue
+      if (kutu.some(([x, y]) => Math.abs(p.x - x) < 58 && Math.abs(p.y - y) < 32)) continue
       kutu.push([p.x, p.y]); out.push(s)
       if (out.length >= 60) break
     }
     return out
   }, [g, noktalar, haric, map])   // eslint-disable-line react-hooks/exhaustive-deps
-  return <>{l.map(s => <Marker key={s.id} position={[s.lat, s.lon]} icon={adIkon(kisaAd(s.brand))} keyboard={false} title={`${pretty(s.brand)} · ${s.name}`} eventHandlers={{ click: () => sec(s) }} />)}</>
+  return <>{l.map(s => <Marker key={s.id} position={[s.lat, s.lon]} icon={adIkon(s.brand)} keyboard={false} title={`${pretty(s.brand)} · ${s.name}`} eventHandlers={{ click: () => sec(s) }} />)}</>
 }
 
 // Haritayı plana / açık durağın alternatiflerine sığdırır; üst çubuk ve alttaki panel boşluk sayılır
@@ -83,7 +90,7 @@ export function PlanHarita({ yol, plan, acik, alts, durakAc, altSec, t0, pad, no
       )}
       <Marker position={yol.p[0]} icon={uIkon(false)} keyboard={false} />
       <Marker position={yol.p[yol.p.length - 1]} icon={uIkon(true)} keyboard={false} />
-      {yol.nok.slice(1, -1).map((y, i) => <CircleMarker key={i} center={[y.lat, y.lon]} radius={6} pathOptions={{ color: "#fff", weight: 3, fillColor: "#77716A", fillOpacity: 1 }} />)}
+      {yol.nok.slice(1, -1).map((y, i) => <Marker key={i} position={[y.lat, y.lon]} icon={araIkon(y.ad)} zIndexOffset={900} keyboard={false} title={`Ara durak: ${y.ad}`} />)}
       {acik >= 0 && alts.map(o => (
         <Marker key={o.x.s.id} position={[o.x.s.lat, o.x.s.lon]} icon={altIkon(o)} title={`${pretty(o.x.s.brand)} · varışta ≈ %${Math.round(o.v)}`}>
           <Popup autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br}>
