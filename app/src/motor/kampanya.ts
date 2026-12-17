@@ -316,17 +316,24 @@ export function motorKur(kamp: any, tar: any, uygv: any, profilHam: any) {
     }
     return best
   }
+  // Saat bazlı ağ kampanyası (ör. Shell gece tarifesi) ağın tarifesinde istasyon listesine bağlıysa (saatli_liste) yalnızca o listedeki
+  // istasyonlarda (tz) geçerlidir: listede olmayan istasyonda — Shell sahasındaki Trugo dahil — gösterilmez
+  function listeDisi(c: Kamp, s: { tz?: string[] | null }) {
+    if (c.tip !== "ag" || !saatli(c)) return false
+    const x: any = tarOf(c.kurum), l = (x && ((x.dc && x.dc.saatli_liste) || (x.ac && x.ac.saatli_liste))) || null
+    return !!l && !(s.tz || []).includes(l)
+  }
   // İstasyona geçerli kampanyaları bağlar (ana sitedeki fromRec + enrich)
   function enrich(s: KIst) {
     s.camp = NETC[s.brand] || []
     s.sk = s.sk || []
     const hazir = (c: Kamp) => !c.kontrol && !(c.bas && c.bas > todayIst())
     s.gunDisi = s.camp.filter(c => hazir(c) && !gunOk(c))
-    s.camp = s.camp.filter(c => hazir(c) && gunOk(c) && (!seciliKamp(c) || s.sk.includes(kampKey(c))))
+    s.camp = s.camp.filter(c => hazir(c) && gunOk(c) && (!seciliKamp(c) || s.sk.includes(kampKey(c))) && !listeDisi(c, s))
     s.viaShell = []
     if (/trugo/i.test(s.brand) && /shell/i.test(fold([s.name, s.addr].join(" ")))) {
       s.shellTrugo = true
-      s.viaShell = (NETC["Shell Recharge"] || []).filter(c => hazir(c) && gunOk(c) && !s.camp.includes(c))
+      s.viaShell = (NETC["Shell Recharge"] || []).filter(c => hazir(c) && gunOk(c) && !s.camp.includes(c) && !listeDisi(c, s))
       s.camp = [...s.camp, ...s.viaShell]
     }
   }
@@ -340,7 +347,7 @@ export function motorKur(kamp: any, tar: any, uygv: any, profilHam: any) {
     return { v, liste: x.price.v, c }
   }
 
-  return { C, NETS, BANKS, UYGS, NETC, P, profileEmpty, agler, brandOf, tarOf, priceFor, stationPrice, stationOffers, netDiscount, bestDeal, enrich, rotaFiyat,
+  return { C, NETS, BANKS, UYGS, NETC, P, profileEmpty, agler, brandOf, tarOf, listeDisi, priceFor, stationPrice, stationOffers, netDiscount, bestDeal, enrich, rotaFiyat,
     agEsit, uygulamalarOf, uygIdleri, benimUyg, dolasimAglar, agOzet, kullandigim, conditional,
     generalOffers, cardPrice, appPrice, uygBul, desenOk, UYGV, D, TAR, agTum, appNet, uygSecenek, agSecenek, aracNorm, normProfile, bankName: (id: string) => (BANKS.find(b => b.id === id) || { name: id }).name }
 }

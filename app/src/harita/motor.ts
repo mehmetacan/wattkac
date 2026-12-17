@@ -703,13 +703,8 @@ function yolSonYaz(y: Yer) {
   const k = { ad: y.ad, alt: y.alt || "", tur: y.tur || "", lat: +y.lat.toFixed(5), lon: +y.lon.toFixed(5) }
   try { localStorage.setItem("wk.yolson", JSON.stringify([k, ...yolSon().filter(x => !(x.ad === k.ad && (x.alt || x.il || "") === k.alt))].slice(0, 6))) } catch { /* yok */ }
 }
-// Varış noktası: ilçenin ortası; il seçildiyse o ilin en çok istasyonu olan ilçesinin ortası
-function yolHedef(y: YerKayit): [number, number] {
-  if (y.il) return y.c
-  const ilceler = YER.l!.filter(z => z.il === y.ad)
-  return ilceler.length ? ilceler.reduce((a, z) => yerSay(z) > yerSay(a) ? z : a).c : y.c
-}
-export function yerYerel(z: YerKayit): Yer { const c = yolHedef(z); return { ad: z.ad, alt: z.il || "", tur: z.il ? "İlçe" : "İl", lat: c[0], lon: c[1], b: z.b } }
+// Varış noktası: il / ilçenin şehir merkezi (yerler.json, tools/yer_merkez.py)
+export function yerYerel(z: YerKayit): Yer { return { ad: z.ad, alt: z.il || "", tur: z.il ? "İlçe" : "İl", lat: z.c[0], lon: z.c[1], b: z.b } }
 // Aranan yer: haritada iğne, listenin üstünde kart; liste o yerin çevresindeki istasyonlar
 export function yerAc(y: Yer) {
   if (!y || !M.map) return
@@ -912,7 +907,7 @@ const yolIcinde = (s: HIst) => {
 }
 // Alternatif güzergâhlar (OSRM en çok 3): adları geçtikleri, ötekilerin geçmediği illerden ("Konya üzerinden")
 function yolAltAd(alt: NonNullable<Yol["alt"]>) {
-  const iller = YER.l ? YER.l.filter(y => !y.il).map(y => ({ ad: y.ad, c: yolHedef(y) })) : []
+  const iller = YER.l ? YER.l.filter(y => !y.il).map(y => ({ ad: y.ad, c: y.c })) : []
   const gecen = alt.map(a => {
     const nok = a.p.filter((_, i) => i % 3 === 0).concat([a.p[a.p.length - 1]]), out: { ad: string; i: number }[] = []
     nok.forEach((q, i) => { for (const il of iller) if (!out.some(x => x.ad === il.ad) && dist({ lat: q[0], lon: q[1] }, { lat: il.c[0], lon: il.c[1] }) < 15000) out.push({ ad: il.ad, i }) })
@@ -974,8 +969,8 @@ export const ZINCIR_UST = new Set(["starbucks", "kofteciyusuf"])
 export const cevreSay = (y: number) => CEVRE.reduce((n, [bit]) => n + (y & bit ? 1 : 0), 0)
 
 /* ---------- Yer arama ----------
-   İl ve ilçeler anında (yerler.json; ilk odakta yüklenir), adres, işyeri, okul… /api/yer'den (Worker → Photon; 3 harften sonra,
-   yazmaya ara verince). Sunucu alamazsa tarayıcı Photon'a doğrudan sorar. Kutu boşken son gidilen yerler. Enter ilk sonucu seçer. */
+   İl ve ilçeler anında (yerler.json; ilk odakta yüklenir), adres, işyeri, okul… tarayıcıdan Photon'a (lib/yerAra; 3 harften sonra,
+   yazmaya ara verince; Worker'ın /api/yer'i Photon'a erişemiyor). Kutu boşken son gidilen yerler. Enter ilk sonucu seçer. */
 export const YER = { l: null as YerKayit[] | null, p: null as Promise<void> | null, son: [] as Yer[] }
 export function yerYukle(): Promise<void> | null {
   if (YER.l || YER.p) return YER.p
@@ -1007,9 +1002,7 @@ function yerUzak(q: string) {
   YA.t = window.setTimeout(() => {
     if (YA.ac) YA.ac.abort()
     const ac = YA.ac = new AbortController(), ref = M.me || M.center
-    fetch(`/api/yer?q=${encodeURIComponent(q)}${ref ? `&lat=${ref.lat.toFixed(1)}&lon=${ref.lon.toFixed(1)}` : ""}`, { signal: ac.signal })
-      .then(r => r.ok ? r.json() : null).catch(() => null)
-      .then(j => j && j.ok && Array.isArray(j.l) ? j.l : ac.signal.aborted ? null : photonAra(q, { ref }, ac.signal))
+    photonAra(q, { ref }, ac.signal).catch(() => null)
       .then(l => {
         if (ac.signal.aborted) return
         YA.q = ""

@@ -49,7 +49,7 @@ const stUygAd = (c: Kamp, a: any) => c.st.some(x => /uygulama/i.test(x) && new R
 function uygKampanyalari(s: HIst, x: UygX) {
   const a = x.app, ag: string | null = x.tip === "ortak" ? a.ag : null
   return K.C.filter(c => hazirK(c) && (c.tip === "uygulama" || gunOk(c)) && (
-    c.tip === "ag" ? !!ag && K.agEsit(c.kurum, ag) && !K.conditional(c) && !seciliKamp(c) && !yerKosul(c)
+    c.tip === "ag" ? !!ag && K.agEsit(c.kurum, ag) && !K.conditional(c) && !seciliKamp(c) && !yerKosul(c) && !K.listeDisi(c, s)
       : c.tip === "banka" ? c.st.includes(ALL) || (!!ag && c.st.some(n => K.agEsit(n, ag))) || stUygAd(c, a)
         : c.kid === a.id && (c.st.includes(ALL) || c.st.some(n => K.agEsit(n, s.brand) || (!!ag && K.agEsit(n, ag))))))
 }

@@ -290,3 +290,25 @@ test("ağın indirimi haritada ve listede % ile değil uygulama simgesiyle; ayr�
   await listeyiAc(page)
   await expect(page.locator(".stn .tag.ag")).toHaveCount(0)
 })
+
+test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarifesi gösterilmez (yalnızca listedeki Shell istasyonlarında)", async ({ page }) => {
+  // Shell Yeniköy (Antalya, Trugo): Shell Recharge uygulamasıyla açılabiliyor ama gece tarifesi Shell'in istasyon listesinde değil
+  const ist = await (await page.request.get("/istasyonlar.json")).json()
+  test.skip(!ist.istasyonlar.some((x: { i: string }) => x.i === "trugo5659"), "istasyon verisinde yok")
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+  await page.goto("/harita/#ist=trugo5659")
+  await expect(page.locator(".dhead .dn")).toContainText("Trugo")
+  const shell = page.locator(".uygsec button").filter({ hasText: /^Shell Recharge/ })
+  await shell.click()
+  await expect(shell).toHaveAttribute("aria-pressed", "true")
+  await expect(page.locator(".sh-b")).not.toContainText("Gece tarifesi")
+  await expect(page.locator(".sh-b .nsa")).toHaveCount(0)
+  // Listedeki Shell istasyonunda (Shell Finike) gece tarifesi gösterilmeye devam eder (kampanya sürerken)
+  const kamp = await (await page.request.get("/kampanyalar.json")).text()
+  if (/Gece tarifesi/.test(kamp) && ist.istasyonlar.some((x: { i: string; tz?: string[] }) => x.i === "e23157" && x.tz?.includes("shell"))) {
+    await page.goto("/harita/#ist=e23157")
+    await expect(page.locator(".dhead .dn")).toContainText("Shell")
+    await expect(page.locator(".sh-b")).toContainText("Gece tarifesi")
+  }
+})

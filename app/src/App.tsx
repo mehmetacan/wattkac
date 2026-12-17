@@ -190,9 +190,9 @@ export default function App() {
             <Card className="gap-3 rounded-3xl p-4">
               <fieldset className="relative min-w-0 space-y-2">
                 <legend className="sr-only">Güzergâh</legend>
-                <YerSec nokta="bas" deger={a} yerler={veri?.yerler ?? []} yerTutucu="Konumum" konumum sec={setA} />
+                <YerSec nokta="bas" deger={a} yerler={veri?.yerler ?? []} yerTutucu="Konumum" konumum ref={ben} sec={setA} />
                 {ara.map((y, i) => <YerSec key={araK[i]} ilkAcik={araK[i] === yeniAra} nokta="ara" deger={y} yerler={veri?.yerler ?? []} yerTutucu="Ara durak" koridor={koridor(i)} sec={v => setAra(l => l.with(i, v))} temizle={() => { setAra(l => l.toSpliced(i, 1)); setAraK(l => l.toSpliced(i, 1)) }} />)}
-                <YerSec nokta="son" deger={b} yerler={veri?.yerler ?? []} yerTutucu="Nereye?" sec={setB} />
+                <YerSec nokta="son" deger={b} yerler={veri?.yerler ?? []} yerTutucu="Nereye?" ref={a ?? ben} sec={setB} />
               </fieldset>
               {ara.length < 3 && <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={() => { const k = araSay.current++; setAra(l => [...l, null]); setAraK(l => [...l, k]); setYeniAra(k) }}><Plus aria-hidden="true" />Ara durak ekle</Button>}
               <div className="grid gap-1">
