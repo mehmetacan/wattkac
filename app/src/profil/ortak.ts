@@ -412,7 +412,7 @@ export const uygChip = (K: Motor): [string, string, "uyg" | "ag"][] =>
   [
     ...K.uygSecenek().map(u => [u.id, u.name, "uyg"] as [string, string, "uyg"]),
     ...agUyg(K).map(n => [n, n, "ag"] as [string, string, "ag"]),
-  ].sort((a, b) => tr(a[1], b[1]))
+  ].toSorted((a, b) => tr(a[1], b[1]))
 // Tek "Şarj uygulamaları" listesi: uygulamalar + kendi uygulaması olan her şarj ağı (ağ seçimi P.ag'de saklanır, kullanıcı ağ seçmez).
 // Öne çıkanlar (kullanıcı kararı, 17 Aralık 2026): istasyon sayısına göre en çok kullanılan ağların uygulamaları ve çok ağlı uygulamalar
 export const ONE_CIKAN = [
@@ -441,7 +441,7 @@ export function uygListesi(K: Motor): { v: string; ad: string; pk: "uyg" | "ag";
       var_.add(fold(n))
       l.push({ v: n, ad: n, pk: "ag" })
     }
-  return l.map(x => ({ ...x, one: oneSira(x.ad) })).sort((a, b) => tr(a.ad, b.ad))
+  return l.map(x => ({ ...x, one: oneSira(x.ad) })).toSorted((a, b) => tr(a.ad, b.ad))
 }
 // Uygulamalardan gelen ağlar: ağ adı → [uygulama etiketi; "" = ağın kendi uygulaması]
 export function otoAglar(K: Motor) {
@@ -460,7 +460,7 @@ export function otoAglar(K: Motor) {
   }
   return m
 }
-export const agSecili = (K: Motor) => [...new Set([...otoAglar(K).keys(), ...K.profil.ag])].sort(tr)
+export const agSecili = (K: Motor) => [...new Set([...otoAglar(K).keys(), ...K.profil.ag])].toSorted(tr)
 // uygulamanın alt satırı: çalıştığı diğer ağlar
 export function uygAlt(K: Motor, v: string, k: "uyg" | "ag") {
   const a = k === "ag" ? K.uygulamalar.find(x => x.ag && K.agEsit(x.ag, v)) : K.uygBul(v)

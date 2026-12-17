@@ -4,13 +4,14 @@ import { memo } from "react"
 import { IC } from "@/components/simge"
 import { sayi, uzaklik } from "@/lib/bicim"
 import { cevre, logoMu } from "@/lib/cevre"
-import { pretty } from "@/lib/metin"
+import { pretty, siniflar } from "@/lib/metin"
 import type { Kamp } from "@/motor/kampanya"
 import { motor } from "../cekirdek/depo"
 import { kampSayilari } from "../cekirdek/detay"
 import { selectStation } from "../cekirdek/secim"
 import type { HIst } from "../cekirdek/tipler"
-import { sapmaTxt, yolIleriTxt } from "../cekirdek/yol"
+import { sapmaTxt } from "../cekirdek/sapma"
+import { yolIleriTxt } from "../cekirdek/yol"
 
 const DURUM_AD: Record<string, string> = {
   bos: "Müsait",
@@ -126,16 +127,39 @@ type Oz = {
   durum: string
 }
 
-function Satir({ s, secili, ucuz, kartli, yol, durum }: Oz) {
+/** Akım ve güç etiketi, yanında kartlı fiyatı veren kampanya ya da kampanya rozetleri. */
+function Etiketler({ s, kartli }: { s: HIst; kartli: boolean }) {
   const tur = akimEtiketi(s)
-  const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
   const pill = [tur, s.kw ? Math.round(s.kw) + " kW" : ""].filter(Boolean).join(" · ")
-  const sapma = yol && s.ys !== null
   const kartFiyati = kartli ? s.deal : null
+  return (
+    <div className="r2">
+      {pill && <span className={siniflar("pill", tur && akimSinifi(s))}>{pill}</span>}
+      {kartFiyati ? <FiyatVeren c={kartFiyati.c} /> : <Rozetler s={s} />}
+    </div>
+  )
+}
+
+/** Yol üstündeyse sapma, ve çevredeki olanaklar. */
+function AltSatir({ s, sapma }: { s: HIst; sapma: boolean }) {
+  if (!sapma && !s.y) return null
+  return (
+    <div className="r3">
+      {sapma && <span title="İstasyona uğrayıp aynı yola dönünce yol bu kadar uzar">{sapmaTxt(s)}</span>}
+      <CevreEmoji y={s.y} />
+    </div>
+  )
+}
+
+/** İstasyon adı ayrıca yazılı ve markadan farklıysa markanın altında gösterilir. */
+const altAd = (s: HIst) => (s.brand && s.named && s.name !== s.brand ? s.name : "")
+
+function Satir({ s, secili, ucuz, kartli, yol, durum }: Oz) {
+  const alt = altAd(s)
   return (
     <button
       type="button"
-      className={"stn" + (secili ? " sel" : "") + (ucuz ? " ucuz" : "")}
+      className={siniflar("stn", secili && "sel", ucuz && "ucuz")}
       data-sid={s.id}
       onClick={() => selectStation(s.id)}
     >
@@ -148,16 +172,8 @@ function Satir({ s, secili, ucuz, kartli, yol, durum }: Oz) {
           </span>
         </div>
         {alt && <div className="sub">{alt}</div>}
-        <div className="r2">
-          {pill && <span className={"pill " + (tur ? akimSinifi(s) : "")}>{pill}</span>}
-          {kartFiyati ? <FiyatVeren c={kartFiyati.c} /> : <Rozetler s={s} />}
-        </div>
-        {(sapma || !!s.y) && (
-          <div className="r3">
-            {sapma && <span title="İstasyona uğrayıp aynı yola dönünce yol bu kadar uzar">{sapmaTxt(s)}</span>}
-            <CevreEmoji y={s.y} />
-          </div>
-        )}
+        <Etiketler s={s} kartli={kartli} />
+        <AltSatir s={s} sapma={yol && s.ys !== null} />
       </div>
       <div className="sr">
         <Uzaklik s={s} yol={yol} />

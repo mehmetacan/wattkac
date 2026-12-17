@@ -159,9 +159,13 @@ function ilkKonum(first: boolean) {
     odak(false)
   }
 }
+function konumHatasi(err?: GeolocationPositionError) {
+  if (INAPP) return "uygulama içi (yok)"
+  return err?.code === 1 ? "izin verilmedi" : "alınamadı"
+}
 function konumYok(first: boolean, err?: GeolocationPositionError) {
   M.konumBekle = false
-  if (first) an("konum", INAPP ? "uygulama içi (yok)" : err?.code === 1 ? "izin verilmedi" : "alınamadı")
+  if (first) an("konum", konumHatasi(err))
   konumIletisi(INAPP ? 12_000 : 5000)
   if (!first) return
   refresh()

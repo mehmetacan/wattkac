@@ -1529,7 +1529,10 @@
   .yol-bg {
     position: absolute;
     inset: 0;
+    padding: 0;
+    border: 0;
     background: var(--scrim);
+    cursor: default;
   }
   .yol-k {
     position: relative;

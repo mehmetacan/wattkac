@@ -42,15 +42,17 @@ type Kosul = {
   k: () => Turler
 }
 
+/** Uygulama indirimi var mı; şarj ağının kendi indirimi de sayılır (ağın uygulamasıyla şarjda geçerli). */
+const uygIndirimi = (k: Turler, uid?: string) =>
+  uid ? k.ua.some(c => c.kid === uid) : k.ua.length > 0 || k.ag.length > 0
+
 function suzgec() {
   const f = M.f
   const qw = f.q ? qWords(f.q) : null
   const ind = f.kbk || f.kuy
   const akimOk = (s: HIst) =>
     (f.akim.has("ac") && s.hasAc) || (f.akim.has("dc") && s.hasDc && !hizli(s)) || (f.akim.has("hpc") && hizli(s))
-  // Şarj ağının kendi indirimi de uygulama indirimi sayılır (ağın uygulamasıyla şarjda geçerli)
-  const indOk = (k: Turler, uid?: string) =>
-    (f.kbk && k.bk.length > 0) || (f.kuy && (uid ? k.ua.some(c => c.kid === uid) : k.ua.length > 0 || k.ag.length > 0))
+  const indOk = (k: Turler, uid?: string) => (f.kbk && k.bk.length > 0) || (f.kuy && uygIndirimi(k, uid))
   const cevreOk = (s: HIst) => !f.cevre || (s.y & f.cevre) === f.cevre
   return {
     f,
@@ -65,16 +67,27 @@ function suzgec() {
 }
 type Suzgec = ReturnType<typeof suzgec>
 
-/** İstasyonun filtre bölümlerine uyup uymadığı; filtre dışı kalan istasyonda null. */
-function kosullar(x: Suzgec, s: HIst, say: Sayim): Kosul | null {
+/** Seçili kampanya ya da "bana uygun" filtresi istasyonu dışarıda bırakıyor mu. */
+const disarida = (x: Suzgec, s: HIst) => (x.kc && !kampSt(x.kc, s)) || (x.f.bana && !stationMine(s.brand))
+
+/**
+ * Bölüm sayılarına hiç girmeyen istasyonları eler (yol dışı, tanımsız, kampanya ya da "bana uygun" dışı).
+ * Kalan istasyon için haritanın görünen alanında olup olmadığını, elenen için null döndürür.
+ */
+function onSuzgec(x: Suzgec, s: HIst, say: Sayim): boolean | null {
   if (M.yol && !yolIcinde(M.yol, s)) return null
   const alan = M.yol ? true : x.alan(s)
   if (!s.known && !x.f.tum) {
     if (alan) say.unk++
     return null
   }
-  if (x.kc && !kampSt(x.kc, s)) return null
-  if (x.f.bana && !stationMine(s.brand)) return null
+  return disarida(x, s) ? null : alan
+}
+
+/** İstasyonun filtre bölümlerine uyup uymadığı; filtre dışı kalan istasyonda null. */
+function kosullar(x: Suzgec, s: HIst, say: Sayim): Kosul | null {
+  const alan = onSuzgec(x, s, say)
+  if (alan === null) return null
   let t: Turler | null = null
   const k = () => (t ??= campKinds(s))
   return {
@@ -95,28 +108,42 @@ type Toplam = {
   cv: Record<number, number>
 }
 
+/** Akım, indirim, uygulama ve marka bölümlerinin hepsine uyuyor mu. */
+const tamam = (o: Kosul) => o.a && o.i && o.u && o.b
+
 function cevreSayimi(x: Suzgec, s: HIst, o: Kosul, cv: Record<number, number>) {
-  if (!(o.a && o.i && o.u && o.b && s.y && x.cevreOk(s))) return
+  if (!(tamam(o) && s.y && x.cevreOk(s))) return
   for (const [bit] of CEVRE) if (s.y & bit) cv[bit] = (cv[bit] || 0) + (o.alan && o.q ? 1 : 0)
 }
 
+function akimSayimi(s: HIst, o: Kosul, say: Sayim) {
+  if (!(o.i && o.u && o.b)) return
+  if (s.hasAc) say.ac++
+  if (s.hasDc) say[hizli(s) ? "hpc" : "dc"]++
+}
+
+function indirimSayimi(x: Suzgec, o: Kosul, say: Sayim) {
+  if (!(o.a && o.u && o.b)) return
+  const k = o.k()
+  say.kag += +(k.ag.length > 0)
+  say.kbk += +(k.bk.length > 0)
+  say.kuy += +uygIndirimi(k, x.f.uyg)
+}
+
+const artir = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) || 0) + 1)
+
+function uygulamaSayimi(x: Suzgec, s: HIst, o: Kosul, uc: Map<string, number>) {
+  if (!(o.a && o.i && o.b)) return
+  for (const id of motor.K.uygIdleri(s)) if (!x.ind || x.indOk(o.k(), id)) artir(uc, id)
+}
+
+/** Haritanın görünen alanındaki istasyonu, öteki bölümlerin seçimlerine uyduğu her bölümün sayısına ekler. */
 function alanSayimi(x: Suzgec, s: HIst, o: Kosul, t: Toplam) {
-  const { say } = t
-  say.all++
-  if (o.i && o.u && o.b) {
-    if (s.hasAc) say.ac++
-    if (s.hasDc) say[hizli(s) ? "hpc" : "dc"]++
-  }
-  if (o.a && o.u && o.b) {
-    const k = o.k()
-    const U = x.f.uyg
-    say.kag += +(k.ag.length > 0)
-    say.kbk += +(k.bk.length > 0)
-    say.kuy += +(U ? k.ua.some(c => c.kid === U) : k.ua.length > 0 || k.ag.length > 0)
-  }
-  if (o.a && o.i && o.b)
-    for (const id of motor.K.uygIdleri(s)) if (!x.ind || x.indOk(o.k(), id)) t.uc.set(id, (t.uc.get(id) || 0) + 1)
-  if (o.a && o.i && o.u && s.known) t.bc.set(s.brand, (t.bc.get(s.brand) || 0) + 1)
+  t.say.all++
+  akimSayimi(s, o, t.say)
+  indirimSayimi(x, o, t.say)
+  uygulamaSayimi(x, s, o, t.uc)
+  if (o.a && o.i && o.u && s.known) artir(t.bc, s.brand)
 }
 
 const bos = (): Sayim => ({
@@ -140,12 +167,13 @@ function sayVeSuz(x: Suzgec) {
     if (!o) continue
     cevreSayimi(x, s, o, t.cv)
     if (!x.cevreOk(s)) continue
-    if (o.a && o.i && o.u && o.b) {
+    const gorunur = o.alan && o.q
+    if (tamam(o)) {
       pre.push(s)
       if (o.q) fil.push(s)
-      if (o.q && o.alan) list.push(s)
+      if (gorunur) list.push(s)
     }
-    if (o.alan && o.q) alanSayimi(x, s, o, t)
+    if (gorunur) alanSayimi(x, s, o, t)
   }
   return { t, pre, fil, list }
 }
@@ -180,10 +208,10 @@ export function refresh() {
   M.cnt = t.say
   M.uygCnt = t.uc
   M.cvCnt = t.cv
-  M.brands = [...t.bc].sort((x, y) => y[1] - x[1] || trSira(x[0], y[0]))
+  M.brands = [...t.bc].toSorted((x, y) => y[1] - x[1] || trSira(x[0], y[0]))
   for (const s of list) prep(s)
   if (M.sort === "yol" && !M.yol) M.sort = "yakin"
-  M.view = list.sort(SIRALAMA[M.sort])
+  M.view = list.toSorted(SIRALAMA[M.sort])
   M.hesap++
   if (M.sel && !M.filtered.some(s => s.id === M.sel)) M.sel = null
   renderMarkers()
@@ -216,22 +244,30 @@ const GENIS_ALAN_M = 150_000
 
 /** Çok geniş alana yayılmış sonuçlarda en yakın (en çok 10) istasyon. */
 function enYakinlar(ref: { lat: number; lon: number }) {
-  const l = M.filtered.map(s => [mesafe(ref, s), s] as const).sort((x, y) => x[0] - y[0])
+  const l = M.filtered.map(s => [mesafe(ref, s), s] as const).toSorted((x, y) => x[0] - y[0])
   const sinir = Math.max(2 * l[0][0], l[0][0] + 25000)
   return l.filter((x, i) => i < 10 && x[0] <= sinir).map(x => x[1])
+}
+
+/** Kampanya, arama ya da uygulama süzgecinin sonuçları haritadaki alanda yoksa (ya da 3'ten azsa) true. */
+function odakGerek(zorla: boolean) {
+  if (!(M.f.kamp || M.f.q || M.f.uyg) || !M.filtered.length) return false
+  return zorla || M.view.length < Math.min(3, M.filtered.length)
+}
+
+/** Süzülmüş istasyonları kapsayan kutu; çok geniş alana yayılmışsa yalnızca en yakınları (ve konum). */
+function odakKutusu() {
+  const b = kutu(M.filtered)
+  if (mesafe({ lat: b[0], lon: b[1] }, { lat: b[2], lon: b[3] }) <= GENIS_ALAN_M) return b
+  const pts = enYakinlar(M.me || M.center)
+  return kutu(M.me && mesafe(M.me, pts[0]) < 40000 ? [...pts, M.me] : pts)
 }
 
 /** Süzülmüş istasyonlar haritadaki alanda yoksa (ya da 3'ten azsa) haritayı onlara getirir. */
 export function odak(zorla: boolean) {
   const map = M.map
-  if (!map || !(M.f.kamp || M.f.q || M.f.uyg) || !M.filtered.length) return
-  if (!zorla && M.view.length >= Math.min(3, M.filtered.length)) return
-  const ref = M.me || M.center
-  let b = kutu(M.filtered)
-  if (mesafe({ lat: b[0], lon: b[1] }, { lat: b[2], lon: b[3] }) > GENIS_ALAN_M) {
-    const pts = enYakinlar(ref)
-    b = kutu(M.me && mesafe(M.me, pts[0]) < 40000 ? [...pts, M.me] : pts)
-  }
+  if (!map || !odakGerek(zorla)) return
+  const b = odakKutusu()
   const w = genis()
   map.fitBounds(
     [

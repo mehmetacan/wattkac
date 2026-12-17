@@ -11,7 +11,8 @@ import { markaStili } from "@/lib/marka"
 import { M, motor, useHarita } from "../cekirdek/depo"
 import { detayHazirla, duygSec } from "../cekirdek/detay"
 import type { HIst } from "../cekirdek/tipler"
-import { sapmaTxt, yolIleriTxt } from "../cekirdek/yol"
+import { sapmaTxt } from "../cekirdek/sapma"
+import { yolIleriTxt } from "../cekirdek/yol"
 import { DetayBilgi } from "./DetayBilgi"
 import { canliCalisiyor, DurumSatir, useDurum } from "./DetayDurum"
 import { Kampanyalar } from "./DetayKampanya"
@@ -75,24 +76,29 @@ function Teknik({ s }: { s: HIst }) {
   return (
     <div className="dbil">
       {s.price && <DetayFiyat s={s} p={s.price} />}
-      {(guc || s.types.length > 0) && (
-        <div className="dtk">
-          {guc && (
-            <span className={"dg " + (s.hasDc ? "dc" : "ac")} title="Akım türü ve en yüksek güç">
-              <Simsek />
-              {guc}
-            </span>
-          )}
-          {s.types.length > 0 && (
-            <span className="ds2" title="Soket türü ve aynı anda şarj edilebilen araç sayısı">
-              <U id={s.hasDc ? "s-dc" : "s-ac"} />
-              <span>
-                {s.types.join(", ")}
-                {s.count ? <small> · {s.count} araç</small> : null}
-              </span>
-            </span>
-          )}
-        </div>
+      <GucSoket s={s} guc={guc} />
+    </div>
+  )
+}
+
+function GucSoket({ s, guc }: { s: HIst; guc: string }) {
+  if (!guc && !s.types.length) return null
+  return (
+    <div className="dtk">
+      {guc && (
+        <span className={"dg " + (s.hasDc ? "dc" : "ac")} title="Akım türü ve en yüksek güç">
+          <Simsek />
+          {guc}
+        </span>
+      )}
+      {s.types.length > 0 && (
+        <span className="ds2" title="Soket türü ve aynı anda şarj edilebilen araç sayısı">
+          <U id={s.hasDc ? "s-dc" : "s-ac"} />
+          <span>
+            {s.types.join(", ")}
+            {s.count ? <small> · {s.count} araç</small> : null}
+          </span>
+        </span>
       )}
     </div>
   )
@@ -139,39 +145,42 @@ function Yakinda({ s }: { s: HIst }) {
   )
 }
 
+function EkSatir({ ad, simge, children }: { ad: string; simge: string; children: ReactNode }) {
+  return (
+    <li aria-label={ad}>
+      <span className="gi" aria-hidden="true">
+        <U id={simge} />
+      </span>
+      <span>{children}</span>
+    </li>
+  )
+}
+
 /** Çalışma saatleri, yol üstünde konum ve istasyonun sitesi. */
 function Ekler({ s, yol }: { s: HIst; yol: boolean }) {
-  const t = s.tags
-  const web = /^https?:\/\//i.test(t.website || "") ? t.website : ""
-  const l: [string, ReactNode, ReactNode][] = []
-  if (t.opening_hours) l.push(["Saatler", <U key="i" id="c-saat" />, t.opening_hours])
-  if (yol && s.yk !== null)
-    l.push([
-      "Yolda",
-      <U key="i" id="s-yol" />,
-      <>
-        <span>{yolIleriTxt(s.yk)}</span> ileride · <span>{sapmaTxt(s)}</span>
-      </>,
-    ])
-  if (web)
-    l.push([
-      "Web",
-      <U key="i" id="c-harita" />,
-      <a href={safeUrl(web)} target="_blank" rel="noopener nofollow">
-        İstasyonun sitesi ↗
-      </a>,
-    ])
-  if (!l.length) return null
+  const saat = s.tags.opening_hours
+  const web = /^https?:\/\//i.test(s.tags.website || "") ? s.tags.website : ""
+  const yk = yol ? s.yk : null
+  if (!saat && yk === null && !web) return null
   return (
     <ul className="dek">
-      {l.map(([k, i, v]) => (
-        <li key={k} aria-label={k}>
-          <span className="gi" aria-hidden="true">
-            {i}
-          </span>
-          <span>{v}</span>
-        </li>
-      ))}
+      {saat && (
+        <EkSatir ad="Saatler" simge="c-saat">
+          {saat}
+        </EkSatir>
+      )}
+      {yk !== null && (
+        <EkSatir ad="Yolda" simge="s-yol">
+          <span>{yolIleriTxt(yk)}</span> ileride · <span>{sapmaTxt(s)}</span>
+        </EkSatir>
+      )}
+      {web && (
+        <EkSatir ad="Web" simge="c-harita">
+          <a href={safeUrl(web)} target="_blank" rel="noopener nofollow">
+            İstasyonun sitesi ↗
+          </a>
+        </EkSatir>
+      )}
     </ul>
   )
 }

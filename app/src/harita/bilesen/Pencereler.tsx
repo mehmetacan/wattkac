@@ -11,11 +11,11 @@ import { YOL_KOR } from "../cekirdek/yolHesap"
 import { korAd, korSec, yolKaldir, yolYenile } from "../cekirdek/yol"
 import { Pencere } from "./Pencere"
 
-/** Alt pencere kalıbı: arka plana dokununca kapanır. */
+/** Alt pencere kalıbı: arka plana dokununca kapanır (klavyede Esc pencerenin kendisinde). */
 function Kart({ kapat, children }: { kapat: () => void; children: ReactNode }) {
   return (
     <>
-      <div className="yol-bg" onClick={kapat} />
+      <button type="button" className="yol-bg" tabIndex={-1} aria-label="Kapat" onClick={kapat} />
       <div className="yol-k">{children}</div>
     </>
   )

@@ -17,14 +17,21 @@ function akimSec(s: HIst): Akim | null {
   return s.hasAc ? "ac" : null
 }
 
-/** Referans noktasına uzaklık, yol üstü konumu, fiyat ve indirimleri hesaplar. */
-export function prep(s: HIst) {
-  const K = motor.K
-  const ref = (!M.yol && M.yer) || M.me || M.center
-  s.d = mesafe(ref, s)
+/** Uzaklığın ölçüldüğü nokta: aranan yer (yol yokken), konum ya da harita merkezi. */
+const referans = () => (!M.yol && M.yer) || M.me || M.center
+
+/** Yol üstündeki konum: başlangıçtan uzaklık (yk) ve yoldan sapma (ys), metre. */
+function yolKonumu(s: HIst) {
   const yr = M.yol?.m.get(s.id)
   s.yk = yr ? yr[0] - (M.yol?.ilk || 0) : null
   s.ys = yr ? yr[1] : null
+}
+
+/** Referans noktasına uzaklık, yol üstü konumu, fiyat ve indirimleri hesaplar. */
+export function prep(s: HIst) {
+  const K = motor.K
+  s.d = mesafe(referans(), s)
+  yolKonumu(s)
   s.mode = akimSec(s)
   s.price = K.stationPrice(s, s.mode)
   s.net = K.netDiscount(s)

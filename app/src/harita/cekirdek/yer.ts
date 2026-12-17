@@ -27,20 +27,19 @@ const sozcukler = (x: string) =>
   fold(x)
     .split(/[\s-]+/)
     .filter(Boolean)
+/** Dosya satırı: ad, (ilçede il sırası), enlem, boylam, sınır kutusu [güney, batı, kuzey, doğu]. */
+const kayit = (ad: string, il: string, r: (string | number)[], i: number): YerKayit => ({
+  ad,
+  il,
+  c: [+r[i], +r[i + 1]],
+  b: r.slice(i + 2, i + 6).map(Number),
+  f: sozcukler(ad),
+  fi: sozcukler(il),
+  tam: fold(ad),
+})
 function yerKayitlari(j: YerDosyasi): YerKayit[] {
-  const kayit = (ad: string, il: string, lat: number, lon: number, b: number[]): YerKayit => ({
-    ad,
-    il,
-    c: [lat, lon],
-    b,
-    f: sozcukler(ad),
-    fi: sozcukler(il),
-    tam: fold(ad),
-  })
-  const iller = j.iller.map(r => kayit(String(r[0]), "", +r[1], +r[2], r.slice(3, 7).map(Number)))
-  const ilceler = j.ilceler.map(r =>
-    kayit(String(r[0]), String(j.iller[+r[1]][0]), +r[2], +r[3], r.slice(4, 8).map(Number)),
-  )
+  const iller = j.iller.map(r => kayit(String(r[0]), "", r, 1))
+  const ilceler = j.ilceler.map(r => kayit(String(r[0]), String(j.iller[+r[1]][0]), r, 2))
   return [...iller, ...ilceler]
 }
 
@@ -107,7 +106,7 @@ export function yolSonYer(): Yer[] {
           son: true,
         }
       const z = YER.l?.find(y => y.ad === x.ad && (y.il || "") === (x.il || ""))
-      return z ? { ...yerYerel(z), son: true } : null
+      return z ? Object.assign(yerYerel(z), { son: true }) : null
     })
     .filter((y): y is Yer => !!y)
 }
@@ -128,16 +127,16 @@ export function yolSonYaz(y: Yer) {
 const yerSay = (y: YerKayit) =>
   (y.n ??= M.all.reduce((n, s) => n + +(s.lat >= y.b[0] && s.lat <= y.b[2] && s.lon >= y.b[1] && s.lon <= y.b[3]), 0))
 /** İl / ilçe eşleşmeleri: tam ad önce, sonra istasyonu çok olan (illerde önce il). */
+const bas = (l: string[], x: string) => l.some(t => t.startsWith(x))
 function yerBul(w: string[]) {
   if (!YER.l || !w.length || w.join("").length < 2) return []
-  const bas = (l: string[], x: string) => l.some(t => t.startsWith(x))
   const q = w.join(" ")
   const out: [number, number, YerKayit][] = []
   for (const y of YER.l)
     if (w.some(x => bas(y.f, x)) && w.every(x => bas(y.f, x) || bas(y.fi, x)))
       out.push([y.tam === q ? 0 : 1, y.il ? 1 : 0, y])
   return out
-    .sort((a, b) => a[0] - b[0] || (a[0] ? yerSay(b[2]) - yerSay(a[2]) : a[1] - b[1]))
+    .toSorted((a, b) => a[0] - b[0] || (a[0] ? yerSay(b[2]) - yerSay(a[2]) : a[1] - b[1]))
     .slice(0, 5)
     .map(x => x[2])
 }

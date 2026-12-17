@@ -70,6 +70,20 @@ function Bekliyor({ adet }: { adet: number }) {
   )
 }
 
+/** Ekran okuyucu ve ipucu için durumun tam cümlesi. */
+const durumCumlesi = (n: Sayac, dolu: string, birim: string) =>
+  [
+    n.bos ? `${n.bos} boş` : "",
+    n.dolu ? `${n.dolu} ${dolu}` : "",
+    n.ar ? `${n.ar} arızalı` : "",
+    n.bil ? `${n.bil} ${birim} durumu bilinmiyor` : "",
+  ]
+    .filter(Boolean)
+    .join(", ")
+
+/** Ağın dolu soket için kullandığı söz; EPDK verisinde yalnızca "dolu". */
+const doluSozu = (ag: string) => (ag === "epdk" ? "dolu" : DURUM_AG[ag].dolu || "şarj ediyor")
+
 export function DurumSatir({ ag, d, adet }: { ag: string; d: DurumSonuc | undefined; adet: number }) {
   if (d === undefined) return <Bekliyor adet={adet} />
   const n = d ? sayac(ag, d) : null
@@ -79,16 +93,8 @@ export function DurumSatir({ ag, d, adet }: { ag: string; d: DurumSonuc | undefi
         <span className="sk-t sn">{d ? "Anlık durum bilinmiyor" : "Anlık durum alınamadı"}</span>
       </div>
     )
-  const birim = DURUM_AG[ag].birim
-  const dolu = ag === "epdk" ? "dolu" : DURUM_AG[ag].dolu || "şarj ediyor"
-  const ad = [
-    n.bos ? `${n.bos} boş` : "",
-    n.dolu ? `${n.dolu} ${dolu}` : "",
-    n.ar ? `${n.ar} arızalı` : "",
-    n.bil ? `${n.bil} ${birim} durumu bilinmiyor` : "",
-  ]
-    .filter(Boolean)
-    .join(", ")
+  const dolu = doluSozu(ag)
+  const ad = durumCumlesi(n, dolu, DURUM_AG[ag].birim)
   return (
     <div className="sk" id="durum" aria-live="polite" role="status" aria-label={"Şimdi: " + ad} title={"Şimdi: " + ad}>
       <Kutular n={n} />

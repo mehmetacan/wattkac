@@ -97,7 +97,7 @@ export function uygSecenek(b: VeriBaglami) {
   const coklu = b.uygulamalar
     .filter(a => a.tur === "coklu" && !kurumlar.some(u => u.id === a.id))
     .map(a => ({ id: a.id, name: a.ad }))
-  return [...kurumlar, ...coklu].sort((x, y) => trSira(x.name, y.name))
+  return [...kurumlar, ...coklu].toSorted((x, y) => trSira(x.name, y.name))
 }
 
 const agSecenek = (b: VeriBaglami) => [
@@ -105,7 +105,7 @@ const agSecenek = (b: VeriBaglami) => [
   ...b.uygulamalar.flatMap(a => (a.tur === "ag" && a.ag ? [a.ag] : [])),
 ]
 /** Profilde seçilebilen bütün şarj ağları. */
-export const agTum = (b: VeriBaglami) => [...new Set([...Object.keys(b.tarifeler), ...agSecenek(b)])].sort(trSira)
+export const agTum = (b: VeriBaglami) => [...new Set([...Object.keys(b.tarifeler), ...agSecenek(b)])].toSorted(trSira)
 
 /** Ham profil kaydını doğrular; uygulama adıyla seçilen ağ uygulama seçimine çevrilir. */
 export function normProfile(b: VeriBaglami, ham: unknown): Profil {

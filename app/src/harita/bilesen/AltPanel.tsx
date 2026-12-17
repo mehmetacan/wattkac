@@ -1,11 +1,12 @@
 // Alt pencere (masaüstünde soldaki liste): tutamak ve başlık, yol üstü menzil çubuğu, liste ya da istasyon detayı.
-import { useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from "react"
+import { useRef, useSyncExternalStore, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { adet } from "@/lib/bicim"
 import { E, M, YMZ, degisti, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
+import type { Yol } from "../cekirdek/tipler"
 import { yolKalan } from "../cekirdek/yolHesap"
 import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yol"
 import { Detay } from "./Detay"
@@ -72,13 +73,19 @@ function ListeBaslik() {
   )
 }
 
+/** Kaydırıcının yeri; sürüklenirken seçilen adım olduğu gibi kalır (en sağ "varışa kadar"). */
+function kaydiriciYeri(y: Yol, a: number[]) {
+  if (!YMZ.surukle) return menzilIndeks(y)
+  return y.menzil ? Math.max(0, a.indexOf(y.menzil)) : a.length
+}
+
 /** Yol üstü menzil çubuğu (listenin kaydırılan bölümünün dışında). */
 function Menzil() {
   const x = useHarita(() => {
     const y = M.yol
     if (!y || M.sel) return null
     const a = menzilAdim(y)
-    const i = YMZ.surukle ? (y.menzil ? Math.max(0, a.indexOf(y.menzil)) : a.length) : menzilIndeks(y)
+    const i = kaydiriciYeri(y, a)
     const yazi = i >= a.length ? `Varışa kadar · ${adet(yolKalan(y))} km` : `${a[i]} km'ye kadar`
     return { n: a.length, i, yazi }
   })
@@ -117,16 +124,15 @@ function Menzil() {
   )
 }
 
-function useIcerikBasi(shb: RefObject<HTMLDivElement | null>, sel: string | null) {
-  // Detay açılınca (ya da başka istasyon seçilince) içerik başa döner
-  useLayoutEffect(() => {
-    if (shb.current) shb.current.scrollTop = 0
-  }, [shb, sel])
-}
-
 const yolTarifiAc = () => {
   M.yolTarifiAcik = true
   degisti()
+}
+
+/** Tutamağa dokunma; sürüklemenin bıraktığı tıklama yok sayılır. */
+const tutamakTiklandi = (e: React.MouseEvent) => {
+  e.stopPropagation()
+  if (!surukleme.yeni) tutamakTik()
 }
 
 export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
@@ -138,14 +144,9 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
     peek: M.s === "peek",
   }))
   useSurukle(sheet, ust)
-  useIcerikBasi(shb, s?.id ?? null)
   const geri = () => {
     detayKapat()
     requestAnimationFrame(() => shb.current?.querySelector<HTMLElement>(".stn")?.focus({ preventScroll: true }))
-  }
-  const tik = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (!surukleme.yeni) tutamakTik()
   }
   return (
     <div
@@ -156,7 +157,7 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
         E.sheet = el
       }}
     >
-      <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tik}>
+      <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tutamakTiklandi}>
         <span className="bar" />
         <span className="sh-h" id="sh-h">
           {!s && <ListeBaslik />}

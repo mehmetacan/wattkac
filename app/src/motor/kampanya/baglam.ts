@@ -26,7 +26,7 @@ export type VeriBaglami = {
 export type Baglam = VeriBaglami & { profil: Profil }
 
 const kurumlar = (l: { id: string; name: string }[] = []) =>
-  l.map(b => ({ id: b.id, name: b.name })).sort((a, b) => trSira(a.name, b.name))
+  l.map(b => ({ id: b.id, name: b.name })).toSorted((a, b) => trSira(a.name, b.name))
 
 function agaGore(kampanyalar: Kamp[]) {
   const sonuc: Record<string, Kamp[]> = {}

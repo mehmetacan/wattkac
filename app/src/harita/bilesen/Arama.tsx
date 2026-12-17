@@ -50,6 +50,7 @@ function YerSatir({
       className="mqi yer"
       aria-label={[y.ad, y.alt].filter(Boolean).join(", ") + ": haritada göster"}
       onClick={() => yerSec(i)}
+      onKeyDown={tus}
     >
       <span className="yi" aria-hidden="true">
         <YerSimgesi y={y} simge={simge} />
@@ -66,10 +67,10 @@ function YerSatir({
 }
 
 /** Ok tuşlarıyla sonuçlar arasında gezinme; ilk sonuçtan yukarı arama kutusuna döner. */
-function tus(e: KeyboardEvent<HTMLDivElement>) {
+function tus(e: KeyboardEvent<HTMLButtonElement>) {
   if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return
-  const l = [...e.currentTarget.querySelectorAll<HTMLElement>(".mqi")]
-  const i = l.indexOf(document.activeElement as HTMLElement)
+  const l = [...(e.currentTarget.closest("#mqr")?.querySelectorAll<HTMLElement>(".mqi") ?? [])]
+  const i = l.indexOf(e.currentTarget)
   if (i < 0) return
   e.preventDefault()
   const hedef = e.key === "ArrowDown" ? l[i + 1] : l[i - 1] || E.mq
@@ -120,7 +121,7 @@ const aramaAcik = () => M.mqr && (qWords(M.mq).length > 0 || sonYerVar())
 export function AramaSonuclari() {
   const acik = useHarita(aramaAcik)
   return (
-    <div className="ov mqr" id="mqr" role="region" aria-label="Arama sonuçları" hidden={!acik} onKeyDown={tus}>
+    <div className="ov mqr" id="mqr" role="region" aria-label="Arama sonuçları" hidden={!acik}>
       {acik && <Sonuclar />}
     </div>
   )
@@ -172,6 +173,8 @@ export function AramaKutusu() {
         spellCheck={false}
         enterKeyHint="search"
         aria-label="Yer ara: adres, işyeri, okul, hastane, il ya da ilçe"
+        role="combobox"
+        aria-autocomplete="list"
         aria-controls="mqr"
         aria-expanded={acik}
         value={mq}

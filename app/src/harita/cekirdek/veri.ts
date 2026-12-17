@@ -25,23 +25,28 @@ export function writeHash() {
 
 const DENEME = 3
 const DENEME_ARASI_MS = 1500
-/** İstasyon dosyası büyük: zayıf bağlantıda yarıda kalabilir. 3 kez denenir (sonrakiler önbelleği atlar). */
-async function loadStatic() {
-  if (veri.statik) return veri.statik
-  for (let i = 0; i < DENEME; i++) {
-    if (i) await new Promise(r => setTimeout(r, i * DENEME_ARASI_MS))
-    try {
-      const r = await fetch("/istasyonlar.json", {
-        cache: i ? "reload" : "default",
-      })
-      const j = (r.ok ? await r.json() : null) as IstasyonDosyasi | null
-      if (j?.istasyonlar?.length) return (veri.statik = j)
-      M.statikHata = "HTTP " + r.status
-    } catch (e) {
-      M.statikHata = (e as Error).name || "hata"
-    }
+/** İstasyon dosyasını bir kez ister (ilk denemeden sonra önbelleği atlar); alınamazsa nedenini M.statikHata'ya yazar. */
+async function istasyonDosyasi(deneme: number) {
+  try {
+    const r = await fetch("/istasyonlar.json", { cache: deneme ? "reload" : "default" })
+    const j = (r.ok ? await r.json() : null) as IstasyonDosyasi | null
+    if (j?.istasyonlar?.length) return j
+    M.statikHata = "HTTP " + r.status
+  } catch (e) {
+    M.statikHata = (e as Error).name || "hata"
   }
   return null
+}
+
+const bekle = (ms: number) => new Promise(r => setTimeout(r, ms))
+
+/** İstasyon dosyası büyük: zayıf bağlantıda yarıda kalabilir. Artan aralıklarla 3 kez denenir. */
+async function loadStatic(deneme = 0): Promise<IstasyonDosyasi | null> {
+  if (veri.statik) return veri.statik
+  if (deneme >= DENEME) return null
+  if (deneme) await bekle(deneme * DENEME_ARASI_MS)
+  const j = await istasyonDosyasi(deneme)
+  return j ? (veri.statik = j) : loadStatic(deneme + 1)
 }
 
 /** Kampanya motoru kurulur; kampanya rozetleri ve fiyatlar baştan hesaplanır. */

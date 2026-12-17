@@ -119,7 +119,7 @@ export function Kurulum({
   if (k !== "arac") {
     // Uygulamalar: önce en çok kullanılanlar; diğerleri (küçük ağların uygulamaları) "Tümünü göster"le
     const U = uygListesi(K),
-      one = U.filter(x => x.one >= 0).sort((a, b) => a.one - b.one),
+      one = U.filter(x => x.one >= 0).toSorted((a, b) => a.one - b.one),
       dig = U.filter(x => x.one < 0 && (tum || P[x.pk].includes(x.v)))
     const L2: [string, string, "banka" | "uyg" | "ag"][] =
       k === "banka" ? K.bankalar.map(b => [b.id, b.name, "banka"]) : [...one, ...dig].map(x => [x.v, x.ad, x.pk])
@@ -187,7 +187,7 @@ export function Kurulum({
               const f = fold(x)
               return w.every(y => f.includes(y))
             })
-            .sort(tr)
+            .toSorted(tr)
             .slice(0, 40)
         : POP.filter(x => tum.includes(x))
       ar = (

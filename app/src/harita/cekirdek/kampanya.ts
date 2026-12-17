@@ -51,12 +51,14 @@ function kampUyg(c: Kamp) {
 /** Ağın resmi "kampanyaya dahil istasyonlar" listesi var mı (istasyonlar.json → secili_aglar). */
 export const kampListeli = (c: Kamp) => seciliKamp(c) && !!veri.statik?.secili_aglar?.includes(kampKey(c))
 
+/** Ağın kendi kampanyası bu istasyonun akımında ve (resmi listesi varsa) listesinde geçerli mi. */
+const agKampanyasiGecer = (c: Kamp, s: HIst) => akimOk(c, s) && (!kampListeli(c) || s.sk.includes(kampKey(c)))
+
 /** Kampanya bu istasyonda geçerli mi. Gün, başlangıç ve doğrulama bakılmaz: filtre istasyonları her gün gösterir. */
 export function kampSt(c: Kamp, s: HIst) {
   if (c.st.includes(ALL)) return true
   const K = motor.K
-  if (K.agKampanyalari[s.brand]?.includes(c))
-    return c.tip !== "ag" || (akimOk(c, s) && (!kampListeli(c) || s.sk.includes(kampKey(c))))
+  if (K.agKampanyalari[s.brand]?.includes(c)) return c.tip !== "ag" || agKampanyasiGecer(c, s)
   if (s.shellTrugo && c.tip !== "ag" && K.agKampanyalari["Shell Recharge"]?.includes(c)) return true
   return kampUyg(c).some(a => (a.aglar || []).some(x => K.agEsit(x.ag, s.brand) && K.desenOk(x.ad_desen, s)))
 }
@@ -77,13 +79,18 @@ function zamanNotu(c: Kamp) {
   if (c.bas && c.bas > todayIst()) n.push(c.bit === c.bas ? `Yalnızca ${tarih(c.bas)}` : `${tarih(c.bas)} başlıyor`)
   return n
 }
+/** Kampanyanın türüne özgü koşul: kartlı uygulamada uygulama + kart, ağ kampanyasında kısa koşul etiketi. */
+function kosulNotu(c: Kamp) {
+  if (c.tip === "uygulama" && c.kart) return `${pretty(c.kurum)} uygulaması + ${motor.K.bankName(c.kart)} kartı`
+  if (c.tip === "ag" && c.kisa && !gunlu(c) && !c.arac?.length) return c.kisa
+  return null
+}
 function kapsamNotu(c: Kamp) {
   const n: string[] = []
-  const aracli = !!c.arac?.length
   if (c.st.includes(ALL)) n.push("Tüm istasyonlarda geçerli")
-  if (aracli) n.push(`Yalnızca ${c.arac?.join(" / ")} araçlara`)
-  if (c.tip === "uygulama" && c.kart) n.push(`${pretty(c.kurum)} uygulaması + ${motor.K.bankName(c.kart)} kartı`)
-  else if (c.tip === "ag" && c.kisa && !gunlu(c) && !aracli) n.push(c.kisa)
+  if (c.arac?.length) n.push(`Yalnızca ${c.arac.join(" / ")} araçlara`)
+  const k = kosulNotu(c)
+  if (k) n.push(k)
   return n
 }
 /** Filtre çipinde kampanyanın koşulları. */

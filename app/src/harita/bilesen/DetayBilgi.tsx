@@ -8,6 +8,17 @@ import { motor } from "../cekirdek/depo"
 import type { HIst } from "../cekirdek/tipler"
 import { kaynakMetni } from "./detayMetin"
 
+type Tarife = ReturnType<typeof motor.K.tarOf>
+
+/** Tarifenin geçerlilik ve kontrol tarihleri tek cümlede. */
+const tarifeTarihleri = (t: Tarife) =>
+  [
+    t?.gecerlilik ? `${tarih(t.gecerlilik)} tarihli` : "",
+    t?.kontrol ? `${tarih(t.kontrol)} tarihinde kontrol edildi` : "",
+  ]
+    .filter(Boolean)
+    .join(", ")
+
 /** Ağın liste fiyatının açıklaması: aralık, saatli tarife, tarih ve resmi sayfa. */
 function listeFiyati(s: HIst, p: Fiyat): ReactNode[] {
   const t = motor.K.tarOf(s.brand)
@@ -17,12 +28,7 @@ function listeFiyati(s: HIst, p: Fiyat): ReactNode[] {
       : "Ağın liste fiyatı.",
   ]
   if (p.tou) l.push("Bu istasyonda saate göre tarife var; şu an geçerli fiyat gösteriliyor.")
-  const tarihler = [
-    t?.gecerlilik ? `${tarih(t.gecerlilik)} tarihli` : "",
-    t?.kontrol ? `${tarih(t.kontrol)} tarihinde kontrol edildi` : "",
-  ]
-    .filter(Boolean)
-    .join(", ")
+  const tarihler = tarifeTarihleri(t)
   if (tarihler) l.push(tarihler + ".")
   if (t?.kaynak)
     l.push(

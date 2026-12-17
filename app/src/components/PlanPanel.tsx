@@ -330,7 +330,7 @@ export const PlanPanel = forwardRef<HTMLDivElement, P>(function PlanPanel(p, ref
                     <div className="-mx-1 divide-y divide-border border-t border-border pt-1">
                       {p.alts.length ? (
                         [...p.alts]
-                          .sort((a, b) => a.x.v - b.x.v)
+                          .toSorted((a, b) => a.x.v - b.x.v)
                           .slice(0, 6)
                           .map(o => (
                             <button
@@ -488,7 +488,7 @@ function googleUrl(yol: Yol, pl: Plan) {
     ...pl.dur.map(z => ({ k: z.x.pos, y: ll(z.x.s) })),
     ...yol.nok.slice(1, -1).map((y, i) => ({ k: yol.kum[yol.ara[i]] ?? 0, y: ll(y) })),
   ]
-    .sort((a, b) => a.k - b.k)
+    .toSorted((a, b) => a.k - b.k)
     .map(o => o.y)
   return `https://www.google.com/maps/dir/?api=1&origin=${ll(yol.nok[0])}&destination=${ll(son)}${wp.length ? `&waypoints=${encodeURIComponent(wp.join("|"))}` : ""}&travelmode=driving`
 }

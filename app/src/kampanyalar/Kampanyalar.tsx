@@ -167,7 +167,7 @@ function Kart({ c, K, S, kid }: { c: Kamp; K: Motor; S: Durum; kid: string }) {
     { dl, txt, son } = daysText(c)
   const ags = K.agler(),
     hit = (s: string) => S.ag.has(s) || ags.includes(s)
-  const sts = [...c.st].sort((a, b) => +hit(b) - +hit(a)),
+  const sts = c.st.toSorted((a, b) => +hit(b) - +hit(a)),
     MAXST = 3
   const myKart = !!kartKid(c) && P.banka.includes(kartKid(c)),
     myUyg = c.tip === "uygulama" && P.uyg.includes(c.kid || ""),
@@ -392,7 +392,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
   const rel = (c: Kamp) => (sel.size && c.st.some(s => sel.has(s)) ? 0 : 1)
   const yeni = S.sort === "yeni",
     eklenme = (c: Kamp) => c.eklendi || c.bas || ""
-  const list = C.filter(match).sort((a, b) =>
+  const list = C.filter(match).toSorted((a, b) =>
     yeni
       ? eklenme(b).localeCompare(eklenme(a)) || (a.bit || "9").localeCompare(b.bit || "9") || tr(a.kurum, b.kurum)
       : rel(a) - rel(b) ||
@@ -415,7 +415,7 @@ export function Kampanyalar({ K, D }: { K: Motor | null; D: any }) {
     ["banka", "Banka kartı"],
     ["uygulama", "Şarj uygulaması"],
   ]
-  const aglar = [...new Set(C.flatMap(c => c.st.filter(s => s !== ALL)))].sort(tr)
+  const aglar = [...new Set(C.flatMap(c => c.st.filter(s => s !== ALL)))].toSorted(tr)
   const yok: string[] = (D.kampanyasiz_bankalar || []).map((x: string) => x.split(" (")[0])
   const sk: string = D.son_kontrol || D.guncelleme || "",
     fark = sk ? -daysLeft(sk) : 0,

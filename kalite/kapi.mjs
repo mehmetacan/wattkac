@@ -2,6 +2,7 @@
 // Eşikler yalnızca kalite/esikler.json'dan okunur. Kullanım:
 //   node kalite/kapi.mjs            bütün denetimler
 //   node kalite/kapi.mjs --derle    ayrıca üretim derlemesi ve paket boyutu bütçesi
+//   node kalite/kapi.mjs --sadece=oxlint   yalnızca adında bu metin geçen denetimler (geliştirirken; tam geçiş sayılmaz)
 import { spawnSync } from "node:child_process"
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
@@ -59,6 +60,8 @@ function oxlintAyari(arac) {
       "no-nested-ternary": "error",
       "unicorn/no-nested-ternary": "off",
       "import/no-cycle": "error",
+      // role="group"/"status" genel kapsayıcıda geçerli ARIA'dır; önerilen <fieldset>/<output> anlamca aynı değildir
+      "jsx-a11y/prefer-tag-over-role": "off",
     },
   }
   mkdirSync(GECICI, { recursive: true })
@@ -209,11 +212,14 @@ const derleme = () => [
   ["Paket boyutu bütçesi", () => listeYaz(boyutDenetle(path.join(APP, "dist"), E.paketBoyutuKB))],
 ]
 
-const liste = [...denetimler(), ...(process.argv.includes("--derle") ? derleme() : [])]
+const sadece = process.argv.find(a => a.startsWith("--sadece="))?.slice(9).toLowerCase()
+const tumu = [...denetimler(), ...(process.argv.includes("--derle") ? derleme() : [])]
+const liste = sadece ? tumu.filter(([ad]) => ad.toLowerCase().includes(sadece)) : tumu
 const kalan = []
 for (const [ad, f] of liste) {
   console.log(`\n▶ ${ad}`)
   if (!f()) kalan.push(ad)
 }
-console.log(kalan.length ? `\n✗ Kalite kapısı geçmedi: ${kalan.join(", ")}` : "\n✓ Kalite kapısı geçti")
+const tamam = sadece ? `\n✓ Seçilen denetimler geçti (--sadece=${sadece}; tam kapı değil)` : "\n✓ Kalite kapısı geçti"
+console.log(kalan.length ? `\n✗ Kalite kapısı geçmedi: ${kalan.join(", ")}` : tamam)
 process.exit(kalan.length ? 1 : 0)

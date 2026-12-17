@@ -9,13 +9,19 @@ import { E, M, PAGE, YMZ, degisti, kapatHepsi, listeBasi, setMsg, sheetDurum } f
 import { sigdir, takipBirak, takipMerkez } from "./kamera"
 import { konumDinle, konumTaze, locate } from "./konum"
 import { refresh } from "./suzme"
-import type { Guzergah, HIst, Yer, Yol } from "./tipler"
+import type { Guzergah, Yer, Yol } from "./tipler"
 import { YER, yerKapat, yerYukle, yolSonYaz } from "./yer"
-import { YOL_KOR, yolAday, yolHazirla, yolIlerle, yolKalan, yolNokta } from "./yolHesap"
+import { sapmaTumu } from "./sapma"
+import { YOL_KOR, yolHazirla, yolIlerle, yolKalan, yolNokta } from "./yolHesap"
 
 const SAPMA_ANAHTAR = "wk.sapma"
-const kayitliSapma = Number(oku(SAPMA_ANAHTAR) || 0)
-M.yolKor = YOL_KOR.includes(kayitliSapma) ? kayitliSapma : kayitliSapma === 100 ? 250 : 500
+/** Kayıtlı sapma sınırı; artık seçenek olmayan 100 m, 250 m sayılır. */
+function kayitliSapma() {
+  const m = Number(oku(SAPMA_ANAHTAR) || 0)
+  if (YOL_KOR.includes(m)) return m
+  return m === 100 ? 250 : 500
+}
+M.yolKor = kayitliSapma()
 
 export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`)
 export const yolIleriTxt = (m: number) => (m < 150 ? "Yanında" : uzaklik(m))
@@ -97,28 +103,32 @@ async function rotaAl(a: { lat: number; lon: number }, b: [number, number]): Pro
 }
 
 type KurSecenek = { yenile?: boolean; oto?: boolean }
-function yolOlustur(
-  y: Yer,
-  bas: { lat: number; lon: number },
-  hedef: [number, number],
-  r: RotaYaniti | null,
-  o: KurSecenek,
-): Yol {
-  const yer: Yer = {
-    ad: y.ad,
-    alt: y.alt || y.il || "",
-    tur: y.tur || "",
-    lat: hedef[0],
-    lon: hedef[1],
-  }
-  const alt = r?.alt && r.alt.length > 1 ? r.alt.filter(x => Array.isArray(x.p) && x.p.length > 1) : null
+type Nokta = { lat: number; lon: number }
+
+/** Karayolu alınamadıysa düz hat (km kuş uçuşu, süre bilinmez). */
+function guzergah(r: RotaYaniti | null, bas: Nokta, yer: Yer): Pick<Yol, "duz" | "km" | "dk" | "p"> {
+  if (!r)
+    return {
+      duz: true,
+      km: mesafe(bas, yer) / 1000,
+      dk: null,
+      p: [
+        [bas.lat, bas.lon],
+        [yer.lat, yer.lon],
+      ],
+    }
+  return { duz: false, km: r.km, dk: r.dk, p: r.p }
+}
+const altGuzergahlar = (r: RotaYaniti | null) =>
+  r?.alt && r.alt.length > 1 ? r.alt.filter(x => Array.isArray(x.p) && x.p.length > 1) : null
+
+function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yol {
+  const yer: Yer = { ad: y.ad, alt: y.alt || y.il || "", tur: y.tur || "", lat: y.lat, lon: y.lon }
+  const alt = altGuzergahlar(r)
   const yeni: Yol = {
     ad: y.ad,
     yer,
-    duz: !r,
-    km: r ? r.km : mesafe(bas, yer) / 1000,
-    dk: r ? r.dk : null,
-    p: r ? r.p : [[bas.lat, bas.lon], hedef],
+    ...guzergah(r, bas, yer),
     kor: M.yolKor,
     menzil: o.yenile && M.yol ? M.yol.menzil : null,
     alt,
@@ -162,10 +172,13 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
 }
 
 const COK_YAKIN_M = 3000
+const yolOlayi = (o: KurSecenek) => {
+  if (o.oto) return "yol ustu oto yenile"
+  return o.yenile ? "yol ustu yenile" : "yol ustu"
+}
 /** Bulunulan yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
 export async function yolKur(y: Yer, o: KurSecenek = {}) {
   if (!y || yol.kuruluyor || !Number.isFinite(y.lat)) return
-  const hedef: [number, number] = [y.lat, y.lon]
   yol.kuruluyor = true
   try {
     yolMsg("Konumun alınıyor…", false, true)
@@ -174,10 +187,10 @@ export async function yolKur(y: Yer, o: KurSecenek = {}) {
     if (!bas) return yolMsg("Rota bulunduğun yerden başlar: konumuna izin vermelisin.", true)
     if (mesafe(bas, y) < COK_YAKIN_M) return yolMsg(`${y.ad} zaten çok yakın (3 km'den az).`, true)
     yolMsg(o.yenile ? "" : "Yol hesaplanıyor…", false, true)
-    an("filtre", o.oto ? "yol ustu oto yenile" : o.yenile ? "yol ustu yenile" : "yol ustu")
-    const r = await rotaAl(bas, hedef)
+    an("filtre", yolOlayi(o))
+    const r = await rotaAl(bas, [y.lat, y.lon])
     if (o.oto && !r) return
-    yolUygula(yolOlustur(y, bas, hedef, r, o), o)
+    yolUygula(yolOlustur(y, bas, r, o), o)
   } finally {
     yol.kuruluyor = false
   }
@@ -277,73 +290,6 @@ const sinir = (p: number[][]): L.LatLngBoundsExpression => {
     [Math.min(...la), Math.min(...lo)],
     [Math.max(...la), Math.max(...lo)],
   ]
-}
-
-/* ---------- Sapma: istasyona uğrayıp aynı yola dönmek yolu ne kadar uzatır (/api/sapma) ---------- */
-const SAPMA_PAY = 5000
-const SAPMA_GRUP = 40
-const SAPMA_ESZAMANLI = 3
-const yuvarla5 = (v: number) => Math.round(v * 1e5) / 1e5
-
-async function sapmaGrubu(y: Yol, grup: HIst[], yenile: () => void) {
-  const l = grup.map(s => {
-    const k = y.m.get(s.id)?.[0] ?? 0
-    return [s.lat, s.lon, ...yolNokta(y, k - SAPMA_PAY), ...yolNokta(y, k + SAPMA_PAY)].map(yuvarla5)
-  })
-  const j = (await fetch("/api/sapma", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ l }),
-  })
-    .then(r => (r.ok ? r.json() : null))
-    .catch(() => null)) as { ok?: boolean; l?: unknown[] } | null
-  if (M.yol !== y) return false
-  grup.forEach((s, n) => {
-    const x = j?.ok && Array.isArray(j.l) ? j.l[n] : null
-    y.sap.set(s.id, Array.isArray(x) ? (x as [number, number]) : false)
-  })
-  y.bek = (y.bek || 0) - grup.length
-  yenile()
-  return true
-}
-/** Sınırın bütün adaylarının sapması (40'arlı, en çok 3 istek aynı anda); sonuçlar geldikçe liste yenilenir. */
-function sapmaTumu() {
-  const y = M.yol
-  if (!y || y.duz) return
-  const iste = M.all.filter(s => {
-    const r = y.m.get(s.id)
-    return r && yolAday(r, y.kor) && !y.sap.has(s.id)
-  })
-  for (const s of iste) y.sap.set(s.id, null)
-  y.bek = (y.bek || 0) + iste.length
-  y.top = (y.top || 0) + iste.length
-  let t = 0
-  const yenile = () => {
-    clearTimeout(t)
-    t = window.setTimeout(() => {
-      if (M.yol === y) refresh()
-    }, 250)
-  }
-  const gruplar: HIst[][] = []
-  for (let i = 0; i < iste.length; i += SAPMA_GRUP) gruplar.push(iste.slice(i, i + SAPMA_GRUP))
-  const isle = async () => {
-    for (let g = gruplar.shift(); g; g = gruplar.shift()) if (!(await sapmaGrubu(y, g, yenile))) return
-  }
-  for (let i = 0; i < SAPMA_ESZAMANLI; i++) void isle()
-  if (!iste.length) yenile()
-}
-
-/** Listedeki sapma yazısı. */
-export function sapmaTxt(s: HIst) {
-  const y = M.yol
-  const r = y?.sap.get(s.id)
-  if (!y || y.duz || r === false || r === undefined) {
-    if (s.ys === null) return ""
-    return s.ys < 150 ? "Yolun hemen yanında" : `Yola ${uzaklik(s.ys)}`
-  }
-  if (r === null) return "Sapma hesaplanıyor…"
-  if (r[0] < 50) return r[1] >= 90 ? `Yol uzamıyor · +${Math.round(r[1] / 60)} dk` : "Sapma yok"
-  return `+${uzaklik(r[0])} · +${Math.max(1, Math.round(r[1] / 60))} dk sapma`
 }
 
 /* ---------- Alternatif güzergâhlar: adları yalnızca kendilerinin geçtiği illerden ("Konya üzerinden") ---------- */

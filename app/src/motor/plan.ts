@@ -439,7 +439,7 @@ export function adaylar(
     if (!o || (s.kw || 0) > (o.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] })
   }
   const l = [...byk.values()]
-    .sort((a, b) => a.pos - b.pos)
+    .toSorted((a, b) => a.pos - b.pos)
     .map(o => {
       const g = sapC.get(o.s.id),
         gercek = Array.isArray(g)
@@ -459,7 +459,7 @@ export function adaylar(
   const fy = l
       .filter(x => x.f)
       .map(x => x.f!.v)
-      .sort((a, b) => a - b),
+      .toSorted((a, b) => a - b),
     orta = fy.length ? fy[fy.length >> 1] : 12
   for (const x of l) x.v = x.f ? x.f.v : orta
   return l
@@ -698,7 +698,7 @@ export function erisim(D: Durum, i: number, pl: Plan): Alt[] {
 export const alternatif = (D: Durum, i: number, pl: Plan, tur: Tur) =>
   erisim(D, i, pl)
     .filter(o => Math.abs(o.fark) <= 40000)
-    .sort((p, q) =>
+    .toSorted((p, q) =>
       tur === "ucuz"
         ? p.x.v - q.x.v || Math.abs(p.fark) - Math.abs(q.fark)
         : q.x.kw - p.x.kw || Math.abs(p.fark) - Math.abs(q.fark),

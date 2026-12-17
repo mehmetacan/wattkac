@@ -162,7 +162,7 @@ export function SecimPenceresi({
         onSec={sec}
       />
     )
-    const one = L.filter(x => x.one >= 0).sort((a, b) => a.one - b.one),
+    const one = L.filter(x => x.one >= 0).toSorted((a, b) => a.one - b.one),
       dig = L.filter(x => x.one < 0),
       acik = tum || !!qq
     const secDig = dig.filter(x => P[x.pk].includes(x.v))
@@ -344,8 +344,8 @@ export function AracPenceresi({
       })
       .catch(() => setHata("Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene."))
   }, [i, eski])
-  const markalar = L ? [...new Set(L.map(x => x.marka))].sort(tr) : []
-  const modeller = L && marka ? [...new Set(L.filter(x => x.marka === marka).map(x => x.model))].sort(tr) : []
+  const markalar = L ? [...new Set(L.map(x => x.marka))].toSorted(tr) : []
+  const modeller = L && marka ? [...new Set(L.filter(x => x.marka === marka).map(x => x.model))].toSorted(tr) : []
   const surumler = L && model ? L.filter(x => x.marka === marka && x.model === model) : []
   const k = L && surum ? L.find(x => x.id === surum) || null : null
   const eskiKaldi = !!eski && !k && eski.marka === marka && eski.model === model

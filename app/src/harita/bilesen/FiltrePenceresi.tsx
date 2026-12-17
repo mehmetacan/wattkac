@@ -231,6 +231,14 @@ function tumunuGoster() {
   )
 }
 
+const MarkaBasligi = () => (
+  <Baslik
+    id="mfs-mh"
+    ad="Marka"
+    bilgi="Haritadaki alanda öteki seçimlerine uyan markalar. Birden fazlası seçilebilir; seçililer üstte durur."
+  />
+)
+
 function MarkaBolumu({ kutu }: { kutu: React.RefObject<HTMLDivElement | null> }) {
   const x = useHarita(
     () => ({
@@ -244,23 +252,16 @@ function MarkaBolumu({ kutu }: { kutu: React.RefObject<HTMLDivElement | null> })
     }),
     (a, b) => a.h === b.h && a.q === b.q && a.hepsi === b.hepsi && a.odak === b.odak && a.var === b.var,
   )
-  const baslik = (
-    <Baslik
-      id="mfs-mh"
-      ad="Marka"
-      bilgi="Haritadaki alanda öteki seçimlerine uyan markalar. Birden fazlası seçilebilir; seçililer üstte durur."
-    />
-  )
   if (!x.l.length)
     return (
       <>
-        {baslik}
+        <MarkaBasligi />
         <p className="fbos">{x.var ? "Bu seçimlerle haritadaki alanda marka yok." : "Haritadaki alanda marka yok."}</p>
       </>
     )
   return (
     <>
-      {baslik}
+      <MarkaBasligi />
       <MarkaArama kutu={kutu} />
       <div className="flist" id="mfs-mc" role="group" aria-labelledby="mfs-mh">
         {x.l.map(b => (
@@ -309,6 +310,7 @@ function Tanimsiz() {
         <input
           type="checkbox"
           role="switch"
+          aria-checked={tum}
           className="sw"
           id="m-tum"
           checked={tum}

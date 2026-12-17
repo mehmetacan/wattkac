@@ -82,11 +82,11 @@ test.describe("Harita", () => {
     const k = (await kayitli(page))[0]
     expect([k.ad, k.lat, k.lon]).toEqual(["Ev", 37.03, 30.6])
     // Arama kutusu boşken "Kayıtlı yerlerim"; "ev" yazınca da ilk sonuç
-    await page.getByRole("searchbox", { name: /^Yer ara/ }).click()
+    await page.getByRole("combobox", { name: /^Yer ara/ }).click()
     const r = page.getByRole("region", { name: "Arama sonuçları" })
     await expect(r.getByText("Kayıtlı yerlerim")).toBeVisible()
     await expect(r.getByRole("button", { name: /^Ev, Çamlıbel/ })).toBeVisible()
-    await page.getByRole("searchbox", { name: /^Yer ara/ }).fill("ev")
+    await page.getByRole("combobox", { name: /^Yer ara/ }).fill("ev")
     await expect(r.getByRole("button").first()).toHaveAccessibleName(/^Ev, Çamlıbel/)
     // Başka adla kaydetme
     await page.keyboard.press("Escape")

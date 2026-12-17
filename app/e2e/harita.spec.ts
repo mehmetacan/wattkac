@@ -212,7 +212,7 @@ test("akım türü düğmesi haritayı süzer", async ({ page }) => {
 
 test("yer arama: il/ilçe sonucuna dokununca yer kartı açılır", async ({ page }) => {
   await ac(page)
-  const q = page.getByRole("searchbox", { name: /^Yer ara/ })
+  const q = page.getByRole("combobox", { name: /^Yer ara/ })
   await q.fill("Kadıköy")
   const r = page.getByRole("region", { name: "Arama sonuçları" })
   await expect(r.getByRole("button", { name: /^Kadıköy/ }).first()).toBeVisible()
@@ -324,7 +324,7 @@ test("arama kutusu odakta içte siyah çerçeve çizmez; yer kartında Rota plan
   page,
 }) => {
   await ac(page)
-  const q = page.getByRole("searchbox", { name: /^Yer ara/ })
+  const q = page.getByRole("combobox", { name: /^Yer ara/ })
   await q.focus()
   await page.keyboard.type("Kadıköy")
   expect(await q.evaluate(e => getComputedStyle(e).outlineStyle)).toBe("none")
@@ -343,7 +343,7 @@ test("arama kutusu odakta içte siyah çerçeve çizmez; yer kartında Rota plan
 
 test("yer kartından Rota planla: rota sayfası varış dolu açılır", async ({ page }) => {
   await ac(page)
-  await page.getByRole("searchbox", { name: /^Yer ara/ }).fill("Kadıköy")
+  await page.getByRole("combobox", { name: /^Yer ara/ }).fill("Kadıköy")
   await page
     .getByRole("region", { name: "Arama sonuçları" })
     .getByRole("button", { name: /^Kadıköy/ })

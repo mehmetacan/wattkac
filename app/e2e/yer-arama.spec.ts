@@ -210,7 +210,7 @@ test.describe("Harita: yer arama", () => {
   }) => {
     await photonTaklit(page)
     await ac(page)
-    await page.getByRole("searchbox", { name: /^Yer ara/ }).fill("Antalya otogar")
+    await page.getByRole("combobox", { name: /^Yer ara/ }).fill("Antalya otogar")
     const r = page.getByRole("region", { name: "Arama sonuçları" })
     await expect(r.getByRole("button").first()).toContainText("Antalya Şehirlerarası Terminali")
     await r.getByRole("button").first().click()
@@ -220,7 +220,7 @@ test.describe("Harita: yer arama", () => {
   test('"Isparta" aramasında il alanının ortası (göl kıyısı) değil yalnızca şehir çıkar', async ({ page }) => {
     await photonTaklit(page)
     await ac(page)
-    await page.getByRole("searchbox", { name: /^Yer ara/ }).fill("Isparta")
+    await page.getByRole("combobox", { name: /^Yer ara/ }).fill("Isparta")
     const r = page.getByRole("region", { name: "Arama sonuçları" })
     await expect(r.getByRole("button", { name: /^Isparta/ }).first()).toBeVisible()
     // uzak arama bitsin

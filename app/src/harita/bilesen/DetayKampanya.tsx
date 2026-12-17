@@ -20,7 +20,7 @@ const Resmi = ({ c }: { c: Kamp }) => (
   </p>
 )
 
-const enIyi = (l: Kamp[]) => [...l].sort((a, b) => (campRate(b) || 0) - (campRate(a) || 0))[0]
+const enIyi = (l: Kamp[]) => l.toSorted((a, b) => (campRate(b) || 0) - (campRate(a) || 0))[0]
 const Fazla = ({ l }: { l: Kamp[] }) =>
   l.length > 1 ? (
     <>
@@ -81,18 +81,22 @@ function KartTeklifi({ s, c }: { s: HIst; c: Kamp }) {
   )
 }
 
-function UygTeklifi({ s, c }: { s: HIst; c: Kamp }) {
-  const K = motor.K
-  const bugun = gunOk(c)
-  const r = campRate(c)
-  const k = bugun && r && s.price ? K.appPrice(s, c, r) : null
+/** Uygulama kampanyasının koşulu: kart ve geçerli olduğu günler. */
+function uygKosulu(c: Kamp, bugun: boolean) {
   const gun = gunTxt(c)
-  const kosul = [
-    c.kart ? `${K.bankName(c.kart)} kartıyla` : "",
+  return [
+    c.kart ? `${motor.K.bankName(c.kart)} kartıyla` : "",
     gun ? `${gun} · bugün geçerli${bugun ? "" : " değil"}` : "",
   ]
     .filter(Boolean)
     .join(" · ")
+}
+
+function UygTeklifi({ s, c }: { s: HIst; c: Kamp }) {
+  const bugun = gunOk(c)
+  const r = campRate(c)
+  const k = bugun && r && s.price ? motor.K.appPrice(s, c, r) : null
+  const kosul = uygKosulu(c, bugun)
   return (
     <div className="of">
       <b>{kisaDeger(c)}</b> <span className="det">{c.det}</span>
@@ -153,7 +157,7 @@ function benimEtiketi(l: Kamp[]) {
 }
 
 function UygSatir({ s, l }: { s: HIst; l: Kamp[] }) {
-  const best = [...l].sort((a, b) => +gunOk(b) - +gunOk(a) || (campRate(b) || 0) - (campRate(a) || 0))[0]
+  const best = l.toSorted((a, b) => +gunOk(b) - +gunOk(a) || (campRate(b) || 0) - (campRate(a) || 0))[0]
   const benim = benimEtiketi(l)
   const deger = (gunOk(best) ? "" : gunTxt(best) + " ") + kisaDeger(best)
   const kart = l.find(c => c.kart)?.kart

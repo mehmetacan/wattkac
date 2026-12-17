@@ -42,7 +42,7 @@ function yaz(l: KYer[]) {
   // Ev, İşyeri, Okul önce (bu sırayla), sonra diğerleri
   const s = (y: KYer) => KTUR.findIndex(t => t.tur === y.tur)
   try {
-    localStorage.setItem(ANAH, JSON.stringify([...l].sort((a, b) => s(a) - s(b)).slice(0, EN_COK)))
+    localStorage.setItem(ANAH, JSON.stringify(l.toSorted((a, b) => s(a) - s(b)).slice(0, EN_COK)))
   } catch {
     /* yok */
   }

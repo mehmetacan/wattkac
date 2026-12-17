@@ -17,7 +17,7 @@ export type UygSatiri = {
 const agAnahtari = (a: Uygulama) =>
   (a.aglar || [])
     .map(x => [x.ag, x.akim || "", x.ad_desen || ""].join("~"))
-    .sort()
+    .toSorted()
     .join("|") || a.id
 
 function satir(g: Uygulama[], sayi: (id: string) => number): UygSatiri {
@@ -38,8 +38,9 @@ function satir(g: Uygulama[], sayi: (id: string) => number): UygSatiri {
  * Uygulama satırları: önce çok ağlı uygulamalar, sonra ağ uygulamaları; aynı ağlarda geçenler tek satırda.
  * Haritadaki alanda istasyonu olmayan (yalnızca uygulama indirimi süzülürken kampanyası olmayan) uygulama gösterilmez.
  */
+const sayi = (id: string) => M.uygCnt.get(id) || 0
+
 export function uygSatirlari(): UygSatiri[] {
-  const sayi = (id: string) => M.uygCnt.get(id) || 0
   const yalnizUyg = M.f.kuy && !M.f.kag && !M.f.kbk
   const gruplar = new Map<string, Uygulama[]>()
   for (const a of motor.K.uygulamalar) {
@@ -50,7 +51,7 @@ export function uygSatirlari(): UygSatiri[] {
   }
   return [...gruplar.values()]
     .map(g => satir(g, sayi))
-    .sort((a, b) => +(b.ilk.tur === "coklu") - +(a.ilk.tur === "coklu") || b.n - a.n)
+    .toSorted((a, b) => +(b.ilk.tur === "coklu") - +(a.ilk.tur === "coklu") || b.n - a.n)
 }
 
 export type MarkaSatiri = {
@@ -68,7 +69,7 @@ export function markaSatirlari(): MarkaSatiri[] {
   for (const b of M.f.brands) if (!sayim.has(b)) sayim.set(b, 0)
   const q = fold(M.mbq.trim())
   return [...sayim]
-    .sort((x, y) => +M.f.brands.has(y[0]) - +M.f.brands.has(x[0]) || y[1] - x[1] || trSira(x[0], y[0]))
+    .toSorted((x, y) => +M.f.brands.has(y[0]) - +M.f.brands.has(x[0]) || y[1] - x[1] || trSira(x[0], y[0]))
     .map(([ad, n], i) => {
       const secili = M.f.brands.has(ad)
       const gorunur = secili || (q ? fold(ad).includes(q) : M.mbAll || i < MARKA_ILK)

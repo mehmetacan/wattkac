@@ -36,3 +36,6 @@ export const pretty = (n: string) =>
 
 /** Yalnızca http(s) bağlantısına izin verir; diğerleri "#". */
 export const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : "#")
+
+/** Boş olmayan sınıf adlarını boşlukla birleştirir. */
+export const siniflar = (...l: (string | false | null | undefined)[]) => l.filter(Boolean).join(" ")

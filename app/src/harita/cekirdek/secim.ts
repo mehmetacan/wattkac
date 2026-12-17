@@ -3,7 +3,7 @@ import type L from "leaflet"
 import { an } from "@/lib/olay"
 import { mesafe } from "@/lib/konum"
 import { pretty } from "@/lib/metin"
-import { E, M, PAGE, altPanel, degisti, genis, sheetDurum } from "./depo"
+import { E, M, PAGE, altPanel, degisti, genis, listeBasi, sheetDurum } from "./depo"
 import { prep } from "./hesap"
 import { isaretGruplari, isaretTiklamasi, renderMarkers, type Grup } from "./isaret"
 import { listeHazirla } from "./liste"
@@ -71,15 +71,16 @@ function focusStation(s: HIst, z = Math.max(M.map?.getZoom() ?? 15, 15), deneme 
   )
 }
 
+/** Detay açılmadan önceki harita ve liste durumu; detay kapanınca buna dönülür. */
+function oncekiniSakla() {
+  if (M.sel || !M.map) return
+  ONCEKI = { c: M.map.getCenter(), z: M.map.getZoom(), s: M.s, y: E.shb?.scrollTop || 0, shown: M.shown }
+}
+
+/** İstasyonun detayını açar; pan ise haritayı istasyona getirir. */
 export function selectStation(id: string, pan = true) {
-  if (!M.sel && M.map)
-    ONCEKI = {
-      c: M.map.getCenter(),
-      z: M.map.getZoom(),
-      s: M.s,
-      y: E.shb?.scrollTop || 0,
-      shown: M.shown,
-    }
+  oncekiniSakla()
+  listeBasi()
   M.sel = id
   const s = M.byId.get(id)
   if (M.group && !M.group.includes(id)) M.group = null

@@ -62,11 +62,11 @@ export function YerSec({
       const k = seyrelt(koridor)
       return l
         .map(y => [y, cizgiyeUzaklik(y, k)] as const)
-        .sort((a, b) => a[1] - b[1])
+        .toSorted((a, b) => a[1] - b[1])
         .slice(0, 6)
         .map(x => x[0])
     }
-    return l.sort((a, b) => (a.tur === "İl" ? 0 : 1) - (b.tur === "İl" ? 0 : 1)).slice(0, 6)
+    return l.toSorted((a, b) => (a.tur === "İl" ? 0 : 1) - (b.tur === "İl" ? 0 : 1)).slice(0, 6)
   }, [q, yerler, koridor])
   const korAnah = koridor ? koridor.map(p => p.join(",")).join(";") : ""
   useEffect(() => {

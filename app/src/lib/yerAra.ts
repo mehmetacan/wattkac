@@ -217,7 +217,7 @@ export async function photonAra(
         p: { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] },
         v: f.properties.osm_value,
       }))
-      .sort((a, b) => a.t - b.t || (ref ? uzaklik(ref, a.p) - uzaklik(ref, b.p) : 0))
+      .toSorted((a, b) => a.t - b.t || (ref ? uzaklik(ref, a.p) - uzaklik(ref, b.p) : 0))
     if (l.length) yer = { p: l[0].p, k: cevre(l[0].p, PLACE[l[0].v]) }
   }
   // 2. dalga: türün eş anlamlıları (en çok 3), yerin / koridorun / kullanıcının çevresinde; yer bulunamadıysa
@@ -241,7 +241,7 @@ export async function photonAra(
     const k = yer.k,
       ana = kat && ANA[kat[1]],
       adda = (y: YerSonuc) => (fold(y.ad).includes(ekli ? kok : yerAdi) ? 0 : 2) + (ana && ana.test(fold(y.ad)) ? 0 : 1)
-    turlu = turlu.filter(y => icinde(y, k)).sort((a, b) => adda(a) - adda(b) || uzaklik(yer!.p, a) - uzaklik(yer!.p, b))
+    turlu = turlu.filter(y => icinde(y, k)).toSorted((a, b) => adda(a) - adda(b) || uzaklik(yer!.p, a) - uzaklik(yer!.p, b))
   } else if (ref && !kor && kat) turlu.sort((a, b) => uzaklik(ref, a) - uzaklik(ref, b))
   let l: YerSonuc[] = []
   for (const y of [...turlu, ...yap(genel)]) {
@@ -253,7 +253,7 @@ export async function photonAra(
   if (kor && !yer) {
     const t = new Set(turlu.map(y => y.ad + y.lat)),
       o = (y: YerSonuc) => (kat && t.has(y.ad + y.lat) ? 0 : 1)
-    l = koridoraGore(l, kor, yalin).sort((a, b) => o(a) - o(b))
+    l = koridoraGore(l, kor, yalin).toSorted((a, b) => o(a) - o(b))
   }
   return l.slice(0, 8)
 }
@@ -262,7 +262,7 @@ export async function photonAra(
 export function koridoraGore<T extends Nk>(l: T[], kor: [number, number][], siki: boolean): T[] {
   const k = seyrelt(kor),
     u = new Map(l.map(y => [y, cizgiyeUzaklik(y, k)]))
-  return l.filter(y => !siki || u.get(y)! <= 75000).sort((a, b) => u.get(a)! - u.get(b)!)
+  return l.filter(y => !siki || u.get(y)! <= 75000).toSorted((a, b) => u.get(a)! - u.get(b)!)
 }
 export const turYalin = (q: string) => {
   const w = fold(q).split(/\s+/).filter(Boolean),

@@ -25,7 +25,7 @@ const duraklar = (H: number): Durak => ({
 /** Bırakılan yükseklik ve hıza göre hedef konum. */
 export function hedefKonum(st: Durak, h: number, hiz: number): Durum {
   if (hiz < -FIRLAT) return SIRA.find(k => st[k] > h + 1) ?? "full"
-  if (hiz > FIRLAT) return [...SIRA].reverse().find(k => st[k] < h - 1) ?? "peek"
+  if (hiz > FIRLAT) return SIRA.toReversed().find(k => st[k] < h - 1) ?? "peek"
   return SIRA.reduce((a, k) => (Math.abs(st[k] - h) < Math.abs(st[a] - h) ? k : a), "peek" as Durum)
 }
 
