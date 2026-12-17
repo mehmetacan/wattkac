@@ -59,7 +59,7 @@ export function yerYukle(): Promise<void> | null {
 }
 
 /** İl ya da ilçenin şehir merkezi. */
-export const yerYerel = (z: YerKayit): Yer => ({
+const yerYerel = (z: YerKayit): Yer => ({
   ad: z.ad,
   alt: z.il || "",
   tur: z.il ? "İlçe" : "İl",
@@ -69,7 +69,7 @@ export const yerYerel = (z: YerKayit): Yer => ({
 })
 
 /** Kayıtlı yerler (Ev, İşyeri, Okul…; bu cihazda). */
-export const kayitliYer = (): Yer[] =>
+const kayitliYer = (): Yer[] =>
   kayitliOku().map(k => ({
     ad: k.ad,
     alt: k.alt,
@@ -93,7 +93,7 @@ const yolSon = (): SonKayit[] => {
   return Array.isArray(l) ? l.filter((x): x is SonKayit => !!x && typeof x.ad === "string") : []
 }
 /** Son gidilen / aranan yerler (bu cihazda). */
-export function yolSonYer(): Yer[] {
+function yolSonYer(): Yer[] {
   return yolSon()
     .map((x): Yer | null => {
       if (Number.isFinite(x.lat) && Number.isFinite(x.lon))
@@ -145,7 +145,7 @@ let yerIgnesi: L.Marker | null = null
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
 const YER_PAYI = [0.012, 0.016]
 /** Aranan yer: haritada iğne, listenin üstünde kart; liste o yerin çevresindeki istasyonlar. */
-export function yerAc(y: Yer) {
+function yerAc(y: Yer) {
   const map = M.map
   if (!map) return
   an("filtre", "yer ara")

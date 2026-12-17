@@ -11,7 +11,7 @@ export type SaatliFiyat = {
 }
 
 /** istasyonlar.json'daki bir kaydın alanları (kısa adlar dosya boyutu için). */
-export type HamKayit = {
+type HamKayit = {
   i: string
   a: number
   o: number
@@ -167,7 +167,7 @@ function kimlik(r: HamKayit, marka: { name: string; known: boolean }) {
 }
 
 /** Ham kaydı istasyona çevirir; marka, kampanya motorunun eşleştirmesiyle bulunur. */
-export function kayitOku(r: HamKayit, isletmeciler: string[], markaBul: MarkaBul): Istasyon {
+function kayitOku(r: HamKayit, isletmeciler: string[], markaBul: MarkaBul): Istasyon {
   const tags = etiketler(r, isletmeciler)
   const ad = r.n || ""
   return {
@@ -245,7 +245,7 @@ const AYNI_YER_M = 60
 const hucre = (x: number) => Math.round(x * 1000)
 
 /** Birbirine 60 m'den yakın, aynı ağın kayıtları tek istasyon olur (kaynaklar aynı istasyonu ayrı ayrı listeleyebiliyor). */
-export function birlestir(liste: Istasyon[]): Istasyon[] {
+function birlestir(liste: Istasyon[]): Istasyon[] {
   const izgara = new Map<string, Istasyon[]>()
   const sonuc: Istasyon[] = []
   const komsu = (s: Istasyon) => {

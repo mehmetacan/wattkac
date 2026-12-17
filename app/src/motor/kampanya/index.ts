@@ -33,7 +33,7 @@ import {
 export * from "./kural"
 export * from "./tipler"
 export { ARACLAR, PKEY, profilOku } from "./profil"
-export { fold, reEsc, tarKey } from "@/lib/metin"
+export { fold } from "@/lib/metin"
 
 /** Profil ve kurum seçimleriyle ilgili işlevler. */
 const profilApi = (b: Baglam) => ({

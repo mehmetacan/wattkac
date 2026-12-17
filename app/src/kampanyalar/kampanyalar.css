@@ -1,13 +1,6 @@
 /* Kampanyalar sayfası: ana sitedeki (site/index.html) kampanya CSS'inin aynısı; sınıf adları birebir. Ortak değişkenler ve
    çip / düğme / çekmece kuralları harita.css'ten gelir. @layer components: Tailwind yardımcı sınıfları üstün kalır. */
 @layer components {
-  button,
-  input,
-  select {
-    font-family: inherit;
-    color: inherit;
-  }
-
   .wrap {
     max-width: 1080px;
     margin: 0 auto;
@@ -124,12 +117,6 @@
 
   .quick::-webkit-scrollbar {
     display: none;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
   }
 
   .quick .chip {
@@ -405,39 +392,6 @@
     font-size: 12.5px;
   }
 
-  .seolinks {
-    margin-top: 10px;
-    font-size: 12.5px;
-    line-height: 1.9;
-  }
-
-  .seolinks a {
-    color: var(--mut);
-  }
-
-  .btn:active,
-  .chip:active,
-  .mbtn:active,
-  .dhb:active,
-  .fbtn:active {
-    transform: scale(0.96);
-  }
-
-  .linkbtn {
-    background: none;
-    border: 0;
-    padding: 8px 0 0;
-    font: 700 13px var(--font);
-    text-underline-offset: 3px;
-    color: var(--pri);
-    text-decoration: none;
-    font-weight: 700;
-  }
-
-  .linkbtn.danger {
-    color: var(--r);
-  }
-
   .search,
   select,
   .field,
@@ -495,20 +449,6 @@
 
   .count {
     font-weight: 700;
-  }
-
-  .fs-b .chips .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .fs-b .chips .chip svg {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    fill: currentcolor;
-    stroke: none;
   }
 
   .foot {

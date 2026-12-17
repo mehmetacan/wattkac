@@ -55,7 +55,7 @@ export type Guzergah = {
 }
 
 /** Sapma: [ek metre, ek saniye]; null hesaplanıyor, false alınamadı. */
-export type Sapma = [number, number] | null | false
+type Sapma = [number, number] | null | false
 
 export type Yol = {
   ad: string

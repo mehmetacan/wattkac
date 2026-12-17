@@ -1,20 +1,12 @@
 import { expect, test } from "@playwright/test"
-import { plan, planla, profilliAc } from "./yardimci"
+import { durumYanitla, plan, planla, profilliAc } from "./yardimci"
 
 // Duraklarda anlık durum (ağın sistemi / EPDK, /api/durum/*) ve "Yoldayım: kalan yolu yeniden planla"
 
 test.describe("Anlık durum", () => {
   test("duraklarda planlama anındaki soket durumu yazılır", async ({ page }) => {
     // Her istasyonda bütün soketler şarjda: "dolu"
-    await page.route("**/api/durum/**", r => {
-      const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
-      return r.fulfill({
-        json: {
-          ok: true,
-          cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), "sarj"])),
-        },
-      })
-    })
+    await durumYanitla(page, "sarj")
     await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
     await profilliAc(page)
     await planla(page)

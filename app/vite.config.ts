@@ -21,6 +21,10 @@ export default defineConfig({
         profil: path.resolve(import.meta.dirname, "profil/index.html"),
         geri: path.resolve(import.meta.dirname, "geri/index.html"),
       },
+      // React çalışma zamanı ayrı parçada: sürümler arasında değişmez, tarayıcı önbelleğinde kalır.
+      output: {
+        codeSplitting: { groups: [{ name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }] },
+      },
     },
   },
   plugins: [react(), tailwindcss()],

@@ -74,7 +74,7 @@ function say(n: Sayac, x: Ham | null) {
 }
 
 /** Cihaz durumlarından istasyonun durumu: bir müsait soket yeterli; yoksa dolu, o da yoksa arızalı. */
-export function durumOzet(vals: Ham[]): DurumDeger {
+function durumOzet(vals: Ham[]): DurumDeger {
   const n = { bos: 0, dolu: 0, ariza: 0 }
   for (const x of vals) say(n, x)
   if (n.bos) return "bos"

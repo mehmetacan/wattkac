@@ -134,14 +134,14 @@ type AnahtarOz = Omit<ComponentProps<"input">, "type" | "checked" | "onChange"> 
 }
 
 /** Açık/kapalı anahtar: <input type="checkbox" switch> (Safari yerli; diğerlerinde role="switch" ve CSS ile aynı görünüm). */
-export function AnahtarKutusu({ deger, degis, ...oz }: AnahtarOz) {
+export function AnahtarKutusu({ deger, degis, className = "wk-anahtar", ...oz }: AnahtarOz) {
   return (
     <input
       {...oz}
       type="checkbox"
       role="switch"
       aria-checked={deger}
-      className="wk-anahtar"
+      className={className}
       {...({ switch: "" } as object)}
       checked={deger}
       onChange={e => degis(e.target.checked)}

@@ -1,0 +1,140 @@
+import { describe, expect, test } from "vitest"
+import type { Arac, Istasyon } from "../veri"
+import { coz } from "./coz"
+import { enerji } from "./enerji"
+import { ADIM } from "./profil"
+import type { Aday, Ayar, Durum, Yol } from "./tipler"
+
+const ARAC: Arac = { id: "test", marka: "Test", model: "EV", surum: "60", kwh: 60, wh: 160, dc: 100 }
+const AYAR: Ayar = {
+  s0: 90,
+  sv: 10,
+  si: 10,
+  sx: 80,
+  sa: 20,
+  sm: 80,
+  es: false,
+  guc: 50,
+  sap: 10,
+  hz: 110,
+  tk: null,
+  // İlkbahar öğlesi: sıcaklık çarpanı 1'e yakın
+  t0: new Date("2026-05-15T12:00:00+03:00").getTime(),
+  ag: false,
+}
+
+/** Düz, otoyol hızında (saatte 100 km) km uzunluğunda yol. */
+function duzYol(km: number): Yol {
+  const pos = Array.from({ length: km + 1 }, (_, i) => i * ADIM)
+  return {
+    p: [
+      [39, 32],
+      [39, 32 + km / 85],
+    ],
+    km,
+    dk: km * 0.6,
+    t: null,
+    nok: [],
+    ara: [],
+    kum: [0, km * 1000],
+    m: new Map(),
+    L: km * 1000,
+    pr: { pos, h: pos.map(() => 0), ts: pos.map(m => m * 0.036), yk: true },
+  }
+}
+
+const istasyon = (id: string): Istasyon => ({
+  id,
+  lat: 39,
+  lon: 32,
+  brand: "Test Ağı",
+  known: true,
+  epdk: false,
+  named: true,
+  name: `İstasyon ${id}`,
+  kw: 150,
+  types: ["CCS"],
+  hasAc: false,
+  hasDc: true,
+  tags: {},
+  addr: "",
+  approx: false,
+  official: true,
+  rl: false,
+  rk: false,
+  pr: null,
+  tesis: "",
+  pasif: false,
+  ariza: 0,
+  prn: "",
+  cih: null,
+  sk: [],
+  tz: [],
+  ts: null,
+  camp: [],
+  count: null,
+  eid: null,
+  y: 0,
+  z: null,
+})
+
+/** km. kilometrede, verilen kWh fiyatıyla aday istasyon. */
+const aday = (id: string, km: number, tl: number, kw = 150): Aday => ({
+  s: istasyon(id),
+  pos: km * 1000,
+  off: 0,
+  f: { v: tl, liste: tl, c: null },
+  kw,
+  kwYok: false,
+  det: 0,
+  detDk: 0,
+  v: tl,
+  gercek: true,
+})
+
+function durum(km: number, ad: Aday[], ek: Partial<Durum> = {}): Durum {
+  const y = duzYol(km)
+  return { a: ARAC, y, en: enerji(ARAC, y, AYAR), ad, ay: AYAR, zorla: new Set(), haric: new Set(), ...ek }
+}
+
+describe("enerji", () => {
+  test("düz yolda tüketim mesafeyle (gün içi sıcaklık değişimi kadar sapmayla) doğrusal artar", () => {
+    const en = enerji(ARAC, duzYol(100), AYAR)
+    expect(en.E).toHaveLength(101)
+    expect(en.yuks).toBe(0)
+    expect(Math.abs(en.E[100] - 2 * en.E[50]) / en.E[100]).toBeLessThan(0.01)
+    // 110 km/s otoyol hızında WLTP değerinden fazla tüketir
+    expect(en.ort).toBeGreaterThan(ARAC.wh / 1000)
+  })
+})
+
+describe("coz", () => {
+  test("menzil yetiyorsa durak yoktur", () => {
+    const pl = coz(durum(100, [aday("a", 50, 10)]), "ucuz")
+    expect(pl?.dur).toEqual([])
+    expect(pl?.varis).toBeGreaterThanOrEqual(AYAR.sv)
+  })
+
+  test("menzil yetmiyor ve istasyon yoksa plan çıkmaz", () => {
+    expect(coz(durum(300, []), "ucuz")).toBeNull()
+  })
+
+  test("ucuz planda ucuz istasyonda durulur, varış şarjı sınırın üstündedir", () => {
+    const D = durum(300, [aday("pahali", 120, 15), aday("ucuz", 150, 9)])
+    const pl = coz(D, "ucuz")
+    expect(pl?.dur.map(d => d.x.s.id)).toEqual(["ucuz"])
+    expect(pl?.varis).toBeGreaterThanOrEqual(AYAR.sv)
+    expect(pl?.dur[0].var).toBeGreaterThanOrEqual(AYAR.si)
+    expect(pl?.dur[0].cik).toBeLessThanOrEqual(AYAR.sm)
+  })
+
+  test("hızlı planda güçlü istasyon yeğlenir", () => {
+    const D = durum(300, [aday("yavas", 150, 9, 50), aday("guclu", 150, 15, 300)])
+    expect(coz(D, "hizli")?.dur.map(d => d.x.s.id)).toEqual(["guclu"])
+  })
+
+  test("plandan çıkarılan istasyon kullanılmaz", () => {
+    const D = durum(300, [aday("pahali", 120, 15), aday("ucuz", 150, 9)], { haric: new Set(["ucuz"]) })
+    expect(coz(D, "ucuz")?.dur.map(d => d.x.s.id)).toEqual(["pahali"])
+  })
+})

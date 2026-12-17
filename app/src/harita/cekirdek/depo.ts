@@ -123,7 +123,7 @@ export function degisti() {
 export const surumAl = () => surum
 
 /** Dizilerin ve düz nesnelerin ilk düzeyde eşitliği. */
-export function sigEsit<T>(a: T, b: T): boolean {
+function sigEsit<T>(a: T, b: T): boolean {
   if (Object.is(a, b)) return true
   if (!a || !b || typeof a !== "object" || typeof b !== "object") return false
   const ka = Object.keys(a)
@@ -158,7 +158,7 @@ export const listeBasi = () => {
 export const genis = () => matchMedia("(min-width: 900px)").matches
 
 /** Alt pencerenin yüksekliği: tutamak 64 px; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
-export const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
+const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
 export const TUTAMAK_PX = 64
 export function panelYuksekligi(s: Durum, H: number) {
   if (s === "peek") return TUTAMAK_PX

@@ -2,7 +2,7 @@
 import { ALL, fold, todayIst } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 
-export type Sira = "son" | "yeni" | "kurum"
+type Sira = "son" | "yeni" | "kurum"
 const SIRALAR = new Set(["son", "yeni", "kurum"])
 
 export type Durum = {
@@ -15,7 +15,7 @@ export type Durum = {
   bana: boolean | null
 }
 
-export const SECIMLER = ["banka", "ag", "tip"] as const
+const SECIMLER = ["banka", "ag", "tip"] as const
 export type SecimAlani = (typeof SECIMLER)[number]
 
 export const tr = (a: string, b: string) => a.localeCompare(b, "tr")

@@ -71,10 +71,6 @@
     margin: 4px 2px 28px;
   }
 
-  .linkbtn.danger {
-    color: var(--r);
-  }
-
   .hs-g {
     min-height: 44px;
   }
@@ -565,60 +561,6 @@
 
   #pmsg.bad {
     color: var(--r);
-  }
-
-  .ob-s {
-    color: var(--mut);
-    font-size: 14px;
-    margin: 0 0 14px;
-  }
-
-  #ob-c:has(.ob-q) {
-    display: block;
-  }
-
-  .ob-q {
-    width: 100%;
-    box-sizing: border-box;
-    height: 44px;
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--txt);
-    font: 500 15px var(--font);
-    margin: 0 0 14px;
-  }
-
-  .ob-ar .ob-s {
-    margin: 0 0 10px;
-  }
-
-  .ob-ar .chips {
-    margin-bottom: 14px;
-  }
-
-  .ob-f {
-    align-items: center;
-  }
-
-  .ob-f .primary {
-    flex: none;
-    min-width: 110px;
-  }
-
-  .ob-d {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-  }
-
-  .ob-d i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--grip);
   }
 
   #p-uyg-h {

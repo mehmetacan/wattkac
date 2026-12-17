@@ -1,7 +1,7 @@
 // Alt pencere sürüklemesi (harita ve rota sayfası): bırakınca hangi konuma geçileceği.
 
 /** Bu kadar pikselden az kayan dokunuş sürükleme değil dokunmadır. */
-export const ESIK_PX = 6
+const ESIK_PX = 6
 /** Fırlatma hızı, piksel / ms: daha hızlı bırakılırsa hareket yönündeki sıradaki konuma geçilir. */
 const FIRLAT = 0.5
 

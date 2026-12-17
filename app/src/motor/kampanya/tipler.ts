@@ -1,7 +1,7 @@
 // Kampanya, tarife, uygulama ve profil verisinin türleri.
 import type { Istasyon, SaatliFiyat } from "../istasyon"
 
-export type KampTip = "banka" | "ag" | "uygulama"
+type KampTip = "banka" | "ag" | "uygulama"
 
 /** Düzleştirilmiş kampanya: bir bankanın, şarj ağının ya da uygulamanın tek teklifi. */
 export type Kamp = {
@@ -34,7 +34,7 @@ export type Kamp = {
 }
 
 /** kampanyalar.json'daki teklif: kurum alanları düzleştirmede eklenir. */
-export type Teklif = Omit<Kamp, "kid" | "kurum" | "tip" | "st"> & {
+type Teklif = Omit<Kamp, "kid" | "kurum" | "tip" | "st"> & {
   st?: string[]
 }
 type Kurum = { id: string; name: string; sub?: string; offers?: Teklif[] }
@@ -71,7 +71,7 @@ export type Tarife = {
 }
 export type TarifeDosyasi = { aglar?: Record<string, Tarife> }
 
-export type UygulamaAgi = { ag: string; akim?: string; ad_desen?: string }
+type UygulamaAgi = { ag: string; akim?: string; ad_desen?: string }
 export type Uygulama = {
   id: string
   ad: string

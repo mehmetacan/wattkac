@@ -49,7 +49,7 @@ function kampUyg(c: Kamp) {
 }
 
 /** Ağın resmi "kampanyaya dahil istasyonlar" listesi var mı (istasyonlar.json → secili_aglar). */
-export const kampListeli = (c: Kamp) => seciliKamp(c) && !!veri.statik?.secili_aglar?.includes(kampKey(c))
+const kampListeli = (c: Kamp) => seciliKamp(c) && !!veri.statik?.secili_aglar?.includes(kampKey(c))
 
 /** Ağın kendi kampanyası bu istasyonun akımında ve (resmi listesi varsa) listesinde geçerli mi. */
 const agKampanyasiGecer = (c: Kamp, s: HIst) => akimOk(c, s) && (!kampListeli(c) || s.sk.includes(kampKey(c)))
@@ -102,7 +102,6 @@ export function kampNot(c: Kamp) {
   return n
 }
 
-export const hazirK = hazir
 /** Uygulamanın bugün geçerli, doğrulanmış kampanyası var mı. */
 export const uygKampVar = (id: string) =>
   motor.K.kampanyalar.some(c => c.tip === "uygulama" && c.kid === id && hazir(c) && gunOk(c))

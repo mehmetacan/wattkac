@@ -3,7 +3,7 @@ import { Route } from "lucide-react"
 import type { ReactNode } from "react"
 import { U } from "@/components/simge"
 import { M, degisti, useHarita } from "../cekirdek/depo"
-import { KapatDugme, Pencere } from "@/components/Pencere"
+import { YardimCercevesi } from "@/components/Pencere"
 
 const Pin = ({ cls = "", children }: { cls?: string; children?: ReactNode }) => (
   <span className={"pinb gpin " + cls} style={{ "--bg-b": "#E11D2E", "--fg-b": "#fff" } as React.CSSProperties}>
@@ -157,38 +157,27 @@ const kapat = () => {
 export function Yardim() {
   const acik = useHarita(() => M.yardimAcik)
   return (
-    <Pencere acik={acik} kapat={kapat} className="fsheet wk-yardim" label="Yardım" ilkOdak="#gs-ok">
-      <div className="fs-h">
-        <span>Bu ekranda ne var?</span>
-        <KapatDugme kapat={kapat} />
-      </div>
-      <div className="fs-b">
-        <ul className="guide">
-          {EKRAN.map(([simge, ad, metin]) => (
-            <Madde key={ad} simge={simge} ad={ad} metin={metin} />
-          ))}
-        </ul>
-        <h3>Alt çubuk</h3>
-        <ul className="guide">
-          {ALT_CUBUK.map(([id, ad, metin]) => (
-            <Madde
-              key={ad}
-              simge={
-                <Cizgi>
-                  <U id={id} />
-                </Cizgi>
-              }
-              ad={ad}
-              metin={metin}
-            />
-          ))}
-        </ul>
-      </div>
-      <div className="fs-f">
-        <button type="button" className="btn primary" id="gs-ok" onClick={kapat}>
-          Tamam
-        </button>
-      </div>
-    </Pencere>
+    <YardimCercevesi acik={acik} kapat={kapat}>
+      <ul className="guide">
+        {EKRAN.map(([simge, ad, metin]) => (
+          <Madde key={ad} simge={simge} ad={ad} metin={metin} />
+        ))}
+      </ul>
+      <h3>Alt çubuk</h3>
+      <ul className="guide">
+        {ALT_CUBUK.map(([id, ad, metin]) => (
+          <Madde
+            key={ad}
+            simge={
+              <Cizgi>
+                <U id={id} />
+              </Cizgi>
+            }
+            ad={ad}
+            metin={metin}
+          />
+        ))}
+      </ul>
+    </YardimCercevesi>
   )
 }

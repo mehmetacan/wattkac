@@ -10,6 +10,7 @@ import { pretty } from "@/lib/metin"
 import { ALL } from "@/motor/kampanya"
 import { M, degisti, useHarita, veri } from "../cekirdek/depo"
 import { akimSec, cevreSec, indSec, kampUygula, mTemizle, markaSec, tumSec, uygSec } from "../cekirdek/eylem"
+import { AnahtarKutusu } from "@/components/yerli"
 import { kampAd, kampSecili } from "../cekirdek/kampanya"
 import { kapali, mFiltreSay } from "../cekirdek/suzme"
 import { MarkaArama } from "./MarkaArama"
@@ -307,15 +308,7 @@ function Tanimsiz() {
           metin="Markası bilinmeyen ya da tanınmayan istasyonlar varsayılan olarak gizlenir."
           ad="Tanımsız istasyonlar"
         />
-        <input
-          type="checkbox"
-          role="switch"
-          aria-checked={tum}
-          className="sw"
-          id="m-tum"
-          checked={tum}
-          onChange={e => tumSec(e.target.checked)}
-        />
+        <AnahtarKutusu className="sw" id="m-tum" deger={tum} degis={tumSec} />
       </div>
     </div>
   )

@@ -1,34 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
-import { readFileSync } from "node:fs"
-import { TOGG, plan, planla, profilAraci, profilliAc } from "./yardimci"
+import { TOGG, ornekKampanya, plan, planla, profilAraci, profilliAc } from "./yardimci"
 
-// Rota planlamada ana siteyle aynı kampanya ve profil kuralları: kart / uygulama kampanyası fiyatı,
+// Rota planlamada kampanya ve profil kuralları: kart / uygulama kampanyası fiyatı,
 // "yalnızca kullandığım ağlar" süzgeci, gerçek sapma (/api/sapma), Araçlarım.
 
-const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
-const ORNEK_BANKA = {
-  id: "ornekbank",
-  name: "Örnek Bank",
-  sub: "Kredi kartı",
-  offers: [
-    {
-      big: "%50 indirim",
-      det: "Tüm şarj istasyonlarında kartla ödemede.",
-      st: ["Tüm şarj istasyonları"],
-      bas: "2026-01-01",
-      bit: "2099-12-31",
-      son: "",
-      link: "https://www.ornekbank.com.tr/kampanya",
-    },
-  ],
-}
-
-// Gerçek veriye, her istasyonda geçerli bir test kart kampanyası eklenir (tarihi geçmez; günlük veri değişse de test aynı kalır)
-async function ornekKampanya(page: Page) {
-  await page.route("**/kampanyalar.json", r =>
-    r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }),
-  )
-}
 const duraklar = (page: Page) => plan(page).locator("[data-durak]")
 
 test.describe("Kampanyalı fiyat", () => {

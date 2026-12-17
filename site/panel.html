@@ -170,7 +170,7 @@ function chart(d) {
     tip.hidden = false; tip.style.left = (b.left - r.left + b.width / 2) + "px"; tip.style.top = (b.top - r.top + (H - B - (H - B - y(z[i]))) * r.width / W - 4) + "px";
     tip.innerHTML = `${kisaGun(ds[i])} · ${fmt(z[i])} ziyaret · ${fmt(t[i])} tekil`; });
   svg.addEventListener("mouseleave", () => tip.hidden = true);
-  $("chtab").innerHTML = `<table class="tv"><tr><th>Gün</th><th>Ziyaret</th><th>Tekil</th></tr>${ds.slice().reverse().map((g, j) => { const i = ds.length - 1 - j; return `<tr><td>${g}</td><td>${fmt(z[i])}</td><td>${fmt(t[i])}</td></tr>`; }).join("")}</table>`;
+  $("chtab").innerHTML = `<table class="tv"><tr><th>Gün</th><th>Ziyaret</th><th>Tekil</th></tr>${ds.toReversed().map((g, j) => { const i = ds.length - 1 - j; return `<tr><td>${g}</td><td>${fmt(z[i])}</td><td>${fmt(t[i])}</td></tr>`; }).join("")}</table>`;
 }
 
 function render(d) {

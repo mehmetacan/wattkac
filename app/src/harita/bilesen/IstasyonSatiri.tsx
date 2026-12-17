@@ -21,11 +21,11 @@ const DURUM_AD: Record<string, string> = {
 }
 
 /** "AC/DC", "DC", "AC" ya da boş. */
-export const akimEtiketi = (s: HIst) => [s.hasAc && "AC", s.hasDc && "DC"].filter(Boolean).join("/")
+const akimEtiketi = (s: HIst) => [s.hasAc && "AC", s.hasDc && "DC"].filter(Boolean).join("/")
 const akimSinifi = (s: HIst) => (s.hasDc ? "dc" : "ac")
 
 /** Yakındaki yerlerin simgeleri (zincir logoları ya da emoji). */
-export function CevreEmoji({ y }: { y: number }) {
+function CevreEmoji({ y }: { y: number }) {
   if (!y) return null
   const l = cevre(y)
   const ad = "Yakında: " + l.map(x => x[2]).join(", ")

@@ -18,13 +18,13 @@ type Onceki = { c: L.LatLng; z: number; s: Durum; y: number; shown: number }
 let ONCEKI: Onceki | null = null
 /** Harita eski görünüme dönerken (hareket bitince) geri yüklenecek liste konumu. */
 let GERI: { y: number; shown: number } | null = null
-export function geriAl() {
+function geriAl() {
   const g = GERI
   GERI = null
   return g
 }
 /** Alt pencere kapatılınca ya da haritaya dokununca harita yerinde kalır. */
-export function onceKiUnut() {
+function onceKiUnut() {
   ONCEKI = null
 }
 
@@ -100,7 +100,7 @@ export function detayKapat() {
   renderMarkers()
   degisti()
 }
-export function grupKapat() {
+function grupKapat() {
   M.group = null
   listeHazirla()
   degisti()

@@ -62,7 +62,7 @@ const hucreAnahtar = (lat: number, lon: number) => `${Math.floor(lat / HUCRE_DER
  * Çizginin geçtiği 0,1° ızgara hücrelerinden parça listesine dizin. Bir noktanın yalnızca kendi hücresindeki
  * parçalarla ölçülmesini sağlar; hücreler yaklaşık 14 km pay ile işaretlenir.
  */
-export function hucreDizini(p: Cizgi): Map<string, number[]> {
+function hucreDizini(p: Cizgi): Map<string, number[]> {
   const dizin = new Map<string, number[]>()
   for (let i = 0; i < p.length - 1; i++) {
     const [a1, o1] = p[i]

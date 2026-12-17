@@ -5,7 +5,7 @@ import { tarifeDizini, type TarifeBul } from "./fiyat"
 import { ALL, kampanyalariDuzlestir } from "./kural"
 import type { Kamp, KampanyaDosyasi, Profil, Tarife, TarifeDosyasi, Uygulama, UygulamaDosyasi } from "./tipler"
 
-export type Kurum = { id: string; name: string }
+type Kurum = { id: string; name: string }
 
 export type VeriBaglami = {
   veri: KampanyaDosyasi

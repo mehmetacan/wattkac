@@ -1,27 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
-import { readFileSync } from "node:fs"
+import { ornekKampanya } from "./yardimci"
 
-// Kampanyalar sayfası (/kampanya/): ana sitedeki "Kampanyalar" sekmesiyle aynı liste, süzgeç ve profil kuralları
+// Kampanyalar sayfası (/kampanya/): liste, süzgeç ve profil kuralları
 
-const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
-const ORNEK_BANKA = {
-  id: "ornekbank",
-  name: "Örnek Bank",
-  sub: "Kredi kartı",
-  offers: [
-    {
-      big: "%50 indirim",
-      det: "Tüm şarj istasyonlarında kartla ödemede.",
-      st: ["Tüm şarj istasyonları"],
-      bas: "2026-01-01",
-      bit: "2099-12-31",
-      son: "",
-      link: "https://www.ornekbank.com.tr/kampanya",
-    },
-  ],
-}
-const ornekKampanya = (page: Page) =>
-  page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
 const kartlar = (page: Page) => page.locator("#list .card")
 const sayi = async (page: Page) => Number(/^\d+/.exec((await page.locator("#count").textContent()) ?? "")?.[0])
 

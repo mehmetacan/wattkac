@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from "react"
 import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
 import { TipKutu } from "@/components/ipucu"
 import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
-import { KapatDugme, Pencere } from "@/components/Pencere"
+import { YardimCercevesi } from "@/components/Pencere"
 import { U } from "@/components/simge"
 import { SEMBOLLER } from "@/harita/semboller"
 
@@ -48,22 +48,11 @@ export const odaklaVe = (f: () => void) => (e: MouseEvent<HTMLElement>) => {
 
 function YardimPenceresi({ acik, kapat, rehber }: { acik: boolean; kapat: () => void; rehber: RehberSatiri[] }) {
   return (
-    <Pencere acik={acik} kapat={kapat} className="fsheet wk-yardim" label="Yardım" ilkOdak="#gs-ok">
-      <div className="fs-h">
-        <span>Bu ekranda ne var?</span>
-        <KapatDugme kapat={kapat} />
-      </div>
-      <div className="fs-b">
-        <Rehber l={rehber} />
-        <h3>Alt çubuk</h3>
-        <Rehber l={ALT_CUBUK} />
-      </div>
-      <div className="fs-f">
-        <button type="button" className="btn primary" id="gs-ok" onClick={kapat}>
-          Tamam
-        </button>
-      </div>
-    </Pencere>
+    <YardimCercevesi acik={acik} kapat={kapat}>
+      <Rehber l={rehber} />
+      <h3>Alt çubuk</h3>
+      <Rehber l={ALT_CUBUK} />
+    </YardimCercevesi>
   )
 }
 

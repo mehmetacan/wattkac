@@ -7,7 +7,7 @@ const AYAR = "wk.rota.ayar"
 const ESKI_AYAR = "wk.rota"
 const ARAC = "wk.rota.arac"
 
-export const VARSAYILAN: Ayar = {
+const VARSAYILAN: Ayar = {
   s0: 80,
   sv: 15,
   si: 15,

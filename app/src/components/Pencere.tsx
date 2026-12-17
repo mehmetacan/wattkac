@@ -40,6 +40,24 @@ export const KapatDugme = ({ kapat, id }: { kapat: () => void; id?: string }) =>
  * Pencereye verilen değerin (null = kapalı) son açık hâli ve her açılışta artan sayı. İçerik bu sayıyla anahtarlanınca
  * her açılışta durumu sıfırlanır; kapanırken son içerik görünmeye devam eder.
  */
+/** "Bu ekranda ne var?" yardım penceresinin çerçevesi: başlık, içerik ve "Tamam" düğmesi. */
+export function YardimCercevesi({ acik, kapat, children }: { acik: boolean; kapat: () => void; children: ReactNode }) {
+  return (
+    <Pencere acik={acik} kapat={kapat} className="fsheet wk-yardim" label="Yardım" ilkOdak="#gs-ok">
+      <div className="fs-h">
+        <span>Bu ekranda ne var?</span>
+        <KapatDugme kapat={kapat} />
+      </div>
+      <div className="fs-b">{children}</div>
+      <div className="fs-f">
+        <button type="button" className="btn primary" id="gs-ok" onClick={kapat}>
+          Tamam
+        </button>
+      </div>
+    </Pencere>
+  )
+}
+
 export function useAcilis<T>(deger: T | null) {
   const [d, setD] = useState({ onceki: deger, son: deger, n: 0 })
   if (deger !== d.onceki)

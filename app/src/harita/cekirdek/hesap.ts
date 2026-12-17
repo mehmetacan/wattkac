@@ -69,7 +69,7 @@ export const istUyg = (s: HIst, id: string) => motor.K.uygIdleri(s).has(id)
 export const stationMine = (marka: string) => motor.K.agler().some(n => motor.K.agEsit(n, marka))
 
 /** İstasyonun aranabilir metni: marka, ad, adres, işletmeci ve tesis. */
-export const hay = (s: HIst) =>
+const hay = (s: HIst) =>
   (s.hay ??= fold([pretty(s.brand), s.name, s.addr, s.tags?.operator, s.tesis].filter(Boolean).join(" · ")))
 export const qWords = (q: string) => fold(q).split(/\s+/).filter(Boolean)
 export const qOk = (s: HIst, w: string[]) => {

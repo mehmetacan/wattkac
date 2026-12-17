@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { haritaAc as ac, kutu, listeDurulsun, listeyiAc } from "./yardimci"
+import { durumYanitla, haritaAc as ac, kutu, listeDurulsun, listeyiAc } from "./yardimci"
 import { yalnizcaBurada } from "./kosul"
 
 // Harita sayfası (/harita/): konum İstanbul (Beşiktaş). Harita döşemeleri dış sunucudan alınmaz (boş yanıt).
@@ -85,15 +85,7 @@ test("listedeki kart rozetindeki sayı detaydaki banka kartı kampanyası sayıs
 })
 
 test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {
-  await page.route("**/api/durum/**", r => {
-    const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
-    return r.fulfill({
-      json: {
-        ok: true,
-        cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), "bos"])),
-      },
-    })
-  })
+  await durumYanitla(page, "bos")
   await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
   await ac(page)
   await listeyiAc(page)

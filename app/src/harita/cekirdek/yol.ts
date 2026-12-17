@@ -37,7 +37,7 @@ const yol = {
 }
 
 /** Rotayı izle: harita konumu takip eder. */
-export function takipBasla(el: boolean) {
+function takipBasla(el: boolean) {
   clearTimeout(yol.takipT)
   if (!M.yol) return
   if (!M.me) return locate(false)
@@ -177,7 +177,7 @@ const yolOlayi = (o: KurSecenek) => {
   return o.yenile ? "yol ustu yenile" : "yol ustu"
 }
 /** Bulunulan yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
-export async function yolKur(y: Yer, o: KurSecenek = {}) {
+async function yolKur(y: Yer, o: KurSecenek = {}) {
   if (!y || yol.kuruluyor || !Number.isFinite(y.lat)) return
   yol.kuruluyor = true
   try {

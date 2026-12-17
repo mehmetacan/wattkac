@@ -20,7 +20,7 @@ import type { HIst } from "./tipler"
 
 const DUYG_ANAHTAR = "wk.duyg"
 /** Detayda seçilen uygulama (oturum boyunca hatırlanır). */
-export const DUYG = { v: oku(DUYG_ANAHTAR, "session") || "" }
+const DUYG = { v: oku(DUYG_ANAHTAR, "session") || "" }
 export function duygSec(id: string) {
   DUYG.v = id
   yaz(DUYG_ANAHTAR, id, "session")

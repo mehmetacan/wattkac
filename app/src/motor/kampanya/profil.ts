@@ -34,7 +34,7 @@ export const ARACLAR = [
 ]
 const EN_COK_ARAC = 6
 
-export const BOS_PROFIL: Profil = {
+const BOS_PROFIL: Profil = {
   banka: [],
   ag: [],
   uyg: [],

@@ -160,7 +160,9 @@ function TakmaAd({ ad, setAd, kaydet }: { ad: string; setAd: (v: string) => void
         value={ad}
         onChange={e => setAd(e.target.value)}
         onKeyDown={e => {
-          if (e.key === "Enter") kaydet()
+          if (e.key !== "Enter") return
+          e.preventDefault()
+          if (!e.nativeEvent.isComposing) kaydet()
         }}
       />
     </label>

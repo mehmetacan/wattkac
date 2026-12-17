@@ -7,7 +7,7 @@ import { YAN_PANEL } from "./suzme"
 export const kamera = { oto: false }
 
 /** Hareketi "programla" olarak işaretler; animasyonlu harekette bayrak `sure` ms sonra iner. */
-export function otomatik(f: () => void, sure = 0) {
+function otomatik(f: () => void, sure = 0) {
   kamera.oto = true
   f()
   if (sure) setTimeout(() => (kamera.oto = false), sure)

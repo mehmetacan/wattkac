@@ -91,7 +91,7 @@ export function sabitFiyat(c: Kamp, mode: string | null) {
 }
 
 /** Metinde yalnızca DC ya da yalnızca AC geçiyorsa o akım; ikisi de geçmiyor ya da ikisi de geçiyorsa null. */
-export function kampAkimi(c: Kamp): Akim | null {
+function kampAkimi(c: Kamp): Akim | null {
   const t = [c.big, c.det].join(" ")
   const dc = /\bDC\b/.test(t)
   const ac = /\bAC\b/.test(t)

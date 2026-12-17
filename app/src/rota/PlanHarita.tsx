@@ -23,7 +23,7 @@ import { farkYazisi, gucYazisi } from "./metin"
 import { PlanPad } from "./PlanEkrani"
 
 /** Haritadaki eylemler (usePlan'dan; kimliği sabit). */
-export type HaritaEylem = {
+type HaritaEylem = {
   durakAc: (i: number) => void
   degistir: (eski: string, yeni: string) => void
   durakEkle: (id: string) => void

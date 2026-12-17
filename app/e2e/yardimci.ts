@@ -113,3 +113,32 @@ export async function listeDurulsun(page: Page) {
   }).toPass({ timeout: 20_000 })
   return imza
 }
+
+const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
+const ORNEK_BANKA = {
+  id: "ornekbank",
+  name: "Örnek Bank",
+  sub: "Kredi kartı",
+  offers: [
+    {
+      big: "%50 indirim",
+      det: "Tüm şarj istasyonlarında kartla ödemede.",
+      st: ["Tüm şarj istasyonları"],
+      bas: "2026-01-01",
+      bit: "2099-12-31",
+      son: "",
+      link: "https://www.ornekbank.com.tr/kampanya",
+    },
+  ],
+}
+
+/** Gerçek kampanya verisine her istasyonda geçerli, süresi dolmayan bir test kart kampanyası ekler. */
+export const ornekKampanya = (page: Page) =>
+  page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
+
+/** Anlık durum isteklerini (/api/durum/*) yanıtlar: istenen her cihaz verilen durumdadır. */
+export const durumYanitla = (page: Page, durum: string) =>
+  page.route("**/api/durum/**", r => {
+    const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
+    return r.fulfill({ json: { ok: true, cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), durum])) } })
+  })
