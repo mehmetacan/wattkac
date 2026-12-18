@@ -76,7 +76,8 @@ export const M = {
   statikHata: "",
   yuklendi: false,
   konumBekle: false,
-  kaydetAc: null as { lat: number; lon: number } | null,
+  /** Haritada basılı tutularak seçilen nokta ("Seçilen nokta" penceresi açık). */
+  nokta: null as { lat: number; lon: number } | null,
   /** Her fiyat / filtre hesabında artar: istasyon nesneleri yerinde güncellendiği için satırlar buna bakar. */
   hesap: 0,
 }

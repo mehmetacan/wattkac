@@ -145,7 +145,7 @@ let yerIgnesi: L.Marker | null = null
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
 const YER_PAYI = [0.012, 0.016]
 /** Aranan yer: haritada iğne, listenin üstünde kart; liste o yerin çevresindeki istasyonlar. */
-function yerAc(y: Yer) {
+export function yerAc(y: Yer) {
   const map = M.map
   if (!map) return
   an("filtre", "yer ara")
@@ -189,6 +189,15 @@ function yerAc(y: Yer) {
   refresh()
   listeBasi()
 }
+/** Rota planlama sayfasının bağlantısı: varış bu yer. */
+export const rotaLink = (y: Yer) =>
+  "/rota/#" +
+  new URLSearchParams({
+    b: `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`,
+    bad: y.ad,
+    ...(y.tur ? { btur: y.tur } : {}),
+  })
+
 export function yerKapat() {
   M.yer = null
   M.yerMsg = null

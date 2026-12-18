@@ -10,20 +10,11 @@ import { M, motor, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
-import type { Siralama, Yer } from "../cekirdek/tipler"
-import { rotaAc, yerKartKapat } from "../cekirdek/yer"
+import type { Siralama } from "../cekirdek/tipler"
+import { rotaAc, rotaLink, yerKartKapat } from "../cekirdek/yer"
 import { YOL_KOR } from "../cekirdek/yolHesap"
 import { korAd, korSec, sureAd, yolAltSec, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
-
-/** Rota planlama sayfasının bağlantısı: varış bu yer. */
-const rotaLink = (y: Yer) =>
-  "/rota/#" +
-  new URLSearchParams({
-    b: `${y.lat.toFixed(5)},${y.lon.toFixed(5)}`,
-    bad: y.ad,
-    ...(y.tur ? { btur: y.tur } : {}),
-  })
 
 function KorSecimi() {
   const kor = useHarita(() => M.yolKor)

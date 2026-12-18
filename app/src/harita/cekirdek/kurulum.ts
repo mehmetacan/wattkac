@@ -2,6 +2,7 @@
 import L from "leaflet"
 import { kayitliAbone } from "@/lib/kayitliYer"
 import { basiliTut } from "./basiliTut"
+import { kayitliIgneler } from "./kayitliIgne"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
 import { kamera } from "./kamera"
 import { acilis, gorunurlukDegisti, locate, sonKonumOku } from "./konum"
@@ -70,7 +71,11 @@ export function haritaKur(el: HTMLElement) {
   M.center = { ...merkez }
   olaylar(map)
   document.addEventListener("visibilitychange", gorunurlukDegisti)
-  kayitliAbone(degisti)
+  kayitliIgneler()
+  kayitliAbone(() => {
+    kayitliIgneler()
+    degisti()
+  })
   void loadAll().then(() => locate(true))
   setTimeout(() => map.invalidateSize(), 50)
 }

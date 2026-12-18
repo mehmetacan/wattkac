@@ -56,6 +56,21 @@ async function photon(page: Page) {
     }),
   )
 }
+/** Haritayı döşemesiz ve Photon taklidiyle açar; istasyonlar yüklenene dek bekler. */
+async function haritayiAc(page: Page) {
+  await photon(page)
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("wk.kurulum", "1")
+    } catch {
+      /* yok */
+    }
+  })
+  await page.goto("/harita/")
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+}
+
 /** Konum noktasının ekrandaki merkezi. */
 async function konumNoktasi(page: Page) {
   const k = await kutu(page.locator(".mek"))
@@ -117,27 +132,40 @@ async function yakinlas(page: Page) {
 
 test.describe("Harita", () => {
   test.use({ geolocation: { latitude: 37.03, longitude: 30.6 } })
-  test("haritada basılı tutunca Ev olarak kaydedilir; adres bulunur, aramada en üstte çıkar", async ({ page }) => {
-    await photon(page)
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-    await page.addInitScript(() => {
-      try {
-        localStorage.setItem("wk.kurulum", "1")
-      } catch {
-        /* yok */
-      }
-    })
-    await page.goto("/harita/")
-    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  test("basılı tutulan noktaya Buraya git: rota planla, navigasyon, yol üstü istasyonlar", async ({ page }) => {
+    await haritayiAc(page)
+    await basiliTut(page, await bosYer(page, await konumNoktasi(page)))
+    const d = page.getByRole("dialog", { name: "Seçilen nokta" })
+    await d.getByRole("button", { name: "Buraya git" }).click()
+    await expect(d.getByRole("link", { name: /^Rota planla/ })).toHaveAttribute("href", /^\/rota\/#b=/)
+    await expect(d.getByRole("link", { name: "Google Haritalar" })).toHaveAttribute("href", /google\.com\/maps\/dir/)
+    // Geri dönülür; yol üstü istasyonlar yeri listenin üstünde açar
+    await d.getByRole("button", { name: "Geri" }).click()
+    await d.getByRole("button", { name: "Buraya git" }).click()
+    await d.getByRole("button", { name: /^Yol üstü istasyonlar/ }).click()
+    await expect(d).toBeHidden()
+    await expect(page.getByRole("button", { name: "Yeri kapat" })).toBeVisible()
+    await expect(page.locator(".yerk")).toContainText("Çamlıbel")
+  })
+
+  test("haritada basılı tutunca iğne düşer, Kaydet → Ev; haritada adıyla görünür, aramada en üstte çıkar", async ({
+    page,
+  }) => {
+    await haritayiAc(page)
     const n = await konumNoktasi(page)
     // Konum noktası dokunuşu yutmaz (altındaki istasyon iğnesine geçer)
     expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest(".mek"), [n.x, n.y])).toBe(false)
     await basiliTut(page, n)
-    const d = page.getByRole("dialog", { name: "Bu yeri kaydet" })
+    const d = page.getByRole("dialog", { name: "Seçilen nokta" })
     await expect(d).toBeVisible()
+    await expect(page.locator(".yerpin")).toBeVisible()
+    await expect(d.getByText("Çamlıbel, Kepez, Antalya", { exact: false })).toBeVisible()
+    await d.getByRole("button", { name: "Kaydet" }).click()
     await expect(d.getByRole("button", { name: /^İşyeri/ })).toBeVisible()
     await d.getByRole("button", { name: /^Ev/ }).click()
     await expect(d).toBeHidden()
+    await expect(page.locator(".yerpin")).toHaveCount(0)
+    await expect(page.locator(".kypin .kyp-l").filter({ hasText: "Ev" })).toBeVisible()
     await expect(page.getByText("Ev kaydedildi.", { exact: false })).toBeVisible()
     await expect.poll(async () => (await kayitli(page))[0]?.alt).toBe("Çamlıbel, Kepez, Antalya")
     const k = (await kayitli(page))[0]
@@ -147,7 +175,9 @@ test.describe("Harita", () => {
     // Başka adla kaydetme: sağ tıkla da açılır
     const bos = await bosYer(page, n)
     await page.mouse.click(bos.x, bos.y, { button: "right" })
-    await d.getByRole("textbox", { name: "Başka bir adla kaydet" }).fill("Annem")
+    await d.getByRole("button", { name: "Kaydet" }).click()
+    await d.getByRole("button", { name: /^Diğer/ }).click()
+    await d.getByRole("textbox", { name: "Yerin adı" }).fill("Annem")
     await d.getByRole("button", { name: "Kaydet" }).click()
     await expect.poll(async () => (await kayitli(page)).map((x: { ad: string }) => x.ad)).toEqual(["Ev", "Annem"])
     // İstasyon iğnesinde basılı tutmak pencereyi açmaz

@@ -16,7 +16,8 @@ import { aramaKapat } from "./cekirdek/yer"
 import { AltPanel } from "./bilesen/AltPanel"
 import { AramaKutusu, AramaSonuclari } from "./bilesen/Arama"
 import { FiltrePenceresi } from "./bilesen/FiltrePenceresi"
-import { KonumKaydet, YolMenusu, YolTarifi } from "./bilesen/Pencereler"
+import { NoktaPenceresi } from "./bilesen/NoktaPenceresi"
+import { YolMenusu, YolTarifi } from "./bilesen/Pencereler"
 import { AkimDugmeleri, FiltreCipleri, HizliFiltre, Ileti, KonumDugmesi } from "./bilesen/Ustler"
 import { Yardim } from "./bilesen/Yardim"
 import { YukleOneri } from "./bilesen/YukleOneri"
@@ -190,7 +191,7 @@ export function Harita() {
       <FiltrePenceresi />
       <YolMenusu />
       <YolTarifi />
-      <KonumKaydet />
+      <NoktaPenceresi />
       <Yardim />
       <GeriBildirimKarti />
       <TipKutu />

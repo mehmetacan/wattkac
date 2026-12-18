@@ -1,6 +1,7 @@
-// Haritada boş bir yere basılı tutunca (masaüstünde sağ tıkla) o nokta "Bu yeri kaydet" penceresiyle kaydedilir.
-// İstasyon iğnesinde, açılır pencerede ve düğmelerde başlamaz; parmak kayarsa ya da harita oynarsa iptal olur.
-// Android'in uzun basışta ve Leaflet'in iOS'ta ürettiği contextmenu, pencere zaten açıksa yok sayılır.
+// Haritada boş bir yere basılı tutunca (masaüstünde sağ tıkla) o noktaya iğne düşer ve "Seçilen nokta" penceresi açılır:
+// oraya gidilebilir ya da kaydedilebilir. İstasyon iğnesinde, açılır pencerede ve düğmelerde başlamaz; parmak kayarsa
+// ya da harita oynarsa iptal olur. Android'in uzun basışta ve Leaflet'in iOS'ta ürettiği contextmenu, pencere zaten
+// açıksa yok sayılır.
 import L from "leaflet"
 import { M, degisti } from "./depo"
 
@@ -10,10 +11,27 @@ const HARIC = ".leaflet-marker-icon, .leaflet-popup, .leaflet-control"
 
 const haric = (t: EventTarget | null) => t instanceof Element && !!t.closest(HARIC)
 
-function kaydetAc(ll: L.LatLng) {
-  if (M.kaydetAc) return
-  M.kaydetAc = { lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) }
+let igne: L.Marker | null = null
+const IKON = L.divIcon({
+  className: "yerpin",
+  html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg>`,
+  iconSize: [34, 34],
+  iconAnchor: [17, 32],
+})
+
+function noktaAc(ll: L.LatLng) {
+  if (M.nokta || !M.map) return
+  M.nokta = { lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) }
+  igne = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 2000, icon: IKON }).addTo(M.map)
   navigator.vibrate?.(15)
+  degisti()
+}
+
+/** Pencere kapanınca noktanın iğnesi de kalkar. */
+export function noktaKapat() {
+  M.nokta = null
+  igne?.remove()
+  igne = null
   degisti()
 }
 
@@ -34,7 +52,7 @@ function dokunma(map: L.Map) {
     zaman = window.setTimeout(() => {
       bas = null
       const r = el.getBoundingClientRect()
-      kaydetAc(map.containerPointToLatLng([b.x - r.left, b.y - r.top]))
+      noktaAc(map.containerPointToLatLng([b.x - r.left, b.y - r.top]))
     }, SURE_MS)
   })
   el.addEventListener("pointermove", e => {
@@ -49,6 +67,6 @@ function dokunma(map: L.Map) {
 export function basiliTut(map: L.Map) {
   dokunma(map)
   map.on("contextmenu", e => {
-    if (!haric(e.originalEvent.target)) kaydetAc(e.latlng)
+    if (!haric(e.originalEvent.target)) noktaAc(e.latlng)
   })
 }
