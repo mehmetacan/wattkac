@@ -1,8 +1,7 @@
-import "../index.css"
+// Geri bildirim bölümü (/geri/).
 import "../harita/harita.css"
 import "../kampanyalar/kampanyalar.css"
 import "../profil/profil.css"
-import { sayfaAc } from "@/lib/sayfa"
 import { Geri } from "./Geri"
 
-sayfaAc(<Geri />)
+export default Geri

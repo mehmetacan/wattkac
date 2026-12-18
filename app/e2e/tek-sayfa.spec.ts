@@ -1,0 +1,71 @@
+import { expect, test, type Page } from "@playwright/test"
+import { haritaAc, listeyiAc, listeDurulsun } from "./yardimci"
+
+// Tek sayfa: bölümler arasında sayfa yenilenmez; alt çubuktaki bölümler bırakıldığı gibi kalır, geri tuşu çalışır.
+
+test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
+
+/** Kampanyalar bölümünü açar (ilk kurulum penceresi atlanır). */
+async function kampanyaAc(page: Page) {
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await page.goto("/kampanya/")
+  await expect(page.locator(".card").first()).toBeVisible()
+}
+const bolumler = (page: Page) => page.getByRole("navigation", { name: "Bölümler" })
+/** Sayfa yeniden yüklenirse kaybolan işaret. */
+const isaretle = (page: Page) => page.evaluate(() => Object.assign(window, { __yenilenmedi: true }))
+const yenilenmedi = (page: Page) => page.evaluate(() => (window as { __yenilenmedi?: boolean }).__yenilenmedi === true)
+
+test("bölüm çubuğuyla geçişte sayfa yenilenmez; harita bırakıldığı yerden döner", async ({ page }) => {
+  await haritaAc(page)
+  await listeyiAc(page)
+  const imza = await listeDurulsun(page)
+  const once = await imza()
+  const durum = await page.locator("#v-harita").getAttribute("data-s")
+  await isaretle(page)
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(page).toHaveURL(/\/kampanya\/$/)
+  await expect(page).toHaveTitle(/Şarj kampanyaları/)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Şarj kampanyaları")
+  await bolumler(page).getByRole("link", { name: "Harita" }).click()
+  await expect(page).toHaveURL(/\/harita\/$/)
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", String(durum))
+  expect(await imza()).toBe(once)
+  expect(await yenilenmedi(page)).toBe(true)
+})
+
+test("geri tuşu önceki bölüme döner, sayfa yenilenmez", async ({ page }) => {
+  await haritaAc(page)
+  await isaretle(page)
+  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Profilim")
+  await page.goBack()
+  await expect(page).toHaveURL(/\/harita\/$/)
+  await expect(bolumler(page).getByRole("link", { name: "Harita" })).toHaveAttribute("aria-current", "page")
+  await expect(page.locator("#v-harita")).toBeVisible()
+  expect(await yenilenmedi(page)).toBe(true)
+})
+
+test("Profilim'de seçilen kart, açık kalan Kampanyalar bölümüne yansır", async ({ page }) => {
+  await kampanyaAc(page)
+  await expect(page.locator("#q-setup")).toBeVisible()
+  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await page.getByRole("button", { name: "Kartlarım", exact: true }).click()
+  const d = page.getByRole("dialog", { name: "Kartlarım" })
+  await d.getByRole("checkbox", { name: "Garanti BBVA" }).click()
+  await d.getByRole("button", { name: "Tamam" }).click()
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(page.locator("#q-setup")).toHaveCount(0)
+})
+
+test("kampanya kartındaki haritada gör bağlantısı açık kalan haritada kampanyayı seçer", async ({ page }) => {
+  await haritaAc(page)
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  const k = page.locator(".card").first()
+  const kurum = (await k.locator(".kurum").textContent()) ?? ""
+  await isaretle(page)
+  await k.getByRole("link", { name: /haritada gör$/ }).click()
+  await expect(page).toHaveURL(/\/harita\/#kamp=[\w-]+$/)
+  await expect(page.locator(".fchip")).toContainText(kurum)
+  expect(await yenilenmedi(page)).toBe(true)
+})

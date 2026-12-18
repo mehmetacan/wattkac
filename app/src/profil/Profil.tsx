@@ -168,7 +168,7 @@ function Yukleniyor({ hata }: { hata: boolean }) {
 
 export function Profil({ K, hata }: { K: Motor | null; hata: boolean }) {
   return (
-    <SayfaKabugu bolum="profil" ad="Profilim" sinif="profil-sayfa" rehber={REHBER}>
+    <SayfaKabugu ad="Profilim" sinif="profil-sayfa" rehber={REHBER}>
       <div className="hero">
         <h1>Profilim</h1>
       </div>

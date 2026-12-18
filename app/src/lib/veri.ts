@@ -20,27 +20,34 @@ export type MotorDosyalari = {
   tar: TarifeDosyasi | null
   uyg: UygulamaDosyasi | null
 }
-/** Kampanya, tarife ve uygulama dosyaları (kampanya motorunun girdisi). */
-export async function motorDosyalari(): Promise<MotorDosyalari> {
+async function dosyalariAl(): Promise<MotorDosyalari> {
   const [kamp, tar, uyg] = await Promise.all(
     ["/kampanyalar.json", "/tarifeler.json", "/uygulamalar.json"].map(u => jsonAl(u)),
   )
+  if (!kamp) dosyaP = null
   return {
     kamp: kamp as KampanyaDosyasi | null,
     tar: tar as TarifeDosyasi | null,
     uyg: uyg as UygulamaDosyasi | null,
   }
 }
+let dosyaP: Promise<MotorDosyalari> | null = null
+/** Kampanya, tarife ve uygulama dosyaları (kampanya motorunun girdisi): bölümler arasında bir kez alınır, alınamazsa yeniden denenir. */
+export const motorDosyalari = () => (dosyaP ??= dosyalariAl())
 
 export type MotorDurumu = {
   K: Motor | null
   kamp: KampanyaDosyasi | null
   hata: boolean
 }
-/** Kampanya motoru, sayfa açılınca bir kez kurulur; kampanya dosyası alınamazsa hata. */
+/**
+ * Kampanya motoru; kampanya dosyası alınamazsa hata. Bölüm her göründüğünde denetlenir: profil başka bölümde
+ * değiştiyse motor yeniden kurulur.
+ */
 export function useMotor(): MotorDurumu {
   const [v, setV] = useState<MotorDurumu>({ K: null, kamp: null, hata: false })
   useEffect(() => {
+    if (v.K && !v.K.profilEsitle()) return
     void motorDosyalari().then(d =>
       setV(
         d.kamp
@@ -52,6 +59,6 @@ export function useMotor(): MotorDurumu {
           : { K: null, kamp: null, hata: true },
       ),
     )
-  }, [])
+  }, [v.K])
   return v
 }

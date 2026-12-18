@@ -1,12 +1,9 @@
-// Kampanyalar, Profilim ve Geri bildirim sayfalarının ortak kabuğu: üst çubuk, yardım penceresi, bölüm çubuğu.
+// Kampanyalar, Profilim ve Geri bildirim sayfalarının ortak kabuğu: üst çubuk ve yardım penceresi.
 import { useCallback, useState } from "react"
 import type { MouseEvent, ReactNode } from "react"
-import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
-import { TipKutu } from "@/components/ipucu"
-import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
+import { UstCubuk } from "@/components/Kabuk"
 import { YardimCercevesi } from "@/components/Pencere"
 import { U } from "@/components/simge"
-import { SEMBOLLER } from "@/harita/semboller"
 
 /** Yardım penceresindeki bir satır: simge, başlık, açıklama. */
 export type RehberSatiri = { i: ReactNode; b: string; t: string }
@@ -57,8 +54,6 @@ function YardimPenceresi({ acik, kapat, rehber }: { acik: boolean; kapat: () => 
 }
 
 type Oz = {
-  /** Bölüm çubuğunda seçili bölüm ("kamp", "profil"; yoksa boş). */
-  bolum: string
   /** Ana bölgenin erişilebilir adı. */
   ad: string
   sinif: string
@@ -66,24 +61,16 @@ type Oz = {
   children: ReactNode
 }
 
-export function SayfaKabugu({ bolum, ad, sinif, rehber, children }: Oz) {
+export function SayfaKabugu({ ad, sinif, rehber, children }: Oz) {
   const [yardim, setYardim] = useState(false)
   const kapat = useCallback(() => setYardim(false), [])
   return (
     <div className="min-h-full bg-background text-foreground">
-      <svg
-        width="0"
-        height="0"
-        style={{ position: "absolute" }}
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: SEMBOLLER }}
-      />
       <UstCubuk
         sag={
           <button
             type="button"
             className="wk-ikon ml-auto"
-            id="help"
             aria-label="Yardım: bu ekranda ne var?"
             title="Yardım"
             aria-haspopup="dialog"
@@ -95,13 +82,10 @@ export function SayfaKabugu({ bolum, ad, sinif, rehber, children }: Oz) {
           </button>
         }
       />
-      <BolumCubugu secili={bolum} />
       <main className={"view wrap " + sinif} aria-label={ad}>
         {children}
       </main>
       <YardimPenceresi acik={yardim} kapat={kapat} rehber={rehber} />
-      <GeriBildirimKarti />
-      <TipKutu />
     </div>
   )
 }

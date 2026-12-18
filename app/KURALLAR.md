@@ -21,7 +21,12 @@ Bu projede uygulanan başlıca kurallar:
 - Dizi işlemleri `toSorted`, `with`, `toSpliced`; zaman aşımı `AbortSignal.timeout`.
 
 ## Kılavuzdan bilinçli sapma
-- **Sayfa yakınlaştırması kapalı** (16 Aralık 2026, kullanıcı kararı): kılavuz "zoom'u kapatma" der; kullanıcı ana sitedeki gibi harita dışında kapalı kalmasını istedi. `index.html` viewport `user-scalable=no`, `main.tsx` iOS için iki parmak / ctrl+tekerlek engeli, `html { touch-action: pan-x pan-y }`. Harita (`.leaflet-container`) yakınlaşır.
+- **Sayfa yakınlaştırması kapalı** (16 Aralık 2026, kullanıcı kararı): kılavuz "zoom'u kapatma" der; kullanıcı ana sitedeki gibi harita dışında kapalı kalmasını istedi. `index.html` viewport `user-scalable=no`, `lib/sayfa.tsx` iOS için iki parmak / ctrl+tekerlek engeli, `html { touch-action: pan-x pan-y }`. Harita (`.leaflet-container`) yakınlaşır.
+
+## Tek sayfa (18 Aralık 2026, kullanıcı kararı)
+- Bütün bölüm adresleri (`/harita/`, `/kampanya/`, `/profil/`, `/rota/`, `/geri/`) aynı girişi açar: `src/uygulama/main.tsx`. Bölümler arası bağlantılar sayfayı yenilemez (`uygulama/yol.ts`); adres çubuğu ve geri tuşu korunur.
+- Alt çubuktaki bölümler (harita, kampanyalar, profil) ilk açılıştan sonra bellekte kalır (`<Activity>`): gizliyken efektleri durur, görününce yeniden çalışır. Bölüm görünür olunca değişmiş olabilecek şeyi (profil, boyut) efektinde denetler; gizliyken iş (konum izleme gibi) yapmaz. Rota ve geri bildirim her girişte adresteki bilgiyle yeniden kurulur.
+- Bütün bölümlerin stilleri aynı belgede birlikte bulunur. Bir bölüme özgü stil dosyası yalnızca o bölümün sarmalayıcısında geçerli olmalı: kurallar `:where(.b-<bölüm>, …) { … }` içine yazılır (bkz. `kampanyalar.css`, `profil.css`). Bölüm çubuğu, yardım kartı ve bilgi kutusu kabukta tek kez çizilir.
 
 ## Kalite kapısı
 `node kalite/kapi.mjs` (ya da `app/` içinde `npm run kalite`) web sitesi kodunu (`app/`, `site/`, `worker/`, `kalite/`) sırayla denetler: susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint, stylelint, html-validate, jscpd, knip, legacy-scan (modern-web), vitest. `--derle` ayrıca üretim derlemesini ve paket boyutu bütçesini çalıştırır; `--sadece=<ad>` geliştirirken tek adımı çalıştırır (tam geçiş sayılmaz). Kampanya görselleri, videolar ve `tools/` kapsam dışıdır.

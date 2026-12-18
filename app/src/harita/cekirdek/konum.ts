@@ -138,8 +138,10 @@ function konumYenile() {
   })
 }
 
+/** Harita bölümü gizli mi (başka bölüm açık): o sırada konum izlenmez. */
+let bolumGizli = false
 function konumIzle() {
-  if (KZ.id !== null || !navigator.geolocation || document.hidden) return
+  if (KZ.id !== null || !navigator.geolocation || document.hidden || bolumGizli) return
   KZ.id = navigator.geolocation.watchPosition(
     pos => {
       konumYaz(pos)
@@ -164,12 +166,20 @@ let gizlendi = 0
  * yol yoksa harita yeniden konuma ortalanır; kısa geçişte kişi haritayı bıraktığı yerde bulur.
  */
 export function gorunurlukDegisti() {
+  if (bolumGizli) return
   if (document.hidden) {
     gizlendi = Date.now()
     konumBirak()
     return
   }
   if (gizlendi && Date.now() - gizlendi >= UZUN_ARA_MS && !M.sel && !M.yol) locate()
+  else if (M.me) konumIzle()
+}
+
+/** Harita bölümü gizlendi ya da yeniden göründü (uygulama içinde başka bölüme geçiş). */
+export function bolumGorunur(gorunur: boolean) {
+  bolumGizli = !gorunur
+  if (bolumGizli) konumBirak()
   else if (M.me) konumIzle()
 }
 

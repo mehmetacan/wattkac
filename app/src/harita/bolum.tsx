@@ -1,9 +1,8 @@
+// Harita bölümü: stilleri ve bağlantıdaki seçim (#kamp=…, #ist=…) bölüm ilk yüklenirken okunur.
 import "leaflet/dist/leaflet.css"
-import "../index.css"
 import "./harita.css"
-import { sayfaAc } from "@/lib/sayfa"
 import { readHash } from "./cekirdek/veri"
 import { Harita } from "./Harita"
 
 readHash()
-sayfaAc(<Harita />)
+export default Harita

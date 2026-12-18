@@ -3,7 +3,17 @@ import type { Etiketler } from "../istasyon"
 import { veriBaglami, type Baglam } from "./baglam"
 import { markaBul } from "./eslestirme"
 import { priceFor, stationPrice } from "./fiyat"
-import { agTum, agler, appNet, aracNorm, normProfile, profileEmpty, profilKur, uygSecenek } from "./profil"
+import {
+  agTum,
+  agler,
+  appNet,
+  aracNorm,
+  normProfile,
+  profileEmpty,
+  profilEsitle,
+  profilKur,
+  uygSecenek,
+} from "./profil"
 import {
   appPrice,
   bestDeal,
@@ -44,6 +54,7 @@ const profilApi = (b: Baglam) => ({
   uygSecenek: () => uygSecenek(b),
   aracNorm,
   normProfile: (j: unknown) => normProfile(b, j),
+  profilEsitle: () => profilEsitle(b),
   bankName: (id: string) => b.bankalar.find(x => x.id === id)?.name ?? id,
   kampUyar: (c: Kamp) => kampUyar(b, c),
 })

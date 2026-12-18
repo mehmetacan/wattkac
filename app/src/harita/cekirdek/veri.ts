@@ -84,6 +84,11 @@ export function profilDegisti() {
   refresh()
 }
 
+/** Bölüm yeniden göründü: profil başka bölümde değiştiyse rozetler ve fiyatlar yeniden hesaplanır. */
+export function profilEsitle() {
+  if (motorP && motor.K.profilEsitle()) profilDegisti()
+}
+
 const YENIDEN_DENE_MS = 20_000
 const YENIDEN_EN_COK = 6
 let statikZaman = 0

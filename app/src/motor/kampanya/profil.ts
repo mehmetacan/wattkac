@@ -34,15 +34,8 @@ export const ARACLAR = [
 ]
 const EN_COK_ARAC = 6
 
-const BOS_PROFIL: Profil = {
-  banka: [],
-  ag: [],
-  uyg: [],
-  arac: "",
-  il: "",
-  araclar: [],
-  agx: [],
-}
+/** Her çağrıda yeni nesne: profil yerinde değiştirildiğinden boş profil paylaşılmaz. */
+const bosProfil = (): Profil => ({ banka: [], ag: [], uyg: [], arac: "", il: "", araclar: [], agx: [] })
 
 /** Tarayıcıdaki ham profil kaydı (doğrulanmamış). */
 export const profilOku = (): unknown => jsonOku(PKEY)
@@ -136,7 +129,15 @@ export function normProfile(b: VeriBaglami, ham: unknown): Profil {
 
 /** Yalnızca sürümü bilinen kayıt okunur; diğerleri boş profil sayılır. */
 export const profilKur = (b: VeriBaglami, ham: unknown): Profil =>
-  nesne(ham) && ham.v === 1 ? normProfile(b, ham) : BOS_PROFIL
+  nesne(ham) && ham.v === 1 ? normProfile(b, ham) : bosProfil()
+
+/** Kayıtlı profil motordakinden farklıysa (başka bölümde değiştirildi) motorun profiline yazılır; yazıldıysa true. */
+export function profilEsitle(b: Baglam) {
+  const p = profilKur(b, profilOku())
+  if (JSON.stringify(p) === JSON.stringify(b.profil)) return false
+  Object.assign(b.profil, p)
+  return true
+}
 
 /** Profilde banka, ağ ya da uygulama seçilmemiş. */
 export const profileEmpty = (b: Baglam) => !b.profil.banka.length && !b.profil.ag.length && !b.profil.uyg.length

@@ -1,17 +1,17 @@
 // Harita sayfası. Durum cekirdek/depo.ts'deki M'de tutulur; bileşenler useHarita ile yalnızca okudukları değere abone olur.
 import { useEffect, useMemo, useRef, useState } from "react"
-import { GeriBildirimKarti } from "@/components/GeriBildirimKarti"
-import { TIP, TipKutu } from "@/components/ipucu"
+import { TIP } from "@/components/ipucu"
 import { U } from "@/components/simge"
-import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
+import { UstCubuk } from "@/components/Kabuk"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 import { E, M, degisti, filtreAc, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
 import { kampUygula } from "./cekirdek/eylem"
 import { kampBul, kampSecili } from "./cekirdek/kampanya"
+import { bolumGorunur } from "./cekirdek/konum"
 import { haritaKur } from "./cekirdek/kurulum"
 import { selectStation } from "./cekirdek/secim"
 import { mFiltreSay } from "./cekirdek/suzme"
-import { HASH, motorYukle, profilDegisti, readHash } from "./cekirdek/veri"
+import { HASH, motorYukle, profilDegisti, profilEsitle, readHash } from "./cekirdek/veri"
 import { aramaKapat } from "./cekirdek/yer"
 import { AltPanel } from "./bilesen/AltPanel"
 import { AramaKutusu, AramaSonuclari } from "./bilesen/Arama"
@@ -21,7 +21,6 @@ import { YolMenusu, YolTarifi } from "./bilesen/Pencereler"
 import { AkimDugmeleri, FiltreCipleri, HizliFiltre, Ileti, KonumDugmesi } from "./bilesen/Ustler"
 import { Yardim } from "./bilesen/Yardim"
 import { YukleOneri } from "./bilesen/YukleOneri"
-import { SEMBOLLER } from "./semboller"
 
 /** Bağlantıdaki kampanya ya da istasyon değişti (geri / ileri, elle yazılan adres). */
 function hashDegisti() {
@@ -100,7 +99,6 @@ function YardimDugmesi() {
     <button
       type="button"
       className="wk-ikon ml-auto"
-      id="help"
       aria-label="Yardım: bu ekranda ne var?"
       title="Yardım"
       aria-haspopup="dialog"
@@ -127,10 +125,16 @@ function HaritaAlani() {
     srch: M.srch,
     detay: !!M.sel,
   }))
+  // Bölüm her göründüğünde çalışır (uygulama içinde başka bölümden dönüş): gizliyken değişen boyut ve profil
+  // güncellenir, konum izlemesi yeniden başlar; bölüm gizlenince durur
   useEffect(() => {
     if (!harita.current) return
     E.map = harita.current
     haritaKur(harita.current)
+    M.map?.invalidateSize()
+    profilEsitle()
+    bolumGorunur(true)
+    return () => bolumGorunur(false)
   }, [])
   // İçerik bir kez oluşturulur: alt pencerenin konumu değişince yalnızca bu bölümün öznitelikleri güncellenir
   const icerik = useMemo(
@@ -175,15 +179,7 @@ export function Harita() {
   useSayfaOlaylari()
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
-      <svg
-        width="0"
-        height="0"
-        className="absolute"
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: SEMBOLLER }}
-      />
       <UstCubuk sag={<YardimDugmesi />} />
-      <BolumCubugu secili="harita" />
       <main className="min-h-0 flex-1">
         <h1 className="sr-only">Elektrikli araç şarj istasyonları haritası</h1>
         <HaritaAlani />
@@ -193,8 +189,6 @@ export function Harita() {
       <YolTarifi />
       <NoktaPenceresi />
       <Yardim />
-      <GeriBildirimKarti />
-      <TipKutu />
     </div>
   )
 }
