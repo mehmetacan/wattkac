@@ -16,6 +16,7 @@ import {
   sabitFiyat,
   saatli,
   seciliKamp,
+  todayIst,
 } from "./kural"
 import type { Hesap, Indirim, KIst, Kamp } from "./tipler"
 
@@ -116,17 +117,35 @@ export function listeDisi(b: VeriBaglami, c: Kamp, s: { tz?: string[] | null }) 
   return typeof l === "string" && !(s.tz || []).includes(l)
 }
 
+/** Ağın kampanyalarının bugünkü ayrımı (istasyona değil güne bağlı): aynı ağın binlerce istasyonunda bir kez hesaplanır. */
+type GunAyrimi = { g: string; disi: Kamp[]; bugun: Set<Kamp> }
+const GUN_AYRIMI = new WeakMap<Kamp[], GunAyrimi>()
+const BOS: Kamp[] = []
+function gunAyrimi(tum: Kamp[]): GunAyrimi {
+  const g = todayIst()
+  let a = GUN_AYRIMI.get(tum)
+  if (a?.g !== g) {
+    const hz = tum.filter(hazir)
+    a = { g, disi: hz.filter(c => !gunOk(c)), bugun: new Set(hz.filter(gunOk)) }
+    GUN_AYRIMI.set(tum, a)
+  }
+  return a
+}
+
 /** İstasyona bugün geçerli kampanyaları bağlar; Shell sahasındaki Trugo istasyonu Shell kampanyalarını da alır. */
 export function enrich(b: VeriBaglami, s: KIst) {
-  const tum = b.agKampanyalari[s.brand] || []
+  const tum = b.agKampanyalari[s.brand] || BOS
+  const ag = gunAyrimi(tum)
   s.sk = s.sk || []
-  s.gunDisi = tum.filter(c => hazir(c) && !gunOk(c))
-  const gecerli = (c: Kamp) => hazir(c) && gunOk(c) && !listeDisi(b, c, s)
-  s.camp = tum.filter(c => gecerli(c) && (!seciliKamp(c) || s.sk.includes(kampKey(c))))
+  s.gunDisi = [...ag.disi]
+  const gecerli = (a: GunAyrimi, c: Kamp) => a.bugun.has(c) && !listeDisi(b, c, s)
+  s.camp = tum.filter(c => gecerli(ag, c) && (!seciliKamp(c) || s.sk.includes(kampKey(c))))
   s.viaShell = []
   if (/trugo/i.test(s.brand) && /shell/i.test(fold([s.name, s.addr].join(" ")))) {
     s.shellTrugo = true
-    s.viaShell = (b.agKampanyalari["Shell Recharge"] || []).filter(c => gecerli(c) && !s.camp.includes(c))
+    const shell = b.agKampanyalari["Shell Recharge"] || BOS
+    const sa = gunAyrimi(shell)
+    s.viaShell = shell.filter(c => gecerli(sa, c) && !s.camp.includes(c))
     s.camp = [...s.camp, ...s.viaShell]
   }
 }

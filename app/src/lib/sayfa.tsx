@@ -35,9 +35,42 @@ function swKaydet() {
   navigator.serviceWorker.register("/sw.js").catch(() => undefined)
 }
 
+/**
+ * Yeni sürüm yayımlanınca önbellekten açılan eski sayfa artık sunucuda olmayan bir parçayı isteyebilir:
+ * sayfa bir kez yenilenir (aynı dakikada ikinci kez yenilenmez, döngüye girmez).
+ */
+function parcaHatasi() {
+  addEventListener("vite:preloadError", e => {
+    const ANAHTAR = "wk.parcaYenile"
+    let son = 0
+    try {
+      son = Number(sessionStorage.getItem(ANAHTAR)) || 0
+      if (Date.now() - son < 60_000) return
+      sessionStorage.setItem(ANAHTAR, String(Date.now()))
+    } catch {
+      return
+    }
+    e.preventDefault()
+    location.reload()
+  })
+}
+
+/** Sık geçilen sayfalar tarayıcı boştayken önceden indirilir; menüden geçiş beklemeden açılır. */
+function sayfalariOnceAl() {
+  if (!HTMLScriptElement.supports?.("speculationrules")) return
+  const s = document.createElement("script")
+  s.type = "speculationrules"
+  s.textContent = JSON.stringify({
+    prefetch: [{ where: { href_matches: "/(harita|kampanya|rota|profil)/*" }, eagerness: "moderate" }],
+  })
+  document.head.append(s)
+}
+
 /** Sayfayı başlatır ve içeriği #root'a çizer. */
 export function sayfaAc(icerik: ReactNode) {
   yakinlastirmaKapat()
+  parcaHatasi()
+  sayfalariOnceAl()
   swKaydet()
   olayBasla()
   const kok = document.getElementById("root")

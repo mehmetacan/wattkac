@@ -8,8 +8,18 @@ export const ALL = "Tüm şarj istasyonları"
 const DERLEME = ["sarjharitasi", "sarjevi", "hangikredi", "sarjkampanya", "arabamsarj", "donanimhaber"]
 
 const TR_SAAT_FARKI_MS = 3 * 3600e3
+/** Bugünün tarihi binlerce istasyonda defalarca sorulur: dakikada bir hesaplanır. */
+const BUGUN = { t: -Infinity, g: "" }
+const BUGUN_ARALIK_MS = 60_000
 /** Türkiye saatine göre bugünün tarihi (YYYY-AA-GG). */
-export const todayIst = () => new Date(Date.now() + TR_SAAT_FARKI_MS).toISOString().slice(0, 10)
+export function todayIst() {
+  const simdi = Date.now()
+  if (simdi - BUGUN.t >= BUGUN_ARALIK_MS || simdi < BUGUN.t) {
+    BUGUN.t = simdi
+    BUGUN.g = new Date(simdi + TR_SAAT_FARKI_MS).toISOString().slice(0, 10)
+  }
+  return BUGUN.g
+}
 /** Türkiye saatine göre şu anki dakika (gün içinde). */
 export const dakikaIst = () => {
   const simdi = new Date(Date.now() + TR_SAAT_FARKI_MS)
@@ -22,12 +32,20 @@ const GUN_AD: Record<string, string> = {
   carsamba: "çarşamba",
   persembe: "perşembe",
 }
-const bugunGun = () => GUNLER[new Date(todayIst() + "T00:00:00Z").getUTCDay()]
-const ayinSonGunu = () => {
-  const t = new Date(todayIst() + "T00:00:00Z")
-  t.setUTCDate(t.getUTCDate() + 1)
-  return t.getUTCDate() === 1
+/** Günün adı ve ayın son günü olup olmadığı; gün değişince yeniden hesaplanır. */
+const GUN = { g: "", ad: "", son: false }
+function gun() {
+  const g = todayIst()
+  if (GUN.g !== g) {
+    const t = new Date(g + "T00:00:00Z")
+    GUN.ad = GUNLER[t.getUTCDay()]
+    t.setUTCDate(t.getUTCDate() + 1)
+    Object.assign(GUN, { g, son: t.getUTCDate() === 1 })
+  }
+  return GUN
 }
+const bugunGun = () => gun().ad
+const ayinSonGunu = () => gun().son
 
 /** Kampanya yalnızca haftanın belli günlerinde ya da ayın son günü mü geçerli. */
 export const gunlu = (c: Kamp) => c.ayin_son_gunu === true || (!!c.gunler?.length && c.gunler.length < 7)
@@ -119,8 +137,16 @@ export const birlesir = (c: Kamp) => /\bbirleşir\b|birlikte (de )?(kullanılabi
 /** Kampanyanın kurum anahtarı (istasyon verisindeki sk listesiyle eşleşir). */
 export const kampKey = (c: Kamp) => fold(c.kurum).replace(/[^a-z0-9]/g, "")
 /** Ağın yalnızca seçili istasyonlarında geçerli kampanyası. */
-export const seciliKamp = (c: Kamp) =>
-  c.tip === "ag" && /seçili|listedeki istasyon/i.test([c.det, c.kosul, c.join, c.big, c.kisa].join(" "))
+const SECILI = new WeakMap<Kamp, boolean>()
+/** Ağın yalnızca seçili istasyonlarda geçerli kampanyası mı (her istasyonda sorulduğu için kampanya başına bir kez hesaplanır). */
+export function seciliKamp(c: Kamp) {
+  let v = SECILI.get(c)
+  if (v === undefined) {
+    v = c.tip === "ag" && /seçili|listedeki istasyon/i.test([c.det, c.kosul, c.join, c.big, c.kisa].join(" "))
+    SECILI.set(c, v)
+  }
+  return v
+}
 
 const slug = (x?: string) =>
   fold(x || "")

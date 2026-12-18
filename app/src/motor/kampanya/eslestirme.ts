@@ -90,14 +90,35 @@ export function agDesenleri(kampanyaAglari: string[], kampanyalar: Kamp[]): Dese
   return adlar.map(desen)
 }
 
+type Marka = { name: string; known: boolean }
+
+/** Metne ilk uyan ağ; yoksa null. */
+function ara(desenler: Desen[], parcalar: (string | undefined)[]): Marka | null {
+  const metin = fold(parcalar.filter(Boolean).join(" | "))
+  if (metin) for (const [ad, re] of desenler) if (re.test(metin)) return { name: ad, known: true }
+  return null
+}
+
+/**
+ * Marka / işletmeci / ağ bileşimi binlerce istasyonda tekrarlanır: her desen listesi için bir kez aranır
+ * (sonuç nesnesi paylaşılır, çağıran yalnızca okur). İstasyon adı her kayıtta farklı olduğundan önbelleğe girmez.
+ */
+const MARKA_ONBELLEK = new WeakMap<Desen[], Map<string, Marka | null>>()
+function etiketAra(desenler: Desen[], t: Etiketler) {
+  let o = MARKA_ONBELLEK.get(desenler)
+  if (!o) MARKA_ONBELLEK.set(desenler, (o = new Map()))
+  const k = [t.brand, t.operator, t.network].join("\u0000")
+  if (!o.has(k)) o.set(k, ara(desenler, [t.brand, t.operator, t.network]))
+  return o.get(k) ?? null
+}
+
 /** Önce marka / işletmeci / ağ alanları, onlarda bilinen ağ yoksa istasyon adı aranır. */
-export function markaBul(desenler: Desen[], t: Etiketler) {
-  for (const parcalar of [[t.brand, t.operator, t.network], [t.name]]) {
-    const metin = fold(parcalar.filter(Boolean).join(" | "))
-    if (metin) for (const [ad, re] of desenler) if (re.test(metin)) return { name: ad, known: true }
-  }
-  return {
-    name: (t.brand || t.operator || t.network || "").trim().slice(0, 28),
-    known: false,
-  }
+export function markaBul(desenler: Desen[], t: Etiketler): Marka {
+  return (
+    etiketAra(desenler, t) ??
+    ara(desenler, [t.name]) ?? {
+      name: (t.brand || t.operator || t.network || "").trim().slice(0, 28),
+      known: false,
+    }
+  )
 }

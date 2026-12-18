@@ -12,12 +12,40 @@ const SON_KONUM = "wk.sonKonum"
 const SON_KONUM_ARALIK_MS = 30_000
 let sonYazim = 0
 
-/** Son bilinen konum: harita bir sonraki açılışta oradan başlar. */
-export function sonKonumOku(): Nokta | null {
-  const o = jsonOku(SON_KONUM) as { lat?: unknown; lon?: unknown } | null
+type Kayit = { lat?: unknown; lon?: unknown; z?: unknown; t?: unknown } | null
+function noktaOku(ad: string): (Nokta & { z: number; t: number }) | null {
+  const o = jsonOku(ad) as Kayit
   const lat = Number(o?.lat)
   const lon = Number(o?.lon)
-  return o && Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null
+  if (!o || !Number.isFinite(lat) || !Number.isFinite(lon)) return null
+  return { lat, lon, z: Number(o.z) || 0, t: Number(o.t) || 0 }
+}
+
+/** Son bilinen konum: harita bir sonraki açılışta oradan başlar. */
+export function sonKonumOku(): Nokta | null {
+  const o = noktaOku(SON_KONUM)
+  return o && { lat: o.lat, lon: o.lon }
+}
+
+const TAZE_MS = 30 * 60_000
+/** Son konum yeniyse (30 dk) konum noktası GPS beklenmeden hemen gösterilir; uzaklıklar ve liste ondan hesaplanır. */
+export function sonKonumuGoster() {
+  const o = noktaOku(SON_KONUM)
+  if (!o || M.me || Date.now() - o.t > TAZE_MS) return
+  M.me = { lat: o.lat, lon: o.lon }
+  konumIsaret()
+}
+
+/** Haritanın son görünümü (merkez, yakınlık): sayfalar arasında gidip gelince harita kaldığı yerden açılır. */
+const GORUNUM = "wk.haritaGorunum"
+export function gorunumYaz(map: L.Map) {
+  const c = map.getCenter()
+  jsonYaz(GORUNUM, { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() })
+}
+/** Yeni (30 dk) görünüm varsa o; yoksa null. */
+export function gorunumOku() {
+  const o = noktaOku(GORUNUM)
+  return o && o.z && Date.now() - o.t <= TAZE_MS ? o : null
 }
 function sonKonumYaz(k: Nokta) {
   if (Date.now() - sonYazim < SON_KONUM_ARALIK_MS) return
@@ -133,18 +161,18 @@ export function gorunurlukDegisti() {
 }
 
 const ACILIS_ESIK_M = 300
+/** Harita son konumdan açıldıysa ve kişi o arada kaydırmadıysa: yeni konum yakınsa yerinde kalır, uzaksa oraya geçer. */
+const konumaGec = (first: boolean, bas: Nokta | null, me: Nokta) =>
+  !first || !bas || (!acilis.oynadi && mesafe(bas, me) > ACILIS_ESIK_M)
 function ilkKonum(first: boolean) {
   const bas = acilis.k
   acilis.k = null
-  // Harita son konumdan açıldıysa ve kişi o arada kaydırmadıysa: yeni konum yakınsa yerinde kalır, uzaksa oraya geçer
-  if (M.me && (!first || !bas || (!acilis.oynadi && mesafe(bas, M.me) > ACILIS_ESIK_M)))
-    M.map?.setView([M.me.lat, M.me.lon], 13, { animate: false })
+  if (M.me && konumaGec(first, bas, M.me)) M.map?.setView([M.me.lat, M.me.lon], 13, { animate: false })
   if (!first) return
   an("konum", "izin verildi")
-  if (M.f.kamp || M.f.q) {
-    refresh()
-    odak(false)
-  }
+  if (!M.yuklendi) return
+  refresh()
+  if (M.f.kamp || M.f.q) odak(false)
 }
 function konumHatasi(err?: GeolocationPositionError) {
   if (INAPP) return "uygulama içi (yok)"
@@ -154,7 +182,7 @@ function konumYok(first: boolean, err?: GeolocationPositionError) {
   M.konumBekle = false
   if (first) an("konum", konumHatasi(err))
   konumIletisi(INAPP ? 12_000 : 5000)
-  if (!first) return
+  if (!first || !M.yuklendi) return
   refresh()
   odak(false)
 }

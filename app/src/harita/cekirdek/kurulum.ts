@@ -5,7 +5,7 @@ import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
 import { kamera } from "./kamera"
-import { acilis, gorunurlukDegisti, locate, sonKonumOku } from "./konum"
+import { acilis, gorunumOku, gorunumYaz, gorunurlukDegisti, locate, sonKonumOku, sonKonumuGoster } from "./konum"
 import { hareketBitti, haritaTik } from "./secim"
 import { refresh } from "./suzme"
 import { loadAll } from "./veri"
@@ -34,6 +34,7 @@ function olaylar(map: L.Map) {
   map.on("moveend zoomend", () => {
     clearTimeout(t)
     t = window.setTimeout(() => {
+      gorunumYaz(map)
       const c = map.getCenter()
       M.center = { lat: c.lat, lon: c.lng }
       if (M.yol) yolHareketi()
@@ -47,8 +48,11 @@ function olaylar(map: L.Map) {
 /** Haritayı kurar, veriyi yükler ve konumu ister (bir kez). */
 export function haritaKur(el: HTMLElement) {
   if (M.map) return
-  const son = sonKonumOku()
+  // Sayfalar arasında dönüşte harita kaldığı görünümden açılır (konum gelince oraya atlamaz); yoksa son konumdan
+  const gor = gorunumOku()
+  const son = gor ?? sonKonumOku()
   acilis.k = son
+  acilis.oynadi = !!gor
   const merkez = son ?? VARSAYILAN_MERKEZ
   const map = L.map(el, {
     zoomControl: genis(),
@@ -57,7 +61,7 @@ export function haritaKur(el: HTMLElement) {
     zoomSnap: 1,
     wheelPxPerZoomLevel: 90,
   })
-  map.setView([merkez.lat, merkez.lon], son ? 13 : 11)
+  map.setView([merkez.lat, merkez.lon], gor?.z || (son ? 13 : 11))
   M.map = map
   L.tileLayer(TILE, {
     maxZoom: 19,
@@ -71,11 +75,16 @@ export function haritaKur(el: HTMLElement) {
   M.center = { ...merkez }
   olaylar(map)
   document.addEventListener("visibilitychange", gorunurlukDegisti)
+  // Başka sayfaya geçerken görünüm kaydedilir (harita hiç kaydırılmadıysa da dönüşte aynı yerden açılsın)
+  addEventListener("pagehide", () => gorunumYaz(map))
   kayitliIgneler()
   kayitliAbone(() => {
     kayitliIgneler()
     degisti()
   })
-  void loadAll().then(() => locate(true))
+  // Konum veriyi beklemez: son konum hemen çizilir, taze konum istenirken istasyonlar paralel yüklenir
+  sonKonumuGoster()
+  locate(true)
+  void loadAll()
   setTimeout(() => map.invalidateSize(), 50)
 }

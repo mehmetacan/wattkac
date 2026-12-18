@@ -318,3 +318,31 @@ test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarif
     await expect(page.locator(".sh-b")).toContainText("Gece tarifesi")
   }
 })
+
+test("sayfalar arasında dönünce harita kaldığı görünümden açılır, konum gelince oraya atlamaz", async ({ page }) => {
+  // Ankara'da bırakılmış görünüm (konum İstanbul): dönüşte harita Ankara'da kalır
+  await page.addInitScript(() => {
+    try {
+      if (!sessionStorage.getItem("ilk"))
+        localStorage.setItem(
+          "wk.haritaGorunum",
+          JSON.stringify({ lat: 39.92, lon: 32.85, z: 14, t: Date.now() - 60_000 }),
+        )
+      sessionStorage.setItem("ilk", "1")
+    } catch {
+      /* yok */
+    }
+  })
+  const t0 = Date.now()
+  await ac(page)
+  const gorunum = () => page.evaluate(() => JSON.parse(localStorage.getItem("wk.haritaGorunum") || "null"))
+  // Konum gelse de harita Ankara'da kalır; başka sayfaya geçerken görünüm yeniden yazılır
+  await page.waitForTimeout(1500)
+  await page.goto("/kampanya/")
+  const g = await gorunum()
+  expect(g.t).toBeGreaterThan(t0)
+  expect(g.z).toBe(14)
+  expect(Math.abs(g.lat - 39.92)).toBeLessThan(0.01)
+  // Son konum kaydedildi: dönüşte GPS beklenmeden konum noktası çizilir
+  await expect.poll(async () => !!(await page.evaluate(() => localStorage.getItem("wk.sonKonum")))).toBe(true)
+})

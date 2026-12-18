@@ -1,6 +1,6 @@
 // Verinin yüklenmesi (kampanyalar, tarifeler, uygulamalar, istasyonlar) ve bağlantıdaki seçimler (#kamp=…, #ist=…).
 import { an } from "@/lib/olay"
-import { istasyonlariOku, type Istasyon, type IstasyonDosyasi } from "@/motor/istasyon"
+import { istasyonlariParcaliOku, type Istasyon, type IstasyonDosyasi } from "@/motor/istasyon"
 import { motorKur, profilOku } from "@/motor/kampanya"
 import { motorDosyalari, type MotorDosyalari } from "@/lib/veri"
 import { M, PAGE, degisti, motor, motorAyarla, setMsg, veri } from "./depo"
@@ -39,6 +39,9 @@ async function istasyonDosyasi(deneme: number) {
 }
 
 const bekle = (ms: number) => new Promise(r => setTimeout(r, ms))
+type Zamanlayici = { yield?: () => Promise<void> }
+/** Sıradaki dokunuş/çizim işlensin diye ana iş parçacığı kısa süre bırakılır. */
+const anaIsParcacigi = () => (globalThis as { scheduler?: Zamanlayici }).scheduler?.yield?.() ?? bekle(0)
 
 /** İstasyon dosyası büyük: zayıf bağlantıda yarıda kalabilir. Artan aralıklarla 3 kez denenir. */
 async function loadStatic(deneme = 0): Promise<IstasyonDosyasi | null> {
@@ -109,16 +112,18 @@ const hesapAlanlari = (s: Istasyon): HIst =>
 
 export async function loadAll() {
   setMsg("İstasyonlar yükleniyor…")
-  await motorYukle()
-  const st = await loadStatic()
+  // İki dosya paralel istenir; marka eşleştirmesi motoru beklediği için okuma ikisi de gelince başlar
+  const [st] = await Promise.all([loadStatic(), motorYukle()])
   if (!st) {
     an("istasyon_verisi_hata", M.statikHata || "")
     setMsg("İstasyon verisi alınamadı. Bağlantını kontrol edip tekrar dene.", true, true)
     statikYenidenDene()
     return
   }
-  M.all = istasyonlariOku(st, motor.K.brandOf).map(hesapAlanlari)
+  // Ana iş parçacığı arada bırakılır: sayfa yüklenirken dokunuşlar (menü, sekme) beklemeden işlenir
+  M.all = (await istasyonlariParcaliOku(st, motor.K.brandOf, anaIsParcacigi)).map(hesapAlanlari)
   for (const s of M.all) motor.K.enrich(s)
+  await anaIsParcacigi()
   M.byId = new Map(M.all.map(s => [s.id, s]))
   veri.cevreVar = M.all.some(s => s.y)
   M.yuklendi = true
