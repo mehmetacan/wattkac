@@ -1,4 +1,4 @@
-// Türkçe biçimler (sitedeki fmtAdet / fmtNum / sureAd / rpSaat ile aynı)
+// Türkçe sayı, süre ve saat biçimleri.
 export const adet = (n: number) => Math.round(n).toLocaleString("tr-TR")
 export const sayi = (n: number, k = 2) =>
   n.toLocaleString("tr-TR", {

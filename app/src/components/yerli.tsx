@@ -1,6 +1,6 @@
 // Yerli HTML denetimleri, shadcn görünümünde (modern-web-guidance: native dialog, range, switch, radio).
 // Radix'in div tabanlı Dialog/Sheet/Slider/Switch/ToggleGroup bileşenleri yerine bunlar kullanılır.
-import { useEffect, useId, useRef } from "react"
+import { useEffect, useEffectEvent, useId, useRef } from "react"
 import type { ComponentProps, ReactNode } from "react"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -20,10 +20,11 @@ export function usePencere(acik: boolean, kapat: () => void, o: { ilkOdak?: stri
       if (ilkOdak) d.querySelector<HTMLElement>(ilkOdak)?.focus()
     } else if (!acik && d.open) d.close()
   }, [acik, ilkOdak])
+  const kapandi = useEffectEvent(kapat)
   useEffect(() => {
     const d = ref.current
     if (!d) return
-    const f = () => kapat()
+    const f = () => kapandi()
     // closedby desteklemeyen tarayıcılarda (Safari) arka plana dokunma: tıklama dialog'un kendisine (::backdrop) düşer
     const t = (e: MouseEvent) => {
       if (arkaKapatir && e.target === d && !("closedBy" in HTMLDialogElement.prototype)) d.close()
@@ -34,7 +35,7 @@ export function usePencere(acik: boolean, kapat: () => void, o: { ilkOdak?: stri
       d.removeEventListener("close", f)
       d.removeEventListener("click", t)
     }
-  }, [kapat, arkaKapatir])
+  }, [arkaKapatir])
   return ref
 }
 
@@ -210,46 +211,22 @@ export function AramaPenceresi({
   baslik: string
   children: ReactNode
 }) {
-  const ref = useRef<HTMLDialogElement>(null),
+  // showModal() odağı ilk düğmeye (Kapat) verir; arama penceresinde odak arama kutusuna gider (klavye hemen açılır)
+  const ref = usePencere(acik, kapat, { ilkOdak: "input" }),
     id = useId()
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    // showModal() odağı ilk düğmeye (Kapat) verir; arama penceresinde odak arama kutusuna gider (klavye hemen açılır)
-    if (acik && !d.open) {
-      d.showModal()
-      d.querySelector<HTMLElement>("input")?.focus()
-    } else if (!acik && d.open) d.close()
-  }, [acik])
-  useEffect(() => {
-    const d = ref.current
-    if (!d) return
-    const f = () => kapat()
-    d.addEventListener("close", f)
-    const t = (e: MouseEvent) => {
-      if (e.target === d && !("closedBy" in HTMLDialogElement.prototype)) d.close()
-    }
-    d.addEventListener("click", t)
-    return () => {
-      d.removeEventListener("close", f)
-      d.removeEventListener("click", t)
-    }
-  }, [kapat])
   return (
     <dialog ref={ref} className="wk-arama" aria-labelledby={id} {...({ closedby: "any" } as object)}>
-      {
-        <div className="flex h-full flex-col">
-          <header className="flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-1">
-            <h1 id={id} className="flex-1 pl-1 text-base font-extrabold">
-              {baslik}
-            </h1>
-            <button type="button" className="wk-ikon" aria-label="Kapat" onClick={() => ref.current?.close()}>
-              <X aria-hidden="true" />
-            </button>
-          </header>
-          <div className="min-h-0 flex-1">{children}</div>
-        </div>
-      }
+      <div className="flex h-full flex-col">
+        <header className="flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-1">
+          <h1 id={id} className="flex-1 pl-1 text-base font-extrabold">
+            {baslik}
+          </h1>
+          <button type="button" className="wk-ikon" aria-label="Kapat" onClick={() => ref.current?.close()}>
+            <X aria-hidden="true" />
+          </button>
+        </header>
+        <div className="min-h-0 flex-1">{children}</div>
+      </div>
     </dialog>
   )
 }

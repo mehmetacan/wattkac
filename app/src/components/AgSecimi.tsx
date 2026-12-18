@@ -4,7 +4,7 @@ import { AnahtarKutusu } from "./yerli"
 
 export type AgOzet = { bos: boolean; adlar: string[]; ek: number }
 
-// "Yalnızca kullandığım şarj ağları ve uygulamalar": profilde (ana sitedeki Profilim) seçilen ağlar ve uygulamalarla şarj edilebilen istasyonlar
+// "Yalnızca kullandığım şarj ağları ve uygulamalar": Profilim'de seçilen ağlar ve uygulamalarla şarj edilebilen istasyonlar
 export function AgSecimi({ ay, set, ozet }: { ay: Ayar; set: (p: Partial<Ayar>) => void; ozet: AgOzet }) {
   const id = useId()
   const ip = useId()
