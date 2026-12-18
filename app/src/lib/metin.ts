@@ -1,18 +1,27 @@
 // Metin yardımcıları: Türkçe sadeleştirme, sıralama, HTML ve düzenli ifade kaçışı.
 
+const ASCII: Record<string, string> = { ı: "i", ş: "s", ğ: "g", ü: "u", ö: "o", ç: "c" }
+const TR_HARF = /[ışğüöç]/g
+
 /** Küçük harfe çevirir ve Türkçe harfleri ASCII karşılığına indirir: aramada ve eşleştirmede kullanılır. */
 export const fold = (s: unknown) =>
   String(s)
     .toLocaleLowerCase("tr")
-    .replace(/ı/g, "i")
-    .replace(/ş/g, "s")
-    .replace(/ğ/g, "g")
-    .replace(/ü/g, "u")
-    .replace(/ö/g, "o")
-    .replace(/ç/g, "c")
+    .replace(TR_HARF, h => ASCII[h] ?? h)
 
-/** Ad karşılaştırma anahtarı: sadeleştirilmiş, yalnızca harf ve rakam. */
-export const tarKey = (n: string) => fold(n || "").replace(/[^a-z0-9]/g, "")
+const ANAHTAR = new Map<string, string>()
+/**
+ * Ad karşılaştırma anahtarı: sadeleştirilmiş, yalnızca harf ve rakam. Aynı ağ adları binlerce istasyon için
+ * yeniden karşılaştırıldığından sonuç saklanır (farklı ad sayısı birkaç yüzdür).
+ */
+export function tarKey(n: string) {
+  let k = ANAHTAR.get(n)
+  if (k === undefined) {
+    k = fold(n || "").replace(/[^a-z0-9]/g, "")
+    ANAHTAR.set(n, k)
+  }
+  return k
+}
 
 /** Düzenli ifadede özel anlamı olan karakterleri kaçırır. */
 export const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")

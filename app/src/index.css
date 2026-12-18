@@ -628,12 +628,23 @@ input.wk-anahtar:focus-visible {
   transition: background-color 0.15s;
 }
 
-.wk-nav a[aria-current="page"] {
+.wk-nav a[aria-current="page"],
+.wk-nav a[data-gidiyor] {
   color: var(--gold);
 }
 
-.wk-nav a[aria-current="page"]::before {
+.wk-nav a[aria-current="page"]::before,
+.wk-nav a[data-gidiyor]::before {
   background: var(--gold-soft);
+}
+
+/* Başka bölüme dokunulunca seçim hemen oraya geçer (yeni sayfa gelene kadar görsel geri bildirim) */
+.wk-nav:has(a[data-gidiyor]) a[aria-current="page"] {
+  color: #958f86;
+}
+
+.wk-nav:has(a[data-gidiyor]) a[aria-current="page"]::before {
+  background: none;
 }
 
 .wk-nav svg {
