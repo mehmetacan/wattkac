@@ -3,7 +3,7 @@
 import { CEVRE, cevreSay } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { trSira } from "@/lib/metin"
-import { E, M, PAGE, TUTAMAK_PX, altPanel, degisti, genis, motor } from "./depo"
+import { E, M, PAGE, altPanel, degisti, genis, motor, tutamak } from "./depo"
 import { campKinds, istUyg, prep, qOk, qWords, stationMine, type Turler } from "./hesap"
 import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
@@ -24,7 +24,7 @@ function alanSinayici() {
   if (!map || !el) return () => false
   const w = genis()
   const p1 = map.containerPointToLatLng([w ? YAN_PANEL : 0, 0])
-  const p2 = map.containerPointToLatLng([el.clientWidth, el.clientHeight - (w ? 0 : TUTAMAK_PX)])
+  const p2 = map.containerPointToLatLng([el.clientWidth, el.clientHeight - (w ? 0 : tutamak())])
   const n = Math.max(p1.lat, p2.lat)
   const g = Math.min(p1.lat, p2.lat)
   const b = Math.min(p1.lng, p2.lng)

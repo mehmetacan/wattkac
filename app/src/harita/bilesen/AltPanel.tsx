@@ -13,7 +13,7 @@ import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yol"
 import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
 import { Liste } from "./Liste"
-import { surukleme, useSurukle } from "./surukle"
+import { surukleme, useSurukle, useTutamak } from "./surukle"
 
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")
@@ -140,6 +140,7 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
     peek: M.s === "peek",
   }))
   useSurukle(sheet, ust)
+  useTutamak(shb)
   const geri = () => {
     detayKapat()
     requestAnimationFrame(() => shb.current?.querySelector<HTMLElement>(".stn")?.focus({ preventScroll: true }))

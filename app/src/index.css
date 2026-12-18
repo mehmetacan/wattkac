@@ -642,6 +642,11 @@ input.wk-anahtar:focus-visible {
   position: relative;
 }
 
+/* Haritada alt pencere sekme çubuğuyla tek yüzey olur: aradaki çizgi yok. */
+body:has(.mapview) .wk-nav {
+  border-block-start: 0;
+}
+
 @media (width >= 900px) {
   .wk-nav {
     inset-block: var(--ust-bosluk) auto;
