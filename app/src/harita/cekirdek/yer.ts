@@ -142,6 +142,17 @@ function yerBul(w: string[]) {
 }
 
 let yerIgnesi: L.Marker | null = null
+const YER_IGNE: L.MarkerOptions = {
+  interactive: false,
+  keyboard: false,
+  zIndexOffset: 2000,
+  icon: L.divIcon({
+    className: "yerpin",
+    html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg>`,
+    iconSize: [34, 34],
+    iconAnchor: [17, 32],
+  }),
+}
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
 const YER_PAYI = [0.012, 0.016]
 /** Aranan yer: haritada iğne, listenin üstünde kart; liste o yerin çevresindeki istasyonlar. */
@@ -163,18 +174,8 @@ export function yerAc(y: Yer) {
   E.mq?.blur()
   aramaKapat()
   yerIgnesi?.remove()
-  const icon = L.divIcon({
-    className: "yerpin",
-    html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg>`,
-    iconSize: [34, 34],
-    iconAnchor: [17, 32],
-  })
-  yerIgnesi = L.marker([y.lat, y.lon], {
-    interactive: false,
-    keyboard: false,
-    zIndexOffset: 2000,
-    icon,
-  }).addTo(map)
+  // Kayıtlı yerin kendi işareti haritada zaten var: üstüne ikinci iğne konmaz
+  yerIgnesi = y.kay ? null : L.marker([y.lat, y.lon], YER_IGNE).addTo(map)
   takipBirak()
   if (M.s === "peek") sheetDurum("half")
   const b = y.b || [y.lat - YER_PAYI[0], y.lon - YER_PAYI[1], y.lat + YER_PAYI[0], y.lon + YER_PAYI[1]]

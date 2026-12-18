@@ -168,6 +168,8 @@ function YolSecenekleri() {
 
 function bosMetin() {
   const y = M.yol
+  // Yer kartı açıkken başlık ("0 istasyon · Ev çevresinde") yeterli; açıklama kalabalık etmesin
+  if (!y && M.yer) return ""
   if (!y) return "Haritadaki alanda bu filtrelerle istasyon yok. Haritayı kaydır ya da uzaklaş."
   if ((y.bek || 0) > 0) return "Sapmalar hesaplanıyor…"
   return `Bu yolda sapması en fazla ${korAd(y.kor)} olan, bu filtrelere uyan istasyon yok. Sapma sınırını artırmayı ya da filtreleri azaltmayı dene.`
@@ -183,7 +185,7 @@ function ListeBos() {
   }))
   return (
     <>
-      <p className="note">{metin}</p>
+      {metin && <p className="note">{metin}</p>}
       {sz && n > 0 && (
         <button type="button" className="btn more" onClick={() => odak(true)}>
           En yakın {n === 1 ? "istasyona" : "istasyonlara"} git

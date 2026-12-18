@@ -1,12 +1,12 @@
 // "Seçilen nokta" penceresi: haritada basılı tutulan noktaya iğne düşer, buradan önce "Buraya git" ya da "Kaydet" seçilir.
 // Gitmede rota planlama, yol üstü istasyonlar ve navigasyon uygulamaları; kaydetmede Ev, İşyeri, Okul ya da Diğer (adıyla).
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Bookmark, ChevronLeft, Navigation, PencilLine, Route } from "lucide-react"
+import { Bookmark, ChevronLeft, Navigation, Route } from "lucide-react"
 import { Pencere, useAcilis } from "@/components/Pencere"
 import { U } from "@/components/simge"
 import { KAY_IKON } from "@/components/YerSec"
 import { uzaklik } from "@/lib/bicim"
-import { KTUR, kayitliAdres, kayitliKaydet, kayitliOku, type KTur } from "@/lib/kayitliYer"
+import { KTUR, kayitliAdres, kayitliKaydet, type KTur } from "@/lib/kayitliYer"
 import { mesafe, type Nokta } from "@/lib/konum"
 import { an } from "@/lib/olay"
 import { adresBul } from "@/lib/yerAra"
@@ -139,26 +139,30 @@ function DigerAd({ kaydet }: { kaydet: (ad: string) => void }) {
   )
 }
 
+/** Ev, İşyeri, Okul, Diğer yan yana küçük kutular; Diğer seçilince altında ad kutusu açılır. */
 function Kaydetme({ kaydet, geri }: { kaydet: (t: KTur, ad?: string) => void; geri: () => void }) {
   const [diger, setDiger] = useState(false)
-  const var_ = kayitliOku()
   return (
     <>
-      <p className="nk-a">Nasıl kaydedelim?</p>
-      <div className="nk-l">
-        {KTUR.filter(t => t.tur !== "diger").map(t => {
+      <div className="nk-t" role="group" aria-label="Nasıl kaydedelim?">
+        {KTUR.map(t => {
           const Ik = KAY_IKON[t.tur]
-          const eski = var_.some(x => x.tur === t.tur)
-          const alt = eski ? `Kayıtlı ${t.ad.toLocaleLowerCase("tr")} bu noktayla değişir` : undefined
-          return <Satir key={t.tur} ikon={<Ik />} ad={t.ad} alt={alt} onClick={() => kaydet(t.tur)} />
+          const sec = t.tur === "diger" ? () => setDiger(true) : () => kaydet(t.tur)
+          return (
+            <button
+              type="button"
+              key={t.tur}
+              className="nk-tk"
+              aria-pressed={t.tur === "diger" ? diger : undefined}
+              onClick={sec}
+            >
+              <Ik aria-hidden="true" />
+              {t.ad}
+            </button>
+          )
         })}
-        {diger ? (
-          <DigerAd kaydet={ad => kaydet("diger", ad)} />
-        ) : (
-          <Satir ikon={<PencilLine />} ad="Diğer" alt="Adını sen yaz" onClick={() => setDiger(true)} />
-        )}
       </div>
-      <p className="kay-n">Yalnızca bu cihazda saklanır. Profilim → Kayıtlı yerlerim'den değiştirebilirsin.</p>
+      {diger && <DigerAd kaydet={ad => kaydet("diger", ad)} />}
       <Geri git={geri} />
     </>
   )

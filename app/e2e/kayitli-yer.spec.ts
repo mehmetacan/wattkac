@@ -165,7 +165,7 @@ test.describe("Harita", () => {
     await d.getByRole("button", { name: /^Ev/ }).click()
     await expect(d).toBeHidden()
     await expect(page.locator(".yerpin")).toHaveCount(0)
-    await expect(page.locator(".kypin .kyp-l").filter({ hasText: "Ev" })).toBeVisible()
+    await expect(page.locator(".kypin").filter({ hasText: "Ev" })).toBeVisible()
     await expect(page.getByText("Ev kaydedildi.", { exact: false })).toBeVisible()
     await expect.poll(async () => (await kayitli(page))[0]?.alt).toBe("Çamlıbel, Kepez, Antalya")
     const k = (await kayitli(page))[0]

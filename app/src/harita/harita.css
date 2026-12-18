@@ -4179,13 +4179,13 @@ dialog.ob .chip svg {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 2px 4px 12px;
+  padding: 0 4px 10px;
 }
 
 .nk-h .yi {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -4194,8 +4194,8 @@ dialog.ob .chip svg {
 }
 
 .nk-h .yi svg {
-  width: 22px;
-  height: 22px;
+  width: 19px;
+  height: 19px;
 }
 
 .nk-h .mt {
@@ -4214,7 +4214,10 @@ dialog.ob .chip svg {
   color: var(--mut, #64748b);
   font-size: 13px;
   line-height: 1.35;
-  margin-top: 2px;
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nk-s {
@@ -4225,19 +4228,54 @@ dialog.ob .chip svg {
 
 .nk-s .nk-b {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 76px;
+  gap: 8px;
+  min-height: 52px;
   border-radius: 14px;
   font-weight: 800;
   font-size: 15px;
 }
 
 .nk-s .nk-b svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Kaydetme: dört küçük kutu yan yana */
+.nk-t {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.nk-tk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 6px 2px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--ctl);
+  color: var(--txt);
+  font: 700 13px/1.2 var(--font, inherit);
+  cursor: pointer;
+}
+
+.nk-tk svg {
+  width: 20px;
+  height: 20px;
+  color: #b45309;
+}
+
+.nk-tk:hover,
+.nk-tk:focus-visible,
+.nk-tk[aria-pressed="true"] {
+  border-color: var(--gold, #f5b700);
+  background: #fef3c7;
 }
 
 .nk-a {
@@ -4275,49 +4313,43 @@ dialog.ob .chip svg {
   height: 18px;
 }
 
-/* Kayıtlı yer iğnesi: noktanın üstünde adıyla küçük etiket */
-.kypin .kyp-l {
+/* Kayıtlı yer işareti: türünün simgesiyle turuncu yuvarlak, sağında haritaya yazılmış gibi adı */
+.kypin .kyp-i {
   position: absolute;
-  left: 0;
-  bottom: 6px;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 8px 3px 4px;
-  border-radius: 999px;
-  background: var(--pop, #fff);
-  color: var(--txt, #1e293b);
-  border: 1.5px solid #ea580c;
-  box-shadow: 0 2px 6px rgb(15 23 42 / 25%);
-  font: 800 12px/1.2 var(--font, inherit);
-  white-space: nowrap;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ea580c;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 40%);
   cursor: pointer;
 }
 
-.kypin .kyp-a {
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.kypin .kyp-l::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  background: #ea580c;
-  border-radius: 50%;
-}
-
-.kypin .kyp-l svg {
-  flex: none;
+.kypin .kyp-i svg {
   width: 15px;
   height: 15px;
-  color: #ea580c;
+}
+
+.kypin .kyp-a {
+  position: absolute;
+  left: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 13px/1.2 var(--font, inherit);
+  color: #c2410c;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 2px #fff,
+    0 0 3px #fff,
+    1px 1px 0 #fff,
+    -1px -1px 0 #fff;
+  cursor: pointer;
 }
 
 .yol button.dir {
