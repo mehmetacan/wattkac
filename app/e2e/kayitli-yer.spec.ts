@@ -58,6 +58,17 @@ async function photon(page: Page) {
 }
 const kayitli = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("wk.yerlerim") || "[]"))
 
+/** Plan haritasında 2. durağın üstünde fare tekerleğiyle, istasyon adları görünene dek yakınlaşır. */
+async function yakinlas(page: Page) {
+  await expect(async () => {
+    const k = await kutu(page.locator(".wk-durak").nth(1))
+    await page.mouse.move(k.x + 14, k.y + 14)
+    await page.mouse.wheel(0, -120)
+    await page.waitForTimeout(450)
+    expect(await page.locator(".wk-nad .lb").count()).toBeGreaterThan(0)
+  }).toPass({ timeout: 30_000 })
+}
+
 test.describe("Harita", () => {
   test.use({ geolocation: { latitude: 37.03, longitude: 30.6 } })
   test("konum noktasına dokununca Ev olarak kaydedilir; adres bulunur, aramada en üstte çıkar", async ({ page }) => {
@@ -166,14 +177,7 @@ test.describe("Rota", () => {
     await planla(page)
     await expect(page.locator(".wk-durak").nth(1)).toBeVisible()
     await expect(page.locator(".wk-nad .lb")).toHaveCount(0)
-    // 2. durağın üstünde fare tekerleğiyle yakınlaş
-    await expect(async () => {
-      const k = await kutu(page.locator(".wk-durak").nth(1))
-      await page.mouse.move(k.x + 14, k.y + 14)
-      await page.mouse.wheel(0, -120)
-      await page.waitForTimeout(450)
-      expect(await page.locator(".wk-nad .lb").count()).toBeGreaterThan(0)
-    }).toPass({ timeout: 30_000 })
+    await yakinlas(page)
     await page.waitForTimeout(600)
     // Ekranda (yan panelin altında kalmayan) ilk ada dokununca noktanın penceresi açılır
     const nokta = await page.evaluate(() => {
@@ -195,5 +199,26 @@ test.describe("Rota", () => {
     const n = kesin(nokta, "konum noktası")
     await page.mouse.click(n.x, n.y)
     await expect(page.locator(".wk-nokta")).toBeVisible()
+  })
+
+  test("plan haritası: gerçek sapmalar yakınlaştırmadan sonra gelince harita geri sığdırılmaz", async ({ page }) => {
+    yalnizcaBurada(mobil(page), "telefondaAltPanel")
+    const { promise: bekle, resolve: bitir } = Promise.withResolvers<void>()
+    await page.route("**/api/sapma", async r => {
+      const l: number[][] = r.request().postDataJSON().l
+      await bekle
+      await r.fulfill({ json: { ok: true, l: l.map(() => [600, 50]) } })
+    })
+    await profilliAc(page)
+    await planla(page)
+    const durum = page.getByRole("status").filter({ hasText: "gerçek sapmalar hesaplanıyor" })
+    await expect(durum).toBeVisible()
+    await expect(page.locator(".wk-nad .lb")).toHaveCount(0)
+    await yakinlas(page)
+    bitir()
+    await expect(durum).toHaveCount(0)
+    // Plan yeniden hesaplandı ama yol aynı: yakınlaştırma korunur (adlar yerinde kalır)
+    await page.waitForTimeout(500)
+    expect(await page.locator(".wk-nad .lb").count()).toBeGreaterThan(0)
   })
 })

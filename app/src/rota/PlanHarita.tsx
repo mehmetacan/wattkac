@@ -1,5 +1,5 @@
 // Plan haritası: yol, uç noktalar, ara duraklar, şarj durakları, açık durağın alternatifleri ve yol yakınındaki istasyonlar.
-import { memo, use, useEffect, useMemo, useState } from "react"
+import { memo, use, useEffect, useMemo, useRef, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import {
@@ -20,7 +20,7 @@ import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
 import { BAS_IKON, SON_IKON, adIkon, altIkon, araIkon, durakIkon } from "./ikonlar"
 import { farkYazisi, gucYazisi } from "./metin"
-import { PlanPad } from "./PlanEkrani"
+import { PlanPad, type Pad } from "./PlanEkrani"
 
 /** Haritadaki eylemler (usePlan'dan; kimliği sabit). */
 type HaritaEylem = {
@@ -81,12 +81,22 @@ function NoktaAdlari({
   ))
 }
 
-/** Haritayı plana ya da açık durağın alternatiflerine sığdırır; üst çubuk ve panel boşluk sayılır. */
+const ayniPad = (a: Pad, b: Pad) => a.tl.join() === b.tl.join() && a.br.join() === b.br.join()
+
+/**
+ * Haritayı plana ya da açık durağın alternatiflerine sığdırır; üst çubuk ve panel boşluk sayılır.
+ * Gerçek sapmalar geldikçe plan yeniden hesaplanır ve sınır yeni nesne olur; sınır ya da boşluk gerçekten
+ * değişmediyse yeniden sığdırılmaz (kullanıcının yakınlaştırması geri alınmasın).
+ */
 function Sigdir({ sinir }: { sinir: L.LatLngBounds }) {
   const map = useMap()
   const pad = use(PlanPad)
+  const son = useRef<{ sinir: L.LatLngBounds; pad: Pad } | null>(null)
   useEffect(() => {
+    const o = son.current
+    if (o && o.sinir.equals(sinir) && ayniPad(o.pad, pad)) return
     const t = setTimeout(() => {
+      son.current = { sinir, pad }
       map.invalidateSize()
       map.fitBounds(sinir, { paddingTopLeft: pad.tl, paddingBottomRight: pad.br })
     }, 60)
