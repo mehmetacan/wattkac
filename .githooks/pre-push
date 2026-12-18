@@ -1,0 +1,24 @@
+#!/bin/sh
+# Web sitesi kodu (app/, site/, worker/, kalite/) değiştiyse push'tan önce kalite kapısını derlemeyle çalıştırır.
+# Değişiklik yoksa (ör. yalnızca veri) hiçbir şey yapmaz. Kapı geçmezse push durur.
+set -e
+kok=$(git rev-parse --show-toplevel)
+sifir=0000000000000000000000000000000000000000
+calistir=0
+while read -r _ yerel _ uzak; do
+  [ "$yerel" = "$sifir" ] && continue
+  if [ "$uzak" = "$sifir" ] || ! git cat-file -e "$uzak" 2>/dev/null; then
+    taban=$(git merge-base origin/main "$yerel" 2>/dev/null || true)
+  else
+    taban=$uzak
+  fi
+  if [ -z "$taban" ] || git diff --name-only "$taban" "$yerel" | grep -Eq '^(app|site|worker|kalite|\.githooks)/'; then
+    calistir=1
+  fi
+done
+[ "$calistir" = 0 ] && exit 0
+if [ ! -d "$kok/app/node_modules" ]; then
+  echo "Kalite kapısı için bağımlılıklar yok: cd app && npm ci" >&2
+  exit 1
+fi
+node "$kok/kalite/kapi.mjs" --derle

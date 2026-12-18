@@ -82,7 +82,8 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 ## Web uygulaması: React'e geçiş (16 Aralık 2026, kullanıcı kararı)
 - Site React + shadcn/ui ile yazılır (`app/`); her bölüm kendi adresindedir (`/harita/`, `/kampanya/`, `/rota/`, `/profil/`, `/geri/`). `site/index.html` yalnızca SEO başlığı ve eski `#g=…` bağlantılarının yönlendirmesidir.
 - Arayüz/CSS/istemci JS yazmadan önce modern-web-guidance kılavuzu okunur ve uygulanır; ayrıntılar ve bilinçli sapmalar `app/KURALLAR.md`'de (pencereler yerli `<dialog>`; sayfa yakınlaştırması harita dışında kapalı kalır).
-- Test yalnızca E2E (Playwright): masaüstü Chrome/Firefox/Safari, Android, iPhone, iPad ve PWA.
+- Test: E2E (Playwright) masaüstü Chrome/Firefox/Safari, Android, iPhone, iPad ve PWA; motor (kampanya/fiyat, rota planlayıcı) için birim test `app/src/**/*.test.ts` (Vitest).
+- Kalite kapısı (17 Aralık 2026, kullanıcı kararı): web sitesi kodu (`app/`, `site/`, `worker/`) değişince push'tan önce `node kalite/kapi.mjs --derle` geçer (`.githooks/pre-push` zorlar, `kalite.yml` CI'da tekrarlar). Kural ihlali susturulmaz, eşik gevşetilmez; `kalite/`, `.githooks/`, `.claude/settings*.json`, `app/tsconfig*.json` ve test ayarlarını ajan değiştirmez, gerekirse kullanıcıya önerir. Ayrıntı: `app/KURALLAR.md` → Kalite kapısı. Kampanya görselleri/videoları ve Instagram araçları kapsam dışıdır.
 - Test sıklığı (17 Aralık 2026, kullanıcı kararı): Her işten sonra kapsamlı test çalıştırılmaz. `app/` ya da `site/` değişikliği push edilmeden önce `cd app && npm run build` geçer ve yalnızca değişikliğe ait küçük testler (ilgili spec dosyası / `-g` ile) çalıştırılır. Kapsamlı test (`e2e.yml`, tüm tarayıcı ve cihazlar) o gün `app/` ya da `site/` değiştiyse gün sonunda (23:41) GitHub Actions'ta bir kez çalışır; kırmızıysa ertesi gün ilk iş düzeltilir.
 
 ## Bildirimler

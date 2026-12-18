@@ -15,7 +15,7 @@ const KOD_KOKLERI = [
 ]
 
 /** Her desen: [ad, düzenli ifade, geçerli olduğu uzantılar]. */
-const DESENLER = [
+export const DESENLER = [
   ["lint susturma", /(eslint|oxlint|biome|stylelint|html-validate)-(disable|ignore)/, null],
   ["TypeScript susturma", /@ts-(ignore|expect-error|nocheck)/, null],
   ["any türü", /\bas\s+any\b|:\s*any\b|<any>|any\[\]/, [".ts", ".tsx"]],
