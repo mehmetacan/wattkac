@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v110"
+const SURUM = "wk-v111"
 const KABUK = [
   "./",
   "./harita/",
@@ -36,28 +36,52 @@ self.addEventListener("activate", e => {
   )
 })
 
+/* Sayfalar arasında gidip gelirken (ör. harita → kampanyalar → harita) sayfa ve veri her seferinde yeniden
+   indirilmesin: son 10 dakikada alınan kopya doğrudan verilir. Daha eskiyse önce ağ denenir. */
+const TAZE_MS = 10 * 60 * 1000
+const ZAMAN = "x-wk-alindi"
+const taze = h => !!h && Date.now() - Number(h.headers.get(ZAMAN) || 0) < TAZE_MS
+/** Yanıtı alındığı zamanla birlikte saklar. */
+async function sakla(c, req, r) {
+  const h = new Headers(r.headers)
+  h.set(ZAMAN, String(Date.now()))
+  await c.put(req, new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: h }))
+}
+/** Sayfa yenilendiğinde ya da yeniden deneme isteğinde (cache: "reload") önbellek atlanır. */
+const yenile = req => req.cache === "reload" || req.cache === "no-cache" || req.cache === "no-store"
+
 async function agOnce(req, ad) {
-  // önce ağ, olmazsa önbellek (sayfa)
-  try {
-    const r = await fetch(req)
-    if (r.ok) (await caches.open(ad)).put(req, r.clone())
+  // sayfa: 10 dk içinde alındıysa önbellekten hemen açılır, arkada güncellenir; yoksa önce ağ, olmazsa önbellek
+  const c = await caches.open(ad)
+  const al = fetch(req).then(r => {
+    if (r.ok) sakla(c, req, r.clone()).catch(() => {})
     return r
+  })
+  const h = yenile(req) ? null : await c.match(req)
+  if (taze(h)) {
+    al.catch(() => {})
+    return h
+  }
+  try {
+    return await al
   } catch {
-    return (await caches.match(req)) || (await caches.match("./")) || Response.error()
+    return h || (await caches.match(req)) || (await caches.match("./")) || Response.error()
   }
 }
 async function agOnceVeri(req) {
-  // veri dosyaları: her zaman güncelini dene; bağlantı yoksa son kaydedileni ver
+  // veri dosyaları: 10 dk içinde alındıysa önbellekten; değilse güncelini dene, bağlantı yoksa son kaydedileni ver
   const c = await caches.open(SURUM)
+  const h = await c.match(req, { ignoreSearch: true })
+  if (taze(h) && !yenile(req)) return h
   try {
     const r = await fetch(req)
     if (r.ok) {
-      c.put(req, r.clone())
+      sakla(c, req, r.clone()).catch(() => {})
       return r
     }
-    return (await c.match(req, { ignoreSearch: true })) || r // sunucu hata verdiyse son kaydedilen veri
+    return h || r // sunucu hata verdiyse son kaydedilen veri
   } catch {
-    return (await c.match(req, { ignoreSearch: true })) || Response.error()
+    return h || Response.error()
   }
 }
 async function onbellekOnce(req, ad) {
