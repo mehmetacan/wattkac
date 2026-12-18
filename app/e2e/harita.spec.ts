@@ -324,7 +324,7 @@ test("sayfalar arasında dönünce harita kaldığı görünümden açılır, ko
   await page.addInitScript(() => {
     try {
       if (!sessionStorage.getItem("ilk"))
-        localStorage.setItem(
+        sessionStorage.setItem(
           "wk.haritaGorunum",
           JSON.stringify({ lat: 39.92, lon: 32.85, z: 14, t: Date.now() - 60_000 }),
         )
@@ -335,7 +335,7 @@ test("sayfalar arasında dönünce harita kaldığı görünümden açılır, ko
   })
   const t0 = Date.now()
   await ac(page)
-  const gorunum = () => page.evaluate(() => JSON.parse(localStorage.getItem("wk.haritaGorunum") || "null"))
+  const gorunum = () => page.evaluate(() => JSON.parse(sessionStorage.getItem("wk.haritaGorunum") || "null"))
   // Konum gelse de harita Ankara'da kalır; başka sayfaya geçerken görünüm yeniden yazılır
   await page.waitForTimeout(1500)
   await page.goto("/kampanya/")
@@ -345,4 +345,24 @@ test("sayfalar arasında dönünce harita kaldığı görünümden açılır, ko
   expect(Math.abs(g.lat - 39.92)).toBeLessThan(0.01)
   // Son konum kaydedildi: dönüşte GPS beklenmeden konum noktası çizilir
   await expect.poll(async () => !!(await page.evaluate(() => localStorage.getItem("wk.sonKonum")))).toBe(true)
+})
+
+test("uygulama yeniden açılınca harita önceki görünümde kalmaz, konuma ortalanır", async ({ page, context }) => {
+  // Önceki açılışta harita konumdan uzağa kaydırılıp başka sayfaya geçildi (görünüm kaydedildi)
+  await ac(page)
+  await expect(page.locator(".mek")).toBeInViewport()
+  const k = await kutu(page.locator(".leaflet-container"))
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.move(k.x + k.width - 20, k.y + 60)
+    await page.mouse.down()
+    await page.mouse.move(k.x + 20, k.y + 60, { steps: 8 })
+    await page.mouse.up()
+  }
+  await expect(page.locator(".mek")).not.toBeInViewport()
+  await page.goto("/kampanya/")
+  await page.close()
+  // Yeni açılış yeni oturumdur: harita konuma ortalanır, konum noktası ekranda görünür
+  const yeni = await context.newPage()
+  await ac(yeni)
+  await expect(yeni.locator(".mek")).toBeInViewport()
 })

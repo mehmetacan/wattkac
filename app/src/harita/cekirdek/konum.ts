@@ -1,6 +1,6 @@
 // Kişinin konumu: ilk konum, izleme, haritadaki konum noktası ve son bilinen konum.
 import L from "leaflet"
-import { jsonOku, jsonYaz } from "@/lib/depo"
+import { jsonOku, jsonYaz, type Alan } from "@/lib/depo"
 import { mesafe, yon, type Nokta } from "@/lib/konum"
 import { INAPP, an } from "@/lib/olay"
 import { E, M, YMZ, degisti, konumIletisi } from "./depo"
@@ -13,8 +13,8 @@ const SON_KONUM_ARALIK_MS = 30_000
 let sonYazim = 0
 
 type Kayit = { lat?: unknown; lon?: unknown; z?: unknown; t?: unknown } | null
-function noktaOku(ad: string): (Nokta & { z: number; t: number }) | null {
-  const o = jsonOku(ad) as Kayit
+function noktaOku(ad: string, alan: Alan = "local"): (Nokta & { z: number; t: number }) | null {
+  const o = jsonOku(ad, alan) as Kayit
   const lat = Number(o?.lat)
   const lon = Number(o?.lon)
   if (!o || !Number.isFinite(lat) || !Number.isFinite(lon)) return null
@@ -36,15 +36,18 @@ export function sonKonumuGoster() {
   konumIsaret()
 }
 
-/** Haritanın son görünümü (merkez, yakınlık): sayfalar arasında gidip gelince harita kaldığı yerden açılır. */
+/**
+ * Haritanın son görünümü (merkez, yakınlık): sayfalar arasında gidip gelince harita kaldığı yerden açılır.
+ * Oturum deposunda tutulur: uygulama kapatılıp yeniden açılınca görünüm yoktur, harita konuma ortalanır.
+ */
 const GORUNUM = "wk.haritaGorunum"
 export function gorunumYaz(map: L.Map) {
   const c = map.getCenter()
-  jsonYaz(GORUNUM, { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() })
+  jsonYaz(GORUNUM, { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() }, "session")
 }
-/** Yeni (30 dk) görünüm varsa o; yoksa null. */
+/** Bu oturumda yeni (30 dk) görünüm varsa o; yoksa null. */
 export function gorunumOku() {
-  const o = noktaOku(GORUNUM)
+  const o = noktaOku(GORUNUM, "session")
   return o && o.z && Date.now() - o.t <= TAZE_MS ? o : null
 }
 function sonKonumYaz(k: Nokta) {
@@ -154,9 +157,19 @@ function konumBirak() {
   navigator.geolocation.clearWatch(KZ.id)
   KZ.id = null
 }
-/** Sayfa arka plandayken konum izlenmez. */
+const UZUN_ARA_MS = 5 * 60_000
+let gizlendi = 0
+/**
+ * Sayfa arka plandayken konum izlenmez. Uygulamaya uzun aradan (5 dk) sonra dönülünce, açık istasyon ya da
+ * yol yoksa harita yeniden konuma ortalanır; kısa geçişte kişi haritayı bıraktığı yerde bulur.
+ */
 export function gorunurlukDegisti() {
-  if (document.hidden) konumBirak()
+  if (document.hidden) {
+    gizlendi = Date.now()
+    konumBirak()
+    return
+  }
+  if (gizlendi && Date.now() - gizlendi >= UZUN_ARA_MS && !M.sel && !M.yol) locate()
   else if (M.me) konumIzle()
 }
 

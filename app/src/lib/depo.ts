@@ -1,6 +1,6 @@
 // Tarayıcı depolaması. Gizli pencerede ya da depolama kapalıyken erişim hata verebilir; sayfa o zaman kayıtsız çalışır.
 
-type Alan = "local" | "session"
+export type Alan = "local" | "session"
 
 const depo = (alan: Alan): Storage | null => {
   try {
