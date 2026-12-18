@@ -129,6 +129,19 @@ test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay ta
   await expect(page.locator("#msearch")).toBeVisible()
 })
 
+test("telefonda kapalı alt pencerede yalnızca başlık görünür; sekme çubuğuyla arasında çizgi yok", async ({ page }) => {
+  yalnizcaBurada((page.viewportSize()?.width || 0) >= 900, "masaustuYanPanel")
+  await ac(page)
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
+  // Sıralama düğmeleri ve liste haritanın alt kenarının altında kalır (yarısı taşmaz)
+  const v = await kutu(page.locator("#v-harita")),
+    govde = await kutu(page.locator(".sh-b"))
+  expect(Math.abs(govde.y - (v.y + v.height))).toBeLessThan(1)
+  await expect(page.locator(".wk-nav")).toHaveCSS("border-top-width", "0px")
+  await listeyiAc(page)
+  await expect(page.getByRole("button", { name: "En yakın" })).toBeInViewport()
+})
+
 test("filtre penceresi: seçim sayısı, istasyon sayısı ve Esc ile kapanma", async ({ page }) => {
   await ac(page)
   const fb = page.getByRole("button", { name: /^Filtreler/ })

@@ -759,7 +759,7 @@
     container-type: size;
     overflow: clip;
 
-    --h: 64px;
+    --h: var(--tutamak, 64px);
   }
 
   .mapview[data-s="half"] {

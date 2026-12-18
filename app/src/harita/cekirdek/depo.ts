@@ -157,11 +157,12 @@ export const listeBasi = () => {
 /** Ekran geniş mi (masaüstü yerleşimi: liste solda). */
 export const genis = () => matchMedia("(min-width: 900px)").matches
 
-/** Alt pencerenin yüksekliği: tutamak 64 px; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
+/** Alt pencerenin yüksekliği: kapalıyken yalnızca başlık; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
 const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
-export const TUTAMAK_PX = 64
+/** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */
+export const tutamak = () => E.shb?.offsetTop || 64
 export function panelYuksekligi(s: Durum, H: number) {
-  if (s === "peek") return TUTAMAK_PX
+  if (s === "peek") return tutamak()
   if (s === "half") return H * PANEL_ORAN.half
   return H * (M.sel ? PANEL_ORAN.detay : PANEL_ORAN.full)
 }

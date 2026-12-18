@@ -3,7 +3,7 @@
 // bırakınca en yakın konuma (hızlı fırlatmada hareket yönündeki konuma) geçilir ve CSS geçişi oradan devam eder.
 import { useEffect, type RefObject } from "react"
 import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
-import { E, M, TUTAMAK_PX, genis, panelYuksekligi } from "../cekirdek/depo"
+import { E, M, genis, panelYuksekligi } from "../cekirdek/depo"
 import { sheetBirak } from "../cekirdek/secim"
 import type { Durum } from "../cekirdek/tipler"
 
@@ -14,7 +14,7 @@ export const surukleme = { yeni: false }
 
 type Durak = Record<Durum, number>
 const duraklar = (H: number): Durak => ({
-  peek: TUTAMAK_PX,
+  peek: panelYuksekligi("peek", H),
   half: panelYuksekligi("half", H),
   full: panelYuksekligi("full", H),
 })
@@ -92,4 +92,18 @@ export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<
       sh.removeEventListener("pointercancel", end)
     }
   }, [sheet, ust])
+}
+
+/**
+ * Kapalı yüksekliği (CSS --tutamak) başlığın gerçek yüksekliğine eşitler: kapalıyken sıralama düğmeleri ve liste görünmez.
+ * Başlık değişince (liste ↔ istasyon detayı, uzun ad, yazı boyutu) gövdenin boyu da değişir; gözlemci bunu yakalar.
+ */
+export function useTutamak(govde: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = govde.current
+    if (!el) return
+    const g = new ResizeObserver(() => E.view?.style.setProperty("--tutamak", `${el.offsetTop}px`))
+    g.observe(el)
+    return () => g.disconnect()
+  }, [govde])
 }
