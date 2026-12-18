@@ -49,25 +49,12 @@ function konumIsaretiKur(map: L.Map, me: Nokta) {
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   })
-  const mk = L.marker([me.lat, me.lon], {
-    pane: "konum",
-    interactive: true,
-    keyboard: true,
-    title: "Konumum: kaydetmek için dokun",
-    alt: "Konumum",
-    icon,
-  })
-  mk.on("click", () => {
-    if (!M.me) return
-    M.kaydetAc = { ...M.me }
-    degisti()
-  })
+  // Dokunulmaz: altındaki istasyon iğnesine dokunuş geçer (yer kaydetmek için haritaya basılı tutulur)
+  const mk = L.marker([me.lat, me.lon], { pane: "konum", interactive: false, keyboard: false, alt: "Konumum", icon })
   mk.addTo(map)
-  mk.getElement()?.setAttribute("role", "button")
-  mk.getElement()?.setAttribute("aria-label", "Konumum: bu konumu kaydet")
   return mk
 }
-/** Konum noktası (rota çizgisinin ve işaretlerin üstünde); yön biliniyorsa ok. Dokununca "Bu konumu kaydet" açılır. */
+/** Konum noktası (rota çizgisinin ve işaretlerin üstünde); yön biliniyorsa ok. */
 function konumIsaret() {
   if (!M.map || !M.me) return
   if (meMark) meMark.setLatLng([M.me.lat, M.me.lon])

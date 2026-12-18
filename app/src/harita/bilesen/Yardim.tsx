@@ -125,7 +125,7 @@ const EKRAN: [ReactNode, string, string][] = [
   [
     <Dugme key="p" id="s-konum" />,
     "Konumum",
-    "Haritayı bulunduğun yere getirir. Haritadaki mavi konum noktana dokunursan burayı Ev, İşyeri, Okul ya da istediğin adla kaydedebilirsin; kayıtlı yerler aramada ve rota planlarken en üstte çıkar.",
+    "Haritayı bulunduğun yere getirir. Haritada boş bir yere basılı tutarsan (bilgisayarda sağ tık) orayı Ev, İşyeri, Okul ya da istediğin adla kaydedebilirsin; kayıtlı yerler aramada ve rota planlarken en üstte çıkar.",
   ],
   [
     <span key="p" className="gbar" />,

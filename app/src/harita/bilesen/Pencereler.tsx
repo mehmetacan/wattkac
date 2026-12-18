@@ -196,7 +196,7 @@ function KayitTurleri({ kaydet }: { kaydet: (t: KTur) => void }) {
   })
 }
 
-/** Konumu kaydet (haritada konum noktasına dokununca): Ev, İşyeri, Okul ya da adıyla başka bir yer. */
+/** Yeri kaydet (haritada boş bir yere basılı tutunca ya da sağ tıklayınca): Ev, İşyeri, Okul ya da adıyla başka bir yer. */
 export function KonumKaydet() {
   const p = useHarita(() => M.kaydetAc)
   const [ad, setAd] = useState("")
@@ -216,7 +216,7 @@ export function KonumKaydet() {
     <Pencere acik={!!p} kapat={kapat} className="yol wk-yol wk-kay" labelledby="kay-t" ilkOdak="#kay-l button">
       <Kart kapat={kapat}>
         <div className="yol-b" id="kay-t">
-          Bu konumu kaydet
+          Bu yeri kaydet
         </div>
         <div id="kay-l">
           <KayitTurleri kaydet={kaydet} />

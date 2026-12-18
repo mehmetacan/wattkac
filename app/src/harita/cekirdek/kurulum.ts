@@ -1,6 +1,7 @@
 // Leaflet haritasının kurulması ve harita olayları.
 import L from "leaflet"
 import { kayitliAbone } from "@/lib/kayitliYer"
+import { basiliTut } from "./basiliTut"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
 import { kamera } from "./kamera"
 import { acilis, gorunurlukDegisti, locate, sonKonumOku } from "./konum"
@@ -39,6 +40,7 @@ function olaylar(map: L.Map) {
     }, HAREKET_BEKLE_MS)
   })
   map.on("click", haritaTik)
+  basiliTut(map)
 }
 
 /** Haritayı kurar, veriyi yükler ve konumu ister (bir kez). */

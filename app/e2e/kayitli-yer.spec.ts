@@ -56,6 +56,52 @@ async function photon(page: Page) {
     }),
   )
 }
+/** Konum noktasının ekrandaki merkezi. */
+async function konumNoktasi(page: Page) {
+  const k = await kutu(page.locator(".mek"))
+  return { x: k.x + k.width / 2, y: k.y + k.height / 2 }
+}
+
+/** Konum noktasının çevresinde iğne ya da düğme olmayan, doğrudan haritaya düşen bir nokta. */
+async function bosYer(page: Page, n: { x: number; y: number }) {
+  const y = await page.evaluate(
+    ([x0, y0]) => {
+      for (let d = 40; d < 200; d += 20)
+        for (const [dx, dy] of [
+          [d, 0],
+          [-d, 0],
+          [0, d],
+          [0, -d],
+          [d, d],
+          [-d, -d],
+        ]) {
+          const el = document.elementFromPoint(x0 + dx, y0 + dy)
+          if (el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon, .leaflet-control"))
+            return { x: x0 + dx, y: y0 + dy }
+        }
+      return null
+    },
+    [n.x, n.y],
+  )
+  return kesin(y, "boş harita noktası")
+}
+
+/** Parmakla basılı tutma: dokunmatik işaretçi olayları (Playwright'ta uzun dokunma yok). */
+async function basiliTut(page: Page, n: { x: number; y: number }) {
+  const olay = (tur: string) =>
+    page.evaluate(
+      ([t, x, y]) => {
+        const hedef = document.elementFromPoint(+x, +y)
+        const o = { bubbles: true, clientX: +x, clientY: +y, pointerType: "touch", isPrimary: true, pointerId: 7 }
+        hedef?.dispatchEvent(new PointerEvent(String(t), o))
+      },
+      [tur, n.x, n.y],
+    )
+  await olay("pointerdown")
+  await page.waitForTimeout(800)
+  await olay("pointerup")
+}
+
 const kayitli = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("wk.yerlerim") || "[]"))
 
 /** Plan haritasında 2. durağın üstünde fare tekerleğiyle, istasyon adları görünene dek yakınlaşır. */
@@ -71,7 +117,7 @@ async function yakinlas(page: Page) {
 
 test.describe("Harita", () => {
   test.use({ geolocation: { latitude: 37.03, longitude: 30.6 } })
-  test("konum noktasına dokununca Ev olarak kaydedilir; adres bulunur, aramada en üstte çıkar", async ({ page }) => {
+  test("haritada basılı tutunca Ev olarak kaydedilir; adres bulunur, aramada en üstte çıkar", async ({ page }) => {
     await photon(page)
     await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
     await page.addInitScript(() => {
@@ -83,8 +129,11 @@ test.describe("Harita", () => {
     })
     await page.goto("/harita/")
     await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
-    await page.getByRole("button", { name: "Konumum: bu konumu kaydet" }).click()
-    const d = page.getByRole("dialog", { name: "Bu konumu kaydet" })
+    const n = await konumNoktasi(page)
+    // Konum noktası dokunuşu yutmaz (altındaki istasyon iğnesine geçer)
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest(".mek"), [n.x, n.y])).toBe(false)
+    await basiliTut(page, n)
+    const d = page.getByRole("dialog", { name: "Bu yeri kaydet" })
     await expect(d).toBeVisible()
     await expect(d.getByRole("button", { name: /^İşyeri/ })).toBeVisible()
     await d.getByRole("button", { name: /^Ev/ }).click()
@@ -92,7 +141,27 @@ test.describe("Harita", () => {
     await expect(page.getByText("Ev kaydedildi.", { exact: false })).toBeVisible()
     await expect.poll(async () => (await kayitli(page))[0]?.alt).toBe("Çamlıbel, Kepez, Antalya")
     const k = (await kayitli(page))[0]
-    expect([k.ad, k.lat, k.lon]).toEqual(["Ev", 37.03, 30.6])
+    expect(k.ad).toBe("Ev")
+    expect(k.lat).toBeCloseTo(37.03, 3)
+    expect(k.lon).toBeCloseTo(30.6, 3)
+    // Başka adla kaydetme: sağ tıkla da açılır
+    const bos = await bosYer(page, n)
+    await page.mouse.click(bos.x, bos.y, { button: "right" })
+    await d.getByRole("textbox", { name: "Başka bir adla kaydet" }).fill("Annem")
+    await d.getByRole("button", { name: "Kaydet" }).click()
+    await expect.poll(async () => (await kayitli(page)).map((x: { ad: string }) => x.ad)).toEqual(["Ev", "Annem"])
+    // İstasyon iğnesinde basılı tutmak pencereyi açmaz
+    const igne = await page.evaluate(() => {
+      for (const el of document.querySelectorAll(".leaflet-marker-pane .leaflet-marker-icon *")) {
+        const r = el.getBoundingClientRect()
+        const x = r.x + r.width / 2
+        const y = r.y + r.height / 2
+        if (r.width && document.elementFromPoint(x, y)?.closest(".leaflet-marker-icon")) return { x, y }
+      }
+      return null
+    })
+    await basiliTut(page, kesin(igne, "istasyon iğnesi"))
+    await expect(d).toBeHidden()
     // Arama kutusu boşken "Kayıtlı yerlerim"; "ev" yazınca da ilk sonuç
     await page.getByRole("combobox", { name: /^Yer ara/ }).click()
     const r = page.getByRole("region", { name: "Arama sonuçları" })
@@ -100,16 +169,34 @@ test.describe("Harita", () => {
     await expect(r.getByRole("button", { name: /^Ev, Çamlıbel/ })).toBeVisible()
     await page.getByRole("combobox", { name: /^Yer ara/ }).fill("ev")
     await expect(r.getByRole("button").first()).toHaveAccessibleName(/^Ev, Çamlıbel/)
-    // Başka adla kaydetme
-    await page.keyboard.press("Escape")
-    await page.getByRole("button", { name: "Konumum: bu konumu kaydet" }).click()
-    await d.getByRole("textbox", { name: "Başka bir adla kaydet" }).fill("Annem")
-    await d.getByRole("button", { name: "Kaydet" }).click()
-    await expect.poll(async () => (await kayitli(page)).map((x: { ad: string }) => x.ad)).toEqual(["Ev", "Annem"])
   })
 })
 
 test.describe("Profilim", () => {
+  test("Kayıtlı yerlerim: uzun adres sayfayı yana taşırmaz", async ({ page }) => {
+    const uzun = { ...EV, alt: "39. Sokak, Antalya Organize Sanayi Bölgesi, Döşemealtı, Antalya, Türkiye" }
+    await page.addInitScript(ev => {
+      try {
+        localStorage.setItem("wk.yerlerim", JSON.stringify([ev]))
+      } catch {
+        /* yok */
+      }
+    }, uzun)
+    await page.goto("/profil/")
+    const b = page.locator("#p-yerler")
+    await expect(b.getByRole("button", { name: /^Ev · 39\. Sokak/ }).first()).toBeVisible()
+    const t = await page.evaluate(() => ({
+      sayfa: document.documentElement.scrollWidth - innerWidth,
+      bolum: (() => {
+        const s = document.querySelector("#p-yerler")?.getBoundingClientRect()
+        const l = [...document.querySelectorAll("#p-yerler .ky-s")].map(e => e.getBoundingClientRect().right)
+        return s ? Math.max(...l) - s.right : 0
+      })(),
+    }))
+    expect(t.sayfa).toBeLessThanOrEqual(0)
+    expect(t.bolum).toBeLessThanOrEqual(0)
+  })
+
   test("Kayıtlı yerlerim: Ev görünür ve silinir, İşyeri aranarak eklenir", async ({ page }) => {
     await photon(page)
     await page.addInitScript(ev => {

@@ -4174,11 +4174,7 @@ dialog.ob .chip svg {
   height: 15px;
 }
 
-/* Konum noktası dokunulabilir ("Bu konumu kaydet"); kayıtlı yer penceresi */
-.mek {
-  cursor: pointer;
-}
-
+/* Kayıtlı yer penceresi (haritada basılı tutunca açılır) */
 #kay-l {
   display: flex;
   flex-direction: column;

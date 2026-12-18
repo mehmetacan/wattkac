@@ -114,7 +114,7 @@ export function KayitliYerler({ mesaj }: { mesaj: Mesaj }) {
         <h2>Kayıtlı yerlerim</h2>
       </div>
       <p className="ky-not">
-        Rota planlarken ve haritada ararken en üstte çıkar. Haritada konum noktana dokunarak da kaydedebilirsin.
+        Rota planlarken ve haritada ararken en üstte çıkar. Haritada boş bir yere basılı tutarak da kaydedebilirsin.
         Yalnızca bu cihazda saklanır; hesabına ya da WattKaç sunucusuna gönderilmez. Konumla kaydedilen yerin adresi
         OpenStreetMap (Photon) üzerinden bulunur.
       </p>
