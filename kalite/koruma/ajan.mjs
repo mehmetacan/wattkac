@@ -21,13 +21,16 @@ const KORUNAN_METIN =
 
 /** Dosyaya yazan komut parçaları (yönlendirme, yerinde düzenleme, taşıma, betikle yazma). */
 const YAZAN =
-  /(^|[^=\-\d&<>])>{1,2}(?!&)|\btee\b|\bsed\s+(-\w*\s+)*-\w*i|\bperl\s+-\w*i|\b(mv|cp|rm|truncate|ln|install|patch|dd)\b|--write|\bgit\s+(checkout|restore|rm|mv|apply|stash|reset)\b|\bpython3?\b|\bnode\s+(-e|--eval|-p)\b/
+  /(^|[^=\-\d&<>])>{1,2}(?!&)|\btee\b|\bsed\s+(-\w*\s+)*-\w*i|\bperl\s+-\w*i|\b(mv|cp|rm|truncate|ln|install|patch|dd)\b|--write|\bnpm\s+run\s+bicim\b|\bgit\s+(checkout|restore|rm|mv|apply|stash|reset)\b|\bpython3?\b|\bnode\s+(-e|--eval|-p)\b/
 
 /** Kancaları, imzayı ya da uzak geçmişi atlatan git kullanımları. */
 const GIT_YASAK = [
   [/--no-verify\b/, "--no-verify git kancalarını atlar"],
   [/\bgit\s+commit\b[^|;&]*\s-[a-zA-Z]*n\b/, "commit -n git kancalarını atlar"],
-  [/^(?![\s\S]*--get\b)[\s\S]*(core\.hookspath(\s+|=)\S|--unset[\w-]*\s+core\.hookspath)/i, "core.hooksPath değiştirilemez"],
+  [
+    /^(?![\s\S]*--get\b)[\s\S]*(core\.hookspath(\s+|=)\S|--unset[\w-]*\s+core\.hookspath)/i,
+    "core.hooksPath değiştirilemez",
+  ],
   [/\bgit\s+push\b[^|;&]*(\s--force(?!-with-lease)\b|\s-[a-zA-Z]*f\b|\s\+\S)/, "zorla push yapılmaz"],
   [/\bdisableAllHooks\b/, "kancalar kapatılamaz"],
 ]

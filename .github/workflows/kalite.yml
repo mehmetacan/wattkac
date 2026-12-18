@@ -2,7 +2,7 @@ name: Kalite kapısı
 
 # Web sitesi kodu (app/, site/, worker/) ve kapının kendisi değişince bütün deterministik denetimleri çalıştırır:
 # susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint (karmaşıklık ve boyut eşikleri), stylelint, html-validate,
-# jscpd, knip, legacy-scan, vitest, üretim derlemesi ve paket boyutu bütçesi. Ayrıntı: kalite/README.md.
+# jscpd, knip, legacy-scan, vitest, üretim derlemesi ve paket boyutu bütçesi. Ayrıntı: app/KURALLAR.md → Kalite kapısı.
 # Eşik gevşetme, itilen değişikliğin öncesiyle (KALITE_TABAN) karşılaştırılır.
 on:
   push:
