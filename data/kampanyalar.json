@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-16",
+  "guncelleme": "2026-12-18",
   "son_kontrol": "2026-12-17",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -762,6 +762,32 @@
           "bit": "2026-12-31",
           "kosul": "1–31 Aralık 2026; yalnızca ChargeMate uygulamasından anlaşmalı markalarda (Zeplin Enerji, Powerşarj, Solargize, Doğuş Dijital, D Rect, Obişarj) başlatılan şarjlarda; 250 TL ve üzeri şarjlarda; 1. şarj %20 (en fazla 200 TL), 2. şarj %25 (en fazla 250 TL), 3. şarj %30 (en fazla 300 TL); 250 TL altı şarjlar kademeyi ilerletmez; 4. ve sonraki şarjlarda indirim yok; iade edilen şarj sayılmaz. Kaynak: ChargeMate uygulaması kampanya detayı (4 Aralık 2026).",
           "eklendi": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "chargesquare",
+      "name": "ChargeSquare",
+      "sub": "Çok ağlı şarj uygulaması",
+      "offers": [
+        {
+          "big": "Her pazar %25 indirim",
+          "kisa": "Pazar günleri",
+          "det": "Zeplin Enerji istasyonlarında, ChargeSquare uygulamasıyla · kullanım sayısı ve indirim tutarında üst sınır yok",
+          "st": [
+            "Zeplin"
+          ],
+          "son": "31 Ocak 2027",
+          "join": "ChargeSquare uygulamasında şarja başlamadan önce kuponu aktif et",
+          "link": "https://www.instagram.com/chargesquare/",
+          "bas": "2026-12-16",
+          "bit": "2027-01-31",
+          "gunler": [
+            "pazar"
+          ],
+          "kosul": "16 Aralık 2026 – 31 Ocak 2027 arasında her pazar, ChargeSquare uygulamasından şarj edilebilen tüm Zeplin Enerji istasyonlarında %25 indirim. Şarja başlamadan önce kupon aktif edilmeli; kullanım sayısı ve indirim tutarı için üst sınır yok. Kaynak: ChargeSquare resmi Instagram hikâyesi (@chargesquare, 18 Aralık 2026); chargesquare.com'da henüz yayımlanmadı.",
+          "kontrol": true,
+          "eklendi": "2026-12-18"
         }
       ]
     }
