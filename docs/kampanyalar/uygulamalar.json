@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-13",
+  "guncelleme": "2026-12-18",
   "aciklama": "İstasyon detayındaki \"Hangi uygulamayla?\" seçicisi. Her ağın kendi uygulaması örtüktür (yazılmaz; ağ adı = uygulama adı). Burada yalnızca başka ağlarda da şarj başlatılabilen uygulamalar ve doğrulanmış eşleşmeler durur. 'ag': uygulamanın sahibi olan şarj ağı (çok ağlı uygulamada null); 'aglar[].ag': haritadaki marka adı ya da tarifeler.json anahtarı; 'akim': yalnızca bu akım türünde; 'ad_desen': yalnızca adı/adresi bu desene uyan istasyonlarda (aksansız küçük harf). Fiyat her uygulamada istasyonun kendi fiyatıdır.",
   "uygulamalar": [
     {
@@ -75,6 +75,13 @@
       "app_store": "https://apps.apple.com/app/id6502308076", "play": "",
       "kaynak": ["https://apps.apple.com/app/id6502308076"],
       "not": "Ağlar, ChargeMate uygulamasındaki Aralık 2026 kampanya detayında sayılan anlaşmalı markalardır (4 Aralık 2026). D Rect haritada eşleşmediği için yazılmadı."
+    },
+    {
+      "id": "chargesquare", "ad": "ChargeSquare", "ag": null, "tur": "coklu",
+      "aglar": [{ "ag": "Zeplin" }, { "ag": "Powerşarj" }, { "ag": "Doğuş Dijital Enerji" }],
+      "app_store": "https://apps.apple.com/tr/app/chargesquare/id6745092806", "play": "https://play.google.com/store/apps/details?id=com.chargesquare.production.chargesquare",
+      "kaynak": ["https://www.chargesquare.com/", "https://www.instagram.com/chargesquare/"],
+      "not": "Ağlar chargesquare.com'daki iş ortağı listesidir (18 Aralık 2026): PowerŞarj, Doğuş Dijital Enerji, Zeplin Enerji, D-rect Charge. D-rect haritada eşleşmediği için yazılmadı."
     }
   ]
 }
