@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arama motorları için statik sayfalar üretir (yayın sırasında, Cloudflare'e yüklemeden hemen önce çalışır).
 
-Ana uygulama (site/index.html) JavaScript ile çizildiği için Google'ın içeriği okuması zor. Bu betik aynı veriden
+Site (app/, React) JavaScript ile çizildiği için Google'ın içeriği okuması zor. Bu betik aynı veriden
 JavaScript gerektirmeyen düz HTML sayfalar yazar:
 
   site/kampanyalar/index.html          güncel banka kartı, şarj ağı ve uygulama kampanyaları
@@ -52,7 +52,7 @@ AG_ANAHTAR = {"Eşarj": "esarj", "ASTOR Şarj": "astor", "Trugo": "trugo", "ZES"
 
 CSS = """@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-display:swap;font-weight:200 800;src:url(/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC}
-/* Ana uygulamayla (site/index.html) aynı koyu lacivert tema; renkler belirteçten okunur (bkz. TASARIM.md) */
+/* Siteyle aynı açık tema; renkler belirteçten okunur (bkz. TASARIM.md) */
 :root{color-scheme:light;--bg:#F7F5F0;--card:#FFFFFF;--card2:#F8F6F1;--line:#EEEAE0;--line2:#BDB6A4;--txt:#211E19;--txt2:#45403A;--mut:#77716A;--pri:#A86F00;--fill:#FFC72C;--on-fill:#211E19;--g:#047857;--brand-y:#F5B400}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--txt);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--pri)}.w{max-width:760px;margin:0 auto;padding:0 16px 48px}
@@ -152,7 +152,7 @@ def main():
         p.write_text(icerik, encoding="utf-8")
         yazilan.append(yol)
 
-    # ---- Kampanya listesi (site/index.html → flatten + kampIdler ile aynı sıra ve kimlik: banka → ağ → uygulama)
+    # ---- Kampanya listesi (app/src/motor/kampanya/kural.ts → kampanya listesi ve kampIdleri ile aynı sıra ve kimlik: banka → ağ → uygulama)
     DERLEME = ("sarjharitasi", "sarjevi", "hangikredi", "sarjkampanya", "arabamsarj", "donanimhaber")
     jsslug = lambda x: re.sub(r"[^a-z0-9]+", "-", fold(x)).lstrip("-")[:40].rstrip("-")
     kamp = []

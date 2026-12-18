@@ -1,35 +1,100 @@
-// Kullanım sayımı (ana sitedeki an / anFlush / anStart ile aynı): olaylar sayılıp toplu gönderilir (/api/olay), kişisel bilgi yok.
-const Q = new Map<string, number>()
-export const INAPP = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Twitter|LinkedInApp|Snapchat/i.test(navigator.userAgent)
+// Kullanım sayımı: olaylar sayılıp toplu gönderilir (/api/olay). Kişisel bilgi gönderilmez; yalnızca olay adı,
+// kısa bir değer ve sayısı.
+import { oku, yaz } from "./depo"
 
-export function an(olay: string, deger = "") { const k = olay + "\u0001" + String(deger).slice(0, 60); Q.set(k, (Q.get(k) || 0) + 1) }
+const Q = new Map<string, number>()
+const AYRAC = "\u0001"
+const EN_COK_OLAY = 40
+const GONDERME_MS = 20_000
+
+/** Uygulama içi tarayıcı (Instagram, Facebook, TikTok…): konum ve kurulum kısıtlı olabilir. */
+export const INAPP = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Twitter|LinkedInApp|Snapchat/i.test(
+  navigator.userAgent,
+)
+
+/** Olayı sayar; değer 60 karakterde kesilir. */
+export function an(olay: string, deger = "") {
+  const k = olay + AYRAC + String(deger).slice(0, 60)
+  Q.set(k, (Q.get(k) || 0) + 1)
+}
+
+/** Biriken sayımları gönderir (yalnızca https'te); gönderilemeyen sayım kaybolur. */
 function gonder() {
   if (!Q.size || location.protocol !== "https:") return
-  const e = [...Q].map(([k, n]) => { const [a, d] = k.split("\u0001"); return [a, d, n] }).slice(0, 40)
+  const e = [...Q].slice(0, EN_COK_OLAY).map(([k, n]) => {
+    const [olay, deger] = k.split(AYRAC)
+    return [olay, deger, n]
+  })
   Q.clear()
   const body = JSON.stringify({ e })
-  try { if (!(navigator.sendBeacon && navigator.sendBeacon("/api/olay", body))) fetch("/api/olay", { method: "POST", body, keepalive: true }) } catch { /* sayım kaybolabilir */ }
-}
-const ls = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* yok */ } } }
-
-// Ziyaret sayımı: sekme başına bir kez (sayfalar ayrı adreslere taşındıkça her sayfa açılışı yeni ziyaret sayılmasın)
-export function olayBasla() {
-  let ilk = true
-  try { ilk = !sessionStorage.getItem("wk.ziyaret"); sessionStorage.setItem("wk.ziyaret", "1") } catch { /* yok */ }
-  if (ilk) {
-    an("ziyaret")
-    const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10)
-    if (ls.get("wk.gun") !== bugun) { an("tekil"); ls.set("wk.gun", bugun) }
-    let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : "" } catch { /* yok */ }
-    const ua = navigator.userAgent
-    const kaynak = /Instagram/i.test(ua) || /instagram/.test(ref) ? "instagram" : /FBAN|FBAV/i.test(ua) || /facebook/.test(ref) ? "facebook"
-      : /google\./.test(ref) ? "google" : /bing\.|yandex\.|duckduckgo/.test(ref) ? "diğer arama" : /t\.co$|twitter|x\.com/.test(ref) ? "x / twitter"
-      : !ref || ref === location.hostname ? "doğrudan" : ref.replace(/^www\./, "")
-    an("kaynak", kaynak)
-    an("cihaz", /Mobi|Android|iPhone|iPad/i.test(ua) ? (/iPhone|iPad/i.test(ua) ? "iPhone / iPad" : "Android") : "masaüstü")
-    an("uygulama", matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone ? "ana ekrandan (PWA)" : INAPP ? "uygulama içi tarayıcı" : "tarayıcı")
+  try {
+    if (!navigator.sendBeacon?.("/api/olay", body)) void fetch("/api/olay", { method: "POST", body, keepalive: true })
+  } catch {
+    /* sayım kaybolabilir */
   }
-  addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") gonder() })
+}
+
+/** [tarayıcı kimliğinde, yönlendiren alan adında, ad]; sırayla denenir. */
+const KAYNAKLAR: [RegExp | null, RegExp, string][] = [
+  [/Instagram/i, /instagram/, "instagram"],
+  [/FBAN|FBAV/i, /facebook/, "facebook"],
+  [null, /google\./, "google"],
+  [null, /bing\.|yandex\.|duckduckgo/, "diğer arama"],
+  [null, /t\.co$|twitter|x\.com/, "x / twitter"],
+]
+
+function yonlendiren() {
+  try {
+    return document.referrer ? new URL(document.referrer).hostname : ""
+  } catch {
+    return ""
+  }
+}
+
+/** Ziyaretin geldiği yer: tanınan uygulama ya da site, yoksa yönlendiren alan adı. */
+function kaynak(ua: string, ref: string) {
+  const k = KAYNAKLAR.find(([u, r]) => u?.test(ua) || r.test(ref))
+  if (k) return k[2]
+  return !ref || ref === location.hostname ? "doğrudan" : ref.replace(/^www\./, "")
+}
+
+function cihaz(ua: string) {
+  if (/iPhone|iPad/i.test(ua)) return "iPhone / iPad"
+  return /Mobi|Android/i.test(ua) ? "Android" : "masaüstü"
+}
+
+function acilis() {
+  const pwa = matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone
+  if (pwa) return "ana ekrandan (PWA)"
+  return INAPP ? "uygulama içi tarayıcı" : "tarayıcı"
+}
+
+/** Sekmenin ilk açılışı mı (sayfalar arası geçiş yeni ziyaret sayılmaz). */
+function ilkAcilis() {
+  const ilk = !oku("wk.ziyaret", "session")
+  yaz("wk.ziyaret", "1", "session")
+  return ilk
+}
+
+function ziyaretiSay() {
+  an("ziyaret")
+  const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10)
+  if (oku("wk.gun") !== bugun) {
+    an("tekil")
+    yaz("wk.gun", bugun)
+  }
+  const ua = navigator.userAgent
+  an("kaynak", kaynak(ua, yonlendiren()))
+  an("cihaz", cihaz(ua))
+  an("uygulama", acilis())
+}
+
+/** Ziyareti (sekme başına bir kez) sayar; sayımlar sayfa gizlenince ve 20 saniye sonra gönderilir. */
+export function olayBasla() {
+  if (ilkAcilis()) ziyaretiSay()
+  addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") gonder()
+  })
   addEventListener("pagehide", gonder)
-  setTimeout(gonder, 20000)
+  setTimeout(gonder, GONDERME_MS)
 }

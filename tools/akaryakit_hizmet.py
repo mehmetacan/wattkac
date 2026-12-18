@@ -16,7 +16,7 @@ import json, pathlib, re, sys, datetime, urllib.request
 KOK = pathlib.Path(__file__).resolve().parent.parent
 CIKTI = KOK / "data" / "akaryakit" / "hizmetler.json"
 UA = "Mozilla/5.0 (compatible; WattKac/1.0; +https://wattkac.com)"
-# Bitler istasyon_birlestir.py → CEVRE_BIT ve site/index.html → CEVRE ile aynı
+# Bitler istasyon_birlestir.py → CEVRE_BIT ve app/src/lib/cevre.ts → CEVRE ile aynı
 MARKET, WC, KAFE, AKARYAKIT, MESCIT = 1, 2, 8, 16, 64
 
 PO_SAYFA = "https://www.petrolofisi.com.tr/istasyon-nerede"

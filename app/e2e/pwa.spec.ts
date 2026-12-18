@@ -1,18 +1,19 @@
 import { expect, test } from "@playwright/test"
-import { profilliAc } from "./yardimci"
+import { kesin, profilliAc } from "./yardimci"
 
 // PWA: ana ekrana eklenen uygulama; bağlantı yokken de açılmalı
 test("manifest kurulabilir uygulama için gerekenleri taşır", async ({ page, request }) => {
   await page.goto("/rota/")
   const href = await page.locator('link[rel="manifest"]').getAttribute("href")
-  const r = await request.get(href!)
+  const r = await request.get(kesin(href, "manifest bağlantısı"))
   expect(r.ok()).toBeTruthy()
   const m = await r.json()
   expect(m.name).toBeTruthy()
   expect(["standalone", "fullscreen", "minimal-ui"]).toContain(m.display)
   expect(m.start_url).toBeTruthy()
   const boy = (m.icons as { sizes: string; src: string }[]).map(i => i.sizes)
-  expect(boy).toContain("192x192"); expect(boy).toContain("512x512")
+  expect(boy).toContain("192x192")
+  expect(boy).toContain("512x512")
   for (const i of m.icons) expect((await request.get(new URL(i.src, r.url()).href)).ok(), i.src).toBeTruthy()
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveCount(1)
 })
@@ -44,7 +45,13 @@ test("çevrimdışıyken planlamada anlaşılır hata", async ({ page, context }
 
 test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-  await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("wk.kurulum", "1")
+    } catch {
+      /* yok */
+    }
+  })
   await page.goto("/harita/")
   await page.evaluate(() => navigator.serviceWorker.ready)
   await page.reload()

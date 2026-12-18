@@ -8,7 +8,7 @@ Salı fiyatları data/kampanyalar.json → uygulamalar → rotawatt → fiyatlar
 ([liste, salı] çiftleri; kullanıcının Rotawatt uygulamasından verdiği liste). Liste fiyatı tarifeler.json'daki
 fiyatla aynı değilse o ağ atlanır ve uyarı yazılır. Özgün kayıtlar tools/ozel/sali_yedek.json'a yedeklenir;
 "geri" bu yedeği aynen geri yazar. İşlenen ağlara "uyg_dahil": "rotawatt" eklenir; site bu ağlarda Rotawatt
-indirimini ikinci kez uygulamaz (site/index.html → appPrice).
+indirimini ikinci kez uygulamaz (app/src/motor/kampanya/teklif.ts → appPrice).
 WAT'ın salı %10'u buraya girmez: site onu kampanya verisinden (gunler: sali, herkese: true) kendisi uygular.
 """
 import json

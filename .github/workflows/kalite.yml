@@ -1,0 +1,47 @@
+name: Kalite kapısı
+
+# Web sitesi kodu (app/, site/, worker/) ve kapının kendisi değişince bütün deterministik denetimleri çalıştırır:
+# susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint (karmaşıklık ve boyut eşikleri), stylelint, html-validate,
+# jscpd, knip, legacy-scan, vitest, üretim derlemesi ve paket boyutu bütçesi. Ayrıntı: app/KURALLAR.md → Kalite kapısı.
+# Eşik gevşetme, itilen değişikliğin öncesiyle (KALITE_TABAN) karşılaştırılır.
+on:
+  push:
+    paths: &yollar
+      - "app/**"
+      - "site/**"
+      - "worker/**"
+      - "kalite/**"
+      - ".githooks/**"
+      - ".claude/settings.json"
+      - ".github/CODEOWNERS"
+      - ".github/workflows/kalite.yml"
+  pull_request:
+    paths: *yollar
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kalite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kapi:
+    name: Kalite kapısı
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: node kalite/kapi.mjs --derle
+        env:
+          KALITE_TABAN: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}

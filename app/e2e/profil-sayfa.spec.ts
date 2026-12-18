@@ -1,23 +1,40 @@
 import { expect, test, type Page } from "@playwright/test"
+import { yalnizcaBurada } from "./kosul"
 
 // Profilim sayfası (/profil/): ana sitedeki Profilim ile aynı seçimler, aynı kayıt (localStorage "wattkac.profil.v1")
 
 const profil = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem("wattkac.profil.v1") || "{}"))
 async function ac(page: Page, p?: Record<string, unknown>) {
-  if (p) await page.addInitScript(x => { try { localStorage.setItem("wattkac.profil.v1", JSON.stringify(x)) } catch { /* yok */ } }, { v: 1, ...p })
+  if (p)
+    await page.addInitScript(
+      x => {
+        try {
+          localStorage.setItem("wattkac.profil.v1", JSON.stringify(x))
+        } catch {
+          /* yok */
+        }
+      },
+      { v: 1, ...p },
+    )
   const hatalar: string[] = []
   page.on("pageerror", e => hatalar.push(e.message))
   await page.goto("/profil/")
   await expect(page.getByRole("button", { name: "Kartlarım", exact: true })).toBeVisible()
   return hatalar
 }
-const satirDeger = (page: Page, ad: string) => page.locator(".pr").filter({ has: page.getByRole("button", { name: ad, exact: true }) }).locator(".pv")
+const satirDeger = (page: Page, ad: string) =>
+  page
+    .locator(".pr")
+    .filter({ has: page.getByRole("button", { name: ad, exact: true }) })
+    .locator(".pv")
 
 test.describe("Profilim", () => {
   test("boş profil: seçilmedi, uyan kampanya sayısı yok, hesap kapalı", async ({ page }) => {
     const hatalar = await ac(page)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Profilim")
-    await expect(page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Profilim" })).toHaveAttribute("aria-current", "page")
+    await expect(
+      page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Profilim" }),
+    ).toHaveAttribute("aria-current", "page")
     for (const ad of ["Kartlarım", "Şarj uygulamalarım"]) await expect(satirDeger(page, ad)).toHaveText("Seçilmedi")
     // Şarj ağları ayrıca seçtirilmez (uygulamalarla birleşik)
     await expect(page.getByRole("button", { name: "Şarj ağlarım", exact: true })).toHaveCount(0)
@@ -48,7 +65,9 @@ test.describe("Profilim", () => {
     await expect(page.getByRole("button", { name: "Bana uyanlar" })).toHaveAttribute("aria-pressed", "true")
   })
 
-  test("tek uygulama listesi: önce en çok kullanılanlar, küçük ağlar Tümünü göster ile; seçilen uygulamanın ağları sayılır", async ({ page }) => {
+  test("tek uygulama listesi: önce en çok kullanılanlar, küçük ağlar Tümünü göster ile; seçilen uygulamanın ağları sayılır", async ({
+    page,
+  }) => {
     await ac(page)
     await page.getByRole("button", { name: "Şarj uygulamalarım", exact: true }).click()
     const d = page.getByRole("dialog", { name: "Şarj uygulamalarım" })
@@ -62,7 +81,10 @@ test.describe("Profilim", () => {
     await d.getByRole("button", { name: /^Tümünü göster/ }).click()
     expect(await ilk.count()).toBeGreaterThan(once)
     await d.getByRole("checkbox", { name: /^Aksa Şarj/ }).click()
-    await d.getByRole("checkbox", { name: /^Trugo/ }).first().click()
+    await d
+      .getByRole("checkbox", { name: /^Trugo/ })
+      .first()
+      .click()
     await d.getByRole("button", { name: "Tamam" }).click()
     await expect(d).toBeHidden()
     await expect(satirDeger(page, "Şarj uygulamalarım")).toContainText("Trugo")
@@ -83,7 +105,7 @@ test.describe("Profilim", () => {
       await d.getByRole("combobox", { name: "Marka" }).selectOption(marka)
       await d.getByRole("combobox", { name: "Model" }).selectOption(model)
       const s = d.getByRole("combobox", { name: "Sürüm" })
-      if (await s.locator("option").count() > 1) await s.selectOption({ index: 1 })
+      if ((await s.locator("option").count()) > 1) await s.selectOption({ index: 1 })
       await expect(d.locator("#as-bil")).toContainText("Batarya")
       await d.getByRole("button", { name: "Ekle" }).click()
       await expect(d).toBeHidden()
@@ -116,7 +138,8 @@ test.describe("Profilim", () => {
     await page.getByText("Başka cihaza taşı").click()
     const kod = await page.getByRole("textbox", { name: "Profil kodu", exact: true }).inputValue()
     expect(kod).toMatch(/^WK1\./)
-    const c = await browser.newContext(), y = await c.newPage()
+    const c = await browser.newContext(),
+      y = await c.newPage()
     await ac(y)
     await y.getByText("Başka cihaza taşı").click()
     await y.getByRole("textbox", { name: "Profil kodunu yapıştır" }).fill("bozuk")
@@ -134,10 +157,10 @@ test.describe("Profilim", () => {
     expect((await profil(page)).banka).toEqual([])
   })
 
-  test("bildirim: profil boşken önce seçim istenir", async ({ page, browserName }) => {
+  test("bildirim: profil boşken önce seçim istenir", async ({ page }) => {
     await ac(page)
     const b = page.locator("#p-bil-b")
-    test.skip(!(await b.count()), `${browserName}: bu tarayıcıda web push yok`)
+    yalnizcaBurada(!(await b.count()), "webPushYok")
     await b.click()
     await expect(page.locator("#p-bil-t")).toContainText("Önce yukarıdan kartını")
   })
@@ -145,9 +168,19 @@ test.describe("Profilim", () => {
   test("Google hesabıyla girişli: e-posta görünür, çıkış yapılır", async ({ page }) => {
     await page.route("**/accounts.google.com/**", r => r.abort())
     await page.route("**/api/hesap/ayar", r => r.fulfill({ json: { google: "test-istemci" } }))
-    await page.route("**/api/hesap", r => r.fulfill({ json: { ok: true, eposta: "ornek@example.com", izin: false, guncel: 0 } }))
+    await page.route("**/api/hesap", r =>
+      r.fulfill({
+        json: { ok: true, eposta: "ornek@example.com", izin: false, guncel: 0 },
+      }),
+    )
     await page.route("**/api/hesap/cikis", r => r.fulfill({ json: { ok: true } }))
-    await page.addInitScript(() => { try { localStorage.setItem("wk.oturum", "test-jeton") } catch { /* yok */ } })
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("wk.oturum", "test-jeton")
+      } catch {
+        /* yok */
+      }
+    })
     await ac(page)
     await expect(page.locator("#hs-ep")).toHaveText("ornek@example.com")
     await page.getByRole("button", { name: "Çıkış yap" }).click()

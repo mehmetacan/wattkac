@@ -528,7 +528,7 @@ def main():
     print(f"resmi ağ listeleri {len(resmi)} ({ozet}); EPDK {len(seen)} kayıt (özel {ozel} çıkarıldı), EPDK'dan gelen {sum(1 for r in recs if r.get('e'))}, eşleşen/eklenen OSM {stats.get('o')}, OCM {stats.get('c')}, Türkiye dışı {disari}, aynı adreste birleştirilen EPDK ünitesi {birlesen}, EPDK ile tamamlanan resmi ağ kaydı {tamam}, mükerrer sayılıp atılan OSM/OCM {mukerrer}, EPDK kaynağı {'açık servis (kesin koordinat)' if api else 'CSV + adres araması'}, toplam {len(recs)}, {len(txt)//1024} KB")
 
 
-# Çevredeki tesisler (data/osm/cevre.json, tools/cevre_cek.py): "y" bit maskesi. Bitler site/index.html → CEVRE ile aynı.
+# Çevredeki tesisler (data/osm/cevre.json, tools/cevre_cek.py): "y" bit maskesi. Bitler app/src/lib/cevre.ts → CEVRE ile aynı.
 CEVRE = pathlib.Path("data/osm/cevre.json")
 CEVRE_BIT = {"market": 1, "wc": 2, "restoran": 4, "kafe": 8, "akaryakit": 16, "avm": 32, "mescit": 64, "starbucks": 128, "kofteciyusuf": 256}
 # "tesis": otoyol / yol kenarı hizmet alanı (OSM highway=services): market, restoran ve WC sayılır (ayrı bit değil)

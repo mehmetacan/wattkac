@@ -1,16 +1,23 @@
 import { expect, test, type Page } from "@playwright/test"
-import { readFileSync } from "node:fs"
+import { ornekKampanya } from "./yardimci"
 
-// Kampanyalar sayfası (/kampanya/): ana sitedeki "Kampanyalar" sekmesiyle aynı liste, süzgeç ve profil kuralları
+// Kampanyalar sayfası (/kampanya/): liste, süzgeç ve profil kuralları
 
-const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
-const ORNEK_BANKA = { id: "ornekbank", name: "Örnek Bank", sub: "Kredi kartı", offers: [{ big: "%50 indirim", det: "Tüm şarj istasyonlarında kartla ödemede.", st: ["Tüm şarj istasyonları"], bas: "2026-01-01", bit: "2099-12-31", son: "", link: "https://www.ornekbank.com.tr/kampanya" }] }
-const ornekKampanya = (page: Page) => page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
 const kartlar = (page: Page) => page.locator("#list .card")
-const sayi = async (page: Page) => Number((await page.locator("#count").textContent())!.match(/^\d+/)![0])
+const sayi = async (page: Page) => Number(/^\d+/.exec((await page.locator("#count").textContent()) ?? "")?.[0])
 
 async function ac(page: Page, yol = "/kampanya/", profil?: Record<string, unknown>) {
-  if (profil) await page.addInitScript(p => { try { localStorage.setItem("wattkac.profil.v1", JSON.stringify(p)) } catch { /* yok */ } }, { v: 1, ...profil })
+  if (profil)
+    await page.addInitScript(
+      p => {
+        try {
+          localStorage.setItem("wattkac.profil.v1", JSON.stringify(p))
+        } catch {
+          /* yok */
+        }
+      },
+      { v: 1, ...profil },
+    )
   const hatalar: string[] = []
   page.on("pageerror", e => hatalar.push(e.message))
   await page.goto(yol)
@@ -23,10 +30,14 @@ test.describe("Kampanyalar sayfası", () => {
     const hatalar = await ac(page)
     await expect(page.locator("#count")).toHaveText(/^\d+ kampanya$/)
     expect(await kartlar(page).count()).toBe(await sayi(page))
-    await expect(page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" })).toHaveAttribute("aria-current", "page")
+    await expect(
+      page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }),
+    ).toHaveAttribute("aria-current", "page")
     await expect(page.locator("#upd")).toHaveText(/kontrol/)
     await expect(page.getByRole("link", { name: "+ Kartlarını seç" })).toHaveAttribute("href", "/profil/")
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wk.gorulen") || "[]").length)).toBe(await sayi(page))
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wk.gorulen") || "[]").length)).toBe(
+      await sayi(page),
+    )
     expect(hatalar).toEqual([])
   })
 
@@ -103,13 +114,19 @@ test.describe("Kampanyalar sayfası", () => {
 
   test("kartta ayrıntı açılır; Haritada gör kampanyayı haritada süzer", async ({ page }) => {
     await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-    await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1") } catch { /* yok */ } })
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("wk.kurulum", "1")
+      } catch {
+        /* yok */
+      }
+    })
     await ac(page)
     const k = kartlar(page).first()
     await k.getByText("Nasıl katılırım?").click()
     await expect(k.locator("details.how")).toHaveAttribute("open", "")
     await expect(k.getByRole("link", { name: "Resmi sayfa ↗" })).toHaveAttribute("href", /^https?:\/\//)
-    const kurum = (await k.locator(".kurum").textContent())!
+    const kurum = (await k.locator(".kurum").textContent()) ?? ""
     await k.getByRole("link", { name: /haritada gör$/ }).click()
     await expect(page).toHaveURL(/\/harita\/#kamp=[\w-]+$/)
     await expect(page.locator(".fchip")).toContainText(kurum)
@@ -136,7 +153,14 @@ test.describe("Ana siteden kampanyalara", () => {
     await expect(page.getByRole("button", { name: "Bana uyanlar" })).toHaveAttribute("aria-pressed", "true")
   })
   test("Profilim'deki Göster düğmesi profile uyan kampanyaları açar", async ({ page }) => {
-    await page.addInitScript(() => { try { localStorage.setItem("wk.kurulum", "1"); localStorage.setItem("wattkac.profil.v1", JSON.stringify({ v: 1, banka: ["garanti"] })) } catch { /* yok */ } })
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem("wk.kurulum", "1")
+        localStorage.setItem("wattkac.profil.v1", JSON.stringify({ v: 1, banka: ["garanti"] }))
+      } catch {
+        /* yok */
+      }
+    })
     await page.goto("/profil/")
     await page.getByRole("link", { name: "Göster" }).click()
     await expect(page).toHaveURL(/\/kampanya\/#bana=1$/)

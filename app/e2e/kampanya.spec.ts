@@ -1,17 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
-import { readFileSync } from "node:fs"
-import { TOGG, plan, planla, profilAraci, profilliAc } from "./yardimci"
+import { TOGG, ornekKampanya, plan, planla, profilAraci, profilliAc } from "./yardimci"
 
-// Rota planlamada ana siteyle aynı kampanya ve profil kuralları: kart / uygulama kampanyası fiyatı,
+// Rota planlamada kampanya ve profil kuralları: kart / uygulama kampanyası fiyatı,
 // "yalnızca kullandığım ağlar" süzgeci, gerçek sapma (/api/sapma), Araçlarım.
 
-const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
-const ORNEK_BANKA = { id: "ornekbank", name: "Örnek Bank", sub: "Kredi kartı", offers: [{ big: "%50 indirim", det: "Tüm şarj istasyonlarında kartla ödemede.", st: ["Tüm şarj istasyonları"], bas: "2026-01-01", bit: "2099-12-31", son: "", link: "https://www.ornekbank.com.tr/kampanya" }] }
-
-// Gerçek veriye, her istasyonda geçerli bir test kart kampanyası eklenir (tarihi geçmez; günlük veri değişse de test aynı kalır)
-async function ornekKampanya(page: Page) {
-  await page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
-}
 const duraklar = (page: Page) => plan(page).locator("[data-durak]")
 
 test.describe("Kampanyalı fiyat", () => {
@@ -63,8 +55,7 @@ test.describe("Kullandığım ağlar", () => {
 test.describe("Gerçek sapma", () => {
   test("adayların sapması istenir, gelince plan güncellenir", async ({ page }) => {
     const istekler: number[][][] = []
-    let bitir: () => void = () => {}
-    const bekle = new Promise<void>(r => { bitir = r })
+    const { promise: bekle, resolve: bitir } = Promise.withResolvers<void>()
     await page.route("**/api/sapma", async r => {
       const l: number[][] = r.request().postDataJSON().l
       istekler.push(l)
@@ -75,7 +66,10 @@ test.describe("Gerçek sapma", () => {
     await planla(page)
     await expect(page.getByRole("status").filter({ hasText: "gerçek sapmalar hesaplanıyor" })).toBeVisible()
     expect(istekler.length).toBeGreaterThan(0)
-    for (const l of istekler) { expect(l.length).toBeLessThanOrEqual(40); for (const x of l) expect(x).toHaveLength(8) }
+    for (const l of istekler) {
+      expect(l.length).toBeLessThanOrEqual(40)
+      for (const x of l) expect(x).toHaveLength(8)
+    }
     bitir()
     await expect(page.getByRole("status").filter({ hasText: "gerçek sapmalar hesaplanıyor" })).toHaveCount(0)
     await expect(duraklar(page).first()).toContainText("+600 m · +1 dk sapma")
@@ -92,7 +86,9 @@ test.describe("Gerçek sapma", () => {
 
 test.describe("Araçlarım", () => {
   test("profildeki araçlar pencerenin başında, takma adıyla", async ({ page }) => {
-    await profilliAc(page, "/rota/", { araclar: [profilAraci(TOGG, "Bizim araba"), profilAraci("hyundai-ioniq-6-awd-72-6")] })
+    await profilliAc(page, "/rota/", {
+      araclar: [profilAraci(TOGG, "Bizim araba"), profilAraci("hyundai-ioniq-6-awd-72-6")],
+    })
     const b = page.getByRole("button", { name: /^Araç: Bizim araba/ })
     await expect(b).toBeVisible()
     await b.click()

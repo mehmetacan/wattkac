@@ -1,0 +1,33 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": null,
+    "selector-id-pattern": null,
+    "custom-property-pattern": null,
+    "keyframes-name-pattern": null,
+    "import-notation": "string",
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["theme", "apply", "layer", "custom-variant", "utility", "variant", "source", "plugin"]
+      }
+    ],
+    "at-rule-no-deprecated": [
+      true,
+      {
+        "ignoreAtRules": ["apply"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "max-nesting-depth": 2,
+    "declaration-block-no-duplicate-properties": true,
+    "selector-max-id": 1,
+    "selector-max-compound-selectors": 4,
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": ["-webkit-user-select", "-webkit-appearance"]
+      }
+    ]
+  }
+}

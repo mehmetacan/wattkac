@@ -1,0 +1,10 @@
+# Kalite kapısı ve onu gevşetebilecek ayarlar depo sahibinin onayı olmadan değişmez
+# (main dalında "Require review from Code Owners" açık olmalı).
+/kalite/                    @mehmetacan
+/.githooks/                 @mehmetacan
+/.claude/settings.json      @mehmetacan
+/.github/                   @mehmetacan
+/app/tsconfig*.json         @mehmetacan
+/app/vitest.config.ts       @mehmetacan
+/app/playwright.config.ts   @mehmetacan
+/app/e2e/kosul.ts           @mehmetacan

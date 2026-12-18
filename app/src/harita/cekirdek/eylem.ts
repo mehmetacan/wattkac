@@ -1,0 +1,78 @@
+// Filtre ve sıralama seçimleri.
+import { an } from "@/lib/olay"
+import { M, PAGE, bosFiltre, listeBasi, sheetDurum } from "./depo"
+import { kampBul, kampId } from "./kampanya"
+import { bastan, odak, refresh } from "./suzme"
+import type { Filtre, Siralama } from "./tipler"
+import { writeHash } from "./veri"
+import { aramaKapat } from "./yer"
+import { yolKaldir } from "./yol"
+
+/** Filtreyi günceller ve listeyi baştan hesaplar. */
+function filtrele(degisim: Partial<Filtre>) {
+  M.f = { ...M.f, ...degisim }
+  bastan()
+}
+const degistir = (s: ReadonlySet<string>, v: string) => {
+  const y = new Set(s)
+  if (!y.delete(v)) y.add(v)
+  return y
+}
+
+export function akimSec(v: string) {
+  an("filtre", "akım: " + v)
+  filtrele({ akim: degistir(M.f.akim, v) })
+}
+export function indSec(k: "kag" | "kbk" | "kuy") {
+  an("filtre", k)
+  filtrele({ [k]: !M.f[k] })
+}
+export function markaSec(b: string) {
+  an("filtre", "marka")
+  filtrele({ brands: degistir(M.f.brands, b) })
+}
+export function cevreSec(bit: number) {
+  const cevre = M.f.cevre ^ bit
+  if (cevre & bit) an("filtre", "yakında: " + bit)
+  filtrele({ cevre })
+}
+export const tumSec = (tum: boolean) => filtrele({ tum })
+
+export function uygSec(id: string) {
+  const uyg = M.f.uyg === id ? "" : id
+  if (uyg) an("filtre", "uygulama: " + uyg)
+  M.sel = null
+  filtrele({ uyg })
+  if (uyg) odak(false)
+}
+
+export function kampUygula(id: string, odakla = true) {
+  const c = kampBul(id)
+  M.f = { ...M.f, kamp: c ? kampId(c) : "" }
+  M.shown = PAGE
+  if (c) an("filtre", "kampanya: " + c.kurum)
+  writeHash()
+  if (!M.map) return
+  M.sel = null
+  M.group = null
+  refresh()
+  if (c && odakla) odak(false)
+}
+
+export function siralamaSec(v: Siralama) {
+  an("siralama", v)
+  M.sort = v
+  if (M.s === "peek") sheetDurum("half")
+  refresh()
+  listeBasi()
+}
+
+/** Bütün filtreler, yol üstü ve arama kaldırılır. */
+export function mTemizle() {
+  M.f = bosFiltre()
+  yolKaldir(false)
+  M.mq = ""
+  aramaKapat()
+  bastan()
+  writeHash()
+}

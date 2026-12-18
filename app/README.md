@@ -11,7 +11,7 @@ npm run e2e          # E2E testler (önce build)
 
 Kurallar, test düzeni ve yayın: [KURALLAR.md](KURALLAR.md).
 
-- `src/motor/` — veri yükleme ve rota planlayıcı (site/index.html'deki hesabın TS karşılığı)
+- `src/motor/` — veri yükleme, kampanya ve fiyat motoru, rota planlayıcı
 - `src/components/yerli.tsx` — yerli `<dialog>`, kaydırıcı, anahtar, seçim grubu (shadcn görünümünde)
 - `src/components/` — YerSec, AracSec, Tercihler, PlanHarita, PlanPanel, Kabuk (üst çubuk + bölüm çubuğu)
 - `e2e/` — Playwright testleri ve test sunucusu

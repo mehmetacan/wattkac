@@ -1,0 +1,16 @@
+{
+  "$aciklama": "Kalite kapısının tek eşik kaynağı. Değerler yalnızca sıkılaştırılabilir: kalite/denetim/esik-gevsetme.mjs ana daldaki sürümle karşılaştırır, gevşetmeyi reddeder.",
+  "karmasiklik": 10,
+  "fonksiyonSatir": 60,
+  "dosyaSatir": 400,
+  "derinlik": 4,
+  "parametre": 4,
+  "icIceGeriCagirma": 3,
+  "jsxDerinlik": 8,
+  "kopyaEnAzToken": 60,
+  "kopyaYuzde": 0,
+  "paketBoyutuKB": {
+    "parcaGzip": 80,
+    "toplamGzip": 260
+  }
+}

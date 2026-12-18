@@ -15,7 +15,7 @@ Bu projede uygulanan başlıca kurallar:
 - **Form denetimleri yerli**: kaydırıcı `<input type="range">` (`Aralik`), anahtar `<input type="checkbox" switch>` (`Anahtar`), tek seçim `fieldset` + `legend` + radyo (`SecimGrubu`). Radix Slider/Switch/ToggleGroup/Tabs kullanılmaz.
 - **Formlar** `<form onSubmit>`; gönder düğmesi `type="submit"`, diğer düğmeler `type="button"` (shadcn `Button` varsayılanı `button` yapıldı). Hata iletisi `role="alert"`.
 - **Gezinti** `<a href>`, eylem `<button>`. Simge düğmelerinin `aria-label`'ı var, süs simgeleri `aria-hidden`.
-- **Dokunma hedefi** en az 24px, dokunmatikte 44px (`--hedef`). **Odak halkası** `:focus-visible` ile her zaman görünür.
+- **Dokunma hedefi** en az 24px, dokunmatikte 44px (`--hedef`). **Odak halkası** odaklanabilir öğelerde (`:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible`) her zaman görünür.
 - **Güvenli alan** (`env(safe-area-inset-*)`), **dvh** birimleri, giriş yazıları en az 16px (iOS'ta dokununca büyütmeyi önler).
 - **Bilgi metinleri** üzerine gelmeye bağlı ipucu (tooltip) yerine dokununca açılan düğmeyle (`aria-expanded`).
 - Dizi işlemleri `toSorted`, `with`, `toSpliced`; zaman aşımı `AbortSignal.timeout`.
@@ -23,8 +23,15 @@ Bu projede uygulanan başlıca kurallar:
 ## Kılavuzdan bilinçli sapma
 - **Sayfa yakınlaştırması kapalı** (16 Aralık 2026, kullanıcı kararı): kılavuz "zoom'u kapatma" der; kullanıcı ana sitedeki gibi harita dışında kapalı kalmasını istedi. `index.html` viewport `user-scalable=no`, `main.tsx` iOS için iki parmak / ctrl+tekerlek engeli, `html { touch-action: pan-x pan-y }`. Harita (`.leaflet-container`) yakınlaşır.
 
-## Testler: yalnızca E2E
-Birim test yazılmaz; davranış uçtan uca test edilir (kullanıcı kararı). `e2e/` → Playwright.
+## Kalite kapısı
+`node kalite/kapi.mjs` (ya da `app/` içinde `npm run kalite`) web sitesi kodunu (`app/`, `site/`, `worker/`, `kalite/`) sırayla denetler: susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint, stylelint, html-validate, jscpd, knip, legacy-scan (modern-web), vitest. `--derle` ayrıca üretim derlemesini ve paket boyutu bütçesini çalıştırır; `--sadece=<ad>` geliştirirken tek adımı çalıştırır (tam geçiş sayılmaz). Kampanya görselleri, videolar ve `tools/` kapsam dışıdır.
+- Eşikler yalnızca `kalite/esikler.json`'dadır (karmaşıklık 10, fonksiyon 60 satır, dosya 400 satır, iç içe derinlik 4, parametre 4, iç içe geri çağırma 3, JSX derinliği 8, kopya kod %0, parça başına 80 kB / toplam 260 kB gzip). Eşik yükseltilemez, silinemez; denetim taban sürümle karşılaştırır.
+- Kural ihlali düzeltilir, susturulmaz: lint/TypeScript susturma yorumları, `any`, `as unknown as`, `prettier-ignore`, `jscpd:ignore`, `test.skip/only` yasaktır. Ortama bağlı test atlama yalnızca `app/e2e/kosul.ts` üzerinden olur.
+- Biçimlendirme: `app/` içinde `npm run bicim -- <dosyalar>`.
+- Koruma katmanları: `.claude/settings.json` (ajan kancası `kalite/koruma/ajan.mjs`: kapı dosyalarına yazmayı, susturmayı, git kancalarını atlamayı, zorla push'u ve `core.hooksPath` değişikliğini reddeder; oturum başında `kalite/koruma/oturum.mjs` git kancalarını `.githooks/`'a bağlar), `.githooks/pre-push` (web kodu değiştiyse `kapi.mjs --derle` geçmeden push olmaz), `.github/workflows/kalite.yml` (her push ve PR'da) ve `.github/CODEOWNERS` (kapı dosyaları depo sahibinin onayıyla değişir). Kapı dosyalarında değişiklik gerekiyorsa ajan gerekçesini kullanıcıya yazar; değişikliği kullanıcı yapar.
+
+## Testler
+Davranış uçtan uca (`e2e/`, Playwright) test edilir. Kampanya/fiyat motoru, rota planlayıcı ve metin yardımcıları gibi saf işlevlerin birim testleri `src/**/*.test.ts` dosyalarındadır (Vitest; `npx vitest run`). Birim testler günlük veriye bağlanmaz; örnek veriyi test kendisi kurar.
 
 ```bash
 npm run build && npx playwright test                       # tüm tarayıcılar
@@ -38,17 +45,15 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 - GitHub Actions: `.github/workflows/e2e.yml` (Ubuntu'da Chromium/Firefox/WebKit, macOS'ta WebKit). Başarısız olursa rapor ve ekran görüntüleri iş akışı ekinde.
 
 ## Yayın
-`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/rota/assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır.
+`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır.
 
 ## Kampanya ve fiyat motoru
-- `src/motor/kampanya.ts`, ana sitedeki (`site/index.html`) kampanya kurallarının birebir karşılığıdır: marka eşleştirme (ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.
-- Ana site tümüyle taşınana kadar iki kopya vardır: `site/index.html`'de bir kural değişirse aynı değişiklik `kampanya.ts`'e de yapılır.
-- 16 Aralık 2026'da iki motor 7.727 DC istasyonda boş ve dolu profille karşılaştırıldı; fiyat ve kampanya sahibi bire bir aynı çıktı.
+- `src/motor/kampanya/` sitenin tek kampanya ve fiyat motorudur: marka eşleştirme (`eslestirme.ts` → ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.
 - Testte günlük veriye bağlı kalmamak için kart kampanyası `page.route` ile eklenen örnek bir bankayla denenir (`e2e/kampanya.spec.ts`).
 
 ## Safari notu
 - macOS/iOS Safari tıklanan düğmeye odak vermez. Pencere açan düğmeler `acan()` ile önce odağı alır, böylece pencere kapanınca odak o düğmeye döner. Bu farkı yalnızca CI'daki macOS işi yakalar; Linux WebKit'te görünmez.
 
 ## Anlık durum
-- `src/motor/durum.ts` ana sitedeki anlık durum sisteminin karşılığıdır (DURUM_AG, listeDurumIste, ocpiHarita). Harita sayfası taşınınca o da bunu kullanacak.
+- `src/motor/durum.ts` anlık soket durumunu okur (DURUM_AG, listeDurumIste, ocpiHarita); harita ve rota sayfaları bunu kullanır.
 - Testte `/api/durum/*` ve electroop `page.route` ile yanıtlanır (`e2e/yolda.spec.ts`); dış hizmete gidilmez.
