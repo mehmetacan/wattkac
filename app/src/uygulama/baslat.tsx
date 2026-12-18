@@ -1,4 +1,4 @@
-// Bütün bölümlerin tek giriş noktası: her bölüm adresi (/harita/, /kampanya/ …) aynı uygulamayı açar.
+// Uygulama kabuğunu başlatır; her bölüm adresinin girişi (src/<bölüm>/main.tsx) önce bunu yükler.
 import "../index.css"
 import { sayfaAc } from "@/lib/sayfa"
 import { Uygulama } from "./Uygulama"
