@@ -47,12 +47,12 @@ const G = [
     buyuk: `<span style="white-space:nowrap">Her pazar %25</span>`,
     alt2: `<span class="vur">16 Aralık – 31 Ocak</span> · üst sınır yok`,
     kutu: [
-      ["Her pazar", "haftada bir gün, kampanya boyunca"],
-      ["Sınırsız", "kullanım sayısı ve indirim tutarında üst sınır yok"],
-      ["Kupon", "şarja başlamadan önce uygulamada aktif et"],
+      ["DC 9,00 TL", "12,00 yerine, kWh başına"],
+      ["AC 7,13 TL", "9,50 yerine, kWh başına"],
+      ["Kupon", "şarjdan önce uygulamada aktif et"],
     ],
     katil: `<b>ChargeSquare uygulamasından</b> şarj edilebilen tüm <b>Zeplin Enerji</b> istasyonlarında, pazar günü başlatılan şarjlarda`,
-    kaynak: "ChargeSquare resmi Instagram duyurusu (@chargesquare, 18 Aralık 2026). Ayrıntılar ChargeSquare uygulamasında.",
+    kaynak: "ChargeSquare resmi Instagram duyurusu (@chargesquare, 18 Aralık 2026); fiyatlar zeplinenerji.com liste fiyatına %25 uygulanarak hesaplandı (18 Aralık 2026).",
   },
 ]
 
