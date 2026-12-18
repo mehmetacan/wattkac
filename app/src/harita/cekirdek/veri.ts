@@ -1,5 +1,6 @@
 // Verinin yüklenmesi (kampanyalar, tarifeler, uygulamalar, istasyonlar) ve bağlantıdaki seçimler (#kamp=…, #ist=…).
 import { an } from "@/lib/olay"
+import { aradaBirak } from "@/lib/zaman"
 import { istasyonlariOku, type Istasyon, type IstasyonDosyasi } from "@/motor/istasyon"
 import { motorKur, profilOku } from "@/motor/kampanya"
 import { motorDosyalari, type MotorDosyalari } from "@/lib/veri"
@@ -117,8 +118,12 @@ export async function loadAll() {
     statikYenidenDene()
     return
   }
-  M.all = istasyonlariOku(st, motor.K.brandOf).map(hesapAlanlari)
-  for (const s of M.all) motor.K.enrich(s)
+  // Adımlar arasında ana iş parçacığı bırakılır: yükleme sürerken gelen dokunuş (ör. alt sekme) hemen işlenir
+  const hepsi = (await istasyonlariOku(st, motor.K.brandOf)).map(hesapAlanlari)
+  await aradaBirak()
+  for (const s of hepsi) motor.K.enrich(s)
+  await aradaBirak()
+  M.all = hepsi
   M.byId = new Map(M.all.map(s => [s.id, s]))
   veri.cevreVar = M.all.some(s => s.y)
   M.yuklendi = true

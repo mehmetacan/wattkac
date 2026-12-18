@@ -1,4 +1,5 @@
 // İstasyon verisi (site/istasyonlar.json): ham kayıtların okunması ve aynı yerdeki aynı ağ kayıtlarının birleştirilmesi.
+import { aradaBirak } from "@/lib/zaman"
 import { mesafe } from "@/lib/konum"
 import type { Kamp } from "./kampanya"
 
@@ -272,9 +273,24 @@ function birlestir(liste: Istasyon[]): Istasyon[] {
   return sonuc
 }
 
-/** Dosyadaki bütün kayıtlar: test kayıtları atılır, yinelenenler birleştirilir. */
-export function istasyonlariOku(dosya: IstasyonDosyasi, markaBul: MarkaBul): Istasyon[] {
+const PARCA = 2000
+
+/**
+ * Dosyadaki bütün kayıtlar: test kayıtları atılır, yinelenenler birleştirilir. On binlerce kayıt parça parça okunur;
+ * parçalar arasında ana iş parçacığı bırakılır ki yükleme sürerken dokunuşlar beklemesin.
+ */
+export async function istasyonlariOku(dosya: IstasyonDosyasi, markaBul: MarkaBul): Promise<Istasyon[]> {
   const isletmeciler = dosya.isletmeciler || []
-  const okunan = dosya.istasyonlar.map(r => kayitOku(r, isletmeciler, markaBul)).filter(s => !/^test\b/i.test(s.name))
+  const okunan: Istasyon[] = []
+  const parcaOku = async (bas: number): Promise<void> => {
+    for (const r of dosya.istasyonlar.slice(bas, bas + PARCA)) {
+      const s = kayitOku(r, isletmeciler, markaBul)
+      if (!/^test\b/i.test(s.name)) okunan.push(s)
+    }
+    if (bas + PARCA >= dosya.istasyonlar.length) return
+    await aradaBirak()
+    return parcaOku(bas + PARCA)
+  }
+  await parcaOku(0)
   return birlestir(okunan)
 }

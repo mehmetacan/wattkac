@@ -8,8 +8,18 @@ export const ALL = "Tüm şarj istasyonları"
 const DERLEME = ["sarjharitasi", "sarjevi", "hangikredi", "sarjkampanya", "arabamsarj", "donanimhaber"]
 
 const TR_SAAT_FARKI_MS = 3 * 3600e3
-/** Türkiye saatine göre bugünün tarihi (YYYY-AA-GG). */
-export const todayIst = () => new Date(Date.now() + TR_SAAT_FARKI_MS).toISOString().slice(0, 10)
+const GUN_MS = 86_400_000
+let gunAraligi = { tarih: "", bas: 0, bit: 0 }
+/** Türkiye saatine göre bugünün tarihi (YYYY-AA-GG); her istasyon ve kampanya için sorulduğundan gün boyunca saklanır. */
+export function todayIst() {
+  const simdi = Date.now()
+  if (simdi < gunAraligi.bas || simdi >= gunAraligi.bit) {
+    const yerel = simdi + TR_SAAT_FARKI_MS
+    const bas = yerel - (yerel % GUN_MS) - TR_SAAT_FARKI_MS
+    gunAraligi = { tarih: new Date(yerel).toISOString().slice(0, 10), bas, bit: bas + GUN_MS }
+  }
+  return gunAraligi.tarih
+}
 /** Türkiye saatine göre şu anki dakika (gün içinde). */
 export const dakikaIst = () => {
   const simdi = new Date(Date.now() + TR_SAAT_FARKI_MS)

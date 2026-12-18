@@ -90,11 +90,26 @@ export function agDesenleri(kampanyaAglari: string[], kampanyalar: Kamp[]): Dese
   return adlar.map(desen)
 }
 
+const BULUNAN = new WeakMap<Desen[], Map<string, string | null>>()
+/** Metinde geçen ilk bilinen ağ; aynı marka metni binlerce istasyonda tekrarlandığından desen listesi başına saklanır. */
+function agBul(desenler: Desen[], ham: string) {
+  let onbellek = BULUNAN.get(desenler)
+  if (!onbellek) BULUNAN.set(desenler, (onbellek = new Map()))
+  let ad = onbellek.get(ham)
+  if (ad === undefined) {
+    const metin = fold(ham)
+    ad = desenler.find(([, re]) => re.test(metin))?.[0] ?? null
+    onbellek.set(ham, ad)
+  }
+  return ad
+}
+
 /** Önce marka / işletmeci / ağ alanları, onlarda bilinen ağ yoksa istasyon adı aranır. */
 export function markaBul(desenler: Desen[], t: Etiketler) {
   for (const parcalar of [[t.brand, t.operator, t.network], [t.name]]) {
-    const metin = fold(parcalar.filter(Boolean).join(" | "))
-    if (metin) for (const [ad, re] of desenler) if (re.test(metin)) return { name: ad, known: true }
+    const ham = parcalar.filter(Boolean).join(" | ")
+    const ad = ham ? agBul(desenler, ham) : null
+    if (ad) return { name: ad, known: true }
   }
   return {
     name: (t.brand || t.operator || t.network || "").trim().slice(0, 28),

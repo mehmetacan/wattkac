@@ -76,7 +76,7 @@ export async function veriYukle(): Promise<Veri> {
   const [ist, tar, kamp, ara, yer, uyg] = await Promise.all(DOSYALAR.map(ad => jsonAl(`/${ad}.json`)))
   if (!ist || !ara) throw new Error("veri yok")
   const motor = motorKur(kamp as KampanyaDosyasi, tar as TarifeDosyasi, uyg as UygulamaDosyasi, profilOku())
-  const st = istasyonlariOku(ist as IstasyonDosyasi, motor.brandOf)
+  const st = await istasyonlariOku(ist as IstasyonDosyasi, motor.brandOf)
   for (const s of st) motor.enrich(s)
   const araclar = (ara as { araclar?: Arac[] }).araclar || []
   return {
