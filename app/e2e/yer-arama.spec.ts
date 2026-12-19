@@ -106,6 +106,16 @@ const YERLER: Yer[] = [
     il: "Antalya",
     ara: ["stadi"],
   },
+  // Denizli'de adı yalnızca "Ankara" olan yol: "Ankara" aranınca il yerine bunun çıkmaması gerekir
+  {
+    ad: "Ankara",
+    lat: 37.789,
+    lon: 29.106,
+    key: "highway",
+    value: "secondary",
+    il: "Denizli",
+    ara: ["ankara"],
+  },
 ]
 const fold = (s: string) =>
   s
@@ -214,5 +224,36 @@ test.describe("Harita: yer arama", () => {
     await expect(r).not.toContainText(/aranıyor/i)
     await page.waitForTimeout(600)
     await expect(r.getByRole("button", { name: /^Isparta/ })).toHaveCount(1)
+  })
+
+  test('"Ankara" ilini seçince harita il alanının ortasına değil şehir merkezine gider; başka ildeki "Ankara" yolu çıkmaz', async ({
+    page,
+  }) => {
+    await photonTaklit(page)
+    await ac(page)
+    await page.getByRole("combobox", { name: /^Yer ara/ }).fill("Ankara")
+    const r = page.getByRole("region", { name: "Arama sonuçları" })
+    await expect(r.getByRole("button", { name: /^Ankara/ }).first()).toBeVisible()
+    await expect(r).not.toContainText(/aranıyor/i)
+    await page.waitForTimeout(600)
+    await expect(r.getByRole("button", { name: /^Ankara/ })).toHaveCount(1)
+    await expect(r).not.toContainText("Denizli")
+    await r.getByRole("button", { name: /^Ankara/ }).click()
+    // Harita Kızılay çevresinde (alt pencere / yan panel payı kadar kaymış), şehir ölçeğinde (il sınırına sığdırılınca merkez Polatlı yakınına, yakınlık 8'e düşüyordu)
+    const gorunum = () =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("wk.haritaGorunum") || "null") as {
+            lat: number
+            lon: number
+            z: number
+          } | null,
+      )
+    await expect
+      .poll(async () => {
+        const g = await gorunum()
+        return !!g && Math.abs(g.lat - 39.92) < 0.15 && Math.abs(g.lon - 32.854) < 0.1 && g.z >= 10
+      })
+      .toBe(true)
   })
 })

@@ -58,15 +58,24 @@ export function yerYukle(): Promise<void> | null {
   return YER.p
 }
 
+/**
+ * Gösterilen alan, merkezin çevresinde ± derece (enlem, boylam). İlin sınırı değil şehir merkezi gösterilir:
+ * il sınırına sığdırınca harita ilin ortasına (ör. Ankara'da Polatlı yakınına) ve çok uzağa gidiyordu.
+ */
+const MERKEZ_PAYI = { il: [0.05, 0.065], ilce: [0.03, 0.04] }
 /** İl ya da ilçenin şehir merkezi. */
-const yerYerel = (z: YerKayit): Yer => ({
-  ad: z.ad,
-  alt: z.il || "",
-  tur: z.il ? "İlçe" : "İl",
-  lat: z.c[0],
-  lon: z.c[1],
-  b: z.b,
-})
+function yerYerel(z: YerKayit): Yer {
+  const [la, lo] = z.c
+  const [dLa, dLo] = z.il ? MERKEZ_PAYI.ilce : MERKEZ_PAYI.il
+  return {
+    ad: z.ad,
+    alt: z.il || "",
+    tur: z.il ? "İlçe" : "İl",
+    lat: la,
+    lon: lo,
+    b: [la - dLa, lo - dLo, la + dLa, lo + dLo],
+  }
+}
 
 /** Kayıtlı yerler (Ev, İşyeri, Okul…; bu cihazda). */
 const kayitliYer = (): Yer[] =>
@@ -258,6 +267,12 @@ function yerUzak(q: string) {
   YA.t = window.setTimeout(() => void uzakAra(q, k), YA.enter ? 0 : YAZMA_ARASI_MS)
 }
 
+/**
+ * İl / ilçeyle aynı adlı uzak sonuç tekrar sayılır: yakınındaysa aynı yer, "Yol" ise başka şehirdeki
+ * "Ankara" adlı cadde (il / ilçe aranırken çıkması kafa karıştırıyor).
+ */
+const ayniAd = (z: Yer, y: Yer) => fold(z.ad) === fold(y.ad)
+
 export type AramaSonuc = {
   tur: "son" | "sonuc"
   l: Yer[]
@@ -285,7 +300,7 @@ export function aramaHesap(): AramaSonuc {
   const yerel = yerBul(w).map(yerYerel)
   const k = fold(q)
   const uz = YA.c.get(k)
-  const uzak = (uz || []).filter(y => !yerel.some(z => fold(z.ad) === fold(y.ad) && mesafe(z, y) < 25_000))
+  const uzak = (uz || []).filter(y => !yerel.some(z => ayniAd(z, y) && (y.tur === "Yol" || mesafe(z, y) < 25_000)))
   YER.son = [...kayEs, ...yerel.slice(0, 4), ...uzak]
   const araniyor = uz === undefined && k.length >= 3
   if (araniyor) yerUzak(q)
