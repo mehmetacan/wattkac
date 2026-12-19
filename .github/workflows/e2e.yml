@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # macos-sonuc işi bu çalıştırmanın iş sonuçlarını okur
 
 concurrency:
   group: e2e-${{ github.ref }}
@@ -42,6 +43,9 @@ jobs:
     if: needs.degisti.outputs.var == '1'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
+    # macOS işinin sonucunu çalıştırma adına macos-sonuc işi verir: sunucu hiç bulunamayınca iptal yok sayılır,
+    # testler çalışıp düşerse çalıştırma yine kırmızı olur.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -89,3 +93,28 @@ jobs:
             app/playwright-report
             app/test-results
           retention-days: 7
+
+  macos-sonuc:
+    name: macOS sonucu
+    needs: [degisti, test]
+    if: always() && needs.degisti.outputs.var == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: macOS işi gerçekten çalıştı mı
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IS: "Safari + iPhone (WebKit, macOS)"
+        run: |
+          is=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq ".jobs[] | select(.name == env.IS)")
+          sonuc=$(jq -r '.conclusion' <<<"$is")
+          adim=$(jq '[.steps[]? | select(.conclusion != null and .conclusion != "skipped")] | length' <<<"$is")
+          echo "macOS işi: sonuç=$sonuc, çalışan adım=$adim"
+          if [ "$sonuc" = "success" ]; then exit 0; fi
+          if [ "$sonuc" = "cancelled" ] && [ "$adim" -eq 0 ]; then
+            echo "::warning::macOS sunucusu bulunamadı, iş başlamadan iptal oldu; Safari testleri Linux WebKit'te çalıştı."
+            exit 0
+          fi
+          echo "::error::macOS Safari testleri başarısız ($sonuc). Rapor: iş akışı ekindeki rapor-webkit-macos-latest."
+          exit 1
