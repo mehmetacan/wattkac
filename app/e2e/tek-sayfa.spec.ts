@@ -69,3 +69,23 @@ test("kampanya kartındaki haritada gör bağlantısı açık kalan haritada kam
   await expect(page.locator(".fchip")).toContainText(kurum)
   expect(await yenilenmedi(page)).toBe(true)
 })
+
+test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; harita kaymaz", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await haritaAc(page)
+  // Bölüm içeriği geç gelebilir: kaydırma, sayfa kayana dek yinelenir
+  const kaydir = () =>
+    expect(async () => {
+      await page.mouse.move(200, 300)
+      await page.mouse.wheel(0, 600)
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    }).toPass({ timeout: 5000 })
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(page.locator(".card").first()).toBeVisible()
+  await kaydir()
+  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await expect(page).toHaveURL(/\/profil\/$/)
+  await kaydir()
+  await bolumler(page).getByRole("link", { name: "Harita" }).click()
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden")
+})
