@@ -122,9 +122,9 @@ test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay ta
   await page.mouse.up()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await expect(page.locator("#msearch")).toBeHidden()
-  const v = await kutu(page.locator("#v-harita")),
-    sh = await kutu(page.locator("#sheet"))
-  expect(Math.abs(sh.y - v.y)).toBeLessThan(2)
+  // Alt pencere 0,22 sn'lik geçişle yerine oturur: konumu geçiş bitince ölçülür
+  const v = await kutu(page.locator("#v-harita"))
+  await expect.poll(async () => Math.abs((await kutu(page.locator("#sheet"))).y - v.y)).toBeLessThan(2)
   await page.getByRole("button", { name: "Listeye dön" }).click()
   await expect(page.locator("#msearch")).toBeVisible()
 })
@@ -365,4 +365,15 @@ test("uygulama yeniden açılınca harita önceki görünümde kalmaz, konuma or
   const yeni = await context.newPage()
   await ac(yeni)
   await expect(yeni.locator(".mek")).toBeInViewport()
+})
+
+test("veri kaynakları listenin sonunda değil haritanın köşesinde küçük atıfta", async ({ page }) => {
+  await ac(page)
+  const atif = page.locator("#v-harita .atif")
+  await expect(atif).toContainText("OpenStreetMap")
+  await expect(atif).toContainText("Open Charge Map")
+  await expect(atif).toContainText("EPDK")
+  await expect(atif).toBeVisible()
+  await expect(atif).not.toContainText("Leaflet")
+  await expect(page.locator("#sheet")).not.toContainText("Veri: EPDK")
 })

@@ -27,7 +27,7 @@ def fold(s):
 
 
 # Photon'un place=city/town/village olarak bulamadığı ilçeler: OSM'deki yerleşim / iskele noktası (Photon'da elle bakıldı)
-ELLE = {"Balıkesir|Marmara": [40.621, 27.618],        # Marmara Adası
+ELLE = {"Balıkesir|Marmara": [40.5862, 27.5568],      # Marmara ilçe merkezi (OSM place=town)
         "İstanbul|Adalar": [40.875, 29.131],          # Büyükada iskelesi
         "İstanbul|Bahçelievler": [41.003, 28.866],    # place=suburb
         "Çanakkale|Gökçeada": [40.2, 25.908], "Kırıkkale|Karakeçili": [39.593, 33.378]}

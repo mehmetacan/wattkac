@@ -243,7 +243,7 @@ test.describe("Harita: yer arama", () => {
     const gorunum = () =>
       page.evaluate(
         () =>
-          JSON.parse(localStorage.getItem("wk.haritaGorunum") || "null") as {
+          JSON.parse(sessionStorage.getItem("wk.haritaGorunum") || "null") as {
             lat: number
             lon: number
             z: number

@@ -1096,6 +1096,25 @@
   }
 
   .sheet.surukle,
+  /* Veri kaynakları: düğmelerin altındaki boşlukta, sağda küçük yazı */
+  .panel-ust .atif {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    margin: 0;
+    padding: 0 5px;
+    border-radius: 6px 6px 0 0;
+    background: var(--glass);
+    color: var(--txt2);
+    font-size: 9px;
+    line-height: 1.45;
+    pointer-events: auto;
+  }
+
+  .panel-ust .atif a {
+    color: var(--pri);
+  }
+
   .panel-ust.surukle {
     transition: none;
   }
@@ -1982,13 +2001,6 @@
     color: var(--ink);
   }
 
-  .credit {
-    font-size: 11px;
-    color: var(--mut);
-    text-align: center;
-    padding: 8px 0 2px;
-  }
-
   .bkay {
     margin: 12px 0 4px;
     font-size: 12.5px;
@@ -2515,9 +2527,10 @@
   .leaflet-container .leaflet-control-attribution {
     background: var(--glass);
     color: var(--txt2);
-    border-radius: 8px 0 0;
-    padding: 1px 7px;
-    font-size: 11px;
+    border-radius: 6px 0 0;
+    padding: 0 5px;
+    font-size: 9px;
+    line-height: 1.5;
   }
 
   .leaflet-container .leaflet-control-attribution a {

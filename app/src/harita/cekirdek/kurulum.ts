@@ -12,7 +12,6 @@ import { loadAll } from "./veri"
 import { takipIptal } from "./yol"
 
 const TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-const TILE_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 const HAREKET_BEKLE_MS = 120
 
 /** Yol üstündeyken harita hareketinde liste kaydırması korunur. */
@@ -56,7 +55,8 @@ export function haritaKur(el: HTMLElement) {
   const merkez = son ?? VARSAYILAN_MERKEZ
   const map = L.map(el, {
     zoomControl: genis(),
-    attributionControl: true,
+    // Atıf haritanın kendi köşesinde değil, alt pencerenin üstünde (Harita.tsx → Atif): telefonda harita pencerenin altına uzanıyor
+    attributionControl: false,
     minZoom: 6,
     zoomSnap: 1,
     wheelPxPerZoomLevel: 90,
@@ -65,7 +65,6 @@ export function haritaKur(el: HTMLElement) {
   M.map = map
   L.tileLayer(TILE, {
     maxZoom: 19,
-    attribution: TILE_ATTR,
     updateWhenIdle: false,
     updateWhenZooming: false,
     updateInterval: 120,

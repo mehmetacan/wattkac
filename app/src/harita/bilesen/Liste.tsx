@@ -265,7 +265,6 @@ function ListeIcerik() {
       <DahaFazla />
       {bos && <ListeBos />}
       <Tanimsiz />
-      <div className="credit">Veri: EPDK, ağların resmi haritaları, © OpenStreetMap, © Open Charge Map</div>
     </>
   )
 }
