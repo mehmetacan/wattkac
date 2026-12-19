@@ -55,22 +55,10 @@ function parcaHatasi() {
   })
 }
 
-/** Sık geçilen sayfalar tarayıcı boştayken önceden indirilir; menüden geçiş beklemeden açılır. */
-function sayfalariOnceAl() {
-  if (!HTMLScriptElement.supports?.("speculationrules")) return
-  const s = document.createElement("script")
-  s.type = "speculationrules"
-  s.textContent = JSON.stringify({
-    prefetch: [{ where: { href_matches: "/(harita|kampanya|rota|profil)/*" }, eagerness: "moderate" }],
-  })
-  document.head.append(s)
-}
-
 /** Sayfayı başlatır ve içeriği #root'a çizer. */
 export function sayfaAc(icerik: ReactNode) {
   yakinlastirmaKapat()
   parcaHatasi()
-  sayfalariOnceAl()
   swKaydet()
   olayBasla()
   const kok = document.getElementById("root")

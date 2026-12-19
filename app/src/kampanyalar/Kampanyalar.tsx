@@ -346,7 +346,7 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
 export function Kampanyalar({ K, D }: { K: Motor | null; D: KampanyaDosyasi | false | null }) {
   useGorulen(K)
   return (
-    <SayfaKabugu bolum="kamp" ad="Kampanyalar" sinif="kamp-sayfa" rehber={KAMPANYA_REHBERI}>
+    <SayfaKabugu ad="Kampanyalar" sinif="kamp-sayfa" rehber={KAMPANYA_REHBERI}>
       {K && D ? <Icerik K={K} D={D} /> : <Yukleniyor hata={D === false} />}
     </SayfaKabugu>
   )

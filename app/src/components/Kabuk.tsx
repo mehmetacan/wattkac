@@ -1,5 +1,4 @@
 // Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar, Profilim).
-import { useEffect, useState } from "react"
 const Ikon = ({ d }: { d: React.ReactNode }) => (
   <svg
     viewBox="0 0 24 24"
@@ -30,7 +29,7 @@ const BOLUM: { id: string; ad: string; href: string; ikon: React.ReactNode }[] =
     ),
   },
   {
-    id: "kamp",
+    id: "kampanya",
     ad: "Kampanyalar",
     href: "/kampanya/",
     ikon: (
@@ -91,13 +90,6 @@ export function UstCubuk({ sag }: { sag?: React.ReactNode } = {}) {
 }
 
 export function BolumCubugu({ secili }: { secili: string }) {
-  // Dokunulan bölüm, yeni sayfa gelene kadar seçili görünür; geri tuşuyla dönülürse seçim sıfırlanır
-  const [gidilen, setGidilen] = useState<string | null>(null)
-  useEffect(() => {
-    const sifirla = () => setGidilen(null)
-    addEventListener("pageshow", sifirla)
-    return () => removeEventListener("pageshow", sifirla)
-  }, [])
   return (
     <nav className="wk-nav" aria-label="Bölümler">
       {BOLUM.map(b => (
@@ -107,8 +99,7 @@ export function BolumCubugu({ secili }: { secili: string }) {
           aria-label={b.ad}
           title={b.ad}
           aria-current={b.id === secili ? "page" : undefined}
-          data-gidiyor={b.id === gidilen || undefined}
-          onClick={b.id === secili ? e => e.preventDefault() : () => setGidilen(b.id)}
+          onClick={b.id === secili ? e => e.preventDefault() : undefined}
         >
           {b.ikon}
         </a>

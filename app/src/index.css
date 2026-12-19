@@ -597,6 +597,11 @@ input.wk-anahtar:focus-visible {
   min-block-size: 2.25rem;
 }
 
+/* Uygulama kabuğundaki bölüm sarmalayıcısı: yerleşime katılmaz, yalnızca bölüm stillerinin kapsamını belirler. */
+.bolum {
+  display: contents;
+}
+
 /* ---- Alt sekme çubuğu (ana siteyle aynı: telefonda altta, masaüstünde üstte sağda) ---- */
 .wk-nav {
   position: fixed;
@@ -628,23 +633,12 @@ input.wk-anahtar:focus-visible {
   transition: background-color 0.15s;
 }
 
-.wk-nav a[aria-current="page"],
-.wk-nav a[data-gidiyor] {
+.wk-nav a[aria-current="page"] {
   color: var(--gold);
 }
 
-.wk-nav a[aria-current="page"]::before,
-.wk-nav a[data-gidiyor]::before {
+.wk-nav a[aria-current="page"]::before {
   background: var(--gold-soft);
-}
-
-/* Başka bölüme dokunulunca seçim hemen oraya geçer (yeni sayfa gelene kadar görsel geri bildirim) */
-.wk-nav:has(a[data-gidiyor]) a[aria-current="page"] {
-  color: #958f86;
-}
-
-.wk-nav:has(a[data-gidiyor]) a[aria-current="page"]::before {
-  background: none;
 }
 
 .wk-nav svg {
@@ -654,7 +648,7 @@ input.wk-anahtar:focus-visible {
 }
 
 /* Haritada alt pencere sekme çubuğuyla tek yüzey olur: aradaki çizgi yok. */
-body:has(.mapview) .wk-nav {
+[data-bolum="harita"] .wk-nav {
   border-block-start: 0;
 }
 

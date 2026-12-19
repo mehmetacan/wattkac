@@ -1,12 +1,3 @@
-import "../index.css"
-import "../harita/harita.css"
-import "./kampanyalar.css"
-import { sayfaAc } from "@/lib/sayfa"
-import { useMotor } from "@/lib/veri"
-import { Kampanyalar } from "./Kampanyalar"
-
-function Sayfa() {
-  const { K, kamp, hata } = useMotor()
-  return <Kampanyalar K={K} D={hata ? false : kamp} />
-}
-sayfaAc(<Sayfa />)
+// Kampanyalar adresinin girişi: bölümün kodu ve stili sayfayla birlikte indirilir (bölüm açılırken ayrıca beklenmez).
+import "@/uygulama/baslat"
+import "./bolum"

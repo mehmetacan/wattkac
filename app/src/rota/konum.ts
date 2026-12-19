@@ -37,12 +37,11 @@ export function izinliKonum(sonuc: (y: Yer) => void) {
     .catch(() => undefined)
 }
 
-/** Haritadan "Rota planla" bağlantısındaki varış noktası (#b=enlem,boylam&bad=Ad&btur=Tür); okununca adresten silinir. */
+/** Haritadan "Rota planla" bağlantısındaki varış noktası (#b=enlem,boylam&bad=Ad&btur=Tür). */
 export function baglantidakiVaris(): Yer | null {
   const h = new URLSearchParams(location.hash.slice(1))
   const k = (h.get("b") || "").split(",").map(Number)
   if (k.length !== 2 || !k.every(Number.isFinite) || Math.abs(k[0]) > 90 || Math.abs(k[1]) > 180) return null
-  history.replaceState(history.state, "", location.pathname + location.search)
   const tur = h.get("btur")
   return {
     ad: (h.get("bad") || "Seçilen yer").slice(0, 90),

@@ -1,7 +1,7 @@
 // Rota planla sayfası (/rota/): form ve tam ekran plan (harita ve panel).
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { ArrowLeft, SlidersHorizontal } from "lucide-react"
-import { BolumCubugu, UstCubuk } from "@/components/Kabuk"
+import { UstCubuk } from "@/components/Kabuk"
 import { Tercihler } from "@/components/Tercihler"
 import { Button } from "@/components/ui/button"
 import { SecimGrubu, acan } from "@/components/yerli"
@@ -19,8 +19,6 @@ import { RotaFormu, type Guzergah } from "@/rota/RotaFormu"
 import { useAraDuraklar } from "@/rota/useAraDuraklar"
 import { usePlan } from "@/rota/usePlan"
 
-/** Haritadan "Rota planla" ile gelindiyse varış noktası (sayfa açılırken bir kez okunur). */
-const VARIS = baglantidakiVaris()
 const TURLER: Tur[] = ["ucuz", "hizli"]
 const turYazisi = (t: Tur) => (t === "ucuz" ? "En ucuz" : "En hızlı")
 
@@ -54,7 +52,11 @@ function useAyar() {
 
 function useGuzergah(): Guzergah {
   const [a, setA] = useState<Yer | null>(null)
-  const [b, setB] = useState(VARIS)
+  // Haritadan "Rota planla" ile gelindiyse varış adresten okunur, sonra adresten silinir
+  const [b, setB] = useState(baglantidakiVaris)
+  useEffect(() => {
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search)
+  }, [])
   const [ben, setBen] = useState<Yer | null>(null)
   const ara = useAraDuraklar()
   useEffect(() => izinliKonum(setBen), [])
@@ -254,7 +256,6 @@ export default function App() {
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
-      <BolumCubugu secili="" />
       <RotaFormu
         {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla }}
         agOzet={P.agOzet}
