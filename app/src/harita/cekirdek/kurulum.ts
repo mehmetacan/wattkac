@@ -5,7 +5,7 @@ import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
 import { kamera } from "./kamera"
-import { acilis, gorunumOku, gorunumYaz, gorunurlukDegisti, locate, sonKonumOku, sonKonumuGoster } from "./konum"
+import { acilis, acilistaKonum, gorunumOku, gorunumYaz, gorunurlukDegisti, sonKonumOku, sonKonumuGoster } from "./konum"
 import { hareketBitti, haritaTik } from "./secim"
 import { refresh } from "./suzme"
 import { loadAll } from "./veri"
@@ -83,7 +83,7 @@ export function haritaKur(el: HTMLElement) {
   })
   // Konum veriyi beklemez: son konum hemen çizilir, taze konum istenirken istasyonlar paralel yüklenir
   sonKonumuGoster()
-  locate(true)
+  void acilistaKonum()
   void loadAll()
   setTimeout(() => map.invalidateSize(), 50)
 }

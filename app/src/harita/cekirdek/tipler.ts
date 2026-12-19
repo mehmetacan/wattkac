@@ -87,7 +87,7 @@ export type Mesaj = {
   t: string
   bad?: boolean
   retry?: boolean
-  tur?: "konum"
+  tur?: "konum" | "izin"
 }
 /** Alt pencerenin konumu: tutamak, yarım, tam. */
 export type Durum = "peek" | "half" | "full"

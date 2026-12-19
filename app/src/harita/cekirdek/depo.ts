@@ -3,6 +3,7 @@
 // yalnızca okudukları değer değişince yeniden çizilir.
 import type L from "leaflet"
 import { useRef, useSyncExternalStore } from "react"
+import { oku, yaz } from "@/lib/depo"
 import { motorKur, type Motor } from "@/motor/kampanya"
 import type { IstasyonBilgisi } from "@/motor/istasyonAl"
 import type { Durum, Filtre, HIst, Mesaj, Sayim, Siralama, Yer, Yol } from "./tipler"
@@ -176,9 +177,26 @@ export function altPanel(oran = 0.5) {
 
 let msgT = 0
 export function setMsg(t: string, bad = false, retry = false) {
+  // Kalıcı izin ipucu "yükleniyor" iletisinin temizlenmesiyle kaybolmaz; yalnızca kendi düğmesiyle kapanır
+  if (!t && M.msg?.tur === "izin") return
   M.msg = t ? { t, bad, retry } : null
   clearTimeout(msgT)
   if (t && !bad && !retry) msgT = window.setTimeout(() => setMsg(""), 4000)
+  degisti()
+}
+/** İleti kutusunu kapatma düğmesi. */
+export function iletiKapat() {
+  M.msg = null
+  clearTimeout(msgT)
+  degisti()
+}
+const IPUCU = "wk.izinIpucu"
+/** iPhone'da kalıcı konum izninin yolu: cihazda bir kez gösterilir, kapatılana dek kalır. */
+export function izinIpucu() {
+  if (oku(IPUCU)) return
+  yaz(IPUCU, "1")
+  M.msg = { t: "", tur: "izin" }
+  clearTimeout(msgT)
   degisti()
 }
 /** Konum alınamadı iletisi (metni bileşen seçer: uygulama içi tarayıcıya göre). */

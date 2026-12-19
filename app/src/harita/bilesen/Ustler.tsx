@@ -4,7 +4,7 @@ import { IC, U } from "@/components/simge"
 import { adet } from "@/lib/bicim"
 import { INAPP } from "@/lib/olay"
 import type { Kamp } from "@/motor/kampanya"
-import { E, M, filtreAc, kapatHepsi, motor, setMsg, useHarita } from "../cekirdek/depo"
+import { E, M, filtreAc, iletiKapat, kapatHepsi, motor, useHarita } from "../cekirdek/depo"
 import { akimSec, indSec, kampUygula, uygSec } from "../cekirdek/eylem"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
@@ -242,16 +242,32 @@ function UygulamaIci() {
   )
 }
 
+/** iPhone'da konum izni her açılışta sorulmasın: Safari'de siteye kalıcı izin vermenin yolu. */
+function KaliciIzin() {
+  return (
+    <>
+      Konum izni her seferinde sorulmasın: Safari'de adres çubuğundaki <b>aA</b> → <b>Web Sitesi Ayarları</b> →{" "}
+      <b>Konum</b> → <b>İzin Ver</b> ya da <b>Ayarlar</b> → <b>Safari</b> → <b>Konum</b> → <b>İzin Ver</b>.
+    </>
+  )
+}
+
+function KonumMetni({ tur }: { tur: "konum" | "izin" }) {
+  if (tur === "izin") return <KaliciIzin />
+  if (INAPP) return <UygulamaIci />
+  return "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."
+}
+
 export function Ileti() {
   const m = useHarita(() => M.msg)
   if (!m) return <div className="mapmsg" id="mapmsg" hidden />
   // Alttan sabitli kutu metin uzayınca yukarı büyür: konum uyarısı ayrı öğe olarak çizilir ("yükleniyor" kutusu
   // büyümüş sayılmaz, düzen kayması/CLS olmaz)
-  if (m.tur === "konum")
+  if (m.tur === "konum" || m.tur === "izin")
     return (
-      <div key="konum" className="mapmsg soft" id="mapmsg">
-        {INAPP ? <UygulamaIci /> : "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."}
-        <button type="button" className="mx" aria-label="Kapat" onClick={() => setMsg("")}>
+      <div key={m.tur} className="mapmsg soft" id="mapmsg">
+        <KonumMetni tur={m.tur} />
+        <button type="button" className="mx" aria-label="Kapat" onClick={iletiKapat}>
           {IC.x}
         </button>
       </div>

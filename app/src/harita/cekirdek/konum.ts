@@ -2,8 +2,10 @@
 import L from "leaflet"
 import { jsonOku, jsonYaz, type Alan } from "@/lib/depo"
 import { mesafe, yon, type Nokta } from "@/lib/konum"
+import { IOS } from "@/lib/kurulum"
+import { izinDurumu, izinKalici } from "@/lib/konumIzni"
 import { INAPP, an } from "@/lib/olay"
-import { E, M, YMZ, degisti, konumIletisi } from "./depo"
+import { E, M, YMZ, degisti, izinIpucu, konumIletisi } from "./depo"
 import { prep } from "./hesap"
 import { kamera } from "./kamera"
 import { odak, refresh } from "./suzme"
@@ -101,6 +103,7 @@ const YON_EN_AZ_M = 15
 function konumYaz(pos: GeolocationPosition) {
   const once = M.me
   const c = pos.coords
+  KZ.canli = true
   M.me = { lat: c.latitude, lon: c.longitude }
   sonKonumYaz(M.me)
   // Yön: cihazın verdiği (hareket hâlinde), yoksa son iki konumdan
@@ -112,7 +115,8 @@ function konumYaz(pos: GeolocationPosition) {
 }
 
 /** Son yenilemedeki konum: küçük kıpırdanmalarda liste yeniden hesaplanmaz. */
-const KZ = { id: null as number | null, son: null as Nokta | null, t: 0 }
+/** canli: bu açılışta tarayıcıdan konum alındı (yalnızca kayıtlı son konum değil); izleme ancak o zaman başlatılır. */
+const KZ = { id: null as number | null, son: null as Nokta | null, t: 0, canli: false }
 const yenilemeNoktasi = () => {
   KZ.son = M.me && { ...M.me }
   KZ.t = Date.now()
@@ -144,6 +148,7 @@ function konumIzle() {
   if (KZ.id !== null || !navigator.geolocation || document.hidden || bolumGizli) return
   KZ.id = navigator.geolocation.watchPosition(
     pos => {
+      if (document.hidden || bolumGizli) return
       konumYaz(pos)
       const uz = KZ.son && M.me ? mesafe(KZ.son, M.me) : Infinity
       if (uz < 30 || (uz < 200 && Date.now() - KZ.t < 10_000)) return
@@ -154,8 +159,12 @@ function konumIzle() {
     { enableHighAccuracy: true, maximumAge: 10_000, timeout: 30_000 },
   )
 }
+/**
+ * İzleme durdurulur (arka planda / başka bölümdeyken pil harcamasın). İzin kalıcı değilse (iPhone'da Safari ayarı
+ * "Sor") durdurulmaz: yeniden başlatmak izni tekrar sordurur. Gizliyken gelen konumlar yine de işlenmez.
+ */
 function konumBirak() {
-  if (KZ.id === null) return
+  if (KZ.id === null || !izinKalici()) return
   navigator.geolocation.clearWatch(KZ.id)
   KZ.id = null
 }
@@ -172,15 +181,16 @@ export function gorunurlukDegisti() {
     konumBirak()
     return
   }
-  if (gizlendi && Date.now() - gizlendi >= UZUN_ARA_MS && !M.sel && !M.yol) locate()
-  else if (M.me) konumIzle()
+  // Konum yeniden istenirse izin sorulacaksa (kalıcı değilse) istenmez: süren izleme zaten konumu getirir
+  if (gizlendi && Date.now() - gizlendi >= UZUN_ARA_MS && !M.sel && !M.yol && izinKalici()) locate()
+  else if (KZ.canli) konumIzle()
 }
 
 /** Harita bölümü gizlendi ya da yeniden göründü (uygulama içinde başka bölüme geçiş). */
 export function bolumGorunur(gorunur: boolean) {
   bolumGizli = !gorunur
   if (bolumGizli) konumBirak()
-  else if (M.me) konumIzle()
+  else if (KZ.canli) konumIzle()
 }
 
 const ACILIS_ESIK_M = 300
@@ -223,12 +233,31 @@ export function locate(first = false) {
       konumIzle()
       kamera.oto = true
       ilkKonum(first)
+      if (first) void kaliciIzinIpucu()
       kamera.oto = false
       degisti()
     },
     err => konumYok(first, err),
     { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 },
   )
+}
+
+/** iPhone'da izin verildi ama kalıcı değilse (Safari ayarı "Sor"): bir kez, kalıcı izin vermenin yolu gösterilir. */
+async function kaliciIzinIpucu() {
+  if (!IOS || (await izinDurumu()) === "granted") return
+  izinIpucu()
+}
+
+const ACIK_KONUM_MS = 10 * 60_000
+/**
+ * Açılışta konum: izin kalıcı değilse ve son konum çok yeniyse (10 dk) istenmez, son konum kullanılır — iPhone'da her
+ * açılışta izin sorulmasın. Konum düğmesine basınca ya da daha sonra açılınca yine istenir.
+ */
+export async function acilistaKonum() {
+  const o = noktaOku(SON_KONUM)
+  const yeni = !!o && Date.now() - o.t < ACIK_KONUM_MS
+  if ((await izinDurumu()) === "prompt" && yeni && M.me) return
+  locate(true)
 }
 
 /** Yol hesaplanmadan önce taze konum (en çok 15 sn eski); alınamazsa eldeki konumla devam edilir. */
