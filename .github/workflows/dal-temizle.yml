@@ -1,0 +1,49 @@
+name: Birleşmiş dalları sil
+
+# Claude oturumları her iş için ayrı dal açar; dal main'e alındıktan sonra GitHub'da kalıyordu.
+# Bu iş akışı içeriği tümüyle main'de olan dalları siler. Main'de olmayan değişikliği olan dala dokunmaz,
+# yalnızca özette listeler. Son commit'i 6 saatten yeni dal da beklenir (üzerinde çalışan oturum olabilir).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dal-temizle
+  cancel-in-progress: false
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Birleşmiş dalları sil
+        run: |
+          KORU="main gh-pages"
+          ESIK=$(( $(date +%s) - 6*3600 ))
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          silinen=""; kalan=""; bekleyen=""
+          for dal in $(git for-each-ref refs/remotes/origin --format='%(refname:lstrip=3)'); do
+            case " $KORU HEAD " in *" $dal "*) continue ;; esac
+            uc="refs/remotes/origin/$dal"
+            # Tümüyle birleşmiş ya da her yaması main'de bulunan dal silinebilir
+            if git merge-base --is-ancestor "$uc" origin/main || ! git cherry origin/main "$uc" | grep -q '^+'; then
+              if [ "$(git log -1 --format=%ct "$uc")" -gt "$ESIK" ]; then bekleyen="$bekleyen $dal"; continue; fi
+              if git push origin --delete "$dal"; then silinen="$silinen $dal"; fi
+            else
+              kalan="$kalan $dal($(git cherry origin/main "$uc" | grep -c '^+') yama)"
+            fi
+          done
+          {
+            echo "### Silinen dallar"; for d in $silinen; do echo "- $d"; done
+            echo "### Yeni, sonraki çalışmada bakılacak"; for d in $bekleyen; do echo "- $d"; done
+            echo "### Main'de olmayan değişikliği olan, silinmeyen dallar"; for d in $kalan; do echo "- $d"; done
+          } >> "$GITHUB_STEP_SUMMARY"
