@@ -7,7 +7,7 @@ import { mesafe } from "@/lib/konum"
 import { fold } from "@/lib/metin"
 import { an } from "@/lib/olay"
 import { photonAra } from "@/lib/yerAra"
-import { E, M, PAGE, degisti, listeBasi, sheetDurum } from "./depo"
+import { E, M, PAGE, degisti, genis, listeBasi, sheetDurum } from "./depo"
 import { qWords } from "./hesap"
 import { sigdir, takipBirak } from "./kamera"
 import { refresh } from "./suzme"
@@ -157,9 +157,9 @@ const YER_IGNE: L.MarkerOptions = {
   zIndexOffset: 2000,
   icon: L.divIcon({
     className: "yerpin",
-    html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg>`,
-    iconSize: [34, 34],
-    iconAnchor: [17, 32],
+    html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pin"/></svg>`,
+    iconSize: [40, 40],
+    iconAnchor: [20, 38],
   }),
 }
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
@@ -186,7 +186,8 @@ export function yerAc(y: Yer) {
   // Kayıtlı yerin kendi işareti haritada zaten var: üstüne ikinci iğne konmaz
   yerIgnesi = y.kay ? null : L.marker([y.lat, y.lon], YER_IGNE).addTo(map)
   takipBirak()
-  if (M.s === "peek") sheetDurum("half")
+  // Telefonda alt pencere kapalı kalır: yer kartı ve "Listele" görünür, liste istenince tam açılır
+  if (M.s !== "peek" && !genis()) sheetDurum("peek")
   const b = y.b || [y.lat - YER_PAYI[0], y.lon - YER_PAYI[1], y.lat + YER_PAYI[0], y.lon + YER_PAYI[1]]
   sigdir(
     [

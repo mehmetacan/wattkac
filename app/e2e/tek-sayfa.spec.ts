@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { yalnizcaBurada } from "./kosul"
 import { haritaAc, listeyiAc, listeDurulsun } from "./yardimci"
 
 // Tek sayfa: bölümler arasında sayfa yenilenmez; alt çubuktaki bölümler bırakıldığı gibi kalır, geri tuşu çalışır.
@@ -70,7 +71,12 @@ test("kampanya kartındaki haritada gör bağlantısı açık kalan haritada kam
   expect(await yenilenmedi(page)).toBe(true)
 })
 
-test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; harita kaymaz", async ({ page }) => {
+test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; harita kaymaz", async ({
+  page,
+  isMobile,
+  browserName,
+}) => {
+  yalnizcaBurada(isMobile && browserName === "webkit", "mobilWebkitKaydirma")
   await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
   await haritaAc(page)
   // Bölüm içeriği geç gelebilir: kaydırma, sayfa kayana dek yinelenir

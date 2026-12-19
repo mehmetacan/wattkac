@@ -299,6 +299,60 @@
   border-radius: 16px;
 }
 
+/* Alternatif güzergâh balonu (lib/guzergahBalon.ts; harita yol üstü ve rota planlama): süre ve km, ucu çizgide.
+   Seçili güzergâh dolu mavi, diğerleri beyaz; dokununca o güzergâh seçilir. */
+.gbx {
+  cursor: pointer;
+}
+
+.gb {
+  position: absolute;
+  left: 0;
+  bottom: 11px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 11px 6px;
+  border: 1.5px solid #c4ccd8;
+  border-radius: 12px;
+  background: #fff;
+  color: #211e19;
+  font: 800 14px/1.15 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgb(15 23 42 / 28%);
+}
+
+.gb small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5b6472;
+}
+
+.gb::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: rotate(45deg);
+}
+
+.gb.sec {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.gb.sec small {
+  color: #dbeafe;
+}
+
 /* ---- Temel (modern-web-guidance: hedef boyutu, odak halkası, güvenli alan, dvh) ---- */
 @media (pointer: coarse) {
   :root {

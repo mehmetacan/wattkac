@@ -14,17 +14,24 @@ function otomatik(f: () => void, sure = 0) {
   else kamera.oto = false
 }
 
-/** Sınır kutusuna sığdırır; sol panel (masaüstü) ve alt pencere (telefon) payı eklenir. */
+/** Yakınlaşma animasyonu sürüyor mu (Leaflet animasyon bitince kendi hedefine döner, araya giren görünüm kaybolur). */
+const yakinlasiyor = (m: L.Map) => !!(m as L.Map & { _animatingZoom?: boolean })._animatingZoom
+
+/** Sınır kutusuna sığdırır; sol panel (masaüstü) ve alt pencere (telefon) payı eklenir. Yakınlaşma sürüyorsa bitince. */
 export function sigdir(b: L.LatLngBoundsExpression, ust: number, o: L.FitBoundsOptions = {}) {
-  const w = genis()
-  otomatik(() =>
-    M.map?.fitBounds(b, {
-      paddingTopLeft: [w ? YAN_PANEL + 20 : 24, ust],
-      paddingBottomRight: [40, altPanel() + 24],
-      animate: false,
-      ...o,
-    }),
-  )
+  const map = M.map
+  if (!map) return
+  const yap = () =>
+    otomatik(() =>
+      map.fitBounds(b, {
+        paddingTopLeft: [genis() ? YAN_PANEL + 20 : 24, ust],
+        paddingBottomRight: [40, altPanel() + 24],
+        animate: false,
+        ...o,
+      }),
+    )
+  if (yakinlasiyor(map)) map.once("zoomend", yap)
+  else yap()
 }
 
 const IZLEME_ANIMASYON_MS = 400

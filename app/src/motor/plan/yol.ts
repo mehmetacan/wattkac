@@ -8,7 +8,8 @@ const YOL_EN_COK = 5300
 /** Bulunulan yer yoldan bu kadar uzaksa yolda sayılmaz, m. */
 const YOLDA_EN_UZAK = 3000
 
-type RotaParcasi = { ok: boolean; p: [number, number][]; km: number; dk: number; t?: number[] }
+type Secenek = { p: [number, number][]; km: number; dk: number; t?: number[] }
+type RotaParcasi = Secenek & { ok: boolean; alt?: Secenek[] }
 type Cizgili = { kum: number[]; p: [number, number][] }
 
 async function rotaParcasi(a: Yer, b: Yer): Promise<RotaParcasi | null> {
@@ -20,7 +21,7 @@ async function rotaParcasi(a: Yer, b: Yer): Promise<RotaParcasi | null> {
 }
 
 /** Ardışık parçalar tek çizgi olur (ortak uç bir kez); süreler varsa birikerek eklenir. */
-function birlestir(parca: RotaParcasi[]) {
+function birlestir(parca: Secenek[]) {
   const p: [number, number][] = []
   const ara: number[] = []
   const t: number[] | null = parca.every(j => Array.isArray(j.t) && j.t.length === j.p.length) ? [] : null
@@ -40,14 +41,33 @@ function birlestir(parca: RotaParcasi[]) {
   return { p, ara, t, km, dk }
 }
 
-/** Noktalar arası yolu kurar; bir parça alınamazsa null. */
-export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr"> | null> {
-  const parca = await Promise.all(nok.slice(1).map((b, i) => rotaParcasi(nok[i], b)))
-  if (!parca.every((j): j is RotaParcasi => !!j)) return null
+/** Parçalardan yol: çizgi, uzunluklar ve istasyonların yola uzaklığı. */
+function yolKur(parca: Secenek[], nok: Yer[], st: Istasyon[]): Omit<Yol, "pr"> {
   const { p, ara, t, km, dk } = birlestir(parca)
   const kum = birikimliUzunluk(p)
   const m = cizgiyeYakinlar(p, kum, st, YOL_EN_COK)
   return { p, km, dk, t, nok, ara, kum, m, L: kum[kum.length - 1] }
+}
+
+/** Ara durak yoksa rota hizmetinin verdiği farklı güzergâhlar (birden çoksa). */
+const secenekler = (parca: RotaParcasi[]) =>
+  parca.length === 1 && (parca[0].alt?.length ?? 0) > 1
+    ? (parca[0].alt ?? []).filter(a => Array.isArray(a.p) && a.p.length >= 2)
+    : undefined
+
+/** Noktalar arası yolu kurar; bir parça alınamazsa null. Ara durak yoksa alternatif güzergâhlar da eklenir (ilki seçili). */
+export async function yolAl(nok: Yer[], st: Istasyon[]): Promise<Omit<Yol, "pr"> | null> {
+  const parca = await Promise.all(nok.slice(1).map((b, i) => rotaParcasi(nok[i], b)))
+  if (!parca.every((j): j is RotaParcasi => !!j)) return null
+  const alt = secenekler(parca)
+  return { ...yolKur(parca, nok, st), ...(alt ? { alt, ai: 0 } : {}) }
+}
+
+/** Aynı noktalar arasında başka bir güzergâh seçilir (yükseklik profili sonra eklenir). */
+export function guzergahYol(y: Omit<Yol, "pr">, i: number, st: Istasyon[]): Omit<Yol, "pr"> | null {
+  const a = y.alt?.[i]
+  if (!a) return null
+  return { ...yolKur([a], y.nok, st), alt: y.alt, ai: i }
 }
 
 /** Yol boyunca m metredeki nokta. */

@@ -1,83 +1,14 @@
-// Alt penceredeki liste: aranan yer kartı, sıralama, yol üstü seçenekleri ve istasyon satırları.
-import { Route } from "lucide-react"
+// Alt penceredeki liste: sıralama, yol üstünde yoldan çıkma uyarısı ve istasyon satırları.
 import { memo, useSyncExternalStore } from "react"
-import { IC, U } from "@/components/simge"
-import { adet, uzaklik } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
-import { mesafe } from "@/lib/konum"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
 import { M, motor, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
-import { rotaAc, rotaLink, yerKartKapat } from "../cekirdek/yer"
-import { YOL_KOR } from "../cekirdek/yolHesap"
-import { korAd, korSec, sureAd, yolAltSec, yolYenile } from "../cekirdek/yol"
+import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
-
-function KorSecimi() {
-  const kor = useHarita(() => M.yolKor)
-  return (
-    <>
-      <p className="ysh2" id="yk-kh">
-        Yoldan en fazla ne kadar sapabilirsin?
-      </p>
-      <div className="ysk" role="group" aria-labelledby="yk-kh">
-        {YOL_KOR.map(m => (
-          <button type="button" key={m} className="chip" aria-pressed={kor === m} onClick={() => korSec(m, true)}>
-            {korAd(m)}
-          </button>
-        ))}
-      </div>
-    </>
-  )
-}
-
-/** Listenin üstündeki aranan yer kartı. */
-function YerKart() {
-  const { y, me, korAc, msg } = useHarita(() => ({
-    y: M.yer,
-    me: M.me,
-    korAc: M.korAc,
-    msg: M.yerMsg,
-  }))
-  if (!y) return null
-  const alt = [y.tur, y.alt, me ? `${uzaklik(mesafe(me, y))} uzakta` : ""].filter(Boolean).join(" · ")
-  return (
-    <div className="yerk">
-      <div className="yerk-h">
-        <span className="yi" aria-hidden="true">
-          <U id="c-pin" />
-        </span>
-        <span className="mt">
-          <b>{y.ad}</b>
-          {alt && <small>{alt}</small>}
-        </span>
-        <button type="button" className="yx" aria-label="Yeri kapat" title="Kapat" onClick={yerKartKapat}>
-          {IC.x}
-        </button>
-      </div>
-      {korAc ? (
-        <KorSecimi />
-      ) : (
-        <div className="yerk-d">
-          <a className="btn primary yerk-r" href={rotaLink(y)}>
-            <Route aria-hidden="true" />
-            Rota planla
-          </a>
-          <button type="button" className="btn yerk-r" onClick={rotaAc}>
-            <U id="s-yol" />
-            Yol üstü istasyonlar
-          </button>
-        </div>
-      )}
-      <p className={"ysm" + (msg?.bad ? " bad" : "")} id="yk-m" role="status">
-        {msg?.t || ""}
-      </p>
-    </div>
-  )
-}
 
 function siralamalar(yol: boolean): [Siralama, string][] {
   const P = motor.K.profil
@@ -127,42 +58,17 @@ function SiralamaCubugu() {
   )
 }
 
-/** Yol üstünde güzergâh seçenekleri ve yoldan çıkınca yenileme. */
-function YolSecenekleri() {
-  const { alt, ai, disari } = useHarita(() => ({
-    alt: M.yol?.alt,
-    ai: M.yol?.ai,
-    disari: !!M.yol?.disari,
-  }))
+/** Yol üstünde yoldan çıkınca yenileme (alternatif güzergâhlar haritada seçilir). */
+function YolDisari() {
+  const disari = useHarita(() => !!M.yol?.disari)
+  if (!disari) return null
   return (
-    <>
-      {alt && (
-        <div className="cvchips yalt" role="group" aria-label="Güzergâh">
-          {alt.map((a, i) => (
-            <button
-              type="button"
-              key={`${a.ad}|${a.km}`}
-              className="chip"
-              aria-pressed={ai === i}
-              onClick={() => yolAltSec(i)}
-            >
-              {a.ad}{" "}
-              <small>
-                {adet(a.km)} km · {sureAd(a.dk)}
-              </small>
-            </button>
-          ))}
-        </div>
-      )}
-      {disari && (
-        <div className="ydis" role="status">
-          <span>Yoldan çıkmışsın gibi görünüyor.</span>
-          <button type="button" className="btn" onClick={() => yolYenile()}>
-            ↻ Yolu buradan yenile
-          </button>
-        </div>
-      )}
-    </>
+    <div className="ydis" role="status">
+      <span>Yoldan çıkmışsın gibi görünüyor.</span>
+      <button type="button" className="btn" onClick={() => yolYenile()}>
+        ↻ Yolu buradan yenile
+      </button>
+    </div>
   )
 }
 
@@ -258,9 +164,8 @@ function ListeIcerik() {
   if (!yuklendi) return <p className="note">İstasyonlar yükleniyor…</p>
   return (
     <>
-      <YerKart />
       <SiralamaCubugu />
-      {yol && <YolSecenekleri />}
+      {yol && <YolDisari />}
       <Satirlar />
       <DahaFazla />
       {bos && <ListeBos />}

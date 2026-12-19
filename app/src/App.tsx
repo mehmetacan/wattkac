@@ -1,12 +1,12 @@
 // Rota planla sayfası (/rota/): form ve tam ekran plan (harita ve panel).
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeft, SlidersHorizontal } from "lucide-react"
 import { UstCubuk } from "@/components/Kabuk"
 import { Tercihler } from "@/components/Tercihler"
 import { Button } from "@/components/ui/button"
 import { SecimGrubu, acan } from "@/components/yerli"
 import { useMedya } from "@/lib/medya"
-import { ilerle, profil, yolAl } from "@/motor/plan"
+import { guzergahYol, ilerle, profil, yolAl } from "@/motor/plan"
 import type { Ayar, Durum, Tur, Yol } from "@/motor/plan"
 import { veriYukle } from "@/motor/veri"
 import type { Arac, Veri, Yer } from "@/motor/veri"
@@ -121,6 +121,25 @@ function usePlanla({ veri, arac, g, yolKoy, ac }: Kurucu) {
   return { mesaj, yuk, planla }
 }
 
+/** Haritada başka güzergâh seçilince plan o yolla yeniden kurulur (yükseklik profili alınana kadar eski plan kalır). */
+function useGuzergahSec(veri: Veri | null, yol: Yol | null, yolKoy: (y: Yol) => void) {
+  const bek = useRef(false)
+  return useCallback(
+    async (i: number) => {
+      if (!veri || !yol || yol.ai === i || bek.current) return
+      const y0 = guzergahYol(yol, i, veri.st)
+      if (!y0) return
+      bek.current = true
+      try {
+        yolKoy({ ...y0, pr: await profil(y0) })
+      } finally {
+        bek.current = false
+      }
+    },
+    [veri, yol, yolKoy],
+  )
+}
+
 type YoldaOz = {
   veri: Veri | null
   yol: Yol | null
@@ -195,12 +214,13 @@ type PlanOz = {
   arac: Arac
   ay: Ayar
   P: ReturnType<typeof usePlan>
+  guzergahSec: (i: number) => void
   kapat: () => void
   tercihAc: () => void
   yoldayim: (sarj: number) => Promise<string>
 }
 
-function PlanGorunumu({ veri, yol, D, arac, ay, P, kapat, tercihAc, yoldayim }: PlanOz) {
+function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim }: PlanOz) {
   const genis = useMedya("(min-width: 768px)")
   const harita = (
     <PlanHarita
@@ -212,6 +232,7 @@ function PlanGorunumu({ veri, yol, D, arac, ay, P, kapat, tercihAc, yoldayim }: 
       noktalar={P.noktalar}
       fiyat={veri.fiyat}
       eylem={P.eylem}
+      guzergahSec={guzergahSec}
     />
   )
   return (
@@ -252,6 +273,7 @@ export default function App() {
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
   const { yol, D } = P
   const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set })
+  const guzergahSec = useGuzergahSec(veri, yol, P.eylem.yolKoy)
   const tercihAc = () => setTercih(true)
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
@@ -262,7 +284,7 @@ export default function App() {
         gizli={ekran.plan}
       />
       {ekran.plan && veri && yol && arac && D && (
-        <PlanGorunumu {...{ veri, yol, D, arac, ay, P, tercihAc, yoldayim }} kapat={ekran.kapat} />
+        <PlanGorunumu {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim }} kapat={ekran.kapat} />
       )}
       <Tercihler acik={tercih} kapat={() => setTercih(false)} ay={ay} set={set} agOzet={P.agOzet} />
     </div>

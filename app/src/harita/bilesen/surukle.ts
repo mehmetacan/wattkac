@@ -3,11 +3,9 @@
 // bırakınca en yakın konuma (hızlı fırlatmada hareket yönündeki konuma) geçilir ve CSS geçişi oradan devam eder.
 import { useEffect, type RefObject } from "react"
 import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
-import { E, M, genis, panelYuksekligi } from "../cekirdek/depo"
+import { E, M, genis, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
 import { sheetBirak } from "../cekirdek/secim"
 import type { Durum } from "../cekirdek/tipler"
-
-const SIRA: Durum[] = ["peek", "half", "full"]
 
 /** Son sürüklemeden hemen sonra gelen tıklama yok sayılır (tutamağa dokunma sayılmasın). */
 export const surukleme = { yeni: false }
@@ -27,7 +25,7 @@ function tutulan(t: EventTarget | null) {
   return el
 }
 
-type Hal = Surukleme & { kare: number; st: Durak; tam: number }
+type Hal = Surukleme & { kare: number; st: Durak; tam: number; sira: Durum[] }
 
 function yaz(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
   x.kare = 0
@@ -37,7 +35,7 @@ function yaz(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
 
 function birak(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
   cancelAnimationFrame(x.kare)
-  const hedef = hedefKonum(SIRA, x.st, x.h, x.hiz)
+  const hedef = hedefKonum(x.sira, x.st, x.h, x.hiz)
   for (const el of [sheet, ust]) {
     if (!el) continue
     el.classList.remove("surukle")
@@ -63,7 +61,7 @@ export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<
       const st = duraklar(H)
       const h0 = panelYuksekligi(M.s, H)
       const tam = sh.offsetHeight
-      x = { ...surBasla(e, h0), kare: 0, st, tam }
+      x = { ...surBasla(e, h0), kare: 0, st, tam, sira: panelSirasi() }
       el.setPointerCapture(e.pointerId)
     }
     const move = (e: PointerEvent) => {
@@ -95,15 +93,26 @@ export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<
 }
 
 /**
- * Kapalı yüksekliği (CSS --tutamak) başlığın gerçek yüksekliğine eşitler: kapalıyken sıralama düğmeleri ve liste görünmez.
- * Başlık değişince (liste ↔ istasyon detayı, uzun ad, yazı boyutu) gövdenin boyu da değişir; gözlemci bunu yakalar.
+ * Kapalı yüksekliği (CSS --tutamak) listenin üstündeki her şeyin (tutamak, yer kartı, sayaç, menzil; detayda istasyon başlığı)
+ * gerçek yüksekliğine eşitler: kapalıyken sıralama düğmeleri ve liste görünmez. Listenin üstüne öğe girip çıkınca
+ * (MutationObserver) gözlenen öğeler yenilenir; içerikleri büyüyüp küçülünce (uzun ad, sapma seçimi, yazı boyutu) ResizeObserver yakalar.
  */
 export function useTutamak(govde: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = govde.current
-    if (!el) return
+    const ana = el?.parentElement
+    if (!el || !ana) return
     const g = new ResizeObserver(() => E.view?.style.setProperty("--tutamak", `${el.offsetTop}px`))
-    g.observe(el)
-    return () => g.disconnect()
+    const gozle = () => {
+      g.disconnect()
+      for (let k = el.previousElementSibling; k; k = k.previousElementSibling) g.observe(k)
+    }
+    gozle()
+    const m = new MutationObserver(gozle)
+    m.observe(ana, { childList: true })
+    return () => {
+      m.disconnect()
+      g.disconnect()
+    }
   }, [govde])
 }

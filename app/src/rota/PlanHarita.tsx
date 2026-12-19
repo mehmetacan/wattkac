@@ -15,6 +15,8 @@ import {
 } from "react-leaflet"
 import { Button } from "@/components/ui/button"
 import { saat, sayi } from "@/lib/bicim"
+import { balonYerleri } from "@/lib/balonYeri"
+import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon } from "@/lib/guzergahBalon"
 import { pretty } from "@/lib/metin"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
@@ -34,7 +36,12 @@ const AD_ZOOM = 12
 const AD_EN_COK = 60
 const YOL_ALT = { color: "#fff", weight: 8, opacity: 0.9 }
 const YOL_UST = { color: "#2563EB", weight: 5, opacity: 0.85 }
-const NOKTA = { color: "#fff", weight: 1.2, fillColor: "#16A34A", fillOpacity: 1 }
+const NOKTA = {
+  color: "#fff",
+  weight: 1.2,
+  fillColor: "#16A34A",
+  fillOpacity: 1,
+}
 const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 
 type Gorunum = { z: number; b: L.LatLngBounds }
@@ -66,8 +73,13 @@ function NoktaAdlari({
   sec: (s: Istasyon) => void
 }) {
   const map = useMap()
-  const [g, setG] = useState<Gorunum>(() => ({ z: map.getZoom(), b: map.getBounds() }))
-  useMapEvents({ moveend: () => setG({ z: map.getZoom(), b: map.getBounds() }) })
+  const [g, setG] = useState<Gorunum>(() => ({
+    z: map.getZoom(),
+    b: map.getBounds(),
+  }))
+  useMapEvents({
+    moveend: () => setG({ z: map.getZoom(), b: map.getBounds() }),
+  })
   const l = useMemo(() => gorunenAdlar(map, g, noktalar, haric), [map, g, noktalar, haric])
   return l.map(s => (
     <Marker
@@ -98,7 +110,10 @@ function Sigdir({ sinir }: { sinir: L.LatLngBounds }) {
     const t = setTimeout(() => {
       son.current = { sinir, pad }
       map.invalidateSize()
-      map.fitBounds(sinir, { paddingTopLeft: pad.tl, paddingBottomRight: pad.br })
+      map.fitBounds(sinir, {
+        paddingTopLeft: pad.tl,
+        paddingBottomRight: pad.br,
+      })
     }, 60)
     return () => clearTimeout(t)
   }, [map, sinir, pad])
@@ -183,7 +198,13 @@ const Noktalar = memo(function Noktalar({ noktalar, plan, fiyat, ekle }: NoktaOz
   )
 })
 
-type AltOz = { o: Alt; eski: string; acik: number; t0: number; sec: (eski: string, yeni: string) => void }
+type AltOz = {
+  o: Alt
+  eski: string
+  acik: number
+  t0: number
+  sec: (eski: string, yeni: string) => void
+}
 
 function Alternatif({ o, eski, acik, t0, sec }: AltOz) {
   const pad = use(PlanPad)
@@ -213,10 +234,53 @@ function Alternatif({ o, eski, acik, t0, sec }: AltOz) {
   )
 }
 
-/** Yol, başlangıç, varış ve ara duraklar (yalnızca yol değişince çizilir). */
-const YolKatmani = memo(function YolKatmani({ yol }: { yol: Yol }) {
+/** Seçili olmayan güzergâhlar (gri, dokununca seçilir) ve her güzergâhın süresini yazan balon. */
+function Guzergahlar({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
+  const alt = yol.alt
+  const yerler = useMemo(() => (alt ? balonYerleri(alt) : []), [alt])
+  if (!alt) return null
   return (
     <>
+      {/* Gri güzergâhlar seçili yolun altında kalsın diye ayrı katmanda (seçim değişince sıra bozulmaz) */}
+      <Pane name="guzergahlar" style={{ zIndex: 390 }}>
+        {alt.flatMap((a, i) =>
+          i === yol.ai
+            ? []
+            : [
+                <Polyline
+                  key={`k${a.km}|${a.dk}`}
+                  positions={a.p}
+                  pathOptions={GUZ_KENAR}
+                  eventHandlers={{ click: () => sec(i) }}
+                />,
+                <Polyline
+                  key={`c${a.km}|${a.dk}`}
+                  positions={a.p}
+                  pathOptions={GUZ_ALT}
+                  eventHandlers={{ click: () => sec(i) }}
+                />,
+              ],
+        )}
+      </Pane>
+      {alt.map((a, i) => (
+        <Marker
+          key={`b${a.km}|${a.dk}`}
+          position={yerler[i]}
+          icon={balonIkon(a, i === yol.ai)}
+          title={balonAdi(a, i === yol.ai)}
+          zIndexOffset={i === yol.ai ? 1600 : 1500}
+          eventHandlers={{ click: () => sec(i) }}
+        />
+      ))}
+    </>
+  )
+}
+
+/** Yol, başlangıç, varış ve ara duraklar (yalnızca yol değişince çizilir). */
+const YolKatmani = memo(function YolKatmani({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
+  return (
+    <>
+      <Guzergahlar yol={yol} sec={sec} />
       <Polyline positions={yol.p} pathOptions={YOL_ALT} />
       <Polyline positions={yol.p} pathOptions={YOL_UST} />
       <Marker position={yol.p[0]} icon={BAS_IKON} keyboard={false} />
@@ -238,7 +302,7 @@ const YolKatmani = memo(function YolKatmani({ yol }: { yol: Yol }) {
 /** Açık durak varsa önceki noktası, kendisi ve alternatifleri; yoksa bütün yol. */
 function sinirlar(yol: Yol, plan: Plan | null, acik: number, alts: Alt[]) {
   const z = plan && acik >= 0 ? plan.dur[acik] : undefined
-  if (!plan || !z) return L.latLngBounds(yol.p)
+  if (!plan || !z) return L.latLngBounds([...yol.p, ...(yol.alt ?? []).flatMap(a => a.p)])
   const on = acik ? plan.dur[acik - 1].x.s : null
   return L.latLngBounds([
     on ? [on.lat, on.lon] : yol.p[0],
@@ -256,11 +320,22 @@ type Oz = {
   noktalar: Istasyon[]
   fiyat: (s: Istasyon) => Fiyat | null
   eylem: HaritaEylem
+  guzergahSec: (i: number) => void
 }
 
-export const PlanHarita = memo(function PlanHarita({ yol, plan, acik, alts, t0, noktalar, fiyat, eylem }: Oz) {
+export const PlanHarita = memo(function PlanHarita({
+  yol,
+  plan,
+  acik,
+  alts,
+  t0,
+  noktalar,
+  fiyat,
+  eylem,
+  guzergahSec,
+}: Oz) {
   const sinir = useMemo(() => sinirlar(yol, plan, acik, alts), [yol, plan, acik, alts])
-  const ilk = useMemo(() => L.latLngBounds(yol.p), [yol])
+  const ilk = useMemo(() => L.latLngBounds([...yol.p, ...(yol.alt ?? []).flatMap(a => a.p)]), [yol])
   const eski = plan && acik >= 0 ? plan.dur[acik]?.x.s.id : undefined
   return (
     <MapContainer
@@ -271,7 +346,7 @@ export const PlanHarita = memo(function PlanHarita({ yol, plan, acik, alts, t0, 
       attributionControl
     >
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution={OSM} />
-      <YolKatmani yol={yol} />
+      <YolKatmani yol={yol} sec={guzergahSec} />
       <Noktalar noktalar={noktalar} plan={plan} fiyat={fiyat} ekle={eylem.durakEkle} />
       {eski && alts.map(o => <Alternatif key={o.x.s.id} o={o} eski={eski} acik={acik} t0={t0} sec={eylem.degistir} />)}
       {plan?.dur.map((z, i) => (

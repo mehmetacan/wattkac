@@ -3346,11 +3346,12 @@
     filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff);
   }
 
+  /* Aranan / seçilen yer: dolu turuncu iğne, beyaz kenar ve beyaz göbek (içi boş çizgi iğne haritada kayboluyordu) */
   .yerpin svg {
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     color: #ea580c;
-    filter: drop-shadow(0 2px 3px rgb(15 23 42 / 45%));
+    filter: drop-shadow(0 3px 4px rgb(15 23 42 / 40%));
   }
 
   .ys .ysm {
@@ -4440,4 +4441,45 @@ dialog.ob .chip svg {
 .mqi .yi svg {
   width: 18px;
   height: 18px;
+}
+
+/* Aranan yer (19 Aralık 2026, kullanıcı isteği): kart alt pencerenin başında, sayaç kartın altında ve sağda "Listele";
+   kapalı pencerede sıralama düğmeleri ve yarım satır görünmez, liste dokununca tam açılır */
+.yerk-ust {
+  flex: none;
+  padding: 0 12px;
+}
+
+.yerk-ust .yerk {
+  margin: 0;
+}
+
+.handle.sh-say {
+  padding-top: 10px;
+}
+
+.sh-h .sh-y {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sh-h .tg {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .handle:not(:has(.sh-h)) {
+    display: none;
+  }
+}
+
+/* Telefonda liste tam açıkken haritanın düğmeleri (AC/DC, konum, kaynaklar) pencereyle yukarı kayıp arama kutusunun
+   ve yol şeridinin üstüne biniyordu: gizlenir */
+@media (width <= 899px) {
+  .mapview[data-s="full"] .panel-ust:not(.surukle) {
+    visibility: hidden;
+  }
 }

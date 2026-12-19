@@ -4,26 +4,30 @@ import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { adet } from "@/lib/bicim"
 import { useMedya } from "@/lib/medya"
-import { E, M, YMZ, degisti, useHarita } from "../cekirdek/depo"
+import { E, M, YMZ, degisti, panelSirasi, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
 import type { Yol } from "../cekirdek/tipler"
 import { yolKalan } from "../cekirdek/yolHesap"
-import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yol"
+import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yolMenzil"
 import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
 import { Liste } from "./Liste"
+import { YerKart } from "./YerKart"
 import { surukleme, useSurukle, useTutamak } from "./surukle"
 
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")
 
-const Ok = ({ acik }: { acik: boolean }) =>
-  acik ? null : (
-    <span className="tg" aria-hidden="true">
-      ↑
+/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer, yol üstü) açıkken "Haritaya dön". */
+function Ok({ acik, iki }: { acik: boolean; iki: boolean }) {
+  if (acik && !iki) return null
+  return (
+    <span className="tg">
+      {acik ? "Haritaya dön" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
     </span>
   )
+}
 
 function baslikMetni() {
   if (M.yol) {
@@ -42,6 +46,7 @@ function baslikMetni() {
 function ListeBaslik() {
   const x = useHarita(() => ({
     acik: M.s !== "peek",
+    iki: panelSirasi().length === 2,
     grup: M.group ? listeOgeleri().length : 0,
     yuklendi: M.all.length > 0,
     n: M.view.length,
@@ -60,11 +65,11 @@ function ListeBaslik() {
   if (!x.yuklendi) return <b>Şarj istasyonları</b>
   return (
     <>
-      <span>
+      <span className="sh-y">
         <b>{x.n}</b> istasyon · {x.yer}
         {x.ek && <span className="sn">{x.ek}</span>}
       </span>
-      <Ok acik={x.acik} />
+      <Ok acik={x.acik} iki={x.iki} />
     </>
   )
 }
@@ -131,13 +136,31 @@ const tutamakTiklandi = (e: React.MouseEvent) => {
   if (!surukleme.yeni) tutamakTik()
 }
 
+/** Aranan yerin kartı ve altında sayaç; sayaca dokununca liste tam açılır (sürüklenebilir de) */
+function YerUst() {
+  return (
+    <>
+      <div className="yerk-ust">
+        <YerKart />
+      </div>
+      <button type="button" className="handle sh-say" onClick={tutamakTiklandi}>
+        <span className="sh-h" id="sh-h">
+          <ListeBaslik />
+        </span>
+      </button>
+    </>
+  )
+}
+
 export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
   const sheet = useRef<HTMLDivElement>(null)
   const shb = useRef<HTMLDivElement>(null)
   const dar = useDar()
-  const { s, peek } = useHarita(() => ({
+  const { s, peek, yerUst } = useHarita(() => ({
     s: M.sel ? M.byId.get(M.sel) : undefined,
     peek: M.s === "peek",
+    // Aranan yerin kartı alt pencerenin başında; telefonda liste tam açılınca yerini listeye bırakır
+    yerUst: !!M.yer && !M.yol && !M.sel && !M.group && !(dar && M.s === "full"),
   }))
   useSurukle(sheet, ust)
   useTutamak(shb)
@@ -156,10 +179,13 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
     >
       <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tutamakTiklandi}>
         <span className="bar" />
-        <span className="sh-h" id="sh-h">
-          {!s && <ListeBaslik />}
-        </span>
+        {!yerUst && (
+          <span className="sh-h" id="sh-h">
+            {!s && <ListeBaslik />}
+          </span>
+        )}
       </button>
+      {yerUst && <YerUst />}
       {s && (
         <div className="dhead" id="sh-dh">
           <DetayBaslik s={s} geri={geri} />

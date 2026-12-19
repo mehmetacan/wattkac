@@ -47,6 +47,9 @@ export type Yol = {
   m: Map<string, [number, number]>
   L: number
   pr: Profil
+  /** Ara durak yokken rota hizmetinin verdiği farklı güzergâhlar ve seçili olanın sırası. */
+  alt?: { p: [number, number][]; km: number; dk: number; t?: number[] }[]
+  ai?: number
 }
 
 /** Yol boyunca biriken enerji (kWh) ve süre (sn), ADIM metrede bir; ayrıca özet değerler. */

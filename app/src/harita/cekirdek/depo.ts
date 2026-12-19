@@ -159,6 +159,15 @@ export const listeBasi = () => {
 /** Ekran geniş mi (masaüstü yerleşimi: liste solda). */
 export const genis = () => matchMedia("(min-width: 900px)").matches
 
+/**
+ * Alt pencerenin durakları. Aranan yer ya da yol üstü açıkken (telefonda) yarım konum yoktur: kapalıyken yer kartı /
+ * menzil ve "Listele" görünür, liste tam açılır (yarım görünen liste ve satır kalmaz).
+ */
+export function panelSirasi(): Durum[] {
+  if (!genis() && (M.yer || M.yol) && !M.sel && !M.group) return ["peek", "full"]
+  return ["peek", "half", "full"]
+}
+
 /** Alt pencerenin yüksekliği: kapalıyken yalnızca başlık; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
 const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
 /** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */

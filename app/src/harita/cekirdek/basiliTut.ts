@@ -14,9 +14,9 @@ const haric = (t: EventTarget | null) => t instanceof Element && !!t.closest(HAR
 let igne: L.Marker | null = null
 const IKON = L.divIcon({
   className: "yerpin",
-  html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#c-pin"/></svg>`,
-  iconSize: [34, 34],
-  iconAnchor: [17, 32],
+  html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pin"/></svg>`,
+  iconSize: [40, 40],
+  iconAnchor: [20, 38],
 })
 
 function noktaAc(ll: L.LatLng) {

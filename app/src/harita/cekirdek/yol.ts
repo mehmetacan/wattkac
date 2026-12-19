@@ -4,15 +4,18 @@ import L from "leaflet"
 import { oku, yaz } from "@/lib/depo"
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
+import { balonYerleri } from "@/lib/balonYeri"
+import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon } from "@/lib/guzergahBalon"
 import { an } from "@/lib/olay"
-import { E, M, PAGE, YMZ, degisti, kapatHepsi, listeBasi, setMsg, sheetDurum } from "./depo"
+import { E, M, PAGE, degisti, genis, kapatHepsi, listeBasi, setMsg, sheetDurum } from "./depo"
 import { sigdir, takipBirak, takipMerkez } from "./kamera"
 import { konumDinle, konumTaze, locate } from "./konum"
 import { refresh } from "./suzme"
 import type { Guzergah, Yer, Yol } from "./tipler"
 import { YER, yerKapat, yerYukle, yolSonYaz } from "./yer"
 import { sapmaTumu } from "./sapma"
-import { YOL_KOR, yolHazirla, yolIlerle, yolKalan, yolNokta } from "./yolHesap"
+import { YOL_KOR, yolHazirla, yolIlerle } from "./yolHesap"
+import { menzilOdak, sinir } from "./yolMenzil"
 
 const SAPMA_ANAHTAR = "wk.sapma"
 /** Kayıtlı sapma sınırı; artık seçenek olmayan 100 m, 250 m sayılır. */
@@ -25,12 +28,8 @@ M.yolKor = kayitliSapma()
 
 export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`)
 export const yolIleriTxt = (m: number) => (m < 150 ? "Yanında" : uzaklik(m))
-export const sureAd = (dk: number) =>
-  dk >= 60 ? `${Math.floor(dk / 60)} sa${dk % 60 ? " " + (dk % 60) + " dk" : ""}` : `${dk} dk`
-
 const yol = {
   katman: null as L.LayerGroup | null,
-  mzMark: null as L.CircleMarker | null,
   takipT: 0,
   yenT: 0,
   kuruluyor: false,
@@ -123,7 +122,13 @@ const altGuzergahlar = (r: RotaYaniti | null) =>
   r?.alt && r.alt.length > 1 ? r.alt.filter(x => Array.isArray(x.p) && x.p.length > 1) : null
 
 function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yol {
-  const yer: Yer = { ad: y.ad, alt: y.alt || y.il || "", tur: y.tur || "", lat: y.lat, lon: y.lon }
+  const yer: Yer = {
+    ad: y.ad,
+    alt: y.alt || y.il || "",
+    tur: y.tur || "",
+    lat: y.lat,
+    lon: y.lon,
+  }
   const alt = altGuzergahlar(r)
   const yeni: Yol = {
     ad: y.ad,
@@ -155,7 +160,8 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
   yolSonYaz(yeni.yer)
   sapmaTumu()
   kapatHepsi()
-  if (M.s === "peek") sheetDurum("half")
+  // Telefonda yalnızca başlık ve menzil çubuğu görünür; liste "Listele" ile tam açılır (yenilemede konum korunur)
+  if (!o.yenile && !genis()) sheetDurum("peek")
   if (o.yenile && M.takip) {
     yolCiz(false)
     takipMerkez(false)
@@ -163,7 +169,8 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
     yolCiz(true)
     M.takip = false
     clearTimeout(yol.takipT)
-    yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
+    // Alternatif güzergâh varsa harita hepsini göstermeye devam eder (seçim yapılabilsin); izleme konum düğmesiyle başlar
+    if (!yeni.alt) yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
   }
   refresh()
   if (!o.oto) listeBasi()
@@ -227,71 +234,6 @@ konumDinle(() => {
   if (M.takip && M.map) takipMerkez(false)
 })
 
-/* ---------- Menzil: yalnızca şarjın yettiği kadar ilerideki istasyonlar ---------- */
-const MENZIL_KM = [25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 700, 800, 1000, 1200, 1500]
-export const menzilAdim = (y: Yol) => MENZIL_KM.filter(k => k < yolKalan(y) - 10)
-/** Seçili menzilin kaydırıcıdaki yeri; en sağ "varışa kadar". */
-export function menzilIndeks(y: Yol) {
-  const a = menzilAdim(y)
-  const i = y.menzil ? a.findIndex(k => k >= (y.menzil ?? 0)) : -1
-  if (i >= 0) return i
-  y.menzil = null
-  return a.length
-}
-const MENZIL_BEKLE_MS = 180
-export function menzilSec(i: number, son: boolean) {
-  const y = M.yol
-  if (!y) return
-  const a = menzilAdim(y)
-  y.menzil = i >= a.length ? null : a[i]
-  YMZ.surukle = !son
-  YMZ.ts = Date.now()
-  degisti()
-  clearTimeout(YMZ.t)
-  YMZ.t = window.setTimeout(
-    () => {
-      M.shown = PAGE
-      refresh()
-      menzilOdak()
-    },
-    son ? 0 : MENZIL_BEKLE_MS,
-  )
-  if (son) an("filtre", "yol ustu menzil")
-}
-
-/** Bulunulan noktadan menzilin son noktasına (seçilmemişse varışa) kadar olan yol parçası; isteğe bağlı oraya sığdırılır. */
-function menzilOdak(sigsin = true) {
-  yol.mzMark?.remove()
-  yol.mzMark = null
-  const y = M.yol
-  if (!y || !M.map) return
-  const bas = y.ilk || 0
-  const sonM = y.kum[y.kum.length - 1]
-  const son = y.menzil ? Math.min(bas + y.menzil * 1000, sonM) : sonM
-  const u = yolNokta(y, son)
-  const p: number[][] = [yolNokta(y, bas), ...y.p.filter((_, i) => y.kum[i] > bas && y.kum[i] < son), u]
-  if (y.menzil)
-    yol.mzMark = L.circleMarker([u[0], u[1]], {
-      radius: 7,
-      color: "#fff",
-      weight: 3,
-      fillColor: "#F59E0B",
-      fillOpacity: 1,
-      interactive: false,
-    }).addTo(M.map)
-  if (!sigsin) return
-  takipBirak()
-  sigdir(sinir(p), 175, { maxZoom: 14 })
-}
-const sinir = (p: number[][]): L.LatLngBoundsExpression => {
-  const la = p.map(x => x[0])
-  const lo = p.map(x => x[1])
-  return [
-    [Math.min(...la), Math.min(...lo)],
-    [Math.max(...la), Math.max(...lo)],
-  ]
-}
-
 /* ---------- Alternatif güzergâhlar: adları yalnızca kendilerinin geçtiği illerden ("Konya üzerinden") ---------- */
 const IL_YAKIN_M = 15_000
 function gecilenIller(a: Guzergah, iller: { ad: string; c: [number, number] }[]) {
@@ -312,10 +254,11 @@ function yolAltAd(alt: Guzergah[]) {
     a.ad = ayri.length ? ayri.slice(0, 2).join(" · ") + " üzerinden" : `${k + 1}. güzergâh`
   })
 }
-export function yolAltSec(i: number) {
+function yolAltSec(i: number) {
   const o = M.yol
   if (!o?.alt?.[i] || o.ai === i) return
   an("filtre", "yol ustu alternatif")
+  clearTimeout(yol.takipT)
   const a = o.alt[i]
   const { ad, yer, kor, alt, menzil } = o
   const yeni: Yol = {
@@ -336,9 +279,38 @@ export function yolAltSec(i: number) {
   yolHazirla(yeni)
   Object.assign(M, { yol: yeni, sel: null, group: null, shown: PAGE })
   sapmaTumu()
-  yolCiz()
+  yolCiz(false)
   refresh()
   listeBasi()
+}
+
+/** Seçili olmayan güzergâhlar: beyaz kenarlı gri çizgi; dokununca seçilir. */
+function altCizgiler(y: Yol) {
+  return (y.alt || []).flatMap((a, i) => {
+    if (i === y.ai) return []
+    const sec = (e: L.LeafletMouseEvent) => {
+      L.DomEvent.stop(e)
+      yolAltSec(i)
+    }
+    return [L.polyline(a.p, GUZ_KENAR).on("click", sec), L.polyline(a.p, GUZ_ALT).on("click", sec)]
+  })
+}
+
+/** Her güzergâhın süresini ve uzunluğunu yazan balon (yalnızca birden çok güzergâh varken). */
+function balonlar(y: Yol) {
+  const alt = y.alt
+  if (!alt || alt.length < 2) return []
+  const yerler = balonYerleri(alt)
+  return alt.map((a, i) =>
+    L.marker(yerler[i], {
+      icon: balonIkon(a, i === y.ai),
+      title: balonAdi(a, i === y.ai),
+      zIndexOffset: i === y.ai ? 2600 : 2500,
+    }).on("click", e => {
+      L.DomEvent.stop(e)
+      yolAltSec(i)
+    }),
+  )
 }
 
 function yolCiz(sigsin = true) {
@@ -346,18 +318,8 @@ function yolCiz(sigsin = true) {
   yol.katman = null
   const y = M.yol
   if (!y || !M.map) return
-  const altlar = (y.alt || []).flatMap((a, i) =>
-    i === y.ai
-      ? []
-      : [
-          L.polyline(a.p, { color: "#64748B", weight: 6, opacity: 0.45 }).on("click", e => {
-            L.DomEvent.stop(e)
-            yolAltSec(i)
-          }),
-        ],
-  )
   yol.katman = L.layerGroup([
-    ...altlar,
+    ...altCizgiler(y),
     L.polyline(y.p, {
       color: "#fff",
       weight: 9,
@@ -379,9 +341,11 @@ function yolCiz(sigsin = true) {
       fillOpacity: 1,
       interactive: false,
     }),
+    ...balonlar(y),
   ]).addTo(M.map)
   menzilOdak(false)
-  if (sigsin) sigdir(sinir(y.p), 110)
+  // Alternatif güzergâhlar da görünsün diye hepsine birden sığdırılır
+  if (sigsin) sigdir(sinir([...y.p, ...(y.alt || []).flatMap(a => a.p)]), 110)
 }
 
 export function yolKaldir(yenile = true) {

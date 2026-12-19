@@ -214,6 +214,11 @@ export function PlanPanel(p: Oz) {
   return (
     <div className="space-y-3">
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
+      {yol.alt && (
+        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+          Haritada {yol.alt.length} güzergâh var: başkasını seçmek için gri yola ya da üstündeki süreye dokun.
+        </p>
+      )}
       <p className="text-[12.5px] leading-relaxed text-muted-foreground">
         Bu yolda ortalama <b className="text-foreground">{vg(en.ort * 100)} kWh/100 km</b> · hava ≈ {sicaklik(en)} ·
         toplam tırmanış {adet(Math.round(en.yuks / 10) * 10)} m · otoyolda {ay.hz} km/s

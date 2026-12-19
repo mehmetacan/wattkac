@@ -3,7 +3,7 @@ import type L from "leaflet"
 import { an } from "@/lib/olay"
 import { mesafe } from "@/lib/konum"
 import { pretty } from "@/lib/metin"
-import { E, M, PAGE, altPanel, degisti, genis, listeBasi, sheetDurum } from "./depo"
+import { E, M, PAGE, altPanel, degisti, genis, listeBasi, panelSirasi, sheetDurum } from "./depo"
 import { prep } from "./hesap"
 import { isaretGruplari, isaretTiklamasi, renderMarkers, type Grup } from "./isaret"
 import { listeHazirla } from "./liste"
@@ -37,7 +37,7 @@ function oncekineDon() {
   const o = ONCEKI
   ONCEKI = null
   if (!o || !M.map) return
-  sheetDurum(genis() || o.s !== "peek" ? o.s : "half")
+  sheetDurum(genis() || o.s !== "peek" || panelSirasi().length === 2 ? o.s : "half")
   const c = M.map.getCenter()
   const ayni = M.map.getZoom() === o.z && Math.abs(c.lat - o.c.lat) < 1e-7 && Math.abs(c.lng - o.c.lng) < 1e-7
   if (ayni) {
@@ -106,12 +106,12 @@ function grupKapat() {
   degisti()
 }
 
-const SIRA: Durum[] = ["peek", "half", "full"]
 /** Tutamağa dokunmak: detayı ya da grubu kapatır, yoksa alt pencereyi bir sonraki konuma geçirir. */
 export function tutamakTik() {
   if (M.sel) return detayKapat()
   if (M.group) return grupKapat()
-  sheetDurum(SIRA[(SIRA.indexOf(M.s) + 1) % SIRA.length])
+  const sira = panelSirasi()
+  sheetDurum(sira[(sira.indexOf(M.s) + 1) % sira.length])
   listeHazirla()
 }
 
