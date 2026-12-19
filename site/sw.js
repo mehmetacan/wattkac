@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v111"
+const SURUM = "wk-v112"
 const KABUK = [
   "./",
   "./harita/",

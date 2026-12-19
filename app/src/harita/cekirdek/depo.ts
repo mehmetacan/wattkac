@@ -4,7 +4,7 @@
 import type L from "leaflet"
 import { useRef, useSyncExternalStore } from "react"
 import { motorKur, type Motor } from "@/motor/kampanya"
-import type { IstasyonDosyasi } from "@/motor/istasyon"
+import type { IstasyonBilgisi } from "@/motor/istasyonAl"
 import type { Durum, Filtre, HIst, Mesaj, Sayim, Siralama, Yer, Yol } from "./tipler"
 
 /** Listede bir seferde gösterilen istasyon sayısı. */
@@ -89,7 +89,7 @@ export const motorAyarla = (K: Motor) => {
   motor.surum++
 }
 /** istasyonlar.json (yüklendiyse). */
-export const veri = { statik: null as IstasyonDosyasi | null, cevreVar: false }
+export const veri = { statik: null as IstasyonBilgisi | null, cevreVar: false }
 
 /** Bileşenlerin bildirdiği DOM öğeleri (ölçü, odak ve kaydırma için). */
 export const E = {

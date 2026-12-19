@@ -1,6 +1,7 @@
 // Verinin yüklenmesi (kampanyalar, tarifeler, uygulamalar, istasyonlar) ve bağlantıdaki seçimler (#kamp=…, #ist=…).
 import { an } from "@/lib/olay"
-import { istasyonlariParcaliOku, type Istasyon, type IstasyonDosyasi } from "@/motor/istasyon"
+import type { Istasyon } from "@/motor/istasyon"
+import { istasyonlariAl } from "@/motor/istasyonAl"
 import { motorKur, profilOku } from "@/motor/kampanya"
 import { motorDosyalari, type MotorDosyalari } from "@/lib/veri"
 import { M, PAGE, degisti, motor, motorAyarla, setMsg, veri } from "./depo"
@@ -25,31 +26,26 @@ export function writeHash() {
 
 const DENEME = 3
 const DENEME_ARASI_MS = 1500
-/** İstasyon dosyasını bir kez ister (ilk denemeden sonra önbelleği atlar); alınamazsa nedenini M.statikHata'ya yazar. */
-async function istasyonDosyasi(deneme: number) {
-  try {
-    const r = await fetch("/istasyonlar.json", { cache: deneme ? "reload" : "default" })
-    const j = (r.ok ? await r.json() : null) as IstasyonDosyasi | null
-    if (j?.istasyonlar?.length) return j
-    M.statikHata = "HTTP " + r.status
-  } catch (e) {
-    M.statikHata = (e as Error).name || "hata"
-  }
-  return null
-}
-
 const bekle = (ms: number) => new Promise(r => setTimeout(r, ms))
 type Zamanlayici = { yield?: () => Promise<void> }
 /** Sıradaki dokunuş/çizim işlensin diye ana iş parçacığı kısa süre bırakılır. */
 const anaIsParcacigi = () => (globalThis as { scheduler?: Zamanlayici }).scheduler?.yield?.() ?? bekle(0)
 
-/** İstasyon dosyası büyük: zayıf bağlantıda yarıda kalabilir. Artan aralıklarla 3 kez denenir. */
-async function loadStatic(deneme = 0): Promise<IstasyonDosyasi | null> {
-  if (veri.statik) return veri.statik
+/**
+ * İstasyon dosyası büyük: zayıf bağlantıda yarıda kalabilir. Artan aralıklarla 3 kez denenir (ilk denemeden sonra
+ * önbellek atlanır); alınamazsa nedeni M.statikHata'ya yazılır. Dosya ayrı iş parçacığında okunur.
+ */
+async function loadStatic(deneme = 0): Promise<Istasyon[] | null> {
   if (deneme >= DENEME) return null
   if (deneme) await bekle(deneme * DENEME_ARASI_MS)
-  const j = await istasyonDosyasi(deneme)
-  return j ? (veri.statik = j) : loadStatic(deneme + 1)
+  try {
+    const { st, bilgi } = await istasyonlariAl(deneme > 0)
+    veri.statik = bilgi
+    return st
+  } catch (e) {
+    M.statikHata = (e as Error).message || "hata"
+    return loadStatic(deneme + 1)
+  }
 }
 
 /** Kampanya motoru kurulur; kampanya rozetleri ve fiyatlar baştan hesaplanır. */
@@ -115,6 +111,14 @@ const hesapAlanlari = (s: Istasyon): HIst =>
     ys: null,
   })
 
+const PARCA = 2000
+/** Rozet ve fiyat alanları parça parça hesaplanır; parçalar arasında ana iş parçacığı bırakılır. */
+async function zenginlestir(st: Istasyon[], i = 0): Promise<HIst[]> {
+  for (const s of st.slice(i, i + PARCA)) motor.K.enrich(hesapAlanlari(s))
+  await anaIsParcacigi()
+  return i + PARCA < st.length ? zenginlestir(st, i + PARCA) : (st as HIst[])
+}
+
 export async function loadAll() {
   setMsg("İstasyonlar yükleniyor…")
   // İki dosya paralel istenir; marka eşleştirmesi motoru beklediği için okuma ikisi de gelince başlar
@@ -126,9 +130,7 @@ export async function loadAll() {
     return
   }
   // Ana iş parçacığı arada bırakılır: sayfa yüklenirken dokunuşlar (menü, sekme) beklemeden işlenir
-  M.all = (await istasyonlariParcaliOku(st, motor.K.brandOf, anaIsParcacigi)).map(hesapAlanlari)
-  for (const s of M.all) motor.K.enrich(s)
-  await anaIsParcacigi()
+  M.all = await zenginlestir(st)
   M.byId = new Map(M.all.map(s => [s.id, s]))
   veri.cevreVar = M.all.some(s => s.y)
   M.yuklendi = true
