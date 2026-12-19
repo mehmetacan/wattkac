@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-18T22:52:55+00:00",
+ "zaman": "2026-12-19T22:17:03+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -9,16 +9,16 @@
  "hesap": {
   "id": "17841424717954969",
   "followers_count": 90,
-  "follows_count": 65,
+  "follows_count": 64,
   "media_count": 84,
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 240,
-  "views": 1001,
-  "profile_views": 26,
-  "accounts_engaged": 9,
-  "total_interactions": 36
+  "reach": 241,
+  "views": 974,
+  "profile_views": 25,
+  "accounts_engaged": 8,
+  "total_interactions": 34
  },
  "medya": [
   {
@@ -30,8 +30,8 @@
    "link": "https://www.instagram.com/p/DhGIdtjnspD/",
    "baslik": "⚡ ChargeSquare'den pazar fırsatı: Zeplin Enerji istasyonlarında her pa",
    "istatistik": {
-    "reach": 24,
-    "views": 55,
+    "reach": 33,
+    "views": 72,
     "saved": 0,
     "shares": 0,
     "total_interactions": 7,
@@ -49,8 +49,8 @@
    "link": "https://www.instagram.com/p/Dg-w99TD9wE/",
    "baslik": "⚡ Varr'da yeni uygulamaya özel yıl sonu indirimi!  16–21 Aralık arasın",
    "istatistik": {
-    "reach": 31,
-    "views": 68,
+    "reach": 33,
+    "views": 71,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -128,8 +128,8 @@
    "link": "https://www.instagram.com/p/Dg7_7PBDmjo/",
    "baslik": "⏰ Yarın salı, alarmını kur!  Salı günleri iki şarj indirimi birden var",
    "istatistik": {
-    "reach": 30,
-    "views": 80,
+    "reach": 31,
+    "views": 83,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -204,7 +204,7 @@
    "link": "https://www.instagram.com/p/DgnLfdxj5qb/",
    "baslik": "⚡ Aralık'ın tüm şarj kampanyaları tek sayfada!  💳 Banka kartları • Gar",
    "istatistik": {
-    "reach": 65,
+    "reach": 67,
     "views": 104,
     "saved": 0,
     "shares": 0,
@@ -678,8 +678,8 @@
    "link": "https://www.instagram.com/p/DgJyJQujyrM/",
    "baslik": "⚡ otoWATT şarj kampanyası (Kasım 2026): seçili 45 istasyonda %25 indir",
    "istatistik": {
-    "reach": 41,
-    "views": 101,
+    "reach": 42,
+    "views": 102,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -760,7 +760,7 @@
    "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
    "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
    "istatistik": {
-    "reach": 168,
+    "reach": 173,
     "views": 180,
     "saved": 1,
     "shares": 0,
