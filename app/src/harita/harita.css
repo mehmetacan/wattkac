@@ -3615,8 +3615,9 @@
   }
 }
 
-/* React sayfasına özgü: harita sayfası tam ekran, gövde kaymaz */
-html.harita-sayfa body {
+/* Harita bölümü tam ekran, gövde kaymaz. Bölüme bağlıdır (yol.ts → data-bolum): tek sayfa geçişinde diğer
+   bölümlere taşınmaz */
+html[data-bolum="harita"] body {
   overflow: hidden;
 }
 
