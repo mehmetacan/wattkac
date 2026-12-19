@@ -1,15 +1,15 @@
 {
-"guncelleme": "2026-12-18",
+"guncelleme": "2026-12-19",
 "ozet": {
 "denetlenen": {
 "e": 13316,
-"r": 6984,
+"r": 6987,
 "o": 804,
-"c": 2228
+"c": 2227
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 130,
+"ilce_uyumsuz": 131,
 "il_uyumsuz": 14,
 "il_uzak": 30,
 "turkiye_disi": 1,
@@ -31,7 +31,7 @@
 "yer_degistirme": 20,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 24,
+"kaynak": 25,
 "adres": 1,
 "ilce_merkezi": 5,
 "cikarildi": 11,
@@ -845,6 +845,24 @@
 "neden": "ilce_uyumsuz",
 "dayanak": "enyakit38001",
 "km": 31.0
+},
+{
+"id": "ŞRJ/5777",
+"kaynak": "e",
+"ad": "Balıkesir Akkaş Plaza",
+"il": "Balıkesir",
+"eski": [
+39.614328,
+27.895395
+],
+"yeni": [
+39.574225,
+27.040735
+],
+"kural": "kaynak",
+"neden": "ilce_uyumsuz",
+"dayanak": "trugo1877",
+"km": 73.4
 },
 {
 "id": "ŞRJ/7339",
