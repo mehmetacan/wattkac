@@ -245,9 +245,11 @@ function UygulamaIci() {
 export function Ileti() {
   const m = useHarita(() => M.msg)
   if (!m) return <div className="mapmsg" id="mapmsg" hidden />
+  // Alttan sabitli kutu metin uzayınca yukarı büyür: konum uyarısı ayrı öğe olarak çizilir ("yükleniyor" kutusu
+  // büyümüş sayılmaz, düzen kayması/CLS olmaz)
   if (m.tur === "konum")
     return (
-      <div className="mapmsg soft" id="mapmsg">
+      <div key="konum" className="mapmsg soft" id="mapmsg">
         {INAPP ? <UygulamaIci /> : "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."}
         <button type="button" className="mx" aria-label="Kapat" onClick={() => setMsg("")}>
           {IC.x}
@@ -255,7 +257,7 @@ export function Ileti() {
       </div>
     )
   return (
-    <div className={"mapmsg" + (m.bad ? " bad" : "")} id="mapmsg" role="status">
+    <div key="ileti" className={"mapmsg" + (m.bad ? " bad" : "")} id="mapmsg" role="status">
       {m.t}
       {m.retry && (
         <>

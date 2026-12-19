@@ -1,0 +1,8 @@
+# Cloudflare statik dosya başlıkları (Workers Static Assets).
+# app-assets: derlenmiş dosyaların adında içerik özeti var, içerik değişince adı da değişir: tarayıcı bir yıl saklar, yeniden sormaz.
+/app-assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Yazı tipleri sabit adlı ama değişmez (değişirse dosya adı da değiştirilir).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
