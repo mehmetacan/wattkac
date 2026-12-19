@@ -4,7 +4,7 @@
   "description": "Yakınındaki elektrikli araç şarj istasyonları, fiyatlar ve banka/şarj ağı kampanyaları tek haritada.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "./?kaynak=uygulama",
+  "start_url": "./harita/?kaynak=uygulama",
   "scope": "./",
   "id": "./",
   "display": "standalone",
