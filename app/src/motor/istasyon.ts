@@ -272,25 +272,8 @@ function birlestir(liste: Istasyon[]): Istasyon[] {
   return sonuc
 }
 
-const parcaOku = (dosya: IstasyonDosyasi, kayitlar: HamKayit[], markaBul: MarkaBul) =>
-  kayitlar.map(r => kayitOku(r, dosya.isletmeciler || [], markaBul)).filter(s => !/^test\b/i.test(s.name))
-
 /** Dosyadaki bütün kayıtlar: test kayıtları atılır, yinelenenler birleştirilir. */
 export function istasyonlariOku(dosya: IstasyonDosyasi, markaBul: MarkaBul): Istasyon[] {
-  return birlestir(parcaOku(dosya, dosya.istasyonlar, markaBul))
-}
-
-const PARCA = 2000
-/** istasyonlariOku'nun parça parça çalışanı: her parçadan sonra `ara` beklenir (sayfa dokunuşlara yanıt verebilsin). */
-export async function istasyonlariParcaliOku(dosya: IstasyonDosyasi, markaBul: MarkaBul, ara: () => Promise<unknown>) {
-  const okunan: Istasyon[] = []
-  // Parçalar bilerek sırayla işlenir: amaç paralellik değil, her parçadan sonra ana iş parçacığını bırakmak
-  const parca = async (i: number): Promise<void> => {
-    if (i >= dosya.istasyonlar.length) return
-    okunan.push(...parcaOku(dosya, dosya.istasyonlar.slice(i, i + PARCA), markaBul))
-    await ara()
-    return parca(i + PARCA)
-  }
-  await parca(0)
-  return birlestir(okunan)
+  const okunan = dosya.istasyonlar.map(r => kayitOku(r, dosya.isletmeciler || [], markaBul))
+  return birlestir(okunan.filter(s => !/^test\b/i.test(s.name)))
 }

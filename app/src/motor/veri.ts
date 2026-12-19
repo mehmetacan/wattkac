@@ -1,7 +1,7 @@
 // Rota sayfasının verisi: istasyonlar, araçlar, il/ilçe merkezleri ve kampanya motoru.
 import { jsonAl } from "@/lib/veri"
-import type { Istasyon, IstasyonDosyasi } from "./istasyon"
-import { istasyonlariOku } from "./istasyon"
+import type { Istasyon } from "./istasyon"
+import { istasyonlariAl } from "./istasyonAl"
 import {
   motorKur,
   profilOku,
@@ -70,13 +70,16 @@ function yerleriOku(yer: YerDosyasi | null): Yer[] {
   ]
 }
 
-const DOSYALAR = ["istasyonlar", "tarifeler", "kampanyalar", "araclar", "yerler", "uygulamalar"] as const
+const DOSYALAR = ["tarifeler", "kampanyalar", "araclar", "yerler", "uygulamalar"] as const
 
+/** İstasyonlar ayrı iş parçacığında okunur; harita bölümü önce açıldıysa hazır sonuç kullanılır. */
 export async function veriYukle(): Promise<Veri> {
-  const [ist, tar, kamp, ara, yer, uyg] = await Promise.all(DOSYALAR.map(ad => jsonAl(`/${ad}.json`)))
-  if (!ist || !ara) throw new Error("veri yok")
+  const [{ st }, [tar, kamp, ara, yer, uyg]] = await Promise.all([
+    istasyonlariAl(),
+    Promise.all(DOSYALAR.map(ad => jsonAl(`/${ad}.json`))),
+  ])
+  if (!ara) throw new Error("veri yok")
   const motor = motorKur(kamp as KampanyaDosyasi, tar as TarifeDosyasi, uyg as UygulamaDosyasi, profilOku())
-  const st = istasyonlariOku(ist as IstasyonDosyasi, motor.brandOf)
   for (const s of st) motor.enrich(s)
   const araclar = (ara as { araclar?: Arac[] }).araclar || []
   return {
