@@ -35,11 +35,11 @@ test("aranan yer: sayaç kartın altında; telefonda liste kapalı, Listele tam 
   expect(altinda).toBe(true)
   yalnizcaBurada(!dar(page), "yalnizcaTelefon")
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
-  await expect(page.getByRole("button", { name: "En yakın" })).not.toBeInViewport()
+  await expect(page.getByRole("combobox", { name: "Sırala" })).not.toBeInViewport()
   await expect(page.locator(".stn").first()).not.toBeInViewport()
   await say.getByText("Listele").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
-  await expect(page.getByRole("button", { name: "En yakın" })).toBeInViewport()
+  await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
   await expect(page.locator(".stn").first()).toBeInViewport()
   await page.locator("#sh-h").getByText("Haritaya dön").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
@@ -70,7 +70,8 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
   if (!dar(page)) return
   await page.locator("#sh-h").getByText("Listele").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
-  await expect(page.getByRole("button", { name: "Yol sırası" })).toBeInViewport()
+  await expect(page.getByRole("combobox", { name: "Sırala" })).toHaveValue("yol")
+  await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
 })
 
 test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeniden kurulur", async ({ page }) => {

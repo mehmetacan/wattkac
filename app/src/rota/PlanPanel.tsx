@@ -216,7 +216,7 @@ export function PlanPanel(p: Oz) {
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
       {yol.alt && (
         <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-          Haritada {yol.alt.length} güzergâh var: başkasını seçmek için gri yola ya da üstündeki süreye dokun.
+          Haritada {yol.alt.length} güzergâh var: seçmek için süresine dokun.
         </p>
       )}
       <p className="text-[12.5px] leading-relaxed text-muted-foreground">

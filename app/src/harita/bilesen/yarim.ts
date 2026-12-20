@@ -13,34 +13,25 @@ function dkampa(ust: HTMLElement | null) {
 export function useYarimDetay() {
   const ozet = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const o = ozet.current,
-      b = E.shb
-    if (!o || !b) return
+    const o = ozet.current
+    if (!o) return
     const g = new ResizeObserver(() => yarimAyarla(Math.ceil(dkampa(E.sheet) + 10)))
     g.observe(o)
     return () => {
       g.disconnect()
       yarimAyarla(0)
-      b.style.removeProperty("--kamp-ek")
     }
   }, [])
   return ozet
 }
 
-/** Kampanyaların başı listenin tepesine gelir: içerik yetmiyorsa altına o kadar boşluk (--kamp-ek) eklenir. */
+/** Kampanyaların başı listenin tepesine gelir (#dkamp en az liste boyu: kısa içerikte de kayabilir). */
 function kaydir() {
-  const b = E.shb
-  if (!b) return
-  b.style.removeProperty("--kamp-ek")
-  const hedef = dkampa(b)
-  const ek = hedef - b.scrollHeight + b.clientHeight
-  if (ek > 0) b.style.setProperty("--kamp-ek", `${Math.ceil(ek)}px`)
-  b.scrollTo({ top: hedef, behavior: "smooth" })
+  E.shb?.scrollTo({ top: dkampa(E.shb), behavior: "smooth" })
 }
 
 /** Kampanyaları göster: telefonda pencere tam açılır, geçiş (0,22 sn) bitince kampanyalar başa kayar. */
 export function kampanyalariAc() {
-  const dar = !genis()
-  if (dar) sheetDurum("full")
-  setTimeout(kaydir, dar ? 260 : 0)
+  if (!genis()) sheetDurum("full")
+  setTimeout(kaydir, 260)
 }

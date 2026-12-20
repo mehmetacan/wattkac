@@ -139,7 +139,7 @@ test("telefonda kapalı alt pencerede yalnızca başlık görünür; sekme çubu
   expect(Math.abs(govde.y - (v.y + v.height))).toBeLessThan(1)
   await expect(page.locator(".wk-nav")).toHaveCSS("border-top-width", "0px")
   await listeyiAc(page)
-  await expect(page.getByRole("button", { name: "En yakın" })).toBeInViewport()
+  await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
 })
 
 test("filtre penceresi: seçim sayısı, istasyon sayısı ve Esc ile kapanma", async ({ page }) => {
@@ -184,13 +184,16 @@ test("telefonda liste tam açıkken akım süzgeci listenin başında; haritadak
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   const grup = page.getByRole("group", { name: "Akım türü" })
   await expect(grup).toHaveCount(1)
-  await expect(page.locator("#seg")).toBeHidden()
+  await expect(page.locator(".panel-ust .seg")).toBeHidden()
   const dc = grup.getByRole("button", { name: /^DC: hızlı/ })
   await expect(dc).toBeInViewport()
   await dc.click()
   await expect(dc).toHaveAttribute("aria-pressed", "true")
   await page.locator("#handle").click()
-  await expect(page.locator("#seg").getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute("aria-pressed", "true")
+  await expect(page.locator(".panel-ust .seg").getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  )
 })
 
 test("yer arama: il/ilçe sonucuna dokununca yer kartı açılır", async ({ page }) => {

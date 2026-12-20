@@ -992,14 +992,6 @@
     padding: 0 16px 4px;
   }
 
-  .sortbar .sbay {
-    flex: none;
-    width: 1px;
-    align-self: stretch;
-    margin: 4px 2px;
-    background: var(--line);
-  }
-
   .ymz label {
     display: flex;
     justify-content: space-between;
@@ -2351,12 +2343,6 @@
     color: var(--pri);
     border-color: var(--pri-line);
     background: var(--pri-soft);
-  }
-
-  .sortbar .chip {
-    font-size: 13px;
-    min-height: 38px;
-    padding: 7px 14px;
   }
 
   /* giriş alanları */
@@ -4433,9 +4419,27 @@ dialog.ob .chip svg {
   }
 }
 
-/* Telefonda liste tam açıkken haritanın düğmeleri pencereyle yukarı kayıp arama kutusunun ve yol şeridinin üstüne
-   biniyordu: gizlenir. AC/DC süzgeci yerine sıralama satırının başında çip olarak görünür (yalnızca o zaman). */
-.sbakim {
+/* Liste araç satırı: solda akım anahtarı (telefonda liste tam açıkken; harita düğmeleri o zaman arama kutusuna binmesin
+   diye gizlenir), sağda sıralama seçicisi */
+.sortbar {
+  align-items: center;
+}
+
+.sortbar select {
+  margin-left: auto;
+  flex: none;
+  min-height: 44px;
+  padding: 0 30px 0 14px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: var(--ctl)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 10px center / 14px;
+  font: 700 13px var(--font);
+  appearance: none;
+}
+
+.sortbar .seg {
   display: none;
 }
 
@@ -4444,28 +4448,41 @@ dialog.ob .chip svg {
     visibility: hidden;
   }
 
-  /* Akım çipleri, ayraçla sıralamadan ayrılır */
-  .mapview[data-s="full"] .sbakim {
+  /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */
+  .mapview[data-s="full"] .sortbar .seg {
+    position: static;
     display: flex;
     flex: none;
-    gap: 6px;
-    padding-right: 8px;
-    border-right: 1px solid var(--line);
+    gap: 0;
+    border: 1px solid var(--line2);
+    border-radius: 999px;
+    background: var(--ctl);
   }
 
-  .sbakim .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .sortbar .seg .mbtn {
+    display: block;
+    width: auto;
+    min-width: 44px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: none;
+    color: var(--txt);
+    box-shadow: none;
   }
 
-  .sbakim .chip svg {
-    width: 16px;
-    height: 16px;
+  .sortbar .seg .mbtn[aria-pressed="true"] {
+    background: var(--fill);
+    color: var(--on-fill);
   }
 
-  .sbakim .chip i {
-    font-style: normal;
+  .sortbar .seg svg {
+    display: none;
+  }
+
+  .sortbar .seg .mbtn i {
+    font: 700 12.5px var(--font);
+    opacity: 1;
   }
 }
 
@@ -4493,11 +4510,9 @@ dialog.ob .chip svg {
   height: 20px;
 }
 
-/* Kampanyaları göster: kampanyalar başa kaysın diye içerik kısaysa altına boşluk */
-.sheet.det .sh-b::after {
-  content: "";
-  display: block;
-  height: var(--kamp-ek, 0);
+/* Kampanyaları göster: kampanyalar başa kayabilsin diye bölüm en az liste boyunda */
+.sheet.det #dkamp {
+  min-height: 100%;
 }
 
 /* Telefonda istasyon detayı yarım açıkken Kampanyaları göster düğmesinin altında biter (--yarim, yarim.ts ölçer) */

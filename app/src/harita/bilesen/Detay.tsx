@@ -326,10 +326,11 @@ function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
           </div>
         )}
       </div>
-      <div id="dkamp" />
-      {d.uygs.length >= 2 && secim && <UygulamaSecimi s0={s0} d={{ ...d, secim }} />}
-      <Kampanyalar s={s} list={here} />
-      <DetayBilgi s={s} here={here} uygSayisi={d.uygs.length} ag={ag} />
+      <div id="dkamp">
+        {d.uygs.length >= 2 && secim && <UygulamaSecimi s0={s0} d={{ ...d, secim }} />}
+        <Kampanyalar s={s} list={here} />
+        <DetayBilgi s={s} here={here} uygSayisi={d.uygs.length} ag={ag} />
+      </div>
     </>
   )
 }

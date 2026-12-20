@@ -179,16 +179,16 @@ export const AKIM: ["ac" | "dc" | "hpc", string, string][] = [
   ["hpc", "Çok hızlı DC: 120 kW ve üzeri", "DC+"],
 ]
 
-/** Akım düğmeleri: haritada (#seg) ya da telefonda liste tam açıkken sıralama satırının başında çip olarak (liste). */
-export function AkimDugmeleri({ liste = false }: { liste?: boolean }) {
+/** Akım düğmeleri: haritada ve (telefonda liste tam açıkken) liste araç satırında; görünüşü CSS'te (.sortbar .seg). */
+export function AkimDugmeleri() {
   const { akim } = useHarita(() => ({ akim: M.f.akim, cnt: M.cnt }))
   return (
-    <div className={liste ? "sbakim" : "seg"} id={liste ? undefined : "seg"} role="group" aria-label="Akım türü">
+    <div className="seg" role="group" aria-label="Akım türü">
       {AKIM.map(([v, t, k]) => (
         <button
           type="button"
           key={v}
-          className={liste ? "chip" : "mbtn"}
+          className="mbtn"
           title={t}
           aria-label={t}
           aria-pressed={akim.has(v)}

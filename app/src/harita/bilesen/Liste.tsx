@@ -1,9 +1,8 @@
 // Alt penceredeki liste: sıralama, yol üstünde yoldan çıkma uyarısı ve istasyon satırları.
 import { memo, useSyncExternalStore } from "react"
-import { CEVRE, logoMu } from "@/lib/cevre"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
-import { M, motor, useHarita, veri } from "../cekirdek/depo"
-import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
+import { M, motor, useHarita } from "../cekirdek/depo"
+import { mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
@@ -22,40 +21,20 @@ function siralamalar(yol: boolean): [Siralama, string][] {
     P.banka.length || P.uyg.length ? [["kamp", P.banka.length ? "Kartımla en ucuz" : "Uygulamamla en ucuz"]] : []
   return [["yakin", "En yakın"], ["ucuz", "En ucuz"], ...kart, ["guc", "En güçlü"], ["pahali", "En pahalı"]]
 }
-/** Yol üstünde süzülebilen yakın yerler (market, restoran, kafe, akaryakıt). */
-const YOL_CEVRE = CEVRE.filter(([bit]) => bit !== 16 && bit !== 32 && bit !== 64)
 
-/** Sıralama çipleri; yol üstünde aynı satırda yakınındaki yer süzgeci. */
+/** Liste araç satırı: solda akım (telefonda liste tam açıkken), sağda sıralama seçicisi. Yakındaki yer süzgeci filtre penceresinde. */
 function SiralamaCubugu() {
-  const { sort, yol, cevre } = useHarita(() => ({
-    sort: M.sort,
-    yol: !!M.yol,
-    cevre: M.f.cevre,
-    p: motor.surum,
-  }))
+  const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
   return (
-    <div className="sortbar" role="group" aria-label="Sırala">
-      <AkimDugmeleri liste />
-      {siralamalar(yol).map(([v, l]) => (
-        <button type="button" key={v} className="chip" aria-pressed={sort === v} onClick={() => siralamaSec(v)}>
-          {l}
-        </button>
-      ))}
-      {yol && veri.cevreVar && <span className="sbay" aria-hidden="true" />}
-      {yol &&
-        veri.cevreVar &&
-        YOL_CEVRE.map(([bit, simge, ad]) => (
-          <button
-            type="button"
-            key={bit}
-            className="chip"
-            aria-pressed={!!(cevre & bit)}
-            aria-label={`Yakınında ${ad}`}
-            onClick={() => cevreSec(bit)}
-          >
-            {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {ad.split(" ")[0]}
-          </button>
+    <div className="sortbar">
+      <AkimDugmeleri />
+      <select aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
+        {siralamalar(yol).map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
         ))}
+      </select>
     </div>
   )
 }
