@@ -161,8 +161,8 @@ function HaritaAlani() {
           <Ileti />
           <AkimDugmeleri />
           <YukleOneri />
-          <Atif />
         </div>
+        <Atif />
         <IlkKurulum />
         <AltPanel ust={ust} />
       </>

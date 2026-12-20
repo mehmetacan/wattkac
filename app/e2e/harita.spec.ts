@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { durumYanitla, haritaAc as ac, kutu, listeDurulsun, listeyiAc } from "./yardimci"
+import { durumYanitla, haritaAc as ac, kutu, listeDurulsun, listeyiAc, mobil } from "./yardimci"
 import { yalnizcaBurada } from "./kosul"
 
 // Harita sayfası (/harita/): konum İstanbul (Beşiktaş). Harita döşemeleri dış sunucudan alınmaz (boş yanıt).
@@ -376,4 +376,22 @@ test("veri kaynakları listenin sonunda değil haritanın köşesinde küçük a
   await expect(atif).toBeVisible()
   await expect(atif).not.toContainText("Leaflet")
   await expect(page.locator("#sheet")).not.toContainText("Veri: EPDK")
+})
+
+test("atıf pencereyle kaymaz: kapalı pencerenin üstünde görünür, pencere açılınca altında kalır", async ({ page }) => {
+  yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
+  await ac(page)
+  const atif = page.locator("#v-harita .atif")
+  const ilk = await kutu(atif)
+  const sheet = await kutu(page.locator("#sheet"))
+  expect(ilk.y + ilk.height).toBeLessThanOrEqual(sheet.y + 1)
+  await listeyiAc(page)
+  await page.waitForTimeout(400)
+  expect((await kutu(atif)).y).toBe(ilk.y)
+  // Açık pencere atıfın üstünde (atıfın ortasındaki öğe pencereye ait)
+  const ust = await page.evaluate(
+    ([x, y]) => !!document.elementFromPoint(x, y)?.closest("#sheet"),
+    [ilk.x + ilk.width / 2, ilk.y + ilk.height / 2],
+  )
+  expect(ust).toBe(true)
 })

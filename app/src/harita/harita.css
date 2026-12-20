@@ -1095,11 +1095,13 @@
   }
 
   .sheet.surukle,
-  /* Veri kaynakları: düğmelerin altındaki boşlukta, sağda küçük yazı */
-  .panel-ust .atif {
+  /* Veri kaynakları: haritanın sağ alt köşesinde sabit küçük yazı; pencereyle kaymaz, kapalı pencerenin hemen üstünde
+     görünür, pencere açılınca altında kalır (masaüstünde haritanın köşesinde) */
+  .atif {
     position: absolute;
     right: 8px;
-    bottom: 0;
+    bottom: var(--tutamak, 64px);
+    z-index: 1000;
     margin: 0;
     padding: 0 5px;
     border-radius: 6px 6px 0 0;
@@ -1110,7 +1112,7 @@
     pointer-events: auto;
   }
 
-  .panel-ust .atif a {
+  .atif a {
     color: var(--pri);
   }
 
@@ -2174,6 +2176,10 @@
 
     .panel-ust {
       transform: none;
+    }
+
+    .atif {
+      bottom: 0;
     }
 
     .sh-b {
