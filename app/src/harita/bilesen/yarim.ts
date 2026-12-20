@@ -15,7 +15,7 @@ export function useYarimDetay() {
   useEffect(() => {
     const o = ozet.current
     if (!o) return
-    const g = new ResizeObserver(() => yarimAyarla(Math.ceil(dkampa(E.sheet) + 10)))
+    const g = new ResizeObserver(() => yarimAyarla(Math.ceil(dkampa(E.sheet))))
     g.observe(o)
     return () => {
       g.disconnect()

@@ -84,7 +84,7 @@ test("listedeki kart rozetindeki sayı detaydaki banka kartı kampanyası sayıs
   await expect(page.locator(".lbl.bk + .cmps > .cmp")).toHaveCount(n)
 })
 
-test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {
+test("anlık durum soket satırında boş/toplam olarak gösterilir, boş soket varsa yeşil", async ({ page }) => {
   await durumYanitla(page, "bos")
   await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
   await ac(page)
@@ -97,9 +97,10 @@ test("anlık durum renkli soket kutularıyla gösterilir", async ({ page }) => {
     const d = page.locator("#durum")
     if (await d.count()) {
       await expect(d).not.toHaveAttribute("aria-busy", "true")
-      if (await d.locator(".sk-k i.b").count()) {
-        await expect(d).toHaveAttribute("aria-label", /^Şimdi: \d+ boş/)
-        await expect(d.locator(".sk-t")).toContainText("boş")
+      if (await d.locator("b").count()) {
+        await expect(d).toHaveClass(/\bbos\b/)
+        await expect(d.locator("b")).toHaveText(/^\d+\/\d+$|^Boş$/)
+        await expect(d).toContainText(/Şimdi: \d+ boş/)
         bulundu = true
       }
     }

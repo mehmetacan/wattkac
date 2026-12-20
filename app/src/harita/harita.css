@@ -3717,111 +3717,6 @@ dialog.ob .chip svg {
   padding-top: 2px;
 }
 
-/* Soket durumu: her soket bir kutu */
-.sk {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 4px 0 12px;
-  min-height: 24px;
-}
-
-.sk-k {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.sk-k i {
-  display: block;
-  width: 18px;
-  height: 22px;
-  border-radius: 6px;
-  background: var(--line2);
-  position: relative;
-}
-
-.sk-k i::after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  right: 5px;
-  bottom: 4px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 75%);
-}
-
-.sk-k i.b {
-  background: var(--g);
-}
-
-.sk-k i.d {
-  background: var(--amber-dot);
-}
-
-.sk-k i.a {
-  background: var(--r);
-}
-
-.sk-k i.u {
-  background: var(--line2);
-}
-
-.sk-k small {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mut);
-  margin-left: 2px;
-}
-
-.sk.bekle .sk-k i {
-  animation: skNabiz 1.2s ease-in-out infinite;
-}
-
-@keyframes skNabiz {
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sk.bekle .sk-k i {
-    animation: none;
-  }
-}
-
-.sk-t {
-  display: inline-flex;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--mut);
-}
-
-.sk-t b {
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.sk-t .b b {
-  color: var(--g);
-}
-
-.sk-t .d b {
-  color: var(--amber-dot);
-}
-
-.sk-t .a b {
-  color: var(--r);
-}
-
-.sk-t.sn {
-  font-size: 13px;
-}
-
 /* Fiyat + tür/güç/soket kutuları */
 .dbil {
   display: grid;
@@ -4003,7 +3898,7 @@ dialog.ob .chip svg {
 }
 
 .sheet.det .dacts {
-  margin-top: 0;
+  margin: 0 0 12px;
 }
 
 /* Detay tam açılınca haritanın üstünü örter: arama, süzgeçler ve harita düğmeleri gizlenir */
@@ -4505,16 +4400,39 @@ dialog.ob .chip svg {
   }
 }
 
-/* İstasyon detayı: anlık durumun sağında yol tarifi (hata bildir düğmesinin altında, aynı hizada) */
+/* İstasyon detayı: fiyat ve soketlerin sağında yol tarifi (hata bildir düğmesinin altında, aynı hizada) */
 .dust {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin: 4px 0 12px;
 }
 
-.dust > .sk {
+.dust > .dbil {
   flex: 1;
-  min-width: 0;
+  margin: 0;
+}
+
+/* Soket satırında anlık durum: boş/toplam belirgin, soket türü küçük ve silik; boş soket varsa simge yeşil */
+.dtk .ds2.bos svg {
+  color: var(--g);
+}
+
+.dtk .ds2.bos b {
+  color: var(--g);
+}
+
+.dtk .ds2.dolu b {
+  color: var(--amber-fg);
+}
+
+.dtk .ds2 .ekr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .dust .dyon {

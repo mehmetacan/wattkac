@@ -44,12 +44,12 @@ test("telefonda yarım detay Kampanyaları göster düğmesinin altında biter",
   const dugme = await kampanyaliAc(page)
   await expect(page.locator(".mapview")).toHaveAttribute("data-s", "half")
   await expect(dugme).toBeInViewport({ ratio: 1 })
-  // Düğmenin altındaki ilk bölüm (uygulama seçimi ya da kampanyalar) görünmez: pencere düğmeden hemen sonra biter
+  // Düğmenin altındaki ilk bölümün (uygulama seçimi ya da "Banka kartıyla") hiçbir pikseli görünmez
   await expect(async () => {
     const [alt, ekran] = await page.evaluate(() => [
-      document.getElementById("dkamp")?.getBoundingClientRect().top ?? 0,
+      document.querySelector("#dkamp > *")?.getBoundingClientRect().top ?? 0,
       document.getElementById("sheet")?.parentElement?.getBoundingClientRect().bottom ?? 0,
     ])
-    expect(alt).toBeGreaterThan(ekran - 20)
+    expect(alt).toBeGreaterThanOrEqual(ekran - 0.5)
   }).toPass()
 })

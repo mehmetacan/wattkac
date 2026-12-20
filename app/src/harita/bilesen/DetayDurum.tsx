@@ -1,10 +1,9 @@
-// İstasyon detayında anlık soket durumu: her soket bir kutu (yeşil boş, turuncu dolu, kırmızı arızalı, gri bilinmiyor).
+// İstasyon detayında anlık soket durumu: soket satırında boş/toplam (ör. 3/4), boş soket varsa simge yeşil.
 import { useEffect, useState } from "react"
 import { DURUM_AG, durumDetay, type Detay as DurumSonuc, type Ham } from "@/motor/durum"
 import type { HIst } from "../cekirdek/tipler"
 
 type Sayac = { bos: number; dolu: number; ar: number; bil: number }
-const SK_EN_COK = 12
 
 const nesneMi = (x: Ham): x is { bos?: number; dolu?: number; ariza?: number } =>
   typeof x === "object" && Number.isInteger(x.bos) && Number.isInteger(x.dolu)
@@ -38,38 +37,6 @@ export const canliCalisiyor = (d: DurumSonuc | undefined) =>
     x => x === "bos" || x === "sarj" || (typeof x === "object" && ((x.bos || 0) > 0 || (x.dolu || 0) > 0)),
   )
 
-function Kutular({ n }: { n: Sayac }) {
-  const l = [
-    ...Array<string>(n.bos).fill("b"),
-    ...Array<string>(n.dolu).fill("d"),
-    ...Array<string>(n.ar).fill("a"),
-    ...Array<string>(n.bil).fill("u"),
-  ].map((k, i) => ({ k, id: k + i }))
-  const fazla = l.length - SK_EN_COK
-  return (
-    <span className="sk-k" aria-hidden="true">
-      {l.slice(0, SK_EN_COK).map(x => (
-        <i key={x.id} className={x.k} />
-      ))}
-      {fazla > 0 && <small>+{fazla}</small>}
-    </span>
-  )
-}
-
-function Bekliyor({ adet }: { adet: number }) {
-  const kutular = Array.from({ length: Math.min(Math.max(adet, 1), SK_EN_COK) }, (_, i) => "u" + i)
-  return (
-    <div className="sk bekle" id="durum" aria-live="polite" aria-busy="true">
-      <span className="sk-k" aria-hidden="true">
-        {kutular.map(id => (
-          <i key={id} className="u" />
-        ))}
-      </span>
-      <span className="sk-t sn">Durum alınıyor…</span>
-    </div>
-  )
-}
-
 /** Ekran okuyucu ve ipucu için durumun tam cümlesi. */
 const durumCumlesi = (n: Sayac, dolu: string, birim: string) =>
   [
@@ -84,39 +51,17 @@ const durumCumlesi = (n: Sayac, dolu: string, birim: string) =>
 /** Ağın dolu soket için kullandığı söz; EPDK verisinde yalnızca "dolu". */
 const doluSozu = (ag: string) => (ag === "epdk" ? "dolu" : DURUM_AG[ag].dolu || "şarj ediyor")
 
-export function DurumSatir({ ag, d, adet }: { ag: string; d: DurumSonuc | undefined; adet: number }) {
-  if (d === undefined) return <Bekliyor adet={adet} />
+/** EPDK istasyon başına tek durum verir: sayı yerine "Boş" / "Dolu". */
+const tekDurum = (bos: number) => (bos ? "Boş" : "Dolu")
+
+export type SoketOzet = { bos: number; oran: string; cumle: string }
+
+/** Soket satırı için anlık durum: "3/4" (boş/toplam; EPDK'da tek durum) ve ekran okuyucu cümlesi; bilinmiyorsa null. */
+export function soketOzeti(ag: string, d: DurumSonuc | undefined): SoketOzet | null {
   const n = d ? sayac(ag, d) : null
-  if (!n)
-    return (
-      <div className="sk" id="durum" aria-live="polite">
-        <span className="sk-t sn">{d ? "Anlık durum bilinmiyor" : "Anlık durum alınamadı"}</span>
-      </div>
-    )
-  const dolu = doluSozu(ag)
-  const ad = durumCumlesi(n, dolu, DURUM_AG[ag].birim)
-  return (
-    <div className="sk" id="durum" aria-live="polite" role="status" aria-label={"Şimdi: " + ad} title={"Şimdi: " + ad}>
-      <Kutular n={n} />
-      <span className="sk-t" aria-hidden="true">
-        {n.bos > 0 && (
-          <span className="b">
-            <b>{n.bos}</b> boş
-          </span>
-        )}
-        {n.dolu > 0 && (
-          <span className="d">
-            <b>{n.dolu}</b> {dolu === "şarj ediyor" ? "dolu" : dolu}
-          </span>
-        )}
-        {n.ar > 0 && (
-          <span className="a">
-            <b>{n.ar}</b> arızalı
-          </span>
-        )}
-      </span>
-    </div>
-  )
+  if (!n) return null
+  const oran = ag === "epdk" ? tekDurum(n.bos) : `${n.bos}/${n.bos + n.dolu + n.ar + n.bil}`
+  return { bos: n.bos, oran, cumle: "Şimdi: " + durumCumlesi(n, doluSozu(ag), DURUM_AG[ag].birim) }
 }
 
 /** Seçili istasyonun anlık durumu: detay açılınca bir istek; kapanınca ya da başka istasyon seçilince iptal. */

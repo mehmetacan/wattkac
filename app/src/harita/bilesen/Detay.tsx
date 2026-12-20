@@ -1,4 +1,4 @@
-// İstasyon detayı: anlık durum, fiyat, soketler, yakındaki yerler, uygulama seçimi, kampanyalar ve bilgi kaynağı.
+// İstasyon detayı: fiyat, soketler ve anlık durumu, yakındaki yerler, uygulama seçimi, kampanyalar ve bilgi kaynağı.
 import { memo, type ReactNode } from "react"
 import { TipDugme } from "@/components/ipucu"
 import { IC, U } from "@/components/simge"
@@ -14,7 +14,7 @@ import type { HIst } from "../cekirdek/tipler"
 import { sapmaTxt } from "../cekirdek/sapma"
 import { yolIleriTxt } from "../cekirdek/yol"
 import { DetayBilgi } from "./DetayBilgi"
-import { canliCalisiyor, DurumSatir, useDurum } from "./DetayDurum"
+import { canliCalisiyor, soketOzeti, useDurum, type SoketOzet } from "./DetayDurum"
 import { Kampanyalar } from "./DetayKampanya"
 import { netCumle, ozelOlabilir } from "./detayMetin"
 import { kampanyalariAc, useYarimDetay } from "./yarim"
@@ -69,20 +69,23 @@ const Simsek = () => (
   </svg>
 )
 
-/** Fiyat, akım türü ve güç, soket türleri. */
-function Teknik({ s }: { s: HIst }) {
+/** Anlık durum: undefined alınıyor, null bilinmiyor; ağın anlık durumu yoksa durum alanı yok. */
+type Canli = { ag: string | null; d: SoketOzet | null | undefined }
+
+/** Fiyat, akım türü ve güç, soket türleri (anlık durum soket satırında). */
+function Teknik({ s, c }: { s: HIst; c: Canli }) {
   const tur = [s.hasAc && "AC", s.hasDc && "DC"].filter(Boolean).join(" ve ")
   const guc = [tur, s.kw ? `${Math.round(s.kw)} kW` : ""].filter(Boolean).join(" · ")
   if (!s.price && !guc && !s.types.length) return null
   return (
     <div className="dbil">
       {s.price && <DetayFiyat s={s} p={s.price} />}
-      <GucSoket s={s} guc={guc} />
+      <GucSoket s={s} guc={guc} c={c} />
     </div>
   )
 }
 
-function GucSoket({ s, guc }: { s: HIst; guc: string }) {
+function GucSoket({ s, guc, c }: { s: HIst; guc: string; c: Canli }) {
   if (!guc && !s.types.length) return null
   return (
     <div className="dtk">
@@ -92,16 +95,33 @@ function GucSoket({ s, guc }: { s: HIst; guc: string }) {
           {guc}
         </span>
       )}
-      {s.types.length > 0 && (
-        <span className="ds2" title="Soket türü ve aynı anda şarj edilebilen araç sayısı">
-          <U id={s.hasDc ? "s-dc" : "s-ac"} />
-          <span>
-            {s.types.join(", ")}
-            {s.count ? <small> · {s.count} araç</small> : null}
-          </span>
+      {s.types.length > 0 && <Soketler s={s} c={c} />}
+    </div>
+  )
+}
+
+/** "CCS · 4 araç"; anlık durum gelince "3/4 CCS" (boş/toplam), boş soket varsa simge yeşil. */
+function Soketler({ s, c }: { s: HIst; c: Canli }) {
+  const o = c.d
+  const canli = c.ag ? { id: "durum", "aria-live": "polite" as const, "aria-busy": o === undefined } : {}
+  const tur = s.types.join(", ")
+  let cls = "ds2"
+  if (o) cls += o.bos ? " bos" : " dolu"
+  return (
+    <span className={cls} title={o ? o.cumle : "Soket türü ve aynı anda şarj edilebilen araç sayısı"} {...canli}>
+      <U id={s.hasDc ? "s-dc" : "s-ac"} />
+      {o ? (
+        <span>
+          <span className="ekr">{o.cumle}</span>
+          <b aria-hidden="true">{o.oran}</b> <small>{tur}</small>
+        </span>
+      ) : (
+        <span>
+          {tur}
+          {s.count ? <small> · {s.count} araç</small> : null}
         </span>
       )}
-    </div>
+    </span>
   )
 }
 
@@ -302,7 +322,7 @@ function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
       <div ref={ozet}>
         {ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}
         <div className="dust">
-          {ag && <DurumSatir ag={ag} d={dd} adet={s.count || 0} />}
+          <Teknik s={s} c={{ ag, d: ag && dd !== undefined ? soketOzeti(ag, dd) : undefined }} />
           <button
             type="button"
             className="dhb dyon"
@@ -315,7 +335,6 @@ function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
           </button>
         </div>
         <Uyarilar s={s} canli={canli} />
-        <Teknik s={s} />
         <Yakinda s={s} />
         <Ekler s={s} yol={yol} />
         {here.length > 0 && (
