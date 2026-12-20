@@ -4433,11 +4433,39 @@ dialog.ob .chip svg {
   }
 }
 
-/* Telefonda liste tam açıkken haritanın düğmeleri (AC/DC, konum, kaynaklar) pencereyle yukarı kayıp arama kutusunun
-   ve yol şeridinin üstüne biniyordu: gizlenir */
+/* Telefonda liste tam açıkken haritanın düğmeleri pencereyle yukarı kayıp arama kutusunun ve yol şeridinin üstüne
+   biniyordu: gizlenir. AC/DC süzgeci yerine sıralama satırının başında çip olarak görünür (yalnızca o zaman). */
+.sbakim {
+  display: none;
+}
+
 @media (width <= 899px) {
   .mapview[data-s="full"] .panel-ust:not(.surukle) {
     visibility: hidden;
+  }
+
+  /* Akım çipleri, ayraçla sıralamadan ayrılır */
+  .mapview[data-s="full"] .sbakim {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    padding-right: 8px;
+    border-right: 1px solid var(--line);
+  }
+
+  .sbakim .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .sbakim .chip svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sbakim .chip i {
+    font-style: normal;
   }
 }
 

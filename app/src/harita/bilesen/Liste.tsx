@@ -9,6 +9,7 @@ import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
 import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
+import { AkimDugmeleri } from "./Ustler"
 
 function siralamalar(yol: boolean): [Siralama, string][] {
   const P = motor.K.profil
@@ -34,6 +35,7 @@ function SiralamaCubugu() {
   }))
   return (
     <div className="sortbar" role="group" aria-label="Sırala">
+      <AkimDugmeleri liste />
       {siralamalar(yol).map(([v, l]) => (
         <button type="button" key={v} className="chip" aria-pressed={sort === v} onClick={() => siralamaSec(v)}>
           {l}

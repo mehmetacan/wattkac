@@ -176,6 +176,23 @@ test("akım türü düğmesi haritayı süzer", async ({ page }) => {
   await expect(page.locator("#sh-h b")).not.toHaveText(once)
 })
 
+test("telefonda liste tam açıkken akım süzgeci listenin başında; haritadakiyle aynı durum", async ({ page }) => {
+  yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
+  await ac(page)
+  await listeyiAc(page)
+  await page.locator("#handle").click()
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
+  const grup = page.getByRole("group", { name: "Akım türü" })
+  await expect(grup).toHaveCount(1)
+  await expect(page.locator("#seg")).toBeHidden()
+  const dc = grup.getByRole("button", { name: /^DC: hızlı/ })
+  await expect(dc).toBeInViewport()
+  await dc.click()
+  await expect(dc).toHaveAttribute("aria-pressed", "true")
+  await page.locator("#handle").click()
+  await expect(page.locator("#seg").getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute("aria-pressed", "true")
+})
+
 test("yer arama: il/ilçe sonucuna dokununca yer kartı açılır", async ({ page }) => {
   await ac(page)
   const q = page.getByRole("combobox", { name: /^Yer ara/ })
