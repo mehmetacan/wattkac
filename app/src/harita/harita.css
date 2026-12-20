@@ -4483,3 +4483,40 @@ dialog.ob .chip svg {
     visibility: hidden;
   }
 }
+
+/* İstasyon detayı: anlık durumun sağında yol tarifi (hata bildir düğmesinin altında, aynı hizada) */
+.dust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dust > .sk {
+  flex: 1;
+  min-width: 0;
+}
+
+.dust .dyon {
+  margin-left: auto;
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
+}
+
+.dust .dyon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Kampanyaları göster: kampanyalar başa kaysın diye içerik kısaysa altına boşluk */
+.sheet.det .sh-b::after {
+  content: "";
+  display: block;
+  height: var(--kamp-ek, 0);
+}
+
+/* Konum düğmesi: halka koyu, ortadaki nokta mavi; takipte tümü mavi */
+.locbtn.takip {
+  background: var(--glass);
+  color: #1a73e8;
+}
