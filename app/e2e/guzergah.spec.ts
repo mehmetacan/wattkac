@@ -72,6 +72,8 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await expect(page.getByRole("combobox", { name: "Sırala" })).toHaveValue("yol")
   await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
+  // Yakındaki yer çipleri araç satırının altında (simgeye gerek kalmadan) görünür
+  await expect(page.getByRole("group", { name: "Yakınında" }).getByRole("button").first()).toBeInViewport()
 })
 
 test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeniden kurulur", async ({ page }) => {

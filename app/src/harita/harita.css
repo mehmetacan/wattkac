@@ -4423,6 +4423,25 @@ dialog.ob .chip svg {
    diye gizlenir), sağda sıralama seçicisi */
 .sortbar {
   align-items: center;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+/* Yol üstünde yakındaki yer çipleri: araç satırının altında tam genişlikte, yatay kayar */
+.sbcevre {
+  flex: 0 0 calc(100% + 24px);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 2px -12px 0;
+  padding: 2px 12px;
+  scrollbar-width: none;
+}
+
+.sbcevre .chip {
+  min-height: 44px;
+  padding: 5px 12px;
+  font-size: 13px;
 }
 
 .sortbar select {

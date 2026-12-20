@@ -1,8 +1,9 @@
 // Alt penceredeki liste: sıralama, yol üstünde yoldan çıkma uyarısı ve istasyon satırları.
 import { memo, useSyncExternalStore } from "react"
+import { CEVRE, logoMu } from "@/lib/cevre"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
-import { M, motor, useHarita } from "../cekirdek/depo"
-import { mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
+import { M, motor, useHarita, veri } from "../cekirdek/depo"
+import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
@@ -22,7 +23,30 @@ function siralamalar(yol: boolean): [Siralama, string][] {
   return [["yakin", "En yakın"], ["ucuz", "En ucuz"], ...kart, ["guc", "En güçlü"], ["pahali", "En pahalı"]]
 }
 
-/** Liste araç satırı: solda akım (telefonda liste tam açıkken), sağda sıralama seçicisi. Yakındaki yer süzgeci filtre penceresinde. */
+/** Yol üstünde yakındaki yer süzgeci (market, restoran, kafe, akaryakıt): araç satırının altında, yatay kayan çipler. */
+const YOL_CEVRE = CEVRE.filter(([bit]) => bit !== 16 && bit !== 32 && bit !== 64)
+
+function CevreCipleri() {
+  const cevre = useHarita(() => M.f.cevre)
+  return (
+    <div className="sbcevre" role="group" aria-label="Yakınında">
+      {YOL_CEVRE.map(([bit, simge, ad]) => (
+        <button
+          type="button"
+          key={bit}
+          className="chip"
+          aria-pressed={!!(cevre & bit)}
+          aria-label={`Yakınında ${ad}`}
+          onClick={() => cevreSec(bit)}
+        >
+          {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {ad.split(" ")[0]}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Liste araç satırı: solda akım (telefonda liste tam açıkken), sağda sıralama seçicisi; yol üstünde altında yakındaki yer çipleri. */
 function SiralamaCubugu() {
   const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
   return (
@@ -35,6 +59,7 @@ function SiralamaCubugu() {
           </option>
         ))}
       </select>
+      {yol && veri.cevreVar && <CevreCipleri />}
     </div>
   )
 }
