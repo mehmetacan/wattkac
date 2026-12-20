@@ -4413,17 +4413,20 @@ dialog.ob .chip svg {
   margin: 0;
 }
 
-/* Soket satırında anlık durum: boş/toplam belirgin, soket türü küçük ve silik; boş soket varsa simge yeşil */
+/* Soket satırında anlık durum: boş/toplam belirgin, soket türü küçük ve silik; boş soket varsa simge yeşil, hiç yoksa kırmızı */
 .dtk .ds2.bos svg {
   color: var(--g);
+  stroke: currentcolor;
 }
 
 .dtk .ds2.bos b {
   color: var(--g);
 }
 
+.dtk .ds2.dolu svg,
 .dtk .ds2.dolu b {
-  color: var(--amber-fg);
+  color: var(--r);
+  stroke: currentcolor;
 }
 
 .dtk .ds2 .ekr {
