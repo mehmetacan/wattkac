@@ -148,6 +148,8 @@ export function useHarita<T>(sec: () => T, esit: (a: T, b: T) => boolean = sigEs
 
 /** Alt pencerenin konumunu değiştirir; DOM'a hemen yazılır ki geçiş animasyonu aynı karede başlasın. */
 export function sheetDurum(s: Durum) {
+  // Detay yarıma inince baştan görünür (yarım pencere özetin altında biter; kaydırılmış kalırsa altta yarım öğe görünür)
+  if (s === "half" && M.sel && E.shb) E.shb.scrollTop = 0
   M.s = s
   if (E.view) E.view.dataset.s = s
   degisti()
@@ -172,9 +174,16 @@ export function panelSirasi(): Durum[] {
 const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
 /** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */
 export const tutamak = () => E.shb?.offsetTop || 64
+/** İstasyon detayında yarım pencere içeriğe göre (Kampanyaları göster düğmesinin altına kadar); 0 ise oran kullanılır. */
+let yarimDetay = 0
+export function yarimAyarla(px: number) {
+  yarimDetay = px
+  if (px) E.view?.style.setProperty("--yarim", `${px}px`)
+  else E.view?.style.removeProperty("--yarim")
+}
 export function panelYuksekligi(s: Durum, H: number) {
   if (s === "peek") return tutamak()
-  if (s === "half") return H * PANEL_ORAN.half
+  if (s === "half") return M.sel && yarimDetay ? Math.min(yarimDetay, H) : H * PANEL_ORAN.half
   return H * (M.sel ? PANEL_ORAN.detay : PANEL_ORAN.full)
 }
 /** Alt pencerenin haritayı örttüğü yükseklik (en çok haritanın `oran` kadarı); masaüstünde 0. */

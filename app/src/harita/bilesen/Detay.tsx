@@ -1,5 +1,5 @@
 // İstasyon detayı: anlık durum, fiyat, soketler, yakındaki yerler, uygulama seçimi, kampanyalar ve bilgi kaynağı.
-import { memo, useEffect, type ReactNode } from "react"
+import { memo, type ReactNode } from "react"
 import { TipDugme } from "@/components/ipucu"
 import { IC, U } from "@/components/simge"
 import { sayi, uzaklik } from "@/lib/bicim"
@@ -8,7 +8,7 @@ import { pretty, safeUrl } from "@/lib/metin"
 import { durumAg } from "@/motor/durum"
 import { akimOk, type Fiyat, type IstasyonUygulamasi } from "@/motor/kampanya"
 import { markaStili } from "@/lib/marka"
-import { E, genis, M, motor, sheetDurum, useHarita } from "../cekirdek/depo"
+import { M, motor, useHarita } from "../cekirdek/depo"
 import { detayHazirla, duygSec } from "../cekirdek/detay"
 import type { HIst } from "../cekirdek/tipler"
 import { sapmaTxt } from "../cekirdek/sapma"
@@ -17,6 +17,7 @@ import { DetayBilgi } from "./DetayBilgi"
 import { canliCalisiyor, DurumSatir, useDurum } from "./DetayDurum"
 import { Kampanyalar } from "./DetayKampanya"
 import { netCumle, ozelOlabilir } from "./detayMetin"
+import { kampanyalariAc, useYarimDetay } from "./yarim"
 
 const TL = ({ v }: { v: number }) => (
   <>
@@ -283,41 +284,6 @@ function Uyarilar({ s, canli }: { s: HIst; canli: boolean | null }) {
   )
 }
 
-/** Kampanyaların başı (#dkamp) listenin tepesine gelsin: içerik yetmiyorsa altına o kadar boşluk (--kamp-ek) eklenir. */
-function kampanyayaKaydir() {
-  const b = E.shb,
-    k = document.getElementById("dkamp")
-  if (!b || !k) return
-  b.style.removeProperty("--kamp-ek")
-  const hedef = k.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop
-  const ek = hedef - (b.scrollHeight - b.clientHeight)
-  if (ek > 0) b.style.setProperty("--kamp-ek", `${Math.ceil(ek)}px`)
-  b.scrollTo({ top: hedef, behavior: "smooth" })
-}
-
-/** Kampanyalar detayın aşağısında kalıyor: dokununca pencere yukarı uzar ve kampanyalar başa gelir. */
-function KampanyaDugmesi() {
-  useEffect(
-    () => () => {
-      E.shb?.style.removeProperty("--kamp-ek")
-    },
-    [],
-  )
-  const ac = () => {
-    const dar = !genis()
-    if (dar) sheetDurum("full")
-    // Pencere açılış geçişi (0,22 sn) bitince ölçülür
-    setTimeout(kampanyayaKaydir, dar ? 260 : 0)
-  }
-  return (
-    <div className="dacts">
-      <button type="button" className="btn primary" aria-controls="dkamp" onClick={ac}>
-        Kampanyaları göster
-      </button>
-    </div>
-  )
-}
-
 function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   const { yol } = useHarita(() => ({
     yol: !!M.yol,
@@ -330,28 +296,37 @@ function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
   const { s, here, secim } = d
   // Anlık durum bilgisi geldiyse (çalışıyor ya da değil) sabah listesindeki arıza notu gösterilmez
   const canli = ag && dd ? canliCalisiyor(dd) : null
+  const ozet = useYarimDetay()
   return (
     <>
-      {ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}
-      <div className="dust">
-        {ag && <DurumSatir ag={ag} d={dd} adet={s.count || 0} />}
-        <button
-          type="button"
-          className="dhb dyon"
-          aria-haspopup="dialog"
-          aria-label="Yol tarifi al"
-          title="Yol tarifi al"
-          onClick={onYol}
-        >
-          <U id="s-yon" />
-        </button>
+      <div ref={ozet}>
+        {ozelOlabilir(s) && <div className="ozel">Halka açık olmayabilir · konut / site otoparkı</div>}
+        <div className="dust">
+          {ag && <DurumSatir ag={ag} d={dd} adet={s.count || 0} />}
+          <button
+            type="button"
+            className="dhb dyon"
+            aria-haspopup="dialog"
+            aria-label="Yol tarifi al"
+            title="Yol tarifi al"
+            onClick={onYol}
+          >
+            <U id="s-yon" />
+          </button>
+        </div>
+        <Uyarilar s={s} canli={canli} />
+        <Teknik s={s} />
+        <Yakinda s={s} />
+        <Ekler s={s} yol={yol} />
+        {here.length > 0 && (
+          <div className="dacts">
+            <button type="button" className="btn primary" aria-controls="dkamp" onClick={kampanyalariAc}>
+              Kampanyaları göster
+            </button>
+          </div>
+        )}
       </div>
-      <Uyarilar s={s} canli={canli} />
-      <Teknik s={s} />
-      <Yakinda s={s} />
-      <Ekler s={s} yol={yol} />
-      {here.length > 0 && <KampanyaDugmesi />}
-      <div className="dkamp" id="dkamp" />
+      <div id="dkamp" />
       {d.uygs.length >= 2 && secim && <UygulamaSecimi s0={s0} d={{ ...d, secim }} />}
       <Kampanyalar s={s} list={here} />
       <DetayBilgi s={s} here={here} uygSayisi={d.uygs.length} ag={ag} />
