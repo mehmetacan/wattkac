@@ -4362,8 +4362,14 @@ dialog.ob .chip svg {
     visibility: hidden;
   }
 
+  /* Liste yarım açıkken de akım süzgeci listenin başında; haritadaki yalnızca pencere kapalıyken */
+  .mapview:not(.detay)[data-s="half"] .panel-ust .seg {
+    display: none;
+  }
+
   /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */
-  .mapview[data-s="full"] .sortbar .seg {
+  .mapview[data-s="full"] .sortbar .seg,
+  .mapview[data-s="half"] .sortbar .seg {
     position: static;
     display: flex;
     flex: none;

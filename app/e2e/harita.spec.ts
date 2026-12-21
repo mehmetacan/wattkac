@@ -48,7 +48,7 @@ test("listeden istasyon açılıp geri dönülünce harita eski görünüme dön
   await listeyiAc(page)
   const imza = await listeDurulsun(page),
     once = await imza()
-  await page.locator(".stn").nth(2).click()
+  await page.locator(".stn").first().click()
   await expect(page.locator(".dhead")).toBeVisible()
   await page.waitForTimeout(1200) // istasyona yaklaşma bitsin
   await page.getByRole("button", { name: "Listeye dön" }).click()
@@ -177,24 +177,34 @@ test("akım türü düğmesi haritayı süzer", async ({ page }) => {
   await expect(page.locator("#sh-h b")).not.toHaveText(once)
 })
 
-test("telefonda liste tam açıkken akım süzgeci listenin başında; haritadakiyle aynı durum", async ({ page }) => {
+test("telefonda liste açıkken akım süzgeci ve yakındaki yer çipleri listede; pencere kapalıyken akım haritada", async ({
+  page,
+}) => {
   yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
   await ac(page)
   await listeyiAc(page)
+  const v = page.locator("#v-harita")
+  await expect(v).toHaveAttribute("data-s", "half")
+  const harita = page.locator(".panel-ust .seg")
+  const liste = page.locator(".sortbar .seg")
+  await expect(harita).toBeHidden()
+  await expect(liste).toBeVisible()
+  await expect(page.getByRole("group", { name: "Yakınında" }).getByRole("button").first()).toBeVisible()
   await page.locator("#handle").click()
-  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
-  const grup = page.getByRole("group", { name: "Akım türü" })
-  await expect(grup).toHaveCount(1)
-  await expect(page.locator(".panel-ust .seg")).toBeHidden()
-  const dc = grup.getByRole("button", { name: /^DC: hızlı/ })
+  await expect(v).toHaveAttribute("data-s", "full")
+  await expect(harita).toBeHidden()
+  const dc = liste.getByRole("button", { name: /^DC: hızlı/ })
   await expect(dc).toBeInViewport()
   await dc.click()
   await expect(dc).toHaveAttribute("aria-pressed", "true")
-  await page.locator("#handle").click()
-  await expect(page.locator(".panel-ust .seg").getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  )
+  // Tutamağa dokundukça pencere küçülür: kapalı olana dek
+  await expect(async () => {
+    if ((await v.getAttribute("data-s")) !== "peek") await page.locator("#handle").click()
+    await expect(v).toHaveAttribute("data-s", "peek", { timeout: 800 })
+  }).toPass()
+  await expect(v).toHaveAttribute("data-s", "peek")
+  await expect(harita).toBeVisible()
+  await expect(harita.getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute("aria-pressed", "true")
 })
 
 test("yer arama: il/ilçe sonucuna dokununca yer kartı açılır", async ({ page }) => {

@@ -46,7 +46,7 @@ function CevreCipleri() {
   )
 }
 
-/** Liste araç satırı: solda akım (telefonda liste tam açıkken), sağda sıralama seçicisi; yol üstünde altında yakındaki yer çipleri. */
+/** Liste araç satırı: solda akım (telefonda liste yarım ya da tam açıkken), sağda sıralama seçicisi; altında yakındaki yer çipleri. */
 function SiralamaCubugu() {
   const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
   return (
@@ -59,7 +59,7 @@ function SiralamaCubugu() {
           </option>
         ))}
       </select>
-      {yol && veri.cevreVar && <CevreCipleri />}
+      {veri.cevreVar && <CevreCipleri />}
     </div>
   )
 }
