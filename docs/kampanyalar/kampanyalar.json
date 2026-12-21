@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-18",
-  "son_kontrol": "2026-12-17",
+  "guncelleme": "2026-12-21",
+  "son_kontrol": "2026-12-21",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -898,6 +898,19 @@
       "name": "ZES",
       "own": [
         {
+          "big": "%21 indirim",
+          "kisa": "En uzun gece",
+          "herkese": false,
+          "det": "21 Aralık 21:00 – 22 Aralık 08:00 arası başlatılan şarjda, kampanyaya dahil lokasyonlarda · AC 10,99 → 8,68 · DC 12,99–16,49 → 10,26–13,03 TL/kWh",
+          "son": "22 Aralık 08:00",
+          "link": "https://zes.net/tr/kampanyalar/21aralik",
+          "bas": "2026-12-21",
+          "bit": "2026-12-22",
+          "join": "Kod gerekmez; Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik uygulanır",
+          "kosul": "21 Aralık 2026 21:00 – 22 Aralık 2026 08:00 arasında başlatılan şarjlarda, Zes'in kampanyaya dahil lokasyonlarında şarj bedeline (TL/kWh, KDV dahil) %21 indirim. Başlangıç saati esas; 08:00'den önce başlayan şarjın tamamına uygulanır. Yalnızca bireysel müşteriler; roaming istasyonlar, blokaj ve rezervasyon bedeli hariç; başka kampanya, kupon ve puanla birleşmez. İndirimli fiyatlar zes.net/tr/fiyatlandirma liste fiyatına (21 Aralık 2026) %21 uygulanarak hesaplandı.",
+          "eklendi": "2026-12-21"
+        },
+        {
           "big": "%15 indirim",
           "kisa": "Vodafone Red",
           "det": "Vodafone Red Premium ve Elite abonelerine · Happy kodu",
@@ -1645,18 +1658,6 @@
       "own": [
         {
           "big": "DC 9,90 TL/kWh",
-          "kisa": "Yeni uygulamada",
-          "herkese": true,
-          "det": "AC 8,90 TL/kWh · yeni Varr uygulamasıyla tüm istasyonlarda, 16–20 Aralık (liste AC 9,90 / DC 14,90)",
-          "son": "20 Aralık",
-          "link": "https://varr.com.tr/tr/kampanyaniz-varr-92",
-          "bas": "2026-12-16",
-          "bit": "2026-12-20",
-          "kosul": "Yeni uygulamaya özel yıl sonu indirimi: 16–20 Aralık 2026 arasında yeni Varr uygulamasıyla başlatılan şarjda DC 9,90, AC 8,90 TL/kWh (liste AC 9,90 / DC 14,90). Kaşalt Sahil Sitesi ve Star Park Sitesi'nde kampanyalı AC 8,49 TL/kWh. Kaynak: varr.com.tr Kampanya ve Duyurular (16 Aralık 2026) ve @varrcomtr hikâyesi.",
-          "eklendi": "2026-12-15"
-        },
-        {
-          "big": "DC 9,90 TL/kWh",
           "kisa": "Seçili istasyonlarda",
           "herkese": true,
           "det": "Seçili 8 istasyonda DC şarj AC fiyatına · Aralık boyunca (liste DC 14,90)",
@@ -1670,9 +1671,9 @@
       ],
       "banks": [],
       "cover": {
-        "big": "DC 9,90 · AC 8,90",
-        "sub": "Yeni uygulamaya özel · 16–20 Aralık",
-        "son": "20 Aralık"
+        "big": "DC 9,90 TL/kWh",
+        "sub": "Seçili 8 istasyonda DC, AC fiyatına",
+        "son": "31 Aralık"
       }
     },
     {
