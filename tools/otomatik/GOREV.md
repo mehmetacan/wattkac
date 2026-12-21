@@ -14,7 +14,7 @@ Kullanıcı başında değildir: soru sorulmaz. Geri alınamayacak ya da iki yan
 cd <depo> && git pull --rebase -q
 ```
 
-Resmi sayfaları açmak için, varsa yerleşik tarayıcı kullanılır (`mcp__remote-devices__Claude_Browser__*`). Yoksa ya da bilgisayar kapalıysa WebSearch ile sayfa bulunur, ardından WebFetch ile okunur.
+Görevler kullanıcının bilgisayarına bağlıdır (22 Aralık 2026, kullanıcı kararı); bilgisayar açıkken çalışır. Resmi sayfalar önce yerleşik tarayıcıyla açılır (`mcp__remote-devices__Claude_Browser__*`). Daha önce izin verilmiş sitelerde doğrudan çalışılır. İzni olmayan bir site için `request_access` çağrılmaz, çünkü kullanıcı başında değildir ve görev takılır; o sayfa WebSearch ile bulunup WebFetch ile okunur. Tarayıcıya ulaşılamıyorsa da aynı yol izlenir. Siteye giriş yapılmaz, form gönderilmez.
 WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin gözüyle bakılmaz: sayfanın kendi tarihini içeren birebir alıntı aranır.
 
 ## A. Günlük tarama (yalnızca sabah görevi)
