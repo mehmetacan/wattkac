@@ -1,0 +1,44 @@
+name: Instagram izle
+
+# SADECE OKUMA: izlenen hesapların son gönderilerini okur, kampanya adaylarını data/ig_adaylar.json'a yazar.
+# Hiçbir şey paylaşmaz; adayları zamanlanmış Claude görevi araştırır.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"   # saatte bir (:07)
+  push:
+    branches: [main]
+    paths:
+      - "scripts/ig_izle.py"
+      - "data/izlenen_hesaplar.json"
+      - ".github/workflows/ig-izle.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-izle
+  cancel-in-progress: false
+
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hesapları oku
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/ig_izle.py
+      - name: Kaydet
+        run: |
+          git config user.name "wattkac-bot"
+          git config user.email "wattkac-bot@users.noreply.github.com"
+          git add data/ig_izleme.json data/ig_adaylar.json media/ig_adaylar 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Instagram izleme: yeni aday/hesap durumu"
+          git pull --rebase -q || true
+          git push -q || true

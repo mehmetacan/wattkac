@@ -41,6 +41,7 @@ header .sp{flex:1}
 label.lb{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--mut);text-transform:uppercase;margin:16px 0 6px}
 textarea,input[type=datetime-local],input[type=password]{width:100%;background:#0b1325;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.45 Inter,sans-serif}
 textarea{min-height:200px;resize:vertical}
+.card input[data-h],.card select,#yh-k,#yh-ad{background:#0b1325;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:14px Inter,sans-serif}
 .src{list-style:none;display:flex;flex-direction:column;gap:8px}
 .src li{display:flex;gap:8px;align-items:flex-start;font-size:14px;min-width:0}
 .src li span:last-child{min-width:0;overflow-wrap:anywhere}
@@ -82,6 +83,7 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 const app = document.getElementById("app");
 let token = "", groups = [], approvals = {}, approvalSha = {}, tab = "bekleyen";
+let hesap = { hesaplar: [] }, hesapSha = null, izDurum = {}, adaylar = [];
 
 function store(k, v) { try { v === undefined ? localStorage.getItem(k) : (v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v)); } catch (e) {} }
 function read(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
@@ -139,6 +141,10 @@ async function load() {
       const j = await gh(`${API}/onaylar/${encodeURIComponent(f.name)}?ref=${BRANCH}`);
       approvals[f.name.slice(0, -5)] = JSON.parse(b64dec(j.content)); approvalSha[f.name.slice(0, -5)] = j.sha;
     }));
+    const [hf, df, af] = await Promise.all(["data/izlenen_hesaplar.json", "data/ig_izleme.json", "data/ig_adaylar.json"].map(f => gh(`${API}/${f}?ref=${BRANCH}`).catch(() => null)));
+    if (hf) { hesap = JSON.parse(b64dec(hf.content)); hesapSha = hf.sha; }
+    izDurum = df ? (JSON.parse(b64dec(df.content)).hesaplar || {}) : {};
+    adaylar = af ? (JSON.parse(b64dec(af.content)).adaylar || []) : [];
     const items = [];
     await Promise.all((qdir || []).filter(f => f.name.endsWith(".json")).map(async f => {
       const j = await gh(`${API}/queue/${encodeURIComponent(f.name)}?ref=${BRANCH}`);
@@ -166,10 +172,12 @@ const LABEL = { bekleyen: "Bekleyen", onaylandi: "Onaylanan", paylasildi: "Payla
 function render() {
   const counts = { bekleyen: 0, onaylandi: 0, paylasildi: 0, reddedildi: 0 };
   groups.forEach(g => counts[stateOf(g)]++);
+  counts.hesaplar = hesap.hesaplar.length;
   const list = groups.filter(g => stateOf(g) === tab);
-  app.innerHTML = `<div class="tabs">${Object.keys(LABEL).map(k => `<button class="tab ${k === tab ? "on" : ""}" data-t="${k}">${LABEL[k]}<span>${counts[k]}</span></button>`).join("")}</div>
-    ${list.length ? list.map(card).join("") : `<div class="empty">Bu sekmede içerik yok.</div>`}`;
+  app.innerHTML = `<div class="tabs">${Object.keys(LABEL).map(k => `<button class="tab ${k === tab ? "on" : ""}" data-t="${k}">${LABEL[k]}<span>${counts[k]}</span></button>`).join("")}<button class="tab ${tab === "hesaplar" ? "on" : ""}" data-t="hesaplar">Instagram hesapları<span>${counts.hesaplar}</span></button></div>
+    ${tab === "hesaplar" ? hesaplarHtml() : list.length ? list.map(card).join("") : `<div class="empty">Bu sekmede içerik yok.</div>`}`;
   app.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
+  if (tab === "hesaplar") hesaplarBagla();
   app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.g, b.dataset.act));
   app.querySelectorAll(".imgs img").forEach(i => i.onclick = () => { const z = document.getElementById("zoom"); z.querySelector("img").src = i.src; z.style.display = "flex"; });
 }
@@ -205,6 +213,53 @@ function card(g) {
       ${st === "reddedildi" ? `<button class="btn ghost" data-act="geri" data-g="${esc(g.grup)}">Bekleyenlere geri al</button>` : ""}
       ${st === "paylasildi" && p.ig_media_id ? `<span class="muted">Paylaşıldı · ${p.paylasim_zamani ? fmt(p.paylasim_zamani) : ""}</span>` : ""}
     </div></div>`;
+}
+
+// ---- Instagram hesapları: data/izlenen_hesaplar.json (saatte bir okunur; adayları Claude araştırır) ----
+const TUR = { resmi: "Resmi hesap (kaynak olabilir)", kesif: "Derleme (yalnızca fark etmek için)" };
+function hesaplarHtml() {
+  const yeni = adaylar.filter(a => a.durum === "yeni").length;
+  const satir = (h, i) => {
+    const d = izDurum[h.kullanici.toLowerCase()] || {};
+    const durum = !d.durum ? `<span class="muted">henüz okunmadı</span>` : d.durum === "ok" ? `<span style="color:#22A06B">✓ okunuyor${d.takipci ? " · " + Number(d.takipci).toLocaleString("tr-TR") + " takipçi" : ""}</span>` : `<span style="color:#D64545">✗ ${esc(d.hata || "okunamadı")}</span>`;
+    return `<div class="card" style="padding:14px">
+      <div class="top"><div><h2 style="margin:0"><a href="https://www.instagram.com/${encodeURIComponent(h.kullanici)}/" target="_blank" rel="noopener">@${esc(h.kullanici)}</a></h2>
+        <div class="when">${durum}</div></div>
+        <label class="chk"><input type="checkbox" data-h="aktif" data-i="${i}" ${h.aktif === false ? "" : "checked"}> Takipte</label></div>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <input data-h="kurum" data-i="${i}" value="${esc(h.kurum || "")}" placeholder="Kurum adı" style="flex:1;min-width:160px">
+        <select data-h="tur" data-i="${i}">${Object.keys(TUR).map(t => `<option value="${t}" ${h.tur === t ? "selected" : ""}>${TUR[t]}</option>`).join("")}</select>
+        <button class="btn no" data-sil="${i}">Sil</button></div></div>`;
+  };
+  return `<div class="muted" style="margin:4px 0 12px">Bu hesaplar saatte bir okunur. Kampanya içeren yeni gönderiyi Claude araştırır, resmi sayfada doğrular ve gönderisini bu panele koyar. Yalnızca işletme hesapları okunabilir; hikâyeler okunamaz.${yeni ? ` <b>${yeni} gönderi araştırılmayı bekliyor.</b>` : ""}</div>
+    <div class="card" style="padding:14px"><h2 style="margin:0 0 8px">Hesap ekle</h2>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <input id="yh-k" placeholder="kullanıcı adı (@ olmadan)" style="flex:1;min-width:160px" autocapitalize="off">
+        <input id="yh-ad" placeholder="Kurum adı" style="flex:1;min-width:140px">
+        <select id="yh-t">${Object.keys(TUR).map(t => `<option value="${t}">${TUR[t]}</option>`).join("")}</select>
+        <button class="btn ok" id="yh-ekle">Ekle</button></div></div>
+    ${hesap.hesaplar.map(satir).join("")}
+    <div class="acts"><button class="btn y" id="h-kaydet">Değişiklikleri kaydet</button></div>`;
+}
+function hesaplarBagla() {
+  app.querySelectorAll("[data-h]").forEach(el => el.onchange = () => { const h = hesap.hesaplar[+el.dataset.i]; h[el.dataset.h] = el.type === "checkbox" ? el.checked : el.value.trim(); });
+  app.querySelectorAll("[data-sil]").forEach(b => b.onclick = () => { if (confirm(`@${hesap.hesaplar[+b.dataset.sil].kullanici} listeden çıkarılsın mı?`)) { hesap.hesaplar.splice(+b.dataset.sil, 1); render(); } });
+  document.getElementById("yh-ekle").onclick = () => {
+    const k = document.getElementById("yh-k").value.trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/\/.*$/, "").toLowerCase();
+    if (!/^[a-z0-9._]{1,30}$/.test(k)) { toast("Kullanıcı adı yalnızca İngilizce harf, rakam, nokta ve alt çizgi içerir (ö, ş, ı olmaz)"); return; }
+    if (hesap.hesaplar.some(h => h.kullanici.toLowerCase() === k)) { toast("Bu hesap zaten listede"); return; }
+    hesap.hesaplar.unshift({ kullanici: k, kurum: document.getElementById("yh-ad").value.trim(), tur: document.getElementById("yh-t").value, aktif: true });
+    render(); toast("Eklendi; kaydetmeyi unutmayın");
+  };
+  document.getElementById("h-kaydet").onclick = async e => {
+    e.target.disabled = true;
+    try {
+      const payload = { message: "Onay paneli: Instagram hesap listesi", content: b64enc(JSON.stringify(hesap, null, 1) + "\n"), branch: BRANCH, sha: hesapSha };
+      const r = await gh(`${API}/data/izlenen_hesaplar.json`, { method: "PUT", body: JSON.stringify(payload) });
+      hesapSha = r.content.sha; toast("Kaydedildi · birkaç dakika içinde okunmaya başlar");
+    } catch (err) { toast("Kaydedilemedi: " + err.message + " (↻ ile yenileyip tekrar deneyin)", 6000); }
+    e.target.disabled = false;
+  };
 }
 
 async function act(grup, kind) {

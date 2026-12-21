@@ -1,0 +1,29 @@
+{
+ "aciklama": "Saatte bir okunan Instagram hesapları (scripts/ig_izle.py). tur: resmi = kurumun kendi hesabı (gönderisi kaynak olabilir); kesif = derleme hesabı (yalnızca kampanyayı fark etmek için, kaynak gösterilmez). aktif: false olan okunmaz. Onay panelindeki 'Hesaplar' sekmesinden düzenlenir. Yalnızca işletme/içerik üretici hesapları okunabilir; hikâyeler API'de yok.",
+ "hesaplar": [
+  {"kullanici": "sarjkampanyalari", "kurum": "Şarj kampanyaları (derleme)", "tur": "kesif", "aktif": true},
+  {"kullanici": "sarj.kampanyasi", "kurum": "Şarj kampanyası (derleme)", "tur": "kesif", "aktif": true},
+  {"kullanici": "sarjfirsatlari", "kurum": "Şarj fırsatları (derleme)", "tur": "kesif", "aktif": true},
+  {"kullanici": "rotawatt", "kurum": "Rotawatt", "tur": "resmi", "aktif": true},
+  {"kullanici": "astorsarj", "kurum": "Astor Şarj", "tur": "resmi", "aktif": true},
+  {"kullanici": "ovolt.tr", "kurum": "Ovolt", "tur": "resmi", "aktif": true},
+  {"kullanici": "en_yakit", "kurum": "En Yakıt", "tur": "resmi", "aktif": true},
+  {"kullanici": "chargesquare", "kurum": "ChargeSquare", "tur": "resmi", "aktif": true},
+  {"kullanici": "trugocharging", "kurum": "Trugo", "tur": "resmi", "aktif": true},
+  {"kullanici": "varrcomtr", "kurum": "Varr", "tur": "resmi", "aktif": true},
+  {"kullanici": "powersarj.tr", "kurum": "Powerşarj", "tur": "resmi", "aktif": true},
+  {"kullanici": "aostechnologytr", "kurum": "AOS Technology", "tur": "resmi", "aktif": true},
+  {"kullanici": "zes_net", "kurum": "ZES", "tur": "resmi", "aktif": true},
+  {"kullanici": "esarjtr", "kurum": "Eşarj", "tur": "resmi", "aktif": true},
+  {"kullanici": "watmobilite", "kurum": "WAT Mobilite", "tur": "resmi", "aktif": true},
+  {"kullanici": "otopriz", "kurum": "Otopriz", "tur": "resmi", "aktif": true},
+  {"kullanici": "voltrun", "kurum": "Voltrun", "tur": "resmi", "aktif": true},
+  {"kullanici": "otowatt", "kurum": "Otowatt", "tur": "resmi", "aktif": true},
+  {"kullanici": "shellturkiye", "kurum": "Shell Türkiye", "tur": "resmi", "aktif": true},
+  {"kullanici": "aksasarj", "kurum": "Aksa Şarj", "tur": "resmi", "aktif": true},
+  {"kullanici": "zeplinenerji", "kurum": "Zeplin Enerji", "tur": "resmi", "aktif": true},
+  {"kullanici": "5sarj", "kurum": "5 Şarj", "tur": "resmi", "aktif": true},
+  {"kullanici": "beefull_energy", "kurum": "Beefull", "tur": "resmi", "aktif": true},
+  {"kullanici": "opet", "kurum": "Opet", "tur": "resmi", "aktif": true}
+ ]
+}
