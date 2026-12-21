@@ -115,7 +115,7 @@ function Liste({
         </h2>
       )}
       {b.l.map(c => (
-        <Kart key={kid.get(c)} c={c} K={K} S={S} kid={kid.get(c) || ""} />
+        <Kart key={kid.get(c)} c={c} K={K} kid={kid.get(c) || ""} />
       ))}
     </Fragment>
   ))

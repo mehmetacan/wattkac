@@ -165,8 +165,8 @@ test("kampanyalariDuzlestir süresi dolan ve derleme sitesine bağlanan kampanya
   })
   expect(l.map(c => [c.tip, c.big, c.alt])).toEqual([
     ["banka", "geçerli", "Kredi kartı"],
-    ["ag", "%10", "Kendi uygulamasıyla şarjda"],
-    ["uygulama", "%5", "Uygulama kampanyası · Banka kartıyla"],
+    ["ag", "%10", undefined],
+    ["uygulama", "%5", "Banka kartıyla"],
   ])
   expect(l.every(c => c.resmi)).toBe(true)
   expect(l[1].st).toEqual(["Ağ"])

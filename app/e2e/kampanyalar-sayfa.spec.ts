@@ -81,15 +81,16 @@ test.describe("Kampanyalar sayfası", () => {
     await ac(page, "/kampanya/#tip=uygulama&sirala=yeni")
     await expect(page.getByRole("button", { name: "Uygulama", exact: true })).toHaveAttribute("aria-pressed", "true")
     await expect(page.getByRole("combobox", { name: "Sırala" })).toHaveValue("yeni")
-    for (const k of await kartlar(page).all()) await expect(k.locator(".ico")).toHaveClass(/uygulama/)
+    await expect(page.locator("#list .card.banka")).toHaveCount(0)
     await expect(page.locator("h2.lh")).toHaveCount(0)
     // Şarj ağlarının kendi kampanyaları da "Uygulama" türünde (ayrı "Şarj ağı" türü yok)
-    await expect(kartlar(page).filter({ hasText: "Kendi uygulamasıyla şarjda" }).first()).toBeVisible()
+    await expect(page.locator("#list .card.ag").first()).toBeVisible()
     await expect(page.getByRole("button", { name: "Şarj ağı", exact: true })).toHaveCount(0)
     await page.getByRole("button", { name: "Banka kartı", exact: true }).click()
     await page.getByRole("button", { name: "Uygulama", exact: true }).click()
     await expect(page).toHaveURL(/#tip=banka&sirala=yeni$/)
-    await expect(kartlar(page).filter({ hasText: "Kendi uygulamasıyla şarjda" })).toHaveCount(0)
+    await expect(page.locator("#list .card.ag")).toHaveCount(0)
+    await expect(page.locator("#list .card.banka").first()).toBeVisible()
   })
 
   test("eski tip=ag bağlantısı Uygulama türünü açar", async ({ page }) => {
@@ -112,7 +113,9 @@ test.describe("Kampanyalar sayfası", () => {
     expect(await sayi(page)).toBeGreaterThan(uyan)
   })
 
-  test("kartta ayrıntı açılır; Haritada gör kampanyayı haritada süzer", async ({ page }) => {
+  test("kart kısa; Detay kartı açar (katılım, şartlar, resmi sayfa); harita simgesi kampanyayı haritada süzer", async ({
+    page,
+  }) => {
     await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
     await page.addInitScript(() => {
       try {
@@ -123,8 +126,11 @@ test.describe("Kampanyalar sayfası", () => {
     })
     await ac(page)
     const k = kartlar(page).first()
-    await k.getByText("Nasıl katılırım?").click()
-    await expect(k.locator("details.how")).toHaveAttribute("open", "")
+    await expect(k.getByRole("link", { name: "Resmi sayfa ↗" })).toHaveCount(0)
+    const detay = k.getByRole("button", { name: "Detay" })
+    await detay.click()
+    await expect(detay).toHaveAttribute("aria-expanded", "true")
+    await expect(k.locator(".how")).toContainText("Kısaca şartlar")
     await expect(k.getByRole("link", { name: "Resmi sayfa ↗" })).toHaveAttribute("href", /^https?:\/\//)
     const kurum = (await k.locator(".kurum").textContent()) ?? ""
     await k.getByRole("link", { name: /haritada gör$/ }).click()

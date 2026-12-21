@@ -182,7 +182,6 @@ const agKampanyalari = (d: KampanyaDosyasi): Kamp[] =>
         {
           kid: s.id,
           kurum: s.name,
-          alt: "Kendi uygulamasıyla şarjda",
           tip: "ag" as const,
           st: [s.name],
           join: o.kosul,
@@ -192,13 +191,13 @@ const agKampanyalari = (d: KampanyaDosyasi): Kamp[] =>
     ),
   )
 
-/** Uygulama kampanyası; kartla sınırlıysa alt başlıkta bankanın adı yazar. */
+/** Uygulama kampanyası; kartla sınırlıysa alt alanında "<banka> kartıyla" yazar (kartta şart olarak gösterilir). */
 function uygulamaKampanyalari(d: KampanyaDosyasi): Kamp[] {
   const bankaAdi = (id: string) => d.bankalar?.find(b => b.id === id)?.name || id
   return (d.uygulamalar || []).flatMap(u =>
     (u.offers || []).map(o =>
       Object.assign({ kid: u.id, kurum: u.name, tip: "uygulama" as const, st: [] }, o, {
-        alt: "Uygulama kampanyası" + (o.kart ? ` · ${bankaAdi(o.kart)} kartıyla` : ""),
+        alt: o.kart ? bankaAdi(o.kart) + " kartıyla" : "",
       }),
     ),
   )

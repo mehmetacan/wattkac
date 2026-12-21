@@ -204,8 +204,8 @@
       border-radius: 16px;
       display: flex;
       flex-direction: column;
-      padding: 18px;
-      gap: 10px;
+      padding: 12px;
+      gap: 8px;
     }
 
     .ct {
@@ -248,20 +248,134 @@
     .who {
       flex: 1;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 6px;
     }
 
     .kurum {
-      font-size: 16px;
-      letter-spacing: -0.2px;
-      line-height: 1.25;
-      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      font-weight: 800;
     }
 
-    .who .alt {
+    /* Marka: haritadaki renginde kare (bankalarda kartın rengi) */
+    .klg {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Haritada gör: harita ve konum iğnesi simgesi */
+    .mapgo {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .mapgo svg {
+      grid-area: 1 / 1;
+      width: 24px;
+      height: 24px;
+      color: var(--txt2);
+    }
+
+    .mapgo svg + svg {
+      width: 17px;
+      height: 17px;
+      margin: -14px -14px 0 0;
+      color: #e11d2e;
+    }
+
+    .kof {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+
+    /* Kampanyanın şartı; başka firma (banka, ağ, abonelik, araç) belirgin */
+    .sart {
       font-size: 12.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 700;
+      line-height: 1.25;
+      border-radius: 8px;
+      padding: 4px 8px;
+      background: var(--card2);
+      color: var(--txt2);
+    }
+
+    .sart.ortak {
+      background: var(--amber-bg);
+      color: var(--amber-fg);
+      border: 1px solid var(--amber-line);
+      font-weight: 800;
+    }
+
+    .sart.ortak::before {
+      content: "+ " / "";
+    }
+
+    /* 44 px dokunma alanı; görünürde satırı uzatmaz */
+    .dt {
+      margin: -10px 0 -10px auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 2px 0 10px;
+      background: none;
+      border: 0;
+      color: var(--txt);
+      font: 800 13.5px var(--font);
+      cursor: pointer;
+    }
+
+    .dt svg {
+      width: 16px;
+      height: 16px;
+      transform: rotate(90deg);
+      transition: transform 0.15s;
+    }
+
+    .dt[aria-expanded="true"] svg {
+      transform: rotate(-90deg);
+    }
+
+    .card .how {
+      border-top: 1px solid var(--line);
+      padding-top: 2px;
+      font-size: 14px;
+    }
+
+    .card .how ul {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      list-style: disc;
+      color: var(--txt2);
+      line-height: 1.45;
+    }
+
+    .card .how .src {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: 12px;
     }
 
     .bdg {
@@ -291,51 +405,19 @@
     }
 
     .big {
-      font-size: 26px;
+      font-size: 24px;
       color: var(--ink);
       line-height: 1.15;
-      margin-top: 4px;
       font-weight: 800;
       letter-spacing: -0.03em;
     }
 
     .big s,
-    .det s {
+    .how s {
       color: var(--mut, #64748b);
       font-weight: 600;
       font-size: 0.72em;
       margin-right: 4px;
-    }
-
-    .st {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-
-    .st span {
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--card2);
-      border-radius: 999px;
-      padding: 3px 9px;
-    }
-
-    .st span.hit {
-      background: var(--g-fill);
-      color: var(--on-g);
-    }
-
-    .st span.all {
-      background: var(--gbg);
-      color: var(--g);
-    }
-
-    .st span.rest {
-      background: none;
-      color: var(--mut);
-      padding-left: 2px;
     }
 
     .days {
@@ -440,10 +522,6 @@
         var(--sh-1);
     }
 
-    .det {
-      color: var(--txt2);
-    }
-
     .bdg.new {
       background: var(--fill);
       color: var(--on-fill);
@@ -458,37 +536,6 @@
       align-items: center;
       gap: 8px;
       margin-top: auto;
-      padding-top: 6px;
-      flex-wrap: wrap;
-    }
-
-    .foot .fa {
-      flex: 1 1 100%;
-      display: flex;
-      gap: 8px;
-    }
-
-    .foot .src {
-      flex: 1;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 14px;
-      margin-left: 0;
-    }
-
-    .foot .src svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .src.mapgo {
-      border: 1px solid var(--pri-line);
-      background: var(--card);
-      color: var(--pri-strong);
-      font: 700 13px var(--font);
     }
   }
 }

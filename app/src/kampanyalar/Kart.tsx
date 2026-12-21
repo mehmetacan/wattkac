@@ -1,26 +1,32 @@
-// Kampanya kartı: kurum, kampanya, geçerli istasyonlar, katılım koşulları ve kalan süre.
-import type { ReactNode } from "react"
+// Kampanya kartı (kullanıcı kararı, 21 Aralık 2026): listede kısa: marka, kampanya, varsa başka firma şartı, kalan süre ve
+// sağda haritada gör simgesi. "Detay" kartı aşağı açar: nasıl katılınır, kısaca şartlar, geçerli istasyonlar, resmi sayfa.
+import { useState, type ReactNode } from "react"
 import { IC, U } from "@/components/simge"
+import { markaStili } from "@/lib/marka"
 import { an } from "@/lib/olay"
-import { ALL, gunOk, gunTxt, saatli } from "@/motor/kampanya"
+import { ALL, gunOk, gunTxt } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
-import { kalanYazi, kartKid, yeniMi, type Durum } from "./durum"
-
-/** Kartta en çok kaç istasyon adı yazılır (kalanı sayı olarak). */
-const EN_COK_AG = 3
+import { kalanYazi, kartKid, yeniMi } from "./durum"
 
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : "#")
 const fiyat = (v: number) => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
-const TUR_ADI: Record<string, string> = {
-  banka: "Banka kartı kampanyası",
-  ag: "Şarj uygulaması kampanyası: ağın kendi uygulamasıyla şarjda",
-  uygulama: "Uygulama kampanyası: uygulamadan başlatılan şarjda",
+/** Bankaların rengi (logo yerine, kısa adla). Şarj ağları ve uygulamalar haritadaki marka renginden gelir. */
+const BANKA: Record<string, string> = {
+  garanti: "#00854A",
+  yapikredi: "#004B93",
+  halkbank: "#005BAA",
+  ziraat: "#E30A17",
+  ziraatkatilim: "#00703C",
+  vakifbank: "#1E1E1E",
+  on: "#5B2D90",
+  qnb: "#5C0632",
+  isbank: "#0A4A97",
 }
 
-function ikon(c: Kamp) {
-  if (saatli(c)) return IC.saat
-  return c.tip === "banka" ? IC.banka : IC.uygulama
+function stil(c: Kamp) {
+  const m = markaStili(c.kurum)
+  return BANKA[c.kid] ? [BANKA[c.kid], "#fff", m[2]] : m
 }
 
 /** Ağın liste fiyatı (akım türüne göre en yüksek). */
@@ -62,41 +68,46 @@ function benimki(K: Motor, c: Kamp) {
   return c.tip === "uygulama" && K.profil.uyg.includes(c.kid || "") ? "Uygulaman" : ""
 }
 
-function Baslik({ c, benim }: { c: Kamp; benim: string }) {
-  const tipAd = (TUR_ADI[c.tip] ?? "") + (saatli(c) ? " (saat bazlı)" : "")
-  return (
-    <div className="ct">
-      <span className={"ico " + (c.tip === "ag" ? "uygulama" : c.tip)} title={tipAd}>
-        {ikon(c)}
-      </span>
-      <div className="who">
-        <div className="kurum">{c.kurum}</div>
-        <div className="alt">{c.alt}</div>
-      </div>
-      {yeniMi(c) && <span className="bdg new">Yeni</span>}
-      {c.kontrol && (
-        <span className="bdg wait" title="Resmi sayfa otomatik açılamadı">
-          Doğrulanıyor
-        </span>
-      )}
-      {benim && <span className="bdg me">{benim}</span>}
-    </div>
-  )
+/** Banka kampanyasında geçerli ağlar: "Ovolt istasyonlarında", "Ovolt ve 2 ağda"; her yerde geçerliyse şart yok. */
+const bankaSarti = (st: string[]) =>
+  st[0] && !st.includes(ALL)
+    ? { txt: st[1] ? `${st[0]} ve ${st.length - 1} ağda` : `${st[0]} istasyonlarında`, ortak: true }
+    : null
+
+/** Kampanyanın şartı: başka bir firma (banka kartı, ağ, abonelik, araç) belirgin; koşulsuz kısa not sade gösterilir. */
+function sart(c: Kamp): { txt: string; ortak: boolean } | null {
+  if (c.tip === "banka") return bankaSarti(c.st)
+  if (c.kart && c.alt) return { txt: c.alt, ortak: true }
+  if (c.kisa && !c.big?.includes(c.kisa)) return { txt: c.kisa, ortak: c.herkese === false || !!c.arac }
+  return c.tip === "uygulama" && c.st[1] ? { txt: `${c.st.length} ağda`, ortak: false } : null
 }
 
-function Agler({ sts, hit }: { sts: string[]; hit: (s: string) => boolean }) {
-  const sinif = (s: string) => {
-    if (s === ALL) return "all"
-    return hit(s) ? "hit" : ""
-  }
+function Baslik({ c, benim, kid }: { c: Kamp; benim: string; kid: string }) {
+  const [bg, fg, kisa] = stil(c)
   return (
-    <div className="st" aria-label="Geçerli olduğu istasyonlar">
-      {sts.slice(0, EN_COK_AG).map(s => (
-        <span key={s} className={sinif(s)}>
-          {s}
-        </span>
-      ))}
-      {sts.length > EN_COK_AG && <span className="rest">+{sts.length - EN_COK_AG}</span>}
+    <div className="ct">
+      <span className="klg" style={{ background: bg, color: fg }} aria-hidden="true">
+        {kisa}
+      </span>
+      <div className="who">
+        <span className="kurum">{c.kurum}</span>
+        {yeniMi(c) && <span className="bdg new">Yeni</span>}
+        {c.kontrol && (
+          <span className="bdg wait" title="Resmi sayfa otomatik açılamadı; resmi sayfadan teyit et">
+            Doğrulanıyor
+          </span>
+        )}
+        {benim && <span className="bdg me">{benim}</span>}
+      </div>
+      <a
+        className="mapgo"
+        href={"/harita/#kamp=" + encodeURIComponent(kid)}
+        aria-label={`${c.kurum} kampanyasını haritada gör`}
+        onClick={() => an("filtre", "haritada gör: " + c.kurum)}
+      >
+        <U id="c-harita" />
+        <U id="s-pin" />
+      </a>
     </div>
   )
 }
@@ -107,92 +118,92 @@ function katilim(c: Kamp) {
   return c.join && c.join !== c.kosul ? c.join : ""
 }
 
-function Nasil({ c, sts }: { c: Kamp; sts: string[] }) {
-  const how = katilim(c)
+/** Kısaca şartlar: kartın kısa açıklaması maddelere bölünür; yoksa koşul metni. */
+function Sartlar({ c, K }: { c: Kamp; K: Motor }) {
+  const maddeler = (c.det || "").split(" · ").filter(Boolean)
+  if (!maddeler.length) return c.kosul ? <p>{c.kosul}</p> : null
   return (
-    <details className="how">
-      <summary>Nasıl katılırım?</summary>
-      {how && <p>{how}</p>}
-      {c.kosul && (
-        <>
-          <h4>Koşullar</h4>
-          <p>{c.kosul}</p>
-        </>
-      )}
-      {sts.length > EN_COK_AG && (
-        <>
-          <h4>Geçerli istasyonlar</h4>
-          <p>{sts.join(", ")}</p>
-        </>
-      )}
-      {c.kontrol && (
-        <>
-          <h4>Doğrulanıyor</h4>
-          <p>Resmi sayfa otomatik açılamadı; tarih ve oranı resmi sayfadan teyit et.</p>
-        </>
-      )}
-    </details>
+    <ul>
+      {maddeler.map(m => (
+        <li key={m}>{listeCizgi(K, c, m)}</li>
+      ))}
+    </ul>
   )
 }
 
-function Alt({ c, kid }: { c: Kamp; kid: string }) {
-  const { dl, txt } = kalanYazi(c)
-  const gt = gunTxt(c)
-  const bugun = !!gt && gunOk(c)
+function Ayrinti({ c, K }: { c: Kamp; K: Motor }) {
+  const how = katilim(c)
+  const ags = c.tip !== "ag" && c.st.length > 1 && !c.st.includes(ALL)
   return (
-    <div className="foot">
-      {gt && (
-        <span
-          className="bdg gun"
-          title={bugun ? "Bugün geçerli" : "Yalnızca bu günlerde geçerli; haritada o gün uygulanır"}
-        >
-          {gt}
-          {bugun ? " · bugün" : ""}
-        </span>
+    <div className="how">
+      {how && (
+        <>
+          <h4>Nasıl katılırım?</h4>
+          <p>{how}</p>
+        </>
       )}
-      {txt && (
-        <span className={"days " + (dl !== null && dl <= 3 ? "soon" : "")} title={c.son || ""}>
-          {IC.saat}
-          {txt}
-        </span>
+      <h4>Kısaca şartlar</h4>
+      <Sartlar c={c} K={K} />
+      {ags && (
+        <>
+          <h4>Geçerli istasyonlar</h4>
+          <p>{c.st.join(", ")}</p>
+        </>
       )}
-      <span className="fa">
-        <a
-          className="src mapgo"
-          href={"/harita/#kamp=" + encodeURIComponent(kid)}
-          aria-label={`${c.kurum} kampanyasının geçerli olduğu istasyonları haritada gör`}
-          onClick={() => an("filtre", "haritada gör: " + c.kurum)}
-        >
-          <U id="c-harita" />
-          Haritada gör
-        </a>
-        <a
-          className="src"
-          href={safeUrl(c.link)}
-          target="_blank"
-          rel="noopener nofollow"
-          onClick={() => an("kampanya", c.kurum)}
-        >
-          Resmi sayfa ↗
-        </a>
-      </span>
+      <a
+        className="src"
+        href={safeUrl(c.link)}
+        target="_blank"
+        rel="noopener nofollow"
+        onClick={() => an("kampanya", c.kurum)}
+      >
+        Resmi sayfa ↗
+      </a>
     </div>
   )
 }
 
-export function Kart({ c, K, S, kid }: { c: Kamp; K: Motor; S: Durum; kid: string }) {
-  const ags = K.agler()
-  const hit = (s: string) => S.ag.has(s) || ags.includes(s)
-  const sts = c.st.toSorted((a, b) => +hit(b) - +hit(a))
-  const benim = benimki(K, c)
+function Kalan({ c }: { c: Kamp }) {
+  const { dl, txt } = kalanYazi(c)
+  const gt = gunTxt(c)
+  const bugun = !!gt && gunOk(c)
   return (
-    <article className={"card " + (benim ? "mine" : "")}>
-      <Baslik c={c} benim={benim} />
-      <div className="big">{listeCizgi(K, c, c.big)}</div>
-      <div className="det">{listeCizgi(K, c, c.det)}</div>
-      <Agler sts={sts} hit={hit} />
-      <Nasil c={c} sts={sts} />
-      <Alt c={c} kid={kid} />
+    <>
+      {txt && (
+        <span className={"days " + (dl !== null && dl <= 3 ? "soon" : "")} title={c.son}>
+          {IC.saat}
+          {txt}
+        </span>
+      )}
+      {gt && (
+        <span className="bdg gun" title={bugun ? "Bugün geçerli" : "Yalnızca bu günlerde geçerli"}>
+          {gt}
+          {bugun ? " · bugün" : ""}
+        </span>
+      )}
+    </>
+  )
+}
+
+export function Kart({ c, K, kid }: { c: Kamp; K: Motor; kid: string }) {
+  const [acik, setAcik] = useState(false)
+  const benim = benimki(K, c)
+  const s = sart(c)
+  return (
+    <article className={`card ${c.tip}${benim ? " mine" : ""}`}>
+      <Baslik c={c} benim={benim} kid={kid} />
+      <div className="kof">
+        <span className="big">{listeCizgi(K, c, c.big)}</span>
+        {s && <span className={"sart" + (s.ortak ? " ortak" : "")}>{s.txt}</span>}
+      </div>
+      <div className="foot">
+        <Kalan c={c} />
+        <button type="button" className="dt" aria-expanded={acik} onClick={() => setAcik(!acik)}>
+          Detay
+          <U id="c-ok" />
+        </button>
+      </div>
+      {acik && <Ayrinti c={c} K={K} />}
     </article>
   )
 }
