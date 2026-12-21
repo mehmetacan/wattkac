@@ -1,0 +1,68 @@
+[
+ {
+  "grup": "2026-12-21-zes-gece",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Zes kampanya sayfası: 21 Aralık En Uzun Gece",
+    "url": "https://zes.net/tr/kampanyalar/21aralik",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Zes fiyatlandırma",
+    "url": "https://zes.net/tr/fiyatlandirma",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "zes_gece_post",
+  "tip": "karusel",
+  "zaman": "2026-12-21T17:00:00+03:00",
+  "baslik": "ZES En Uzun Gece %21",
+  "gorseller": [
+   "media/2026-12-21-zes-gece/zes/post.jpg"
+  ],
+  "alt": [
+   "Zes logosu ve 'Gece %21 indirim' başlığı: 21 Aralık 21:00 – 22 Aralık 08:00 arası başlatılan şarjda DC 10,26 TL/kWh'den, AC 8,68 TL/kWh; kod gerekmez."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "zes_net",
+    "x": 0.5,
+    "y": 0.23
+   }
+  ],
+  "aciklama": "🌙 Yılın en uzun gecesinde ZES'ten %21 indirim!\n\n⏰ Bu gece 21:00 – yarın (22 Aralık) 08:00 arasında başlatılan şarjlarda\n⚡ DC: 10,26 TL/kWh'den (liste 12,99–16,49 → 10,26–13,03)\n🔌 AC: 8,68 TL/kWh (liste 10,99)\n✅ Kod gerekmez: Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik\n🕗 08:00'den önce başlayan şarjın tamamına uygulanır\n\n📍 Zes'in kampanyaya dahil lokasyonlarında geçerli; bireysel müşteriler için, roaming istasyonlar hariç. Başka kampanya, kupon ve puanla birleşmez.\n\nFiyatlar zes.net liste fiyatına %21 uygulanarak hesaplandı; lokasyona göre değişir.\n\nBu gece şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #zessarj #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #enuzungece #wattkac"
+ },
+ {
+  "grup": "2026-12-21-zes-gece",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Zes kampanya sayfası: 21 Aralık En Uzun Gece",
+    "url": "https://zes.net/tr/kampanyalar/21aralik",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Zes fiyatlandırma",
+    "url": "https://zes.net/tr/fiyatlandirma",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "zes_gece_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-21T20:30:00+03:00",
+  "baslik": "ZES En Uzun Gece %21 (hikâye)",
+  "gorseller": [
+   "media/2026-12-21-zes-gece/zes/hikaye.jpg"
+  ],
+  "aciklama": "🌙 Yılın en uzun gecesinde ZES'ten %21 indirim!\n\n⏰ Bu gece 21:00 – yarın (22 Aralık) 08:00 arasında başlatılan şarjlarda\n⚡ DC: 10,26 TL/kWh'den (liste 12,99–16,49 → 10,26–13,03)\n🔌 AC: 8,68 TL/kWh (liste 10,99)\n✅ Kod gerekmez: Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik\n🕗 08:00'den önce başlayan şarjın tamamına uygulanır\n\n📍 Zes'in kampanyaya dahil lokasyonlarında geçerli; bireysel müşteriler için, roaming istasyonlar hariç. Başka kampanya, kupon ve puanla birleşmez.\n\nFiyatlar zes.net liste fiyatına %21 uygulanarak hesaplandı; lokasyona göre değişir.\n\nBu gece şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #zessarj #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #enuzungece #wattkac"
+ }
+]
