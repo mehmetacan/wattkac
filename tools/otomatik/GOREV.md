@@ -3,8 +3,11 @@
 Bu dosya, kullanıcının 21 Aralık 2026'da kurduğu iki zamanlanmış Claude görevinin çalışma talimatıdır.
 `CLAUDE.md`'deki bütün kurallar burada da geçerlidir; çelişirse `CLAUDE.md` esas alınır.
 
-- **Günlük tarama:** her sabah, İstanbul saatiyle 07:05 civarı. Önce A, sonra B bölümü yapılır.
-- **Instagram adayları:** 08:00–23:00 arası saatte bir. Yalnızca B bölümü yapılır. `data/ig_adaylar.json` içinde `"durum": "yeni"` aday yoksa hiçbir şey yapmadan biter.
+Görevler (22 Aralık 2026, kullanıcı kararı: iş bulutta yapılır, buluttan açılamayanlar bilgisayardan):
+
+- **Günlük tarama (bulut):** her sabah, İstanbul saatiyle 07:05 civarı. Önce A, sonra B bölümü yapılır.
+- **Instagram adayları (bulut):** 08:00–23:00 arası saatte bir. Yalnızca B bölümü yapılır. `data/ig_adaylar.json` içinde `"durum": "yeni"` aday yoksa hiçbir şey yapmadan biter.
+- **Bilgisayardan kontrol (kullanıcının bilgisayarı):** bilgisayar açıkken saatte bir. Yalnızca E bölümü yapılır. `data/bekleyen_kontroller.json` içinde `"durum": "bekliyor"` kayıt yoksa hiçbir şey yapmadan biter.
 
 Kullanıcı başında değildir: soru sorulmaz. Geri alınamayacak ya da iki yana da çekilebilecek bir karar varsa o kalem işlenmez, raporda yazılır.
 
@@ -14,7 +17,10 @@ Kullanıcı başında değildir: soru sorulmaz. Geri alınamayacak ya da iki yan
 cd <depo> && git pull --rebase -q
 ```
 
-Görevler kullanıcının bilgisayarına bağlıdır (22 Aralık 2026, kullanıcı kararı); bilgisayar açıkken çalışır. Resmi sayfalar önce yerleşik tarayıcıyla açılır (`mcp__remote-devices__Claude_Browser__*`). Daha önce izin verilmiş sitelerde doğrudan çalışılır. İzni olmayan bir site için `request_access` çağrılmaz, çünkü kullanıcı başında değildir ve görev takılır; o sayfa WebSearch ile bulunup WebFetch ile okunur. Tarayıcıya ulaşılamıyorsa da aynı yol izlenir. Siteye giriş yapılmaz, form gönderilmez.
+**Bulut görevleri** sayfaları WebSearch ile bulup WebFetch ile okur. Bir resmi sayfa açılamazsa ya da okunamazsa `data/bekleyen_kontroller.json`'a kayıt eklenir (E bölümündeki biçimle); ilgili veri o gün değiştirilmez. Açılamama nedenleri: izin listesi reddi, robot/bot koruması, 403/429, boş ya da eski kopya.
+
+**Bilgisayar görevi** sayfaları kullanıcının bilgisayarındaki Claude tarayıcısıyla açar (`mcp__remote-devices__Claude_Browser__*`). Daha önce izin verilmiş sitelerde doğrudan çalışır. İzni olmayan site için `request_access` çağrılmaz, çünkü kullanıcı başında değildir ve görev takılır: kayıt `acilamadi` yapılır, nedenine "site izni yok" yazılır. Siteye giriş yapılmaz, form gönderilmez, koruma sayfası aşılmaya çalışılmaz.
+
 WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin gözüyle bakılmaz: sayfanın kendi tarihini içeren birebir alıntı aranır.
 
 ## A. Günlük tarama (yalnızca sabah görevi)
@@ -72,11 +78,31 @@ Yeni eklenen ya da yeni döneme uzatılan her kampanya için gönderi hazırlan�
    - Hikâye, gönderiden en az 1,5 saat sonra.
 5. **Yasaklar:** `onaylar/` klasörüne yazılmaz, paylaşım yapılmaz, `YAYIN_AKTIF` değiştirilmez. Onay yalnızca kullanıcının panelinden olur.
 
+## E. Bilgisayardan kontrol (yalnızca bilgisayar görevi)
+
+`data/bekleyen_kontroller.json` → `kontroller[]` biçimi:
+
+```json
+{"id": "2026-12-22-zes-fiyat", "url": "https://…", "amac": "kampanya_dogrula | yeni_kampanya | fiyat | aday",
+ "kurum": "ZES", "ilgili": "istasyon:zes | banka:garanti | uygulama:rotawatt | tarife:ZES | aday:<ig id>",
+ "aranan": "neyin doğrulanacağı (ör. 'Aralık %20 kampanyası sürüyor mu, bitiş tarihi')",
+ "eklendi": "2026-12-22T07:20:00+03:00", "ekleyen": "gunluk | ig", "durum": "bekliyor | tamam | acilamadi",
+ "sonuc": null, "isleme": null}
+```
+
+- Bulut görevi aynı `url` için `bekliyor` kayıt varsa yenisini eklemez. 7 günden eski `tamam`/`acilamadi` kayıtlar silinir.
+- Bilgisayar görevi her `bekliyor` kaydı tarayıcıda açar ve `aranan`ı okur. Sonucu A, B ve C kurallarıyla veriye işler:
+  - kampanyayı doğrular, `kontrol` alanını siler,
+  - bitmişse çıkarır,
+  - yeni kampanyayı ekleyip gönderisini hazırlar,
+  - fiyatı günceller.
+- İşlenen kayıt `tamam` yapılır; `sonuc` alanına kısa bir birebir alıntı ve ne yapıldığı yazılır. Tarayıcıda da açılamazsa kayıt `acilamadi` yapılır ve nedeni yazılır.
+
 ## D. Kaydet ve bildir
 
 ```bash
 python3 tools/veri_kontrol.py    # "::error" varsa düzelt; düzelmiyorsa push etme, raporda yaz
-git add data media queue tools/ozel site/tarifeler.json
+git add data media queue tools/ozel site/tarifeler.json   # data/bekleyen_kontroller.json dahil
 git commit -m "Otomatik tarama YYYY-AA-GG: <kısa özet>"
 git pull --rebase -q && git push -q
 ```

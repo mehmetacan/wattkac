@@ -1,0 +1,4 @@
+{
+ "aciklama": "Buluttaki görevlerin açamadığı (izin listesi, robot/bot koruması, hata) resmi sayfalar. Bilgisayardaki görev kullanıcının bilgisayarındaki Claude tarayıcısıyla açar ve sonucu işler. Biçim: tools/otomatik/GOREV.md → E.",
+ "kontroller": []
+}
