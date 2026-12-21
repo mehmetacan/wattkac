@@ -14,9 +14,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18095042897701182",
   "hata": null,
   "id": "zes_gece_post",
   "tip": "karusel",
@@ -35,7 +35,8 @@
     "y": 0.23
    }
   ],
-  "aciklama": "🌙 Yılın en uzun gecesinde ZES'ten %21 indirim!\n\n⏰ Bu gece 21:00 – yarın (22 Aralık) 08:00 arasında başlatılan şarjlarda\n⚡ DC: 10,26 TL/kWh'den (liste 12,99–16,49 → 10,26–13,03)\n🔌 AC: 8,68 TL/kWh (liste 10,99)\n✅ Kod gerekmez: Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik\n🕗 08:00'den önce başlayan şarjın tamamına uygulanır\n\n📍 Zes'in kampanyaya dahil lokasyonlarında geçerli; bireysel müşteriler için, roaming istasyonlar hariç. Başka kampanya, kupon ve puanla birleşmez.\n\nFiyatlar zes.net liste fiyatına %21 uygulanarak hesaplandı; lokasyona göre değişir.\n\nBu gece şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #zessarj #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #enuzungece #wattkac"
+  "aciklama": "🌙 Yılın en uzun gecesinde ZES'ten %21 indirim!\n\n⏰ Bu gece 21:00 – yarın (22 Aralık) 08:00 arasında başlatılan şarjlarda\n⚡ DC: 10,26 TL/kWh'den (liste 12,99–16,49 → 10,26–13,03)\n🔌 AC: 8,68 TL/kWh (liste 10,99)\n✅ Kod gerekmez: Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik\n🕗 08:00'den önce başlayan şarjın tamamına uygulanır\n\n📍 Zes'in kampanyaya dahil lokasyonlarında geçerli; bireysel müşteriler için, roaming istasyonlar hariç. Başka kampanya, kupon ve puanla birleşmez.\n\nFiyatlar zes.net liste fiyatına %21 uygulanarak hesaplandı; lokasyona göre değişir.\n\nBu gece şarj edecek arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#zes #zessarj #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #enuzungece #wattkac",
+  "paylasim_zamani": "2026-12-21T12:15:05+00:00"
  },
  {
   "grup": "2026-12-21-zes-gece",
