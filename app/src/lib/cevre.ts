@@ -3,7 +3,7 @@
 /** [bit, simge, ad]; üç harfli simge zincirin logosudur (CSS sınıfı). */
 export const CEVRE: [number, string, string][] = [
   [1, "🛒", "Market"],
-  [4, "🍽️", "Restoran"],
+  [4, "🍲", "Restoran"],
   [8, "☕", "Kafe"],
   [128, "sbk", "Starbucks"],
   [256, "kyb", "Köfteci Yusuf"],
@@ -35,7 +35,7 @@ export const ZINCIR: Record<string, [string, string]> = {
   gloriajeans: ["☕", "Gloria Jean's"],
   caribou: ["☕", "Caribou"],
   mado: ["🍨", "Mado"],
-  bigchefs: ["🍽️", "Big Chefs"],
+  bigchefs: ["🍲", "Big Chefs"],
   dominos: ["🍕", "Domino's"],
   pizzahut: ["🍕", "Pizza Hut"],
   littlecaesars: ["🍕", "Little Caesars"],
@@ -45,12 +45,12 @@ export const ZINCIR: Record<string, [string, string]> = {
   komagene: ["🌯", "Komagene"],
   baydoner: ["🌯", "BayDöner"],
   ustadonerci: ["🌯", "Usta Dönerci"],
-  hdiskender: ["🍽️", "HD İskender"],
+  hdiskender: ["🍲", "HD İskender"],
   dunkin: ["🍩", "Dunkin'"],
   coffy: ["☕", "Coffy"],
   bereketdoner: ["🌯", "Bereket Döner"],
   tchibo: ["☕", "Tchibo"],
-  midpoint: ["🍽️", "Midpoint"],
+  midpoint: ["🍲", "Midpoint"],
 }
 /** Ayrı bitle (logoyla) gösterilen zincirler; listede tekrar edilmez. */
 export const ZINCIR_UST = new Set(["starbucks", "kofteciyusuf"])

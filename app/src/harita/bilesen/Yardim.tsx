@@ -94,7 +94,7 @@ const EKRAN: [ReactNode, string, string][] = [
       <U id="s-yol" />
     </Cizgi>,
     "Yol üstü",
-    "Üstteki kutuda gideceğin yeri ara, “Yol üstü istasyonlar”a dokun ve yoldan ne kadar sapabileceğini seç: yolun yakınındaki istasyonların tamamı yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍽️ restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.",
+    "Üstteki kutuda gideceğin yeri ara, “Yol üstü istasyonlar”a dokun ve yoldan ne kadar sapabileceğini seç: yolun yakınındaki istasyonların tamamı yol sırasıyla listelensin. Rotada konum düğmesi maviyse harita seni izliyor. İstasyonun altındaki simgeler yakınındakileri gösterir: 🛒 market, 🍲 restoran, ☕ kafe, ⛽ akaryakıt, 🛍️ AVM, 🕌 mescit.",
   ],
   [
     <span key="p" className="gnum">
