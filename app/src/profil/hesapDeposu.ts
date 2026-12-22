@@ -15,11 +15,13 @@ export type Hesap = {
   /** Google'daki ad ve profil resmi; yalnızca bu cihazda tutulur. */
   ad: string
   foto: string
+  /** Kişinin eklediği fotoğraf (data: adresi); hesapta saklanır. */
+  resim: string
   /** Kampanya e-postasına izin. */
   izin: boolean
   /** Bu cihazdaki profilin son değişiklik zamanı (ms). */
   t: number
-  /** Kullanıcıya gösterilen eşitleme durumu. */
+  /** Eşitleme başarısızsa kullanıcıya gösterilen uyarı. */
   durum: string
 }
 
@@ -35,6 +37,7 @@ let hs: Hesap = {
   eposta: "",
   ad: "",
   foto: "",
+  resim: "",
   izin: false,
   t: Number(oku(ZAMAN) || 0),
   durum: "",
@@ -47,7 +50,7 @@ export function hesapGuncelle(d: Partial<Hesap>) {
   hs = { ...hs, ...d }
   if (d.jeton !== undefined) yaz(OTURUM, d.jeton)
   if (d.t !== undefined) yaz(ZAMAN, String(d.t))
-  if (d.foto !== undefined) jsonYaz(KISI, { ad: hs.ad, foto: hs.foto })
+  if (d.resim !== undefined) jsonYaz(KISI, { ad: hs.ad, foto: hs.foto, resim: hs.resim })
   for (const f of dinleyen) f()
 }
 export const hesap = () => hs
@@ -75,7 +78,8 @@ export async function hsIstek(yol: string, govde?: unknown) {
   return j
 }
 
-export const hsBitir = () => hesapGuncelle({ jeton: "", eposta: "", ad: "", foto: "", izin: false, durum: "" })
+export const hsBitir = () =>
+  hesapGuncelle({ jeton: "", eposta: "", ad: "", foto: "", resim: "", izin: false, durum: "" })
 
 let zamanlayici: ReturnType<typeof setTimeout> | undefined
 /** Profili kısa bir gecikmeyle hesaba gönderir (art arda değişikliklerde yalnızca sonuncusu). */
@@ -84,19 +88,19 @@ export function hsGonder(P: Profil) {
   if (!hs.jeton) return
   zamanlayici = setTimeout(() => {
     hsIstek("/profil", { profil: profilVeri(P), guncel: hs.t })
-      .then(() => hesapGuncelle({ durum: "Seçimlerin hesabına kaydedildi." }))
+      .then(() => hesapGuncelle({ durum: "" }))
       .catch(() => {
         if (hs.jeton) hesapGuncelle({ durum: "Kaydedilemedi; bağlantı gelince yeniden denenecek." })
       })
   }, GECIKME_MS)
 }
 
-type Yanit = { eposta?: string; izin?: boolean; profil?: unknown; guncel?: number }
+type Yanit = { eposta?: string; resim?: string; izin?: boolean; profil?: unknown; guncel?: number }
 /** Hesap bilgisini alır; hesaptaki profil bu cihazdakinden yeniyse onu döndürür (çağıran uygular). */
 export function hsUygun(j: Yanit) {
   const guncel = j.guncel || 0
   const yeni = !!j.profil && guncel > hs.t
-  hesapGuncelle({ eposta: j.eposta || "", izin: !!j.izin, ...(yeni ? { t: guncel } : {}) })
+  hesapGuncelle({ eposta: j.eposta || "", resim: j.resim || "", izin: !!j.izin, ...(yeni ? { t: guncel } : {}) })
   return yeni ? j.profil : null
 }
 

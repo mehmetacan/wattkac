@@ -1,4 +1,4 @@
-// Google profil resmi ve Profilim'e götüren yuvarlak bağlantı (haritada ve diğer sayfaların üst çubuğunda sağ üstte).
+// Profil resmi (kişinin eklediği, yoksa Google'daki, o da yoksa robot) ve Profilim'e götüren yuvarlak bağlantı (haritada ve diğer sayfaların üst çubuğunda sağ üstte).
 import { useState } from "react"
 import { useHesap } from "./hesapDeposu"
 
@@ -9,10 +9,22 @@ const BosResim = () => (
   </svg>
 )
 
+/** Giriş yapmış ama fotoğrafı olmayan kişinin resmi. */
+const Robot = () => (
+  <svg className="hs-r rbt" viewBox="0 0 46 46" aria-hidden="true">
+    <path d="M22 8h2v6h-2zM8 21h30v6H8zM13 36h20v10H13z" />
+    <circle cx="23" cy="8" r="2.6" />
+    <rect x="11" y="13" width="24" height="20" rx="6" />
+    <path d="M16 20h4v5h-4zM26 20h4v5h-4zM18 28h10v2H18z" fill="#ffc72c" />
+  </svg>
+)
+
+const Yedek = () => (useHesap().jeton ? <Robot /> : <BosResim />)
+
 /** Resim yüklenemezse 3 sn arayla üç kez daha denenir. n tekken beklenir, çiftken yüklenir. */
 function Resim({ foto }: { foto: string }) {
   const [n, setN] = useState(0)
-  if (n % 2) return <BosResim />
+  if (n % 2) return <Yedek />
   const hata = () => {
     setN(n + 1)
     if (n < 6) setTimeout(setN, 3000, n + 2)
@@ -20,10 +32,11 @@ function Resim({ foto }: { foto: string }) {
   return <img className="hs-r" src={foto} alt="" referrerPolicy="no-referrer" onError={hata} />
 }
 
-/** Google profil resmi; giriş yapılmadıysa ya da resim yüklenemezse boş profil simgesi. */
+/** Giriş yapılmadıysa boş profil simgesi gösterilir. */
 export function ProfilResmi() {
-  const { foto } = useHesap()
-  return foto ? <Resim key={foto} foto={foto} /> : <BosResim />
+  const { foto, resim } = useHesap()
+  const r = resim || foto
+  return r ? <Resim key={r} foto={r} /> : <Yedek />
 }
 
 /** Sağ üstteki profil resmi: Profilim sayfasını açar. */

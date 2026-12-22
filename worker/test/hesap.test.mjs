@@ -165,6 +165,7 @@ describe("hesap", () => {
       izin: false,
       ad: "",
       foto: "",
+      resim: "",
     })
     const foto = "https://lh3.googleusercontent.com/a/x"
     const kisi = { email: "yeni@b.c", name: "Deneme", picture: foto }
@@ -188,6 +189,7 @@ describe("hesap", () => {
       profil: { banka: ["a"] },
       guncel: 100,
       izin: true,
+      resim: "",
     })
     expect((await yaz("yok", {})).durum).toBe(404)
 
@@ -200,6 +202,35 @@ describe("hesap", () => {
     expect((await istek(w, env, "/api/hesap/sil", { govde: {}, baslik: b2 })).j).toEqual({ ok: true })
     expect(env.DB.db.prepare("SELECT COUNT(*) n FROM hesap").get().n).toBe(0)
     expect(env.DB.db.prepare("SELECT COUNT(*) n FROM oturum").get().n).toBe(0)
+  })
+
+  test("profil fotoğrafı eklenir, değişir, kaldırılır; hesapla silinir", async () => {
+    const w = await worker()
+    const env = ortam({ GOOGLE_CLIENT_ID: ISTEMCI })
+    googleAnahtarlari()
+    const giris = async () => (await istek(w, env, "/api/hesap/giris", { govde: { kimlik: await jeton() } })).j
+    const baslik = { authorization: "Bearer " + (await giris()).jeton }
+    const yaz = async foto => (await istek(w, env, "/api/hesap/foto", { govde: { foto }, baslik })).durum
+    const oku = async () => (await istek(w, env, "/api/hesap", { baslik })).j.resim
+    const resim = "data:image/jpeg;base64,/9j/"
+    for (const kotu of [
+      undefined,
+      5,
+      "https://kotu.example/x.jpg",
+      "data:image/svg+xml;base64,PHN2Zz4=",
+      resim + '"><b>',
+      resim + "A".repeat(50000),
+    ])
+      expect(await yaz(kotu)).toBe(400)
+    expect(await yaz(resim + "AAAA")).toBe(200)
+    expect(await yaz(resim + "BBBB")).toBe(200)
+    expect(await oku()).toBe(resim + "BBBB")
+    expect((await giris()).resim).toBe(resim + "BBBB")
+    expect(await yaz("")).toBe(200)
+    expect(await oku()).toBe("")
+    await yaz(resim + "AAAA")
+    await istek(w, env, "/api/hesap/sil", { govde: {}, baslik })
+    expect(env.DB.db.prepare("SELECT COUNT(*) n FROM hesap_foto").get().n).toBe(0)
   })
 
   test("180 günden eski oturum düşer", async () => {

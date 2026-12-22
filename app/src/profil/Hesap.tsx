@@ -4,10 +4,10 @@ import type { FormEvent } from "react"
 import type { Motor } from "@/motor/kampanya"
 import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
+import { FotoSec } from "./FotoSec"
 import { girisYap, type GirisBilgisi } from "./degisim"
 import { hesapGuncelle, hsBitir, hsIstek, useHesap, type Hesap } from "./hesapDeposu"
 import { Bilgi, type Mesaj } from "./ortak"
-import { ProfilResmi } from "./ProfilResmi"
 
 type GIS = {
   accounts: {
@@ -130,7 +130,7 @@ function EpostaFormu({ giris }: { giris: Giris }) {
 function Disarida({ hs, K, mesaj }: { hs: Hesap; K: Motor; mesaj: Mesaj }) {
   const [acik, setAcik] = useState(false)
   const kapat = useCallback(() => setAcik(false), [])
-  const giris: Giris = useCallback(b => girisYap(K, b).then(t => mesaj(t)), [K, mesaj])
+  const giris: Giris = useCallback(b => girisYap(K, b).then(() => mesaj("")), [K, mesaj])
   const googleGiris = useCallback(
     (kimlik: string) => void giris({ kimlik }).catch(() => mesaj(OLMADI, true)),
     [giris, mesaj],
@@ -201,36 +201,24 @@ function hesabiSil(mesaj: Mesaj) {
     .catch(() => mesaj("Silinemedi. Biraz sonra yeniden dene.", true))
 }
 
-function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
-  return (
-    <>
-      <div className="hs-e">
-        <ProfilResmi />
-        <p>
-          {hs.ad && <b>{hs.ad}</b>}
-          <span id="hs-ep">{hs.eposta || "Hesabın"}</span>
-        </p>
-      </div>
-      <button type="button" className="btn" id="hs-cikis" onClick={() => cikis(mesaj)}>
-        Çıkış yap
-      </button>
-    </>
-  )
-}
-
 function Iceride({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
   return (
     <>
       <h2>Hesabım</h2>
-      <Kimlik hs={hs} mesaj={mesaj} />
-      <p id="hs-dur">{hs.durum || "Seçimlerin bu hesapla bütün cihazlarında aynı."}</p>
+      <FotoSec mesaj={mesaj} />
+      {hs.durum && <p id="hs-dur">{hs.durum}</p>}
       <label className="rp-chk">
         <input type="checkbox" id="hs-izin" checked={hs.izin} onChange={e => izinDegistir(e.target.checked, mesaj)} />{" "}
         Kampanyaları e-posta ile almak istiyorum
       </label>
-      <button type="button" className="linkbtn danger" id="hs-sil" onClick={() => hesabiSil(mesaj)}>
-        Hesabımı sil
-      </button>
+      <div className="hs-a">
+        <button type="button" className="btn" id="hs-cikis" onClick={() => cikis(mesaj)}>
+          Çıkış yap
+        </button>
+        <button type="button" className="linkbtn danger" id="hs-sil" onClick={() => hesabiSil(mesaj)}>
+          Hesabımı sil
+        </button>
+      </div>
     </>
   )
 }

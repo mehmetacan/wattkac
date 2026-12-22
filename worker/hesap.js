@@ -5,9 +5,10 @@
 //   GET  /api/hesap                  → {eposta, profil, guncel, izin}       (Authorization: Bearer <oturum anahtarı>)
 //   POST /api/hesap/profil {profil, guncel} → profil yalnızca daha yeniyse yazılır (son yazan kazanır)
 //   POST /api/hesap/izin {izin}      → kampanya e-postası izni (tarihiyle; varsayılan kapalı)
+//   POST /api/hesap/foto {foto}      → kişinin eklediği küçük profil fotoğrafı (data: JPEG); boşsa kaldırılır
 //   POST /api/hesap/cikis            → bu cihazın oturumu silinir
 //   POST /api/hesap/sil              → hesap ve bütün oturumları silinir
-// Saklanan: hesap kimliği (Google sub ya da "e:<adres>"), e-posta, profil seçimleri, tarih alanları. Oturum anahtarının yalnızca SHA-256 özeti
+// Saklanan: hesap kimliği (Google sub ya da "e:<adres>"), e-posta, profil seçimleri, eklenen profil fotoğrafı, tarih alanları. Oturum anahtarının yalnızca SHA-256 özeti
 // saklanır; OTURUM_GUN gün kullanılmayan oturum düşer.
 import { adresOku, KOD_TABLOLARI, kodDogru, kodGonder } from "./eposta-kod.js"
 import { googleDogrula } from "./google.js"
@@ -26,6 +27,7 @@ async function hesapTablo(env) {
     env.DB.prepare(
       "CREATE TABLE IF NOT EXISTS oturum (ozet TEXT PRIMARY KEY, sub TEXT NOT NULL, kayit TEXT NOT NULL, son TEXT NOT NULL)",
     ),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS hesap_foto (sub TEXT PRIMARY KEY, resim TEXT NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS oturum_sub ON oturum (sub)"),
     ...KOD_TABLOLARI.map(t => env.DB.prepare(t)),
   ])
@@ -33,14 +35,16 @@ async function hesapTablo(env) {
 }
 
 const hesapOku = (env, sub) =>
-  env.DB.prepare("SELECT eposta, profil, guncel, izin FROM hesap WHERE sub = ?").bind(sub).first()
+  env.DB.prepare("SELECT eposta, profil, guncel, izin, resim FROM hesap LEFT JOIN hesap_foto USING (sub) WHERE sub = ?")
+    .bind(sub)
+    .first()
 
 function hesapCikti(h) {
   let profil = null
   try {
     profil = h.profil ? JSON.parse(h.profil) : null
   } catch {}
-  return { eposta: h.eposta, profil, guncel: h.guncel || 0, izin: Boolean(h.izin) }
+  return { eposta: h.eposta, profil, guncel: h.guncel || 0, izin: Boolean(h.izin), resim: h.resim || "" }
 }
 
 /** Bearer oturum anahtarının oturumu; süresi geçmişse silinir. Son kullanım günde bir güncellenir. */
@@ -108,7 +112,7 @@ async function giris(request, env) {
     ),
     env.DB.prepare("DELETE FROM oturum WHERE son < ?").bind(eskiOturum()),
   ])
-  // Ad ve profil resmi saklanmaz; yalnızca girişi yapan cihaza döner
+  // Google'daki ad ve profil resmi saklanmaz; yalnızca girişi yapan cihaza döner
   return json({ ok: true, jeton, ad: kisi.ad, foto: kisi.foto, ...hesapCikti(await hesapOku(env, kisi.sub)) })
 }
 
@@ -139,6 +143,21 @@ async function izinYaz(request, env, o) {
   return json({ ok: true, izin: b.izin === true })
 }
 
+const FOTO = /^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/
+
+async function fotoYaz(request, env, o) {
+  const foto = (await govdeYaDa(request, 40000))?.foto
+  if (foto !== "" && !(typeof foto === "string" && FOTO.test(foto))) return json({ ok: false, hata: "geçersiz" }, 400)
+  await (
+    foto
+      ? env.DB.prepare(
+          "INSERT INTO hesap_foto (sub, resim) VALUES (?, ?) ON CONFLICT(sub) DO UPDATE SET resim = excluded.resim",
+        ).bind(o.sub, foto)
+      : env.DB.prepare("DELETE FROM hesap_foto WHERE sub = ?").bind(o.sub)
+  ).run()
+  return json({ ok: true })
+}
+
 async function oturumKapat(request, env, o) {
   await env.DB.prepare("DELETE FROM oturum WHERE ozet = ?").bind(o.ozet).run()
   return json({ ok: true })
@@ -147,6 +166,7 @@ async function oturumKapat(request, env, o) {
 async function hesapSil(request, env, o) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM oturum WHERE sub = ?").bind(o.sub),
+    env.DB.prepare("DELETE FROM hesap_foto WHERE sub = ?").bind(o.sub),
     env.DB.prepare("DELETE FROM hesap WHERE sub = ?").bind(o.sub),
   ])
   return json({ ok: true })
@@ -154,7 +174,14 @@ async function hesapSil(request, env, o) {
 
 const OTURUMSUZ = { "/kod": kodGonder, "/giris": giris }
 /** Oturum gerektiren uçlar. */
-const OTURUMLU = { "/": bilgiOku, "/profil": profilYaz, "/izin": izinYaz, "/cikis": oturumKapat, "/sil": hesapSil }
+const OTURUMLU = {
+  "/": bilgiOku,
+  "/profil": profilYaz,
+  "/izin": izinYaz,
+  "/foto": fotoYaz,
+  "/cikis": oturumKapat,
+  "/sil": hesapSil,
+}
 
 /** /api/hesap ve /api/hesap/* */
 export async function hesap(request, url, env) {

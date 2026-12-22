@@ -48,24 +48,12 @@ export async function hesapEsitle(K: Motor) {
 
 export type GirisBilgisi = { kimlik: string } | { eposta: string; kod: string }
 
-/** Google kimliğiyle ya da e-posta koduyla giriş yapar; kullanıcıya gösterilecek iletiyi döndürür, olmazsa hata fırlatır. */
+/** Google kimliğiyle ya da e-posta koduyla giriş yapar; olmazsa hata fırlatır. */
 export async function girisYap(K: Motor, bilgi: GirisBilgisi) {
-  hesapGuncelle({ durum: "Giriş yapılıyor…" })
-  try {
-    const j = await hsIstek("/giris", bilgi)
-    hesapGuncelle({ jeton: j.jeton, ad: j.ad || "", foto: j.foto || "" })
-    if (j.profil && j.guncel) {
-      hesapGuncelle({ t: 0 })
-      const p = hsUygun(j)
-      if (p) uzaktanAl(K, p)
-      hesapGuncelle({ durum: "Seçimlerin hesabından yüklendi." })
-      return "Hesabındaki seçimler bu cihaza yüklendi."
-    }
-    hesapGuncelle({ eposta: j.eposta || "", izin: !!j.izin, ...(hesap().t ? {} : { t: Date.now() }) })
-    hsGonder(K.profil)
-    return "Giriş yapıldı; seçimlerin hesabına kaydediliyor."
-  } catch (e) {
-    hesapGuncelle({ durum: "" })
-    throw e
-  }
+  const j = await hsIstek("/giris", bilgi)
+  const kayitli = j.profil && j.guncel
+  hesapGuncelle({ jeton: j.jeton, ad: j.ad || "", foto: j.foto || "", t: kayitli ? 0 : hesap().t || Date.now() })
+  const p = hsUygun(j)
+  if (p) uzaktanAl(K, p)
+  else hsGonder(K.profil)
 }

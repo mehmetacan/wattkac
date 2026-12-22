@@ -120,11 +120,39 @@ test("e-posta ile giriş: kod istenir, yanlış kod uyarır, doğru kod giriş y
   await expect(k.getByRole("heading", { name: "Hesabım" })).toBeVisible()
   await expect(page.locator("dialog[open]")).toHaveCount(0)
   await expect(k.getByText("ornek@example.com")).toBeVisible()
+  // Fotoğrafı olmayan girişli kişide robot görünür; kaydetme iletisi yazılmaz
+  await expect(profilLink(page).locator("svg.rbt")).toBeVisible()
+  await expect(k).not.toContainText("kaydedil")
   expect(istekler).toEqual([
     { eposta: "ornek@example.com" },
     { eposta: "ornek@example.com", kod: "111111" },
     { eposta: "ornek@example.com", kod: "123456" },
   ])
+})
+
+test("profil fotoğrafı eklenir, yenilenince kalır, kaldırılınca robot görünür", async ({ page }) => {
+  await sahteGoogle(page)
+  let resim = ""
+  await page.route("**/api/hesap/foto", r => {
+    resim = r.request().postDataJSON().foto
+    return r.fulfill({ json: { ok: true } })
+  })
+  await page.route("**/api/hesap", r => r.fulfill({ json: { ok: true, eposta: "ornek@example.com", resim } }))
+  await page.addInitScript(() => localStorage.setItem("wk.oturum", "test-jeton"))
+  await page.goto("/profil/")
+  const k = kart(page)
+  await expect(k.locator("svg.rbt")).toBeVisible()
+  await k.getByLabel("Fotoğraf ekle").setInputFiles("../site/og.png")
+  await expect(k.locator("img")).toBeVisible()
+  await expect(profilLink(page).locator("img")).toHaveAttribute("src", /^data:image\/jpeg;base64,\/9j\//)
+  expect(resim.length).toBeLessThan(40_000)
+  await page.reload()
+  await expect(k.locator("img")).toHaveAttribute("src", resim)
+  await k.getByRole("button", { name: "Kaldır" }).click()
+  await expect(k.locator("svg.rbt")).toBeVisible()
+  expect(resim).toBe("")
+  await k.getByLabel("Fotoğraf ekle").setInputFiles({ name: "a.png", mimeType: "image/png", buffer: Buffer.from("x") })
+  await expect(k.getByRole("status")).toContainText("Fotoğraf kaydedilemedi")
 })
 
 test("ana ekrana ekle düğmesi yalnızca Android'de, haritada profil resminin altında", async ({ page }) => {
