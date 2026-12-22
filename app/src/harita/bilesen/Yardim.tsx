@@ -114,7 +114,11 @@ const EKRAN: [ReactNode, string, string][] = [
     "Çok hızlı DC",
     "120 kW ve üzeri istasyonlar (şimşekli fiş). AC, DC ve çok hızlı DC birlikte de seçilebilir.",
   ],
-  [<Dugme key="p" id="s-ara" />, "Yer ara", "Adres, yer, il ya da ilçe yaz; sonuca dokun, harita oraya gitsin."],
+  [
+    <Dugme key="p" id="s-ara" />,
+    "Yer ara",
+    "Adres, yer, il ya da ilçe yaz ya da mikrofona basıp söyle; sonuca dokun, harita oraya gitsin.",
+  ],
   [
     <Dugme key="p" id="s-filtre" />,
     "Filtre",

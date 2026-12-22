@@ -1,12 +1,14 @@
 // Haritanın üstündeki yer arama kutusu ve sonuç listesi.
 import { useSyncExternalStore, type KeyboardEvent } from "react"
 import { IC, U } from "@/components/simge"
+import { Simsek } from "@/components/Kabuk"
 import { KAY_IKON } from "@/components/YerSec"
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
 import { fold } from "@/lib/metin"
 import { E, M, abone, degisti, surumAl, useHarita } from "../cekirdek/depo"
 import { qWords } from "../cekirdek/hesap"
+import { useSes } from "../cekirdek/ses"
 import type { Yer } from "../cekirdek/tipler"
 import { aramaHesap, aramaTemizle, aramaUygula, aramaYaz, sonYerVar, yerSec, yerYukle } from "../cekirdek/yer"
 
@@ -152,7 +154,14 @@ function kutuTus(e: KeyboardEvent<HTMLInputElement>) {
   ilk.focus()
 }
 
+/** Söylenen yer kutuya yazılır, sonuçlar yazarak aramadaki gibi açılır. */
+function sesleYaz(metin: string) {
+  odaklandi()
+  aramaYaz(metin)
+}
+
 export function AramaKutusu() {
+  const ses = useSes(sesleYaz)
   const { mq, q, acik } = useHarita(() => ({
     mq: M.mq,
     q: !!M.f.q,
@@ -160,14 +169,14 @@ export function AramaKutusu() {
   }))
   return (
     <div className={"msearch" + (q ? " on" : "")} id="msearch" role="search">
-      <U id="s-ara" />
+      <Simsek />
       <input
         id="mq"
         ref={el => {
           E.mq = el
         }}
         type="search"
-        placeholder="Nereye? Adres, yer, il, ilçe"
+        placeholder={ses.ileti || "Nereye? Adres, yer, il, ilçe"}
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
@@ -194,6 +203,18 @@ export function AramaKutusu() {
       >
         {IC.x}
       </button>
+      {ses.var && !mq && (
+        <button
+          type="button"
+          className="mqx mik"
+          aria-label="Sesle ara"
+          title="Sesle ara"
+          aria-pressed={ses.dinliyor}
+          onClick={ses.bas}
+        >
+          <U id="s-mik" />
+        </button>
+      )}
     </div>
   )
 }

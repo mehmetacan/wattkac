@@ -114,7 +114,7 @@
     position: absolute;
     left: 10px;
     right: 10px;
-    bottom: 70px;
+    bottom: 122px;
     background: var(--pop);
     color: var(--txt);
     border: 1px solid var(--line);
@@ -384,7 +384,7 @@
   }
 
   .mtop {
-    top: 10px;
+    top: calc(10px + var(--ust));
     left: 10px;
     right: 10px;
     display: flex;
@@ -519,7 +519,7 @@
 
   /* Hızlı filtreler: filtre düğmesinin altında, yalnızca simge. İstasyon · kart · uygulama indirimi (filtre penceresindeki "İndirim" ile aynı) */
   .qf {
-    top: 64px;
+    top: calc(64px + var(--ust));
     right: 10px;
     display: flex;
     flex-direction: column;
@@ -669,10 +669,31 @@
     margin-top: 0;
   }
 
-  .locbtn {
+  /* Sağ altta üst üste: konum, altında yardım */
+  .locbtn,
+  .yrdbtn.mbtn {
     position: absolute;
     right: 10px;
     bottom: 14px;
+  }
+
+  .locbtn {
+    bottom: 68px;
+  }
+
+  .yrdbtn {
+    font: 800 20px var(--font);
+  }
+
+  /* Kısa ekranda istasyon açıkken yer dar: yardım gizlenir, konum üstteki süzgeçlere binmesin diye aşağı iner */
+  @container (height < 660px) {
+    .detay .yrdbtn {
+      display: none;
+    }
+
+    .detay .locbtn {
+      bottom: 14px;
+    }
   }
 
   /* Takipte simgenin tamamı mavi */
@@ -694,7 +715,7 @@
     position: absolute;
     left: 12px;
     right: 12px;
-    bottom: 76px;
+    bottom: 122px;
     background: var(--card);
     color: var(--txt);
     border: 1px solid var(--line);
@@ -759,6 +780,7 @@
     overflow: clip;
 
     --h: var(--tutamak, 64px);
+    --ust: 0px;
   }
 
   .mapview[data-s="half"] {
@@ -2195,10 +2217,6 @@
       left: 414px;
     }
 
-    .locbtn {
-      bottom: 14px;
-    }
-
     .seg {
       left: 424px;
       bottom: 14px;
@@ -2206,7 +2224,7 @@
 
     .mapmsg {
       left: 424px;
-      right: 12px;
+      right: 66px;
       bottom: 76px;
     }
 
@@ -2612,6 +2630,21 @@
     height: 18px;
   }
 
+  .msearch .mik {
+    color: var(--on-glass);
+  }
+
+  .msearch .mik svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Dinlerken: dokunma alanı 44 px kalır, içindeki daire kırmızı */
+  .msearch .mik[aria-pressed="true"] {
+    background: radial-gradient(circle, #d92d20 17px, rgb(217 45 32 / 18%) 18px);
+    color: #fff;
+  }
+
   .msearch.on {
     background: var(--pri-soft);
     box-shadow:
@@ -2620,11 +2653,11 @@
   }
 
   .mqr {
-    top: 64px;
+    top: calc(64px + var(--ust));
     left: 10px;
     right: 10px;
     z-index: 1160;
-    max-height: calc(100% - 78px - var(--h));
+    max-height: calc(100% - 78px - var(--ust) - var(--h));
     overflow-y: auto;
     background: var(--card);
     color: var(--txt);
@@ -2706,7 +2739,7 @@
 
   /* Etkin harita filtresi (kampanya / arama): haritanın üstünde kaldırılabilir çip. Seçili denetim gibi --pri zemin. */
   .fchips {
-    top: 64px;
+    top: calc(64px + var(--ust));
     left: 10px;
     right: 66px;
     display: flex;
@@ -4358,6 +4391,24 @@ dialog.ob .chip svg {
 }
 
 @media (width <= 899px) {
+  /* Telefonda üst çubuk yok: harita ekranın en üstünden, izin veren telefonda durum çubuğunun (çentik) altından başlar.
+     Denetimler güvenli alanın altında durur; saat ve pil okunsun diye en üstte hafif beyaz geçiş var. */
+  .mapview {
+    --ust: var(--sat);
+
+    height: calc(100dvh - var(--nav));
+  }
+
+  .mapview::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--sat);
+    z-index: 900;
+    background: linear-gradient(rgb(255 255 255 / 80%), rgb(255 255 255 / 30%));
+    pointer-events: none;
+  }
+
   .mapview[data-s="full"] .panel-ust:not(.surukle) {
     visibility: hidden;
   }

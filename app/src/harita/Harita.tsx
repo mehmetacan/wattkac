@@ -98,7 +98,7 @@ function YardimDugmesi() {
   return (
     <button
       type="button"
-      className="wk-ikon ml-auto"
+      className="mbtn yrdbtn"
       aria-label="Yardım: bu ekranda ne var?"
       title="Yardım"
       aria-haspopup="dialog"
@@ -109,9 +109,7 @@ function YardimDugmesi() {
         degisti()
       }}
     >
-      <span aria-hidden="true" className="text-lg font-extrabold">
-        ?
-      </span>
+      ?
     </button>
   )
 }
@@ -158,6 +156,7 @@ function HaritaAlani() {
         <HizliFiltre />
         <div className="panel-ust" ref={ust}>
           <KonumDugmesi />
+          <YardimDugmesi />
           <Ileti />
           <AkimDugmeleri />
           <YukleOneri />
@@ -188,7 +187,10 @@ export function Harita() {
   useSayfaOlaylari()
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
-      <UstCubuk sag={<YardimDugmesi />} />
+      {/* Telefonda üst çubuk yok: harita ekranın en üstünden başlar. Masaüstünde bölüm bağlantıları bu çubukta durur. */}
+      <div className="hidden min-[900px]:block">
+        <UstCubuk />
+      </div>
       <main className="min-h-0 flex-1">
         <h1 className="sr-only">Elektrikli araç şarj istasyonları haritası</h1>
         <HaritaAlani />
