@@ -12,19 +12,19 @@ import { yolKalan } from "../cekirdek/yolHesap"
 import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yolMenzil"
 import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
-import { Liste, Siralamalar } from "./Liste"
+import { Liste } from "./Liste"
 import { YerKart } from "./YerKart"
 import { surukleme, useSurukle, useTutamak } from "./surukle"
 
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")
 
-/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer) açıkken "Harita". */
+/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer) açıkken "Haritaya dön". */
 function Ok({ acik, iki }: { acik: boolean; iki: boolean }) {
   if (acik && !iki) return null
   return (
     <span className={"tg" + (acik ? "" : " lst-ac")}>
-      {acik ? "Harita" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
+      {acik ? "Haritaya dön" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
     </span>
   )
 }
@@ -141,15 +141,8 @@ const tutamakTiklandi = (e: React.MouseEvent) => {
   tutamakTik()
 }
 
-/** `srl`: başlığın sağında sıralama var, yazı onun altına girmez. */
-const Tutamak = ({ srl, children }: { srl: boolean; children: ReactNode }) => (
-  <button
-    type="button"
-    className={"handle" + (srl ? " srl" : "")}
-    id="handle"
-    aria-label="Listeyi aç veya kapat"
-    onClick={tutamakTiklandi}
-  >
+const Tutamak = ({ children }: { children: ReactNode }) => (
+  <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tutamakTiklandi}>
     <span className="bar" />
     {children}
   </button>
@@ -171,25 +164,17 @@ function YerUst() {
   )
 }
 
-/** Alt pencerenin başında ne var; `tam`: telefonda liste tam açık. */
-function baslikHali(tam: boolean) {
-  const liste = !M.sel && !M.group
-  return {
-    // Aranan yerin kartı; telefonda liste tam açılınca yerini listeye bırakır
-    yerUst: liste && !!M.yer && !M.yol && !tam,
-    // Sıralama başlığın sağında
-    sirala: liste && tam,
-  }
-}
+/** Aranan yerin kartı; telefonda liste tam açılınca (`tam`) yerini listeye bırakır. */
+const yerUstVar = (tam: boolean) => !M.sel && !M.group && !!M.yer && !M.yol && !tam
 
 export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
   const sheet = useRef<HTMLDivElement>(null)
   const shb = useRef<HTMLDivElement>(null)
   const dar = useDar()
-  const { s, peek, yerUst, sirala } = useHarita(() => ({
+  const { s, peek, yerUst } = useHarita(() => ({
     s: M.sel ? M.byId.get(M.sel) : undefined,
     peek: M.s === "peek",
-    ...baslikHali(dar && M.s === "full"),
+    yerUst: yerUstVar(dar && M.s === "full"),
   }))
   useSurukle(sheet, ust)
   useTutamak(shb)
@@ -206,14 +191,13 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
         E.sheet = el
       }}
     >
-      <Tutamak srl={sirala}>
+      <Tutamak>
         {!yerUst && (
           <span className="sh-h" id="sh-h">
             {!s && <ListeBaslik />}
           </span>
         )}
       </Tutamak>
-      {sirala && <Siralamalar />}
       {yerUst && <YerUst />}
       {s && (
         <div className="dhead" id="sh-dh">

@@ -4249,6 +4249,20 @@ dialog.ob .chip svg {
   display: none;
 }
 
+/* Sıralama satırı: süzgeçlerin altında, ilk istasyonun üstünde */
+.srsat {
+  display: flex;
+  align-items: center;
+  padding: 0 4px 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.srsat .sira {
+  color: var(--txt);
+}
+
 /* Uygulama seçicisi ve sıralama: aynı yuvarlak seçici biçimi */
 .uygb,
 .sira {
@@ -4529,7 +4543,8 @@ dialog.ob .chip svg {
     min-height: 48px;
   }
 
-  .mapview[data-s="full"] .ltum {
+  .mapview[data-s="full"] .ltum,
+  .mapview:not([data-s="full"]) .srsat {
     visibility: hidden;
   }
 
@@ -4564,23 +4579,6 @@ dialog.ob .chip svg {
     margin-left: 0;
   }
 
-  /* Tam listede sıralama başlığın sağında */
-  .sheet > .sira {
-    position: absolute;
-    top: 5px;
-    right: 12px;
-    z-index: 1;
-    min-height: 40px;
-  }
-
-  .handle.srl .sh-h {
-    padding-right: 150px;
-  }
-
-  .handle.srl .sh-h:has(.tg) {
-    padding-right: 172px;
-  }
-
   /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */
   .sortbar .seg {
     position: static;
@@ -4593,7 +4591,8 @@ dialog.ob .chip svg {
   }
 
   .sortbar .seg .mbtn {
-    display: block;
+    display: grid;
+    place-items: center;
     width: auto;
     min-width: 44px;
     height: 42px;

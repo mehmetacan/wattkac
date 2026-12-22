@@ -2,7 +2,6 @@
 import { memo, useRef, useSyncExternalStore } from "react"
 import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
-import { useMedya } from "@/lib/medya"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
 import { M, filtreAc, motor, sheetDurum, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
@@ -62,16 +61,20 @@ function CevreCipleri() {
   )
 }
 
-export function Siralamalar() {
+/** Listenin başında, süzgeçlerin altında sıralama satırı. */
+function Siralamalar() {
   const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
   return (
-    <select className="sira" aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
-      {siralamalar(yol).map(([v, l]) => (
-        <option key={v} value={v}>
-          {l}
-        </option>
-      ))}
-    </select>
+    <label className="srsat">
+      <span>Sıralama</span>
+      <select className="sira" aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
+        {siralamalar(yol).map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
 
@@ -105,18 +108,16 @@ function ListeleDugmesi() {
 
 /**
  * Süzgeçler: akım, indirim düğmeleri ve uygulama; altında yakındaki yerler. Telefonda yarım pencerede yalnızca bunlar ve
- * "Listele" düğmesi görünür. Sıralama telefonda başlığın sağındadır (AltPanel); masaüstünde burada.
+ * "Listele" düğmesi görünür. Sıralama listenin başındadır.
  */
 function Suzgecler() {
   const ref = useRef<HTMLDivElement>(null)
   useYarimListe(ref)
-  const dar = useMedya("(max-width: 899px)")
   return (
     <div className="sortbar" ref={ref}>
       <AkimDugmeleri />
       <HizliFiltre cls="sbind" />
       <UygulamaDugmesi />
-      {!dar && <Siralamalar />}
       {veri.cevreVar && <CevreCipleri />}
       <ListeleDugmesi />
     </div>
@@ -232,6 +233,7 @@ function ListeIcerik() {
       <Suzgecler />
       <div className="lst">
         {yol && <YolDisari />}
+        {!bos && <Siralamalar />}
         <Satirlar />
         <DahaFazla />
         {bos && <ListeBos />}
