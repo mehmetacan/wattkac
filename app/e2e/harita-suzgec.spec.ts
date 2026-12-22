@@ -1,0 +1,120 @@
+import { expect, test, type Page } from "@playwright/test"
+import { yalnizcaBurada } from "./kosul"
+import { haritaAc as ac, kutu, listeDurulsun, mobil } from "./yardimci"
+
+// Süzgeçler alt pencerede: telefonda ilk açılışta yalnızca süzgeçler, "Listele" ile tam liste ve sağ üstte sıralama.
+test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
+
+const gorunum = (page: Page) => page.locator("#v-harita")
+const sayi = async (page: Page) => Number((await page.locator("#sh-h b").innerText()).replace(/\D/g, ""))
+const uygulama = (page: Page) => page.getByRole("button", { name: /^Uygulama seç/ })
+
+test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listele tam listeyi ve sıralamayı açar", async ({
+  page,
+}) => {
+  yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
+  await ac(page)
+  await listeDurulsun(page)
+  await page.locator("#handle .sh-y").click()
+  await expect(gorunum(page)).toHaveAttribute("data-s", "half")
+  await expect(page.getByRole("combobox", { name: "Sırala" })).toBeHidden()
+  await expect(page.locator(".panel-ust .seg")).toBeHidden()
+  await expect(page.locator(".qf")).toBeHidden()
+
+  // Pencere Listele düğmesinin hemen altında biter; hiçbir çip kenarda kesilmez
+  const v = await kutu(gorunum(page))
+  const listele = page.getByRole("button", { name: /istasyonu listele$/ })
+  await expect
+    .poll(async () => {
+      const b = await kutu(listele)
+      return Math.abs(v.y + v.height - (b.y + b.height) - 12)
+    })
+    .toBeLessThan(3)
+  // Ekranın hiçbir yerinde istasyon kartı görünmez (ilk kart Listele düğmesinin arkasındadır)
+  const kartlar = await page.evaluate(
+    () =>
+      Array.from({ length: Math.floor(innerHeight / 4) }, (_, i) => document.elementFromPoint(24, i * 4)).filter(e =>
+        e?.closest(".stn"),
+      ).length,
+  )
+  expect(kartlar).toBe(0)
+  for (const c of await page.locator(".sbcevre .chip").all()) {
+    const b = await kutu(c)
+    expect(b.x + b.width).toBeLessThanOrEqual(v.width)
+  }
+  // İndirim düğmeleri akım anahtarı ile uygulama seçicisinin tam ortasında
+  const ind = await kutu(page.locator(".sbind")),
+    seg = await kutu(page.locator(".sortbar .seg")),
+    uyg = await kutu(uygulama(page))
+  expect(Math.abs(ind.x - (seg.x + seg.width) - (uyg.x - ind.x - ind.width))).toBeLessThan(2)
+
+  await listele.click()
+  await expect(gorunum(page)).toHaveAttribute("data-s", "full")
+  await expect(page.locator(".stn").first()).toBeVisible()
+  await expect(listele).toBeHidden()
+  const sirala = page.getByRole("combobox", { name: "Sırala" })
+  await sirala.selectOption("ucuz")
+  await expect(sirala).toHaveValue("ucuz")
+  // Süzgeçler tam listede de kalır
+  await expect(page.locator(".sortbar .seg").getByRole("button", { name: /^DC: hızlı/ })).toBeInViewport()
+})
+
+test("telefonda kapalıyken Listele yazısı listeyi doğrudan tam açar", async ({ page }) => {
+  yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
+  await ac(page)
+  await page.locator("#sh-h").getByText("Listele").click()
+  await expect(gorunum(page)).toHaveAttribute("data-s", "full")
+})
+
+test("birden fazla uygulama seçilir; en az biriyle şarj edilen istasyonlar kalır", async ({ page }) => {
+  await ac(page)
+  await listeDurulsun(page)
+  if (mobil(page)) await page.locator("#handle .sh-y").click()
+  const hepsi = await sayi(page)
+  await uygulama(page).click()
+  const d = page.getByRole("dialog", { name: "Uygulama" })
+  const satir = (ad: string) => d.getByRole("button", { name: new RegExp(`^${ad}: `) })
+  await satir("ZES").click()
+  const zes = await sayi(page)
+  expect(zes).toBeLessThan(hepsi)
+  await satir("Trugo").click()
+  await expect(satir("ZES")).toHaveAttribute("aria-pressed", "true")
+  await expect(satir("Trugo")).toHaveAttribute("aria-pressed", "true")
+  const ikisi = await sayi(page)
+  expect(ikisi).toBeGreaterThan(zes)
+
+  // Arama satırları daraltır, seçim kalır
+  await d.getByRole("searchbox", { name: "Uygulama ara" }).fill("trugo")
+  await expect(satir("ZES")).toHaveCount(0)
+  await d.locator("#mfs-ok").click()
+  await expect(d).toBeHidden()
+  await expect(uygulama(page)).toHaveText("ZES +1")
+  await expect(page.locator("#fchips")).toContainText("ZES, Trugo ile şarj")
+
+  await page.getByRole("button", { name: "Uygulama filtresini kaldır" }).click()
+  await expect(uygulama(page)).toHaveText("Uygulama")
+  await expect.poll(() => sayi(page)).toBe(hepsi)
+})
+
+test("uygulaması listede olmayan şarj ağı da seçilebilir; tanımsız istasyonlar aynı pencerede", async ({ page }) => {
+  await ac(page)
+  await listeDurulsun(page)
+  if (mobil(page)) await page.locator("#handle .sh-y").click()
+  await uygulama(page).click()
+  const d = page.getByRole("dialog", { name: "Uygulama" })
+  const satir = d.getByRole("button", { name: /^Voltrun: / })
+  const n = Number(await satir.locator(".fn").innerText())
+  await satir.click()
+  await expect(d.locator("#mfs-ok")).toHaveText(`${n} istasyonu göster`)
+  await d.getByRole("button", { name: "Temizle" }).click()
+  await expect(satir).toHaveAttribute("aria-pressed", "false")
+  await d.getByLabel("Tanımsız istasyonları göster").check()
+  await page.keyboard.press("Escape")
+  await expect(d).toBeHidden()
+})
+
+test("sağ üstteki profil resmi Profil sayfasını açar", async ({ page }) => {
+  await ac(page)
+  await page.getByRole("link", { name: "Profil sayfasını aç" }).click()
+  await expect(page).toHaveURL(/\/profil\/$/)
+})

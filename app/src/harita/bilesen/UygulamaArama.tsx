@@ -1,11 +1,11 @@
-// Filtre penceresinde marka arama kutusu. Odaklanınca kutu pencerenin üstüne kaydırılır (klavye açıkken listeyi görmek için).
+// Uygulama penceresinde arama kutusu. Odaklanınca kutu pencerenin üstüne kaydırılır (klavye açıkken listeyi görmek için).
 import type { RefObject } from "react"
 import { U } from "@/components/simge"
 import { M, degisti, useHarita } from "../cekirdek/depo"
 
 const KAYDIR_BEKLE_MS = 50
 
-export function MarkaArama({ kutu }: { kutu: RefObject<HTMLDivElement | null> }) {
+export function UygulamaArama({ kutu }: { kutu: RefObject<HTMLDivElement | null> }) {
   const q = useHarita(() => M.mbq)
   return (
     <div className="mbqw" id="mfs-mw">
@@ -14,12 +14,12 @@ export function MarkaArama({ kutu }: { kutu: RefObject<HTMLDivElement | null> })
         className="mbq"
         id="mfs-mq"
         type="search"
-        placeholder="Marka ara"
+        placeholder="Uygulama ara"
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
         enterKeyHint="done"
-        aria-label="Marka ara"
+        aria-label="Uygulama ara"
         value={q}
         onChange={e => {
           M.mbq = e.target.value

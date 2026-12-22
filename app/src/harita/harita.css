@@ -513,11 +513,7 @@
     opacity: 1;
   }
 
-  #mf-open {
-    margin-left: auto;
-  }
-
-  /* Hızlı filtreler: filtre düğmesinin altında, yalnızca simge. İstasyon · kart · uygulama indirimi (filtre penceresindeki "İndirim" ile aynı) */
+  /* Hızlı filtreler: profil resminin altında, yalnızca simge: kart ve uygulama indirimi (telefonda liste açıkken liste araç satırında) */
   .qf {
     top: calc(64px + var(--ust));
     right: 10px;
@@ -2827,40 +2823,7 @@
     display: none;
   }
 
-  /* Filtre penceresi: akım türü, göster, uygulama ve marka çipleri (ana ekrandaki #seg / #qf düğmeleriyle aynı durum) */
-  .fs-b .chips .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .fs-b .chips .chip svg {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    fill: currentcolor;
-    stroke: none;
-  }
-
-  .fs-b .chip small {
-    font-size: 12px;
-    font-weight: 700;
-    opacity: 0.75;
-  }
-
-  .fs-b h3 small {
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
-    font-size: 12.5px;
-    margin-left: 4px;
-  }
-
-  .fs-b h3 + .note {
-    margin: -4px 0 8px;
-  }
-
-  /* Harita filtreleri penceresi: ayarlar ekranı gibi gruplanmış satırlar (kart içinde ince ayraçlı), ince ve küçük yazı; açıklamalar ⓘ'de */
+  /* Uygulama penceresi: ayarlar ekranı gibi gruplanmış satırlar (kart içinde ince ayraçlı), ince ve küçük yazı; açıklamalar ⓘ'de */
   .mfs {
     --grp: #fff;
   }
@@ -2873,40 +2836,18 @@
     padding: 12px 12px 4px 18px;
   }
 
+  .mfs .fs-h > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .mfs .fs-b {
     position: relative;
     padding: 0 16px 14px;
   }
 
-  .mfs .fsh {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    margin: 16px 4px 6px;
-    min-height: 28px;
-  }
-
-  .mfs .fs-b > .fsh:first-child {
-    margin-top: 4px;
-  }
-
-  .mfs .fsh h3 {
-    margin: 0;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    color: var(--mut);
-  }
-
-  .mfs .fsh .ibtn {
-    width: 32px;
-    height: 32px;
-    margin: -6px 0;
-    border-radius: 50%;
-  }
-
-  .mfs .fsh .ibtn svg,
+  .mfs .fs-h .ibtn svg,
   .mfs .tg .ibtn svg {
     width: 15px;
     height: 15px;
@@ -3020,38 +2961,6 @@
     font-weight: 800;
   }
 
-  .mfs .frow:disabled {
-    cursor: default;
-  }
-
-  .mfs .frow:disabled > * {
-    opacity: 0.4;
-  }
-
-  .mfs .frow .fx {
-    flex: none;
-    display: grid;
-    place-items: center;
-    color: var(--mut);
-  }
-
-  .mfs .frow .fx svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .mfs .fmore .fad {
-    color: var(--pri-strong);
-    font-weight: 700;
-  }
-
-  .mfs .fmore .fck::after {
-    content: "›";
-    font-size: 18px;
-    line-height: 1;
-    color: var(--mut);
-  }
-
   .mfs .fbos {
     margin: 2px 4px 0;
     font-size: 13px;
@@ -3059,61 +2968,7 @@
     color: var(--mut);
   }
 
-  /* Akım türü: üç parçalı ince düğme grubu */
-  .mfs .segc {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    padding: 3px;
-    background: var(--ctl);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-  }
-
-  .mfs .segc button {
-    min-height: 36px;
-    border: 0;
-    border-radius: 9px;
-    background: none;
-    color: var(--txt2);
-    font: 700 14px var(--font);
-    display: flex;
-    justify-content: center;
-    gap: 4px;
-    padding: 0 6px;
-    align-items: center;
-  }
-
-  .mfs .segc button small {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--mut);
-  }
-
-  .mfs .segc button:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-
-  .mfs .segc button[aria-pressed="true"] {
-    background: var(--grp);
-    color: var(--pri-strong);
-    font-weight: 800;
-    box-shadow:
-      0 1px 3px rgb(15 23 42 / 14%),
-      inset 0 0 0 1px var(--pri-line);
-  }
-
-  .mfs .segc button[aria-pressed="true"] small {
-    color: var(--pri);
-  }
-
-  .mfs .segc button:focus-visible {
-    outline: 2px solid var(--pri);
-    outline-offset: 1px;
-  }
-
-  /* Marka araması: yapışkan kutu (liste altından akar) */
+  /* Uygulama araması: yapışkan kutu (liste altından akar) */
   .mfs .mbqw {
     position: sticky;
     top: 0;
@@ -3630,6 +3485,11 @@ html[data-bolum="harita"] body {
 }
 
 @media (width >= 900px) {
+  /* Ortadaki pencere arama bitince küçülmesin: düğme kayar, tıklama boşa gider */
+  .mbq-bos {
+    display: none;
+  }
+
   :root {
     --nav: 0px;
   }
@@ -3647,8 +3507,10 @@ dialog.wk-yardim .fs-f {
   padding-bottom: max(12px, var(--sa));
 }
 
-dialog.mfs.ara {
-  height: 88dvh;
+@media (width <= 899px) {
+  dialog.mfs.ara {
+    height: 88dvh;
+  }
 }
 
 /* Çekmece pencereleri (.fsheet) ve uygulama menüsü (.yol) <dialog> olarak */
@@ -4347,32 +4209,36 @@ dialog.ob .chip svg {
   }
 }
 
-/* Liste araç satırı: solda akım anahtarı (telefonda liste tam açıkken; harita düğmeleri o zaman arama kutusuna binmesin
-   diye gizlenir), sağda sıralama seçicisi */
+/* Liste araç satırı: akım anahtarı, ortada indirim düğmeleri, sağda uygulama seçicisi; altında yakındaki yerler */
 .sortbar {
   align-items: center;
   flex-wrap: wrap;
   overflow: visible;
 }
 
-/* Yol üstünde yakındaki yer çipleri: araç satırının altında tam genişlikte, yatay kayar */
+/* Yakındaki yer çipleri: araç satırının altında; sığmayan alt satıra geçer (kenarda yarım çip kalmaz) */
 .sbcevre {
-  flex: 0 0 calc(100% + 24px);
+  flex: 0 0 100%;
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  margin: 2px -12px 0;
-  padding: 2px 12px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 6px 5px;
+  margin-top: 2px;
 }
 
 .sbcevre .chip {
   min-height: 44px;
-  padding: 5px 12px;
-  font-size: 13px;
+  padding: 5px 8px;
+  font-size: 12.5px;
 }
 
-.sortbar select {
+.sortbar .sbind,
+.ltum {
+  display: none;
+}
+
+/* Uygulama seçicisi ve sıralama: aynı yuvarlak seçici biçimi */
+.uygb,
+.sira {
   margin-left: auto;
   flex: none;
   min-height: 44px;
@@ -4384,6 +4250,48 @@ dialog.ob .chip svg {
     no-repeat right 10px center / 14px;
   font: 700 13px var(--font);
   appearance: none;
+}
+
+.uygb {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--txt);
+}
+
+.uygb span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uygb.on {
+  border-color: transparent;
+  background-color: var(--fill);
+  color: var(--on-fill);
+}
+
+@media (width >= 900px) {
+  .uygb {
+    margin-left: 0;
+  }
+}
+
+/* Sağ üstte profil resmi (girişsiz: boş) */
+.mbtn.pfl {
+  margin-left: auto;
+  border-radius: 50%;
+  background: #e4e0d8;
+  color: #6f685e;
+  box-shadow:
+    inset 0 0 0 3px var(--card),
+    var(--sh-ctl);
+}
+
+.mbtn.pfl svg {
+  width: 46px;
+  height: 46px;
+  fill: currentcolor;
 }
 
 .sortbar .seg {
@@ -4414,13 +4322,81 @@ dialog.ob .chip svg {
   }
 
   /* Liste yarım açıkken de akım süzgeci listenin başında; haritadaki yalnızca pencere kapalıyken */
-  .mapview:not(.detay)[data-s="half"] .panel-ust .seg {
+  .mapview:not(.detay)[data-s="half"] .panel-ust .seg,
+  .mapview:not(.detay)[data-s="half"] .qf {
     display: none;
   }
 
+  /* Yarım pencerede yalnızca süzgeçler ve "Listele": pencere düğmenin altında biter, kartlar ekranın altında kalır.
+     Düğme kartların üstüne biner (yer kaplamaz): konum değişince liste yeniden yerleştirilmez, sürükleme takılmaz. */
+  .mapview:not([data-s="full"]) .sortbar {
+    box-shadow: none;
+    touch-action: none;
+  }
+
+  .ltum {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 2px 12px 12px;
+    background: var(--card);
+  }
+
+  .ltum .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .mapview[data-s="full"] .ltum {
+    visibility: hidden;
+  }
+
+  .sortbar .sbind {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+    margin: 0 auto;
+  }
+
+  .sbind .mbtn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line2);
+    border-radius: 50%;
+    background: var(--ctl);
+    box-shadow: none;
+  }
+
+  .sbind .mbtn[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--fill);
+    color: var(--on-fill);
+  }
+
+  .sbind .mbtn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sortbar .uygb {
+    margin-left: 0;
+  }
+
+  /* Tam listede sıralama başlığın sağında */
+  .sheet > .sira {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    z-index: 1;
+    min-height: 40px;
+  }
+
+  .handle.srl .sh-h {
+    padding-right: 150px;
+  }
+
   /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */
-  .mapview[data-s="full"] .sortbar .seg,
-  .mapview[data-s="half"] .sortbar .seg {
+  .sortbar .seg {
     position: static;
     display: flex;
     flex: none;
@@ -4512,9 +4488,9 @@ dialog.ob .chip svg {
   min-height: 100%;
 }
 
-/* Telefonda istasyon detayı yarım açıkken Kampanyaları göster düğmesinin altında biter (--yarim, yarim.ts ölçer) */
+/* Telefonda yarım pencere içeriğe göre biter: detayda Kampanyaları göster, listede Listele düğmesinin altında (--yarim) */
 @media (width <= 899.98px) {
-  .mapview.detay[data-s="half"] {
-    --h: var(--yarim, 46cqh);
+  .mapview[data-s="half"] {
+    --h: min(var(--yarim, 46cqh), 100cqh);
   }
 }

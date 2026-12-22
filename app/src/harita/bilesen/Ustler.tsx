@@ -4,21 +4,32 @@ import { IC, U } from "@/components/simge"
 import { adet } from "@/lib/bicim"
 import { INAPP } from "@/lib/olay"
 import type { Kamp } from "@/motor/kampanya"
-import { E, M, filtreAc, iletiKapat, kapatHepsi, motor, useHarita } from "../cekirdek/depo"
-import { akimSec, indSec, kampUygula, uygSec } from "../cekirdek/eylem"
+import {
+  E,
+  M,
+  filtreAc,
+  iletiKapat,
+  kapatHepsi,
+  panelSirasi,
+  sheetDurum,
+  tutamagaOdakla,
+  useHarita,
+} from "../cekirdek/depo"
+import { akimSec, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
+import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
 import { konumDugme, korAd, yolKaldir, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
-export const INDIRIM: ["kbk" | "kuy", string, string][] = [
+const INDIRIM: ["kbk" | "kuy", string, string][] = [
   ["kbk", "Kart indirimi", "s-kart"],
   ["kuy", "Uygulama indirimi", "s-uyg"],
 ]
 
-export const kampSimge = (c: Kamp) => {
+const kampSimge = (c: Kamp) => {
   if (c.tip === "ag") return IC.ag
   return c.tip === "uygulama" ? IC.uygulama : IC.banka
 }
@@ -47,7 +58,7 @@ function Cip({ etiket, simge, ac, kaldirAd, kaldir, children }: CipOz) {
 }
 const sonraFiltre = (f: () => void) => () => {
   f()
-  E.mfOpen?.focus()
+  tutamagaOdakla()
 }
 
 function YolCipi({ n }: { n: number }) {
@@ -78,13 +89,16 @@ function YolCipi({ n }: { n: number }) {
   )
 }
 
+/** Alt penceredeki süzgeçler (yarım konum yoksa tam açılır). */
+const suzgecleriAc = () => sheetDurum(panelSirasi()[1])
+
 function KampanyaCipi({ c, n }: { c: Kamp; n: number }) {
   const nt = kampNot(c).slice(0, 2).join(" · ")
   return (
     <Cip
       etiket={`Kampanya filtresi: ${kampAd(c)}, ${n} istasyon${nt ? ". " + nt : ""}. Filtreleri aç`}
       simge={kampSimge(c)}
-      ac={filtreAc}
+      ac={suzgecleriAc}
       kaldirAd="Kampanya filtresini kaldır"
       kaldir={sonraFiltre(() => kampUygula(""))}
     >
@@ -93,18 +107,18 @@ function KampanyaCipi({ c, n }: { c: Kamp; n: number }) {
   )
 }
 
-function UygulamaCipi({ id, n }: { id: string; n: number }) {
-  const ua = motor.K.uygBul(id)
-  if (!ua) return null
+function UygulamaCipi({ n }: { n: number }) {
+  const l = seciliAdlar()
+  if (!l.length) return null
   return (
     <Cip
-      etiket={`Uygulama filtresi: ${ua.ad}, ${n} istasyon. Filtreleri aç`}
+      etiket={`Uygulama filtresi: ${l.join(", ")}, ${n} istasyon. Seçimi değiştir`}
       simge={IC.uygulama}
       ac={filtreAc}
       kaldirAd="Uygulama filtresini kaldır"
-      kaldir={sonraFiltre(() => uygSec(id))}
+      kaldir={sonraFiltre(uygTemizle)}
     >
-      <b>{ua.ad}</b> ile şarj · {adet(n)} istasyon
+      <b>{kisaAdlar(l, 2)}</b> ile şarj · {adet(n)} istasyon
     </Cip>
   )
 }
@@ -135,22 +149,24 @@ export function FiltreCipleri() {
     kor: M.yol?.kor,
     kamp: kampSecili(),
     uyg: M.f.uyg,
+    ag: M.f.brands,
     q: M.f.q,
   }))
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
       {x.yol && <YolCipi n={x.n} />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
-      {x.uyg && <UygulamaCipi id={x.uyg} n={x.n} />}
+      <UygulamaCipi n={x.n} />
       {x.q && <AramaCipi q={x.q} n={x.n} />}
     </div>
   )
 }
 
-export function HizliFiltre() {
+/** Kart ve uygulama indirimi düğmeleri: haritada sağda, (telefonda liste açıkken) liste araç satırında. */
+export function HizliFiltre({ cls = "ov qf" }: { cls?: string }) {
   const f = useHarita(() => ({ kbk: M.f.kbk, kuy: M.f.kuy, cnt: M.cnt }))
   return (
-    <div className="ov qf" id="qf" role="group" aria-label="Hızlı filtreler">
+    <div className={cls} role="group" aria-label="Hızlı filtreler">
       {INDIRIM.map(([k, ad, simge]) => {
         const dis = kapali(k, f[k])
         return (
@@ -173,7 +189,7 @@ export function HizliFiltre() {
 }
 
 /** Akım türleri: [değer, açıklama, kısa ad]. */
-export const AKIM: ["ac" | "dc" | "hpc", string, string][] = [
+const AKIM: ["ac" | "dc" | "hpc", string, string][] = [
   ["ac", "AC: normal şarj", "AC"],
   ["dc", "DC: hızlı şarj (120 kW altı)", "DC"],
   ["hpc", "Çok hızlı DC: 120 kW ve üzeri", "DC+"],

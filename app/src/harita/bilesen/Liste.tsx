@@ -1,15 +1,19 @@
-// Alt penceredeki liste: sıralama, yol üstünde yoldan çıkma uyarısı ve istasyon satırları.
-import { memo, useSyncExternalStore } from "react"
+// Alt penceredeki liste: süzgeçler, sıralama, yol üstünde yoldan çıkma uyarısı ve istasyon satırları.
+import { memo, useRef, useSyncExternalStore } from "react"
+import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
+import { useMedya } from "@/lib/medya"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
-import { M, motor, useHarita, veri } from "../cekirdek/depo"
+import { M, filtreAc, motor, panelSirasi, sheetDurum, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
 import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
-import { AkimDugmeleri } from "./Ustler"
+import { AkimDugmeleri, HizliFiltre } from "./Ustler"
+import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
+import { useYarimListe } from "./yarimListe"
 
 function siralamalar(yol: boolean): [Siralama, string][] {
   const P = motor.K.profil
@@ -23,43 +27,99 @@ function siralamalar(yol: boolean): [Siralama, string][] {
   return [["yakin", "En yakın"], ["ucuz", "En ucuz"], ...kart, ["guc", "En güçlü"], ["pahali", "En pahalı"]]
 }
 
-/** Yol üstünde yakındaki yer süzgeci (market, restoran, kafe, akaryakıt): araç satırının altında, yatay kayan çipler. */
-const YOL_CEVRE = CEVRE.filter(([bit]) => bit !== 16 && bit !== 32 && bit !== 64)
+/** Yakındaki yer süzgeçleri: [bit, kısa ad]; iki satıra sığacak sırada. */
+const YAKIN: [number, string][] = [
+  [1, "Market"],
+  [4, "Restoran"],
+  [8, "Kafe"],
+  [32, "AVM"],
+  [128, "Starbucks"],
+  [256, "Köfteci"],
+  [16, "Petrol"],
+  [64, "Mescit"],
+]
 
 function CevreCipleri() {
   const cevre = useHarita(() => M.f.cevre)
   return (
     <div className="sbcevre" role="group" aria-label="Yakınında">
-      {YOL_CEVRE.map(([bit, simge, ad]) => (
-        <button
-          type="button"
-          key={bit}
-          className="chip"
-          aria-pressed={!!(cevre & bit)}
-          aria-label={`Yakınında ${ad}`}
-          onClick={() => cevreSec(bit)}
-        >
-          {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {ad.split(" ")[0]}
-        </button>
-      ))}
+      {YAKIN.map(([bit, kisa]) => {
+        const [, simge, ad] = CEVRE.find(c => c[0] === bit) || [0, "", kisa]
+        return (
+          <button
+            type="button"
+            key={bit}
+            className="chip"
+            aria-pressed={!!(cevre & bit)}
+            aria-label={`Yakınında ${ad}`}
+            onClick={() => cevreSec(bit)}
+          >
+            {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {kisa}
+          </button>
+        )
+      })}
     </div>
   )
 }
 
-/** Liste araç satırı: solda akım (telefonda liste yarım ya da tam açıkken), sağda sıralama seçicisi; altında yakındaki yer çipleri. */
-function SiralamaCubugu() {
+export function Siralamalar() {
   const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
   return (
-    <div className="sortbar">
+    <select className="sira" aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
+      {siralamalar(yol).map(([v, l]) => (
+        <option key={v} value={v}>
+          {l}
+        </option>
+      ))}
+    </select>
+  )
+}
+
+/** Uygulama seçicisi: seçim yoksa "Uygulama", varsa ilk seçilenin adı ("ZES +1"). */
+function UygulamaDugmesi() {
+  const ad = useHarita(() => seciliAdlar().join("|"))
+  const l = ad ? ad.split("|") : []
+  return (
+    <button
+      type="button"
+      className={"uygb" + (ad ? " on" : "")}
+      aria-haspopup="dialog"
+      aria-label={"Uygulama seç" + (ad ? ": " + l.join(", ") : "")}
+      onClick={filtreAc}
+    >
+      <span>{ad ? kisaAdlar(l, 1) : "Uygulama"}</span>
+    </button>
+  )
+}
+
+function ListeleDugmesi() {
+  const n = useHarita(() => M.view.length)
+  return (
+    <div className="ltum">
+      <button type="button" className="btn primary" onClick={() => sheetDurum("full")}>
+        {n ? `${adet(n)} istasyonu listele` : "Bu alanda istasyon yok"}
+      </button>
+    </div>
+  )
+}
+
+/**
+ * Süzgeçler: akım, indirim düğmeleri ve uygulama; altında yakındaki yerler. Telefonda yarım pencerede yalnızca bunlar ve
+ * "Listele" düğmesi görünür. Sıralama telefonda başlığın sağındadır (AltPanel); masaüstünde ve yer / yol üstünde burada.
+ */
+function Suzgecler() {
+  const ref = useRef<HTMLDivElement>(null)
+  useYarimListe(ref)
+  const dar = useMedya("(max-width: 899px)")
+  const sirala = useHarita(() => !dar || panelSirasi().length === 2)
+  return (
+    <div className="sortbar" ref={ref}>
       <AkimDugmeleri />
-      <select aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
-        {siralamalar(yol).map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </select>
+      <HizliFiltre cls="sbind" />
+      <UygulamaDugmesi />
+      {sirala && <Siralamalar />}
       {veri.cevreVar && <CevreCipleri />}
+      <ListeleDugmesi />
     </div>
   )
 }
@@ -92,7 +152,7 @@ function ListeBos() {
   const { metin, n, sz, temizle } = useHarita(() => ({
     metin: bosMetin(),
     n: M.filtered.length,
-    sz: !!(M.f.kamp || M.f.q),
+    sz: !!(M.f.kamp || M.f.q || M.f.uyg.size || M.f.brands.size),
     temizle: mFiltreVar(),
   }))
   return (
@@ -170,12 +230,14 @@ function ListeIcerik() {
   if (!yuklendi) return <p className="note">İstasyonlar yükleniyor…</p>
   return (
     <>
-      <SiralamaCubugu />
-      {yol && <YolDisari />}
-      <Satirlar />
-      <DahaFazla />
-      {bos && <ListeBos />}
-      <Tanimsiz />
+      <Suzgecler />
+      <div className="lst">
+        {yol && <YolDisari />}
+        <Satirlar />
+        <DahaFazla />
+        {bos && <ListeBos />}
+        <Tanimsiz />
+      </div>
     </>
   )
 }

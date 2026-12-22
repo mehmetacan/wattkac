@@ -115,6 +115,8 @@ test("telefonda detay yukarı çekilince arama ve süzgeçler gizlenir, detay ta
   await ac(page)
   await listeyiAc(page)
   await page.locator(".stn").first().click()
+  await expect(page.locator(".mapview")).toHaveAttribute("data-s", "half")
+  await page.waitForTimeout(400) // tam listeden yarım detaya geçiş bitsin
   const b = await kutu(page.locator(".dhead .dtx"))
   await page.mouse.move(b.x + 20, b.y + 10)
   await page.mouse.down()
@@ -143,68 +145,13 @@ test("telefonda kapalı alt pencerede yalnızca başlık görünür; sekme çubu
   await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
 })
 
-test("filtre penceresi: seçim sayısı, istasyon sayısı ve Esc ile kapanma", async ({ page }) => {
-  await ac(page)
-  const fb = page.getByRole("button", { name: /^Filtreler/ })
-  await fb.click()
-  const d = page.getByRole("dialog", { name: "Harita filtreleri" })
-  await expect(d).toBeVisible()
-  const ok = d.locator("#mfs-ok"),
-    once = await ok.innerText()
-  await d.getByRole("button", { name: /^Kart indirimi/ }).click()
-  await expect(d.getByRole("button", { name: /^Kart indirimi/ })).toHaveAttribute("aria-pressed", "true")
-  await expect(ok).not.toHaveText(once)
-  await page.keyboard.press("Escape")
-  await expect(d).toBeHidden()
-  await expect(page.locator("#mf-n")).toHaveText("1")
-  await expect(
-    page.getByRole("group", { name: "Hızlı filtreler" }).getByRole("button", { name: "Kart indirimi" }),
-  ).toHaveAttribute("aria-pressed", "true")
-  // Temizle her şeyi kaldırır
-  await fb.click()
-  await d.getByRole("button", { name: "Temizle" }).click()
-  await d.locator("#mfs-ok").click()
-  await expect(d).toBeHidden()
-  await expect(page.locator("#mf-n")).toBeHidden()
-})
-
 test("akım türü düğmesi haritayı süzer", async ({ page }) => {
   await ac(page)
-  const dc = page.getByRole("group", { name: "Akım türü" }).getByRole("button", { name: /^DC: hızlı/ })
+  const dc = page.locator(".panel-ust").getByRole("button", { name: /^DC: hızlı/ })
   const once = await page.locator("#sh-h b").innerText()
   await dc.click()
   await expect(dc).toHaveAttribute("aria-pressed", "true")
   await expect(page.locator("#sh-h b")).not.toHaveText(once)
-})
-
-test("telefonda liste açıkken akım süzgeci ve yakındaki yer çipleri listede; pencere kapalıyken akım haritada", async ({
-  page,
-}) => {
-  yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
-  await ac(page)
-  await listeyiAc(page)
-  const v = page.locator("#v-harita")
-  await expect(v).toHaveAttribute("data-s", "half")
-  const harita = page.locator(".panel-ust .seg")
-  const liste = page.locator(".sortbar .seg")
-  await expect(harita).toBeHidden()
-  await expect(liste).toBeVisible()
-  await expect(page.getByRole("group", { name: "Yakınında" }).getByRole("button").first()).toBeVisible()
-  await page.locator("#handle").click()
-  await expect(v).toHaveAttribute("data-s", "full")
-  await expect(harita).toBeHidden()
-  const dc = liste.getByRole("button", { name: /^DC: hızlı/ })
-  await expect(dc).toBeInViewport()
-  await dc.click()
-  await expect(dc).toHaveAttribute("aria-pressed", "true")
-  // Tutamağa dokundukça pencere küçülür: kapalı olana dek
-  await expect(async () => {
-    if ((await v.getAttribute("data-s")) !== "peek") await page.locator("#handle").click()
-    await expect(v).toHaveAttribute("data-s", "peek", { timeout: 800 })
-  }).toPass()
-  await expect(v).toHaveAttribute("data-s", "peek")
-  await expect(harita).toBeVisible()
-  await expect(harita.getByRole("button", { name: /^DC: hızlı/ })).toHaveAttribute("aria-pressed", "true")
 })
 
 test("yer arama: il/ilçe sonucuna dokununca yer kartı açılır", async ({ page }) => {
@@ -312,7 +259,7 @@ test("ağın indirimi haritada ve listede % ile değil uygulama simgesiyle; ayr�
   await ac(page)
   await expect(page.locator(".pinb .pc").first()).toBeAttached()
   await expect(page.locator(".pinb .pc").filter({ hasText: "%" })).toHaveCount(0)
-  await expect(page.getByRole("group", { name: "Hızlı filtreler" }).getByRole("button")).toHaveCount(2)
+  await expect(page.locator(".qf").getByRole("button")).toHaveCount(2)
   await listeyiAc(page)
   await expect(page.locator(".stn .tag.ag")).toHaveCount(0)
 })

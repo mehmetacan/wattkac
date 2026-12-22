@@ -86,11 +86,13 @@ export async function haritaAc(page: Page, yol = "/harita/", kurulum = true) {
   await page.goto(yol)
   await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
 }
-// Telefonda liste kapalı başlar: tutamağa dokununca yarıya açılır
+// Telefonda liste kapalı başlar: tutamağa dokununca süzgeçler, "… istasyonu listele" ile liste tam açılır
 export async function listeyiAc(page: Page) {
   const s = await page.locator("#v-harita").getAttribute("data-s")
-  if (s === "peek" && (await page.locator("#handle").isVisible()) && (page.viewportSize()?.width || 0) < 900)
-    await page.locator("#handle").click()
+  if (s === "peek" && (await page.locator("#handle").isVisible()) && (page.viewportSize()?.width || 0) < 900) {
+    await page.locator("#handle .sh-y").click()
+    await page.getByRole("button", { name: /istasyonu listele$/ }).click()
+  }
   await expect(page.locator(".stn").first()).toBeVisible()
 }
 

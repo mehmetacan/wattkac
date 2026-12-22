@@ -2,7 +2,7 @@
 import type { ReactNode } from "react"
 import { pretty } from "@/lib/metin"
 import { an } from "@/lib/olay"
-import { E, M, degisti, useHarita } from "../cekirdek/depo"
+import { M, degisti, tutamagaOdakla, useHarita } from "../cekirdek/depo"
 import { YOL_KOR } from "../cekirdek/yolHesap"
 import { korAd, korSec, yolKaldir, yolYenile } from "../cekirdek/yol"
 import { Pencere } from "@/components/Pencere"
@@ -61,7 +61,7 @@ export function YolMenusu() {
           onClick={() => {
             yumKapat()
             yolKaldir()
-            E.mfOpen?.focus()
+            tutamagaOdakla()
           }}
         >
           Rotayı kapat

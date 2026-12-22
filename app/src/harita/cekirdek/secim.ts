@@ -37,7 +37,7 @@ function oncekineDon() {
   const o = ONCEKI
   ONCEKI = null
   if (!o || !M.map) return
-  sheetDurum(genis() || o.s !== "peek" || panelSirasi().length === 2 ? o.s : "half")
+  sheetDurum(o.s)
   const c = M.map.getCenter()
   const ayni = M.map.getZoom() === o.z && Math.abs(c.lat - o.c.lat) < 1e-7 && Math.abs(c.lng - o.c.lng) < 1e-7
   if (ayni) {
@@ -85,7 +85,8 @@ export function selectStation(id: string, pan = true) {
   const s = M.byId.get(id)
   if (M.group && !M.group.includes(id)) M.group = null
   if (!s) return
-  if (M.s === "peek") sheetDurum("half")
+  // Detay hep yarım açılır (haritada istasyon görünsün); geri dönünce liste önceki konumuna gelir
+  if (M.s !== "half") sheetDurum("half")
   prep(s)
   M.hesap++
   renderMarkers()
@@ -102,8 +103,8 @@ export function detayKapat() {
 }
 function grupKapat() {
   M.group = null
+  sheetDurum("full")
   listeHazirla()
-  degisti()
 }
 
 /** Tutamağa dokunmak: detayı ya da grubu kapatır, yoksa alt pencereyi bir sonraki konuma geçirir. */

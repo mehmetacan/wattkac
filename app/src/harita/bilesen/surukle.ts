@@ -3,7 +3,7 @@
 // bırakınca en yakın konuma (hızlı fırlatmada hareket yönündeki konuma) geçilir ve CSS geçişi oradan devam eder.
 import { useEffect, type RefObject } from "react"
 import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
-import { E, M, genis, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
+import { E, M, genis, gorunumOlcusu, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
 import { sheetBirak } from "../cekirdek/secim"
 import type { Durum } from "../cekirdek/tipler"
 
@@ -102,7 +102,7 @@ export function useTutamak(govde: RefObject<HTMLElement | null>) {
     const el = govde.current
     const ana = el?.parentElement
     if (!el || !ana) return
-    const g = new ResizeObserver(() => E.view?.style.setProperty("--tutamak", `${el.offsetTop}px`))
+    const g = new ResizeObserver(() => gorunumOlcusu("--tutamak", el.offsetTop))
     const gozle = () => {
       g.disconnect()
       for (let k = el.previousElementSibling; k; k = k.previousElementSibling) g.observe(k)

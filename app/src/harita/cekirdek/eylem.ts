@@ -1,6 +1,6 @@
 // Filtre ve sıralama seçimleri.
 import { an } from "@/lib/olay"
-import { M, PAGE, bosFiltre, listeBasi, sheetDurum } from "./depo"
+import { M, PAGE, bosFiltre, listeBasi } from "./depo"
 import { kampBul, kampId } from "./kampanya"
 import { bastan, odak, refresh } from "./suzme"
 import type { Filtre, Siralama } from "./tipler"
@@ -39,12 +39,10 @@ export function cevreSec(bit: number) {
 export const tumSec = (tum: boolean) => filtrele({ tum })
 
 export function uygSec(id: string) {
-  const uyg = M.f.uyg === id ? "" : id
-  if (uyg) an("filtre", "uygulama: " + uyg)
-  M.sel = null
-  filtrele({ uyg })
-  if (uyg) odak(false)
+  an("filtre", "uygulama: " + id)
+  filtrele({ uyg: degistir(M.f.uyg, id) })
 }
+export const uygTemizle = () => filtrele({ uyg: new Set(), brands: new Set() })
 
 export function kampUygula(id: string, odakla = true) {
   const c = kampBul(id)
@@ -62,7 +60,6 @@ export function kampUygula(id: string, odakla = true) {
 export function siralamaSec(v: Siralama) {
   an("siralama", v)
   M.sort = v
-  if (M.s === "peek") sheetDurum("half")
   refresh()
   listeBasi()
 }

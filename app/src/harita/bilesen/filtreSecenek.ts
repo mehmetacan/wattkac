@@ -1,78 +1,63 @@
-// Filtre penceresindeki uygulama ve marka satırlarının hesapları.
-import { fold, trSira } from "@/lib/metin"
-import type { Uygulama } from "@/motor/kampanya"
+// Uygulama penceresindeki satırlar: şarj uygulamaları ve (kendi uygulaması listede olmayan) şarj ağları tek listede.
+import { markaStili } from "@/lib/marka"
+import { fold, pretty, trSira } from "@/lib/metin"
 import { M, motor } from "../cekirdek/depo"
-import { uygKampVar } from "../cekirdek/kampanya"
+import { markaSec, uygSec } from "../cekirdek/eylem"
 
 export type UygSatiri = {
+  /** Uygulama kimliği ya da ağın haritadaki adı. */
   id: string
   ad: string
-  tamAd: string
   n: number
   secili: boolean
-  ilk: Uygulama
+  /** Birçok ağda geçen uygulama (ör. Rotawatt); ağın uygulamasında null. */
+  renk: string | null
+  sec: (id: string) => void
 }
 
-/** Aynı ağlarda (aynı akım ve ad deseniyle) geçen uygulamaların ortak anahtarı. */
-const agAnahtari = (a: Uygulama) =>
-  (a.aglar || [])
-    .map(x => [x.ag, x.akim || "", x.ad_desen || ""].join("~"))
-    .toSorted()
-    .join("|") || a.id
+const uygulamalar = (): UygSatiri[] =>
+  motor.K.uygulamalar.map(a => ({
+    id: a.id,
+    ad: a.ad,
+    n: M.uygCnt.get(a.id) || 0,
+    secili: M.f.uyg.has(a.id),
+    renk: a.tur === "coklu" ? null : markaStili(a.ag || "")[0],
+    sec: uygSec,
+  }))
 
-function satir(g: Uygulama[], sayi: (id: string) => number): UygSatiri {
-  const n = Math.max(...g.map(a => sayi(a.id)))
-  const secili = g.find(a => a.id === M.f.uyg)
-  const enCok = g.reduce((x, a) => (sayi(a.id) > sayi(x.id) ? a : x))
-  return {
-    id: (secili || enCok).id,
-    ad: g.length > 1 ? g.map(a => a.ad.split(" ")[0]).join(" · ") : g[0].ad,
-    tamAd: g.map(a => a.ad).join(", "),
-    n,
-    secili: !!secili,
-    ilk: g[0],
-  }
-}
+/** Ağın kendi uygulaması listede var mı (varsa ağ ayrıca yazılmaz). */
+const uygulamali = (b: string) => motor.K.uygulamalar.some(a => a.ag && !a.ortuk && motor.K.agEsit(a.ag, b))
 
-/**
- * Uygulama satırları: önce çok ağlı uygulamalar, sonra ağ uygulamaları; aynı ağlarda geçenler tek satırda.
- * Haritadaki alanda istasyonu olmayan (yalnızca uygulama indirimi süzülürken kampanyası olmayan) uygulama gösterilmez.
- */
-const sayi = (id: string) => M.uygCnt.get(id) || 0
-
-export function uygSatirlari(): UygSatiri[] {
-  const yalnizUyg = M.f.kuy && !M.f.kag && !M.f.kbk
-  const gruplar = new Map<string, Uygulama[]>()
-  for (const a of motor.K.uygulamalar) {
-    const gorunur = sayi(a.id) > 0 && (!yalnizUyg || uygKampVar(a.id))
-    if (!gorunur && a.id !== M.f.uyg) continue
-    const k = agAnahtari(a)
-    gruplar.set(k, [...(gruplar.get(k) || []), a])
-  }
-  return [...gruplar.values()]
-    .map(g => satir(g, sayi))
-    .toSorted((a, b) => +(b.ilk.tur === "coklu") - +(a.ilk.tur === "coklu") || b.n - a.n)
-}
-
-export type MarkaSatiri = {
-  ad: string
-  n: number
-  secili: boolean
-  gorunur: boolean
-}
-/** Markalar listesinde varsayılan satır sayısı ("Tümünü göster" ile hepsi). */
-export const MARKA_ILK = 8
-
-/** Haritadaki alandaki markalar: seçililer üstte, sonra istasyon sayısına göre; aranan ada uymayanlar gizli. */
-export function markaSatirlari(): MarkaSatiri[] {
+function aglar(): UygSatiri[] {
   const sayim = new Map(M.brands)
   for (const b of M.f.brands) if (!sayim.has(b)) sayim.set(b, 0)
-  const q = fold(M.mbq.trim())
   return [...sayim]
-    .toSorted((x, y) => +M.f.brands.has(y[0]) - +M.f.brands.has(x[0]) || y[1] - x[1] || trSira(x[0], y[0]))
-    .map(([ad, n], i) => {
-      const secili = M.f.brands.has(ad)
-      const gorunur = secili || (q ? fold(ad).includes(q) : M.mbAll || i < MARKA_ILK)
-      return { ad, n, secili, gorunur }
-    })
+    .filter(([b]) => !uygulamali(b))
+    .map(([b, n]) => ({
+      id: b,
+      ad: pretty(b),
+      n,
+      secili: M.f.brands.has(b),
+      renk: markaStili(b)[0],
+      sec: markaSec,
+    }))
+}
+
+/** Önce çok ağlı uygulamalar, sonra ağlar; haritadaki alanda istasyonu olmayan yalnızca seçiliyse görünür. */
+export function uygSatirlari(): UygSatiri[] {
+  const q = fold(M.mbq.trim())
+  return [...uygulamalar(), ...aglar()]
+    .filter(u => (u.n > 0 || u.secili) && fold(u.ad).includes(q))
+    .toSorted((a, b) => +(b.renk === null) - +(a.renk === null) || b.n - a.n || trSira(a.ad, b.ad))
+}
+
+/** Seçili uygulama ve ağların adları. */
+export const seciliAdlar = () => [
+  ...[...M.f.uyg].map(id => motor.K.uygBul(id)?.ad || id),
+  ...[...M.f.brands].map(b => pretty(b)),
+]
+/** "ZES", ikiden çok seçimde "ZES +2"; `ilk` kadar ad yazılır. */
+export function kisaAdlar(l: string[], ilk: number) {
+  const ek = l.length - ilk
+  return l.slice(0, ilk).join(", ") + (ek > 0 ? ` +${ek}` : "")
 }

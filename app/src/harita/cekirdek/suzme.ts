@@ -8,7 +8,7 @@ import { campKinds, istUyg, prep, qOk, qWords, stationMine, type Turler } from "
 import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
 import { listeHazirla } from "./liste"
-import type { HIst, Sayim, Siralama } from "./tipler"
+import type { Filtre, HIst, Sayim, Siralama } from "./tipler"
 import { yolIcinde } from "./yolHesap"
 
 /** Masaüstünde listenin kapladığı sol şerit, piksel. */
@@ -34,7 +34,6 @@ function alanSinayici() {
 
 type Kosul = {
   a: boolean
-  b: boolean
   u: boolean
   i: boolean
   q: boolean
@@ -42,9 +41,23 @@ type Kosul = {
   k: () => Turler
 }
 
+/** Seçili uygulamalar ve (uygulaması listede olmayan) ağlar. */
+type Secim = Pick<Filtre, "uyg" | "brands">
+const YOK: ReadonlySet<string> = new Set()
+const secimVar = (f: Secim) => f.uyg.size + f.brands.size > 0
+
+/** Seçili uygulamalardan en az biriyle istasyonda şarj başlatılabiliyor mu. */
+const uygOk = (s: HIst, f: Secim) => !secimVar(f) || f.brands.has(s.brand) || [...f.uyg].some(id => istUyg(s, id))
+
+/** İstasyonun ağı seçili mi: ağın kendisi ya da kendi uygulaması. */
+const agSecili = (s: HIst, f: Secim) =>
+  f.brands.has(s.brand) || motor.K.uygulamalar.some(a => f.uyg.has(a.id) && a.ag && motor.K.agEsit(a.ag, s.brand))
+
 /** Uygulama indirimi var mı; şarj ağının kendi indirimi de sayılır (ağın uygulamasıyla şarjda geçerli). */
-const uygIndirimi = (k: Turler, uid?: string) =>
-  uid ? k.ua.some(c => c.kid === uid) : k.ua.length > 0 || k.ag.length > 0
+function uygIndirimi(s: HIst, k: Turler, f: Secim) {
+  if (!secimVar(f)) return k.ua.length > 0 || k.ag.length > 0
+  return k.ua.some(c => !!c.kid && f.uyg.has(c.kid)) || (k.ag.length > 0 && agSecili(s, f))
+}
 
 function suzgec() {
   const f = M.f
@@ -52,7 +65,7 @@ function suzgec() {
   const ind = f.kbk || f.kuy
   const akimOk = (s: HIst) =>
     (f.akim.has("ac") && s.hasAc) || (f.akim.has("dc") && s.hasDc && !hizli(s)) || (f.akim.has("hpc") && hizli(s))
-  const indOk = (k: Turler, uid?: string) => (f.kbk && k.bk.length > 0) || (f.kuy && uygIndirimi(k, uid))
+  const indOk = (s: HIst, k: Turler, sec: Secim) => (f.kbk && k.bk.length > 0) || (f.kuy && uygIndirimi(s, k, sec))
   const cevreOk = (s: HIst) => !f.cevre || (s.y & f.cevre) === f.cevre
   return {
     f,
@@ -92,9 +105,8 @@ function kosullar(x: Suzgec, s: HIst, say: Sayim): Kosul | null {
   const k = () => (t ??= campKinds(s))
   return {
     a: !x.f.akim.size || x.akimOk(s),
-    b: !x.f.brands.size || x.f.brands.has(s.brand),
-    u: !x.f.uyg || istUyg(s, x.f.uyg),
-    i: !x.ind || x.indOk(k(), x.f.uyg),
+    u: uygOk(s, x.f),
+    i: !x.ind || x.indOk(s, k(), x.f),
     q: !x.qw || qOk(s, x.qw),
     alan,
     k,
@@ -108,8 +120,8 @@ type Toplam = {
   cv: Record<number, number>
 }
 
-/** Akım, indirim, uygulama ve marka bölümlerinin hepsine uyuyor mu. */
-const tamam = (o: Kosul) => o.a && o.i && o.u && o.b
+/** Akım, indirim ve uygulama bölümlerinin hepsine uyuyor mu. */
+const tamam = (o: Kosul) => o.a && o.i && o.u
 
 function cevreSayimi(x: Suzgec, s: HIst, o: Kosul, cv: Record<number, number>) {
   if (!(tamam(o) && s.y && x.cevreOk(s))) return
@@ -117,33 +129,35 @@ function cevreSayimi(x: Suzgec, s: HIst, o: Kosul, cv: Record<number, number>) {
 }
 
 function akimSayimi(s: HIst, o: Kosul, say: Sayim) {
-  if (!(o.i && o.u && o.b)) return
+  if (!(o.i && o.u)) return
   if (s.hasAc) say.ac++
   if (s.hasDc) say[hizli(s) ? "hpc" : "dc"]++
 }
 
-function indirimSayimi(x: Suzgec, o: Kosul, say: Sayim) {
-  if (!(o.a && o.u && o.b)) return
+function indirimSayimi(x: Suzgec, s: HIst, o: Kosul, say: Sayim) {
+  if (!(o.a && o.u)) return
   const k = o.k()
   say.kag += +(k.ag.length > 0)
   say.kbk += +(k.bk.length > 0)
-  say.kuy += +uygIndirimi(k, x.f.uyg)
+  say.kuy += +uygIndirimi(s, k, x.f)
 }
 
 const artir = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) || 0) + 1)
 
-function uygulamaSayimi(x: Suzgec, s: HIst, o: Kosul, uc: Map<string, number>) {
-  if (!(o.a && o.i && o.b)) return
-  for (const id of motor.K.uygIdleri(s)) if (!x.ind || x.indOk(o.k(), id)) artir(uc, id)
+/** Her uygulamanın ve ağın, tek başına seçilse kaç istasyon göstereceği. */
+function uygulamaSayimi(x: Suzgec, s: HIst, o: Kosul, t: Toplam) {
+  if (!o.a) return
+  const olur = (sec: Secim) => !x.ind || x.indOk(s, o.k(), sec)
+  for (const id of motor.K.uygIdleri(s)) if (olur({ uyg: new Set([id]), brands: YOK })) artir(t.uc, id)
+  if (s.known && olur({ uyg: YOK, brands: new Set([s.brand]) })) artir(t.bc, s.brand)
 }
 
 /** Haritanın görünen alanındaki istasyonu, öteki bölümlerin seçimlerine uyduğu her bölümün sayısına ekler. */
 function alanSayimi(x: Suzgec, s: HIst, o: Kosul, t: Toplam) {
   t.say.all++
   akimSayimi(s, o, t.say)
-  indirimSayimi(x, o, t.say)
-  uygulamaSayimi(x, s, o, t.uc)
-  if (o.a && o.i && o.u && s.known) artir(t.bc, s.brand)
+  indirimSayimi(x, s, o, t.say)
+  uygulamaSayimi(x, s, o, t)
 }
 
 const bos = (): Sayim => ({
@@ -221,13 +235,13 @@ export function refresh() {
 
 /** Bağlantılı filtre: seçili değil ve sayısı 0 ise devre dışı. */
 export const kapali = (k: keyof Sayim, on: boolean) => !on && !!M.cnt && !M.cnt[k]
-export const mFiltreSay = () =>
+const mFiltreSay = () =>
   M.f.akim.size +
   +M.f.kbk +
   +M.f.kuy +
   +M.f.bana +
   +M.f.tum +
-  +!!M.f.uyg +
+  M.f.uyg.size +
   M.f.brands.size +
   +!!M.f.kamp +
   cevreSay(M.f.cevre) +
@@ -251,7 +265,7 @@ function enYakinlar(ref: { lat: number; lon: number }) {
 
 /** Kampanya, arama ya da uygulama süzgecinin sonuçları haritadaki alanda yoksa (ya da 3'ten azsa) true. */
 function odakGerek(zorla: boolean) {
-  if (!(M.f.kamp || M.f.q || M.f.uyg) || !M.filtered.length) return false
+  if (!(M.f.kamp || M.f.q || secimVar(M.f)) || !M.filtered.length) return false
   return zorla || M.view.length < Math.min(3, M.filtered.length)
 }
 

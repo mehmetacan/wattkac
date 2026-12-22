@@ -101,10 +101,9 @@ test.describe("Son konum ve bölüm çubuğu", () => {
       window.__ayni = 1
     })
     await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
-    await page
-      .getByRole("link", { name: /WattKaç/ })
-      .first()
-      .click()
+    // Telefonda haritada logo çubuğu yok
+    const logo = page.getByRole("link", { name: /WattKaç/ }).first()
+    if (await logo.isVisible()) await logo.click()
     await page.waitForTimeout(500)
     expect(await page.evaluate(() => window.__ayni)).toBe(1)
   })

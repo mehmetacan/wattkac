@@ -1,16 +1,14 @@
 // Harita sayfası. Durum cekirdek/depo.ts'deki M'de tutulur; bileşenler useHarita ile yalnızca okudukları değere abone olur.
 import { useEffect, useMemo, useRef, useState } from "react"
 import { TIP } from "@/components/ipucu"
-import { U } from "@/components/simge"
 import { UstCubuk } from "@/components/Kabuk"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
-import { E, M, degisti, filtreAc, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
+import { E, M, degisti, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
 import { kampUygula } from "./cekirdek/eylem"
 import { kampBul, kampSecili } from "./cekirdek/kampanya"
 import { bolumGorunur } from "./cekirdek/konum"
 import { haritaKur } from "./cekirdek/kurulum"
 import { selectStation } from "./cekirdek/secim"
-import { mFiltreSay } from "./cekirdek/suzme"
 import { HASH, motorYukle, profilDegisti, profilEsitle, readHash } from "./cekirdek/veri"
 import { aramaKapat } from "./cekirdek/yer"
 import { AltPanel } from "./bilesen/AltPanel"
@@ -68,31 +66,15 @@ function IlkKurulum() {
   return <Kurulum acik={acik} K={motor.K} kapandi={() => setAcik(false)} degisti={profilDegisti} />
 }
 
-function FiltreDugmesi() {
-  const n = useHarita(mFiltreSay)
-  return (
-    <button
-      type="button"
-      className={"mbtn" + (n ? " on" : "")}
-      id="mf-open"
-      ref={el => {
-        E.mfOpen = el
-      }}
-      aria-haspopup="dialog"
-      aria-label="Filtreler: akım türü, uygulama, marka"
-      title="Filtreler"
-      onClick={e => {
-        e.currentTarget.focus({ preventScroll: true })
-        filtreAc()
-      }}
-    >
-      <U id="s-filtre" />
-      <i id="mf-n" hidden={!n}>
-        {n || ""}
-      </i>
-    </button>
-  )
-}
+/** Sağ üstte boş profil resmi: Profil sayfasını açar. */
+const ProfilDugmesi = () => (
+  <a className="mbtn pfl" href="/profil/" aria-label="Profil sayfasını aç" title="Profil">
+    <svg viewBox="0 0 46 46" aria-hidden="true">
+      <circle cx="23" cy="18.5" r="6.2" />
+      <path d="M11.2 34.5a12.4 12.4 0 0 1 23.6 0 19 19 0 0 1-23.6 0z" />
+    </svg>
+  </a>
+)
 
 function YardimDugmesi() {
   return (
@@ -149,7 +131,7 @@ function HaritaAlani() {
         <div id="map" ref={harita} role="application" aria-label="Şarj istasyonları haritası" />
         <div className="ov mtop">
           <AramaKutusu />
-          <FiltreDugmesi />
+          <ProfilDugmesi />
         </div>
         <AramaSonuclari />
         <FiltreCipleri />

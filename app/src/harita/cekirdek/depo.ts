@@ -20,7 +20,7 @@ export const bosFiltre = (): Filtre => ({
   bana: false,
   tum: false,
   brands: new Set(),
-  uyg: "",
+  uyg: new Set(),
   kamp: "",
   q: "",
   cevre: 0,
@@ -60,9 +60,8 @@ export const M = {
   yolKor: 500,
   s: "peek" as Durum,
   msg: null as Mesaj | null,
-  /** Marka filtresindeki arama metni, "tümünü göster" ve arama kutusu odağı. */
+  /** Uygulama penceresindeki arama metni ve arama kutusunun odağı. */
   mbq: "",
-  mbAll: false,
   mbAra: false,
   /** Üstteki yer arama kutusu: metin, sonuçlar açık mı, kutu odakta mı. */
   mq: "",
@@ -99,7 +98,6 @@ export const E = {
   sheet: null as HTMLElement | null,
   shb: null as HTMLElement | null,
   mq: null as HTMLInputElement | null,
-  mfOpen: null as HTMLButtonElement | null,
 }
 
 let surum = 0
@@ -122,6 +120,9 @@ export function degisti() {
   bekliyor = true
   queueMicrotask(bildir)
 }
+/** Çip kaldırılınca odak alt pencerenin tutamağına geçer (kaldırılan düğme artık yok). */
+export const tutamagaOdakla = () => document.getElementById("handle")?.focus({ preventScroll: true })
+
 export const surumAl = () => surum
 
 /** Dizilerin ve düz nesnelerin ilk düzeyde eşitliği. */
@@ -174,16 +175,21 @@ export function panelSirasi(): Durum[] {
 const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
 /** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */
 export const tutamak = () => E.shb?.offsetTop || 64
-/** İstasyon detayında yarım pencere içeriğe göre (Kampanyaları göster düğmesinin altına kadar); 0 ise oran kullanılır. */
-let yarimDetay = 0
+/** Görünümün CSS değişkeni; yalnızca değişince yazılır (her yazış haritadaki bütün öğelerin stilini yeniden hesaplatır). */
+export function gorunumOlcusu(ad: string, px: number) {
+  const st = E.view?.style
+  if (st && st.getPropertyValue(ad) !== `${px}px`) st.setProperty(ad, `${px}px`)
+}
+/** Yarım pencere içeriğe göre biter (detayda Kampanyaları göster, listede Listele düğmesinin altında); 0 ise oran kullanılır. */
+let yarimPx = 0
 export function yarimAyarla(px: number) {
-  yarimDetay = px
-  if (px) E.view?.style.setProperty("--yarim", `${px}px`)
+  yarimPx = px
+  if (px) gorunumOlcusu("--yarim", px)
   else E.view?.style.removeProperty("--yarim")
 }
 export function panelYuksekligi(s: Durum, H: number) {
   if (s === "peek") return tutamak()
-  if (s === "half") return M.sel && yarimDetay ? Math.min(yarimDetay, H) : H * PANEL_ORAN.half
+  if (s === "half") return yarimPx ? Math.min(yarimPx, H) : H * PANEL_ORAN.half
   return H * (M.sel ? PANEL_ORAN.detay : PANEL_ORAN.full)
 }
 /** Alt pencerenin haritayı örttüğü yükseklik (en çok haritanın `oran` kadarı); masaüstünde 0. */
@@ -233,7 +239,7 @@ export function kapatHepsi() {
 }
 export function filtreAc() {
   kapatHepsi()
-  M.mbAll = false
+  M.mbq = ""
   M.filtreAcik = true
   degisti()
 }

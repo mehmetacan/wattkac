@@ -100,7 +100,7 @@ export type Filtre = {
   bana: boolean
   tum: boolean
   brands: ReadonlySet<string>
-  uyg: string
+  uyg: ReadonlySet<string>
   kamp: string
   q: string
   cevre: number

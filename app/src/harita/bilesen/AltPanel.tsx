@@ -1,10 +1,10 @@
 // Alt pencere (masaüstünde soldaki liste): tutamak ve başlık, yol üstü menzil çubuğu, liste ya da istasyon detayı.
-import { useRef, type RefObject } from "react"
+import { useRef, type ReactNode, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { adet } from "@/lib/bicim"
 import { useMedya } from "@/lib/medya"
-import { E, M, YMZ, degisti, panelSirasi, useHarita } from "../cekirdek/depo"
+import { E, M, YMZ, degisti, panelSirasi, sheetDurum, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
 import type { Yol } from "../cekirdek/tipler"
@@ -12,7 +12,7 @@ import { yolKalan } from "../cekirdek/yolHesap"
 import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yolMenzil"
 import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
-import { Liste } from "./Liste"
+import { Liste, Siralamalar } from "./Liste"
 import { YerKart } from "./YerKart"
 import { surukleme, useSurukle, useTutamak } from "./surukle"
 
@@ -23,7 +23,7 @@ const useDar = () => useMedya("(max-width: 899px)")
 function Ok({ acik, iki }: { acik: boolean; iki: boolean }) {
   if (acik && !iki) return null
   return (
-    <span className="tg">
+    <span className={"tg" + (acik ? "" : " lst-ac")}>
       {acik ? "Haritaya dön" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
     </span>
   )
@@ -130,11 +130,30 @@ const yolTarifiAc = () => {
   degisti()
 }
 
-/** Tutamağa dokunma; sürüklemenin bıraktığı tıklama yok sayılır. */
+/** Dokunulan yer "Listele" yazısı mı. Tutamak işaretçiyi yakaladığı için tıklamanın hedefi hep tutamaktır: konuma bakılır. */
+const listeleMi = (e: React.MouseEvent) => !!document.elementFromPoint(e.clientX, e.clientY)?.closest(".lst-ac")
+
+/** Tutamağa dokunma; sürüklemenin bıraktığı tıklama yok sayılır. "Listele" yazısı listeyi doğrudan tam açar. */
 const tutamakTiklandi = (e: React.MouseEvent) => {
   e.stopPropagation()
-  if (!surukleme.yeni) tutamakTik()
+  if (surukleme.yeni) return
+  if (M.s === "peek" && listeleMi(e)) return sheetDurum("full")
+  tutamakTik()
 }
+
+/** `srl`: başlığın sağında sıralama var, yazı onun altına girmez. */
+const Tutamak = ({ srl, children }: { srl: boolean; children: ReactNode }) => (
+  <button
+    type="button"
+    className={"handle" + (srl ? " srl" : "")}
+    id="handle"
+    aria-label="Listeyi aç veya kapat"
+    onClick={tutamakTiklandi}
+  >
+    <span className="bar" />
+    {children}
+  </button>
+)
 
 /** Aranan yerin kartı ve altında sayaç; sayaca dokununca liste tam açılır (sürüklenebilir de) */
 function YerUst() {
@@ -152,15 +171,25 @@ function YerUst() {
   )
 }
 
+/** Alt pencerenin başında ne var; `tam`: telefonda liste tam açık. */
+function baslikHali(tam: boolean) {
+  const liste = !M.sel && !M.group
+  return {
+    // Aranan yerin kartı; telefonda liste tam açılınca yerini listeye bırakır
+    yerUst: liste && !!M.yer && !M.yol && !tam,
+    // Sıralama başlığın sağında (yer ve yol üstünde orada "Haritaya dön" var)
+    sirala: liste && tam && panelSirasi().length === 3,
+  }
+}
+
 export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
   const sheet = useRef<HTMLDivElement>(null)
   const shb = useRef<HTMLDivElement>(null)
   const dar = useDar()
-  const { s, peek, yerUst } = useHarita(() => ({
+  const { s, peek, yerUst, sirala } = useHarita(() => ({
     s: M.sel ? M.byId.get(M.sel) : undefined,
     peek: M.s === "peek",
-    // Aranan yerin kartı alt pencerenin başında; telefonda liste tam açılınca yerini listeye bırakır
-    yerUst: !!M.yer && !M.yol && !M.sel && !M.group && !(dar && M.s === "full"),
+    ...baslikHali(dar && M.s === "full"),
   }))
   useSurukle(sheet, ust)
   useTutamak(shb)
@@ -177,14 +206,14 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
         E.sheet = el
       }}
     >
-      <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tutamakTiklandi}>
-        <span className="bar" />
+      <Tutamak srl={sirala}>
         {!yerUst && (
           <span className="sh-h" id="sh-h">
             {!s && <ListeBaslik />}
           </span>
         )}
-      </button>
+      </Tutamak>
+      {sirala && <Siralamalar />}
       {yerUst && <YerUst />}
       {s && (
         <div className="dhead" id="sh-dh">

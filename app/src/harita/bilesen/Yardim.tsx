@@ -120,9 +120,9 @@ const EKRAN: [ReactNode, string, string][] = [
     "Adres, yer, il ya da ilçe yaz ya da mikrofona basıp söyle; sonuca dokun, harita oraya gitsin.",
   ],
   [
-    <Dugme key="p" id="s-filtre" />,
-    "Filtre",
-    "Kampanyaya, uygulamaya ya da şarj ağına (markaya) göre süz. Seçili kampanya haritanın üstünde çip olarak durur; ✕ ile kaldırılır.",
+    <span key="p" className="gbar" />,
+    "Süzgeçler ve uygulama",
+    "Alttaki pencereyi yukarı çek: akım türü, indirim, uygulama ve yakındaki yerlere göre süz. Birden fazla uygulama seçebilirsin; seçtiklerin haritanın üstünde durur, ✕ ile kaldırılır.",
   ],
   [<Dugme key="p" id="s-kart" />, "Kart indirimi", "Banka kartı kampanyası geçerli olan istasyonlar."],
   [<Dugme key="p" id="s-uyg" />, "Uygulama indirimi", "Bugün bir şarj uygulamasıyla indirim olan istasyonlar."],
@@ -134,7 +134,7 @@ const EKRAN: [ReactNode, string, string][] = [
   [
     <span key="p" className="gbar" />,
     "İstasyon listesi",
-    "Haritada gördüğün alandaki istasyonlar. Haritayı kaydır ya da yakınlaş, liste değişir.",
+    "“Listele”ye dokun: haritada gördüğün alandaki istasyonlar. Sıralama sağ üstte. Haritayı kaydır ya da yakınlaş, liste değişir.",
   ],
 ]
 const ALT_CUBUK: [string, string, string][] = [

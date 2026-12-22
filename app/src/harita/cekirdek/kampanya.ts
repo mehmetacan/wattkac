@@ -7,7 +7,6 @@ import {
   gunOk,
   gunTxt,
   gunlu,
-  hazir,
   kampIdleri,
   kampKey,
   seciliKamp,
@@ -101,7 +100,3 @@ export function kampNot(c: Kamp) {
   if (seciliKamp(c) && !kampListeli(c)) n.push("Resmi istasyon listesi yok · ağın tüm istasyonları")
   return n
 }
-
-/** Uygulamanın bugün geçerli, doğrulanmış kampanyası var mı. */
-export const uygKampVar = (id: string) =>
-  motor.K.kampanyalar.some(c => c.tip === "uygulama" && c.kid === id && hazir(c) && gunOk(c))
