@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { durumYanitla, plan, planla, profilliAc } from "./yardimci"
+import { durakAc, durumYanitla, plan, planla, profilliAc } from "./yardimci"
 
 // Duraklarda anlık durum (ağın sistemi / EPDK, /api/durum/*) ve "Yoldayım: kalan yolu yeniden planla"
 
@@ -10,7 +10,7 @@ test.describe("Anlık durum", () => {
     await page.route("**/*.electroop.io/**", r => r.fulfill({ json: { data: [] } }))
     await profilliAc(page)
     await planla(page)
-    await expect(plan(page).getByText("Şu an tüm soketler dolu (planlama anı)").first()).toBeVisible()
+    await expect((await durakAc(page)).getByText("Şu an tüm soketler dolu (planlama anı)")).toBeVisible()
   })
 
   test("durum hizmeti yanıt vermezse uyarı gösterilmez, plan kalır", async ({ page }) => {

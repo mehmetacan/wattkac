@@ -1,5 +1,5 @@
 // Plan haritası: yol, uç noktalar, ara duraklar, şarj durakları, açık durağın alternatifleri ve yol yakınındaki istasyonlar.
-import { memo, use, useEffect, useMemo, useRef, useState } from "react"
+import { memo, use, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import {
@@ -16,7 +16,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { saat, sayi } from "@/lib/bicim"
 import { balonYerleri } from "@/lib/balonYeri"
-import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon } from "@/lib/guzergahBalon"
+import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/guzergahBalon"
 import { pretty } from "@/lib/metin"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
@@ -134,6 +134,7 @@ function NoktaPenceresi(p: {
       position={[s.lat, s.lon]}
       autoPanPaddingTopLeft={pad.tl}
       autoPanPaddingBottomRight={pad.br}
+      closeOnClick={false}
       eventHandlers={{ remove: p.kapat }}
     >
       <div className="wk-nokta w-56 space-y-1 font-sans">
@@ -165,7 +166,16 @@ function NoktaPenceresi(p: {
 /** Tek nokta; dinleyicisi yalnızca istasyon değişince yeniden bağlanır. */
 const Nokta = memo(function Nokta({ s, tuval, sec }: { s: Istasyon; tuval: L.Canvas; sec: (s: Istasyon) => void }) {
   const olay = useMemo(() => ({ click: () => sec(s) }), [s, sec])
-  return <CircleMarker center={[s.lat, s.lon]} radius={3.5} renderer={tuval} pathOptions={NOKTA} eventHandlers={olay} />
+  return (
+    <CircleMarker
+      center={[s.lat, s.lon]}
+      radius={3.5}
+      renderer={tuval}
+      pathOptions={NOKTA}
+      bubblingMouseEvents={false}
+      eventHandlers={olay}
+    />
+  )
 })
 
 type NoktaOz = {
@@ -179,6 +189,9 @@ type NoktaOz = {
 const Noktalar = memo(function Noktalar({ noktalar, plan, fiyat, ekle }: NoktaOz) {
   const tuval = useMemo(() => L.canvas({ padding: 0.5, tolerance: 10, pane: "noktalar" }), [])
   const [sec, setSec] = useState<Istasyon | null>(null)
+  // Aynı noktaya ya da haritanın boş yerine dokununca pencere kapanır
+  const tik = useCallback((s: Istasyon) => setSec(o => (o?.id === s.id ? null : s)), [])
+  useMapEvents({ click: () => setSec(null) })
   const duraklar = useMemo(() => new Set((plan?.dur ?? []).map(z => z.x.s.id)), [plan])
   const durakNo = sec && plan ? plan.dur.findIndex(z => z.x.s.id === sec.id) : -1
   return (
@@ -186,12 +199,12 @@ const Noktalar = memo(function Noktalar({ noktalar, plan, fiyat, ekle }: NoktaOz
       {/* Noktalar rota çizgisinin üstünde, durak ve alternatif işaretlerinin altında */}
       <Pane name="noktalar" style={{ zIndex: 450 }}>
         {noktalar.map(s => (
-          <Nokta key={s.id} s={s} tuval={tuval} sec={setSec} />
+          <Nokta key={s.id} s={s} tuval={tuval} sec={tik} />
         ))}
       </Pane>
       {/* Adlar tuvalin üstünde ayrı katmanda (tuval dokunmayı yutmasın) */}
       <Pane name="noktaadlari" style={{ zIndex: 460 }}>
-        <NoktaAdlari noktalar={noktalar} haric={duraklar} sec={setSec} />
+        <NoktaAdlari noktalar={noktalar} haric={duraklar} sec={tik} />
       </Pane>
       {sec && <NoktaPenceresi s={sec} durakNo={durakNo} fiyat={fiyat(sec)} kapat={() => setSec(null)} ekle={ekle} />}
     </>
@@ -234,7 +247,7 @@ function Alternatif({ o, eski, acik, t0, sec }: AltOz) {
   )
 }
 
-/** Seçili olmayan güzergâhlar (gri, dokununca seçilir) ve her güzergâhın süresini yazan balon. */
+/** Seçili olmayan güzergâhlar (gri; dokunuş: BosTik) ve her güzergâhın süresini yazan balon. */
 function Guzergahlar({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
   const alt = yol.alt
   const yerler = useMemo(() => (alt ? balonYerleri(alt) : []), [alt])
@@ -247,18 +260,8 @@ function Guzergahlar({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
           i === yol.ai
             ? []
             : [
-                <Polyline
-                  key={`k${a.km}|${a.dk}`}
-                  positions={a.p}
-                  pathOptions={GUZ_KENAR}
-                  eventHandlers={{ click: () => sec(i) }}
-                />,
-                <Polyline
-                  key={`c${a.km}|${a.dk}`}
-                  positions={a.p}
-                  pathOptions={GUZ_ALT}
-                  eventHandlers={{ click: () => sec(i) }}
-                />,
+                <Polyline key={`k${a.km}|${a.dk}`} positions={a.p} pathOptions={GUZ_KENAR} />,
+                <Polyline key={`c${a.km}|${a.dk}`} positions={a.p} pathOptions={GUZ_ALT} />,
               ],
         )}
       </Pane>
@@ -298,6 +301,26 @@ const YolKatmani = memo(function YolKatmani({ yol, sec }: { yol: Yol; sec: (i: n
     </>
   )
 })
+
+/**
+ * Haritaya dokunuş: başka güzergâhın üstünde ya da yakınındaysa onu seçer (istasyon noktalarının tuvali çizgilerin
+ * üstünde olduğu için çizgiler kendileri dokunuş almaz); boş yerdeyse durak seçimini kaldırır.
+ */
+function BosTik({ yol, sec, birak }: { yol: Yol; sec: (i: number) => void; birak: () => void }) {
+  const kapandi = useRef(0)
+  const map = useMapEvents({
+    popupclose: () => {
+      kapandi.current = Date.now()
+    },
+    click: e => {
+      const i = yakinGuzergah(map, yol.alt, yol.ai, e.latlng)
+      if (i >= 0) sec(i)
+      // Yalnızca açık pencereyi kapatan dokunuş seçimi kaldırmaz
+      else if (Date.now() - kapandi.current > 50) birak()
+    },
+  })
+  return null
+}
 
 /** Açık durak varsa önceki noktası, kendisi ve alternatifleri; yoksa bütün yol. */
 function sinirlar(yol: Yol, plan: Plan | null, acik: number, alts: Alt[]) {
@@ -359,6 +382,7 @@ export const PlanHarita = memo(function PlanHarita({
           title={`${i + 1}. ${pretty(z.x.s.brand)}`}
         />
       ))}
+      <BosTik yol={yol} sec={guzergahSec} birak={() => eylem.durakAc(-1)} />
       <Sigdir sinir={sinir} />
     </MapContainer>
   )

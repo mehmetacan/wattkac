@@ -9,7 +9,7 @@ import { acilis, acilistaKonum, gorunumOku, gorunumYaz, gorunurlukDegisti, sonKo
 import { hareketBitti, haritaTik } from "./secim"
 import { refresh } from "./suzme"
 import { loadAll } from "./veri"
-import { takipIptal } from "./yol"
+import { takipIptal, yolTik } from "./yol"
 
 const TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 const HAREKET_BEKLE_MS = 120
@@ -40,7 +40,7 @@ function olaylar(map: L.Map) {
       else hareketBitti(refresh)
     }, HAREKET_BEKLE_MS)
   })
-  map.on("click", haritaTik)
+  map.on("click", e => yolTik(e.latlng) || haritaTik())
   basiliTut(map)
 }
 

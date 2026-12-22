@@ -4567,7 +4567,7 @@ dialog.ob .chip svg {
   /* Tam listede sıralama başlığın sağında */
   .sheet > .sira {
     position: absolute;
-    top: 9px;
+    top: 5px;
     right: 12px;
     z-index: 1;
     min-height: 40px;
@@ -4575,6 +4575,10 @@ dialog.ob .chip svg {
 
   .handle.srl .sh-h {
     padding-right: 150px;
+  }
+
+  .handle.srl .sh-h:has(.tg) {
+    padding-right: 172px;
   }
 
   /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */

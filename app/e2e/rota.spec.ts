@@ -1,6 +1,22 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { kesin, kutu, mobil, plan, planla, profilliAc, yerSec } from "./yardimci"
+import { durakAc, kesin, kutu, mobil, plan, planla, profilliAc, yerSec } from "./yardimci"
+
+/** Alt pencerenin ekranda görünen yüksekliği, px. */
+const gorunenPanel = async (page: Page) =>
+  Math.round(kesin(page.viewportSize(), "ekran").height - (await kutu(plan(page))).y)
+
+/** Plan haritasında işaretsiz, balonlardan uzak bir yer; tarayıcıda çalışır. */
+function bosNokta() {
+  const sol = innerWidth >= 768 ? 500 : 52
+  for (let y = 130; y < innerHeight * 0.45; y += 20)
+    for (const x of [innerWidth - 50, sol]) {
+      const l = [-30, 0, 30].flatMap(d => [-30, 0, 30].map(e => document.elementFromPoint(x + d, y + e)))
+      if (l.every(el => el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon, .leaflet-popup")))
+        return { x, y }
+    }
+  return null
+}
 
 test.describe("Rota formu", () => {
   test("tek ekrana sığar; bölüm çubuğunda ayrı Rota sekmesi yok", async ({ page }) => {
@@ -113,11 +129,39 @@ test.describe("Rota formu", () => {
     await profilliAc(page)
     await page.getByRole("button", { name: /Togg T10X/ }).click()
     const d = page.getByRole("dialog", { name: "Aracını seç" })
-    await d.getByRole("combobox").fill("ioniq 6")
+    const ara = d.getByRole("combobox")
+    // Liste aşağı kaydırılmışken yazılınca yalnızca uyan araçlar kalır ve liste başa döner
+    const liste = d.getByRole("listbox")
+    await liste.evaluate(el => el.scrollTo(0, 3000))
+    await ara.pressSequentially("togg")
+    expect(await liste.evaluate(el => el.scrollTop)).toBe(0)
+    for (const ad of await d.getByRole("option").allInnerTexts()) expect(ad).toMatch(/Togg/i)
+    await expect(d.getByRole("option").first()).toBeInViewport({ ratio: 1 })
+    // Kutunun çevresinde siyah çerçeve yok
+    expect(await ara.evaluate(el => getComputedStyle(el).outlineStyle)).toBe("none")
+    await ara.fill("ioniq 6")
     await d.getByRole("option").first().click()
-    await expect(page.getByRole("button", { name: /IONIQ 6/i })).toBeVisible()
-    // Seçim kalıcı (yeniden açınca aynı araç)
+    const dugme = page.getByRole("button", { name: /IONIQ 6/i })
+    await expect(dugme).toBeVisible()
+    // Dokunarak seçince düğmede odak halkası kalmaz; klavyeyle seçince çizilir
+    expect(await dugme.evaluate(el => getComputedStyle(el).outlineStyle)).toBe("none")
     await page.reload()
+    await expect(dugme).toBeVisible()
+  })
+
+  test("araç seçme penceresi klavyeyle kullanılır", async ({ page }) => {
+    await profilliAc(page)
+    await page.getByRole("button", { name: /Togg T10X/ }).click()
+    const d = page.getByRole("dialog", { name: "Aracını seç" })
+    const ara = d.getByRole("combobox")
+    await ara.fill("ioniq 6")
+    await ara.press("ArrowDown")
+    await ara.press("ArrowDown")
+    const ikinci = d.getByRole("option").nth(1)
+    await expect(ikinci).toHaveAttribute("aria-selected", "true")
+    await expect(ara).toHaveAttribute("aria-activedescendant", kesin(await ikinci.getAttribute("id"), "id"))
+    await ara.press("Enter")
+    await expect(d).toBeHidden()
     await expect(page.getByRole("button", { name: /IONIQ 6/i })).toBeVisible()
   })
 
@@ -184,7 +228,7 @@ test.describe("Plan sayfası", () => {
     const ilk = await plan(page).locator("[data-durak='0'] h3").innerText()
     await page.locator(".wk-durak").first().dispatchEvent("click")
     const kart = plan(page).locator("[data-durak='0']")
-    await expect(kart.getByRole("button", { name: "Değiştir" })).toHaveAttribute("aria-expanded", "true")
+    await kart.getByRole("button", { name: "Değiştir" }).click()
     const alt = kart.locator("button", { hasText: "TL" }).first()
     await expect(alt).toBeVisible()
     const altAd = (await alt.locator("span").first().innerText()).split("\n")[0]
@@ -195,10 +239,52 @@ test.describe("Plan sayfası", () => {
     await expect(plan(page).getByRole("button", { name: "Önerilen duraklara dön" })).toBeVisible()
   })
 
+  test("durak kartı kısa: ayrıntı dokununca açılır, yeniden dokununca kapanır", async ({ page }) => {
+    await profilliAc(page)
+    await planla(page)
+    const kart = plan(page).locator("[data-durak='0']")
+    await expect(kart).toContainText(/%\d+[\s\S]*%\d+/)
+    await expect(kart).not.toContainText(/kWh|km|Varış/)
+    await durakAc(page)
+    await expect(kart).toContainText("kWh")
+    await expect(kart.getByText(/^Varış/)).toBeVisible()
+    await durakAc(page)
+    await expect(kart).not.toContainText("kWh")
+  })
+
+  test("haritadaki durak seçimi boş yere ya da yeniden dokununca kalkar, panel önceki haline döner", async ({
+    page,
+  }) => {
+    await profilliAc(page)
+    await planla(page)
+    const p = plan(page)
+    const acik = p.locator("[data-durak] h3 button[aria-expanded=true]")
+    if (mobil(page)) {
+      await p.getByRole("button", { name: "Paneli büyüt" }).click()
+      await page.getByRole("button", { name: "Paneli küçült" }).first().click()
+      await expect.poll(async () => gorunenPanel(page)).toBe(150)
+    }
+    const durak = page.locator(".wk-durak").first()
+    await durak.dispatchEvent("click")
+    await expect(acik).toHaveCount(1)
+    await durak.dispatchEvent("click")
+    await expect(acik).toHaveCount(0)
+    await durak.dispatchEvent("click")
+    await expect(acik).toHaveCount(1)
+    await expect(async () => {
+      const n = kesin(await page.evaluate(bosNokta), "boş yer")
+      await page.mouse.click(n.x, n.y)
+      await expect(acik).toHaveCount(0, { timeout: 1000 })
+    }).toPass()
+    if (!mobil(page)) return
+    await expect.poll(async () => gorunenPanel(page)).toBe(150)
+    await expect(p.getByText("Mesafe")).toBeInViewport()
+  })
+
   test("durak çıkarılır ve öneriye dönülür", async ({ page }) => {
     await profilliAc(page)
     await planla(page)
-    await plan(page).locator("[data-durak='0']").getByRole("button", { name: "Durağı çıkar" }).click()
+    await (await durakAc(page)).getByRole("button", { name: "Durağı çıkar" }).click()
     const geri = plan(page).getByRole("button", {
       name: "Önerilen duraklara dön",
     })

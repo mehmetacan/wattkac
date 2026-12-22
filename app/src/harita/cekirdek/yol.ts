@@ -5,7 +5,7 @@ import { oku, yaz } from "@/lib/depo"
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
 import { balonYerleri } from "@/lib/balonYeri"
-import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon } from "@/lib/guzergahBalon"
+import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/guzergahBalon"
 import { an } from "@/lib/olay"
 import { E, M, PAGE, degisti, genis, kapatHepsi, listeBasi, setMsg, sheetDurum } from "./depo"
 import { sigdir, takipBirak, takipMerkez } from "./kamera"
@@ -160,7 +160,7 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
   yolSonYaz(yeni.yer)
   sapmaTumu()
   kapatHepsi()
-  // Telefonda yalnızca başlık ve menzil çubuğu görünür; liste "Listele" ile tam açılır (yenilemede konum korunur)
+  // Telefonda yalnızca başlık ve menzil çubuğu görünür; yukarı çekince önce süzgeçler, "Listele" ile liste açılır (yenilemede konum korunur)
   if (!o.yenile && !genis()) sheetDurum("peek")
   if (o.yenile && M.takip) {
     yolCiz(false)
@@ -284,17 +284,16 @@ function yolAltSec(i: number) {
   listeBasi()
 }
 
-/** Seçili olmayan güzergâhlar: beyaz kenarlı gri çizgi; dokununca seçilir. */
-function altCizgiler(y: Yol) {
-  return (y.alt || []).flatMap((a, i) => {
-    if (i === y.ai) return []
-    const sec = (e: L.LeafletMouseEvent) => {
-      L.DomEvent.stop(e)
-      yolAltSec(i)
-    }
-    return [L.polyline(a.p, GUZ_KENAR).on("click", sec), L.polyline(a.p, GUZ_ALT).on("click", sec)]
-  })
+/** Haritaya dokunuş: seçili olmayan bir güzergâhın üstünde ya da yakınındaysa o güzergâh seçilir. */
+export function yolTik(yer: L.LatLng) {
+  const i = M.yol && M.map ? yakinGuzergah(M.map, M.yol.alt, M.yol.ai, yer) : -1
+  if (i >= 0) yolAltSec(i)
+  return i >= 0
 }
+
+/** Seçili olmayan güzergâhlar: beyaz kenarlı gri çizgi (dokunuş: yolTik). */
+const altCizgiler = (y: Yol) =>
+  (y.alt || []).flatMap((a, i) => (i === y.ai ? [] : [L.polyline(a.p, GUZ_KENAR), L.polyline(a.p, GUZ_ALT)]))
 
 /** Her güzergâhın süresini ve uzunluğunu yazan balon (yalnızca birden çok güzergâh varken). */
 function balonlar(y: Yol) {

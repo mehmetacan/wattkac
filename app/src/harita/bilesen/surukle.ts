@@ -6,6 +6,7 @@ import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
 import { E, M, genis, gorunumOlcusu, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
 import { sheetBirak } from "../cekirdek/secim"
 import type { Durum } from "../cekirdek/tipler"
+import { yarimOlc } from "./yarimListe"
 
 /** Son sürüklemeden hemen sonra gelen tıklama yok sayılır (tutamağa dokunma sayılmasın). */
 export const surukleme = { yeni: false }
@@ -102,7 +103,10 @@ export function useTutamak(govde: RefObject<HTMLElement | null>) {
     const el = govde.current
     const ana = el?.parentElement
     if (!el || !ana) return
-    const g = new ResizeObserver(() => gorunumOlcusu("--tutamak", el.offsetTop))
+    const g = new ResizeObserver(() => {
+      gorunumOlcusu("--tutamak", el.offsetTop)
+      yarimOlc()
+    })
     const gozle = () => {
       g.disconnect()
       for (let k = el.previousElementSibling; k; k = k.previousElementSibling) g.observe(k)

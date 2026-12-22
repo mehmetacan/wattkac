@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { haritaAc, kutu, listeDurulsun, listeyiAc, mobil } from "./yardimci"
+import { dursun, haritaAc, kutu, listeDurulsun, listeyiAc, mobil } from "./yardimci"
 
 // İstasyon detayı (kullanıcı kararı, 20 Aralık 2026): yol tarifi sağda hata bildirin altında; "Kampanyaları göster"
 // pencereyi tam açar ve kampanyaları başa getirir. Telefonda yarım pencere bu düğmenin altında biter (yarım öğe yok).
@@ -24,6 +24,7 @@ async function kampanyaliAc(page: Page) {
 
 test("Kampanyaları göster kampanyaları başa getirir; yol tarifi sağda", async ({ page }) => {
   const dugme = await kampanyaliAc(page)
+  await dursun(page.getByRole("button", { name: "Yol tarifi al" }))
   const y = await kutu(page.getByRole("button", { name: "Yol tarifi al" }))
   const h = await kutu(page.getByRole("link", { name: "Hata bildir" }))
   expect(Math.abs(y.x + y.width - h.x - h.width)).toBeLessThan(2)

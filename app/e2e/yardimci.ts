@@ -9,6 +9,15 @@ export function kesin<T>(x: T | null | undefined, ne: string): T {
 /** Öğenin ekrandaki kutusu; görünmüyorsa test düşer. */
 export const kutu = async (l: Locator) => kesin(await l.boundingBox(), "öğe kutusu")
 
+/** Öğe kaymayı bitirene dek bekler. */
+export async function dursun(l: Locator) {
+  await expect(async () => {
+    const a = await kutu(l)
+    await l.page().waitForTimeout(300)
+    expect(await kutu(l)).toEqual(a)
+  }).toPass()
+}
+
 export const TOGG = "togg-t10x-v2-rwd-uzun-menzil-89-6"
 const ARACLAR: Record<string, unknown>[] = JSON.parse(
   readFileSync(new URL("../../site/araclar.json", import.meta.url), "utf8"),
@@ -70,6 +79,12 @@ export async function planla(page: Page, hedef = "İstanbul") {
 
 export const plan = (page: Page) =>
   page.getByRole("region", { name: "Plan" }).or(page.getByRole("complementary", { name: "Plan" }))
+/** Durak kartının görünen kısmına dokunur (ayrıntısını açar ya da kapatır); kartı döndürür. */
+export async function durakAc(page: Page, i = 0) {
+  const kart = plan(page).locator(`[data-durak='${i}']`)
+  await kart.locator("h3 button").click()
+  return kart
+}
 export const mobil = (page: Page) => (page.viewportSize()?.width ?? 1000) < 768
 
 /** Haritayı döşemesiz açar ve istasyonlar yüklenene dek bekler; kurulum false ise ilk ziyaret (hızlı kurulum açılır). */

@@ -19,12 +19,12 @@ import { surukleme, useSurukle, useTutamak } from "./surukle"
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")
 
-/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer, yol üstü) açıkken "Haritaya dön". */
+/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer) açıkken "Harita". */
 function Ok({ acik, iki }: { acik: boolean; iki: boolean }) {
   if (acik && !iki) return null
   return (
     <span className={"tg" + (acik ? "" : " lst-ac")}>
-      {acik ? "Haritaya dön" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
+      {acik ? "Harita" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
     </span>
   )
 }
@@ -177,8 +177,8 @@ function baslikHali(tam: boolean) {
   return {
     // Aranan yerin kartı; telefonda liste tam açılınca yerini listeye bırakır
     yerUst: liste && !!M.yer && !M.yol && !tam,
-    // Sıralama başlığın sağında (yer ve yol üstünde orada "Haritaya dön" var)
-    sirala: liste && tam && panelSirasi().length === 3,
+    // Sıralama başlığın sağında
+    sirala: liste && tam,
   }
 }
 

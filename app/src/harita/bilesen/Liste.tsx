@@ -4,7 +4,7 @@ import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
 import { useMedya } from "@/lib/medya"
 import { durum, durumDinle, durumSurumu } from "@/motor/durum"
-import { M, filtreAc, motor, panelSirasi, sheetDurum, useHarita, veri } from "../cekirdek/depo"
+import { M, filtreAc, motor, sheetDurum, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
@@ -105,19 +105,18 @@ function ListeleDugmesi() {
 
 /**
  * Süzgeçler: akım, indirim düğmeleri ve uygulama; altında yakındaki yerler. Telefonda yarım pencerede yalnızca bunlar ve
- * "Listele" düğmesi görünür. Sıralama telefonda başlığın sağındadır (AltPanel); masaüstünde ve yer / yol üstünde burada.
+ * "Listele" düğmesi görünür. Sıralama telefonda başlığın sağındadır (AltPanel); masaüstünde burada.
  */
 function Suzgecler() {
   const ref = useRef<HTMLDivElement>(null)
   useYarimListe(ref)
   const dar = useMedya("(max-width: 899px)")
-  const sirala = useHarita(() => !dar || panelSirasi().length === 2)
   return (
     <div className="sortbar" ref={ref}>
       <AkimDugmeleri />
       <HizliFiltre cls="sbind" />
       <UygulamaDugmesi />
-      {sirala && <Siralamalar />}
+      {!dar && <Siralamalar />}
       {veri.cevreVar && <CevreCipleri />}
       <ListeleDugmesi />
     </div>

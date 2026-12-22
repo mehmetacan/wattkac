@@ -609,15 +609,7 @@
     min-block-size: 0;
   }
 
-  /* Kayıtlı yerlerim */
-  #p-yerler .ky-not {
-    margin: 2px 0 10px;
-    font-size: 13px;
-    color: var(--muted-foreground, #6b6560);
-    line-height: 1.45;
-  }
-
-  /* Sütun içerikle genişlemez: uzun adres satırı sayfadan taşırmaz, "…" ile kısalır */
+  /* Kayıtlı yerlerim. Sütun içerikle genişlemez: uzun adres satırı sayfadan taşırmaz, "…" ile kısalır */
   #p-yerler .ky-l,
   #p-yerler .ky-yeni {
     display: grid;

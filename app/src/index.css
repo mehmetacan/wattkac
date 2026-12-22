@@ -789,32 +789,43 @@ dialog.wk-arama::backdrop {
   }
 }
 
-dialog.wk-arama [cmdk-root] {
-  block-size: 100%;
+/* Arama kutusu: odak halkası yerine kenarı renklenir */
+.wk-arakutu {
   display: flex;
-  flex-direction: column;
-  border-radius: 0;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin: 4px 12px 8px;
+  padding-inline: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--secondary);
+
+  &:focus-within {
+    border-color: var(--primary);
+  }
+
+  & svg {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--muted-foreground);
+  }
+
+  & input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 46px;
+    background: none;
+    outline: none;
+    font-size: 16px;
+  }
 }
 
-dialog.wk-arama [cmdk-list] {
-  max-block-size: none;
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-dialog.wk-arama [cmdk-item] {
-  min-block-size: var(--hedef);
-}
-
-/* cmdk arama kutusu: odak halkası kutunun çevresinde (input-group) gösterilir */
-[cmdk-input]:focus-visible {
+/* Pencereyi dokunarak kapatınca odak açan düğmeye döner; dokunmada odak halkası çizilmez (klavyede çizilir) */
+[data-sessiz]:focus-visible {
   outline: none;
-}
-
-[data-slot="input-group"]:has([cmdk-input]:focus-visible) {
-  outline: 2px solid var(--foreground);
-  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* Rota planı alt penceresi: yüksekliği hep ekranın tamamı, görünen kısmı (--h) transform ile; konum değişince yalnızca

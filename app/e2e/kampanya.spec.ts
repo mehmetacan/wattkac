@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { TOGG, ornekKampanya, plan, planla, profilAraci, profilliAc } from "./yardimci"
+import { TOGG, durakAc, ornekKampanya, plan, planla, profilAraci, profilliAc } from "./yardimci"
 
 // Rota planlamada kampanya ve profil kuralları: kart / uygulama kampanyası fiyatı,
 // "yalnızca kullandığım ağlar" süzgeci, gerçek sapma (/api/sapma), Araçlarım.
@@ -11,8 +11,7 @@ test.describe("Kampanyalı fiyat", () => {
     await ornekKampanya(page)
     await profilliAc(page, "/rota/", { banka: ["ornekbank"] })
     await planla(page)
-    await expect(duraklar(page).first()).toBeVisible()
-    await expect(duraklar(page).filter({ hasText: "Örnek Bank indirimi" }).first()).toBeVisible()
+    await expect(await durakAc(page)).toContainText("Örnek Bank indirimi")
     await plan(page).getByRole("button", { name: "Hesap hakkında bilgi" }).click()
     await expect(plan(page).getByText(/profilindeki kart ve uygulamaların kampanyalarıyla/)).toBeVisible()
   })
@@ -21,7 +20,7 @@ test.describe("Kampanyalı fiyat", () => {
     await ornekKampanya(page)
     await profilliAc(page)
     await planla(page)
-    await expect(duraklar(page).first()).toBeVisible()
+    await expect(await durakAc(page)).toContainText("TL/kWh")
     await expect(plan(page).getByText("Örnek Bank indirimi")).toHaveCount(0)
     await plan(page).getByRole("button", { name: "Hesap hakkında bilgi" }).click()
     await expect(plan(page).getByText(/Profilim'de seçersen/)).toBeVisible()
@@ -72,7 +71,7 @@ test.describe("Gerçek sapma", () => {
     }
     bitir()
     await expect(page.getByRole("status").filter({ hasText: "gerçek sapmalar hesaplanıyor" })).toHaveCount(0)
-    await expect(duraklar(page).first()).toContainText("+600 m · +1 dk sapma")
+    await expect(await durakAc(page)).toContainText("+600 m · +1 dk sapma")
   })
 
   test("sapma hizmeti yanıt vermezse yaklaşık sapmayla plan kalır", async ({ page }) => {

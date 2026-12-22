@@ -6,7 +6,7 @@ import { KTUR, kayitliAdres, kayitliKaydet, kayitliSil, useKayitli, type KTur } 
 import { adresBul } from "@/lib/yerAra"
 import type { Yer } from "@/motor/veri"
 import { U } from "@/components/simge"
-import type { Mesaj } from "./ortak"
+import { Bilgi, type Mesaj } from "./ortak"
 
 const altYaz = (y: Yer) => [y.ad, y.alt].filter(Boolean).join(", ")
 
@@ -112,12 +112,11 @@ export function KayitliYerler({ mesaj }: { mesaj: Mesaj }) {
           <U id="c-pin" />
         </span>
         <h2>Kayıtlı yerlerim</h2>
+        <Bilgi
+          tip="Rota planlarken ve haritada ararken en üstte çıkar. Haritada boş bir yere basılı tutarak da kaydedebilirsin. Yalnızca bu cihazda saklanır; hesabına ya da WattKaç sunucusuna gönderilmez. Konumla kaydedilen yerin adresi OpenStreetMap (Photon) üzerinden bulunur."
+          label="Kayıtlı yerlerim hakkında"
+        />
       </div>
-      <p className="ky-not">
-        Rota planlarken ve haritada ararken en üstte çıkar. Haritada boş bir yere basılı tutarak da kaydedebilirsin.
-        Yalnızca bu cihazda saklanır; hesabına ya da WattKaç sunucusuna gönderilmez. Konumla kaydedilen yerin adresi
-        OpenStreetMap (Photon) üzerinden bulunur.
-      </p>
       <div className="ky-l">
         {KTUR.filter(t => t.tur !== "diger").map(t => (
           <YerSatiri

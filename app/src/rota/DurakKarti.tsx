@@ -1,5 +1,5 @@
-// Plandaki şarj durağının kartı: istasyon, varış ve çıkış, şarj, maliyet, anlık durum ve "Değiştir" alternatifleri.
-import { useSyncExternalStore } from "react"
+// Plandaki şarj durağının kartı: görünen kısımda ad, varış ve çıkış şarjı, yakındaki olanaklar; dokununca ayrıntısı açılır.
+import { useState, useSyncExternalStore } from "react"
 import { Repeat2, Trash2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -27,7 +27,7 @@ export function Ayak({ en, m0, m1 }: { en: Enerji; m0: number; m1: number }) {
   const ort = ((at(en.E, m1) - at(en.E, m0)) / (m1 - m0)) * 1e5
   return (
     <p className="text-xs text-muted-foreground">
-      Önceki noktadan {adet((m1 - m0) / 1000)} km · ort. {vg(ort)} kWh/100 km
+      Önceki noktadan {adet((m1 - m0) / 1000)} km · {vg(ort)} kWh/100 km
     </p>
   )
 }
@@ -56,12 +56,12 @@ function AnlikDurum({ s, kucuk }: { s: Istasyon; kucuk?: boolean }) {
 function SarjCubugu({ z }: { z: Durak }) {
   return (
     <div className="flex items-center gap-2 text-[13px] font-bold">
-      <span>%{Math.round(z.var)}</span>
+      <span aria-label={`Varışta şarj %${Math.round(z.var)}`}>%{Math.round(z.var)}</span>
       <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-secondary">
         <div className="absolute inset-y-0 left-0 bg-muted-foreground/50" style={{ width: `${z.var}%` }} />
         <div className="absolute inset-y-0 bg-ok" style={{ left: `${z.var}%`, width: `${z.cik - z.var}%` }} />
       </div>
-      <span>%{z.cik}</span>
+      <span aria-label={`Çıkışta şarj %${z.cik}`}>%{z.cik}</span>
     </div>
   )
 }
@@ -139,24 +139,48 @@ function Uyarilar({ z }: { z: Durak }) {
   )
 }
 
-function Eylemler({ i, id, acik, eylem }: { i: number; id: string; acik: boolean; eylem: DurakEylem }) {
+/** "Değiştir" (yerine seçilebilecek istasyonları açar) ve "Durağı çıkar". */
+function Eylemler({ id, alts, t0, eylem }: { id: string; alts: Alt[]; t0: number; eylem: DurakEylem }) {
+  const [deg, setDeg] = useState(false)
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button
-        size="sm"
-        variant={acik ? "default" : "outline"}
-        className="rounded-full"
-        aria-expanded={acik}
-        onClick={() => eylem.durakAc(acik ? -1 : i)}
-      >
-        <Repeat2 />
-        Değiştir
-      </Button>
-      <Button size="sm" variant="outline" className="rounded-full" onClick={() => eylem.durakCikar(id)}>
-        <Trash2 />
-        Durağı çıkar
-      </Button>
-    </div>
+    <>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant={deg ? "default" : "outline"}
+          className="rounded-full"
+          aria-expanded={deg}
+          onClick={() => setDeg(!deg)}
+        >
+          <Repeat2 />
+          Değiştir
+        </Button>
+        <Button size="sm" variant="outline" className="rounded-full" onClick={() => eylem.durakCikar(id)}>
+          <Trash2 />
+          Durağı çıkar
+        </Button>
+      </div>
+      {deg && (
+        <div className="-mx-1 divide-y divide-border border-t border-border pt-1">
+          <Alternatifler alts={alts} eski={id} t0={t0} sec={eylem.degistir} />
+        </div>
+      )}
+    </>
+  )
+}
+
+/** Yakındaki olanakların simgeleri. */
+function Olanaklar({ y }: { y: number }) {
+  const l = cevreEmoji(y)
+  if (!l.length) return null
+  return (
+    <span
+      role="img"
+      aria-label={"Yakınında: " + l.map(x => x[2]).join(", ")}
+      className="block text-[15px] leading-none"
+    >
+      {l.map(x => x[1]).join(" ")}
+    </span>
   )
 }
 
@@ -174,10 +198,34 @@ type Oz = {
   eylem: DurakEylem
 }
 
-export function DurakKarti({ z, i, m0, acik, alts, en, t0, sm, eylem }: Oz) {
-  const s = z.x.s
+/** Karta dokununca açılan bölüm: yol, güç, saatler, ücret, anlık durum ve eylemler. */
+function Ayrinti({ z, m0, alts, en, t0, sm, eylem }: Omit<Oz, "i" | "acik">) {
   return (
-    <li data-durak={i} className="relative scroll-mt-2 pl-10">
+    <div className="space-y-2.5 border-t border-border pt-2.5">
+      <div>
+        <p className="text-[13px] leading-snug text-muted-foreground">
+          {adet(z.x.pos / 1000)}. km · {z.x.kwYok ? "DC, gücü bilinmiyor" : gucYazisi(z.x)} · {sapmaYazisi(z.x)}
+        </p>
+        <Ayak en={en} m0={m0} m1={z.x.pos} />
+      </div>
+      <Uyarilar z={z} />
+      <div className="flex gap-3 text-[13px] font-semibold text-gold">
+        <span>Varış {saat(z.var_t, t0)}</span>
+        <span>Çıkış {saat(z.cik_t, t0)}</span>
+      </div>
+      <Maliyet z={z} />
+      {z.cik > Math.max(sm, Math.ceil(z.var / 5) * 5) && (
+        <p className="text-xs text-muted-foreground">Bir durak azalsın diye sınırın (%{sm}) üstünde şarj edilir.</p>
+      )}
+      <Eylemler id={z.x.s.id} alts={alts} t0={t0} eylem={eylem} />
+    </div>
+  )
+}
+
+export function DurakKarti({ i, acik, ...o }: Oz) {
+  const s = o.z.x.s
+  return (
+    <li data-durak={i} className="relative pl-10">
       <span
         className={cn(
           "absolute top-3 left-0 grid size-7 place-items-center rounded-full text-[13px] font-extrabold ring-4 ring-card",
@@ -187,36 +235,22 @@ export function DurakKarti({ z, i, m0, acik, alts, en, t0, sm, eylem }: Oz) {
         {i + 1}
       </span>
       <Card className={cn("gap-2.5 rounded-2xl p-3.5 transition-shadow", acik && "ring-2 ring-primary")}>
-        <div>
+        {/* Düğmenin dokunma alanı kartın görünen kısmının tamamı */}
+        <div className="relative space-y-2">
           <h3 className="text-[15px] leading-snug font-bold">
-            {pretty(s.brand)} · {s.name}
+            <button
+              type="button"
+              aria-expanded={acik}
+              className="min-h-0 text-left after:absolute after:inset-0"
+              onClick={() => o.eylem.durakAc(i)}
+            >
+              {pretty(s.brand)} · {s.name}
+            </button>
           </h3>
-          <p className="text-[13px] leading-snug text-muted-foreground">
-            {adet(z.x.pos / 1000)}. km · {z.x.kwYok ? "DC, gücü bilinmiyor" : gucYazisi(z.x)} · {sapmaYazisi(z.x)}{" "}
-            {cevreEmoji(s.y)
-              .map(([, e]) => e)
-              .join("")}
-          </p>
-          <Ayak en={en} m0={m0} m1={z.x.pos} />
+          <SarjCubugu z={o.z} />
+          <Olanaklar y={s.y} />
         </div>
-        <Uyarilar z={z} />
-        <div className="flex gap-3 text-[13px] font-semibold text-gold">
-          <span>Varış {saat(z.var_t, t0)}</span>
-          <span>Çıkış {saat(z.cik_t, t0)}</span>
-        </div>
-        <SarjCubugu z={z} />
-        <Maliyet z={z} />
-        {z.cik > Math.max(sm, Math.ceil(z.var / 5) * 5) && (
-          <p className="rounded-lg bg-secondary px-2.5 py-1.5 text-xs text-muted-foreground">
-            Bir durağı kurtarmak için sınırın (%{sm}) üstünde şarj edilir: %{z.cik}.
-          </p>
-        )}
-        <Eylemler i={i} id={s.id} acik={acik} eylem={eylem} />
-        {acik && (
-          <div className="-mx-1 divide-y divide-border border-t border-border pt-1">
-            <Alternatifler alts={alts} eski={s.id} t0={t0} sec={eylem.degistir} />
-          </div>
-        )}
+        {acik && <Ayrinti {...o} />}
       </Card>
     </li>
   )

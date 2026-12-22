@@ -107,7 +107,8 @@ export function usePlan(veri: Veri | null, arac: Arac | null, ay: Ayar) {
         setTur(t)
         setAcik(-1)
       },
-      durakAc: setAcik,
+      /** Açık durağa yeniden dokununca kapanır; -1 seçimi kaldırır. */
+      durakAc: (i: number) => setAcik(o => (o === i ? -1 : i)),
       durakEkle: (id: string) => setSecim(s => durakEkle(s, id)),
       durakCikar(id: string) {
         setSecim(s => durakCikar(s, id))

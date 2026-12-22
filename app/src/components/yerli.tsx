@@ -5,6 +5,19 @@ import type { ComponentProps, ReactNode } from "react"
 import { IC } from "@/components/simge"
 import { cn } from "@/lib/utils"
 
+/** Son işlem dokunma mı (klavye değil). */
+let dokundu = false
+addEventListener("pointerdown", () => (dokundu = true), true)
+addEventListener("keydown", () => (dokundu = false), true)
+
+/** Dokunarak kapanan pencereden dönen odak: açan düğmede odak halkası çizilmez. */
+function sessizOdak() {
+  const el = document.activeElement
+  if (!dokundu || !(el instanceof HTMLElement) || el === document.body) return
+  el.dataset.sessiz = ""
+  el.addEventListener("blur", () => delete el.dataset.sessiz, { once: true })
+}
+
 /**
  * Yerli <dialog> penceresi: `acik` olunca showModal ile açılır. Esc, Android geri hareketi ve arka plana dokunma
  * (closedby="any") tarayıcıdan gelir; odak tuzağı ve body kilidi yazılmaz. Kapanınca odak açan düğmeye döner.
@@ -24,7 +37,10 @@ export function usePencere(acik: boolean, kapat: () => void, o: { ilkOdak?: stri
   useEffect(() => {
     const d = ref.current
     if (!d) return
-    const f = () => kapandi()
+    const f = () => {
+      sessizOdak()
+      kapandi()
+    }
     // closedby desteklemeyen tarayıcılarda (Safari) arka plana dokunma: tıklama dialog'un kendisine (::backdrop) düşer
     const t = (e: MouseEvent) => {
       if (arkaKapatir && e.target === d && !("closedBy" in HTMLDialogElement.prototype)) d.close()

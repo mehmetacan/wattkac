@@ -1,10 +1,11 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar, Google Haritalar'a aktarma ve "Yoldayım".
 import { useId, useState } from "react"
-import { Info, Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
+import { Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { IC } from "@/components/simge"
 import { acan } from "@/components/yerli"
-import { aracAd } from "@/components/AracSec"
+import { aracAd } from "@/lib/aracAra"
 import { adet, saat, sure, tl, vg } from "@/lib/bicim"
 import type { Ayar, Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
@@ -13,31 +14,14 @@ import { googleUrl } from "./metin"
 import { Yoldayim } from "./Yoldayim"
 import { YukseklikProfili } from "./YukseklikProfili"
 
-/** (i) düğmesi: dokununca açıklama altta açılır (dokunmatikte de çalışır). */
-function Bilgi({ metin }: { metin: string }) {
-  const [acik, setAcik] = useState(false)
-  const id = useId()
-  return (
-    <>
-      <button
-        type="button"
-        className="wk-ikon ml-0.5 size-8 align-middle"
-        aria-label="Hesap hakkında bilgi"
-        aria-expanded={acik}
-        aria-controls={id}
-        onClick={() => setAcik(!acik)}
-      >
-        <Info className="size-4" aria-hidden="true" />
-      </button>
-      <span id={id} hidden={!acik} className="mt-1.5 block rounded-xl bg-secondary p-2.5 text-xs leading-relaxed">
-        {metin}
-      </span>
-    </>
-  )
+function sicaklik(en: Enerji) {
+  const a = Math.round(en.sicMin)
+  const b = Math.round(en.sicMax)
+  return a === b ? `${a} °C` : `${a}–${b} °C`
 }
 
-/** Hesabın nasıl yapıldığı ve planın uyarıları. */
-function hesapNotu(plan: Plan | null, ay: Ayar, profilBos: boolean) {
+/** Yolun koşulları, hesabın nasıl yapıldığı ve planın uyarıları. */
+function hesapNotu(plan: Plan | null, en: Enerji, ay: Ayar, profilBos: boolean) {
   const ilk = plan?.dur[0]
   const dusuk =
     ilk && ilk.var < ay.si
@@ -46,15 +30,36 @@ function hesapNotu(plan: Plan | null, ay: Ayar, profilBos: boolean) {
   const avm = plan?.avmCikan ? `${plan.avmCikan} AVM istasyonu kapalı saatte olduğu için plana alınmadı. ` : ""
   const tuketim = ay.tk ? `bildiğin ortalama (${vg(ay.tk)} kWh/100 km)` : "aracın WLTP değeri"
   const fiyat = profilBos
-    ? "herkese açık ağ indirimleriyle hesaplanır; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır"
-    : "profilindeki kart ve uygulamaların kampanyalarıyla hesaplanır"
-  return `${dusuk}${avm}Yaklaşık hesap. Tüketim: ${tuketim}; yolun hızına (otoyolda ${ay.hz}, duble yolda ${Math.min(ay.hz - 10, 100)} km/s), eğimine (yükseklik verisi: SRTM / Mapzen Terrain Tiles) ve hava sıcaklığına göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz; soğukta şarj gücü de düşebilir. Fiyatlar ağların liste fiyatı ve ${fiyat}. Yola çıkmadan istasyonların çalıştığını kontrol et.`
+    ? "herkese açık ağ indirimleriyle; kartını ve uygulamalarını Profilim'de seçersen onların kampanyaları da katılır"
+    : "profilindeki kart ve uygulamaların kampanyalarıyla"
+  const yol = `Hava ${sicaklik(en)}, toplam tırmanış ${adet(Math.round(en.yuks / 10) * 10)} m, hız otoyolda ${ay.hz}, duble yolda ${Math.min(ay.hz - 10, 100)} km/s.`
+  return `${dusuk}${avm}${yol} Tüketim: ${tuketim}; hıza, eğime (SRTM / Mapzen Terrain Tiles) ve sıcaklığa göre düzeltildi. Trafik, rüzgâr ve yük hesaba katılmaz. Fiyatlar ${fiyat}. Yaklaşık hesaptır; yola çıkmadan istasyonların çalıştığını kontrol et.`
 }
 
-function sicaklik(en: Enerji) {
-  const a = Math.round(en.sicMin)
-  const b = Math.round(en.sicMax)
-  return a === b ? `${a} °C` : `${a}–${b} °C`
+/** Ortalama tüketim; ayrıntısı (i) ile altında açılır (dokunmatikte de çalışır). */
+function Tuketim({ ort, metin }: { ort: number; metin: string }) {
+  const [acik, setAcik] = useState(false)
+  const id = useId()
+  return (
+    <div className="text-[13px] text-muted-foreground">
+      <p className="flex items-center gap-1">
+        Ortalama <b className="text-foreground">{vg(ort * 100)} kWh/100 km</b>
+        <button
+          type="button"
+          className="wk-ikon size-8"
+          aria-label="Hesap hakkında bilgi"
+          aria-expanded={acik}
+          aria-controls={id}
+          onClick={() => setAcik(!acik)}
+        >
+          {IC.bilgi}
+        </button>
+      </p>
+      <p id={id} hidden={!acik} className="rounded-xl bg-secondary p-2.5 text-xs leading-relaxed">
+        {metin}
+      </p>
+    </div>
+  )
 }
 
 function Ozet({ yol, plan, t0 }: { yol: Yol; plan: Plan; t0: number }) {
@@ -82,7 +87,7 @@ function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc
     <div className="flex gap-2 rounded-xl bg-warn-soft p-3 text-[13px] leading-snug text-warn">
       <TriangleAlert className="mt-0.5 size-4 shrink-0" />
       <span>
-        Ayarlarınla plan çıkmadı: istasyonlara en az %{si} yerine <b>%{siG}</b> şarjla varılacak şekilde planlandı.{" "}
+        Plan çıksın diye istasyonlara en az %{si} yerine <b>%{siG}</b> şarjla varılıyor.{" "}
         <button type="button" className="font-bold underline" onClick={acan(tercihAc)}>
           Tercihleri aç
         </button>
@@ -214,16 +219,7 @@ export function PlanPanel(p: Oz) {
   return (
     <div className="space-y-3">
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
-      {yol.alt && (
-        <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-          Haritada {yol.alt.length} güzergâh var: seçmek için süresine dokun.
-        </p>
-      )}
-      <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-        Bu yolda ortalama <b className="text-foreground">{vg(en.ort * 100)} kWh/100 km</b> · hava ≈ {sicaklik(en)} ·
-        toplam tırmanış {adet(Math.round(en.yuks / 10) * 10)} m · otoyolda {ay.hz} km/s
-        <Bilgi metin={hesapNotu(plan, ay, p.profilBos)} />
-      </p>
+      <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
       {plan?.siG != null && <SinirUyarisi si={ay.si} siG={plan.siG} tercihAc={p.tercihAc} />}
       {p.sapBek > 0 && (
         <p
@@ -231,7 +227,7 @@ export function PlanPanel(p: Oz) {
           className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2 text-[13px] text-muted-foreground"
         >
           <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
-          İstasyonlara gerçek sapmalar hesaplanıyor; plan birazdan güncellenecek…
+          Gerçek sapmalar hesaplanıyor…
         </p>
       )}
       <YukseklikProfili yol={yol} plan={plan} />

@@ -93,26 +93,49 @@ function Tutamak({
   )
 }
 
-/** Haritada durağa dokununca dar panel yarıya açılır (durum, önceki açık durağa göre çizim sırasında güncellenir). */
+/** Haritada durağa dokununca dar panel yarıya açılır, seçim kalkınca (elle değiştirilmediyse) yeniden daralır. */
 function useKonum(acik: number, genis: boolean) {
   const [k, setK] = useState<Konum>("yari")
   const [onceki, setOnceki] = useState(acik)
+  const [acildi, setAcildi] = useState(false)
+  const sec = (y: Konum) => {
+    setAcildi(false)
+    setK(y)
+  }
   if (acik !== onceki) {
     setOnceki(acik)
-    if (acik >= 0 && !genis && k === "dar") setK("yari")
+    if (acik < 0 && acildi) sec("dar")
+    if (acik >= 0 && !genis && k === "dar") {
+      setK("yari")
+      setAcildi(true)
+    }
   }
-  return [k, setK] as const
+  return [k, sec] as const
 }
 
-/** Açılan durağın kartı panelde görünür olur. */
-function useDurakGoster(acik: number, govde: RefObject<HTMLElement | null>) {
+/** Açılan durağın kartı panelde görünür olur; seçim kalkınca panel önceki yerine döner. Dar panelde hep baş görünür. */
+function useDurakGoster(acik: number, dar: boolean, govde: RefObject<HTMLElement | null>) {
+  const once = useRef<number | null>(null)
   useEffect(() => {
-    if (acik < 0) return
+    const g = govde.current
+    if (!g) return
+    if (acik < 0) {
+      if (once.current !== null) g.scrollTo(0, once.current)
+      once.current = null
+      return
+    }
+    once.current ??= g.scrollTop
     const t = setTimeout(() => {
-      govde.current?.querySelector(`[data-durak="${acik}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+      const el = g.querySelector(`[data-durak="${acik}"]`)
+      // scrollIntoView ekranın dışına taşan pencerenin kendisini de kaydırır; yalnızca içerik kaydırılır
+      if (el)
+        g.scrollBy({ top: el.getBoundingClientRect().top - g.getBoundingClientRect().top - 8, behavior: "smooth" })
     }, 80)
     return () => clearTimeout(t)
   }, [acik, govde])
+  useEffect(() => {
+    if (dar) govde.current?.scrollTo(0, 0)
+  }, [dar, govde])
 }
 
 type Ozellik = {
@@ -165,12 +188,12 @@ export function PlanEkrani({ genis, harita, ust, acik, children }: Ozellik) {
   const H = useEkranYuksekligi()
   const [k, setK] = useKonum(acik, genis)
   const govde = useRef<HTMLDivElement>(null)
-  useDurakGoster(acik, govde)
+  useDurakGoster(acik, !genis && k === "dar", govde)
   const yuk = yukseklikler(H)
   const h = yuk[k]
   const pad = useMemo(() => haritaBoslugu(genis, h, yuk.yari), [genis, h, yuk.yari])
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#E3E6E9]">
+    <div className="fixed inset-0 z-50 overflow-clip bg-[#E3E6E9]">
       <PlanPad value={pad}>{harita}</PlanPad>
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] flex items-center gap-2 px-3 pt-[max(12px,var(--ust-bosluk))] md:left-[436px] [&>*]:pointer-events-auto">
         {ust}

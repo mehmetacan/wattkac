@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { haritaAc, plan, planla, profilliAc } from "./yardimci"
+import { dursun, haritaAc, kesin, kutu, plan, planla, profilliAc } from "./yardimci"
 
 // Aranan yer ve yol üstü (19 Aralık 2026, kullanıcı isteği): telefonda alt pencere kapalıyken yarım liste görünmez,
 // sayaç ve "Listele" yer kartının altında; yol üstünde yalnızca menzil çubuğu. Alternatif güzergâhlar haritada süre/km
@@ -19,6 +19,59 @@ async function istanbulAra(page: Page) {
     .first()
     .click()
   await expect(page.locator(".yerk")).toContainText("İstanbul")
+}
+
+/** Seçili olmayan (gri) çizginin 12 px yanında, üstünde işaret ya da pencere olmayan bir yer; tarayıcıda çalışır. */
+function yolYani() {
+  const c = document.querySelector<SVGPathElement>('path[stroke="#8B95A7"]')
+  const m = c?.getScreenCTM()
+  if (!c || !m) return null
+  const boy = c.getTotalLength()
+  // Ortadan uçlara: uçlarda iki yol aynı yerden geçer
+  for (let i = 0; i < 30; i++) {
+    const p = c.getPointAtLength(boy * (0.5 + (i % 2 ? i : -i) / 80)).matrixTransform(m)
+    const n = { x: p.x + 12, y: p.y }
+    const el = document.elementFromPoint(n.x, n.y)
+    if (el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon")) return n
+  }
+  return null
+}
+
+/** Harita hareketi bitince seçili olmayan güzergâhın yanına dokunur. */
+async function yolaDokun(page: Page) {
+  await dursun(page.locator(".gb.sec"))
+  const n = kesin(await page.evaluate(yolYani), "yolun yanında boş yer")
+  await page.mouse.click(n.x, n.y)
+}
+
+/** Yol üstünde pencere yukarı çekilince önce yarımda durur: menzil, süzgeçler ve "Listele" düğmesi; istasyon görünmez. */
+async function yarimPencere(page: Page) {
+  await dursun(page.locator("#handle"))
+  const t = await kutu(page.locator("#handle"))
+  await page.mouse.move(t.x + 60, t.y + 12)
+  await page.mouse.down()
+  await page.mouse.move(t.x + 60, t.y - 160, { steps: 8 })
+  await page.waitForTimeout(100)
+  await page.mouse.move(t.x + 60, t.y - 161)
+  await page.mouse.up()
+  const v = page.locator("#v-harita")
+  await expect(v).toHaveAttribute("data-s", "half")
+  const listele = page.getByRole("button", { name: /istasyonu listele$/ })
+  await expect(listele).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole("slider")).toBeInViewport()
+  await expect(page.getByRole("group", { name: "Yakınında" })).toBeInViewport()
+  await listele.click()
+  await expect(v).toHaveAttribute("data-s", "full")
+  await expect(page.locator(".stn").first()).toBeInViewport()
+  await dursun(page.locator("#handle"))
+  // Sıralama başlığın sağında: süzgeç satırı tek satır kalır
+  const sira = await kutu(page.getByRole("combobox", { name: "Sırala" }))
+  const uyg = await kutu(page.getByRole("button", { name: /^Uygulama seç/ }))
+  const akim = await kutu(page.locator(".sortbar .seg"))
+  expect(sira.y + sira.height).toBeLessThanOrEqual(uyg.y)
+  expect(Math.abs(uyg.y + uyg.height / 2 - akim.y - akim.height / 2)).toBeLessThan(3)
+  await page.locator("#handle .sh-y").click()
+  await expect(v).toHaveAttribute("data-s", "peek")
 }
 
 test("aranan yer: sayaç kartın altında; telefonda liste kapalı, Listele tam açar", async ({ page }) => {
@@ -41,7 +94,7 @@ test("aranan yer: sayaç kartın altında; telefonda liste kapalı, Listele tam 
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()
   await expect(page.locator(".stn").first()).toBeInViewport()
-  await page.locator("#sh-h").getByText("Haritaya dön").click()
+  await page.locator("#sh-h").getByText("Harita ↓").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
   await expect(page.locator(".yerk")).toBeInViewport()
 })
@@ -61,12 +114,16 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
     await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
     await expect(page.locator(".stn").first()).not.toBeInViewport()
   }
+  if (dar(page)) await yarimPencere(page)
   // Harita güzergâhlara sığınca balon ekrana gelir (önceden tıklanırsa Playwright haritayı kaydırmaya çalışır)
   const diger = balon.filter({ hasText: "9 sa 47 dk" })
   await expect(diger).toBeInViewport()
   await diger.click()
   await expect(page.locator(".gb.sec")).toContainText("854 km")
   await expect(page.getByText(/İstanbul yolu · \d+ istasyon/)).toBeVisible()
+  // Yola yakın dokunuş da seçer: çizginin 12 px yanı
+  await yolaDokun(page)
+  await expect(page.locator(".gb.sec")).toContainText("9 sa 12 dk")
   if (!dar(page)) return
   await page.locator("#sh-h").getByText("Listele").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
@@ -81,7 +138,6 @@ test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeni
   await planla(page)
   const balon = page.locator(".gb")
   await expect(balon).toHaveCount(2)
-  await expect(page.getByText("Haritada 2 güzergâh var", { exact: false })).toBeVisible()
   await expect(page.locator(".gb.sec")).toContainText("759 km")
   const diger = balon.filter({ hasText: "854 km" })
   await expect(diger).toBeInViewport()
@@ -89,4 +145,6 @@ test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeni
   await expect(page.locator(".gb.sec")).toContainText("854 km")
   // Plan özetindeki mesafe yeni güzergâhınki
   await expect(plan(page).getByText("854 km", { exact: true })).toBeVisible()
+  await yolaDokun(page)
+  await expect(page.locator(".gb.sec")).toContainText("759 km")
 })

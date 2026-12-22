@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
 import { Briefcase, House, LocateFixed, MapPin, School, Search, Star } from "lucide-react"
 import { IC } from "@/components/simge"
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import { AramaListesi, Bulunamadi, Grup, Oge } from "@/components/AramaListesi"
 import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
 import { cn } from "@/lib/utils"
@@ -92,40 +92,40 @@ const basliklaAd = (baslik: string, ad: string, ayrac = " ") => (ad.startsWith(b
 function KayitliOge({ k, sec }: { k: KYer; sec: (k: KYer) => void }) {
   const Ik = KAY_IKON[k.tur]
   return (
-    <CommandItem value={"kay-" + k.id} onSelect={() => sec(k)}>
+    <Oge sec={() => sec(k)}>
       <Ik className="text-gold" aria-hidden="true" />
       <span className="truncate">{k.ad}</span>
       {k.alt && <span className="ml-auto min-w-0 truncate text-xs text-muted-foreground">{k.alt}</span>}
-    </CommandItem>
+    </Oge>
   )
 }
 
 function KonumumOgesi({ sec }: { sec: () => void }) {
   return (
-    <CommandGroup>
-      <CommandItem onSelect={sec}>
+    <Grup>
+      <Oge sec={sec}>
         <LocateFixed className="text-gold" aria-hidden="true" />
         Konumum
         <span className="ml-auto text-xs text-muted-foreground">Şu an bulunduğun yer</span>
-      </CommandItem>
-    </CommandGroup>
+      </Oge>
+    </Grup>
   )
 }
 
 function Sonuclar({ liste, sec }: { liste: Yer[]; sec: (y: Yer) => void }) {
   if (!liste.length) return null
   return (
-    <CommandGroup>
+    <Grup>
       {liste.map(y => (
-        <CommandItem key={`${y.ad}|${y.lat}|${y.lon}`} value={`${y.ad}|${y.lat}|${y.lon}`} onSelect={() => sec(y)}>
+        <Oge key={`${y.ad}|${y.lat}|${y.lon}`} sec={() => sec(y)}>
           <MapPin className="text-muted-foreground" aria-hidden="true" />
           <span className="truncate">{y.ad}</span>
           <span className="ml-auto shrink-0 text-xs text-muted-foreground">
             {[y.tur, y.alt].filter(Boolean).join(" · ")}
           </span>
-        </CommandItem>
+        </Oge>
       ))}
-    </CommandGroup>
+    </Grup>
   )
 }
 
@@ -144,11 +144,11 @@ function KayitliYerler({ q, kay, sec }: { q: string; kay: KYer[]; sec: (y: Yer) 
   if (!l.length) return null
   const kaySec = (k: KYer) => sec({ ad: k.ad, alt: k.alt, tur: "Kayıtlı yer", lat: k.lat, lon: k.lon })
   return (
-    <CommandGroup heading={q ? undefined : "Kayıtlı yerlerim"}>
+    <Grup baslik={q ? undefined : "Kayıtlı yerlerim"}>
       {l.map(k => (
         <KayitliOge key={k.id} k={k} sec={kaySec} />
       ))}
-    </CommandGroup>
+    </Grup>
   )
 }
 
@@ -160,17 +160,17 @@ const BirYerYaz = () => (
 )
 
 /** Arama penceresinin içeriği: boşken Konumum ve kayıtlı yerler, yazınca eşleşen kayıtlı yerler ve sonuçlar. */
-function AramaListesi({ q, liste, kay, konumlu, sec }: ListeOz) {
+function Secenekler({ q, liste, kay, konumlu, sec }: ListeOz) {
   const fq = fold(q.trim())
   const bulunamadi = fq.length >= 2 && !liste.length && !kay.some(k => fold(k.ad).startsWith(fq))
   return (
-    <CommandList>
+    <>
       {konumlu && !q && <KonumumOgesi sec={() => sec(null)} />}
       <KayitliYerler q={q} kay={kay} sec={sec} />
-      {bulunamadi && <CommandEmpty>Yer bulunamadı</CommandEmpty>}
+      {bulunamadi && <Bulunamadi>Yer bulunamadı</Bulunamadi>}
       <Sonuclar liste={liste} sec={sec} />
       {!q && !konumlu && !kay.length && <BirYerYaz />}
-    </CommandList>
+    </>
   )
 }
 
@@ -259,17 +259,8 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle,
         ac={() => setAcik(true)}
       />
       <AramaPenceresi acik={acik} kapat={kapat} baslik={baslik}>
-        <Command shouldFilter={false} className="bg-card">
-          <CommandInput
-            placeholder="Adres, yer, il, ilçe"
-            value={q}
-            onValueChange={setQ}
-            enterKeyHint="search"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-          />
-          <AramaListesi
+        <AramaListesi q={q} setQ={setQ} yerTutucu="Adres, yer, il, ilçe">
+          <Secenekler
             q={q}
             liste={liste}
             kay={kay}
@@ -279,7 +270,7 @@ export function YerSec({ deger, yerler, yerTutucu, konumum, nokta, sec, temizle,
               kapat()
             }}
           />
-        </Command>
+        </AramaListesi>
       </AramaPenceresi>
     </div>
   )

@@ -8,7 +8,7 @@ export const CEVRE: [number, string, string][] = [
   [128, "sbk", "Starbucks"],
   [256, "kyb", "Köfteci Yusuf"],
   [16, "⛽", "Akaryakıt istasyonu"],
-  [32, "🛍️", "AVM"],
+  [32, "🏬", "AVM"],
   [64, "🕌", "Mescit"],
 ]
 export const logoMu = (simge: string) => simge.length === 3
