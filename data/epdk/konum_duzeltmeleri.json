@@ -1,17 +1,17 @@
 {
-"guncelleme": "2026-12-21",
+"guncelleme": "2026-12-22",
 "ozet": {
 "denetlenen": {
-"e": 13324,
-"r": 6991,
+"e": 13321,
+"r": 6999,
 "o": 805,
 "c": 2226
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 131,
+"ilce_uyumsuz": 130,
 "il_uyumsuz": 14,
-"il_uzak": 30,
+"il_uzak": 31,
 "turkiye_disi": 1,
 "bozuk": 1
 },
@@ -28,7 +28,7 @@
 }
 },
 "duzeltme": {
-"yer_degistirme": 20,
+"yer_degistirme": 21,
 "basamak": 4,
 "rakam_kaymasi": 1,
 "kaynak": 25,
@@ -38,7 +38,7 @@
 "birakildi": 6
 },
 "korunan": {
-"ilce_uyumsuz": 113,
+"ilce_uyumsuz": 112,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
 "diger_kaynak_il": 78
@@ -46,7 +46,7 @@
 "yurt_disi": 71,
 "gecersiz_yardimci": 13,
 "ilce": {
-"toplam": 758,
+"toplam": 759,
 "guvenilir": 474
 },
 "esikler": {
@@ -443,12 +443,12 @@
 29.308805
 ],
 "yeni": [
-39.741,
+39.7415,
 37.015
 ],
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
-"km": 660.4
+"km": 660.3
 },
 {
 "id": "ŞRJ/10001",
@@ -1223,6 +1223,23 @@
 "kural": "yer_degistirme",
 "neden": "il_uzak",
 "km": 309.8
+},
+{
+"id": "ŞRJ/24731",
+"kaynak": "e",
+"ad": "Koop Market Oğlaklı Toki",
+"il": "Diyarbakır",
+"eski": [
+40.0181,
+37.8712
+],
+"yeni": [
+37.8712,
+40.0181
+],
+"kural": "yer_degistirme",
+"neden": "il_uzak",
+"km": 302.4
 },
 {
 "id": "ŞRJ/7403",
