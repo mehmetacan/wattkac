@@ -112,9 +112,3 @@ test("uygulaması listede olmayan şarj ağı da seçilebilir; tanımsız istasy
   await page.keyboard.press("Escape")
   await expect(d).toBeHidden()
 })
-
-test("sağ üstteki profil resmi Profil sayfasını açar", async ({ page }) => {
-  await ac(page)
-  await page.getByRole("link", { name: "Profil sayfasını aç" }).click()
-  await expect(page).toHaveURL(/\/profil\/$/)
-})

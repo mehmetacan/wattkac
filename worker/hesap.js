@@ -76,7 +76,12 @@ async function giris(request, env) {
     ),
     env.DB.prepare("DELETE FROM oturum WHERE son < ?").bind(eskiOturum()),
   ])
-  return json({ ok: true, jeton, ...hesapCikti(await hesapOku(env, y.sub)) })
+  // Ad ve profil resmi saklanmaz; yalnızca girişi yapan cihaza döner
+  const kisi = {
+    ad: temiz(y.name, 80),
+    foto: /^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(y.picture) ? y.picture : "",
+  }
+  return json({ ok: true, jeton, ...kisi, ...hesapCikti(await hesapOku(env, y.sub)) })
 }
 
 async function bilgiOku(request, env, o) {

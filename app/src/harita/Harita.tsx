@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { TIP } from "@/components/ipucu"
 import { UstCubuk } from "@/components/Kabuk"
+import { HesapPenceresi, ProfilResmi } from "@/profil/Hesap"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 import { E, M, degisti, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
 import { kampUygula } from "./cekirdek/eylem"
@@ -66,15 +67,29 @@ function IlkKurulum() {
   return <Kurulum acik={acik} K={motor.K} kapandi={() => setAcik(false)} degisti={profilDegisti} />
 }
 
-/** Sağ üstte boş profil resmi: Profil sayfasını açar. */
-const ProfilDugmesi = () => (
-  <a className="mbtn pfl" href="/profil/" aria-label="Profil sayfasını aç" title="Profil">
-    <svg viewBox="0 0 46 46" aria-hidden="true">
-      <circle cx="23" cy="18.5" r="6.2" />
-      <path d="M11.2 34.5a12.4 12.4 0 0 1 23.6 0 19 19 0 0 1-23.6 0z" />
-    </svg>
-  </a>
-)
+/** Sağ üstte profil resmi: hesap penceresini açar. */
+function ProfilDugmesi() {
+  const [acik, setAcik] = useState(false)
+  useHarita(() => motor.surum)
+  return (
+    <>
+      <button
+        type="button"
+        className="mbtn pfl"
+        aria-label="Hesabım"
+        title="Hesabım"
+        aria-haspopup="dialog"
+        onClick={() => {
+          kapatHepsi()
+          setAcik(true)
+        }}
+      >
+        <ProfilResmi />
+      </button>
+      <HesapPenceresi K={motor.K} acik={acik} kapat={() => setAcik(false)} degisti={profilDegisti} />
+    </>
+  )
+}
 
 function YardimDugmesi() {
   return (

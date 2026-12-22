@@ -2,7 +2,7 @@
 // Son değiştiren kazanır: her cihaz son değişiklik zamanını ("wk.ptar") tutar, sunucudaki kayıt daha yeniyse o alınır.
 import { useSyncExternalStore } from "react"
 import type { Profil } from "@/motor/kampanya"
-import { oku, yaz } from "@/lib/depo"
+import { jsonOku, jsonYaz, oku, yaz } from "@/lib/depo"
 import { profilVeri } from "./kayit"
 
 export type Hesap = {
@@ -10,6 +10,9 @@ export type Hesap = {
   id: string
   jeton: string
   eposta: string
+  /** Google'daki ad ve profil resmi; yalnızca bu cihazda tutulur. */
+  ad: string
+  foto: string
   /** Kampanya e-postasına izin. */
   izin: boolean
   /** Bu cihazdaki profilin son değişiklik zamanı (ms). */
@@ -20,15 +23,19 @@ export type Hesap = {
 
 const OTURUM = "wk.oturum"
 const ZAMAN = "wk.ptar"
+const KISI = "wk.kisi"
 const GECIKME_MS = 1500
 
 let hs: Hesap = {
   id: "",
   jeton: oku(OTURUM) || "",
   eposta: "",
+  ad: "",
+  foto: "",
   izin: false,
   t: Number(oku(ZAMAN) || 0),
   durum: "",
+  ...(jsonOku(KISI) as { ad: string; foto: string } | null),
 }
 const dinleyen = new Set<() => void>()
 
@@ -37,6 +44,7 @@ export function hesapGuncelle(d: Partial<Hesap>) {
   hs = { ...hs, ...d }
   if (d.jeton !== undefined) yaz(OTURUM, d.jeton)
   if (d.t !== undefined) yaz(ZAMAN, String(d.t))
+  if (d.foto !== undefined) jsonYaz(KISI, { ad: hs.ad, foto: hs.foto })
   for (const f of dinleyen) f()
 }
 export const hesap = () => hs
@@ -64,7 +72,7 @@ export async function hsIstek(yol: string, govde?: unknown) {
   return j
 }
 
-export const hsBitir = () => hesapGuncelle({ jeton: "", eposta: "", izin: false, durum: "" })
+export const hsBitir = () => hesapGuncelle({ jeton: "", eposta: "", ad: "", foto: "", izin: false, durum: "" })
 
 let zamanlayici: ReturnType<typeof setTimeout> | undefined
 /** Profili kısa bir gecikmeyle hesaba gönderir (art arda değişikliklerde yalnızca sonuncusu). */

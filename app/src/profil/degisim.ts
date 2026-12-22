@@ -51,7 +51,7 @@ export async function girisYap(K: Motor, kimlik: string) {
   hesapGuncelle({ durum: "Giriş yapılıyor…" })
   try {
     const j = await hsIstek("/giris", { kimlik })
-    hesapGuncelle({ jeton: j.jeton })
+    hesapGuncelle({ jeton: j.jeton, ad: j.ad || "", foto: j.foto || "" })
     if (j.profil && j.guncel) {
       hesapGuncelle({ t: 0 })
       const p = hsUygun(j)

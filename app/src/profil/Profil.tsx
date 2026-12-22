@@ -135,11 +135,11 @@ function Icerik({ K }: { K: Motor }) {
   const kapatArac = useCallback(() => setArac(null), [])
   return (
     <>
-      <HesapBolumu K={K} mesaj={mesaj} />
       <Secimler K={K} ac={setSecim} />
       <Araclarim K={K} degisti={degisti} duzenle={setArac} />
       <KayitliYerler mesaj={mesaj} />
       <Bildirimler K={K} />
+      <HesapBolumu K={K} mesaj={mesaj} />
       <Gizlilik />
       <Tasima K={K} degisti={degisti} mesaj={mesaj} />
       <div id="pmsg" role="status" aria-live="polite" className={ileti.bad ? "bad" : ""}>

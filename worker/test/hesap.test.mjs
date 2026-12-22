@@ -76,8 +76,17 @@ describe("hesap", () => {
       profil: null,
       guncel: 0,
       izin: false,
+      ad: "",
+      foto: "",
     })
-    await istek(w, env, "/api/hesap/giris", { govde: { kimlik: await jeton({ email: "yeni@b.c" }) } })
+    const foto = "https://lh3.googleusercontent.com/a/x"
+    const kisi = { email: "yeni@b.c", name: "Deneme", picture: foto }
+    const adli = await istek(w, env, "/api/hesap/giris", { govde: { kimlik: await jeton(kisi) } })
+    expect(adli.j).toMatchObject({ ad: "Deneme", foto })
+    const kotu = await istek(w, env, "/api/hesap/giris", {
+      govde: { kimlik: await jeton({ email: "yeni@b.c", picture: "https://kotu.example/x" }) },
+    })
+    expect(kotu.j.foto).toBe("")
     expect(ag).toHaveLength(1)
 
     const baslik = { authorization: "Bearer " + giris.j.jeton }
