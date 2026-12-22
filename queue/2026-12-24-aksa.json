@@ -1,0 +1,68 @@
+[
+ {
+  "grup": "2026-12-24-aksa",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Aksa Şarj Kampanyalar: Biçen Plaza açılışa özel %15",
+    "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Aksa Şarj Ücretler",
+    "url": "https://www.aksasarj.com.tr/ucretler",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "aksa_bicen_post",
+  "tip": "karusel",
+  "zaman": "2026-12-24T18:30:00+03:00",
+  "baslik": "Aksa Şarj Biçen Plaza (Bursa) DC %15",
+  "gorseller": [
+   "media/2026-12-24-aksa/aksa/post.jpg"
+  ],
+  "alt": [
+   "Aksa Şarj logosu ve 'DC'de %15 indirim' başlığı. Bursa Biçen Plaza açılışa özel, 21 Aralık – 21 Ocak; 160 kW DC; DC liste 11,99–13,99 TL/kWh'ye %15 ile 10,19–11,89 TL."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "aksasarj",
+    "x": 0.5,
+    "y": 0.23
+   }
+  ],
+  "aciklama": "⚡ Bursa'da yeni Aksa Şarj istasyonu: Biçen Plaza'da açılışa özel DC %15 indirim!\n\n📍 İstanbul Caddesi, Biçen Plaza · 160 kW DC\n📅 21 Aralık 2026 – 21 Ocak 2027\n\n💰 Aksa'nın DC liste fiyatı 11,99–13,99 TL/kWh; %15 indirimle 10,19–11,89 TL/kWh (liste fiyatına %15 uygulanarak hesapladık, istasyonun kendi tarifesi uygulamada görünür).\n\n📲 Aksa Şarj uygulamasında Şarj Başlat › Kampanya Seç ile kampanyayı seçmeyi unutma; seçilmeyen şarj standart tarifeden ücretlendirilir. Yalnızca bireysel müşteriler.\n\nBursa'daki tüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Bursa'daki EV'li arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#aksaşarj #bursa #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2026-12-24-aksa",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Aksa Şarj Kampanyalar: Biçen Plaza açılışa özel %15",
+    "url": "https://www.aksasarj.com.tr/tr/kampanyalar",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Aksa Şarj Ücretler",
+    "url": "https://www.aksasarj.com.tr/ucretler",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "aksa_bicen_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-24T20:00:00+03:00",
+  "baslik": "Aksa Biçen Plaza %15 (hikâye)",
+  "gorseller": [
+   "media/2026-12-24-aksa/aksa/hikaye.jpg"
+  ],
+  "aciklama": "⚡ @aksasarj Bursa'da yeni Aksa Şarj istasyonu: Biçen Plaza'da açılışa özel DC %15 indirim!\n\n📍 İstanbul Caddesi, Biçen Plaza · 160 kW DC\n📅 21 Aralık 2026 – 21 Ocak 2027\n\n💰 Aksa'nın DC liste fiyatı 11,99–13,99 TL/kWh; %15 indirimle 10,19–11,89 TL/kWh (liste fiyatına %15 uygulanarak hesapladık, istasyonun kendi tarifesi uygulamada görünür).\n\n📲 Aksa Şarj uygulamasında Şarj Başlat › Kampanya Seç ile kampanyayı seçmeyi unutma; seçilmeyen şarj standart tarifeden ücretlendirilir. Yalnızca bireysel müşteriler.\n\nBursa'daki tüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Bursa'daki EV'li arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#aksaşarj #bursa #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]

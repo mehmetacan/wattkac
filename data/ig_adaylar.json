@@ -106,9 +106,9 @@
    "medya": [
     "media/ig_adaylar/18102603950659362_1.jpg"
    ],
-   "durum": "dogrulanamadi",
-   "sonuc": "Aksa Şarj Bursa Biçen Plaza açılışa özel 'ilk ay' %15: başlangıç/bitiş tarihi gönderide yok, aksasarj.com.tr buluttan açılamadı. Tarih tahmin edilmediği için eklenmedi; bilgisayardan kontrole bırakıldı (2026-12-22-aksa-bicen).",
-   "isleme": "2026-12-22T07:25:00+03:00"
+   "durum": "islendi",
+   "sonuc": "Aksa Şarj resmi sitesinde (aksasarj.com.tr/tr/kampanyalar) doğrulandı: 21.12.2026–21.01.2027, Biçen Plaza DC %15 → kampanyalar.json aksa own'a eklendi, gönderi queue/2026-12-24-aksa.json.",
+   "isleme": "2026-12-22T09:30:00+03:00"
   },
   {
    "id": "18086271755725267",
