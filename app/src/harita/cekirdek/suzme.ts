@@ -213,9 +213,28 @@ const SIRALAMA: Record<Siralama, Karsilastir> = {
   kamp: gore(kartli),
 }
 
+/**
+ * Başka bölüm açıkken haritanın boyutu 0'dır: o sırada görünen alan hesaplanırsa liste ve işaretler boşalır.
+ * Gizliyken istenen hesap ve odaklama saklanır, bölüm yeniden görününce yapılır.
+ */
+const bekleyen = { hesap: false, odak: false }
+const gizli = () => !E.map?.clientWidth
+
+/** Harita bölümü yeniden göründü: gizliyken istenen hesap ve odaklama şimdi yapılır. */
+export function bekleyeniYap() {
+  const { hesap, odak: odakla } = bekleyen
+  bekleyen.hesap = bekleyen.odak = false
+  if (hesap) refresh()
+  if (odakla) odak(false)
+}
+
 /** Filtreleri, sayıları, listeyi ve işaretleri yeniden hesaplar. */
 export function refresh() {
   if (!M.map || !E.map) return
+  if (gizli()) {
+    bekleyen.hesap = true
+    return
+  }
   const { t, pre, fil, list } = sayVeSuz(suzgec())
   M.pre = pre
   M.filtered = fil
@@ -280,7 +299,8 @@ function odakKutusu() {
 /** Süzülmüş istasyonlar haritadaki alanda yoksa (ya da 3'ten azsa) haritayı onlara getirir. */
 export function odak(zorla: boolean) {
   const map = M.map
-  if (!map || !odakGerek(zorla)) return
+  if (map && gizli()) bekleyen.odak = true
+  if (!map || gizli() || !odakGerek(zorla)) return
   const b = odakKutusu()
   const w = genis()
   map.fitBounds(

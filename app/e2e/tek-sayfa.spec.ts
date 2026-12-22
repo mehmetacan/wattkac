@@ -95,3 +95,43 @@ test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; hari
   await bolumler(page).getByRole("link", { name: "Harita" }).click()
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden")
 })
+
+// 22 Aralık 2026, kullanıcı bildirimi: başka bölümden dönünce haritada bazen "0 istasyon" kalıyordu.
+const isaretler = (page: Page) => page.locator("#map .mk")
+
+test("istasyonlar başka bölümdeyken yüklenirse dönüşte haritada görünür", async ({ page }) => {
+  const izin = Promise.withResolvers<void>()
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.route("**/istasyonlar.json*", async r => {
+    await izin.promise
+    await r.continue()
+  })
+  await page.goto("/harita/")
+  await expect(page.locator("#handle")).toBeVisible()
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(page.locator(".card").first()).toBeVisible()
+  const geldi = page.waitForResponse(/istasyonlar\.json/)
+  izin.resolve()
+  await (await geldi).finished()
+  await page.waitForTimeout(1500)
+  await bolumler(page).getByRole("link", { name: "Harita" }).click()
+  await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
+  await expect.poll(() => isaretler(page).count()).toBeGreaterThan(5)
+})
+
+test("harita oynatılır oynatılmaz bölüm değişirse dönüşte istasyonlar yerinde", async ({ page }) => {
+  await haritaAc(page)
+  await expect.poll(() => isaretler(page).count()).toBeGreaterThan(5)
+  await page.locator("#map").focus()
+  await page.keyboard.press("ArrowRight")
+  await page.waitForTimeout(230)
+  await bolumler(page)
+    .getByRole("link", { name: "Kampanyalar" })
+    .evaluate((a: HTMLElement) => a.click())
+  await expect(page.locator(".card").first()).toBeVisible()
+  await page.waitForTimeout(600)
+  await bolumler(page).getByRole("link", { name: "Harita" }).click()
+  await page.waitForTimeout(600)
+  expect(await isaretler(page).count()).toBeGreaterThan(5)
+})

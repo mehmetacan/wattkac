@@ -10,6 +10,7 @@ import { kampBul, kampSecili } from "./cekirdek/kampanya"
 import { bolumGorunur } from "./cekirdek/konum"
 import { haritaKur } from "./cekirdek/kurulum"
 import { selectStation } from "./cekirdek/secim"
+import { bekleyeniYap } from "./cekirdek/suzme"
 import { HASH, motorYukle, profilDegisti, profilEsitle, readHash } from "./cekirdek/veri"
 import { aramaKapat } from "./cekirdek/yer"
 import { AltPanel } from "./bilesen/AltPanel"
@@ -113,6 +114,7 @@ function HaritaAlani() {
     haritaKur(harita.current)
     M.map?.invalidateSize()
     profilEsitle()
+    bekleyeniYap()
     bolumGorunur(true)
     return () => bolumGorunur(false)
   }, [])
