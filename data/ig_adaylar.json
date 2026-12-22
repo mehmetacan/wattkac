@@ -160,8 +160,9 @@
     "media/ig_adaylar/17870212929696672_3.jpg",
     "media/ig_adaylar/17870212929696672_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. Zeplin için sayılan kampanyaların hepsi veride resmi kaynakla mevcut: Rotawatt salı %20, ChargeSquare pazar %25, ChargeMate %20/%25/%30, Ziraat %20 Jest Lira, ON %20 iade, Paraf 350 TL+ şarja 75 TL ParafPara. Yeni bilgi yok.",
+   "isleme": "2026-12-22T13:15:00+03:00"
   },
   {
    "id": "18125079980086169",
@@ -176,8 +177,9 @@
    "medya": [
     "media/ig_adaylar/18125079980086169_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Genel tanıtım: sosyal medya hesaplarını takip çağrısı, kampanya yok.",
+   "isleme": "2026-12-22T13:15:00+03:00"
   }
  ]
 }
