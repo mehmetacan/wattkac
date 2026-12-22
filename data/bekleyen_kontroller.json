@@ -741,6 +741,32 @@
    "durum": "tamam",
    "sonuc": "Kampanyalar sayfası koşulları: \"Kampanya, 21.12.2026 – 21.01.2027 tarihleri arasında Aksa Şarj Biçen Plaza istasyonunda bulunan halka açık DC şarj ünitesinde\" · %15 → aksa own'a eklendi (iller: Bursa), gönderi queue/2026-12-24-aksa.json. Ücretler: AC 9,90–10,90, DC 11,99–13,99 (7 Ağustos 2026'dan beri) — fiyat aynı",
    "isleme": "2026-12-22T09:30:00+03:00"
+  },
+  {
+   "id": "2026-12-22-aday-varr-bonus",
+   "url": "https://www.bonus.com.tr/kampanyalar",
+   "amac": "aday",
+   "kurum": "Garanti BBVA",
+   "ilgili": "aday:18109327115351690",
+   "aranan": "Bonus kampanyalarında 'Varr şarj istasyonlarında 400 TL'ye varan bonus!' kampanyası var mı; kampanya sayfasının URL'si, birebir alıntıyla dönem (aday: 10.12.2026–10.01.2027), tutar (tek seferde 400 TL+ ödemeye 100 TL bonus, en fazla 4 kez / 400 TL), geçerli/hariç kartlar ve ödül kullanım tarihleri (13.01–13.02.2027). Doğrulanırsa garanti offers'a st: [\"Varr\"] ile eklenir ve gönderisi hazırlanır.",
+   "eklendi": "2026-12-22T21:25:00+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
+  },
+  {
+   "id": "2026-12-22-aday-varr-istasyonlar",
+   "url": "https://varr.com.tr/tr",
+   "amac": "aday",
+   "kurum": "Varr",
+   "ilgili": "aday:18241514446322212",
+   "aranan": "Varr'ın kendi sitesinde (ya da resmi Instagram hesabı varrcomtr'da, giriş yapmadan) 'Yıl sonuna kadar kampanya – AC fiyatına DC 9,90 TL – seçili istasyonlarımızda 31.12.2026 23.59'a kadar geçerlidir' duyurusu ve 'Kampanyanın geçerli olduğu istasyonlar' listesi var mı. Derleme hesabındaki listede 21 istasyon var (veride 8): eklenenler Sahra Sultan, Altınyunus Otel DC, Oğuzhan Özkaya Eğitim Kurumları, B.Equine Range Hotel & Riding Club (İzmir), Sevgi Cafe, Samulaş Büyük Cami Yeraltı Otoparkı (Samsun), MAIA Luxury Beach Hotel, Aymira Hotel & Spa (Aydın), Yaşar Centre (Ankara), Hampton By Hilton Bolu, Rest&More by Dedeman Sakarya Erenler, Ölüdeniz Manzara Hotel (Fethiye), Mustafa Cappadocia Resort (Nevşehir). Resmi kaynakta bulunursa varr own kaydının kosul/det listesi güncellenir ve kontrol kaldırılır.",
+   "eklendi": "2026-12-22T21:25:00+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
   }
  ]
 }

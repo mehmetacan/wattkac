@@ -197,8 +197,9 @@
     "media/ig_adaylar/18109327115351690_3.jpg",
     "media/ig_adaylar/18109327115351690_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "bilgisayarda",
+   "sonuc": "Varr'da Garanti BBVA Bonus 400 TL'ye varan bonus (10.12.2026–10.01.2027) yeni olabilir; derleme hesabı kaynak değil, bonus.com.tr buluttan açılamadı → bekleyen kontrol 2026-12-22-aday-varr-bonus. Varr DC 9,90 yıl sonu kısmı veride mevcut.",
+   "isleme": "2026-12-22T21:25:00+03:00"
   },
   {
    "id": "18241514446322212",
@@ -215,8 +216,9 @@
     "media/ig_adaylar/18241514446322212_2.jpg",
     "media/ig_adaylar/18241514446322212_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "bilgisayarda",
+   "sonuc": "Varr DC 9,90 seçili istasyon kampanyası veride mevcut (kontrol: true); görseldeki liste 21 istasyon (veride 8). varr.com.tr buluttan açılamadı → bekleyen kontrol 2026-12-22-aday-varr-istasyonlar.",
+   "isleme": "2026-12-22T21:25:00+03:00"
   },
   {
    "id": "18113033834346381",
@@ -231,8 +233,9 @@
    "medya": [
     "media/ig_adaylar/18113033834346381_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Garanti BBVA Bonus · Ovolt 350 TL+ şarja 75 TL bonus (1–31 Aralık) veride mevcut; bugün bonus.com.tr'de doğrulandı. Yeni bilgi yok.",
+   "isleme": "2026-12-22T21:25:00+03:00"
   }
  ]
 }
