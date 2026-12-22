@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-21",
-  "son_kontrol": "2026-12-21",
+  "guncelleme": "2026-12-22",
+  "son_kontrol": "2026-12-22",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -724,16 +724,16 @@
         {
           "big": "200 TL market puanı",
           "kisa": "Ayda 1 kez",
-          "det": "Opet Mobil'den Ultraşarj ile şarj başlatana · Ultramarket'te 350 TL+ alışverişte, 15 gün geçerli",
+          "det": "Opet Mobil'den Ultraşarj ile şarj başlatana, ayda 1 kez · Ultramarket'te 350 TL+ alışverişte",
           "st": [
             "Opet"
           ],
-          "son": "31 Aralık",
+          "son": "31 Ocak",
           "join": "Opet Mobil'den Ultraşarj ile şarjı başlat; puan Opet Mobil'e kayıtlı numaraya anında yüklenir",
           "link": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
           "bas": "2026-09-18",
-          "bit": "2026-12-31",
-          "kosul": "18 Eylül–31 Aralık 2026; Opet Mobil üzerinden Ultraşarj ile şarj başlatan müşteriye ayda 1 kez 200 TL Opet market puanı; puan yüklendiği günden itibaren 15 gün içinde Opet Ultramarket'lerde tek seferde 350 TL ve üzeri market alışverişinde, ödemede cep telefonu numarası verilerek kullanılır; başka kampanyalarla birleşmez.",
+          "bit": "2027-01-31",
+          "kosul": "18 Eylül 2026–31 Ocak 2027 (Opet resmi sayfası, 22 Aralık 2026'da 31 Ocak 2027'ye uzatılmış görünüyor); Opet Mobil üzerinden Ultraşarj ile şarj başlatan müşteriye ayda 1 kez 200 TL Opet market puanı; Opet Ultramarket'lerde tek seferde 350 TL ve üzeri market alışverişinde, ödemede cep telefonu numarası verilerek kullanılır. Aralık'ta yüklenen puan 5 Ocak 2027'ye kadar, Ocak'ta yüklenen puan yüklendiği günden itibaren 15 gün geçerli; başka kampanyalarla birleşmez.",
           "eklendi": "2026-12-02"
         }
       ]
@@ -1666,7 +1666,8 @@
           "bas": "2026-12-01",
           "bit": "2026-12-31",
           "kosul": "Aralık 2026 boyunca yalnızca listedeki istasyonlarda DC şarj 9,90 TL/kWh (AC fiyatı): Çetin ve Akifoğulları Tarım (Niğde), Karabelen - Fettahoğlu Ulu Zeytin (Manavgat), Büyüksoylu Otomotiv (Menemen), Hampton By Hilton Denizli, L'aura Garden İAOSB (Çiğli), ALOSBİ Otel Bölgesi (Aliağa), Bod-Room Petrol Akhisar, Aytemiz Merpez Petrol (Köyceğiz). Kaynak: varr.com.tr 'Kampanyanız varr!' duyurusu ve kampanya görseli (1 Aralık 2026).",
-          "eklendi": "2026-12-01"
+          "eklendi": "2026-12-01",
+          "kontrol": true
         }
       ],
       "banks": [],
@@ -1708,6 +1709,30 @@
           "bit": "2026-12-31",
           "kosul": "Ford markalı elektrikli araç kullanıcıları ve araç alımında 10.000 TL şarj bakiyesi almış bireysel kullanıcılar; WAT Mobilite Şarj uygulamasındaki WAT istasyonlarında, kredi kartı işlemlerinde. Roaming istasyonları, filo ve kurumsal müşteriler hariç; kampanyalar birleştirilemez.",
           "eklendi": "2026-11-11"
+        },
+        {
+          "big": "%12 indirim",
+          "kisa": "KoçAilem kodu",
+          "herkese": false,
+          "det": "KoçAilem uygulamasından alınan aylık kodla · tüm AC ve DC şarjlarda, kartla ödemede",
+          "son": "Süreli değil",
+          "link": "https://www.watmobilite.com/kampanyalar/kocailem-kullanicilarina-ozel-indirim",
+          "bas": "",
+          "bit": "",
+          "kosul": "KoçAilem üyeleri; KoçAilem uygulamasından ayda 1 kez alınan kod WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır; kod alındığı ayın son günü 23.59'a kadar geçerli, her ay yeni kod gerekir. Her şarjda güncel tarifeye %12 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir. Resmi sayfada bitiş tarihi yok (duyuru 18 Aralık 2026).",
+          "eklendi": "2026-12-22"
+        },
+        {
+          "big": "%5 indirim",
+          "kisa": "TokenFlex kodu",
+          "herkese": false,
+          "det": "TokenFlex uygulamasından alınan kodla · tüm AC ve DC şarjlarda, kartla ödemede",
+          "son": "31 Ocak",
+          "link": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
+          "bas": "2026-12-15",
+          "bit": "2027-01-31",
+          "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
+          "eklendi": "2026-12-22"
         }
       ],
       "banks": [
@@ -1863,6 +1888,33 @@
         "big": "DC 11,90 TL/kWh",
         "sub": "AC 9,50 · 15–31 Aralık",
         "son": "31 Aralık"
+      }
+    },
+    {
+      "id": "aksa",
+      "name": "Aksa Şarj",
+      "own": [
+        {
+          "big": "%15 indirim",
+          "kisa": "Biçen Plaza'da",
+          "herkese": false,
+          "iller": [
+            "Bursa"
+          ],
+          "det": "Bursa Biçen Plaza DC istasyonunda · uygulamada “Kampanya Seç”ten seçilerek",
+          "son": "21 Ocak",
+          "link": "https://www.aksasarj.com.tr/tr/kampanyalar",
+          "bas": "2026-12-21",
+          "bit": "2027-01-21",
+          "kosul": "21.12.2026–21.01.2027 arasında yalnızca Aksa Şarj Biçen Plaza (Bursa, İstanbul Caddesi) istasyonundaki halka açık DC şarj ünitesinde, bireysel müşterilere güncel soket tarifesi üzerinden %15 indirim. Aksa Şarj uygulamasında onaylı hesap gerekir; kampanya şarjdan önce ya da şarj sırasında “Şarj Başlat > Kampanya Seç” (Tak Çalıştır/QR'da “Değişiklik Uygula”) ile seçilmeli; seçilmeyen şarj standart tarifeden ücretlendirilir. Kurumsal anlaşmalar hariç. Kaynak: aksasarj.com.tr Kampanyalar sayfası, kampanya koşulları.",
+          "eklendi": "2026-12-22"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "%15 indirim",
+        "sub": "Bursa Biçen Plaza DC · 21 Aralık – 21 Ocak",
+        "son": "21 Ocak"
       }
     }
   ]
