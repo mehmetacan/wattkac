@@ -1,4 +1,4 @@
-// Profilim sayfası (/profil/): kartlar, uygulamalar, araçlar, hesap, bildirimler. Seçimler motorun profilinde tutulur
+// Profilim sayfası (/profil/): hesap, kartlar, uygulamalar, araçlar, bildirimler. Seçimler motorun profilinde tutulur
 // ve localStorage'a ("wattkac.profil.v1") yazılır; diğer sayfalar aynı kaydı okur.
 import { useCallback, useEffect, useState } from "react"
 import type { ReactNode } from "react"
@@ -7,7 +7,7 @@ import { closeTip } from "@/components/ipucu"
 import { U } from "@/components/simge"
 import { odaklaVe, rehberIkonu, SayfaKabugu, type RehberSatiri } from "@/components/SayfaKabugu"
 import { Araclarim } from "./Araclarim"
-import { AnaEkran, Bildirimler, Gizlilik, Sifirla, Tasima } from "./Ayarlar"
+import { Bildirimler, Gizlilik, Sifirla } from "./Ayarlar"
 import { hesapEsitle, profilDegisti, useProfilSurumu } from "./degisim"
 import { HesapBolumu } from "./Hesap"
 import { hesapAyari } from "./hesapDeposu"
@@ -135,17 +135,15 @@ function Icerik({ K }: { K: Motor }) {
   const kapatArac = useCallback(() => setArac(null), [])
   return (
     <>
+      <HesapBolumu K={K} />
       <Secimler K={K} ac={setSecim} />
       <Araclarim K={K} degisti={degisti} duzenle={setArac} />
       <KayitliYerler mesaj={mesaj} />
       <Bildirimler K={K} />
-      <HesapBolumu K={K} mesaj={mesaj} />
       <Gizlilik />
-      <Tasima K={K} degisti={degisti} mesaj={mesaj} />
       <div id="pmsg" role="status" aria-live="polite" className={ileti.bad ? "bad" : ""}>
         {ileti.t}
       </div>
-      <AnaEkran />
       <Sifirla K={K} degisti={degisti} mesaj={mesaj} />
       <SecimPenceresi k={secim} K={K} kapat={kapatSecim} degisti={degisti} />
       <AracPenceresi i={arac} K={K} kapat={kapatArac} degisti={degisti} />

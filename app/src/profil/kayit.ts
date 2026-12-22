@@ -1,4 +1,4 @@
-// Profil kaydı: localStorage'a yazma, profil kodu (cihazlar arası taşıma) ve profildeki seçim değişiklikleri.
+// Profil kaydı: localStorage'a yazma ve profildeki seçim değişiklikleri.
 // Motorun profili (K.profil) yerinde değiştirilir: motorun bütün işlevleri aynı nesneyi okur.
 import { PKEY } from "@/motor/kampanya"
 import type { Motor, Profil, ProfilArac } from "@/motor/kampanya"
@@ -30,47 +30,11 @@ export const profilVeri = (P: Profil) => ({
 
 export const profilKaydet = (P: Profil) => yaz(PKEY, JSON.stringify(profilVeri(P)))
 
-const b64url = (b: Uint8Array) =>
-  btoa(String.fromCharCode(...b))
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_")
-    .replace(/=+$/, "")
-const b64urlCoz = (s: string) => {
-  const b64 = s.replace(/-/g, "+").replace(/_/g, "/")
-  return Uint8Array.from(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)), c => c.charCodeAt(0))
-}
-
-/** "WK1.<base64url JSON>" biçiminde profil kodu. */
-export function profilKodu(P: Profil) {
-  const j = {
-    b: P.banka,
-    a: P.ag,
-    u: P.uyg,
-    r: P.arac,
-    i: P.il,
-    c: P.araclar.length ? P.araclar : undefined,
-    x: P.agx.length ? P.agx : undefined,
-  }
-  return "WK1." + b64url(new TextEncoder().encode(JSON.stringify(j)))
-}
-
 /** Motorun denetimine ek olarak bilinmeyen ili boşaltır. */
 export const normalle = (K: Motor, j: unknown): Profil => {
   const p = K.normProfile(j)
   if (!ILLER.includes(p.il)) p.il = ""
   return p
-}
-
-/** Profil kodunu çözer; geçersizse null. */
-export function profilCoz(K: Motor, kod: string): Profil | null {
-  const m = /^WK1\.([A-Za-z0-9_-]+)$/.exec(kod.trim())
-  if (!m) return null
-  try {
-    const j = JSON.parse(new TextDecoder().decode(b64urlCoz(m[1])))
-    return normalle(K, { banka: j.b, ag: j.a, uyg: j.u, arac: j.r, il: j.i, araclar: j.c, agx: j.x })
-  } catch {
-    return null
-  }
 }
 
 /** Profili motorun profil nesnesine kopyalar. */

@@ -2,9 +2,11 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import type { FormEvent } from "react"
 import type { Motor } from "@/motor/kampanya"
+import { U } from "@/components/simge"
+import { AltPencere } from "@/components/yerli"
 import { girisYap, type GirisBilgisi } from "./degisim"
 import { hesapGuncelle, hsBitir, hsIstek, useHesap, type Hesap } from "./hesapDeposu"
-import type { Mesaj } from "./ortak"
+import { Bilgi, type Mesaj } from "./ortak"
 import { ProfilResmi } from "./ProfilResmi"
 
 type GIS = {
@@ -43,9 +45,9 @@ function dugmeCiz(el: HTMLElement, id: string) {
   })
   g.accounts.id.renderButton(el, {
     shape: "pill",
-    text: "continue_with",
+    text: "signin_with",
     locale: "tr",
-    width: Math.min(360, el.clientWidth || 300),
+    width: el.clientWidth,
   })
 }
 
@@ -83,55 +85,86 @@ const KOD = {
   autoFocus: true,
 } as const
 
-/** E-posta adresi yazılır, gelen 6 haneli kodla giriş yapılır. */
-function EpostaGirisi({ giris, mesaj }: { giris: (b: GirisBilgisi) => Promise<void>; mesaj: Mesaj }) {
+type Giris = (b: GirisBilgisi) => Promise<void>
+
+/** E-posta adresi yazılır, gelen 6 haneli kodla kayıt olunur ya da giriş yapılır. */
+function EpostaFormu({ giris }: { giris: Giris }) {
   const [eposta, setEposta] = useState("")
   const [bekle, setBekle] = useState(false)
+  const [hata, setHata] = useState("")
   const gonder = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const v = String(new FormData(e.currentTarget).get("deger"))
     setBekle(true)
+    setHata("")
     try {
       if (eposta) return await giris({ eposta, kod: v })
       await hsIstek("/kod", { eposta: v })
       setEposta(v)
-      mesaj("")
     } catch (h) {
-      mesaj(HATA[(h as Error).message] || OLMADI, true)
+      setHata(HATA[(h as Error).message] || OLMADI)
     } finally {
       setBekle(false)
     }
   }
   return (
     <form className="hs-f" onSubmit={e => void gonder(e)}>
-      <label htmlFor="hs-in">{eposta ? `${eposta} adresine gelen 6 haneli kod` : "ya da e-posta adresinle"}</label>
+      <label htmlFor="hs-in">{eposta ? `${eposta} adresine gelen 6 haneli kod` : "E-posta adresin"}</label>
       <input key={eposta} id="hs-in" className="field" name="deger" required {...(eposta ? KOD : ADRES)} />
+      <p role="alert">{hata}</p>
       <button type="submit" className="btn primary" disabled={bekle}>
-        {eposta ? "Giriş yap" : "Kod gönder"}
+        {eposta ? "Onayla" : "Kod gönder"}
       </button>
       {eposta && (
         <button type="button" className="linkbtn" onClick={() => setEposta("")}>
           Adresi değiştir ya da yeni kod iste
         </button>
       )}
+      <p className="hs-k">
+        Devam ederek <a href="/gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.
+      </p>
     </form>
   )
 }
 
 function Disarida({ hs, K, mesaj }: { hs: Hesap; K: Motor; mesaj: Mesaj }) {
-  const giris = useCallback((b: GirisBilgisi) => girisYap(K, b).then(t => mesaj(t)), [K, mesaj])
+  const [acik, setAcik] = useState(false)
+  const kapat = useCallback(() => setAcik(false), [])
+  const giris: Giris = useCallback(b => girisYap(K, b).then(t => mesaj(t)), [K, mesaj])
   const googleGiris = useCallback(
     (kimlik: string) => void giris({ kimlik }).catch(() => mesaj(OLMADI, true)),
     [giris, mesaj],
   )
   return (
-    <div id="hs-dis">
-      {hs.id && <GoogleDugme id={hs.id} giris={googleGiris} />}
-      {hs.posta && <EpostaGirisi giris={giris} mesaj={mesaj} />}
-      <p className="hs-k">
-        Giriş yaparak <a href="/gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.
-      </p>
-    </div>
+    <>
+      <div className="ph">
+        <h2>WattKaç hesabın</h2>
+        <Bilgi
+          tip="Giriş yaparsan telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelir. Zorunlu değil; giriş yapmadan da her şeyi kullanabilirsin. Giriş yaparak Aydınlatma Metni'ni okuduğunu kabul edersin."
+          label="Hesap hakkında"
+          link="/gizlilik.html"
+          linkAd="Aydınlatma Metni"
+        />
+      </div>
+      <div className="hs-d">
+        {hs.id && <GoogleDugme id={hs.id} giris={googleGiris} />}
+        {hs.posta && (
+          <button type="button" className="hs-p" aria-haspopup="dialog" onClick={() => setAcik(true)}>
+            <U id="c-posta" />
+            E-posta ile kayıt ol
+          </button>
+        )}
+      </div>
+      <AltPencere
+        acik={acik}
+        kapat={kapat}
+        baslik="E-posta ile kayıt ol"
+        aciklama="Şifre gerekmez, adresine kod göndeririz. Hesabın varsa aynı yolla giriş yaparsın."
+        ilkOdak="#hs-in"
+      >
+        <EpostaFormu giris={giris} />
+      </AltPencere>
+    </>
   )
 }
 
@@ -185,38 +218,35 @@ function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
   )
 }
 
-const NEDEN = "Giriş yap; telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelsin."
+function Iceride({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
+  return (
+    <>
+      <h2>Hesabım</h2>
+      <Kimlik hs={hs} mesaj={mesaj} />
+      <p id="hs-dur">{hs.durum || "Seçimlerin bu hesapla bütün cihazlarında aynı."}</p>
+      <label className="rp-chk">
+        <input type="checkbox" id="hs-izin" checked={hs.izin} onChange={e => izinDegistir(e.target.checked, mesaj)} />{" "}
+        Kampanyaları e-posta ile almak istiyorum
+      </label>
+      <button type="button" className="linkbtn danger" id="hs-sil" onClick={() => hesabiSil(mesaj)}>
+        Hesabımı sil
+      </button>
+    </>
+  )
+}
 
-/** Profilim'in altındaki hesap bölümü; giriş sunulamıyorsa ve oturum yoksa gösterilmez. */
-export function HesapBolumu({ K, mesaj }: { K: Motor; mesaj: Mesaj }) {
+/** Profilim'in en üstündeki hesap bölümü; giriş sunulamıyorsa ve oturum yoksa gösterilmez. */
+export function HesapBolumu({ K }: { K: Motor }) {
   const hs = useHesap()
+  const [ileti, setIleti] = useState({ t: "", bad: false })
+  const mesaj: Mesaj = useCallback((t, bad = false) => setIleti({ t, bad }), [])
   if (!hs.id && !hs.posta && !hs.jeton) return null
   return (
     <div className="sec hs" id="p-hesap">
-      <h2>{hs.jeton ? "Hesabım" : "Verilerin kaybolmasın"}</h2>
-      {hs.jeton ? (
-        <>
-          <Kimlik hs={hs} mesaj={mesaj} />
-          <p id="hs-dur">{hs.durum || "Seçimlerin bu hesapla bütün cihazlarında aynı."}</p>
-          <label className="rp-chk">
-            <input
-              type="checkbox"
-              id="hs-izin"
-              checked={hs.izin}
-              onChange={e => izinDegistir(e.target.checked, mesaj)}
-            />{" "}
-            Kampanyaları e-posta ile almak istiyorum
-          </label>
-          <button type="button" className="linkbtn danger" id="hs-sil" onClick={() => hesabiSil(mesaj)}>
-            Hesabımı sil
-          </button>
-        </>
-      ) : (
-        <>
-          <p>{NEDEN}</p>
-          <Disarida hs={hs} K={K} mesaj={mesaj} />
-        </>
-      )}
+      {hs.jeton ? <Iceride hs={hs} mesaj={mesaj} /> : <Disarida hs={hs} K={K} mesaj={mesaj} />}
+      <p role="status" className={"hs-m" + (ileti.bad ? " bad" : "")}>
+        {ileti.t}
+      </p>
     </div>
   )
 }

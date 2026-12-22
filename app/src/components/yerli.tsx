@@ -47,6 +47,7 @@ export function AltPencere({
   aciklama,
   children,
   alt,
+  ilkOdak,
 }: {
   acik: boolean
   kapat: () => void
@@ -54,8 +55,9 @@ export function AltPencere({
   aciklama?: string
   children: ReactNode
   alt?: ReactNode
+  ilkOdak?: string
 }) {
-  const ref = usePencere(acik, kapat),
+  const ref = usePencere(acik, kapat, { ilkOdak }),
     id = useId()
   return (
     <dialog ref={ref} className="wk-alt" aria-labelledby={id} {...({ closedby: "any" } as object)}>

@@ -33,8 +33,10 @@ test("pretty yalnızca tümü küçük harfli adın ilk harfini büyütür", () 
   expect(pretty("eŞarj")).toBe("eŞarj")
 })
 
-test("safeUrl yalnızca http(s) bağlantısına izin verir", () => {
+test("safeUrl yalnızca http(s) bağlantısına ve site içi yola izin verir", () => {
   expect(safeUrl("https://ornek.com")).toBe("https://ornek.com")
   expect(safeUrl("javascript:alert(1)")).toBe("#")
+  expect(safeUrl("/gizlilik.html")).toBe("/gizlilik.html")
+  expect(safeUrl("//ornek.com")).toBe("#")
   expect(safeUrl()).toBe("#")
 })

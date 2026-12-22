@@ -43,8 +43,8 @@ export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, c => HTML
 export const pretty = (n: string) =>
   n && n === n.toLocaleLowerCase("tr") ? n.charAt(0).toLocaleUpperCase("tr") + n.slice(1) : n
 
-/** Yalnızca http(s) bağlantısına izin verir; diğerleri "#". */
-export const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : "#")
+/** Yalnızca http(s) bağlantısına ve sitenin kendi yoluna ("/…") izin verir; diğerleri "#". */
+export const safeUrl = (u?: string) => (u && /^(https?:\/\/|\/(?![/\\]))/i.test(u) ? u : "#")
 
 /** Boş olmayan sınıf adlarını boşlukla birleştirir. */
 export const siniflar = (...l: (string | false | null | undefined)[]) => l.filter(Boolean).join(" ")

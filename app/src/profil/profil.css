@@ -51,13 +51,6 @@
       min-width: 0;
     }
 
-    .fold summary {
-      font-size: 14.5px;
-      color: var(--txt);
-      font-weight: 700;
-      padding: 0;
-    }
-
     .rowsec {
       display: flex;
       align-items: center;
@@ -586,7 +579,6 @@
     }
 
     #p-bil-p,
-    #p-app-p,
     #nocamp {
       display: flex;
       align-items: center;

@@ -19,6 +19,7 @@ import { NoktaPenceresi } from "./bilesen/NoktaPenceresi"
 import { YolMenusu, YolTarifi } from "./bilesen/Pencereler"
 import { AkimDugmeleri, FiltreCipleri, HizliFiltre, Ileti, KonumDugmesi } from "./bilesen/Ustler"
 import { Yardim } from "./bilesen/Yardim"
+import { YukleDugmesi } from "./bilesen/YukleDugmesi"
 import { YukleOneri } from "./bilesen/YukleOneri"
 
 /** Bağlantıdaki kampanya ya da istasyon değişti (geri / ileri, elle yazılan adres). */
@@ -126,6 +127,7 @@ function HaritaAlani() {
         </div>
         <AramaSonuclari />
         <FiltreCipleri />
+        <YukleDugmesi />
         <HizliFiltre />
         <div className="panel-ust" ref={ust}>
           <KonumDugmesi />
