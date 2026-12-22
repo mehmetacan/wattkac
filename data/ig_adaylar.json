@@ -16,8 +16,9 @@
     "media/ig_adaylar/18215364634317116_3.jpg",
     "media/ig_adaylar/18215364634317116_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Zes 'En uzun gece' %21 (21 Aralık 21:00–22 Aralık 08:00) zaten veride (istasyon:zes). Derleme hesabı, kaynak değil.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18077039390785473",
@@ -34,8 +35,9 @@
     "media/ig_adaylar/18077039390785473_2.jpg",
     "media/ig_adaylar/18077039390785473_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "K-Şarj Kayseri 20 Aralık Pazar tek günlük indirim; tarih geçti. Derleme hesabı, kaynak değil.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "17921029488511696",
@@ -53,8 +55,9 @@
     "media/ig_adaylar/17921029488511696_3.jpg",
     "media/ig_adaylar/17921029488511696_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Zes 'En uzun gece' %21 zaten veride (istasyon:zes). Derleme hesabı, kaynak değil.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18037301312702993",
@@ -69,8 +72,9 @@
    "medya": [
     "media/ig_adaylar/18037301312702993_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "AOS Yıl Sonu kampanyası (15–31 Aralık AC 9,50 / DC 11,90) zaten veride (kontrol: true). Resmi sitede doğrulama bilgisayardan kontrole bırakıldı (bekleyen_kontroller: 2026-12-22-aos-site).",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18424807840086287",
@@ -85,8 +89,9 @@
    "medya": [
     "media/ig_adaylar/18424807840086287_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Shell uygulamasının yenilendiği tanıtımı; şarj kampanyası yok.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18102603950659362",
@@ -101,8 +106,9 @@
    "medya": [
     "media/ig_adaylar/18102603950659362_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "dogrulanamadi",
+   "sonuc": "Aksa Şarj Bursa Biçen Plaza açılışa özel 'ilk ay' %15: başlangıç/bitiş tarihi gönderide yok, aksasarj.com.tr buluttan açılamadı. Tarih tahmin edilmediği için eklenmedi; bilgisayardan kontrole bırakıldı (2026-12-22-aksa-bicen).",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18086271755725267",
@@ -117,8 +123,9 @@
    "medya": [
     "media/ig_adaylar/18086271755725267_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Aksa Şarj franchise/istasyon kurma tanıtımı; kampanya değil.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   },
   {
    "id": "18459761545132778",
@@ -133,8 +140,9 @@
    "medya": [
     "media/ig_adaylar/18459761545132778_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Zes'in kendi duyurusu; kampanya zaten veride (zes.net/tr/kampanyalar/21aralik). Yeni bilgi yok.",
+   "isleme": "2026-12-22T07:25:00+03:00"
   }
  ]
 }
