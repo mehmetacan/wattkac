@@ -52,6 +52,19 @@ test("haritadaki profil resmi: giriş, Google resmi, hesaptaki seçimler ve çı
   expect(await page.evaluate(() => localStorage.getItem("wk.kisi"))).not.toContain("Deneme")
 })
 
+test("profil resmi ilk denemede yüklenemezse kendiliğinden yeniden denenir", async ({ page }) => {
+  await sahteGoogle(page)
+  let deneme = 0
+  await page.route(FOTO, r => (deneme++ < 2 ? r.fulfill({ status: 429 }) : r.fallback()))
+  await haritaAc(page)
+  const dugme = page.getByRole("button", { name: "Hesabım" })
+  await dugme.click()
+  await page.getByRole("button", { name: "Google ile devam et" }).click()
+  await expect
+    .poll(() => dugme.locator("img").evaluateAll(l => l.some(e => (e as HTMLImageElement).naturalWidth > 0)))
+    .toBe(true)
+})
+
 test("banka listesi gelmeden giriş sunulmaz; hesaptaki seçimler boşalmaz", async ({ page }) => {
   await sahteGoogle(page)
   await page.route("**/kampanyalar.json", r => r.abort())

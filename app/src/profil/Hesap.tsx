@@ -17,17 +17,19 @@ type GIS = {
 }
 const google = () => (window as Window & { google?: GIS }).google
 
-/** Google Identity Services betiğini bir kez ekler. */
-function gisBetigi() {
-  const var_ = document.querySelector<HTMLScriptElement>("script[data-gis]")
-  if (var_) return var_
-  const sc = document.createElement("script")
-  sc.src = "https://accounts.google.com/gsi/client"
-  sc.async = true
-  sc.dataset.gis = "1"
-  document.head.appendChild(sc)
-  return sc
-}
+let betikP: Promise<void> | undefined
+/** Google Identity Services betiğini bir kez yükler; yüklenemezse sonraki açılışta yeniden dener. */
+const gisBetigi = () =>
+  (betikP ??= new Promise((tamam, hata) => {
+    const sc = document.createElement("script")
+    sc.src = "https://accounts.google.com/gsi/client"
+    sc.addEventListener("load", () => tamam())
+    sc.addEventListener("error", () => {
+      betikP = undefined
+      hata()
+    })
+    document.head.append(sc)
+  }))
 
 /** Google tek bir geri çağırma tutar; harita ve profil düğmelerinden ekranda olan kullanılır. */
 let girisAl: (kimlik: string) => void = () => {}
@@ -58,16 +60,10 @@ function GoogleDugme({ id, giris }: { id: string; giris: (kimlik: string) => voi
     const el = ref.current
     if (!el || !id) return
     girisAl = giris
-    const ciz = () => dugmeCiz(el, id)
-    if (google()) return ciz()
-    const sc = gisBetigi()
-    const h = () => setHata(true)
-    sc.addEventListener("load", ciz)
-    sc.addEventListener("error", h)
-    return () => {
-      sc.removeEventListener("load", ciz)
-      sc.removeEventListener("error", h)
-    }
+    gisBetigi().then(
+      () => dugmeCiz(el, id),
+      () => setHata(true),
+    )
   }, [id, giris])
   return (
     <div className="hs-g" id="hs-g" ref={ref}>
@@ -133,28 +129,28 @@ function hesabiSil(mesaj: Mesaj) {
     .catch(() => mesaj("Silinemedi. Biraz sonra yeniden dene.", true))
 }
 
+const BosResim = () => (
+  <svg className="hs-r" viewBox="0 0 46 46" aria-hidden="true">
+    <circle cx="23" cy="18.5" r="6.2" />
+    <path d="M11.2 34.5a12.4 12.4 0 0 1 23.6 0 19 19 0 0 1-23.6 0z" />
+  </svg>
+)
+
+/** Resim yüklenemezse 3 sn arayla üç kez daha denenir. n tekken beklenir, çiftken yüklenir. */
+function Resim({ foto }: { foto: string }) {
+  const [n, setN] = useState(0)
+  if (n % 2) return <BosResim />
+  const hata = () => {
+    setN(n + 1)
+    if (n < 6) setTimeout(setN, 3000, n + 2)
+  }
+  return <img className="hs-r" src={foto} alt="" referrerPolicy="no-referrer" onError={hata} />
+}
+
 /** Google profil resmi; giriş yapılmadıysa ya da resim yüklenemezse boş profil simgesi. */
 export function ProfilResmi() {
   const { foto } = useHesap()
-  const [bozuk, setBozuk] = useState("")
-  if (foto && foto !== bozuk)
-    return (
-      <img
-        className="hs-r"
-        src={foto}
-        alt=""
-        width="46"
-        height="46"
-        referrerPolicy="no-referrer"
-        onError={() => setBozuk(foto)}
-      />
-    )
-  return (
-    <svg className="hs-r" viewBox="0 0 46 46" aria-hidden="true">
-      <circle cx="23" cy="18.5" r="6.2" />
-      <path d="M11.2 34.5a12.4 12.4 0 0 1 23.6 0 19 19 0 0 1-23.6 0z" />
-    </svg>
-  )
+  return foto ? <Resim key={foto} foto={foto} /> : <BosResim />
 }
 
 function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
