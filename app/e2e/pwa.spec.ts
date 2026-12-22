@@ -98,3 +98,18 @@ test("geri bildirim sayfası çevrimdışı açılır", async ({ page, context }
   await expect(page.getByRole("heading", { name: "Geri bildirim" })).toBeVisible()
   await context.setOffline(false)
 })
+
+// 22 Aralık 2026, kullanıcı bildirimi: yayından sonra telefonda eski sürüm kalıyordu.
+// page.route kullanılmaz: istek kesme tarayıcı önbelleğini kapatır, service worker saklanan kopyaya hiç bakmaz.
+test("açılışta sayfa az önce saklanan kopyadan değil sunucudan gelir", async ({ page }) => {
+  await page.goto("/geri/")
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  await page.evaluate(async () => {
+    const c = await caches.open((await caches.keys())[0])
+    const headers = { "content-type": "text/html", "x-wk-alindi": String(Date.now()) }
+    await c.put("/geri/?eski=1", new Response("<title>ESKI</title>", { headers }))
+  })
+  await page.goto("/geri/?eski=1")
+  await expect(page.getByRole("heading", { name: "Geri bildirim" })).toBeVisible()
+})

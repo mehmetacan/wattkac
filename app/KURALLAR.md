@@ -50,7 +50,7 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 - GitHub Actions: `.github/workflows/e2e.yml` (Ubuntu'da Chromium/Firefox/WebKit, macOS'ta WebKit). Başarısız olursa rapor ve ekran görüntüleri iş akışı ekinde.
 
 ## Yayın
-`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır.
+`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır. Sayfa (HTML) hep önce ağdan alınır; açık kalan uygulama arka plandan dönünce yeni sürümü `src/lib/surum.ts` ile fark edip bir kez yenilenir (rota planı, yol üstü, açık istasyon ya da pencere, yazılmış metin varken yenilenmez).
 
 ## Kampanya ve fiyat motoru
 - `src/motor/kampanya/` sitenin tek kampanya ve fiyat motorudur: marka eşleştirme (`eslestirme.ts` → ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.

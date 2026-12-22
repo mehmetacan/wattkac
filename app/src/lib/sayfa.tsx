@@ -2,6 +2,7 @@
 import { StrictMode, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 import { olayBasla } from "./olay"
+import { birKezYenile, surumIzle } from "./surum"
 
 /** Harita dışında mı (haritada iki parmakla yakınlaştırma açık kalır). */
 const haritaDisi = (e: Event) => !(e.target instanceof Element && e.target.closest(".leaflet-container"))
@@ -41,17 +42,7 @@ function swKaydet() {
  */
 function parcaHatasi() {
   addEventListener("vite:preloadError", e => {
-    const ANAHTAR = "wk.parcaYenile"
-    let son = 0
-    try {
-      son = Number(sessionStorage.getItem(ANAHTAR)) || 0
-      if (Date.now() - son < 60_000) return
-      sessionStorage.setItem(ANAHTAR, String(Date.now()))
-    } catch {
-      return
-    }
-    e.preventDefault()
-    location.reload()
+    if (birKezYenile()) e.preventDefault()
   })
 }
 
@@ -60,6 +51,7 @@ export function sayfaAc(icerik: ReactNode) {
   yakinlastirmaKapat()
   parcaHatasi()
   swKaydet()
+  surumIzle()
   olayBasla()
   const kok = document.getElementById("root")
   if (kok) createRoot(kok).render(<StrictMode>{icerik}</StrictMode>)

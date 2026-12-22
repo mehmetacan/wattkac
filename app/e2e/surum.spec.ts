@@ -1,0 +1,55 @@
+import { readFileSync } from "node:fs"
+import { expect, test, type Page } from "@playwright/test"
+import { haritaAc, listeyiAc } from "./yardimci"
+
+// Yeni sürüm (22 Aralık 2026, kullanıcı bildirimi: yayından sonra telefonda eski sürüm kalıyordu).
+const HTML = readFileSync(new URL("../dist/harita/index.html", import.meta.url), "utf8")
+const YENI = HTML.replace(/baslat-[\w-]+\.js/, "baslat-YENI1234.js")
+
+/** Uygulama arka plana gidip öne gelir; sürüm denetimi yanıt alana dek bekler. */
+async function oneGel(page: Page) {
+  const d = page.waitForResponse(r => new URL(r.url()).pathname === "/harita/" && !r.request().isNavigationRequest())
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")))
+  await d
+}
+const isaretle = (page: Page) => page.evaluate(() => document.documentElement.setAttribute("data-eski", "1"))
+const eskiSayfa = (page: Page) => page.locator("html[data-eski]")
+
+/** Sürüm denetiminin isteğine verilen sayfa (sayfanın kendisi sunucudan gelir). */
+const sunucuda = (page: Page, html: string) =>
+  page.route(
+    u => u.pathname === "/harita/",
+    r => (r.request().isNavigationRequest() ? r.fallback() : r.fulfill({ contentType: "text/html", body: html })),
+  )
+
+test.describe("Açık kalan uygulama", () => {
+  test.use({ serviceWorkers: "block" })
+
+  test("öne gelince yeni sürüm varsa bir kez yenilenir", async ({ page }) => {
+    await haritaAc(page)
+    await sunucuda(page, YENI)
+    await isaretle(page)
+    await oneGel(page)
+    await expect(eskiSayfa(page)).toHaveCount(0)
+    await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+    // Aynı dakikada ikinci kez yenilenmez
+    await isaretle(page)
+    await oneGel(page)
+    await page.waitForTimeout(500)
+    await expect(eskiSayfa(page)).toHaveCount(1)
+  })
+
+  test("sürüm aynıysa ya da istasyon açıkken yenilenmez", async ({ page }) => {
+    await haritaAc(page)
+    await isaretle(page)
+    await sunucuda(page, HTML)
+    await oneGel(page)
+    await listeyiAc(page)
+    await page.locator(".stn").first().click()
+    await expect(page.locator(".dhead")).toBeVisible()
+    await sunucuda(page, YENI)
+    await oneGel(page)
+    await page.waitForTimeout(500)
+    await expect(eskiSayfa(page)).toHaveCount(1)
+  })
+})
