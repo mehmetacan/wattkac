@@ -1,17 +1,17 @@
-// Google ile giriş (isteğe bağlı): Profilim → Hesabım bölümü ve haritadaki profil resminin açtığı küçük pencere.
+// Google ile ya da e-postaya gelen kodla giriş (isteğe bağlı): Profilim → Hesabım bölümü.
 import { useCallback, useEffect, useRef, useState } from "react"
+import type { FormEvent } from "react"
 import type { Motor } from "@/motor/kampanya"
-import { AltPencere } from "@/components/yerli"
-import { girisYap, hesapEsitle } from "./degisim"
-import { hesapAyari, hesapGuncelle, hsBitir, hsIstek, useHesap, type Hesap } from "./hesapDeposu"
+import { girisYap, type GirisBilgisi } from "./degisim"
+import { hesapGuncelle, hsBitir, hsIstek, useHesap, type Hesap } from "./hesapDeposu"
 import type { Mesaj } from "./ortak"
+import { ProfilResmi } from "./ProfilResmi"
 
 type GIS = {
   accounts: {
     id: {
       initialize: (o: object) => void
       renderButton: (el: HTMLElement, o: object) => void
-      disableAutoSelect: () => void
     }
   }
 }
@@ -31,7 +31,7 @@ const gisBetigi = () =>
     document.head.append(sc)
   }))
 
-/** Google tek bir geri çağırma tutar; harita ve profil düğmelerinden ekranda olan kullanılır. */
+/** Google ilk verilen geri çağırmayı tutar; düğmenin son işlevi buradan çağrılır. */
 let girisAl: (kimlik: string) => void = () => {}
 
 function dugmeCiz(el: HTMLElement, id: string) {
@@ -40,12 +40,8 @@ function dugmeCiz(el: HTMLElement, id: string) {
   g.accounts.id.initialize({
     client_id: id,
     callback: (r: { credential: string }) => girisAl(r.credential),
-    auto_select: false,
-    ux_mode: "popup",
   })
   g.accounts.id.renderButton(el, {
-    theme: "outline",
-    size: "large",
     shape: "pill",
     text: "continue_with",
     locale: "tr",
@@ -67,23 +63,71 @@ function GoogleDugme({ id, giris }: { id: string; giris: (kimlik: string) => voi
   }, [id, giris])
   return (
     <div className="hs-g" id="hs-g" ref={ref}>
-      {hata ? "Google girişi yüklenemedi; bağlantını kontrol edip sayfayı yenile." : null}
+      {hata ? "Google girişi yüklenemedi; sayfayı yenile." : null}
     </div>
   )
 }
 
+const OLMADI = "Giriş yapılamadı. Biraz sonra yeniden dene."
+const HATA: Record<string, string> = {
+  kimlik: "Kod yanlış ya da süresi dolmuş.",
+  sınır: "Çok fazla kod istendi. Bir saat sonra yeniden dene.",
+}
+
+const ADRES = { type: "email", autoComplete: "username", maxLength: 200 }
+const KOD = {
+  inputMode: "numeric",
+  autoComplete: "one-time-code",
+  pattern: "\\d{6}",
+  maxLength: 6,
+  autoFocus: true,
+} as const
+
+/** E-posta adresi yazılır, gelen 6 haneli kodla giriş yapılır. */
+function EpostaGirisi({ giris, mesaj }: { giris: (b: GirisBilgisi) => Promise<void>; mesaj: Mesaj }) {
+  const [eposta, setEposta] = useState("")
+  const [bekle, setBekle] = useState(false)
+  const gonder = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const v = String(new FormData(e.currentTarget).get("deger"))
+    setBekle(true)
+    try {
+      if (eposta) return await giris({ eposta, kod: v })
+      await hsIstek("/kod", { eposta: v })
+      setEposta(v)
+      mesaj("")
+    } catch (h) {
+      mesaj(HATA[(h as Error).message] || OLMADI, true)
+    } finally {
+      setBekle(false)
+    }
+  }
+  return (
+    <form className="hs-f" onSubmit={e => void gonder(e)}>
+      <label htmlFor="hs-in">{eposta ? `${eposta} adresine gelen 6 haneli kod` : "ya da e-posta adresinle"}</label>
+      <input key={eposta} id="hs-in" className="field" name="deger" required {...(eposta ? KOD : ADRES)} />
+      <button type="submit" className="btn primary" disabled={bekle}>
+        {eposta ? "Giriş yap" : "Kod gönder"}
+      </button>
+      {eposta && (
+        <button type="button" className="linkbtn" onClick={() => setEposta("")}>
+          Adresi değiştir ya da yeni kod iste
+        </button>
+      )}
+    </form>
+  )
+}
+
 function Disarida({ hs, K, mesaj }: { hs: Hesap; K: Motor; mesaj: Mesaj }) {
-  const giris = useCallback(
-    (kimlik: string) =>
-      void girisYap(K, kimlik).then(
-        t => mesaj(t),
-        () => mesaj("Giriş yapılamadı. Biraz sonra yeniden dene.", true),
-      ),
-    [K, mesaj],
+  const giris = useCallback((b: GirisBilgisi) => girisYap(K, b).then(t => mesaj(t)), [K, mesaj])
+  const googleGiris = useCallback(
+    (kimlik: string) => void giris({ kimlik }).catch(() => mesaj(OLMADI, true)),
+    [giris, mesaj],
   )
   return (
     <div id="hs-dis">
-      <GoogleDugme id={hs.id} giris={giris} />
+      {hs.id && <GoogleDugme id={hs.id} giris={googleGiris} />}
+      {hs.posta && <EpostaGirisi giris={giris} mesaj={mesaj} />}
       <p className="hs-k">
         Giriş yaparak <a href="/gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.
       </p>
@@ -111,11 +155,6 @@ function izinDegistir(v: boolean, mesaj: Mesaj) {
 function cikis(mesaj: Mesaj) {
   hsIstek("/cikis", {}).catch(() => {})
   hsBitir()
-  try {
-    google()?.accounts.id.disableAutoSelect()
-  } catch {
-    /* Google betiği yüklenmediyse yapılacak bir şey yok. */
-  }
   mesaj("Çıkış yapıldı. Seçimlerin bu cihazda kalır.")
 }
 
@@ -129,30 +168,6 @@ function hesabiSil(mesaj: Mesaj) {
     .catch(() => mesaj("Silinemedi. Biraz sonra yeniden dene.", true))
 }
 
-const BosResim = () => (
-  <svg className="hs-r" viewBox="0 0 46 46" aria-hidden="true">
-    <circle cx="23" cy="18.5" r="6.2" />
-    <path d="M11.2 34.5a12.4 12.4 0 0 1 23.6 0 19 19 0 0 1-23.6 0z" />
-  </svg>
-)
-
-/** Resim yüklenemezse 3 sn arayla üç kez daha denenir. n tekken beklenir, çiftken yüklenir. */
-function Resim({ foto }: { foto: string }) {
-  const [n, setN] = useState(0)
-  if (n % 2) return <BosResim />
-  const hata = () => {
-    setN(n + 1)
-    if (n < 6) setTimeout(setN, 3000, n + 2)
-  }
-  return <img className="hs-r" src={foto} alt="" referrerPolicy="no-referrer" onError={hata} />
-}
-
-/** Google profil resmi; giriş yapılmadıysa ya da resim yüklenemezse boş profil simgesi. */
-export function ProfilResmi() {
-  const { foto } = useHesap()
-  return foto ? <Resim key={foto} foto={foto} /> : <BosResim />
-}
-
 function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
   return (
     <>
@@ -160,7 +175,7 @@ function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
         <ProfilResmi />
         <p>
           {hs.ad && <b>{hs.ad}</b>}
-          <span id="hs-ep">{hs.eposta || "Google hesabın"}</span>
+          <span id="hs-ep">{hs.eposta || "Hesabın"}</span>
         </p>
       </div>
       <button type="button" className="btn" id="hs-cikis" onClick={() => cikis(mesaj)}>
@@ -170,12 +185,12 @@ function Kimlik({ hs, mesaj }: { hs: Hesap; mesaj: Mesaj }) {
   )
 }
 
-const NEDEN = "Google ile giriş yap; telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelsin."
+const NEDEN = "Giriş yap; telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelsin."
 
 /** Profilim'in altındaki hesap bölümü; giriş sunulamıyorsa ve oturum yoksa gösterilmez. */
 export function HesapBolumu({ K, mesaj }: { K: Motor; mesaj: Mesaj }) {
   const hs = useHesap()
-  if (!hs.id && !hs.jeton) return null
+  if (!hs.id && !hs.posta && !hs.jeton) return null
   return (
     <div className="sec hs" id="p-hesap">
       <h2>{hs.jeton ? "Hesabım" : "Verilerin kaybolmasın"}</h2>
@@ -203,35 +218,5 @@ export function HesapBolumu({ K, mesaj }: { K: Motor; mesaj: Mesaj }) {
         </>
       )}
     </div>
-  )
-}
-
-type PencereOz = { K: Motor; acik: boolean; kapat: () => void; degisti: () => void }
-
-/** Haritada profil resmine dokununca açılan pencere: giriş ya da ad, e-posta ve çıkış. */
-export function HesapPenceresi({ K, acik, kapat, degisti }: PencereOz) {
-  const hs = useHesap()
-  const [ileti, setIleti] = useState("")
-  // Banka listesi gelmeden hesaptaki seçimler tanınmaz ve silinirdi
-  const hazir = acik && K.bankalar.length > 0
-  useEffect(() => {
-    if (!hazir) return
-    void hesapAyari()
-    void hesapEsitle(K).then(degisti)
-  }, [hazir, K, degisti])
-  const mesaj = useCallback(
-    (t: string) => {
-      setIleti(t)
-      degisti()
-    },
-    [degisti],
-  )
-  return (
-    <AltPencere acik={acik} kapat={kapat} baslik="Hesabım" aciklama={hs.jeton ? "" : NEDEN}>
-      <div className="hs">
-        {hazir && (hs.jeton ? <Kimlik hs={hs} mesaj={mesaj} /> : <Disarida hs={hs} K={K} mesaj={mesaj} />)}
-        <p role="status">{ileti}</p>
-      </div>
-    </AltPencere>
   )
 }

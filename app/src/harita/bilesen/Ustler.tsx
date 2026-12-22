@@ -30,8 +30,7 @@ const INDIRIM: ["kbk" | "kuy", string, string][] = [
 ]
 
 const kampSimge = (c: Kamp) => {
-  if (c.tip === "ag") return IC.ag
-  return c.tip === "uygulama" ? IC.uygulama : IC.banka
+  return c.tip === "ag" || c.tip === "uygulama" ? IC.uygulama : IC.banka
 }
 
 type CipOz = {

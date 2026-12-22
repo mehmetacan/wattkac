@@ -25,7 +25,7 @@ const REHBER: RehberSatiri[] = [
   {
     i: rehberIkonu("c-kilit"),
     b: "Gizlilik",
-    t: "Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır; Google ile giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır (Profilim → Aydınlatma Metni). Geri bildirim gönderirsen, çözüldüğünde sana haber verebilmemiz için bu cihazda rastgele bir takip kodu tutulur. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. \"Yol üstü\" listesinde yolun çizgisi sunucumuz aracılığıyla OSRM'den (OpenStreetMap) alınır; başlangıç ve varış noktası yaklaşık 100 m'ye yuvarlanır, IP adresiniz iletilmez. Kişisel bilgi gönderilmez.",
+    t: "Giriş yapmazsan seçimlerin yalnızca bu cihazda saklanır; giriş yaparsan e-posta adresin ve seçimlerin hesabında saklanır (Profilim → Aydınlatma Metni). Geri bildirim gönderirsen, çözüldüğünde sana haber verebilmemiz için bu cihazda rastgele bir takip kodu tutulur. Bazı istasyonlarda anlık durum için tarayıcınız ağın altyapı sağlayıcısına (electroop) doğrudan bağlanır; bu bağlantıda IP adresiniz o sağlayıcıya iletilir. \"Yol üstü\" listesinde yolun çizgisi sunucumuz aracılığıyla OSRM'den (OpenStreetMap) alınır; başlangıç ve varış noktası yaklaşık 100 m'ye yuvarlanır, IP adresiniz iletilmez. Kişisel bilgi gönderilmez.",
   },
 ]
 

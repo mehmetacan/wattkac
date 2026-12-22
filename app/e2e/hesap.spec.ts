@@ -4,7 +4,7 @@ import { haritaAc } from "./yardimci"
 const FOTO = "https://lh3.googleusercontent.com/a/ornek"
 const RESIM = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9"><rect width="9" height="9" fill="#3b7dd8"/></svg>`
 /** Google'ın betiği yerine: düğmeye basınca kimlik jetonu verir. */
-const GIS = `let o;window.google={accounts:{id:{initialize:x=>{o=x},disableAutoSelect(){},
+const GIS = `let o;window.google={accounts:{id:{initialize:x=>{o=x},
 renderButton:e=>{const b=document.createElement("button");b.textContent="Google ile devam et";b.onclick=()=>o.callback({credential:"kimlik"});e.append(b)}}}}`
 
 async function sahteGoogle(page: Page) {
@@ -24,64 +24,91 @@ async function sahteGoogle(page: Page) {
   return () => govde
 }
 
-test("haritadaki profil resmi: giriş, Google resmi, hesaptaki seçimler ve çıkış", async ({ page }) => {
+const kart = (page: Page) => page.locator("#p-hesap")
+const profilLink = (page: Page) => page.getByRole("link", { name: "Profilim", exact: true })
+
+test("haritadaki profil resminden Profilim'e girilir; Google ile giriş, resim ve çıkış", async ({ page }) => {
   const gonderilen = await sahteGoogle(page)
   await haritaAc(page)
-  const dugme = page.getByRole("button", { name: "Hesabım" })
-  await expect(dugme.locator("svg")).toBeVisible()
-  await dugme.click()
-  const d = page.getByRole("dialog", { name: "Hesabım" })
-  await expect(d.getByRole("link", { name: "Aydınlatma Metni" })).toHaveAttribute("href", "/gizlilik.html")
-  await d.getByRole("button", { name: "Google ile devam et" }).click()
+  await expect(profilLink(page).locator("svg")).toBeVisible()
+  await profilLink(page).click()
+  await expect(page).toHaveURL(/\/profil\/$/)
+  const k = kart(page)
+  await expect(k.getByRole("heading", { name: "Verilerin kaybolmasın" })).toBeVisible()
+  await expect(k.getByRole("link", { name: "Aydınlatma Metni" })).toHaveAttribute("href", "/gizlilik.html")
+  await k.getByRole("button", { name: "Google ile devam et" }).click()
 
-  await expect(d.getByText("Deneme Kişi")).toBeVisible()
-  await expect(d.getByText("ornek@example.com")).toBeVisible()
-  await expect(d.getByRole("status")).toHaveText("Hesabındaki seçimler bu cihaza yüklendi.")
+  await expect(k.getByRole("heading", { name: "Hesabım" })).toBeVisible()
+  await expect(k.getByText("Deneme Kişi")).toBeVisible()
+  await expect(k.getByText("ornek@example.com")).toBeVisible()
+  await expect(k.getByRole("button", { name: "Hesabımı sil" })).toBeVisible()
   expect(gonderilen()).toEqual({ kimlik: "kimlik" })
-  await expect(dugme.locator("img")).toHaveAttribute("src", FOTO)
   expect(await page.evaluate(() => localStorage.getItem("wattkac.profil.v1"))).toContain("garanti")
 
-  // Yenilenince giriş ve resim korunur
+  // Haritada ve yenilenince resim korunur
+  await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }).click()
+  await expect(profilLink(page).locator("img")).toHaveAttribute("src", FOTO)
   await page.reload()
-  await expect(dugme.locator("img")).toBeVisible()
-  await dugme.click()
-  await d.getByRole("button", { name: "Çıkış yap" }).click()
-  await expect(d.getByRole("button", { name: "Google ile devam et" })).toBeVisible()
-  await d.getByRole("button", { name: "Kapat" }).click()
-  await expect(dugme.locator("svg")).toBeVisible()
+  await expect(profilLink(page).locator("img")).toBeVisible()
+  await profilLink(page).click()
+  await k.getByRole("button", { name: "Çıkış yap" }).click()
+  await expect(k.getByRole("button", { name: "Google ile devam et" })).toBeVisible()
+  await expect(profilLink(page).locator("svg")).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem("wk.kisi"))).not.toContain("Deneme")
 })
 
 test("profil resmi ilk denemede yüklenemezse kendiliğinden yeniden denenir", async ({ page }) => {
   await sahteGoogle(page)
   let deneme = 0
-  await page.route(FOTO, r => (deneme++ < 2 ? r.fulfill({ status: 429 }) : r.fallback()))
-  await haritaAc(page)
-  const dugme = page.getByRole("button", { name: "Hesabım" })
-  await dugme.click()
+  await page.route(FOTO, r => (deneme++ < 3 ? r.fulfill({ status: 429 }) : r.fallback()))
+  await page.goto("/profil/")
   await page.getByRole("button", { name: "Google ile devam et" }).click()
+  const resim = profilLink(page).locator("img")
   await expect
-    .poll(() => dugme.locator("img").evaluateAll(l => l.some(e => (e as HTMLImageElement).naturalWidth > 0)))
+    .poll(() => resim.evaluateAll(l => l.some(e => (e as HTMLImageElement).naturalWidth > 0)), { timeout: 12_000 })
     .toBe(true)
 })
 
 test("banka listesi gelmeden giriş sunulmaz; hesaptaki seçimler boşalmaz", async ({ page }) => {
   await sahteGoogle(page)
   await page.route("**/kampanyalar.json", r => r.abort())
-  await haritaAc(page)
-  await page.getByRole("button", { name: "Hesabım" }).click()
-  const d = page.getByRole("dialog", { name: "Hesabım" })
-  await expect(d.getByText("Google ile giriş yap")).toBeVisible()
-  await expect(d.getByRole("button", { name: "Google ile devam et" })).toHaveCount(0)
+  await page.goto("/profil/")
+  await expect(page.getByText("Profil bilgileri yüklenemedi")).toBeVisible()
+  await expect(kart(page)).toHaveCount(0)
 })
 
-test("Profilim'in altındaki kart: giriş yapılınca hesap bilgisi görünür", async ({ page }) => {
+test("e-posta ile giriş: kod istenir, yanlış kod uyarır, doğru kod giriş yapar", async ({ page }) => {
   await sahteGoogle(page)
+  await page.route("**/api/hesap/ayar", r => r.fulfill({ json: { google: "", eposta: true } }))
+  const istekler: unknown[] = []
+  await page.route("**/api/hesap/kod", r => {
+    istekler.push(r.request().postDataJSON())
+    return r.fulfill({ json: { ok: true } })
+  })
+  await page.route("**/api/hesap/giris", r => {
+    const g = r.request().postDataJSON()
+    istekler.push(g)
+    if (g.kod !== "123456") return r.fulfill({ status: 401, json: { ok: false, hata: "kimlik" } })
+    return r.fulfill({
+      json: { ok: true, jeton: "t", ad: "", foto: "", eposta: g.eposta, izin: false, guncel: 0, profil: null },
+    })
+  })
+  await page.route("**/api/hesap/profil", r => r.fulfill({ json: { ok: true } }))
   await page.goto("/profil/")
-  const k = page.locator("#p-hesap")
-  await expect(k.getByRole("heading", { name: "Verilerin kaybolmasın" })).toBeVisible()
-  await k.getByRole("button", { name: "Google ile devam et" }).click()
+  const k = kart(page)
+  await k.getByRole("textbox", { name: /e-posta adresinle/ }).fill("ornek@example.com")
+  await k.getByRole("button", { name: "Kod gönder" }).click()
+  const kod = k.getByRole("textbox", { name: "ornek@example.com adresine gelen 6 haneli kod" })
+  await kod.fill("111111")
+  await k.getByRole("button", { name: "Giriş yap" }).click()
+  await expect(page.getByRole("status").filter({ hasText: "Kod yanlış ya da süresi dolmuş." })).toBeVisible()
+  await kod.fill("123456")
+  await k.getByRole("button", { name: "Giriş yap" }).click()
   await expect(k.getByRole("heading", { name: "Hesabım" })).toBeVisible()
-  await expect(k.getByText("Deneme Kişi")).toBeVisible()
-  await expect(k.getByRole("button", { name: "Hesabımı sil" })).toBeVisible()
+  await expect(k.getByText("ornek@example.com")).toBeVisible()
+  expect(istekler).toEqual([
+    { eposta: "ornek@example.com" },
+    { eposta: "ornek@example.com", kod: "111111" },
+    { eposta: "ornek@example.com", kod: "123456" },
+  ])
 })

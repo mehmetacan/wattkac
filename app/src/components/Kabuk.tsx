@@ -1,63 +1,9 @@
-// Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar, Profilim).
-const Ikon = ({ d }: { d: React.ReactNode }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    {d}
-  </svg>
-)
-const BOLUM: { id: string; ad: string; href: string; ikon: React.ReactNode }[] = [
-  {
-    id: "harita",
-    ad: "Harita",
-    href: "/harita/",
-    ikon: (
-      <Ikon
-        d={
-          <>
-            <path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5z" />
-            <path d="M9 4v13.5M15 6.5V20" />
-          </>
-        }
-      />
-    ),
-  },
-  {
-    id: "kampanya",
-    ad: "Kampanyalar",
-    href: "/kampanya/",
-    ikon: (
-      <Ikon
-        d={
-          <>
-            <path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
-            <path d="M7.5 7.5h.01" />
-          </>
-        }
-      />
-    ),
-  },
-  {
-    id: "profil",
-    ad: "Profilim",
-    href: "/profil/",
-    ikon: (
-      <Ikon
-        d={
-          <>
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
-          </>
-        }
-      />
-    ),
-  },
+// Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar); Profilim sağ üstteki profil resmindedir.
+import { U } from "@/components/simge"
+
+const BOLUM = [
+  { id: "harita", ad: "Harita", ikon: "c-harita" },
+  { id: "kampanya", ad: "Kampanyalar", ikon: "c-etiket" },
 ]
 
 /** Marka simgesi: üst çubukta ve (telefonda üst çubuk olmadığı için) haritanın arama kutusunda. */
@@ -100,13 +46,13 @@ export function BolumCubugu({ secili }: { secili: string }) {
       {BOLUM.map(b => (
         <a
           key={b.id}
-          href={b.href}
+          href={`/${b.id}/`}
           aria-label={b.ad}
           title={b.ad}
           aria-current={b.id === secili ? "page" : undefined}
           onClick={b.id === secili ? e => e.preventDefault() : undefined}
         >
-          {b.ikon}
+          <U id={b.ikon} />
         </a>
       ))}
     </nav>

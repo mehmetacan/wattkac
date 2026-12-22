@@ -115,7 +115,7 @@ test.describe("Geri bildirim", () => {
     await expect(d).toBeVisible()
     await d.getByRole("button", { name: "Tamam" }).click()
     await expect(d).toBeHidden()
-    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Profilim" }).click()
+    await page.getByRole("link", { name: "Profilim", exact: true }).click()
     await expect(page).toHaveURL(/\/profil\/$/)
     await page.getByRole("link", { name: "Geri bildirim gönder" }).click()
     await expect(page).toHaveURL(/\/geri\/$/)

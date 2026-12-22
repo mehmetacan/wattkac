@@ -38,7 +38,7 @@ test("bölüm çubuğuyla geçişte sayfa yenilenmez; harita bırakıldığı ye
 test("geri tuşu önceki bölüme döner, sayfa yenilenmez", async ({ page }) => {
   await haritaAc(page)
   await isaretle(page)
-  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await page.getByRole("link", { name: "Profilim", exact: true }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Profilim")
   await page.goBack()
   await expect(page).toHaveURL(/\/harita\/$/)
@@ -50,7 +50,7 @@ test("geri tuşu önceki bölüme döner, sayfa yenilenmez", async ({ page }) =>
 test("Profilim'de seçilen kart, açık kalan Kampanyalar bölümüne yansır", async ({ page }) => {
   await kampanyaAc(page)
   await expect(page.locator("#q-setup")).toBeVisible()
-  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await page.getByRole("link", { name: "Profilim", exact: true }).click()
   await page.getByRole("button", { name: "Kartlarım", exact: true }).click()
   const d = page.getByRole("dialog", { name: "Kartlarım" })
   await d.getByRole("checkbox", { name: "Garanti BBVA" }).click()
@@ -89,7 +89,7 @@ test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; hari
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
   await expect(page.locator(".card").first()).toBeVisible()
   await kaydir()
-  await bolumler(page).getByRole("link", { name: "Profilim" }).click()
+  await page.getByRole("link", { name: "Profilim", exact: true }).click()
   await expect(page).toHaveURL(/\/profil\/$/)
   await kaydir()
   await bolumler(page).getByRole("link", { name: "Harita" }).click()

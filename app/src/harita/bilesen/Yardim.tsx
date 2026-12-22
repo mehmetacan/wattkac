@@ -30,6 +30,13 @@ const KartSimge = (
 
 const EKRAN: [ReactNode, string, string][] = [
   [
+    <Cizgi key="p">
+      <U id="c-kisi" />
+    </Cizgi>,
+    "Profil resmi",
+    "Sağ üstte. Profilim'i açar: kartlarını, uygulamalarını ve aracını seç; istersen giriş yap.",
+  ],
+  [
     <Pin key="p" />,
     "Şarj istasyonu",
     "Üzerinde şarj ağının kısa adı yazar, rengi ağa göredir. Dokun: fiyat ve yol tarifi.",
@@ -140,7 +147,6 @@ const EKRAN: [ReactNode, string, string][] = [
 const ALT_CUBUK: [string, string, string][] = [
   ["c-harita", "Harita", "Yakınındaki şarj istasyonları ve fiyatları."],
   ["c-etiket", "Kampanyalar", "Banka kartı, şarj ağı ve uygulama kampanyaları."],
-  ["c-kisi", "Profilim", "Kartlarını ve şarj uygulamalarını seç."],
 ]
 
 const Madde = ({ simge, ad, metin }: { simge: ReactNode; ad: string; metin: string }) => (

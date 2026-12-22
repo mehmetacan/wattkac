@@ -1,4 +1,4 @@
-// Hesap: Google ile giriş ve profil seçimlerinin cihazlar arası eşitlenmesi (worker → /api/hesap).
+// Hesap: giriş ve profil seçimlerinin cihazlar arası eşitlenmesi (worker → /api/hesap).
 // Son değiştiren kazanır: her cihaz son değişiklik zamanını ("wk.ptar") tutar, sunucudaki kayıt daha yeniyse o alınır.
 import { useSyncExternalStore } from "react"
 import type { Profil } from "@/motor/kampanya"
@@ -8,6 +8,8 @@ import { profilVeri } from "./kayit"
 export type Hesap = {
   /** Google istemci kimliği; boşsa giriş sunulmaz. */
   id: string
+  /** E-posta koduyla giriş açık mı. */
+  posta: boolean
   jeton: string
   eposta: string
   /** Google'daki ad ve profil resmi; yalnızca bu cihazda tutulur. */
@@ -28,6 +30,7 @@ const GECIKME_MS = 1500
 
 let hs: Hesap = {
   id: "",
+  posta: false,
   jeton: oku(OTURUM) || "",
   eposta: "",
   ad: "",
@@ -100,11 +103,11 @@ export function hsUygun(j: Yanit) {
 /** Bu cihazdaki profil şimdi değişti. */
 export const hsDegisti = () => hesapGuncelle({ t: Date.now() })
 
-/** Sunucudan Google istemci kimliğini alır. */
+/** Sunucudan açık olan giriş yollarını alır. */
 export async function hesapAyari() {
   try {
     const j = await (await fetch("/api/hesap/ayar")).json()
-    hesapGuncelle({ id: j.google || "" })
+    hesapGuncelle({ id: j.google || "", posta: !!j.eposta })
   } catch {
     /* Giriş sunulmaz; sayfa hesapsız çalışır. */
   }

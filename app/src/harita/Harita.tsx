@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { TIP } from "@/components/ipucu"
 import { UstCubuk } from "@/components/Kabuk"
-import { HesapPenceresi, ProfilResmi } from "@/profil/Hesap"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
+import { ProfilBaglantisi } from "@/profil/ProfilResmi"
 import { E, M, degisti, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
 import { kampUygula } from "./cekirdek/eylem"
 import { kampBul, kampSecili } from "./cekirdek/kampanya"
@@ -67,30 +67,6 @@ function IlkKurulum() {
   return <Kurulum acik={acik} K={motor.K} kapandi={() => setAcik(false)} degisti={profilDegisti} />
 }
 
-/** Sağ üstte profil resmi: hesap penceresini açar. */
-function ProfilDugmesi() {
-  const [acik, setAcik] = useState(false)
-  useHarita(() => motor.surum)
-  return (
-    <>
-      <button
-        type="button"
-        className="mbtn pfl"
-        aria-label="Hesabım"
-        title="Hesabım"
-        aria-haspopup="dialog"
-        onClick={() => {
-          kapatHepsi()
-          setAcik(true)
-        }}
-      >
-        <ProfilResmi />
-      </button>
-      <HesapPenceresi K={motor.K} acik={acik} kapat={() => setAcik(false)} degisti={profilDegisti} />
-    </>
-  )
-}
-
 function YardimDugmesi() {
   return (
     <button
@@ -146,7 +122,7 @@ function HaritaAlani() {
         <div id="map" ref={harita} role="application" aria-label="Şarj istasyonları haritası" />
         <div className="ov mtop">
           <AramaKutusu />
-          <ProfilDugmesi />
+          <ProfilBaglantisi sinif="mbtn pfl" />
         </div>
         <AramaSonuclari />
         <FiltreCipleri />

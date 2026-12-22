@@ -1,6 +1,7 @@
 // Yer seçici: il/ilçe listesi anında (şehir merkezi); adres, işyeri, havalimanı vb. tarayıcıdan Photon'a (lib/yerAra).
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { Briefcase, House, LocateFixed, MapPin, School, Search, Star, X } from "lucide-react"
+import { Briefcase, House, LocateFixed, MapPin, School, Search, Star } from "lucide-react"
+import { IC } from "@/components/simge"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
@@ -224,7 +225,7 @@ function YerAlani({ baslik, ad, yerTutucu, deger, temizle, ac }: AlanOz) {
           }
           onClick={temizle}
         >
-          <X aria-hidden="true" />
+          {IC.x}
         </button>
       )}
     </>

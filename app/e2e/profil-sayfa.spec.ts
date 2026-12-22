@@ -32,9 +32,8 @@ test.describe("Profilim", () => {
   test("boş profil: seçilmedi, uyan kampanya sayısı yok, hesap kapalı", async ({ page }) => {
     const hatalar = await ac(page)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Profilim")
-    await expect(
-      page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Profilim" }),
-    ).toHaveAttribute("aria-current", "page")
+    // Alt çubukta Profilim yoktur; sağ üstteki profil resminden girilir
+    await expect(page.getByRole("navigation", { name: "Bölümler" }).getByRole("link")).toHaveCount(2)
     for (const ad of ["Kartlarım", "Şarj uygulamalarım"]) await expect(satirDeger(page, ad)).toHaveText("Seçilmedi")
     // Şarj ağları ayrıca seçtirilmez (uygulamalarla birleşik)
     await expect(page.getByRole("button", { name: "Şarj ağlarım", exact: true })).toHaveCount(0)

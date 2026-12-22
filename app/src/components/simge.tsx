@@ -9,7 +9,6 @@ export const U = ({ id }: { id: string }) => (
 /** Sık kullanılan simgeler. */
 export const IC = {
   banka: <U id="c-kart" />,
-  ag: <U id="c-uyg" />,
   uygulama: <U id="c-uyg" />,
   saat: <U id="c-saat" />,
   geri: <U id="c-geri" />,

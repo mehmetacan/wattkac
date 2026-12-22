@@ -1,6 +1,6 @@
 // Tam ekran plan: harita, üst çubuk ve plan paneli. Telefonda panel üç konumlu, sürüklenen bir alt penceredir; masaüstünde solda sabit.
 import { createContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react"
-import { X } from "lucide-react"
+import { IC } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
 import { cn } from "@/lib/utils"
@@ -196,7 +196,7 @@ export function PlanEkrani({ genis, harita, ust, acik, children }: Ozellik) {
           aria-label="Paneli küçült"
           onClick={() => setK("yari")}
         >
-          <X aria-hidden="true" />
+          {IC.x}
         </Button>
       )}
     </div>

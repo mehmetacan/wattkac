@@ -4,6 +4,7 @@ import type { MouseEvent, ReactNode } from "react"
 import { UstCubuk } from "@/components/Kabuk"
 import { YardimCercevesi } from "@/components/Pencere"
 import { U } from "@/components/simge"
+import { ProfilBaglantisi } from "@/profil/ProfilResmi"
 
 /** Yardım penceresindeki bir satır: simge, başlık, açıklama. */
 export type RehberSatiri = { i: ReactNode; b: string; t: string }
@@ -18,7 +19,6 @@ export const rehberIkonu = (id: string, sinif = "gline") => (
 const ALT_CUBUK: RehberSatiri[] = [
   { i: rehberIkonu("c-harita"), b: "Harita", t: "Yakınındaki şarj istasyonları ve fiyatları." },
   { i: rehberIkonu("c-etiket"), b: "Kampanyalar", t: "Banka kartı, şarj ağı ve uygulama kampanyaları." },
-  { i: rehberIkonu("c-kisi"), b: "Profilim", t: "Kartlarını ve şarj uygulamalarını seç." },
 ]
 
 function Rehber({ l }: { l: RehberSatiri[] }) {
@@ -68,18 +68,21 @@ export function SayfaKabugu({ ad, sinif, rehber, children }: Oz) {
     <div className="min-h-full bg-background text-foreground">
       <UstCubuk
         sag={
-          <button
-            type="button"
-            className="wk-ikon ml-auto"
-            aria-label="Yardım: bu ekranda ne var?"
-            title="Yardım"
-            aria-haspopup="dialog"
-            onClick={odaklaVe(() => setYardim(true))}
-          >
-            <span aria-hidden="true" className="text-lg font-extrabold">
-              ?
-            </span>
-          </button>
+          <>
+            <button
+              type="button"
+              className="wk-ikon ml-auto"
+              aria-label="Yardım: bu ekranda ne var?"
+              title="Yardım"
+              aria-haspopup="dialog"
+              onClick={odaklaVe(() => setYardim(true))}
+            >
+              <span aria-hidden="true" className="text-lg font-extrabold">
+                ?
+              </span>
+            </button>
+            <ProfilBaglantisi sinif="wk-pfl" />
+          </>
         }
       />
       <main className={"view wrap " + sinif} aria-label={ad}>

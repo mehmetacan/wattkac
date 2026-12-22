@@ -7,7 +7,7 @@ test.describe("Rota formu", () => {
     await profilliAc(page)
     await expect(page).toHaveTitle(/Rota planla/)
     const nav = page.getByRole("navigation", { name: "Bölümler" })
-    await expect(nav.getByRole("link")).toHaveCount(3)
+    await expect(nav.getByRole("link")).toHaveCount(2)
     await expect(nav.getByRole("link", { name: "Rota planla" })).toHaveCount(0)
     await expect(nav.getByRole("link", { name: "Harita" })).toBeVisible()
     await expect(page.getByRole("button", { name: /^Araç: Togg T10X/ })).toBeVisible()

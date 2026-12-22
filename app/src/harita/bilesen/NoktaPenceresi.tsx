@@ -1,9 +1,9 @@
 // "Seçilen nokta" penceresi: haritada basılı tutulan noktaya iğne düşer, buradan önce "Buraya git" ya da "Kaydet" seçilir.
 // Gitmede rota planlama, yol üstü istasyonlar ve navigasyon uygulamaları; kaydetmede Ev, İşyeri, Okul ya da Diğer (adıyla).
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Bookmark, ChevronLeft, Navigation, Route } from "lucide-react"
+import { Bookmark, Navigation, Route } from "lucide-react"
 import { Pencere, useAcilis } from "@/components/Pencere"
-import { U } from "@/components/simge"
+import { IC, U } from "@/components/simge"
 import { KAY_IKON } from "@/components/YerSec"
 import { uzaklik } from "@/lib/bicim"
 import { KTUR, kayitliAdres, kayitliKaydet, type KTur } from "@/lib/kayitliYer"
@@ -68,7 +68,7 @@ function Satir({ ikon, ad, alt, ...oz }: { ikon: ReactNode; ad: string; alt?: st
 
 const Geri = ({ git }: { git: () => void }) => (
   <button type="button" className="btn yol-i nk-geri" onClick={git}>
-    <ChevronLeft aria-hidden="true" />
+    {IC.geri}
     Geri
   </button>
 )

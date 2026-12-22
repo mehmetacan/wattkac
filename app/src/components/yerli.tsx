@@ -2,7 +2,7 @@
 // Radix'in div tabanlı Dialog/Sheet/Slider/Switch/ToggleGroup bileşenleri yerine bunlar kullanılır.
 import { useEffect, useEffectEvent, useId, useRef } from "react"
 import type { ComponentProps, ReactNode } from "react"
-import { X } from "lucide-react"
+import { IC } from "@/components/simge"
 import { cn } from "@/lib/utils"
 
 /**
@@ -68,7 +68,7 @@ export function AltPencere({
             {aciklama && <p className="text-sm text-muted-foreground">{aciklama}</p>}
           </div>
           <button type="button" className="wk-ikon -mt-1 -mr-1" aria-label="Kapat" onClick={() => ref.current?.close()}>
-            <X aria-hidden="true" />
+            {IC.x}
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-3">{children}</div>
@@ -222,7 +222,7 @@ export function AramaPenceresi({
             {baslik}
           </h1>
           <button type="button" className="wk-ikon" aria-label="Kapat" onClick={() => ref.current?.close()}>
-            <X aria-hidden="true" />
+            {IC.x}
           </button>
         </header>
         <div className="min-h-0 flex-1">{children}</div>

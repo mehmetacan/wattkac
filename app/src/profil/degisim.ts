@@ -46,11 +46,13 @@ export async function hesapEsitle(K: Motor) {
   }
 }
 
-/** Google kimliğiyle giriş yapar; kullanıcıya gösterilecek iletiyi döndürür, olmazsa hata fırlatır. */
-export async function girisYap(K: Motor, kimlik: string) {
+export type GirisBilgisi = { kimlik: string } | { eposta: string; kod: string }
+
+/** Google kimliğiyle ya da e-posta koduyla giriş yapar; kullanıcıya gösterilecek iletiyi döndürür, olmazsa hata fırlatır. */
+export async function girisYap(K: Motor, bilgi: GirisBilgisi) {
   hesapGuncelle({ durum: "Giriş yapılıyor…" })
   try {
-    const j = await hsIstek("/giris", { kimlik })
+    const j = await hsIstek("/giris", bilgi)
     hesapGuncelle({ jeton: j.jeton, ad: j.ad || "", foto: j.foto || "" })
     if (j.profil && j.guncel) {
       hesapGuncelle({ t: 0 })

@@ -732,7 +732,7 @@ input.wk-anahtar:focus-visible {
 @media (width >= 900px) {
   .wk-nav {
     inset-block: var(--ust-bosluk) auto;
-    inset-inline: auto 58px;
+    inset-inline: auto 104px;
     block-size: 54px;
     background: none;
     border: 0;

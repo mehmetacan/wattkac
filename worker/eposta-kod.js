@@ -1,0 +1,99 @@
+// E-posta ile giriş: adrese 6 haneli, tek kullanımlık kod gönderilir (Resend). Şifre yoktur.
+// Anahtar Cloudflare panelinde "RESEND_API_KEY" gizli değişkenidir; yoksa e-posta ile giriş sitede görünmez.
+// Kodun yalnızca özeti saklanır; KOD_DK dakika geçerlidir, DENEME yanlış denemede düşer.
+import { govdeYaDa, gunTR, json, ozetle } from "./ortak.js"
+
+const KOD_DK = 10
+const DENEME = 5
+const SAAT = 3600e3
+/** Saatte adres ve bağlantı başına, günde toplam gönderim (Resend ücretsiz planı günde 100). */
+const SINIR = { adres: 5, baglanti: 15, gun: 95 }
+
+export const KOD_TABLOLARI = [
+  "CREATE TABLE IF NOT EXISTS giris_kodu (adres TEXT PRIMARY KEY, ozet TEXT NOT NULL, bitis INTEGER NOT NULL, deneme INTEGER NOT NULL DEFAULT 0)",
+  "CREATE TABLE IF NOT EXISTS kod_sinir (anahtar TEXT PRIMARY KEY, n INTEGER NOT NULL, bitis INTEGER NOT NULL)",
+]
+
+/** Küçük harfli e-posta adresi; biçimi geçersizse boş. */
+export function adresOku(v) {
+  const a = String(v ?? "")
+    .trim()
+    .toLowerCase()
+  return a.length <= 200 && /^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:.]{2,}$/.test(a) ? a : ""
+}
+
+/** 000000–999999 arası, eşit olasılıklı kod. */
+function kodUret() {
+  const s = new Uint32Array(1)
+  do crypto.getRandomValues(s)
+  while (s[0] >= 4_294_000_000)
+  return String(s[0] % 1e6).padStart(6, "0")
+}
+
+/** Anahtarın sayacını artırır; süre içinde enCok aşılmadıysa true. */
+async function sinirda(env, anahtar, sure, enCok) {
+  const t = Date.now()
+  const r = await env.DB.prepare(
+    "INSERT INTO kod_sinir (anahtar, n, bitis) VALUES (?1, 1, ?2) ON CONFLICT(anahtar) DO UPDATE SET n = CASE WHEN bitis < ?3 THEN 1 ELSE n + 1 END, bitis = CASE WHEN bitis < ?3 THEN ?2 ELSE bitis END RETURNING n",
+  )
+    .bind(anahtar, t + sure, t)
+    .first()
+  return r.n <= enCok
+}
+
+async function gonderilebilir(request, env, adres) {
+  const ip = request.headers.get("cf-connecting-ip") || ""
+  return (
+    (await sinirda(env, "b" + (await ozetle(gunTR() + ip)), SAAT, SINIR.baglanti)) &&
+    (await sinirda(env, "a" + (await ozetle(adres)), SAAT, SINIR.adres)) &&
+    (await sinirda(env, "g" + gunTR(), 24 * SAAT, SINIR.gun))
+  )
+}
+
+const metin = kod =>
+  `WattKaç giriş kodun: ${kod}\n\nKod ${KOD_DK} dakika geçerlidir. Kimseyle paylaşma.\nBu kodu sen istemediysen bu iletiyi yok sayabilirsin.\n\nwattkac.com`
+
+const gonder = (env, adres, kod) =>
+  fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({
+      from: "WattKaç <giris@wattkac.com>",
+      to: [adres],
+      subject: `${kod} · WattKaç giriş kodun`,
+      text: metin(kod),
+    }),
+  }).then(
+    r => r.ok,
+    () => false,
+  )
+
+/** POST /api/hesap/kod {eposta}: kodu gönderir. Yanıt, adresin kayıtlı olup olmadığını belli etmez. */
+export async function kodGonder(request, env) {
+  if (!env.RESEND_API_KEY) return json({ ok: false, hata: "kapalı" }, 503)
+  const adres = adresOku((await govdeYaDa(request, 1000))?.eposta)
+  if (!adres) return json({ ok: false, hata: "adres" }, 400)
+  if (!(await gonderilebilir(request, env, adres))) return json({ ok: false, hata: "sınır" }, 429)
+  const kod = kodUret()
+  const t = Date.now()
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM giris_kodu WHERE bitis < ?").bind(t),
+    env.DB.prepare("DELETE FROM kod_sinir WHERE bitis < ?").bind(t),
+    env.DB.prepare(
+      "INSERT INTO giris_kodu (adres, ozet, bitis) VALUES (?, ?, ?) ON CONFLICT(adres) DO UPDATE SET ozet = excluded.ozet, bitis = excluded.bitis, deneme = 0",
+    ).bind(adres, await ozetle(adres + kod), t + KOD_DK * 60e3),
+  ])
+  return (await gonder(env, adres, kod)) ? json({ ok: true }) : json({ ok: false, hata: "gönderilemedi" }, 502)
+}
+
+/** Kod doğruysa kullanılmış sayılır ve true döner; her deneme sayılır. */
+export async function kodDogru(env, adres, kod) {
+  const k = await env.DB.prepare(
+    "UPDATE giris_kodu SET deneme = deneme + 1 WHERE adres = ? AND bitis > ? AND deneme < ? RETURNING ozet",
+  )
+    .bind(adres, Date.now(), DENEME)
+    .first()
+  if (!k || k.ozet !== (await ozetle(adres + String(kod)))) return false
+  const r = await env.DB.prepare("DELETE FROM giris_kodu WHERE adres = ? AND ozet = ?").bind(adres, k.ozet).run()
+  return r.meta.changes > 0
+}
