@@ -751,9 +751,9 @@
    "aranan": "Bonus kampanyalarında 'Varr şarj istasyonlarında 400 TL'ye varan bonus!' kampanyası var mı; kampanya sayfasının URL'si, birebir alıntıyla dönem (aday: 10.12.2026–10.01.2027), tutar (tek seferde 400 TL+ ödemeye 100 TL bonus, en fazla 4 kez / 400 TL), geçerli/hariç kartlar ve ödül kullanım tarihleri (13.01–13.02.2027). Doğrulanırsa garanti offers'a st: [\"Varr\"] ile eklenir ve gönderisi hazırlanır.",
    "eklendi": "2026-12-22T21:25:00+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "bonus.com.tr/kampanyalar/marka/varr: \"Şu an aktif bir Varr kampanyası bulunmamaktadır.\"; site aramasında 'varr' için sonuç yok. varr.com.tr'deki 'Sarj varr'da 400 TL bonusunuz, Bonus Flaş'ta' duyurusu tarihsiz (görsel Şubat 2026) ve 'kampanya detaylarına BONUS FLAŞ uygulamasından ulaşabilirsiniz' diyor. Aralık dönemi resmi sayfada doğrulanamadı; veriye eklenmedi.",
+   "isleme": "2026-12-22T22:10:00+03:00"
   },
   {
    "id": "2026-12-22-aday-varr-istasyonlar",
@@ -764,9 +764,9 @@
    "aranan": "Varr'ın kendi sitesinde (ya da resmi Instagram hesabı varrcomtr'da, giriş yapmadan) 'Yıl sonuna kadar kampanya – AC fiyatına DC 9,90 TL – seçili istasyonlarımızda 31.12.2026 23.59'a kadar geçerlidir' duyurusu ve 'Kampanyanın geçerli olduğu istasyonlar' listesi var mı. Derleme hesabındaki listede 21 istasyon var (veride 8): eklenenler Sahra Sultan, Altınyunus Otel DC, Oğuzhan Özkaya Eğitim Kurumları, B.Equine Range Hotel & Riding Club (İzmir), Sevgi Cafe, Samulaş Büyük Cami Yeraltı Otoparkı (Samsun), MAIA Luxury Beach Hotel, Aymira Hotel & Spa (Aydın), Yaşar Centre (Ankara), Hampton By Hilton Bolu, Rest&More by Dedeman Sakarya Erenler, Ölüdeniz Manzara Hotel (Fethiye), Mustafa Cappadocia Resort (Nevşehir). Resmi kaynakta bulunursa varr own kaydının kosul/det listesi güncellenir ve kontrol kaldırılır.",
    "eklendi": "2026-12-22T21:25:00+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "varr.com.tr 'Kampanyanız varr!' sayfasının görseli değişmiş (16.12.2026): \"YENİ UYGULAMAYA ÖZEL YIL SONU İNDİRİMİ DC 9,90 / AC 8,90 TL/kWh … 16.12.2026 Tarihinden itibaren geçerlidir. 21.12.2026 tarihine kadar geçerlidir.\" 31.12.2026'ya kadar seçili istasyon duyurusu ve 21 istasyonluk liste sitede yok. Varr kaydına dokunulmadı (kontrol: true kalıyor).",
+   "isleme": "2026-12-22T22:10:00+03:00"
   }
  ]
 }

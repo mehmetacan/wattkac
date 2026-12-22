@@ -197,9 +197,9 @@
     "media/ig_adaylar/18109327115351690_3.jpg",
     "media/ig_adaylar/18109327115351690_4.jpg"
    ],
-   "durum": "bilgisayarda",
-   "sonuc": "Varr'da Garanti BBVA Bonus 400 TL'ye varan bonus (10.12.2026–10.01.2027) yeni olabilir; derleme hesabı kaynak değil, bonus.com.tr buluttan açılamadı → bekleyen kontrol 2026-12-22-aday-varr-bonus. Varr DC 9,90 yıl sonu kısmı veride mevcut.",
-   "isleme": "2026-12-22T21:25:00+03:00"
+   "durum": "dogrulanamadi",
+   "sonuc": "Garanti Bonus sitesinde aktif Varr kampanyası yok (marka sayfası ve arama); Varr sitesindeki Bonus Flaş duyurusu tarihsiz. Derleme hesabı kaynak olamaz; eklenmedi.",
+   "isleme": "2026-12-22T22:10:00+03:00"
   },
   {
    "id": "18241514446322212",
@@ -216,9 +216,9 @@
     "media/ig_adaylar/18241514446322212_2.jpg",
     "media/ig_adaylar/18241514446322212_3.jpg"
    ],
-   "durum": "bilgisayarda",
-   "sonuc": "Varr DC 9,90 seçili istasyon kampanyası veride mevcut (kontrol: true); görseldeki liste 21 istasyon (veride 8). varr.com.tr buluttan açılamadı → bekleyen kontrol 2026-12-22-aday-varr-istasyonlar.",
-   "isleme": "2026-12-22T21:25:00+03:00"
+   "durum": "dogrulanamadi",
+   "sonuc": "varr.com.tr'de 31.12 seçili istasyon duyurusu/21 istasyon listesi yok; sayfada 16–21.12.2026 'yeni uygulamaya özel' indirimi var. Varr kaydı değişmedi (kontrol: true).",
+   "isleme": "2026-12-22T22:10:00+03:00"
   },
   {
    "id": "18113033834346381",
