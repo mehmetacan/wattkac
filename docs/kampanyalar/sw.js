@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v112"
+const SURUM = "wk-v113"
 const KABUK = [
   "./",
   "./harita/",
@@ -36,8 +36,7 @@ self.addEventListener("activate", e => {
   )
 })
 
-/* Sayfalar arasında gidip gelirken (ör. harita → kampanyalar → harita) sayfa ve veri her seferinde yeniden
-   indirilmesin: son 10 dakikada alınan kopya doğrudan verilir. Daha eskiyse önce ağ denenir. */
+/* Veri her açılışta yeniden indirilmesin: son 10 dakikada alınan kopya doğrudan verilir. Daha eskiyse önce ağ denenir. */
 const TAZE_MS = 10 * 60 * 1000
 const ZAMAN = "x-wk-alindi"
 const taze = h => !!h && Date.now() - Number(h.headers.get(ZAMAN) || 0) < TAZE_MS
@@ -50,23 +49,25 @@ async function sakla(c, req, r) {
 /** Sayfa yenilendiğinde ya da yeniden deneme isteğinde (cache: "reload") önbellek atlanır. */
 const yenile = req => req.cache === "reload" || req.cache === "no-cache" || req.cache === "no-store"
 
-async function agOnce(req, ad) {
-  // sayfa: 10 dk içinde alındıysa önbellekten hemen açılır, arkada güncellenir; yoksa önce ağ, olmazsa önbellek
-  const c = await caches.open(ad)
-  const al = fetch(req).then(r => {
-    if (r.ok) sakla(c, req, r.clone()).catch(() => {})
-    return r
-  })
-  const h = yenile(req) ? null : await c.match(req)
-  if (taze(h)) {
-    al.catch(() => {})
-    return h
-  }
-  try {
-    return await al
-  } catch {
-    return h || (await caches.match(req)) || (await caches.match("./")) || Response.error()
-  }
+/** Yavaş bağlantıda sayfa bu kadar beklenir, sonra saklanan kopya açılır. */
+const SAYFA_BEKLE_MS = 2500
+const bekle = ms => new Promise(bitti => setTimeout(bitti, ms))
+
+/** Sayfa hep ağdan (yeni sürüm hemen görünsün); bağlantı yok ya da yavaşsa son saklanan kopya. */
+async function sayfaAl(e) {
+  const req = e.request
+  const kaydet = async r => sakla(await caches.open(SURUM), req, r)
+  const ag = fetch(req)
+    .then(r => {
+      if (r.ok) e.waitUntil(kaydet(r.clone()).catch(() => {}))
+      return r
+    })
+    .catch(() => null)
+  // Kopya açıldıktan sonra gelen yanıt da saklansın diye işçi açık tutulur
+  e.waitUntil(ag)
+  const h = yenile(req) ? null : await caches.match(req)
+  const r = await (h ? Promise.race([ag, bekle(SAYFA_BEKLE_MS)]) : ag)
+  return r || h || (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./")) || Response.error()
 }
 async function agOnceVeri(req) {
   // veri dosyaları: 10 dk içinde alındıysa önbellekten; değilse güncelini dene, bağlantı yoksa son kaydedileni ver
@@ -99,7 +100,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return
   const u = new URL(req.url)
   // /api/* (ör. anlık durum) hiç ele alınmaz: service worker önbelleğine girmez, doğrudan ağa gider
-  if (req.mode === "navigate") return e.respondWith(agOnce(req, SURUM))
+  if (req.mode === "navigate") return e.respondWith(sayfaAl(e))
   if (u.origin === location.origin && VERI.test(u.pathname)) return e.respondWith(agOnceVeri(req))
   // React sayfalarının (rota, harita) derlenmiş dosyaları: adlarında içerik özeti var, değişmez; ilk açılışta saklanır, sonra çevrimdışı da açılır
   if (u.origin === location.origin && u.pathname.startsWith("/app-assets/"))
