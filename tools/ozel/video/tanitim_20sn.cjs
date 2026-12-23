@@ -1,4 +1,4 @@
-// Kısa tanıtım videoları (20 sn; yolustu 45 sn): uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
+// Kısa tanıtım videoları (20 sn; yolustu 50 sn): uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
 // 1080×1920, 30 fps, açık tema, sessiz (müzik/ses ayrı eklenir). Videolar: diger, yolustu, rota, kart.
 // Önce: cd app && npm run build && PORT=4173 node e2e/sunucu.mjs   (kayıtlı güzergâhla çalışır, dış rota hizmetine gidilmez)
 // Kullanım: node tools/ozel/video/tanitim_20sn.cjs <çıktı-klasörü> <video>   → <klasör>/<video>.mp4 + <video>_kapak.png
@@ -53,14 +53,17 @@ const VIDEO = {
       await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 3.0, async () => { await bekle(3000); });
       await s("Menzilini seç,<br><i>varabileceklerini gör</i>", 6.0, async () => {
         await bekle(500); await k.surgu(k.p.getByRole("slider").first(), 0.65, 2300); await bekle(2200); });
-      await s("Yalnızca<br><i>çok hızlı şarj</i>", 4.0, async () => {
+      await s("Acelemiz var:<br><i>yalnızca çok hızlı şarj</i>", 4.0, async () => {
         await bekle(700); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(2300); });
-      await s("Şarj olurken<br><i>nerede yiyeceksin?</i>", 9.0, async () => {
-        await k.dokun("#handle .sh-y"); await bekle(800); await k.kaydir(".sbcevre", 400, 0, 1300); await bekle(300); await k.dokun(".chip.pen"); await bekle(1100);
-        await k.dokun(k.dugme(/^McDonald's: /)); await bekle(500); await k.dokun(k.dugme(/^Burger King: /)); await bekle(900); await k.dokun("#mzn-ok"); await bekle(1000); });
-      await s("Fiyatı, gücü, yakınındakiler<br><i>tek ekranda</i>", 6.0, async () => {
-        await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(1400); await k.dokun(".stn >> nth=0"); await bekle(1100);
-        await k.dokun(k.p.getByText(/^Yakındaki restoran ve kafeler/)); await bekle(1500); });
+      const cip = ad => k.p.locator(".sbcevre .chip", { hasText: ad }), durak = ad => k.p.locator(".stn", { hasText: ad }).first();
+      await s("Yemeği<br><i>Köfteci Yusuf'ta</i> yeriz", 10.0, async () => {
+        await k.dokun("#handle .sh-y"); await bekle(700); await k.getir(".sbcevre", cip("Starbucks"), 40, 900); await k.dokun(cip("Köfteci")); await bekle(800);
+        await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(900); await k.getir("#sh-b", durak("Köfteci Yusuf Sandıklı"), 260, 1200); await bekle(300);
+        await k.dokun(durak("Köfteci Yusuf Sandıklı")); await bekle(2300); });
+      await s("Kahveyi de<br><i>Starbucks'ta</i> içeriz", 10.0, async () => {
+        await k.dokun(k.dugme("Listeye dön")); await bekle(600); await k.getir(".sbcevre", cip("Starbucks"), 40, 500);
+        await k.dokun(cip("Köfteci")); await bekle(300); await k.dokun(cip("Starbucks")); await bekle(700);
+        await k.getir("#sh-b", durak("Kütahya Merkez"), 260, 1500); await bekle(300); await k.dokun(durak("Kütahya Merkez")); await bekle(2400); });
     },
   },
   rota: {
@@ -131,6 +134,9 @@ async function kaydet(b, v, dir) {
     dugme: name => p.getByRole("button", { name }).first(),
     isaretle: async el => { const q = await el.boundingBox(); await halka(q.x + q.width / 2, q.y + q.height / 2); await bekle(v.halkaMs || 380); await gizle(); },
     dokun: async sel => { const el = typeof sel === "string" ? p.locator(sel) : sel; await el.waitFor(); await k.isaretle(el); await el.click(); },
+    // Öğe, kabının başından `pay` kadar içeride görünene dek yumuşak kaydırır
+    getir: async (kap, el, pay, ms) => { const [a, q] = [await p.locator(kap).boundingBox(), await el.boundingBox()], yatay = kap === ".sbcevre";
+      await k.kaydir(kap, yatay ? q.x - a.x - pay : 0, yatay ? 0 : q.y - a.y - pay, ms); },
     // Sürgü parmakla çekilir: halka tutamakla birlikte gider
     surgu: async (el, oran, ms) => { const q = await el.boundingBox(), y = q.y + q.height / 2, x0 = q.x + q.width - 12, x1 = q.x + q.width * oran, n = Math.round(ms / 40);
       await halka(x0, y); await bekle(350); await p.mouse.move(x0, y); await p.mouse.down();
