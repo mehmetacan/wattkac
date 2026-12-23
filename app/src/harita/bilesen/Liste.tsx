@@ -3,7 +3,7 @@ import { memo, useRef, useSyncExternalStore } from "react"
 import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
 import { durum, durumDinle, durumSurumu, durumYenile } from "@/motor/durum"
-import { M, filtreAc, genis, motor, sheetDurum, useHarita, veri } from "../cekirdek/depo"
+import { M, filtreAc, genis, motor, sheetDurum, useHarita, veri, zincirAc } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
@@ -11,7 +11,7 @@ import type { Siralama } from "../cekirdek/tipler"
 import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
 import { AkimDugmeleri, HizliFiltre } from "./Ustler"
-import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
+import { kisaAdlar, seciliAdlar, zincirAdlari } from "./filtreSecenek"
 import { useGorunurken } from "./gorunurken"
 import { useYarimListe } from "./yarimListe"
 
@@ -27,7 +27,7 @@ function siralamalar(yol: boolean): [Siralama, string][] {
   return [["yakin", "En yakın"], ["ucuz", "En ucuz"], ...kart, ["guc", "En güçlü"], ["pahali", "En pahalı"]]
 }
 
-/** Yakındaki yer süzgeçleri: [bit, kısa ad]; iki satıra sığacak sırada. */
+/** Yakındaki yer süzgeçleri: [bit, kısa ad]; ardından "Diğer" (öbür zincirler). */
 const YAKIN: [number, string][] = [
   [1, "Market"],
   [4, "Restoran"],
@@ -35,29 +35,53 @@ const YAKIN: [number, string][] = [
   [32, "AVM"],
   [128, "Starbucks"],
   [256, "Köfteci"],
+]
+/** "Diğer" çipinden sonra gelenler. */
+const YAKIN_SON: [number, string][] = [
   [16, "Petrol"],
   [64, "Mescit"],
 ]
 
+/** Öbür restoran ve kafe zincirlerini seçme penceresi: seçim yoksa "Diğer", varsa ilk seçilenin adı ("Mado +1"). */
+function DigerCipi() {
+  const ad = useHarita(() => zincirAdlari().join("|"))
+  const l = ad ? ad.split("|") : []
+  return (
+    <button
+      type="button"
+      className={"chip" + (ad ? " on" : "")}
+      aria-haspopup="dialog"
+      aria-label={"Yakınında diğer restoran ve kafeler" + (ad ? ": " + l.join(", ") : "")}
+      onClick={zincirAc}
+    >
+      🍽️ {ad ? kisaAdlar(l, 1) : "Diğer"}
+    </button>
+  )
+}
+
+function YakinCipi({ bit, kisa }: { bit: number; kisa: string }) {
+  const secili = useHarita(() => !!(M.f.cevre & bit))
+  const [, simge, ad] = CEVRE.find(c => c[0] === bit) || [0, "", kisa]
+  return (
+    <button
+      type="button"
+      className="chip"
+      aria-pressed={secili}
+      aria-label={`Yakınında ${ad}`}
+      onClick={() => cevreSec(bit)}
+    >
+      {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {kisa}
+    </button>
+  )
+}
+const yakinCipi = ([bit, kisa]: [number, string]) => <YakinCipi key={bit} bit={bit} kisa={kisa} />
+
 function CevreCipleri() {
-  const cevre = useHarita(() => M.f.cevre)
   return (
     <div className="sbcevre" role="group" aria-label="Yakınında">
-      {YAKIN.map(([bit, kisa]) => {
-        const [, simge, ad] = CEVRE.find(c => c[0] === bit) || [0, "", kisa]
-        return (
-          <button
-            type="button"
-            key={bit}
-            className="chip"
-            aria-pressed={!!(cevre & bit)}
-            aria-label={`Yakınında ${ad}`}
-            onClick={() => cevreSec(bit)}
-          >
-            {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {kisa}
-          </button>
-        )
-      })}
+      {YAKIN.map(yakinCipi)}
+      {veri.zincirler.length > 0 && <DigerCipi />}
+      {YAKIN_SON.map(yakinCipi)}
     </div>
   )
 }

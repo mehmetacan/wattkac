@@ -24,6 +24,7 @@ export const bosFiltre = (): Filtre => ({
   kamp: "",
   q: "",
   cevre: 0,
+  zincir: new Set(),
 })
 
 export const M = {
@@ -41,7 +42,7 @@ export const M = {
   /** Bağlantılı filtre sayıları (haritadaki alan). */
   cnt: null as Sayim | null,
   uygCnt: new Map<string, number>(),
-  cvCnt: {} as Record<number, number>,
+  zincirCnt: new Map<string, number>(),
   brands: [] as [string, number][],
   f: bosFiltre(),
   sort: "yakin" as Siralama,
@@ -69,6 +70,7 @@ export const M = {
   srch: false,
   korAc: false,
   filtreAcik: false,
+  zincirAcik: false,
   yumAcik: false,
   yolTarifiAcik: false,
   yardimAcik: false,
@@ -88,8 +90,8 @@ export const motorAyarla = (K: Motor) => {
   motor.K = K
   motor.surum++
 }
-/** istasyonlar.json (yüklendiyse). */
-export const veri = { statik: null as IstasyonBilgisi | null, cevreVar: false }
+/** istasyonlar.json (yüklendiyse); zincirler: en az bir istasyonun yakınında olanlar. */
+export const veri = { statik: null as IstasyonBilgisi | null, cevreVar: false, zincirler: [] as string[] }
 
 /** Bileşenlerin bildirdiği DOM öğeleri (ölçü, odak ve kaydırma için). */
 export const E = {
@@ -238,6 +240,7 @@ export function konumIletisi(sureMs: number) {
 
 export function kapatHepsi() {
   M.filtreAcik = false
+  M.zincirAcik = false
   M.yumAcik = false
   M.yardimAcik = false
   degisti()
@@ -246,6 +249,12 @@ export function filtreAc() {
   kapatHepsi()
   M.mbq = ""
   M.filtreAcik = true
+  degisti()
+}
+
+export function zincirAc() {
+  kapatHepsi()
+  M.zincirAcik = true
   degisti()
 }
 

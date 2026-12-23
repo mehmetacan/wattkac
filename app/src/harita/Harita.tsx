@@ -20,6 +20,7 @@ import { NoktaPenceresi } from "./bilesen/NoktaPenceresi"
 import { YolMenusu, YolTarifi } from "./bilesen/Pencereler"
 import { AkimDugmeleri, FiltreCipleri, HizliFiltre, Ileti, KonumDugmesi } from "./bilesen/Ustler"
 import { Yardim } from "./bilesen/Yardim"
+import { ZincirPenceresi } from "./bilesen/ZincirPenceresi"
 import { YukleDugmesi } from "./bilesen/YukleDugmesi"
 import { YukleOneri } from "./bilesen/YukleOneri"
 
@@ -173,6 +174,7 @@ export function Harita() {
         <HaritaAlani />
       </main>
       <FiltrePenceresi />
+      <ZincirPenceresi />
       <YolMenusu />
       <YolTarifi />
       <NoktaPenceresi />

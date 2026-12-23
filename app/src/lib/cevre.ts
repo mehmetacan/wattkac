@@ -52,5 +52,34 @@ export const ZINCIR: Record<string, [string, string]> = {
   tchibo: ["☕", "Tchibo"],
   midpoint: ["🍲", "Midpoint"],
 }
+/** Kafe zincirleri; öbürleri restoran (tools/istasyon_birlestir.py → ZINCIR_KAFE ile aynı). */
+export const ZINCIR_KAFE = new Set([
+  "kahvedunyasi",
+  "espressolab",
+  "gloriajeans",
+  "caribou",
+  "dunkin",
+  "coffy",
+  "tchibo",
+  "simitsarayi",
+])
 /** Ayrı bitle (logoyla) gösterilen zincirler; listede tekrar edilmez. */
 export const ZINCIR_UST = new Set(["starbucks", "kofteciyusuf"])
+/** ZINCIR_UST'teki zincirlerin bitleri (Starbucks, Köfteci Yusuf). */
+const ZINCIR_BIT = 128 | 256
+
+type Cevre = { y: number; z: [string, number][] | null }
+type CevreSecimi = { cevre: number; zincir: ReadonlySet<string> }
+
+/** Seçili tesislerin (market, AVM…) hepsi istasyonun yakınında mı. */
+export const tesisUygun = (s: Cevre, { cevre: c }: CevreSecimi) => {
+  const tesis = c & ~ZINCIR_BIT
+  return (s.y & tesis) === tesis
+}
+/** Tesislerin hepsi ve (zincir seçiliyse) zincirlerden en az biri istasyonun yakınında mı. */
+export function cevreUygun(s: Cevre, f: CevreSecimi) {
+  if (!tesisUygun(s, f)) return false
+  const bit = f.cevre & ZINCIR_BIT
+  if (!bit && !f.zincir.size) return true
+  return (s.y & bit) > 0 || !!s.z?.some(([k]) => f.zincir.has(k))
+}

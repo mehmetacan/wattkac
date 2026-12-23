@@ -133,6 +133,7 @@ export async function loadAll() {
   M.all = await zenginlestir(st)
   M.byId = new Map(M.all.map(s => [s.id, s]))
   veri.cevreVar = M.all.some(s => s.y)
+  veri.zincirler = [...new Set(M.all.flatMap(s => s.z?.map(([k]) => k) ?? []))]
   M.yuklendi = true
   if (M.yol) yolHazirla(M.yol)
   setMsg(M.kampYok ? "Bu kampanyanın süresi dolmuş ya da kampanya kaldırılmış." : "")

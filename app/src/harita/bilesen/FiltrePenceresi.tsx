@@ -72,10 +72,11 @@ const kapat = () => {
   degisti()
 }
 
-function Goster() {
+/** Pencereyi kapatıp sonucu gösteren düğme (zincir penceresi de kullanır). */
+export function Goster({ id, tamam }: { id: string; tamam: () => void }) {
   const n = useHarita(() => (M.f.kamp || M.f.q ? M.filtered.length : M.view.length))
   return (
-    <button type="button" className="btn primary" id="mfs-ok" onClick={kapat}>
+    <button type="button" className="btn primary" id={id} onClick={tamam}>
       {adet(n)} istasyonu göster
     </button>
   )
@@ -107,7 +108,7 @@ function Icerik() {
         <button type="button" className="btn" id="mfs-clear" onClick={uygTemizle}>
           Temizle
         </button>
-        <Goster />
+        <Goster id="mfs-ok" tamam={kapat} />
       </div>
     </>
   )

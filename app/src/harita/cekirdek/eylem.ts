@@ -36,6 +36,11 @@ export function cevreSec(bit: number) {
   if (cevre & bit) an("filtre", "yakında: " + bit)
   filtrele({ cevre })
 }
+export function zincirSec(id: string) {
+  an("filtre", "zincir: " + id)
+  filtrele({ zincir: degistir(M.f.zincir, id) })
+}
+export const zincirTemizle = () => filtrele({ zincir: new Set() })
 export const tumSec = (tum: boolean) => filtrele({ tum })
 
 export function uygSec(id: string) {

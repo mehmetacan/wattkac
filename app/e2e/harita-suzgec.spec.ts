@@ -112,3 +112,39 @@ test("uygulaması listede olmayan şarj ağı da seçilebilir; tanımsız istasy
   await page.keyboard.press("Escape")
   await expect(d).toBeHidden()
 })
+
+test("öbür restoran ve kafe zincirleri Diğer penceresinden seçilir; en az birinin yakınındakiler kalır", async ({
+  page,
+}) => {
+  await ac(page)
+  await listeDurulsun(page)
+  if (mobil(page)) await page.locator("#handle .sh-y").click()
+  const hepsi = await sayi(page)
+  const diger = page.getByRole("button", { name: /^Yakınında diğer restoran ve kafeler/ })
+  await expect(diger).toContainText("Diğer")
+  await diger.click()
+  const d = page.getByRole("dialog", { name: "Restoran ve kafeler" })
+  const satir = (ad: string) => d.getByRole("button", { name: new RegExp(`^${ad}: `) })
+  // Kısayolu olanlar burada tekrar edilmez
+  await expect(satir("Starbucks")).toHaveCount(0)
+  await satir("Burger King").click()
+  await expect(satir("Burger King")).toHaveAttribute("aria-pressed", "true")
+  const bir = await sayi(page)
+  expect(bir).toBeLessThan(hepsi)
+  await expect(satir("Burger King").locator(".fn")).toHaveText(String(bir))
+  await d
+    .getByRole("group", { name: "Kafeler" })
+    .getByRole("button", { name: /^Kahve Dünyası: / })
+    .click()
+  expect(await sayi(page)).toBeGreaterThan(bir)
+  await d.getByRole("button", { name: /istasyonu göster$/ }).click()
+  await expect(d).toBeHidden()
+  await expect(diger).toContainText("Burger King +1")
+
+  await diger.click()
+  await d.getByRole("button", { name: "Temizle" }).click()
+  await page.keyboard.press("Escape")
+  await expect(d).toBeHidden()
+  await expect(diger).toContainText("Diğer")
+  await expect.poll(() => sayi(page)).toBe(hepsi)
+})

@@ -1,6 +1,6 @@
 // Bağlantılı (faceted) filtreler: bölüm içinde VEYA, bölümler arasında VE. Her bölümün sayıları öteki bölümlerin
 // seçimleri uygulanmış kümeden, haritadaki alanda hesaplanır. Liste, haritanın görünen alanındaki istasyonlardır.
-import { CEVRE, cevreSay } from "@/lib/cevre"
+import { cevreSay, cevreUygun, tesisUygun } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { trSira } from "@/lib/metin"
 import { E, M, PAGE, altPanel, degisti, genis, motor, tutamak } from "./depo"
@@ -66,14 +66,12 @@ function suzgec() {
   const akimOk = (s: HIst) =>
     (f.akim.has("ac") && s.hasAc) || (f.akim.has("dc") && s.hasDc && !hizli(s)) || (f.akim.has("hpc") && hizli(s))
   const indOk = (s: HIst, k: Turler, sec: Secim) => (f.kbk && k.bk.length > 0) || (f.kuy && uygIndirimi(s, k, sec))
-  const cevreOk = (s: HIst) => !f.cevre || (s.y & f.cevre) === f.cevre
   return {
     f,
     qw,
     ind,
     akimOk,
     indOk,
-    cevreOk,
     kc: kampSecili(),
     alan: alanSinayici(),
   }
@@ -117,15 +115,18 @@ type Toplam = {
   say: Sayim
   uc: Map<string, number>
   bc: Map<string, number>
-  cv: Record<number, number>
+  zc: Map<string, number>
 }
 
 /** Akım, indirim ve uygulama bölümlerinin hepsine uyuyor mu. */
 const tamam = (o: Kosul) => o.a && o.i && o.u
 
-function cevreSayimi(x: Suzgec, s: HIst, o: Kosul, cv: Record<number, number>) {
-  if (!(tamam(o) && s.y && x.cevreOk(s))) return
-  for (const [bit] of CEVRE) if (s.y & bit) cv[bit] = (cv[bit] || 0) + (o.alan && o.q ? 1 : 0)
+const artir = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) || 0) + 1)
+
+/** Her restoran ve kafe zincirinin, tek başına seçilse haritadaki alanda kaç istasyon göstereceği. */
+function zincirSayimi(x: Suzgec, s: HIst, o: Kosul, zc: Map<string, number>) {
+  if (!s.z || !(tamam(o) && o.alan && o.q && tesisUygun(s, x.f))) return
+  for (const [k] of s.z) artir(zc, k)
 }
 
 function akimSayimi(s: HIst, o: Kosul, say: Sayim) {
@@ -141,8 +142,6 @@ function indirimSayimi(x: Suzgec, s: HIst, o: Kosul, say: Sayim) {
   say.kbk += +(k.bk.length > 0)
   say.kuy += +uygIndirimi(s, k, x.f)
 }
-
-const artir = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) || 0) + 1)
 
 /** Her uygulamanın ve ağın, tek başına seçilse kaç istasyon göstereceği. */
 function uygulamaSayimi(x: Suzgec, s: HIst, o: Kosul, t: Toplam) {
@@ -172,15 +171,15 @@ const bos = (): Sayim => ({
 })
 
 function sayVeSuz(x: Suzgec) {
-  const t: Toplam = { say: bos(), uc: new Map(), bc: new Map(), cv: {} }
+  const t: Toplam = { say: bos(), uc: new Map(), bc: new Map(), zc: new Map() }
   const pre: HIst[] = []
   const fil: HIst[] = []
   const list: HIst[] = []
   for (const s of M.all) {
     const o = kosullar(x, s, t.say)
     if (!o) continue
-    cevreSayimi(x, s, o, t.cv)
-    if (!x.cevreOk(s)) continue
+    zincirSayimi(x, s, o, t.zc)
+    if (!cevreUygun(s, x.f)) continue
     const gorunur = o.alan && o.q
     if (tamam(o)) {
       pre.push(s)
@@ -240,7 +239,7 @@ export function refresh() {
   M.filtered = fil
   M.cnt = t.say
   M.uygCnt = t.uc
-  M.cvCnt = t.cv
+  M.zincirCnt = t.zc
   M.brands = [...t.bc].toSorted((x, y) => y[1] - x[1] || trSira(x[0], y[0]))
   for (const s of list) prep(s)
   if (M.sort === "yol" && !M.yol) M.sort = "yakin"
@@ -264,6 +263,7 @@ const mFiltreSay = () =>
   M.f.brands.size +
   +!!M.f.kamp +
   cevreSay(M.f.cevre) +
+  M.f.zincir.size +
   +!!M.yol
 export const mFiltreVar = () => !!(mFiltreSay() || M.f.q)
 

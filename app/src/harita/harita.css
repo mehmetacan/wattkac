@@ -2370,6 +2370,7 @@
     background: var(--ctl);
   }
 
+  .chip.on,
   .chip[aria-pressed="true"] {
     background: var(--fill);
     border-color: var(--fill);

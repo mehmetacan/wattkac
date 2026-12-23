@@ -103,7 +103,9 @@ export type Filtre = {
   uyg: ReadonlySet<string>
   kamp: string
   q: string
+  /** Yakındaki yerler (bit maskesi) ve "Diğer" penceresinde seçilen zincirler. */
   cevre: number
+  zincir: ReadonlySet<string>
 }
 export type Siralama = "yol" | "yakin" | "ucuz" | "pahali" | "guc" | "kamp"
 export type Sayim = Record<"all" | "unk" | "ac" | "dc" | "hpc" | "kag" | "kbk" | "kuy", number>

@@ -1,7 +1,9 @@
-// Uygulama penceresindeki satırlar: şarj uygulamaları ve (kendi uygulaması listede olmayan) şarj ağları tek listede.
+// Süzgeç pencerelerinin satırları: şarj uygulamaları ve (kendi uygulaması listede olmayan) şarj ağları tek listede;
+// restoran ve kafe zincirleri.
+import { ZINCIR, ZINCIR_KAFE, ZINCIR_UST } from "@/lib/cevre"
 import { markaStili } from "@/lib/marka"
 import { fold, pretty, trSira } from "@/lib/metin"
-import { M, motor } from "../cekirdek/depo"
+import { M, motor, veri } from "../cekirdek/depo"
 import { markaSec, uygSec } from "../cekirdek/eylem"
 
 export type UygSatiri = {
@@ -61,3 +63,19 @@ export function kisaAdlar(l: string[], ilk: number) {
   const ek = l.length - ilk
   return l.slice(0, ilk).join(", ") + (ek > 0 ? ` +${ek}` : "")
 }
+
+export type ZincirSatiri = { id: string; simge: string; ad: string; n: number; secili: boolean }
+
+/** Kısayolu olmayan zincirler, haritadaki alanda en çok istasyona yakın olan önce. */
+export function zincirGruplari() {
+  const l = veri.zincirler
+    .filter(id => ZINCIR[id] && !ZINCIR_UST.has(id))
+    .map((id): ZincirSatiri => {
+      const [simge, ad] = ZINCIR[id]
+      return { id, simge, ad, n: M.zincirCnt.get(id) || 0, secili: M.f.zincir.has(id) }
+    })
+    .toSorted((a, b) => b.n - a.n || trSira(a.ad, b.ad))
+  return { restoran: l.filter(z => !ZINCIR_KAFE.has(z.id)), kafe: l.filter(z => ZINCIR_KAFE.has(z.id)) }
+}
+/** Seçili zincirlerin adları. */
+export const zincirAdlari = () => [...M.f.zincir].map(id => ZINCIR[id][1])
