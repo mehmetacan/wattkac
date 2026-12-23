@@ -1,17 +1,17 @@
 {
-"guncelleme": "2026-12-22",
+"guncelleme": "2026-12-23",
 "ozet": {
 "denetlenen": {
-"e": 13321,
-"r": 6999,
+"e": 13332,
+"r": 6998,
 "o": 805,
-"c": 2226
+"c": 2227
 },
 "isaretlenen": {
 "e": {
 "ilce_uyumsuz": 130,
 "il_uyumsuz": 14,
-"il_uzak": 31,
+"il_uzak": 34,
 "turkiye_disi": 1,
 "bozuk": 1
 },
@@ -28,7 +28,7 @@
 }
 },
 "duzeltme": {
-"yer_degistirme": 21,
+"yer_degistirme": 24,
 "basamak": 4,
 "rakam_kaymasi": 1,
 "kaynak": 25,
@@ -46,8 +46,8 @@
 "yurt_disi": 71,
 "gecersiz_yardimci": 13,
 "ilce": {
-"toplam": 759,
-"guvenilir": 474
+"toplam": 760,
+"guvenilir": 475
 },
 "esikler": {
 "kiyi_km": 7.0,
@@ -1240,6 +1240,57 @@
 "kural": "yer_degistirme",
 "neden": "il_uzak",
 "km": 302.4
+},
+{
+"id": "ŞRJ/24740",
+"kaynak": "e",
+"ad": "ASPLUS PARK VİEV SİTESİ",
+"il": "Diyarbakır",
+"eski": [
+40.14108,
+37.93724
+],
+"yeni": [
+37.93724,
+40.14108
+],
+"kural": "yer_degistirme",
+"neden": "il_uzak",
+"km": 310.3
+},
+{
+"id": "ŞRJ/24741",
+"kaynak": "e",
+"ad": "ASPLUS SİPAN ZİLAN SİENA SİTESİ",
+"il": "Diyarbakır",
+"eski": [
+40.15334,
+37.976
+],
+"yeni": [
+37.976,
+40.15334
+],
+"kural": "yer_degistirme",
+"neden": "il_uzak",
+"km": 306.5
+},
+{
+"id": "ŞRJ/24743",
+"kaynak": "e",
+"ad": "CW Plus Diyarbakır",
+"il": "Diyarbakır",
+"eski": [
+40.15533,
+37.93859
+],
+"yeni": [
+37.93859,
+40.15533
+],
+"kural": "yer_degistirme",
+"neden": "il_uzak",
+"km": 312.1
 },
 {
 "id": "ŞRJ/7403",
