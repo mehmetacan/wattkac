@@ -29,10 +29,17 @@ WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin
    - Süresi dolanlar çıkarılır.
    - `kontrol: true` olanlar yeniden denenir.
    - Uzatılanlar `CLAUDE.md`'deki uzatma istisnasıyla işlenir.
-2. Bankaların ve ağların kampanya listelerinde yeni şarj kampanyası aranır.
-   - Bankalar: Garanti Bonus, Paraf, Bankkart, Maximum, Worldcard, Axess, DenizBank, QNB, VakıfBank, ON, Kuveyt Türk, Ziraat Katılım, Vakıf Katılım, N Kolay.
-   - Ağlar: `site/tarifeler.json` → `kaynak`.
-   - Derleme siteleri yalnızca fark etmek için kullanılır.
+2. **Yeni kampanya keşfi** (23 Aralık 2026, kullanıcı kararı). Kaynaklar `data/kesif.json`'dadır; bu adım her sabah, sayfalar buluttan açılamasa da yapılır.
+   1. `python3 tools/otomatik/bekleyen_ekle.py temizle` ve ardından `python3 tools/otomatik/bekleyen_ekle.py liste` çalıştırılır. İkincisi bankaların ve ağların kampanya liste sayfalarını (`listeler`) "yeni kampanya ara" diye bilgisayardan kontrole bırakır.
+   2. `aramalar`'daki her sorgu WebSearch ile yapılır: `alanlar` doluysa `allowed_domains` olarak verilir, aramalar aynı turda toplu gönderilir. Sorgulara ay ve yıl eklenebilir (ör. "Aralık 2026").
+   3. Sonuçlarda şarjla ilgili olan ve `data/kampanyalar.json`'da bulunmayan **resmi** sayfalar şöyle bırakılır: `python3 tools/otomatik/bekleyen_ekle.py aday --url … --kurum … --ilgili … --aranan … --bulan "WebSearch: <sorgu>"`.
+      - Betik derleme/haber alanlarını reddeder.
+      - Veride olan ya da son 7 günde zaten kontrol edilmiş sayfayı eklemez.
+      - Başlığından eski olduğu belli olan sonuç (ör. "Ağustos 2025", `arsiv`, `biten-kampanyalar`) eklenmez.
+   4. `genel: true` aramalarda derleme/haber sonuçları yalnızca fark etmek içindir. Kampanyanın sahibi belirlenir ve sahibin kendi alanında ayrıca aranır (`allowed_domains`). Resmi sayfası bulunursa 3. adımla bırakılır, bulunamazsa raporda "resmi sayfası bulunamadı" diye yazılır.
+   5. WebFetch buluttan çalışıyorsa sayfa doğrudan okunup A/C kurallarıyla işlenebilir; çalışmıyorsa veriye yalnızca bilgisayardaki görev işler.
+   6. Kampanya sahibinin kendi alanı olduğu doğrulanan yeni bir alan adı `data/kesif.json` → `ek_resmi_alanlar`'a, düzenli bakılacak yeni bir liste sayfası da `listeler`'e yazılabilir.
+   - Raporda kaç liste sayfası ve kaç yeni ipucu bırakıldığı yazılır.
 3. Fiyatlar `site/tarifeler.json` kurallarıyla kontrol edilir. En az öncelikli 15 ağ bakılır; vakit kalırsa diğerleri de.
 4. `son_kontrol` bugün yapılır. `guncelleme` yalnızca veri değiştiyse değişir.
 
@@ -90,7 +97,8 @@ Yeni eklenen ya da yeni döneme uzatılan her kampanya için gönderi hazırlan�
  "sonuc": null, "isleme": null}
 ```
 
-- Bulut görevi aynı `url` için `bekliyor` kayıt varsa yenisini eklemez. 7 günden eski `tamam`/`acilamadi` kayıtlar silinir.
+- Bulut görevi aynı `url` için `bekliyor` kayıt varsa yenisini eklemez. 7 günden eski `tamam`/`acilamadi` kayıtlar silinir (`bekleyen_ekle.py temizle`).
+- `amac: "yeni_kampanya"` kayıtlarında sayfa açılır. Şarjla ilgili ve veride olmayan güncel kampanya varsa A/C kurallarıyla eklenir, gönderisi hazırlanır. Kampanya bir liste sayfasındaysa kendi detay sayfası da açılır. Veride olanlar için `sonuc`'a yalnızca "veride" yazılır; eski ya da bitmişse "eski" yazılır.
 - Bilgisayar görevi her `bekliyor` kaydı tarayıcıda açar ve `aranan`ı okur. Sonucu A, B ve C kurallarıyla veriye işler:
   - kampanyayı doğrular, `kontrol` alanını siler,
   - bitmişse çıkarır,
