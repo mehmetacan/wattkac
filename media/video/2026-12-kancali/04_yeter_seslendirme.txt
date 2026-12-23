@@ -1,19 +1,19 @@
-ŞARJ YETER Mİ? · 17,9 sn · Seslendirme metni (30 kelime)
+ŞARJ YETER Mİ? · 19,7 sn · Seslendirme metni (30 kelime)
 Ton: İki kişi konuşur gibi: soran tedirgin, cevap veren fazla rahat. "Yeteeer"i uzat. WattKaç "vat kaç" diye okunur. Köşeli parantez: sahnenin başı–sonu (saniye).
 
-[00,0–03,9] Arabada tartışma, şarj düşer
+[00,0–05,0] Arabada tartışma, şarj düşer
 Şarj yeter mi? — Yeter yeter. — Emin misin? — Yeteeer!
 
-[03,9–08,3] Burdur yazılır, şarj %20 seçilir
+[05,0–09,4] Burdur yazılır, şarj %20 seçilir
 Tartışmayın. Nereye gittiğinizi yazın, şarjınızı seçin.
 
-[08,3–12,5] Plan: bir durak
+[09,4–13,6] Plan: bir durak
 Nerede durulacak, varınca ne kadar kalacak; hepsi yazıyor.
 
-[12,5–15,1] Araba şarjda
+[13,6–16,2] Araba şarjda
 Bak, yetti!
 
-[15,1–17,9] Kapanış
+[16,2–19,7] Kapanış
 Sizde "yeter yeter" diyen kim? Etiketle.
 
 DÜZ OKUMA

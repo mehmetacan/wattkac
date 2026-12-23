@@ -13,7 +13,8 @@
     "anlatici": "Aslı (SpeechGenAI, Fast)",
     "parcalar": [
       { "kes": [0, 2.95], "sahne": 0.15 },
-      { "kes": [3.68, 6.5], "sahne": 3.4 },
+      { "kes": [3.68, 4.75], "sahne": 3.4 },
+      { "ses": "02_fiyat_ikiside.mp3", "kes": [0, 1.89], "sahne": 4.62 },
       { "kes": [6.9, 8.75], "sahne": 6.85 },
       { "kes": [9.12, 12.25], "sahne": 9.5 },
       { "kes": [12.43, 14.55], "sahne": 12.9 },
@@ -27,6 +28,20 @@
       { "kes": [3.7, 5.35], "sahne": 5.1 },
       { "kes": [5.66, 7.5], "sahne": 8.6 },
       { "kes": [7.95, 10.99], "sahne": 11.95 }
+    ]
+  },
+  "04_yeter": {
+    "anlatici": "Aslı ve Sarp atışır, Celal anlatır (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "04_yeter_asli.mp3", "kes": [0, 0.95], "sahne": 0.1 },
+      { "ses": "04_yeter_sarp.mp3", "kes": [0, 1.87], "sahne": 1.05 },
+      { "ses": "04_yeter_asli.mp3", "kes": [1.16, 1.82], "sahne": 2.93 },
+      { "ses": "04_yeter_sarp.mp3", "kes": [2.4, 3.65], "sahne": 3.6 },
+      { "ses": "04_yeter_celal.mp3", "kes": [0, 3.86], "sahne": 5.25 },
+      { "ses": "04_yeter_celal.mp3", "kes": [3.92, 7.05], "sahne": 9.8 },
+      { "ses": "04_yeter_sarp.mp3", "kes": [4.32, 5.4], "sahne": 13.85 },
+      { "ses": "04_yeter_celal.mp3", "kes": [7.2, 9.3], "sahne": 16.45 },
+      { "ses": "04_yeter_celal.mp3", "kes": [9.88, 10.48], "sahne": 18.7 }
     ]
   }
 }

@@ -34,7 +34,7 @@ const VIDEO = {
       await s("yakin", 3.4, async () => { await bekle(900); await k.kaydir("#sh-b", 0, 120, 900); await bekle(1300); });
       await s("ucuz", 2.8, async () => { await bekle(200); await sirala(k, "ucuz"); await k.p.locator("#sh-b").evaluate(e => e.scrollTo({ top: 0, behavior: "smooth" })); await bekle(1600); });
       await s("detay", 3.2, async () => { await k.dokun(".stn >> nth=0"); await bekle(2400); }); } },
-    akis: [["cizim", 3.2, "Aynı şehir, aynı elektrik.<br><i>Fiyat niye farklı?</i>", "ikiFiyat"], ["tel", 3.4, "Hepsi <i>1,5 km</i> içinde,<br>fiyatlar bambaşka", "yakin"], ["tel", 2.8, "Sırala:<br><i>En ucuz</i>", "ucuz"], ["tel", 3.2, "Fiyatı da belli,<br><i>boş mu</i> o da", "detay"],
+    akis: [["cizim", 3.2, "Aynı şehir, aynı elektrik.<br><i>Fiyat niye farklı?</i>", "ikiFiyat"], ["tel", 3.4, "İkisi de <i>1,5 km</i> içinde,<br>fiyatlar bambaşka", "yakin"], ["tel", 2.8, "Sırala:<br><i>En ucuz</i>", "ucuz"], ["tel", 3.2, "Fiyatı da belli,<br><i>boş mu</i> o da", "detay"],
       ["cizim", 2.8, "50 kWh'lik<br>tek şarjda", "cepte"], ["son", 2.8, "Fişi takmadan önce<br><i>bir bak.</i>", "son", { yer: "Harita → Sırala: En ucuz" }]] },
   quiz: { veri: { sayi: 13437 }, kapak: 1,
     kayit: { konum: ANKARA, yol: "/harita/", profil: null, ag: canli, hazir: async k => { await k.p.mouse.move(195, 330); for (let i = 0; i < 9; i++) { await k.p.mouse.wheel(0, 240); await bekle(380); } await bekle(1800); }, akis: async (k, s) => {
@@ -59,8 +59,8 @@ const VIDEO = {
     kayit: { konum: ANTALYA, yol: "/rota/", saat: KIS, akis: async (k, s) => {
       await s("yaz", 4.4, async () => { await nereye(k, "Burdur"); await k.surgu(k.p.getByRole("slider", { name: "Başlangıçta şarjım" }), .13, 900); await bekle(300); await k.dokun(k.dugme("Planla")); });
       await s("plan", 4.2, async () => { await planBekle(k); Object.assign(olc, await oku(k)); await bekle(1100); await kabBul(k); await k.kaydir("[data-kay]", 0, 300, 1300); await bekle(1500); }); } },
-    akis: [["cizim", 3.9, "Her elektrikli araçta<br>geçen <i>o konuşma</i>", "yeter"], ["tel", 4.4, "Tartışma yok:<br><i>yaz, baksın</i>", "yaz"], ["tel", 4.2, "Nerede durulacak,<br><i>varınca ne kalacak</i>", "plan"], ["cizim", 2.6, "Bir mola,<br><i>konu kapandı</i>", "yetti"],
-      ["son", 2.8, "Sizde “yeter yeter”<br><i>diyen kim?</i>", "son", { yer: "Etiketle, görsün" }]] },
+    akis: [["cizim", 5.0, "Her elektrikli araçta<br>geçen <i>o konuşma</i>", "yeter"], ["tel", 4.4, "Tartışma yok:<br><i>yaz, baksın</i>", "yaz"], ["tel", 4.2, "Nerede durulacak,<br><i>varınca ne kalacak</i>", "plan"], ["cizim", 2.6, "Bir mola,<br><i>konu kapandı</i>", "yetti"],
+      ["son", 3.5, "Sizde “yeter yeter”<br><i>diyen kim?</i>", "son", { yer: "Etiketle, görsün" }]] },
   dolu: { veri: {}, kapak: 2.2,
     kayit: { konum: CANKAYA, yol: "/harita/", profil: null, ag: canli, hazir: listeAc, akis: async (k, s) => {
       await s("liste", 4.0, async () => { await bekle(900); const d = k.p.locator(".stn", { has: k.p.locator(".sdot.dolu") }).first(); if (await d.count()) await k.getir("#sh-b", d, 150, 1300); else await k.kaydir("#sh-b", 0, 300, 1300); await bekle(1700); });

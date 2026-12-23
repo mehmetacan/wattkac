@@ -5,7 +5,7 @@ Ton: Şaşkın başla; "cebinde"yi keyifle söyle. WattKaç "vat kaç" diye okun
 Aynı şehir, aynı elektrik. Fiyat niye farklı?
 
 [03,2–06,6] Eskişehir'de yakın istasyonlar
-Eskişehir'deyiz. Hepsi bir buçuk kilometre içinde.
+Eskişehir'deyiz. İkisi de bir buçuk kilometre içinde.
 
 [06,6–09,4] Liste ucuza göre sıralanır
 Listeyi en ucuza göre sırala…
@@ -20,7 +20,7 @@ Tek şarjda yüz seksen lira cebinde.
 Fişi takmadan önce bir bak. WattKaç.
 
 DÜZ OKUMA
-Aynı şehir, aynı elektrik. Fiyat niye farklı? Eskişehir'deyiz. Hepsi bir buçuk kilometre içinde. Listeyi en ucuza göre sırala… On iki doksan! Boş mu, onu da yazıyor. Tek şarjda yüz seksen lira cebinde. Fişi takmadan önce bir bak. WattKaç.
+Aynı şehir, aynı elektrik. Fiyat niye farklı? Eskişehir'deyiz. İkisi de bir buçuk kilometre içinde. Listeyi en ucuza göre sırala… On iki doksan! Boş mu, onu da yazıyor. Tek şarjda yüz seksen lira cebinde. Fişi takmadan önce bir bak. WattKaç.
 
 BİLGİ
 Eskişehir, 120 kW ve üzeri DC, 23 Aralık 2026 fiyatları (kampanyasız). Hesap: (16,49 − 12,90) × 50 kWh = 179,5 TL. Bu fiyatlar değişirse video eskir; paylaşmadan önce uygulamadan bir bak.
