@@ -18,7 +18,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 38492
+   "takipci": 38527
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -36,7 +36,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 26913
+   "takipci": 26932
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -53,13 +53,14 @@
     "18104907479430678",
     "18111684601965334",
     "18651135913049124",
-    "18112808444630307"
+    "18112808444630307",
+    "18474361192140945"
    ],
    "son_kontrol": "2026-12-23",
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9344
+   "takipci": 9361
   },
   "astorsarj": {
    "goruldu": [
@@ -70,7 +71,8 @@
     "18139910728675331",
     "18032405255698587",
     "17915823729596130",
-    "17931481164440936"
+    "17931481164440936",
+    "18086084828734016"
    ],
    "son_kontrol": "2026-12-23",
    "durum": "ok",
@@ -95,7 +97,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
-   "takipci": 5266
+   "takipci": 5267
   },
   "en_yakit": {
    "goruldu": [
@@ -106,13 +108,14 @@
     "18133041809499455",
     "18031315526927824",
     "17984376723135690",
-    "18068754458795648"
+    "18068754458795648",
+    "18344967043277010"
    ],
    "son_kontrol": "2026-12-23",
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 15970
+   "takipci": 15968
   },
   "chargesquare": {
    "goruldu": [
@@ -129,7 +132,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1169
+   "takipci": 1173
   },
   "trugocharging": {
    "goruldu": [
@@ -146,7 +149,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37830
+   "takipci": 37852
   },
   "varrcomtr": {
    "goruldu": [
@@ -199,7 +202,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 3931
+   "takipci": 3938
   },
   "zes_net": {
    "goruldu": [],
@@ -222,13 +225,14 @@
     "18101780558443340",
     "18077954924774280",
     "18118788935021785",
-    "18084883172412162"
+    "18084883172412162",
+    "17883038112567589"
    ],
    "son_kontrol": "2026-12-23",
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 11925
+   "takipci": 11947
   },
   "otopriz": {
    "goruldu": [
@@ -246,7 +250,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7032
+   "takipci": 7059
   },
   "voltrun": {
    "goruldu": [],
@@ -276,7 +280,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188206
+   "takipci": 188262
   },
   "aksasarj": {
    "goruldu": [
@@ -306,7 +310,8 @@
     "18060731757415891",
     "17979263118190979",
     "18135092135486862",
-    "18085152176534139"
+    "18085152176534139",
+    "18226376407352113"
    ],
    "son_kontrol": "2026-12-23",
    "durum": "ok",
@@ -347,7 +352,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 31814
+   "takipci": 31831
   },
   "esarj": {
    "goruldu": [
@@ -366,7 +371,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23602
+   "takipci": 23606
   },
   "voltrunnet": {
    "goruldu": [
@@ -384,7 +389,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10250
+   "takipci": 10252
   },
   "otowattcharging": {
    "goruldu": [
@@ -402,7 +407,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1881
+   "takipci": 1882
   },
   "5_bessarj": {
    "goruldu": [
@@ -419,7 +424,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6906
+   "takipci": 6907
   }
  },
  "guncelleme": "2026-12-23"
