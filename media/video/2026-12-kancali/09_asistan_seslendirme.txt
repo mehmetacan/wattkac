@@ -21,6 +21,8 @@ WattKaç Asistan durakları, süreyi ve maliyeti çıkardı.
 🅿️ Direksiyondayken telefona bakma; yan koltuk baksın ya da park et.
 💬 Sen ona ne derdin?
 
+Süre ve maliyet yaklaşık hesaptır.
+
 ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.
 
 #elektrikliaraç #yapayzeka #rotaplanlama #uzunyol #wattkac
