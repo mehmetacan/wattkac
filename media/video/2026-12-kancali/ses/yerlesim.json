@@ -1,0 +1,12 @@
+{
+  "01_cuzdan": {
+    "anlatici": "Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "kes": [0, 2.42], "sahne": 0.1 },
+      { "kes": [2.5, 5.45], "sahne": 3.75 },
+      { "kes": [5.55, 7.8], "sahne": 8.1 },
+      { "kes": [7.9, 8.84], "sahne": 11.9 },
+      { "kes": [8.86, 10.41], "sahne": 14.6 }
+    ]
+  }
+}
