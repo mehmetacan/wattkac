@@ -1,5 +1,5 @@
-// Kısa tanıtım videoları (20 sn; yolustu 50 sn): uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
-// 1080×1920, 30 fps, açık tema, sessiz (müzik/ses ayrı eklenir). Videolar: diger, yolustu, rota, kart.
+// Kısa tanıtım videoları (20 sn; yol üstü videosu ayrı: yol_arkadasi.cjs): uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
+// 1080×1920, 30 fps, açık tema, sessiz (müzik/ses ayrı eklenir). Videolar: diger, rota, kart.
 // Önce: cd app && npm run build && PORT=4173 node e2e/sunucu.mjs   (kayıtlı güzergâhla çalışır, dış rota hizmetine gidilmez)
 // Kullanım: node tools/ozel/video/tanitim_20sn.cjs <çıktı-klasörü> <video>   → <klasör>/<video>.mp4 + <video>_kapak.png
 const { chromium } = require("playwright");
@@ -36,34 +36,6 @@ const VIDEO = {
       await s("Yalnızca <i>yakınındaki</i><br>istasyonlar kalsın", 4.2, async () => {
         await bekle(700); await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(700); await k.dokun(".stn >> nth=0"); await bekle(900);
         await k.dokun(k.p.getByText(/^Yakındaki restoran ve kafeler/)); await bekle(900); });
-    },
-  },
-  yolustu: {
-    konum: ANTALYA, yol: "/harita/",
-    kanca: ["Şarj planı yapmayı sevmiyor musun?", "Yapma o zaman!"], kancaSn: 4, vurgu: 2, kapanisSn: 4, halkaMs: 750,
-    slogan: "Gideceğin yeri yaz,<br><i>yol üstünü gör.</i>", yer: "Harita → Nereye?",
-    akis: async (k, s) => {
-      await s("Gideceğin yeri<br><i>yaz</i>", 5.0, async () => {
-        const kutu = k.p.getByRole("combobox", { name: /^Yer ara/ });
-        await bekle(500); await k.dokun(kutu); await k.p.keyboard.type("İstanbul", { delay: 150 }); await bekle(700);
-        await k.dokun(k.p.getByRole("region", { name: "Arama sonuçları" }).getByRole("button", { name: /^İstanbul/ }).first()); await k.kes(() => bekle(1500)); await bekle(1000); });
-      await s("Yoldan ne kadar<br><i>sapacağını seç</i>", 4.0, async () => {
-        await k.dokun(k.dugme("Yol üstü istasyonlar")); await bekle(1100); await k.dokun(k.p.getByRole("button", { name: "1 km", exact: true }));
-        await k.kes(async () => { await k.p.locator("#sh-h", { hasText: "İstanbul yolunda" }).waitFor(); await bekle(1800); }); await bekle(700); });
-      await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 3.0, async () => { await bekle(3000); });
-      await s("Menzilini seç,<br><i>varabileceklerini gör</i>", 6.0, async () => {
-        await bekle(500); await k.surgu(k.p.getByRole("slider").first(), 0.65, 2300); await bekle(2200); });
-      await s("Acelemiz var:<br><i>yalnızca çok hızlı şarj</i>", 4.0, async () => {
-        await bekle(700); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(2300); });
-      const cip = ad => k.p.locator(".sbcevre .chip", { hasText: ad }), durak = ad => k.p.locator(".stn", { hasText: ad }).first();
-      await s("Yemeği<br><i>Köfteci Yusuf'ta</i> yeriz", 10.0, async () => {
-        await k.dokun("#handle .sh-y"); await bekle(700); await k.getir(".sbcevre", cip("Starbucks"), 40, 900); await k.dokun(cip("Köfteci")); await bekle(800);
-        await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(900); await k.getir("#sh-b", durak("Köfteci Yusuf Sandıklı"), 260, 1200); await bekle(300);
-        await k.dokun(durak("Köfteci Yusuf Sandıklı")); await bekle(2300); });
-      await s("Kahveyi de<br><i>Starbucks'ta</i> içeriz", 10.0, async () => {
-        await k.dokun(k.dugme("Listeye dön")); await bekle(600); await k.getir(".sbcevre", cip("Starbucks"), 40, 500);
-        await k.dokun(cip("Köfteci")); await bekle(300); await k.dokun(cip("Starbucks")); await bekle(700);
-        await k.getir("#sh-b", durak("Kütahya Merkez"), 260, 1500); await bekle(300); await k.dokun(durak("Kütahya Merkez")); await bekle(2400); });
     },
   },
   rota: {
@@ -138,11 +110,12 @@ async function kaydet(b, v, dir) {
     getir: async (kap, el, pay, ms) => { const [a, q] = [await p.locator(kap).boundingBox(), await el.boundingBox()], yatay = kap === ".sbcevre";
       await k.kaydir(kap, yatay ? q.x - a.x - pay : 0, yatay ? 0 : q.y - a.y - pay, ms); },
     // Sürgü parmakla çekilir: halka tutamakla birlikte gider
-    surgu: async (el, oran, ms) => { const q = await el.boundingBox(), y = q.y + q.height / 2, x0 = q.x + q.width - 12, x1 = q.x + q.width * oran, n = Math.round(ms / 40);
+    surgu: async (el, oran, ms) => { const q = await el.boundingBox(), y = q.y + q.height / 2, dolu = await el.evaluate(e => (e.value - e.min) / (e.max - e.min)), xAt = o => q.x + 13 + (q.width - 26) * o, x0 = xAt(dolu), x1 = xAt(oran), n = Math.round(ms / 40);
       await halka(x0, y); await bekle(350); await p.mouse.move(x0, y); await p.mouse.down();
       for (let i = 1; i <= n; i++) { const a = i / n, x = x0 + (x1 - x0) * (a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2); await p.mouse.move(x, y);
         await p.evaluate(x => { document.getElementById("dokun").style.left = x + "px"; }, x); await bekle(30); }
       await p.mouse.up(); await bekle(150); await gizle(); },
+    konum: yer => ctx.setGeolocation(yer),
     kes: async is => { const a = Date.now() / 1000; await is(); kesik.push([a, Date.now() / 1000]); },
     kaydir: (sel, dx, dy, ms) => p.evaluate(([sel, dx, dy, ms]) => new Promise(r => { const el = sel ? document.querySelector(sel) : document.scrollingElement, x0 = el.scrollLeft, y0 = el.scrollTop, t0 = performance.now();
       (function f(t) { const a = Math.min(1, Math.max(0, (t - t0) / ms)), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2; el.scrollTo({ left: x0 + dx * e, top: y0 + dy * e, behavior: "instant" }); a < 1 ? requestAnimationFrame(f) : r(); })(t0); }), [sel, dx, dy, ms]) };
@@ -150,7 +123,7 @@ async function kaydet(b, v, dir) {
   if (v.hazir) await v.hazir(k);
   await v.akis(k, (_b, _sn, is) => is()); kesik = [];
   // Ön geçişte kalan harita görünümü ve seçimler silinir: kayıt temiz başlar
-  await p.goto(URL_ + "/icons/favicon-32.png"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await git(v.yol); await bekle(4500);
+  await p.goto(URL_ + "/icons/favicon-32.png"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await ctx.setGeolocation(v.konum); await git(v.yol); await bekle(4500);
   if (v.hazir) await v.hazir(k);
   const cdp = await ctx.newCDPSession(p);
   cdp.on("Page.screencastFrame", f => { const d = path.join(dir, `ham${String(kareler.length).padStart(5, "0")}.jpg`); fs.writeFileSync(d, Buffer.from(f.data, "base64")); kareler.push([d, f.metadata.timestamp]);
@@ -221,7 +194,8 @@ function kurgula(v, sahneler, dir) {
   fs.copyFileSync(f("kanca2.png"), path.join(cikti, AD + "_kapak.png"));
 }
 
-(async () => {
+module.exports = { chromium, kaydet, kareSirasi, bekle, STIL, LOGO, ANTALYA, FPS };
+if (require.main === module) (async () => {
   const v = VIDEO[AD]; if (!v) throw new Error("video: " + Object.keys(VIDEO).join(", "));
   const dir = path.join(cikti, "_" + AD); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const b = await chromium.launch({ args: ["--lang=tr-TR"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr" } });
