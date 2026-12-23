@@ -117,7 +117,7 @@ test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden ek
   await expect(menzil).toHaveText(`${kalan} km'ye kadar`)
   // 180. kilometre geçildi
   await context.setGeolocation({ latitude: 39.07413, longitude: 30.21473 })
-  await expect(menzil).toHaveText("Menzil doldu, yeniden seç")
+  await expect(menzil).toHaveText("Km doldu, yeniden seç")
 })
 
 test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async ({ page }) => {

@@ -86,7 +86,7 @@ function Menzil() {
   return (
     <div className="ymz" id="sh-mz">
       <label htmlFor="mz">
-        <span>Menzil</span>
+        <span>Şarjım kaç km götürür?</span>
         <b id="mz-v">{x.yazi}</b>
       </label>
       <input

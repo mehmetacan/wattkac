@@ -27,7 +27,7 @@ export function menzilYazi(y: Yol) {
   const km = menzilKalan(y)
   if (km === null) return `Varışa kadar · ${adet(yolKalan(y))} km`
   const tam = Math.floor(km + YUVARLAMA_KM)
-  return tam > 0 ? `${tam} km'ye kadar` : "Menzil doldu, yeniden seç"
+  return tam > 0 ? `${tam} km'ye kadar` : "Km doldu, yeniden seç"
 }
 const MENZIL_BEKLE_MS = 180
 export function menzilSec(i: number, son: boolean) {

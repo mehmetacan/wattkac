@@ -1066,6 +1066,7 @@
 
   .ymz label b {
     font-size: 15px;
+    white-space: nowrap;
     color: var(--txt);
   }
 

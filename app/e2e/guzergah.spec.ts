@@ -115,7 +115,7 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
   await page.getByRole("button", { name: "Yol üstü istasyonlar" }).click()
   await page.getByRole("button", { name: "1 km", exact: true }).click()
   await expect(page.locator("#sh-h")).toContainText("İstanbul yolunda")
-  await expect(page.getByRole("slider")).toBeInViewport()
+  await expect(page.getByRole("slider", { name: "Şarjım kaç km götürür?" })).toBeInViewport()
   // Güzergâh çipleri listede değil; seçili olmayan güzergâhın haritada süresini yazan balonu var
   await expect(page.getByRole("group", { name: "Güzergâh" })).toHaveCount(0)
   const balon = page.locator(".gb")
