@@ -1,17 +1,19 @@
 // Rota planla sayfası (/rota/): form ve tam ekran plan (harita ve panel).
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
 import { ArrowLeft, SlidersHorizontal } from "lucide-react"
 import { UstCubuk } from "@/components/Kabuk"
 import { Tercihler } from "@/components/Tercihler"
 import { Button } from "@/components/ui/button"
 import { SecimGrubu, acan } from "@/components/yerli"
 import { useMedya } from "@/lib/medya"
+import { KOSULSUZ, rotaIstegiOku, rotaIstegiSil } from "@/lib/rotaIstegi"
 import { guzergahYol, ilerle, profil, yolAl } from "@/motor/plan"
 import type { Ayar, Durum, Tur, Yol } from "@/motor/plan"
 import { veriYukle } from "@/motor/veri"
 import type { Arac, Veri, Yer } from "@/motor/veri"
 import { aracBul, aracYaz, ayarOku, ayarYaz, kayitliArac } from "@/rota/ayar"
 import { baglantidakiVaris, izinliKonum, konumAl } from "@/rota/konum"
+import type { KosulOz } from "@/rota/Kosullar"
 import { PlanEkrani } from "@/rota/PlanEkrani"
 import { PlanHarita } from "@/rota/PlanHarita"
 import { PlanPanel } from "@/rota/PlanPanel"
@@ -43,16 +45,16 @@ function useVeri() {
   return { veri, hata, arac, benim, aracSec }
 }
 
-/** Tercihler; her değişiklik kaydedilir. */
+/** Tercihler (asistanda şarj söylendiyse onunla); her değişiklik kaydedilir. */
 function useAyar() {
-  const [ay, setAy] = useState(ayarOku)
+  const [ay, setAy] = useState(() => ({ ...ayarOku(), ...rotaIstegiOku()?.ayar }))
   useEffect(() => ayarYaz(ay), [ay])
   const set = useCallback((p: Partial<Ayar>) => setAy(o => ({ ...o, ...p })), [])
   return [ay, set] as const
 }
 
 function useGuzergah(): Guzergah {
-  const [a, setA] = useState<Yer | null>(null)
+  const [a, setA] = useState<Yer | null>(() => rotaIstegiOku()?.a ?? null)
   // Haritadan "Rota planla" ile gelindiyse varış adresten okunur, sonra adresten silinir
   const [b, setB] = useState(baglantidakiVaris)
   useEffect(() => {
@@ -110,14 +112,26 @@ function usePlanla({ veri, arac, g, yolKoy, ac }: Kurucu) {
     ac()
     return ""
   }
-  const planla = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const calis = async () => {
     if (!veri) return
     const eksik = eksikYazisi(g.b, arac)
     setMesaj(eksik)
     if (eksik || !g.b) return
     setYuk(true)
     setMesaj(await kur(g.b, veri).finally(() => setYuk(false)))
+  }
+  // Asistandan gelindiyse veri yüklenince plan kendiliğinden kurulur (bir kez)
+  const otomatik = useRef(rotaIstegiOku() !== null)
+  const basla = useEffectEvent(calis)
+  useEffect(() => {
+    rotaIstegiSil()
+    if (!veri || !otomatik.current) return
+    otomatik.current = false
+    void basla()
+  }, [veri])
+  const planla = (e: React.FormEvent) => {
+    e.preventDefault()
+    void calis()
   }
   return { mesaj, yuk, planla }
 }
@@ -211,7 +225,7 @@ function PlanUst({
   )
 }
 
-type PlanOz = {
+type PlanOz = KosulOz & {
   veri: Veri
   yol: Yol
   D: Durum
@@ -224,7 +238,7 @@ type PlanOz = {
   yoldayim: (sarj: number) => Promise<string>
 }
 
-function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim }: PlanOz) {
+function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim, ...kosul }: PlanOz) {
   const genis = useMedya("(min-width: 768px)")
   const harita = (
     <PlanHarita
@@ -260,6 +274,8 @@ function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc,
         profilBos={veri.motor.profileEmpty()}
         agSuz={P.agSuz}
         ulasmaz={P.ulasmaz}
+        kosulsuz={P.kosulsuz}
+        {...kosul}
         sapBek={P.sapBek}
       />
     </PlanEkrani>
@@ -270,7 +286,9 @@ export default function App() {
   const { veri, hata, arac, benim, aracSec } = useVeri()
   const [ay, set] = useAyar()
   const g = useGuzergah()
-  const P = usePlan(veri, arac, ay)
+  const [ilkTur] = useState(() => rotaIstegiOku()?.tur ?? "ucuz")
+  const [kosul, kosulSec] = useState(() => rotaIstegiOku()?.kosul ?? KOSULSUZ)
+  const P = usePlan({ veri, arac, ay, kosul, ilkTur })
   const ekran = useEkran()
   const [tercih, setTercih] = useState(false)
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
@@ -282,12 +300,15 @@ export default function App() {
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
       <RotaFormu
-        {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla }}
+        {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla, kosul, kosulSec }}
         agOzet={P.agOzet}
         gizli={ekran.plan}
       />
       {ekran.plan && veri && yol && arac && D && (
-        <PlanGorunumu {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim }} kapat={ekran.kapat} />
+        <PlanGorunumu
+          {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, kosul, kosulSec }}
+          kapat={ekran.kapat}
+        />
       )}
       <Tercihler acik={tercih} kapat={() => setTercih(false)} ay={ay} set={set} agOzet={P.agOzet} />
     </div>

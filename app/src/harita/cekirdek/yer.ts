@@ -244,6 +244,7 @@ const YA = {
 }
 const gecerliYer = (y: Yer) => typeof y?.ad === "string" && Number.isFinite(y.lat) && Number.isFinite(y.lon)
 const YAZMA_ARASI_MS = 300
+const YER_COZ_MS = 10_000
 
 async function uzakAra(q: string, k: string) {
   YA.ac?.abort()
@@ -273,6 +274,22 @@ function yerUzak(q: string) {
  * "Ankara" adlı cadde (il / ilçe aranırken çıkması kafa karıştırıyor).
  */
 const ayniAd = (z: Yer, y: Yer) => fold(z.ad) === fold(y.ad)
+
+const EV_IS = new Set(["ev", "isyeri"])
+/** Asistanda adı söylenen yer: aynı adlı kayıtlı yer, il / ilçe, yoksa adres araması; en uygunu önce. */
+export async function yerCoz(ad: string): Promise<Yer[]> {
+  await yerYukle()
+  const w = qWords(ad.replaceAll(",", " "))
+  const q = w.join(" ")
+  const kay = kayitliYer().filter(k => fold(k.ad) === q)
+  if (kay.length || EV_IS.has(q)) return kay
+  const yerel = yerBul(w)
+  // Tam adıyla söylenen il ya da ilçede ("Bursa", "Kadıköy, İstanbul") başka yer önerilmez
+  const tam = yerel.filter(z => z.tam === q || `${z.tam} ${fold(z.il)}` === q)
+  if (tam.length) return tam.map(yerYerel)
+  const uz = await photonAra(ad, { ref: M.me || M.center }, AbortSignal.timeout(YER_COZ_MS)).catch(() => null)
+  return [...yerel.map(yerYerel), ...(uz ?? []).filter(gecerliYer)].slice(0, 6)
+}
 
 export type AramaSonuc = {
   tur: "son" | "sonuc"

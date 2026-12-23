@@ -103,7 +103,7 @@ function adim(b: Birikim, pr: Yol["pr"], k: number, c: Sabit) {
 }
 
 /** Yol boyunca biriken tüketim (kWh) ve süre (sn); tüketim elle girildiyse o, yoksa aracın WLTP değeri esas. */
-export function enerji(a: Arac, y: Yol, ay: Ayar): Enerji {
+export function enerji(a: Arac, y: Pick<Yol, "pr">, ay: Ayar): Enerji {
   const taban = (ay.tk ? ay.tk / 100 / 0.95 : a.wh / 1000) / TABAN
   const c = { taban, kutle: ARAC_KUTLE + KUTLE_KWH * a.kwh + YUK_KUTLE, ay }
   const b: Birikim = { E: [0], T: [0], top: 0, yuks: 0, sicMin: Infinity, sicMax: -Infinity, ag: 0 }

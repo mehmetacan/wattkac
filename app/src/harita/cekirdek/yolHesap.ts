@@ -1,5 +1,5 @@
 // Yol üstü hesapları: istasyonların yola uzaklığı, bulunulan yerin yoldaki konumu, sapma sınırı.
-import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, izdusum } from "@/lib/konum"
+import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, izdusum, mesafe } from "@/lib/konum"
 import { M } from "./depo"
 import type { HIst, Yol } from "./tipler"
 
@@ -37,6 +37,26 @@ export const yolNokta = (yol: Yol, m: number) => cizgiNoktasi(yol.p, yol.kum, m)
 /** Kalan yol, km. */
 export const yolKalan = (y: Yol) => Math.max(0, (y.kum[y.kum.length - 1] - (y.ilk || 0)) / 1000)
 
+/** Kalan menzil, km; menzil seçilmemişse ya da varışa yetiyorsa null. */
+export function menzilKalan(y: Yol) {
+  if (y.menzilSon === null || y.menzilSon >= y.kum[y.kum.length - 1]) return null
+  return Math.max(0, (y.menzilSon - (y.ilk || 0)) / 1000)
+}
+
+/** Menzil, bulunulan yerden km kadar ileride biter; null varışa kadar. */
+export const menzilKoy = (y: Yol, km: number | null) => {
+  y.menzilSon = km === null ? null : (y.ilk || 0) + km * 1000
+}
+
+/** Yol değişince (başka güzergâh, yeniden hesap) kalan menzil yeni yola geçer; yoldan çıkılmışsa oraya kadar gidilen düşülür. */
+export function menzilAktar(eski: Yol, yeni: Yol) {
+  if (eski.menzilSon === null) return menzilKoy(yeni, null)
+  const ilk = eski.ilk || 0
+  const [lat, lon] = yolNokta(eski, ilk)
+  const sapan = eski.disari && M.me ? mesafe({ lat, lon }, M.me) : 0
+  menzilKoy(yeni, Math.max(0, eski.menzilSon - ilk - sapan) / 1000)
+}
+
 /**
  * İstasyon yol üstü listesine girer mi: sapması sınırı geçmiyor, geride kalmamış ve menzil içinde.
  * Sapma alınamadıysa ya da düz hatta yola dik uzaklığın iki katı yaklaşık sapma sayılır.
@@ -45,7 +65,7 @@ export function yolIcinde(y: Yol, s: HIst) {
   const r = y.m.get(s.id)
   if (!r || !yolAday(r, y.kor)) return false
   const ileri = r[0] - (y.ilk || 0)
-  if (ileri < -1000 || (y.menzil && ileri > y.menzil * 1000)) return false
+  if (ileri < -1000 || (y.menzilSon !== null && r[0] > y.menzilSon)) return false
   const sp = y.duz ? false : y.sap.get(s.id)
   if (Array.isArray(sp)) return sp[0] <= y.kor
   return sp === false && r[1] * 2 <= y.kor

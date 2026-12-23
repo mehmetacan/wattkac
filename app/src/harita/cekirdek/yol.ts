@@ -14,7 +14,7 @@ import { refresh } from "./suzme"
 import type { Guzergah, Yer, Yol } from "./tipler"
 import { YER, yerKapat, yerYukle, yolSonYaz } from "./yer"
 import { sapmaTumu } from "./sapma"
-import { YOL_KOR, yolHazirla, yolIlerle } from "./yolHesap"
+import { YOL_KOR, menzilAktar, menzilKoy, yolHazirla, yolIlerle } from "./yolHesap"
 import { menzilOdak, sinir } from "./yolMenzil"
 
 const SAPMA_ANAHTAR = "wk.sapma"
@@ -101,7 +101,7 @@ async function rotaAl(a: { lat: number; lon: number }, b: [number, number]): Pro
   return j?.ok && Array.isArray(j.p) && j.p.length > 1 ? j : null
 }
 
-type KurSecenek = { yenile?: boolean; oto?: boolean }
+type KurSecenek = { yenile?: boolean; oto?: boolean; menzil?: number | null }
 type Nokta = { lat: number; lon: number }
 
 /** Karayolu alınamadıysa düz hat (km kuş uçuşu, süre bilinmez). */
@@ -135,7 +135,7 @@ function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yo
     yer,
     ...guzergah(r, bas, yer),
     kor: M.yolKor,
-    menzil: o.yenile && M.yol ? M.yol.menzil : null,
+    menzilSon: null,
     alt,
     ai: alt ? 0 : undefined,
     m: new Map(),
@@ -144,6 +144,8 @@ function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yo
   }
   if (alt) yolAltAd(alt)
   yolHazirla(yeni)
+  if (o.yenile && M.yol) menzilAktar(M.yol, yeni)
+  else menzilKoy(yeni, o.menzil ?? null)
   return yeni
 }
 
@@ -184,7 +186,7 @@ const yolOlayi = (o: KurSecenek) => {
   return o.yenile ? "yol ustu yenile" : "yol ustu"
 }
 /** Bulunulan yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
-async function yolKur(y: Yer, o: KurSecenek = {}) {
+export async function yolKur(y: Yer, o: KurSecenek = {}) {
   if (!y || yol.kuruluyor || !Number.isFinite(y.lat)) return
   yol.kuruluyor = true
   try {
@@ -260,13 +262,13 @@ function yolAltSec(i: number) {
   an("filtre", "yol ustu alternatif")
   clearTimeout(yol.takipT)
   const a = o.alt[i]
-  const { ad, yer, kor, alt, menzil } = o
+  const { ad, yer, kor, alt } = o
   const yeni: Yol = {
     ad,
     yer,
     kor,
     alt,
-    menzil,
+    menzilSon: null,
     duz: false,
     km: a.km,
     dk: a.dk,
@@ -277,6 +279,7 @@ function yolAltSec(i: number) {
     sap: new Map(),
   }
   yolHazirla(yeni)
+  menzilAktar(o, yeni)
   Object.assign(M, { yol: yeni, sel: null, group: null, shown: PAGE })
   sapmaTumu()
   yolCiz(false)

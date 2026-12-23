@@ -4,7 +4,9 @@
 //   /api/olay → analiz.js · /api/panel/* → panel.js · /api/hesap* → hesap.js
 //   /api/bildirim/* → bildirim.js; zamanlanmış görev (wrangler.jsonc → triggers.crons) → bildirim-gonder.js
 //   /api/durum/<ağ>, /api/durum/epdk → durum/ · /api/rota → rota.js · /api/sapma → sapma.js · /api/yer → yer.js
+//   /api/asistan → asistan.js (cümleden rota isteği)
 import { olay } from "./analiz.js"
+import { asistanIstek } from "./asistan.js"
 import { bildirimGonder } from "./bildirim-gonder.js"
 import { bildirim } from "./bildirim.js"
 import { DURUM_AGLAR, durumIstek, epdkIstek } from "./durum/index.js"
@@ -22,6 +24,7 @@ const YONLENDIR = new Set(["www.wattkac.com", "wattkac.xyz", "www.wattkac.xyz"])
 const DIS_UCLAR = {
   "/api/durum/epdk": epdkIstek,
   "/api/sapma": sapmaIstek,
+  "/api/asistan": asistanIstek,
   "/api/yer": yerIstek,
   "/api/rota": rotaIstek,
 }

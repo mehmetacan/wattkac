@@ -67,8 +67,8 @@ export type Yol = {
   p: [number, number][]
   /** Yoldan en fazla sapma, metre. */
   kor: number
-  /** Menzil, km; null varışa kadar. */
-  menzil: number | null
+  /** Menzilin bittiği yer, yolun başından metre; null varışa kadar. Yol ilerledikçe kalan menzil azalır (menzilKalan). */
+  menzilSon: number | null
   alt: Guzergah[] | null
   ai?: number
   /** İstasyon kimliği → [yol boyunca metre, yola dik uzaklık]. */

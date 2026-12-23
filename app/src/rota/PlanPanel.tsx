@@ -1,5 +1,5 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
-import { useId, useState } from "react"
+import { useId, useState, type ReactNode } from "react"
 import { Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -10,6 +10,7 @@ import { adet, saat, sure, tl, vg } from "@/lib/bicim"
 import type { Ayar, Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
 import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
+import { Kosullar, type KosulOz } from "./Kosullar"
 import { googleUrl } from "./metin"
 import { YukseklikProfili } from "./YukseklikProfili"
 
@@ -81,16 +82,36 @@ function Ozet({ yol, plan, t0 }: { yol: Yol; plan: Plan; t0: number }) {
   )
 }
 
-function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc: () => void }) {
+function Uyari({ children, tercihAc }: { children: ReactNode; tercihAc: () => void }) {
   return (
     <div className="flex gap-2 rounded-xl bg-warn-soft p-3 text-[13px] leading-snug text-warn">
       <TriangleAlert className="mt-0.5 size-4 shrink-0" />
       <span>
-        Plan çıksın diye istasyonlara en az %{si} yerine <b>%{siG}</b> şarjla varılıyor.{" "}
+        {children}{" "}
         <button type="button" className="font-bold underline" onClick={acan(tercihAc)}>
           Tercihleri aç
         </button>
       </span>
+    </div>
+  )
+}
+
+function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc: () => void }) {
+  return (
+    <Uyari tercihAc={tercihAc}>
+      Plan çıksın diye istasyonlara en az %{si} yerine <b>%{siG}</b> şarjla varılıyor.
+    </Uyari>
+  )
+}
+
+/** Durak koşullarına uyan plan çıkmadı: gösterilen plan koşulsuz. */
+function KosulUyarisi({ tercihAc }: { tercihAc: () => void }) {
+  return (
+    <div role="status">
+      <Uyari tercihAc={tercihAc}>
+        <b>İstediğin yer koşuluna uyan plan bulunamadı;</b> bu plan koşulsuz. Yoldan sapma sınırını büyütürsen ya da
+        istasyonun en düşük gücünü azaltırsan bulunabilir.
+      </Uyari>
     </div>
   )
 }
@@ -193,7 +214,7 @@ function Aktar({ yol, plan, sifirla }: { yol: Yol; plan: Plan; sifirla: (() => v
   )
 }
 
-type Oz = {
+type Oz = KosulOz & {
   yol: Yol
   plan: Plan | null
   en: Enerji
@@ -208,6 +229,8 @@ type Oz = {
   profilBos: boolean
   agSuz: boolean
   ulasmaz: number | null
+  /** Durak koşullarıyla plan çıkmadı, koşulsuz plan gösteriliyor. */
+  kosulsuz: boolean
   /** Sapması beklenen grup sayısı. */
   sapBek: number
 }
@@ -217,6 +240,8 @@ export function PlanPanel(p: Oz) {
   return (
     <div className="space-y-3">
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
+      <Kosullar kosul={p.kosul} kosulSec={p.kosulSec} />
+      {p.kosulsuz && !p.sapBek && <KosulUyarisi tercihAc={p.tercihAc} />}
       <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
       {plan?.siG != null && <SinirUyarisi si={ay.si} siG={plan.siG} tercihAc={p.tercihAc} />}
       {p.sapBek > 0 && (

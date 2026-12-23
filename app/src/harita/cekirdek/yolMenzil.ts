@@ -1,30 +1,40 @@
 // Yol üstü menzil: yalnızca şarjın yettiği kadar ilerideki istasyonlar; menzilin bittiği nokta haritada işaretlenir.
 import L from "leaflet"
+import { adet } from "@/lib/bicim"
 import { an } from "@/lib/olay"
 import { M, PAGE, YMZ, degisti } from "./depo"
 import { sigdir, takipBirak } from "./kamera"
 import { refresh } from "./suzme"
 import type { Yol } from "./tipler"
-import { yolKalan, yolNokta } from "./yolHesap"
+import { menzilKalan, menzilKoy, yolKalan, yolNokta } from "./yolHesap"
 
 const mz = { isaret: null as L.CircleMarker | null }
 
 const MENZIL_KM = [25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 700, 800, 1000, 1200, 1500]
 export const menzilAdim = (y: Yol) => MENZIL_KM.filter(k => k < yolKalan(y) - 10)
-/** Seçili menzilin kaydırıcıdaki yeri; en sağ "varışa kadar". */
+/** Metre yuvarlaması: seçilen 50 km, 49,99999 görünmesin. */
+const YUVARLAMA_KM = 0.01
+/** Kalan menzilin kaydırıcıdaki yeri; en sağ "varışa kadar". */
 export function menzilIndeks(y: Yol) {
   const a = menzilAdim(y)
-  const i = y.menzil ? a.findIndex(k => k >= (y.menzil ?? 0)) : -1
-  if (i >= 0) return i
-  y.menzil = null
-  return a.length
+  const km = menzilKalan(y)
+  if (km === null) return a.length
+  const i = a.findIndex(k => k >= km - YUVARLAMA_KM)
+  return i >= 0 ? i : Math.max(0, a.length - 1)
+}
+/** Menzilin yazısı; yolda ilerledikçe azalır. */
+export function menzilYazi(y: Yol) {
+  const km = menzilKalan(y)
+  if (km === null) return `Varışa kadar · ${adet(yolKalan(y))} km`
+  const tam = Math.floor(km + YUVARLAMA_KM)
+  return tam > 0 ? `${tam} km'ye kadar` : "Menzil doldu, yeniden seç"
 }
 const MENZIL_BEKLE_MS = 180
 export function menzilSec(i: number, son: boolean) {
   const y = M.yol
   if (!y) return
   const a = menzilAdim(y)
-  y.menzil = i >= a.length ? null : a[i]
+  menzilKoy(y, i >= a.length ? null : a[i])
   YMZ.surukle = !son
   YMZ.ts = Date.now()
   degisti()
@@ -48,10 +58,10 @@ export function menzilOdak(sigsin = true) {
   if (!y || !M.map) return
   const bas = y.ilk || 0
   const sonM = y.kum[y.kum.length - 1]
-  const son = y.menzil ? Math.min(bas + y.menzil * 1000, sonM) : sonM
+  const son = Math.min(y.menzilSon ?? sonM, sonM)
   const u = yolNokta(y, son)
   const p: number[][] = [yolNokta(y, bas), ...y.p.filter((_, i) => y.kum[i] > bas && y.kum[i] < son), u]
-  if (y.menzil)
+  if (menzilKalan(y) !== null)
     mz.isaret = L.circleMarker([u[0], u[1]], {
       radius: 7,
       color: "#fff",

@@ -13,6 +13,7 @@ import { selectStation } from "./cekirdek/secim"
 import { bekleyeniYap } from "./cekirdek/suzme"
 import { HASH, motorYukle, profilDegisti, profilEsitle, readHash } from "./cekirdek/veri"
 import { aramaKapat } from "./cekirdek/yer"
+import { AsistanDugmesi } from "./asistan/Dugme"
 import { AltPanel } from "./bilesen/AltPanel"
 import { AramaKutusu, AramaSonuclari } from "./bilesen/Arama"
 import { FiltrePenceresi } from "./bilesen/FiltrePenceresi"
@@ -133,6 +134,7 @@ function HaritaAlani() {
         <YukleDugmesi />
         <HizliFiltre />
         <div className="panel-ust" ref={ust}>
+          <AsistanDugmesi />
           <KonumDugmesi />
           <YardimDugmesi />
           <Ileti />

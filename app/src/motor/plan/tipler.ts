@@ -125,4 +125,6 @@ export type Durum = {
   zorla: Set<string>
   /** Plandan çıkarılanlar. */
   haric: Set<string>
+  /** Duraklardan en az birinin yakınında olması istenen yerler (cevre bit maskesi; her bit ayrı durakta olabilir). */
+  bir?: number
 }

@@ -51,8 +51,10 @@ export function ayarYaz(a: Ayar) {
   jsonYaz(AYAR, kayit)
 }
 
+type AracVerisi = Pick<Veri, "motor" | "araclar">
+
 /** Profildeki araç: araclar.json'daki güncel kaydı, yoksa profildeki kopyası; takma ad korunur. */
-export function aracBul(v: Veri, id: string): Arac | null {
+export function aracBul(v: AracVerisi, id: string): Arac | null {
   const p = v.motor.profil.araclar.find(x => x.id === id)
   const x = v.araclar.find(r => r.id === id)
   if (x) return p?.ad ? { ...x, ad: p.ad } : x
@@ -60,7 +62,7 @@ export function aracBul(v: Veri, id: string): Arac | null {
 }
 
 /** Son seçilen araç, yoksa profildeki ilk araç. */
-export function kayitliArac(v: Veri) {
+export function kayitliArac(v: AracVerisi) {
   const id = jsonOku(ARAC)
   const sec = typeof id === "string" ? id : v.motor.profil.araclar[0]?.id
   return sec ? aracBul(v, sec) : null

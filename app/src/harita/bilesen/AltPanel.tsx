@@ -2,14 +2,11 @@
 import { useRef, type ReactNode, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
-import { adet } from "@/lib/bicim"
 import { useMedya } from "@/lib/medya"
 import { E, M, YMZ, degisti, panelSirasi, sheetDurum, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
-import type { Yol } from "../cekirdek/tipler"
-import { yolKalan } from "../cekirdek/yolHesap"
-import { menzilAdim, menzilIndeks, menzilSec } from "../cekirdek/yolMenzil"
+import { menzilAdim, menzilIndeks, menzilSec, menzilYazi } from "../cekirdek/yolMenzil"
 import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
 import { Liste } from "./Liste"
@@ -74,21 +71,12 @@ function ListeBaslik() {
   )
 }
 
-/** Kaydırıcının yeri; sürüklenirken seçilen adım olduğu gibi kalır (en sağ "varışa kadar"). */
-function kaydiriciYeri(y: Yol, a: number[]) {
-  if (!YMZ.surukle) return menzilIndeks(y)
-  return y.menzil ? Math.max(0, a.indexOf(y.menzil)) : a.length
-}
-
 /** Yol üstü menzil çubuğu (listenin kaydırılan bölümünün dışında). */
 function Menzil() {
   const x = useHarita(() => {
     const y = M.yol
     if (!y || M.sel) return null
-    const a = menzilAdim(y)
-    const i = kaydiriciYeri(y, a)
-    const yazi = i >= a.length ? `Varışa kadar · ${adet(yolKalan(y))} km` : `${a[i]} km'ye kadar`
-    return { n: a.length, i, yazi }
+    return { n: menzilAdim(y).length, i: menzilIndeks(y), yazi: menzilYazi(y) }
   })
   if (!x) return null
   const bitti = () =>
@@ -119,7 +107,7 @@ function Menzil() {
         onPointerCancel={bitti}
         onLostPointerCapture={bitti}
         onBlur={bitti}
-        onKeyUp={e => menzilSec(+e.currentTarget.value, true)}
+        onKeyUp={bitti}
       />
     </div>
   )

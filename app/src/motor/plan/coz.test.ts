@@ -92,6 +92,12 @@ const aday = (id: string, km: number, tl: number, kw = 150): Aday => ({
   gercek: true,
 })
 
+/** Yakınında verilen yerler (cevre bitleri) olan aday. */
+const yerli = (id: string, km: number, tl: number, y: number): Aday => {
+  const x = aday(id, km, tl)
+  return { ...x, s: { ...x.s, y } }
+}
+
 function durum(km: number, ad: Aday[], ek: Partial<Durum> = {}): Durum {
   const y = duzYol(km)
   return { a: ARAC, y, en: enerji(ARAC, y, AYAR), ad, ay: AYAR, zorla: new Set(), haric: new Set(), ...ek }
@@ -131,6 +137,17 @@ describe("coz", () => {
   test("hızlı planda güçlü istasyon yeğlenir", () => {
     const D = durum(300, [aday("yavas", 150, 9, 50), aday("guclu", 150, 15, 300)])
     expect(coz(D, "hizli")?.dur.map(d => d.x.s.id)).toEqual(["guclu"])
+  })
+
+  test("istenen yer bir durağın yakınında olur; varışa duraksız yetiyorsa bile uğranır", () => {
+    const l = [yerli("ucuz", 150, 9, 0), yerli("kofteci", 160, 15, 256 | 4), yerli("kafe", 230, 15, 8)]
+    const kimler = (km: number, bir: number) => coz(durum(km, l, { bir }), "ucuz")?.dur.map(d => d.x.s.id)
+    expect(kimler(300, 0)).toEqual(["ucuz"])
+    expect(kimler(300, 256)).toEqual(["kofteci"])
+    expect(kimler(300, 256 | 8)).toEqual(["kofteci", "kafe"])
+    expect(kimler(180, 256)).toEqual(["kofteci"])
+    // Yolda böyle bir yer yoksa plan çıkmaz (çağıran, koşulsuz planı uyarıyla gösterir)
+    expect(coz(durum(300, l, { bir: 64 }), "ucuz")).toBeNull()
   })
 
   test("plandan çıkarılan istasyon kullanılmaz", () => {

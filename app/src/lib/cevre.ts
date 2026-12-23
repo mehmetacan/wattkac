@@ -11,6 +11,19 @@ export const CEVRE: [number, string, string][] = [
   [32, "🏬", "AVM"],
   [64, "🕌", "Mescit"],
 ]
+/** Asistanın yer adları (worker/asistan.js → YERLER) ve bitleri. */
+const CEVRE_AD: Record<string, number> = {
+  market: 1,
+  restoran: 4,
+  kafe: 8,
+  starbucks: 128,
+  kofteciyusuf: 256,
+  akaryakit: 16,
+  avm: 32,
+  mescit: 64,
+}
+export const cevreBit = (ad: string): number | undefined => CEVRE_AD[ad]
+
 export const logoMu = (simge: string) => simge.length === 3
 
 /** İstasyonun yakınındakiler. */

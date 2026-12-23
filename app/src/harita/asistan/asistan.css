@@ -1,0 +1,65 @@
+/* Asistan penceresi: mikrofon düğmesi, cümle kutusu ve yer seçimi. */
+.as-mik {
+  display: grid;
+  place-items: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-strong);
+  color: #211e19;
+}
+
+.as-mik svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.as-mik:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.as-mik:disabled {
+  opacity: 0.5;
+}
+
+.as-mik[aria-pressed="true"] {
+  outline: 4px solid var(--gold-soft);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: as-dinle 1.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes as-dinle {
+  to {
+    outline-width: 12px;
+  }
+}
+
+.as-metin,
+.as-sec {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--input);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.as-metin {
+  field-sizing: content;
+  min-block-size: 3lh;
+  max-block-size: 7lh;
+  resize: none;
+}
+
+.as-metin:focus-visible,
+.as-sec:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}

@@ -4,6 +4,7 @@ import { durumIste } from "@/motor/durum"
 import { adaylar, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
+import { KOSULSUZ, type Kosul } from "@/lib/rotaIstegi"
 
 /** Haritadan eklenen (zorla) ve plandan çıkarılan (haric) istasyonlar. */
 type Secim = { zorla: Set<string>; haric: Set<string> }
@@ -62,29 +63,55 @@ function useSapma(veri: Veri | null, yol: Yol | null, sap: number) {
 }
 
 /** Plan durumunu kuran girdiler. */
-type Girdi = { veri: Veri | null; arac: Arac | null; ay: Ayar; yol: Yol | null; secim: Secim; sapma: Sapma }
+type Girdi = {
+  veri: Veri | null
+  arac: Arac | null
+  ay: Ayar
+  yol: Yol | null
+  secim: Secim
+  sapma: Sapma
+  kosul: Kosul
+}
 
-function useDurum({ veri, arac, ay, yol, secim, sapma }: Girdi) {
+/** Ağ süzgeci ve "her durakta" koşulu birlikte; ikisi de yoksa null. */
+function suzgec(ag: ((s: Istasyon) => boolean) | null, her: number) {
+  if (!her) return ag
+  return (s: Istasyon) => (s.y & her) === her && (!ag || ag(s))
+}
+
+function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const agOzet = useMemo(() => (veri ? veri.motor.agOzet() : { bos: true, adlar: [], ek: 0 }), [veri])
   const agSuz = ay.ag && !agOzet.bos
   const suz = useMemo(() => (veri && agSuz ? veri.motor.kullandigim() : null), [veri, agSuz])
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
     const { zorla, haric } = secim
-    const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz, zor: zorla })
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric }
-  }, [veri, yol, arac, ay, secim, suz, sapma])
+    const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, kosul.her), zor: zorla })
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir: kosul.bir }
+  }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
   return { D, agOzet, agSuz }
 }
 
-export function usePlan(veri: Veri | null, arac: Arac | null, ay: Ayar) {
+/** En iyi plan; durak koşullarıyla plan çıkmıyorsa koşulsuz plan (`kosulsuz` true olur, panel bunu yazar). */
+function useEnIyi(g: Girdi, tur: Tur) {
+  const kosullu = useDurum(g)
+  const p1 = useMemo<Plan | null>(() => (kosullu.D ? coz(kosullu.D, tur) : null), [kosullu.D, tur])
+  const kosulsuz = !p1 && !!kosullu.D && !!(g.kosul.bir || g.kosul.her)
+  const yedek = useDurum({ ...g, veri: kosulsuz ? g.veri : null, kosul: KOSULSUZ })
+  const p2 = useMemo<Plan | null>(() => (yedek.D ? coz(yedek.D, tur) : null), [yedek.D, tur])
+  return kosulsuz ? { ...kosullu, D: yedek.D, plan: p2, kosulsuz } : { ...kosullu, plan: p1, kosulsuz }
+}
+
+/** Kullanıcının planı kurarken seçtikleri. */
+type PlanGirdisi = { veri: Veri | null; arac: Arac | null; ay: Ayar; kosul: Kosul; ilkTur: Tur }
+
+export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   const [yol, setYol] = useState<Yol | null>(null)
-  const [tur, setTur] = useState<Tur>("ucuz")
+  const [tur, setTur] = useState<Tur>(ilkTur)
   const [acik, setAcik] = useState(-1)
   const [secim, setSecim] = useState(BOS)
   const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap)
-  const { D, agOzet, agSuz } = useDurum({ veri, arac, ay, yol, secim, sapma })
-  const plan = useMemo<Plan | null>(() => (D ? coz(D, tur) : null), [D, tur])
+  const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
   const alts = useMemo(
     () => (D && plan && acikDurak >= 0 ? alternatif(D, acikDurak, plan, tur) : []),
@@ -121,5 +148,6 @@ export function usePlan(veri: Veri | null, arac: Arac | null, ay: Ayar) {
     [sapmaSifirla],
   )
   const degisti = secim.zorla.size > 0 || secim.haric.size > 0
-  return { yol, tur, plan, D, acik: acikDurak, alts, ulasmaz, noktalar, sapBek, agOzet, agSuz, degisti, eylem }
+  const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar }
+  return { ...hal, sapBek, agOzet, agSuz, degisti, eylem }
 }

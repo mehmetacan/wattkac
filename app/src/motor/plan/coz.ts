@@ -31,10 +31,16 @@ type Baglam = {
   menzil: number
   /** Şarj gücüne göre doluluk-süre tablosu. */
   sureT: (kw: number) => number[]
-  /** S[i]: i. noktadan (0 başlangıç, n+1 varış) çıkış şarjına göre en iyi hal. */
+  /** S[i]: i. noktadan (0 başlangıç, n+1 varış) çıkış şarjına ve o ana dek uğranan yerlere (halAnahtari) göre en iyi hal. */
   S: Map<number, Hal>[]
   son: Son | null
 }
+
+/** Hal anahtarı: çıkış şarjı (0–100) ve uğranan istenen yerlerin maskesi (Durum.bir) tek sayıda. */
+const KAT = 1000
+const halAnahtari = (sarj: number, ugranan: number) => ugranan * KAT + sarj
+const sarji = (k: number) => k % KAT
+const ugradigi = (k: number) => Math.floor(k / KAT)
 
 function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
   const { a, en, ay } = D
@@ -111,32 +117,37 @@ const maliyet = (tur: Tur, s: Sarj) =>
 
 /** j durağında v şarjla varıp her hedefe şarj etmeyi dener; daha ucuz hali saklar. */
 function durakta(C: Baglam, kaynak: [number, number, Hal], j: number, v: number) {
-  const [i, d, st] = kaynak
+  const [i, k, st] = kaynak
+  const bir = C.D.bir ?? 0
   const x = C.ad[j - 1]
   const T = C.sureT(x.kw)
   const h = hedefler(C, v)
+  const ugranan = ugradigi(k) | (x.s.y & bir)
   for (let t = h.alt; t <= h.ust; t += 5) {
     const sh = tt(T, t) - tt(T, Math.min(99.9, v))
     const kw = ((t - v) / 100) * C.kwh * KAYIP
     const tl = kw * x.v
     const c = st.c + maliyet(C.tur, { x, kw, tl, dk: sh * 60 + x.detDk + HAZ, fazla: Math.max(0, t - h.olagan) })
-    const o = C.S[j].get(t)
-    if (!o || c < o.c) C.S[j].set(t, { c, tl: st.tl + tl, onc: [i, d], var: v, kwh: kw, sarjDk: sh * 60 })
+    const a = halAnahtari(t, ugranan)
+    const o = C.S[j].get(a)
+    if (!o || c < o.c) C.S[j].set(a, { c, tl: st.tl + tl, onc: [i, k], var: v, kwh: kw, sarjDk: sh * 60 })
   }
 }
 
-/** Varışa v şarjla ulaşan yol, sınırı karşılıyorsa ve öncekinden ucuzsa en iyi varış olur. */
-function vardi(C: Baglam, [i, d, st]: [number, number, Hal], v: number) {
-  if (v >= C.D.ay.sv && (!C.son || st.c < C.son.c)) C.son = { c: st.c, tl: st.tl, onc: [i, d], var: v }
+/** Varışa v şarjla ulaşan yol, sınırı karşılıyorsa, istenen yerlere uğradıysa ve öncekinden ucuzsa en iyi varış olur. */
+function vardi(C: Baglam, [i, k, st]: [number, number, Hal], v: number) {
+  if (ugradigi(k) !== (C.D.bir ?? 0) || v < C.D.ay.sv) return
+  if (!C.son || st.c < C.son.c) C.son = { c: st.c, tl: st.tl, onc: [i, k], var: v }
 }
 
-/** i noktasından d şarjla çıkışın menzil içindeki tüm sonraki noktalara geçişi. Zorlanan durak atlanamaz. */
-function ilerlet(C: Baglam, i: number, d: number, st: Hal) {
+/** i noktasından k haliyle (şarj, uğranan yerler) çıkışın menzil içindeki tüm sonraki noktalara geçişi. Zorlanan durak atlanamaz. */
+function ilerlet(C: Baglam, i: number, k: number, st: Hal) {
+  const d = sarji(k)
   for (let j = i + 1; j <= C.n + 1; j++) {
     if (pos(C, j) - pos(C, i) > C.menzil) return
     const v = varis(C, i, d, j)
-    if (j === C.n + 1) return vardi(C, [i, d, st], v)
-    if (v >= altSinir(C, i, j) && (v <= C.sx || zor(C, j))) durakta(C, [i, d, st], j, v)
+    if (j === C.n + 1) return vardi(C, [i, k, st], v)
+    if (v >= altSinir(C, i, j) && (v <= C.sx || zor(C, j))) durakta(C, [i, k, st], j, v)
     if (zor(C, j)) return
   }
 }
@@ -144,13 +155,13 @@ function ilerlet(C: Baglam, i: number, d: number, st: Hal) {
 /** En iyi varıştan geriye durakları toplar. */
 function duraklar(C: Baglam, son: Son): Durak[] {
   const dur: Durak[] = []
-  let [i, d] = son.onc
+  let [i, k] = son.onc
   while (i > 0) {
-    const st = C.S[i].get(d)
+    const st = C.S[i].get(k)
     const x = C.ad[i - 1]
     if (!st?.onc || st.var == null || st.kwh == null || st.sarjDk == null) break
-    dur.unshift({ x, var: st.var, cik: d, kwh: st.kwh, tl: st.kwh * x.v, sarjDk: st.sarjDk, var_t: 0, cik_t: 0 })
-    ;[i, d] = st.onc
+    dur.unshift({ x, var: st.var, cik: sarji(k), kwh: st.kwh, tl: st.kwh * x.v, sarjDk: st.sarjDk, var_t: 0, cik_t: 0 })
+    ;[i, k] = st.onc
   }
   return dur
 }
@@ -167,7 +178,7 @@ function zamanla(D: Durum, dur: Durak[]) {
 
 function coz1(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme = {}): Plan | null {
   const C = baglam(D, tur, ex, g)
-  for (let i = 0; i <= C.n; i++) for (const [d, st] of C.S[i]) ilerlet(C, i, d, st)
+  for (let i = 0; i <= C.n; i++) for (const [k, st] of C.S[i]) ilerlet(C, i, k, st)
   const son = C.son
   if (!son) return null
   const dur = duraklar(C, son)

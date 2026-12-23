@@ -1,0 +1,55 @@
+// Taslağın haritada çalıştırılması: yol üstü kurulur, menzil ve yakındaki yer süzgeci uygulanır.
+import { M, degisti, setMsg, sheetDurum } from "../cekirdek/depo"
+import { bastan } from "../cekirdek/suzme"
+import type { Yer, Yol } from "../cekirdek/tipler"
+import { yerAc } from "../cekirdek/yer"
+import { yolKur } from "../cekirdek/yol"
+
+const SAPMA_BEKLE_MS = 20_000
+const YOKLAMA_MS = 400
+const UYARI_MS = 12_000
+
+/** Yolun sapma hesapları bitince true; o arada yol değiştiyse ya da süre dolduysa false. */
+async function sapmaBitti(y: Yol | null, son = Date.now() + SAPMA_BEKLE_MS): Promise<boolean> {
+  if (!y || M.yol !== y || Date.now() > son) return false
+  if (!y.bek) return true
+  await new Promise(ok => setTimeout(ok, YOKLAMA_MS))
+  return sapmaBitti(y, son)
+}
+
+function uyar(t: string) {
+  setMsg(t, true)
+  const m = M.msg
+  setTimeout(() => {
+    if (M.msg === m) setMsg("")
+  }, UYARI_MS)
+}
+
+/** Hiç istasyon kalmadıysa: önce yer koşulu bırakılır, yine yoksa ne yapılacağı yazılır. */
+function bosKaldiysa(menzil: number | null) {
+  if (M.filtered.length) return
+  if (M.f.cevre) {
+    M.f = { ...M.f, cevre: 0 }
+    bastan()
+    if (M.filtered.length)
+      return uyar("İstediğin yerin yakınında istasyon yok; yol üstündeki diğer istasyonlar gösteriliyor.")
+  }
+  const nerede = menzil ? `Önündeki ${menzil} km'de` : "Bu yolda"
+  uyar(
+    `${nerede} süzgeçlerine uyan istasyon yok. Sapma sınırını artır ya da konum düğmesiyle en yakın istasyonlara bak.`,
+  )
+  sheetDurum("half")
+}
+
+export async function yolUstuGoster(y: Yer, menzil: number | null, cevre: number) {
+  yerAc(y)
+  M.f = { ...M.f, cevre, zincir: new Set() }
+  degisti()
+  const onceki = M.yol
+  await yolKur(y, { menzil })
+  // Konum izni yoksa ya da varış çok yakınsa yol kurulmaz: nedeni yer kartında yazar
+  if (M.yol !== onceki && (await sapmaBitti(M.yol))) {
+    bastan()
+    bosKaldiysa(menzil)
+  }
+}

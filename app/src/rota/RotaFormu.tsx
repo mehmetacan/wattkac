@@ -11,6 +11,7 @@ import { Aralik } from "@/components/yerli"
 import type { Ayar } from "@/motor/plan"
 import type { Arac, Veri, Yer } from "@/motor/veri"
 import { yerelZaman } from "./ayar"
+import { Kosullar, type KosulOz } from "./Kosullar"
 import { ARA_EN_COK, type useAraDuraklar } from "./useAraDuraklar"
 
 export type Guzergah = {
@@ -76,7 +77,7 @@ function CikisZamani({ t0, degis }: { t0: number; degis: (t: number) => void }) 
   )
 }
 
-type KartOz = {
+type KartOz = KosulOz & {
   veri: Veri | null
   g: Guzergah
   arac: Arac | null
@@ -87,7 +88,7 @@ type KartOz = {
   agOzet: AgOzet
 }
 
-function FormKarti({ veri, g, arac, benim, aracSec, ay, set, agOzet }: KartOz) {
+function FormKarti({ veri, g, arac, benim, aracSec, ay, set, agOzet, ...kosul }: KartOz) {
   return (
     <Card className="gap-3 rounded-3xl p-4">
       <Noktalar g={g} yerler={veri?.yerler ?? []} />
@@ -97,6 +98,7 @@ function FormKarti({ veri, g, arac, benim, aracSec, ay, set, agOzet }: KartOz) {
           Ara durak ekle
         </Button>
       )}
+      <Kosullar {...kosul} />
       <CikisZamani t0={ay.t0} degis={t0 => set({ t0 })} />
       <div className="grid gap-1">
         <span aria-hidden="true" className="text-xs font-medium text-muted-foreground">
