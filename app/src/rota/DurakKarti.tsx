@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { adet, saat, sayi, tl, vg } from "@/lib/bicim"
-import { cevreEmoji } from "@/lib/cevre"
+import { cevre, cevreEmoji, logoMu } from "@/lib/cevre"
 import { pretty } from "@/lib/metin"
 import { cn } from "@/lib/utils"
 import { DURUM_YAZI, durum, durumAg, durumDinle, durumSurumu } from "@/motor/durum"
@@ -169,6 +169,17 @@ function Eylemler({ id, alts, t0, eylem }: { id: string; alts: Alt[]; t0: number
   )
 }
 
+/** Yakındaki zincirler adıyla (Köfteci Yusuf, Starbucks): asistandan istenen molanın hangi durakta olduğu görünsün. */
+function Zincirler({ y }: { y: number }) {
+  return cevre(y)
+    .filter(([, simge]) => logoMu(simge))
+    .map(([bit, , ad]) => (
+      <Badge key={bit} variant="secondary" className="w-fit">
+        Yakınında {ad}
+      </Badge>
+    ))
+}
+
 /** Yakındaki olanakların simgeleri. */
 function Olanaklar({ y }: { y: number }) {
   const l = cevreEmoji(y)
@@ -248,6 +259,7 @@ export function DurakKarti({ i, acik, ...o }: Oz) {
             </button>
           </h3>
           <SarjCubugu z={o.z} />
+          <Zincirler y={s.y} />
           <Olanaklar y={s.y} />
         </div>
         {acik && <Ayrinti {...o} />}

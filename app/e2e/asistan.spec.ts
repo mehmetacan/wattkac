@@ -83,6 +83,7 @@ test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
+  await expect(plan(page).locator("[data-durak]").getByText("Yakınında Köfteci Yusuf").first()).toBeVisible()
   await expect(plan(page).getByText(/koşuluna uyan plan bulunamadı|şarjla denk gelinmiyor/)).toHaveCount(0)
 })
 
