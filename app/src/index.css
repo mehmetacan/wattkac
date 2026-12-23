@@ -300,7 +300,7 @@
 }
 
 /* Alternatif güzergâh balonu (lib/guzergahBalon.ts; harita yol üstü ve rota planlama): süre ve km, ucu çizgide.
-   Seçili güzergâh dolu mavi, diğerleri beyaz; dokununca o güzergâh seçilir.
+   Yalnızca seçili olmayan güzergâhta; dokununca o güzergâh seçilir.
    Kap 0 px kalmalı: dokunma hedefi (--hedef) kabı büyütürse balon ucundan kayar. Hedef boyu balonun kendisinde. */
 .gbx.leaflet-marker-icon {
   min-block-size: 0;
@@ -392,16 +392,6 @@
   right: -7px;
   left: auto;
   transform: rotate(-45deg);
-}
-
-.gb.sec {
-  border-color: #2563eb;
-  background: #2563eb;
-  color: #fff;
-}
-
-.gb.sec small {
-  color: #dbeafe;
 }
 
 /* ---- Temel (modern-web-guidance: hedef boyutu, odak halkası, güvenli alan, dvh) ---- */

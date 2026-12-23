@@ -116,25 +116,25 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
   await page.getByRole("button", { name: "1 km", exact: true }).click()
   await expect(page.locator("#sh-h")).toContainText("İstanbul yolunda")
   await expect(page.getByRole("slider")).toBeInViewport()
-  // Güzergâh çipleri listede değil; her güzergâhın haritada süresini yazan balonu var
+  // Güzergâh çipleri listede değil; seçili olmayan güzergâhın haritada süresini yazan balonu var
   await expect(page.getByRole("group", { name: "Güzergâh" })).toHaveCount(0)
   const balon = page.locator(".gb")
-  await expect(balon).toHaveCount(2)
-  await expect(page.locator(".gb.sec")).toContainText("9 sa 12 dk")
+  await expect(balon).toHaveCount(1)
+  await expect(balon).toContainText("9 sa 47 dk")
   if (dar(page)) {
     await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "peek")
     await expect(page.locator(".stn").first()).not.toBeInViewport()
   }
   if (dar(page)) await yarimPencere(page)
   // Harita güzergâhlara sığınca balon ekrana gelir (önceden tıklanırsa Playwright haritayı kaydırmaya çalışır)
-  const diger = balon.filter({ hasText: "9 sa 47 dk" })
-  await expect(diger).toBeInViewport()
-  await diger.click()
-  await expect(page.locator(".gb.sec")).toContainText("854 km")
+  await expect(balon).toBeInViewport()
+  await balon.click()
+  await expect(balon).toHaveCount(1)
+  await expect(balon).toContainText("9 sa 12 dk")
   await expect(page.getByText(/İstanbul yolu · \d+ istasyon/)).toBeVisible()
   // Yola yakın dokunuş da seçer: çizginin 12 px yanı
   await yolaDokun(page)
-  await expect(page.locator(".gb.sec")).toContainText("9 sa 12 dk")
+  await expect(balon).toContainText("9 sa 47 dk")
   if (!dar(page)) return
   await page.locator("#sh-h").getByText("Listele").click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")

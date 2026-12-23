@@ -295,20 +295,19 @@ export function yolTik(yer: L.LatLng) {
 const altCizgiler = (y: Yol) =>
   (y.alt || []).flatMap((a, i) => (i === y.ai ? [] : [L.polyline(a.p, GUZ_KENAR), L.polyline(a.p, GUZ_ALT)]))
 
-/** Her güzergâhın süresini ve uzunluğunu yazan balon (yalnızca birden çok güzergâh varken). */
+/** Seçili olmayan güzergâhların süresini ve uzunluğunu yazan balon; dokununca o güzergâh seçilir. */
 function balonlar(y: Yol) {
-  const alt = y.alt
-  if (!alt || alt.length < 2) return []
+  const alt = y.alt || []
   const yerler = balonYerleri(alt)
-  return alt.map((a, i) =>
-    L.marker(yerler[i], {
-      icon: balonIkon(a, i === y.ai),
-      title: balonAdi(a, i === y.ai),
-      zIndexOffset: i === y.ai ? 2600 : 2500,
-    }).on("click", e => {
-      L.DomEvent.stop(e)
-      yolAltSec(i)
-    }),
+  return alt.flatMap((a, i) =>
+    i === y.ai
+      ? []
+      : [
+          L.marker(yerler[i], { icon: balonIkon(a), title: balonAdi(a), zIndexOffset: 2500 }).on("click", e => {
+            L.DomEvent.stop(e)
+            yolAltSec(i)
+          }),
+        ],
   )
 }
 

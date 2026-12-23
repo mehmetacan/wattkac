@@ -72,8 +72,8 @@ export const Balonlar = memo(function Balonlar({ yol, plan, alts, noktalar, sec 
     <Marker
       key={`b${a.km}|${a.dk}`}
       position={yerler[n].yer}
-      icon={balonIkon(a, false, yerler[n].yon)}
-      title={balonAdi(a, false)}
+      icon={balonIkon(a, yerler[n].yon)}
+      title={balonAdi(a)}
       zIndexOffset={1500}
       eventHandlers={{ click: () => sec(i) }}
     />
