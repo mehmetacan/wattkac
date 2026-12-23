@@ -15,6 +15,10 @@ const YAKLASIK_KAT = 2.4
 const PARK_DK = 2
 /** Fiyatı bilinen aday yoksa varsayılan kWh fiyatı, TL. */
 const VARSAYILAN_FIYAT = 12
+/** Yolda bir kez istenen yer için sapma sınırı en az bu kadardır, km: o yerler çoğu kez yolun hemen üstünde değildir. */
+const MOLA_SAPMA = 3
+/** İstasyonun sapma sınırı, m. */
+const sapmaSiniri = (s: Istasyon, sap: number, bir: number) => (s.y & bir ? Math.max(sap, MOLA_SAPMA) : sap) * 1000
 
 /** Yola yakın (sapma sınırının yarısı + 300 m), çalışan, tanınan DC istasyonun yol üstü yeri; değilse null. */
 const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => {
@@ -30,11 +34,13 @@ type Secim = {
   suz: ((s: Istasyon) => boolean) | null
   /** Haritadan "durak olarak ekle" ile seçilenler: sapma, güç ve ağ süzgecine bakılmadan aday olur. */
   zor?: Set<string>
+  /** Yolda bir kez istenen yerler (Durum.bir). */
+  bir?: number
 }
 
 /** Sapma (gerçek ya da yaklaşık), güç ve ağ süzgeci. */
 function uygun(s: Istasyon, off: number, o: Secim) {
-  const sapM = o.ay.sap * 1000
+  const sapM = sapmaSiniri(s, o.ay.sap, o.bir ?? 0)
   const g = o.sapC.get(s.id)
   if (Array.isArray(g) ? g[0] > sapM : off * YAKLASIK_KAT > sapM) return false
   if ((s.kw || 50) < o.ay.guc) return false
@@ -46,17 +52,19 @@ type Ham = { s: Istasyon; pos: number; off: number }
 /** İstasyonun yol üstü yeri; zorlanan her durumda, diğeri süzgeçlerden geçerse. */
 function yolYeri(y: Yol, s: Istasyon, o: Secim) {
   if (o.zor?.has(s.id)) return y.m.get(s.id)
-  const r = ilkSuz(y, s, o.ay.sap * 1000)
+  const r = ilkSuz(y, s, sapmaSiniri(s, o.ay.sap, o.bir ?? 0))
   return r && uygun(s, r[1], o) ? r : null
 }
 
-/** Aynı ağın aynı yerdeki (yaklaşık 150 m) cihazlarından en güçlüsü tek aday olur; zorlananlar ayrı. */
+/** Aynı ağın aynı yerdeki (yaklaşık 150 m) cihazlarından en güçlüsü tek aday olur; zorlananlar ve istenen yerdekiler ayrı. */
 function tekillestir(y: Yol, st: Istasyon[], o: Secim) {
   const byk = new Map<string, Ham>()
   for (const s of st) {
     const r = yolYeri(y, s, o)
     if (!r) continue
-    const k = o.zor?.has(s.id) ? "z|" + s.id : s.brand + "|" + ((s.lat * 700) | 0) + "|" + ((s.lon * 550) | 0)
+    const k = o.zor?.has(s.id)
+      ? "z|" + s.id
+      : s.brand + "|" + ((s.lat * 700) | 0) + "|" + ((s.lon * 550) | 0) + "|" + (s.y & (o.bir ?? 0))
     const eski = byk.get(k)
     if (!eski || (s.kw || 0) > (eski.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] })
   }
@@ -110,6 +118,8 @@ async function grupSapmasi(y: Yol, g: Istasyon[], sinyal: AbortSignal) {
 type SapmaIstegi = {
   /** Yoldan en fazla sapma, km. */
   sap: number
+  /** Yolda bir kez istenen yerler (Durum.bir). */
+  bir: number
   sapC: SapC
   haber: (kalan: number) => void
   sinyal: AbortSignal
@@ -117,8 +127,7 @@ type SapmaIstegi = {
 
 /** Adayların gerçek sapması (40'lık gruplar, aynı anda 3 istek); her grup bitince kalan grup sayısı bildirilir. */
 export async function sapmaAl(y: Yol, st: Istasyon[], o: SapmaIstegi) {
-  const sapM = o.sap * 1000
-  const iste = st.filter(s => ilkSuz(y, s, sapM) && !o.sapC.has(s.id))
+  const iste = st.filter(s => ilkSuz(y, s, sapmaSiniri(s, o.sap, o.bir)) && !o.sapC.has(s.id))
   if (!iste.length) return
   const gr: Istasyon[][] = []
   for (let i = 0; i < iste.length; i += SAPMA_GRUP) gr.push(iste.slice(i, i + SAPMA_GRUP))

@@ -57,16 +57,17 @@ export async function taslakKur(i: AsistanIstegi): Promise<Taslak | string> {
   const arac = await aracAl()
   const ay = ayarOku()
   const m = menzilBul(i, arac, ay)
+  const kosul = { bir: maske(i.birDurakta), her: maske(i.herDurakta) }
   return {
-    // Yol üstü hep bulunulan yerden başlar: başka başlangıç söylendiyse rota planlanır
-    tur: i.tur === "yolustu" && !yer.a ? "yolustu" : "rota",
+    // Yol üstü hep bulunulan yerden başlar ve durak seçmez: başka başlangıç ya da yolda bir mola istendiyse rota planlanır
+    tur: i.tur === "yolustu" && !yer.a && !kosul.bir ? "yolustu" : "rota",
     ...yer,
     arac,
     s0: sarjBul(i, arac, ay),
     sv: i.varisSarj,
     menzil: m.km,
     menzilNotu: m.not,
-    kosul: { bir: maske(i.birDurakta), her: maske(i.herDurakta) },
+    kosul,
     plan: i.tercih ?? "ucuz",
     yapilamayan: i.yapilamayan,
   }

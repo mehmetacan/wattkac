@@ -1,6 +1,9 @@
 // Rota planlama motorunun veri türleri.
 import type { Arac, Fiyat, Istasyon, Yer } from "../veri"
 
+/** Yolda bir kez istenen yere (yemek, kahve…) bu şarj aralığında varılır, %: mola sürerken batarya da dolsun. */
+export const MOLA: readonly [number, number] = [10, 40]
+
 /** Kullanıcının plan tercihleri; yüzdeler batarya doluluğu (SoC). */
 export type Ayar = {
   /** Başlangıç şarjı. */

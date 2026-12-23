@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import type { Arac, Istasyon } from "../veri"
-import { coz } from "./coz"
+import { coz, molaDisi } from "./coz"
 import { enerji } from "./enerji"
 import { ADIM } from "./profil"
 import type { Aday, Ayar, Durum, Yol } from "./tipler"
@@ -148,6 +148,21 @@ describe("coz", () => {
     expect(kimler(180, 256)).toEqual(["kofteci"])
     // Yolda böyle bir yer yoksa plan çıkmaz (çağıran, koşulsuz planı uyarıyla gösterir)
     expect(coz(durum(300, l, { bir: 64 }), "ucuz")).toBeNull()
+  })
+
+  test("mola yerine %10–40 şarjla varılır; erken gelen yerine uygun olanı seçilir", () => {
+    const l = [yerli("erken", 40, 5, 256), aday("ara", 150, 9), yerli("uygun", 200, 15, 256), aday("son", 330, 9)]
+    const pl = coz(durum(450, l, { bir: 256 }), "ucuz")
+    const z = pl?.dur.find(d => d.x.s.y & 256 && d.x.s.id === "uygun")
+    expect(z?.var).toBeGreaterThanOrEqual(10)
+    expect(z?.var).toBeLessThanOrEqual(40)
+    expect(molaDisi(pl?.dur ?? [], 256)).toBeUndefined()
+  })
+
+  test("aralıkta denk gelinmiyorsa yine uğranır ve bildirilir", () => {
+    const pl = coz(durum(100, [yerli("yakin", 40, 9, 256)], { bir: 256 }), "ucuz")
+    expect(pl?.dur.map(d => d.x.s.id)).toEqual(["yakin"])
+    expect(molaDisi(pl?.dur ?? [], 256)?.x.s.id).toBe("yakin")
   })
 
   test("plandan çıkarılan istasyon kullanılmaz", () => {

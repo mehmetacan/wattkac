@@ -7,7 +7,8 @@ import { IC } from "@/components/simge"
 import { acan } from "@/components/yerli"
 import { aracAd } from "@/lib/aracAra"
 import { adet, saat, sure, tl, vg } from "@/lib/bicim"
-import type { Ayar, Alt, Enerji, Plan, Yol } from "@/motor/plan"
+import { cevre } from "@/lib/cevre"
+import { MOLA, molaDisi, type Ayar, type Alt, type Enerji, type Plan, type Yol } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
 import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
 import { Kosullar, type KosulOz } from "./Kosullar"
@@ -101,6 +102,19 @@ function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc
     <Uyari tercihAc={tercihAc}>
       Plan çıksın diye istasyonlara en az %{si} yerine <b>%{siG}</b> şarjla varılıyor.
     </Uyari>
+  )
+}
+
+/** Yolda bir kez istenen yere şarjın dolmasına uygun olmayan dolulukla varılıyorsa söylenir. */
+function MolaNotu({ plan, bir, bek }: { plan: Plan | null; bir: number; bek: number }) {
+  const z = plan && molaDisi(plan.dur, bir)
+  if (!z || bek) return null
+  const yer = cevre(z.x.s.y & bir).map(([, , ad]) => ad)
+  return (
+    <p role="status" className="rounded-xl bg-secondary px-3 py-2 text-[13px] leading-snug text-muted-foreground">
+      Bu yolda {yer.join(", ")} durağına %{MOLA[0]}–{MOLA[1]} şarjla denk gelinmiyor; %{Math.round(z.var)} ile
+      varıyorsun.
+    </p>
   )
 }
 
@@ -242,6 +256,7 @@ export function PlanPanel(p: Oz) {
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
       <Kosullar kosul={p.kosul} kosulSec={p.kosulSec} />
       {p.kosulsuz && !p.sapBek && <KosulUyarisi tercihAc={p.tercihAc} />}
+      <MolaNotu plan={plan} bir={p.kosul.bir} bek={p.sapBek} />
       <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
       {plan?.siG != null && <SinirUyarisi si={ay.si} siG={plan.siG} tercihAc={p.tercihAc} />}
       {p.sapBek > 0 && (

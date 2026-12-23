@@ -5,9 +5,9 @@ import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { AltPencere } from "@/components/yerli"
 import { an } from "@/lib/olay"
-import { useSes } from "../cekirdek/ses"
 import { asistanSor } from "./istek"
 import "./asistan.css"
+import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
 import { taslakKur, type Taslak } from "./taslak"
 
@@ -53,16 +53,16 @@ function useAsistan() {
 }
 type Hal = ReturnType<typeof useAsistan>
 
-/** Mikrofon düğmesi; tarayıcı ses tanımayı desteklemiyorsa çizilmez. */
+/** Mikrofon düğmesi: duraksamalarda dinlemeyi sürdürür, yeniden dokununca söylenen gönderilir. Tarayıcı ses tanımayı desteklemiyorsa çizilmez. */
 function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boolean }) {
-  const ses = useSes(soyle)
+  const ses = useDinle(soyle)
   if (!ses.var) return null
   return (
     <div className="grid justify-items-center gap-1">
       <button
         type="button"
         className="as-mik"
-        aria-label={ses.dinliyor ? "Dinlemeyi durdur" : "Sesle söyle"}
+        aria-label={ses.dinliyor ? "Bitir ve gönder" : "Sesle söyle"}
         aria-pressed={ses.dinliyor}
         disabled={kapali}
         onClick={ses.bas}

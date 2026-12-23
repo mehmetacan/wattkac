@@ -41,7 +41,7 @@ function yolYakini(st: Istasyon[], yol: Yol) {
 }
 
 /** Adayların gerçek sapmasını ister; sapma sınırı büyüyünce yeni adaylar için de. Yeni yolda önbellek sıfırlanır. */
-function useSapma(veri: Veri | null, yol: Yol | null, sap: number) {
+function useSapma(veri: Veri | null, yol: Yol | null, sap: number, bir: number) {
   const [sapma, setSapma] = useState(yeniSapma)
   const [bek, setBek] = useState(0)
   const c = sapma.c
@@ -53,11 +53,11 @@ function useSapma(veri: Veri | null, yol: Yol | null, sap: number) {
       setBek(k)
       setSapma(s => ({ c: s.c, n: s.n + 1 }))
     }
-    sapmaAl(yol, veri.st, { sap, sapC: c, haber, sinyal: ac.signal }).finally(() => {
+    sapmaAl(yol, veri.st, { sap, bir, sapC: c, haber, sinyal: ac.signal }).finally(() => {
       if (!ac.signal.aborted) setBek(0)
     })
     return () => ac.abort()
-  }, [veri, yol, sap, c])
+  }, [veri, yol, sap, bir, c])
   const sifirla = useCallback(() => setSapma(yeniSapma()), [])
   return { sapma, bek, sifirla }
 }
@@ -86,8 +86,9 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
     const { zorla, haric } = secim
-    const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, kosul.her), zor: zorla })
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir: kosul.bir }
+    const { bir, her } = kosul
+    const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, her), zor: zorla, bir })
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir }
   }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
   return { D, agOzet, agSuz }
 }
@@ -110,7 +111,7 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   const [tur, setTur] = useState<Tur>(ilkTur)
   const [acik, setAcik] = useState(-1)
   const [secim, setSecim] = useState(BOS)
-  const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap)
+  const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap, kosul.bir)
   const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
   const alts = useMemo(

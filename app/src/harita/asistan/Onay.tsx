@@ -6,6 +6,7 @@ import { Aralik } from "@/components/yerli"
 import { aracAd } from "@/lib/aracAra"
 import { cevre } from "@/lib/cevre"
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
+import { MOLA } from "@/motor/plan/tipler"
 import type { Yer } from "../cekirdek/tipler"
 import { rotaLink } from "../cekirdek/yer"
 import type { Taslak } from "./taslak"
@@ -39,6 +40,7 @@ function Varis({ l, i, sec }: { l: Yer[]; i: number; sec: (i: number) => void })
 
 const rotaSatirlari = (t: Taslak) => [
   ["Araç", t.arac ? aracAd(t.arac) : "Kayıtlı değil, sonraki ekranda seçersin"],
+  ["Mola", t.kosul.bir ? `%${MOLA[0]}–${MOLA[1]} şarjla varılacak istasyonda` : ""],
   ["Plan", t.plan === "hizli" ? "En hızlı" : "En ucuz"],
 ]
 
@@ -111,7 +113,7 @@ function YolUstuOnayi({ t, duzelt, bitir }: Oz) {
     e.preventDefault()
     const n = parseInt(km, 10)
     bitir()
-    void yolUstuGoster(t.varislar[i], n > 0 ? n : null, t.kosul.bir | t.kosul.her)
+    void yolUstuGoster(t.varislar[i], n > 0 ? n : null, t.kosul.her)
   }
   return (
     <form className="space-y-4 pb-3" onSubmit={goster}>

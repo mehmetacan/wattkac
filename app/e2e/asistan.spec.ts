@@ -75,6 +75,17 @@ test("rota: araç kayıtlı değilse form açılır ve araç istenir", async ({ 
   await expect(page.getByRole("button", { name: /^Yolda bir kez: Köfteci Yusuf/ })).toBeVisible()
 })
 
+test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10–40 şarjla varılır", async ({ page }) => {
+  await asistanKur(page, { tur: "yolustu", sarj: 60, birDurakta: ["kofteciyusuf"] })
+  const d = await sor(page, "İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum")
+  await expect(d.getByText("%10–40 şarjla varılacak istasyonda")).toBeVisible()
+  await d.getByRole("link", { name: "Rotayı planla" }).click()
+  await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
+  await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
+  await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
+  await expect(plan(page).getByText(/koşuluna uyan plan bulunamadı|şarjla denk gelinmiyor/)).toHaveCount(0)
+})
+
 test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
   await asistanKur(page, { tur: "yolustu", menzilKm: 200 })
   const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
