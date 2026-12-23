@@ -1,26 +1,17 @@
-KAÇ ŞARJ UYGULAMAN VAR? · 18,4 sn · Seslendirme metni (39 kelime)
-Ton: Dert yanar gibi başla, sonra rahatla. WattKaç "vat kaç" diye okunur. Köşeli parantez: sahnenin başı–sonu (saniye).
+KAÇ ŞARJ UYGULAMAN VAR? · 18,8 sn · Seslendirme (SpeechGenAI, Fast)
+Sesler: Aslı · Sarp · Celal. Köşeli parantez: konuşmanın başladığı saniye.
 
-[00,0–03,2] Telefona uygulama yağar
-Telefonunda kaç tane şarj uygulaması var?
-
-[03,2–06,8] İstanbul haritası
-Ağ ağ gezme; istasyonların hepsi tek haritada.
-
-[06,8–10,0] Liste
-Kaç lira, kaç kilovat, kaç kilometre ötede…
-
-[10,0–13,2] İstasyon detayı
-Boş mu, yanında kahve var mı; hepsi burada.
-
-[13,2–15,6] Uygulamalar tek simgede birleşir
-İstasyon ararken tek yer yeter.
-
-[15,6–18,4] Kapanış
-Önce WattKaç'a bak, sonra şarja git.
-
-DÜZ OKUMA
-Telefonunda kaç tane şarj uygulaması var? Ağ ağ gezme; istasyonların hepsi tek haritada. Kaç lira, kaç kilovat, kaç kilometre ötede… Boş mu, yanında kahve var mı; hepsi burada. İstasyon ararken tek yer yeter. Önce WattKaç'a bak, sonra şarja git.
+[00,1] Aslı: Kaç tane şarj uygulaman var?
+[02,1] Sarp: On altı!
+[03,7] Celal: Ağ ağ gezme, hepsi tek haritada.
+[07,4] Aslı: Kaç lira?
+[08,3] Sarp: Yazıyor.
+[10,3] Aslı: Boş mu?
+[11,1] Sarp: Yazıyor.
+[11,7] Aslı: Kahve var mı?
+[12,6] Sarp: Onu da yazıyor!
+[14,4] Celal: Söylemiştim!
+[16,4] Celal: Önce WattKaç'a bak.
 
 BİLGİ
 Anlık boş/dolu bilgisi her ağda yok.

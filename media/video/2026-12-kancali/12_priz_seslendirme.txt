@@ -1,23 +1,12 @@
-YANLIŞ PRİZ · 17,2 sn · Seslendirme metni (31 kelime)
-Ton: "Beş dakikaya dolar"ı kendinden emin söyle, sonra esne. WattKaç "vat kaç" diye okunur. Köşeli parantez: sahnenin başı–sonu (saniye).
+YANLIŞ PRİZ · 18,1 sn · Seslendirme (SpeechGenAI, Fast)
+Sesler: Celal · Sarp · Aslı. Köşeli parantez: konuşmanın başladığı saniye.
 
-[00,0–04,8] Üç batarya farklı hızda dolar
-Aynı araba, aynı şarj. Biri yirmi dakika, biri neredeyse dört saat!
-
-[04,8–07,4] Gece, araba uyur
-"Beş dakikaya dolar bu…" demiştin.
-
-[07,4–11,0] AC, sonra DC+ seçilir
-Acelen varsa DC artıya bas.
-
-[11,0–14,4] En güçlü üstte
-En güçlüsü listenin en üstünde.
-
-[14,4–17,2] Kapanış
-Takmadan önce harfine bak. WattKaç.
-
-DÜZ OKUMA
-Aynı araba, aynı şarj. Biri yirmi dakika, biri neredeyse dört saat! "Beş dakikaya dolar bu…" demiştin. Acelen varsa DC artıya bas. En güçlüsü listenin en üstünde. Takmadan önce harfine bak. WattKaç.
+[00,9] Celal: Biri yirmi dakika, biri neredeyse dört saat!
+[05,0] Sarp: Beş dakikaya dolar bu.
+[07,0] Aslı: Gece oldu!
+[09,0] Celal: Acelen varsa DC artı.
+[13,2] Celal: En güçlüsü en üstte.
+[15,6] Aslı: Takmadan önce harfine bak.
 
 BİLGİ
 Süreler 40 kWh ÷ güç ile hesaplandı; aracın kendi sınırı ve batarya doluluğu süreyi uzatabilir.

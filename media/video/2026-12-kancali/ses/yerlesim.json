@@ -43,5 +43,152 @@
       { "ses": "04_yeter_celal.mp3", "kes": [7.2, 9.3], "sahne": 16.45 },
       { "ses": "04_yeter_celal.mp3", "kes": [9.88, 10.48], "sahne": 18.7 }
     ]
+  },
+  "05_tipler": {
+    "anlatici": "Nihat · Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "05_tipler_nihat.mp3", "kes": [0, 2.58], "sahne": 0.1 },
+      { "ses": "05_tipler_nihat.mp3", "kes": [2.97, 4.56], "sahne": 2.8 },
+      { "ses": "05_tipler_nihat.mp3", "kes": [5.12, 6.56], "sahne": 4.65 },
+      { "ses": "05_tipler_nihat.mp3", "kes": [7.13, 9.17], "sahne": 6.6 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [1.1, 3.06], "sahne": 8.8 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [3.39, 4.56], "sahne": 11.6 },
+      { "ses": "ortak_asli_a.mp3", "kes": [0, 0.62], "sahne": 12.85 },
+      { "ses": "ortak_celal_a.mp3", "kes": [8.51, 9.31], "sahne": 15.8 },
+      { "ses": "ortak_asli_a.mp3", "kes": [1.0, 2.04], "sahne": 18.35 },
+      { "ses": "03_hizli.mp3", "kes": [10.45, 10.99], "sahne": 19.75 }
+    ]
+  },
+  "06_quiz": {
+    "anlatici": "Celal · Sarp · Aslı (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_celal_a.mp3", "kes": [0.18, 2.1], "sahne": 0.05 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [4.87, 5.69], "sahne": 2.1 },
+      { "ses": "ortak_asli_a.mp3", "kes": [2.39, 3.2], "sahne": 3.0 },
+      { "ses": "ortak_celal_a.mp3", "kes": [2.47, 3.85], "sahne": 5.2 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [6.34, 7.18], "sahne": 6.7 },
+      { "ses": "ortak_celal_a.mp3", "kes": [3.9, 5.22], "sahne": 8.2 },
+      { "ses": "ortak_asli_a.mp3", "kes": [3.6, 4.87], "sahne": 11.8 },
+      { "ses": "ortak_celal_a.mp3", "kes": [5.31, 6.52], "sahne": 15.3 },
+      { "ses": "03_hizli.mp3", "kes": [10.45, 10.99], "sahne": 16.85 }
+    ]
+  },
+  "07_dolu": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_sarp_a.mp3", "kes": [8.34, 9.24], "sahne": 0 },
+      { "ses": "ortak_asli_a.mp3", "kes": [5.41, 6.32], "sahne": 1.0 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [9.85, 10.8], "sahne": 2.1 },
+      { "ses": "ortak_celal_a.mp3", "kes": [6.77, 8.24], "sahne": 4.3 },
+      { "ses": "ortak_celal_a.mp3", "kes": [8.51, 9.31], "sahne": 7.8 },
+      { "ses": "ortak_asli_a.mp3", "kes": [6.78, 7.54], "sahne": 10.95 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [10.95, 11.76], "sahne": 11.85 },
+      { "ses": "ortak_asli_a.mp3", "kes": [8.0, 8.47], "sahne": 12.85 },
+      { "ses": "ortak_celal_a.mp3", "kes": [9.54, 10.79], "sahne": 14.1 }
+    ]
+  },
+  "08_anne": {
+    "anlatici": "Nadide · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "08_anne_nadide.mp3", "kes": [0, 1.37], "sahne": 0.05 },
+      { "ses": "08_anne_celal.mp3", "kes": [0, 0.76], "sahne": 1.6 },
+      { "ses": "08_anne_nadide.mp3", "kes": [1.49, 2.42], "sahne": 2.5 },
+      { "ses": "08_anne_nadide.mp3", "kes": [2.45, 3.55], "sahne": 3.55 },
+      { "ses": "08_anne_celal.mp3", "kes": [0.95, 1.95], "sahne": 4.85 },
+      { "ses": "08_anne_celal.mp3", "kes": [2.33, 3.55], "sahne": 6.8 },
+      { "ses": "08_anne_celal.mp3", "kes": [3.86, 4.32], "sahne": 10.4 },
+      { "ses": "08_anne_celal.mp3", "kes": [4.77, 5.39], "sahne": 11.4 },
+      { "ses": "08_anne_celal.mp3", "kes": [5.95, 6.9], "sahne": 13.9 },
+      { "ses": "08_anne_nadide.mp3", "kes": [3.67, 4.97], "sahne": 16.0 },
+      { "ses": "08_anne_nadide.mp3", "kes": [5.21, 6.1], "sahne": 17.45 },
+      { "ses": "08_anne_celal.mp3", "kes": [7.0, 8.28], "sahne": 19.1 }
+    ]
+  },
+  "09_asistan": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_sarp_b.mp3", "kes": [0, 4.11], "sahne": 0.05 },
+      { "ses": "ortak_asli_b.mp3", "kes": [0, 1.38], "sahne": 5.0 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [4.11, 5.05], "sahne": 6.7 },
+      { "ses": "ortak_asli_b.mp3", "kes": [1.75, 2.71], "sahne": 9.0 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [5.18, 6.1], "sahne": 13.2 },
+      { "ses": "ortak_celal_b.mp3", "kes": [0, 1.52], "sahne": 15.5 },
+      { "ses": "ortak_celal_b.mp3", "kes": [1.87, 3.28], "sahne": 18.3 }
+    ]
+  },
+  "10_uygulama": {
+    "anlatici": "Aslı · Sarp · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_asli_b.mp3", "kes": [3.19, 4.82], "sahne": 0.1 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [6.27, 6.84], "sahne": 2.1 },
+      { "ses": "ortak_celal_b.mp3", "kes": [3.71, 5.68], "sahne": 3.7 },
+      { "ses": "ortak_asli_b.mp3", "kes": [4.82, 5.49], "sahne": 7.4 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [6.88, 7.36], "sahne": 8.3 },
+      { "ses": "ortak_asli_b.mp3", "kes": [5.81, 6.46], "sahne": 10.3 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [6.88, 7.36], "sahne": 11.05 },
+      { "ses": "ortak_asli_b.mp3", "kes": [6.74, 7.51], "sahne": 11.7 },
+      { "ses": "ortak_sarp_b.mp3", "kes": [7.38, 8.18], "sahne": 12.55 },
+      { "ses": "01_cuzdan.mp3", "kes": [7.95, 8.72], "sahne": 14.4 },
+      { "ses": "ortak_celal_b.mp3", "kes": [6.0, 6.97], "sahne": 16.4 }
+    ]
+  },
+  "11_katalog": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_sarp_c.mp3", "kes": [0.1, 1.77], "sahne": 0.1 },
+      { "ses": "ortak_asli_c.mp3", "kes": [0, 1.24], "sahne": 2.3 },
+      { "ses": "ortak_sarp_c.mp3", "kes": [2.67, 4.24], "sahne": 3.7 },
+      { "ses": "ortak_celal_b.mp3", "kes": [7.25, 9.64], "sahne": 6.1 },
+      { "ses": "04_yeter_celal.mp3", "kes": [5.98, 7.05], "sahne": 10.5 },
+      { "ses": "ortak_celal_b.mp3", "kes": [9.65, 11.13], "sahne": 13.4 },
+      { "ses": "ortak_asli_c.mp3", "kes": [1.55, 3.13], "sahne": 16.0 },
+      { "ses": "03_hizli.mp3", "kes": [10.45, 10.99], "sahne": 17.8 }
+    ]
+  },
+  "12_priz": {
+    "anlatici": "Celal · Sarp · Aslı (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "ortak_celal_a.mp3", "kes": [11.2, 13.62], "sahne": 0.9 },
+      { "ses": "ortak_sarp_c.mp3", "kes": [4.32, 6.12], "sahne": 5.0 },
+      { "ses": "ortak_asli_c.mp3", "kes": [3.4, 4.48], "sahne": 7.0 },
+      { "ses": "ortak_celal_a.mp3", "kes": [13.88, 15.5], "sahne": 9.0 },
+      { "ses": "ortak_celal_a.mp3", "kes": [15.71, 16.87], "sahne": 13.2 },
+      { "ses": "ortak_asli_c.mp3", "kes": [4.84, 6.38], "sahne": 15.6 }
+    ]
+  },
+  "13_pahali": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "yeni_sarp.mp3", "kes": [0, 2.4], "sahne": 0.05 },
+      { "ses": "yeni_asli.mp3", "kes": [0, 2.71], "sahne": 2.55 },
+      { "ses": "yeni_sarp.mp3", "kes": [2.82, 3.7], "sahne": 5.3 },
+      { "ses": "yeni_celal.mp3", "kes": [0, 1.55], "sahne": 6.7 },
+      { "ses": "yeni_celal.mp3", "kes": [1.82, 2.87], "sahne": 9.2 },
+      { "ses": "yeni_sarp.mp3", "kes": [4.08, 5.42], "sahne": 11.85 },
+      { "ses": "04_yeter_celal.mp3", "kes": [9.9, 10.48], "sahne": 14.7 }
+    ]
+  },
+  "14_yuzde": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "yeni_sarp.mp3", "kes": [5.82, 7.35], "sahne": 0.05 },
+      { "ses": "yeni_asli.mp3", "kes": [2.9, 4.67], "sahne": 1.65 },
+      { "ses": "yeni_sarp.mp3", "kes": [7.92, 8.66], "sahne": 3.6 },
+      { "ses": "yeni_celal.mp3", "kes": [3.06, 4.86], "sahne": 5.3 },
+      { "ses": "yeni_asli.mp3", "kes": [4.95, 6.55], "sahne": 7.5 },
+      { "ses": "yeni_sarp.mp3", "kes": [9.47, 10.37], "sahne": 9.6 },
+      { "ses": "yeni_celal.mp3", "kes": [4.87, 5.76], "sahne": 12.4 }
+    ]
+  },
+  "15_klima": {
+    "anlatici": "Sarp · Aslı · Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "ses": "yeni_sarp.mp3", "kes": [10.98, 12.74], "sahne": 0.05 },
+      { "ses": "yeni_asli.mp3", "kes": [6.86, 7.73], "sahne": 1.95 },
+      { "ses": "yeni_sarp.mp3", "kes": [13.08, 13.97], "sahne": 3.0 },
+      { "ses": "yeni_celal.mp3", "kes": [5.78, 7.22], "sahne": 5.2 },
+      { "ses": "ortak_sarp_a.mp3", "kes": [9.85, 10.8], "sahne": 8.95 },
+      { "ses": "03_hizli.mp3", "kes": [10.45, 10.99], "sahne": 11.8 }
+    ]
   }
 }

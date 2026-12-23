@@ -40,14 +40,14 @@ const VIDEO = {
     kayit: { konum: ANKARA, yol: "/harita/", profil: null, ag: canli, hazir: async k => { await k.p.mouse.move(195, 330); for (let i = 0; i < 9; i++) { await k.p.mouse.wheel(0, 240); await bekle(380); } await bekle(1800); }, akis: async (k, s) => {
       await s("turkiye", 3.4, async () => { await bekle(300); for (const [x0, x1, n] of [[120, 300, 26], [300, 90, 34]]) { await k.p.mouse.move(x0, 330); await k.p.mouse.down(); for (let i = 1; i <= n; i++) { await k.p.mouse.move(x0 + (x1 - x0) * i / n, 330); await bekle(28); } await bekle(120); await k.p.mouse.up(); await bekle(350); } });
       await s("yakin", 3.8, async () => { await k.dokun(k.dugme("Konumuma git")); await k.kes(() => bekle(2200)); await bekle(900); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(500); await k.dokun("#handle .lst-ac"); await bekle(1300); }); } },
-    akis: [["cizim", 5.4, "Türkiye'de kaç<br><i>şarj istasyonu</i> var?", "quiz"], ["cizim", 2.4, "WattKaç haritasında<br><i>şu an</i>", "sayac"], ["tel", 3.4, "Edirne'den Kars'a<br><i>hepsi tek haritada</i>", "turkiye"], ["tel", 3.8, "Kendi mahallene in,<br><i>fiyatını gör</i>", "yakin"],
+    akis: [["cizim", 5.1, "Türkiye'de kaç<br><i>şarj istasyonu</i> var?", "quiz"], ["cizim", 2.7, "WattKaç haritasında<br><i>şu an</i>", "sayac"], ["tel", 3.4, "Edirne'den Kars'a<br><i>hepsi tek haritada</i>", "turkiye"], ["tel", 3.8, "Kendi mahallene in,<br><i>fiyatını gör</i>", "yakin"],
       ["son", 3.0, "En yakını sana<br><i>kaç km?</i>", "son", { yer: "Yoruma yaz" }]] },
   uygulama: { veri: {}, kapak: 2.8,
     kayit: { konum: KADIKOY, yol: "/harita/", profil: null, ag: canli, akis: async (k, s) => {
       await s("harita", 3.6, async () => { await bekle(300); await k.p.mouse.move(250, 380); await k.p.mouse.down(); for (let i = 1; i <= 34; i++) { await k.p.mouse.move(250 - 130 * i / 34, 380 - 110 * i / 34); await bekle(30); } await bekle(120); await k.p.mouse.up(); await bekle(1000); });
       await s("liste", 3.2, async () => { await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(300); await k.dokun("#handle .lst-ac"); await bekle(700); await k.kaydir("#sh-b", 0, 260, 1100); await bekle(500); });
       await s("detay", 3.2, async () => { await k.dokun(k.p.locator(".stn", { hasText: "WAT Mobilite" }).first()); await bekle(2400); }); } },
-    akis: [["cizim", 3.2, "Telefonunda kaç tane<br><i>şarj uygulaması</i> var?", "yigin"], ["tel", 3.6, "Ağ ağ gezme,<br><i>hepsi tek haritada</i>", "harita"], ["tel", 3.2, "Kaç TL, kaç kW,<br><i>kaç km ötede?</i>", "liste"], ["tel", 3.2, "Boş mu, yanında<br><i>kahve var mı?</i>", "detay"],
+    akis: [["cizim", 3.2, "Telefonunda kaç tane<br><i>şarj uygulaması</i> var?", "yigin"], ["tel", 3.6, "Ağ ağ gezme,<br><i>hepsi tek haritada</i>", "harita"], ["tel", 3.2, "Kaç TL, kaç kW,<br><i>kaç km ötede?</i>", "liste"], ["tel", 3.6, "Boş mu, yanında<br><i>kahve var mı?</i>", "detay"],
       ["cizim", 2.4, "İstasyon ararken<br><i>tek yer yeter</i>", "cop"], ["son", 2.8, "Önce buraya bak,<br><i>sonra şarja git.</i>", "son", { yer: "Yoruma yaz: sende kaç tane?" }]] },
   cuzdan: { veri: {}, kapak: 2.4,
     kayit: { konum: SISLI, yol: "/profil/", profil: null, akis: async (k, s) => {
@@ -65,31 +65,31 @@ const VIDEO = {
     kayit: { konum: CANKAYA, yol: "/harita/", profil: null, ag: canli, hazir: listeAc, akis: async (k, s) => {
       await s("liste", 4.0, async () => { await bekle(900); const d = k.p.locator(".stn", { has: k.p.locator(".sdot.dolu") }).first(); if (await d.count()) await k.getir("#sh-b", d, 150, 1300); else await k.kaydir("#sh-b", 0, 300, 1300); await bekle(1700); });
       await s("detay", 3.4, async () => { await k.dokun(k.p.locator(".stn", { has: k.p.locator(".sdot.bos") }).nth(1)); await bekle(2600); }); } },
-    akis: [["cizim", 3.4, "Vardın…<br><i>İkisi de dolu.</i>", "dolu"], ["tel", 4.0, "<b class=ye>Yeşil</b> boş,<br><b class=sa>sarı</b> dolu", "liste"], ["tel", 3.4, "Boş olanı<br><i>gitmeden gör</i>", "detay"], ["cizim", 2.6, "Al sana<br><i>boş yer</i>", "bosVar"],
+    akis: [["cizim", 3.4, "Vardın…<br><i>İkisi de dolu.</i>", "dolu"], ["tel", 4.0, "<b class=ye>Yeşil</b> boş,<br><b class=sa>sarı</b> dolu", "liste"], ["tel", 3.4, "Boş olanı<br><i>gitmeden gör</i>", "detay"], ["cizim", 2.9, "Al sana<br><i>boş yer</i>", "bosVar"],
       ["son", 2.8, "Yola çıkmadan<br><i>noktaya bak.</i>", "son", { yer: "Harita → Listele" }]] },
-  tipler: { veri: {}, kapak: 5.6,
+  tipler: { veri: {}, kapak: 7.6,
     kayit: { konum: KADIKOY, yol: "/harita/", profil: null, ag: canli, hazir: async k => { await k.p.locator("#handle .sh-y").click(); await bekle(1500); }, akis: async (k, s) => {
       const cip = ad => k.p.locator(".sbcevre .chip", { hasText: ad }).first();
       await s("secim", 3.6, async () => { await bekle(300); await k.dokun(cip("Restoran")); await bekle(500); await k.dokun(cip("Kafe")); await bekle(500); await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(900); });
       await s("yakin", 3.6, async () => { await k.dokun(k.p.locator(".stn").nth(1)); await bekle(900); await k.dokun(k.p.getByText(/^Yakındaki restoran ve kafeler/)); await bekle(700); await k.getir("#sh-b", k.p.getByText(/^Yakındaki restoran ve kafeler/), 20, 700); await bekle(900); }); } },
-    akis: [["cizim", 2.4, "Şarjda 3 tip insan vardır<br><i>1. Kaydırmacı</i>", "tip1"], ["cizim", 2.0, "Şarjda 3 tip insan vardır<br><i>2. Uykucu</i>", "tip2"], ["cizim", 2.4, "Şarjda 3 tip insan vardır<br><i>3. “Şarj bahane” diyen</i>", "tip3"], ["tel", 3.6, "Üçüne de uyar:<br><i>mola yerini seç</i>", "secim"], ["tel", 3.6, "Yanında ne var,<br><i>tek tek gör</i>", "yakin"],
+    akis: [["cizim", 4.5, "Şarjda 3 tip insan vardır<br><i>1. Kaydırmacı</i>", "tip1"], ["cizim", 2.0, "Şarjda 3 tip insan vardır<br><i>2. Uykucu</i>", "tip2"], ["cizim", 4.4, "Şarjda 3 tip insan vardır<br><i>3. “Şarj bahane” diyen</i>", "tip3"], ["tel", 3.6, "Üçüne de uyar:<br><i>mola yerini seç</i>", "secim"], ["tel", 3.6, "Yanında ne var,<br><i>tek tek gör</i>", "yakin"],
       ["son", 3.0, "Sen<br><i>hangisisin?</i>", "son", { yer: "Yoruma yaz: 1, 2, 3" }]] },
-  anne: { veri: {}, kapak: 4.4,
+  anne: { veri: {}, kapak: 5.7,
     kayit: { konum: ANTALYA, yol: "/profil/", saat: KIS, ag: burdur, akis: async (k, s) => {
       const alan = () => k.p.getByPlaceholder("Başka yer: ad (ör. Annem)");
       await s("kaydet", 4.0, async () => { await k.kes(async () => { await alan().waitFor(); await alan().evaluate(e => e.scrollIntoView({ block: "center" })); await bekle(500); }); await k.dokun(alan()); await k.p.keyboard.type("Annem", { delay: 70 }); await bekle(250); await k.dokun(k.p.getByText("Yerini seç", { exact: true })); await bekle(300);
         await k.p.keyboard.type("Burdur", { delay: 60 }); await k.kes(() => bekle(900)); await bekle(200); await k.dokun(k.p.locator("dialog[open], [role=dialog]").getByText("Burdur", { exact: true }).first()); await bekle(900); });
       await s("nereye", 2.8, async () => { await k.kes(async () => { await k.git("/rota/"); await bekle(2500); }); await nereye(k); await bekle(500); await k.dokun(k.p.getByRole("dialog", { name: "Nereye?" }).getByText("Annem").first()); await bekle(500); await k.dokun(k.dugme("Planla")); });
       await s("plan", 3.2, async () => { await planBekle(k); Object.assign(olc, await oku(k)); await bekle(3000); }); } },
-    akis: [["cizim", 5.0, "Yola çıkınca<br><i>o mesaj gelir</i>", "anne"], ["tel", 4.0, "“Annem”i<br><i>bir kez kaydet</i>", "kaydet"], ["tel", 2.8, "Nereye?<br><i>Anneme.</i>", "nereye"], ["tel", 3.2, "Kaçta varacağın<br><i>belli</i>", "plan"], ["cizim", 3.4, "Net cevap,<br><i>net sarma</i>", "anne2"],
+    akis: [["cizim", 6.2, "Yola çıkınca<br><i>o mesaj gelir</i>", "anne"], ["tel", 4.0, "“Annem”i<br><i>bir kez kaydet</i>", "kaydet"], ["tel", 2.8, "Nereye?<br><i>Anneme.</i>", "nereye"], ["tel", 2.6, "Kaçta varacağın<br><i>belli</i>", "plan"], ["cizim", 3.2, "Net cevap,<br><i>net sarma</i>", "anne2"],
       ["son", 2.8, "Annene gönder,<br><i>içi rahat etsin.</i>", "son", { yer: "Rota planla" }]],
-    son: V => { V.sohbet = [[[-.3, 0, "Yola çıktın mı kuzum?"], [.9, 1, "Çıktım anne"], [1.7, 0, "Şarjın var mı?"], [2.6, 0, "Kaçta buradasın?"], [3.7, 1, "Eee… şey…"]], [[-.3, 1, V.varis + "'" + ek(V.varis) + " oradayım"], [.7, 0, "Aferin kuzuma"], [1.4, 0, "Sarmayı koyuyorum!"], [2.2, 0, "Yavaş gel ama"]]]; } },
-  asistan: { veri: {}, kapak: 2.4,
+    son: V => { V.sohbet = [[[-.3, 0, "Yola çıktın mı kuzum?"], [1.55, 1, "Çıktım anne"], [2.45, 0, "Şarjın var mı?"], [3.5, 0, "Kaçta buradasın?"], [4.8, 1, "Eee… şey…"]], [[-.3, 1, V.varis + "'" + ek(V.varis) + " oradayım"], [.3, 0, "Sarmayı koyuyorum!"], [1.75, 0, "Yavaş gel ama"]]]; } },
+  asistan: { veri: {}, kapak: 4.3,
     kayit: { konum: ANTALYA, yol: "/harita/", saat: KIS, ag: asistan, akis: async (k, s) => {
       await s("yaz", 3.8, async () => { await k.dokun(k.dugme(/^Asistan/)); await bekle(350); await k.dokun(k.p.locator("dialog[open] textarea")); await k.p.keyboard.type("İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum", { delay: 26 }); await bekle(250); await k.dokun(k.dugme("Gönder")); });
       await s("anladi", 2.8, async () => { await k.kes(async () => { await k.p.getByText("Rotayı planla").waitFor(); await bekle(500); }); await bekle(1700); await k.dokun(k.p.getByText("Rotayı planla")); });
       await s("plan", 4.0, async () => { await planBekle(k); Object.assign(olc, await oku(k)); await bekle(800); await kabBul(k); await k.getir("[data-kay]", k.p.locator("[data-kay]").getByText("Yakınında Köfteci Yusuf").first(), 190, 1000); await bekle(2100); }); } },
-    akis: [["cizim", 3.4, "Rota planı yapmıyorum,<br><i>söylüyorum.</i>", "soyle"], ["tel", 3.8, "Yaz ya da söyle,<br><i>nasıl konuşuyorsan</i>", "yaz"], ["tel", 2.8, "Ne dediğini<br><i>anladı</i>", "anladi"], ["tel", 4.0, "Duraklar hazır,<br><i>köfte dahil</i>", "plan"], ["cizim", 2.6, "Sana kalan iş:", "tamam"],
+    akis: [["cizim", 4.7, "Rota planı yapmıyorum,<br><i>söylüyorum.</i>", "soyle"], ["tel", 3.8, "Yaz ya da söyle,<br><i>nasıl konuşuyorsan</i>", "yaz"], ["tel", 2.8, "Ne dediğini<br><i>anladı</i>", "anladi"], ["tel", 4.0, "Duraklar hazır,<br><i>köfte dahil</i>", "plan"], ["cizim", 2.6, "Sana kalan iş:", "tamam"],
       ["son", 2.8, "Sen söyle,<br><i>o planlasın.</i>", "son", { yer: "Harita → Asistan" }]] },
   hizli: { veri: {}, kapak: 2.4,
     kayit: { konum: ANTALYA, yol: "/rota/", saat: KIS, akis: async (k, s) => {
@@ -102,15 +102,25 @@ const VIDEO = {
     kayit: { konum: KADIKOY, yol: "/harita/", profil: null, ag: canli, akis: async (k, s) => {
       await s("tur", 3.6, async () => { await bekle(300); await k.dokun(k.dugme(/^AC:/)); await bekle(900); await k.dokun(k.dugme(/^AC:/)); await bekle(200); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(1100); });
       await s("guc", 3.4, async () => { await k.dokun("#handle .lst-ac"); await bekle(500); await sirala(k, "guc"); await bekle(1900); }); } },
-    akis: [["cizim", 4.8, "Aynı araba, aynı şarj.<br><i>Fark: takılan priz</i>", "prizler"], ["cizim", 2.6, "“Beş dakikaya<br><i>dolar bu”</i>", "sabah", { koyu: 1 }], ["tel", 3.6, "Acelen varsa<br><i>DC+'ya bas</i>", "tur"], ["tel", 3.4, "Sırala:<br><i>En güçlü üstte</i>", "guc"],
+    akis: [["cizim", 4.8, "Aynı araba, aynı şarj.<br><i>Fark: takılan priz</i>", "prizler"], ["cizim", 3.5, "“Beş dakikaya<br><i>dolar bu”</i>", "sabah", { koyu: 1 }], ["tel", 3.6, "Acelen varsa<br><i>DC+'ya bas</i>", "tur"], ["tel", 3.4, "Sırala:<br><i>En güçlü üstte</i>", "guc"],
       ["son", 2.8, "Takmadan önce<br><i>harfine bak.</i>", "son", { yer: "Harita → AC · DC · DC+" }]] },
   katalog: { veri: { katalog: "19,7" }, kapak: 3.2,
     kayit: { konum: ANTALYA, yol: "/rota/", saat: KIS, akis: async (k, s) => {
       await s("plan", 3.8, async () => { await k.kes(async () => { await nereye(k, "İstanbul"); await k.dugme("Planla").click(); await k.p.locator(".wk-durak").first().waitFor(); await bekle(2800); Object.assign(olc, await oku(k)); }); await bekle(3400); });
       await s("bilgi", 3.8, async () => { await k.dokun(k.dugme("Hesap hakkında bilgi")); await bekle(2900); }); } },
     son: V => { V.gercek = V.ort; },
-    akis: [["cizim", 4.6, "Katalogda 19,7.<br><i>Kışın yolda kaç?</i>", "katalog"], ["tel", 3.8, "Soğuk, yokuş, hız:<br><i>hepsi hesapta</i>", "plan"], ["tel", 3.8, "Hesap ortada,<br><i>sürpriz yok</i>", "bilgi"], ["cizim", 2.6, "Üşüsen de<br><i>yolda kalmazsın</i>", "hazirim"],
-      ["son", 2.8, "Seninki kışın<br><i>kaç yakıyor?</i>", "son", { yer: "Yoruma yaz: kWh/100 km" }]] },
+    akis: [["cizim", 5.5, "Katalogda 19,7.<br><i>Kışın yolda kaç?</i>", "katalog"], ["tel", 3.8, "Soğuk, yokuş, hız:<br><i>hepsi hesapta</i>", "plan"], ["tel", 3.8, "Hesap ortada,<br><i>sürpriz yok</i>", "bilgi"], ["cizim", 2.6, "Üşüsen de<br><i>yolda kalmazsın</i>", "hazirim"],
+      ["son", 3.0, "Seninki kışın<br><i>kaç yakıyor?</i>", "son", { yer: "Yoruma yaz: kWh/100 km" }]] },
+  // Atışma videoları: ekran kaydını "ortak" videodan alır
+  pahali: { ortak: "fiyat", veri: {}, kapak: 1.2,
+    akis: [["cizim", 6.3, "Pahalı şarj<br><i>daha mı çok götürür?</i>", "pahali"], ["cizim", 2.5, "kWh<br><i>her yerde aynı</i>", "ayniYol"], ["tel", 2.8, "Değişen, fiyatı:<br><i>en ucuza sırala</i>", "ucuz"], ["cizim", 2.2, "Az önce<br><i>sızmaydı?</i>", "ucuzGuzel"],
+      ["son", 2.6, "Bu kişiyi<br><i>tanıyorsun.</i>", "son", { yer: "Etiketle, görsün" }]] },
+  yuzde: { ortak: "yeter", veri: {}, kapak: 1.2,
+    akis: [["cizim", 4.7, "Şarjdan kalkmayan<br><i>o kişi</i>", "yuzde"], ["tel", 4.7, "Yüzde kaça kadar?<br><i>Planda yazıyor</i>", "plan"], ["cizim", 2.6, "%65 yetti,<br><i>sıra yürüdü</i>", "kalkti"],
+      ["son", 2.6, "Yetince<br><i>kalk.</i>", "son", { yer: "Rota planla" }]] },
+  klima: { ortak: "katalog", veri: {}, kapak: .9,
+    akis: [["cizim", 4.4, "Kışın her arabada<br><i>aynı kavga</i>", "klima"], ["tel", 3.8, "Soğuk da<br><i>hesabın içinde</i>", "bilgi"], ["cizim", 2.3, "Tartışma bitti:<br><i>klima kazandı</i>", "klimaAcik"],
+      ["son", 2.8, "Sizde klimayı<br><i>kim kapatıyor?</i>", "son", { yer: "Yoruma yaz" }]] },
 };
 /** Saatin bulunma eki: 11:05 → "te", 11:20 → "de" (okunuşun son sözcüğüne göre) */
 function ek(s) { const [h, m] = s.split(":").map(Number), n = m || h, son = n % 10 || n; return { 1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da", 10: "da", 20: "de", 30: "da", 40: "ta", 50: "de" }[son] || "de"; }
@@ -165,13 +175,14 @@ async function ciz(b, veri, TOPLAM, kapakSn) {
 
 (async () => {
   const v = VIDEO[AD]; if (!v) throw new Error("video: " + Object.keys(VIDEO).join(", "));
-  const liste = path.join(dir, "kayit.json"), b = await chromium.launch({ args: ["--lang=tr-TR", "--allow-file-access-from-files"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr" } });
-  if (!(process.env.WK_KAYIT && fs.existsSync(liste))) {
-    fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-    const k = await kaydet(b, v.kayit, dir); let kare = 0; const bas = {};
+  const kayitAd = v.ortak || AD, kdir = path.join(cikti, "_" + kayitAd), liste = path.join(kdir, "kayit.json"), b = await chromium.launch({ args: ["--lang=tr-TR", "--allow-file-access-from-files"], env: { ...process.env, LANG: "tr_TR.UTF-8", LANGUAGE: "tr" } });
+  if (!((process.env.WK_KAYIT || v.ortak) && fs.existsSync(liste))) {
+    fs.rmSync(kdir, { recursive: true, force: true }); fs.mkdirSync(kdir, { recursive: true });
+    const k = await kaydet(b, VIDEO[kayitAd].kayit, kdir); let kare = 0; const bas = {};
     const kareler = kareSirasi(k).map(f => "file://" + f); for (const s of k.sahneler) { bas[s.baslik] = kare; kare += Math.round(s.sn * FPS); }
     fs.writeFileSync(liste, JSON.stringify({ kareler, bas, olc })); console.log(AD, "kayıt", k.kareler.length, "kare, hız", k.sahneler.map(s => s.baslik + " " + s.hiz).join(", "), JSON.stringify(olc));
   }
+  fs.mkdirSync(dir, { recursive: true });
   if (!process.env.WK_YALNIZ_KAYIT) {
     const { kareler, bas, olc: o } = JSON.parse(fs.readFileSync(liste, "utf8")), V = { ...v.veri, ...o }; v.son?.(V);
     let a = 0; const S = v.akis.map(([tur, sn, baslik, ad, ek = {}], i) => { const s = { i, tur, sn, ad, ek, a, baslik: `<span>${typeof baslik === "function" ? baslik(V) : baslik}</span>`, kare: bas[ad] }; a += sn; return s; });

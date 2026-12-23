@@ -1,26 +1,16 @@
-ŞARJDA 3 TİP İNSAN · 17,0 sn · Seslendirme metni (31 kelime)
-Ton: Belgesel anlatıcısı gibi ciddi; üçüncüde gülerek. WattKaç "vat kaç" diye okunur. Köşeli parantez: sahnenin başı–sonu (saniye).
+ŞARJDA 3 TİP İNSAN · 21,1 sn · Seslendirme (SpeechGenAI, Fast)
+Sesler: Nihat (belgesel sesi) · Sarp · Aslı · Celal. Köşeli parantez: konuşmanın başladığı saniye.
 
-[00,0–02,4] Telefona dalan
-Şarjda üç tip insan vardır. Bir: kaydırmacı.
-
-[02,4–04,4] Arabada uyuyan
-İki: uykucu.
-
-[04,4–06,8] Köfte yiyen
-Üç: "şarj bahane" diyen.
-
-[06,8–10,4] Restoran ve Kafe seçilir
-Üçüne de uyar: yakınında kafe olsun, restoran olsun…
-
-[10,4–14,0] Yakındaki yerler açılır
-Seç, hangisinin yanında ne var, gör.
-
-[14,0–17,0] Kapanış
-Sen hangisisin? Yoruma yaz!
-
-DÜZ OKUMA
-Şarjda üç tip insan vardır. Bir: kaydırmacı. İki: uykucu. Üç: "şarj bahane" diyen. Üçüne de uyar: yakınında kafe olsun, restoran olsun… Seç, hangisinin yanında ne var, gör. Sen hangisisin? Yoruma yaz!
+[00,1] Nihat (belgesel sesi): Şarjda üç tip insan vardır.
+[02,8] Nihat (belgesel sesi): Bir: kaydırmacı.
+[04,7] Nihat (belgesel sesi): İki: uykucu.
+[06,6] Nihat (belgesel sesi): Üç: "şarj bahane" diyen.
+[08,8] Sarp: Bir porsiyon daha!
+[11,6] Sarp: Köfte!
+[12,8] Aslı: Kahve!
+[15,8] Celal: Gitmeden gör.
+[18,4] Aslı: Sen hangisisin?
+[19,8] Celal: Yoruma yaz.
 
 
 INSTAGRAM AÇIKLAMASI (öneri)

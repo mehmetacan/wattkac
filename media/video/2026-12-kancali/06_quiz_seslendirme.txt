@@ -1,23 +1,15 @@
-KAÇ ŞARJ İSTASYONU VAR? · 18,0 sn · Seslendirme metni (35 kelime)
-Ton: Yarışma sunucusu gibi; geri sayımda sus, cevapta coş. WattKaç "vat kaç" diye okunur. Köşeli parantez: sahnenin başı–sonu (saniye).
+KAÇ ŞARJ İSTASYONU VAR? · 18,0 sn · Seslendirme (SpeechGenAI, Fast)
+Sesler: Celal · Sarp · Aslı. Köşeli parantez: konuşmanın başladığı saniye.
 
-[00,0–05,4] A, B, C şıkları ve geri sayım
-Türkiye'de kaç şarj istasyonu var? Üç bin? Sekiz bin? On üç bin?
-
-[05,4–07,8] Sayaç 13.437'de durur
-WattKaç haritasında on üç binden fazla!
-
-[07,8–11,2] Türkiye haritası kayar
-Edirne'den Kars'a, hepsi tek haritada.
-
-[11,2–15,0] Yakındaki istasyonlar
-Kendi mahallene in, fiyatını gör.
-
-[15,0–18,0] Kapanış
-En yakını sana kaç kilometre? Yoruma yaz.
-
-DÜZ OKUMA
-Türkiye'de kaç şarj istasyonu var? Üç bin? Sekiz bin? On üç bin? WattKaç haritasında on üç binden fazla! Edirne'den Kars'a, hepsi tek haritada. Kendi mahallene in, fiyatını gör. En yakını sana kaç kilometre? Yoruma yaz.
+[00,1] Celal: Türkiye'de kaç şarj istasyonu var?
+[02,1] Sarp: Üç bin!
+[03,0] Aslı: Sekiz bin!
+[05,2] Celal: On üç binden fazla!
+[06,7] Sarp: Yok artık!
+[08,2] Celal: Edirne'den Kars'a!
+[11,8] Aslı: Bizim mahallede bile var!
+[15,3] Celal: En yakını kaç kilometre?
+[16,9] Celal: Yoruma yaz.
 
 BİLGİ
 13.437: WattKaç haritasındaki kayıt sayısı, 23 Aralık 2026.
