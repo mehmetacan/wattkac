@@ -1,0 +1,26 @@
+[
+ {
+  "id": "yol_ustu_reels",
+  "grup": "2026-12-24-yol-ustu",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2026-12-24T19:00:00+03:00",
+  "baslik": "Reels · Şarj planı yapma, yol üstüne bak (sesli, 30 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası: Yol üstü istasyonlar",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2026-12-24_yol_ustu.mp4"
+  ],
+  "kapak_ms": 2000,
+  "aciklama": "Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 🚗⚡\n\nAntalya'dan İstanbul'a gidiyoruz: gideceğimiz yeri WattKaç'a yazdık, gerisini yolda hallettik.\n\n1️⃣ wattkac.com → Harita → \"Nereye?\" kutusuna gideceğin yeri yaz\n2️⃣ Yol üstü istasyonları aç, şarjının kaç km götüreceğini seç: yetişebileceğin istasyonlar kalsın\n3️⃣ Molanı seç: yemek, kahve, market ya da mescit yakınında şarj et\n4️⃣ Fiyatları karşılaştır, yolun üstündeki uygun istasyonda dur\n\nBiz yerken araba da doysun 😄\n\n👀 Yan koltuktakinin görevi belli: yol üstüne bakmak. Sürerken telefona bakma.\n\nBu videoyu yol arkadaşına gönder 👇 Yola çıkmadan önce kaydet 🔖\n\nVideodaki fiyatlar kayıt anına aittir ve değişebilir; Trugo'daki indirimli fiyat Togg sahiplerine özeldir. Şarjdan önce ağın uygulamasından kontrol et.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#wattkac #elektrikliaraç #şarjistasyonu #şarj #yolculuk #uzunyol #togg #elektrikliaraçşarj",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]
