@@ -253,9 +253,9 @@
     "media/ig_adaylar/17916922548571734_3.jpg",
     "media/ig_adaylar/17916922548571734_4.jpg"
    ],
-   "durum": "bilgisayarda",
-   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. Veride zaten olanlar: Trugo Togg %20, Astor AC 8,99/DC 10,90, Otopriz %30 seçili + ayın son günü, ChargeMate, ChargeSquare, Rotawatt ve WAT salı, PowerŞarj, AOS yıl sonu (kontrol), ZES Pirelli/Metro/Vodafone Red, Mercury (kontrol), Varr (kontrol), Voltrun ve tüm banka kampanyaları (Garanti-Shell/Ovolt, Ziraat, ON, Maximum, VakıfBank, Recycle, Paraf, Paraf Doğal, QNB, World-WAT). Veride olmayanlar: Oncharge Florentia Village AC 8/DC 11, Lumicle Tak-Başlat %10, Eşarj seçili lokasyon 9,90–10,90, AOS Ilgaz Fest DC 9 TL — resmi sayfalar buluttan açılamadı (WebFetch izni reddedildi), bekleyen_kontroller'e bırakıldı. Şarjlan 'Şarjlan'manın Vakti' DC 10,99: resmi site bulunamadı, doğrulanamadı. Voltrun ortak indirimleri (Hankook, Obilet vb.) ayrıntısız, işlenmedi.",
-   "isleme": "2026-12-23T12:16:26+00:00"
+   "durum": "islendi",
+   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. Veride zaten olanlar: Trugo Togg %20, Astor AC 8,99/DC 10,90, Otopriz %30 seçili + ayın son günü, ChargeMate, ChargeSquare, Rotawatt ve WAT salı, PowerŞarj, AOS yıl sonu (kontrol), ZES Pirelli/Metro/Vodafone Red, Mercury (kontrol), Varr (kontrol), Voltrun ve tüm banka kampanyaları (Garanti-Shell/Ovolt, Ziraat, ON, Maximum, VakıfBank, Recycle, Paraf, Paraf Doğal, QNB, World-WAT). Veride olmayanlar: Oncharge Florentia Village AC 8/DC 11, Lumicle Tak-Başlat %10, Eşarj seçili lokasyon 9,90–10,90, AOS Ilgaz Fest DC 9 TL — resmi sayfalar buluttan açılamadı (WebFetch izni reddedildi), bekleyen_kontroller'e bırakıldı. Şarjlan 'Şarjlan'manın Vakti' DC 10,99: resmi site bulunamadı, doğrulanamadı. Voltrun ortak indirimleri (Hankook, Obilet vb.) ayrıntısız, işlenmedi. | Bilgisayardan kontrol (23 Aralık): Oncharge Florentia Village (oncharge.com.tr) ve Lumicle Tak-Başlat %10 (lumicle.com.tr) resmi sitede doğrulandı ve eklendi; Eşarj seçili lokasyon fiyatı kampanya değil liste fiyatı; AOS Ilgaz Fest resmi sitede bulunamadı.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   }
  ]
 }

@@ -1903,6 +1903,57 @@
         "sub": "Bursa Biçen Plaza DC · 21 Aralık – 21 Ocak",
         "son": "21 Ocak"
       }
+    },
+    {
+      "id": "oncharge",
+      "name": "Oncharge",
+      "own": [
+        {
+          "big": "DC 11,00 TL/kWh",
+          "kisa": "Florentia Village'da",
+          "herkese": false,
+          "iller": [
+            "İstanbul"
+          ],
+          "det": "AC 8,00 TL/kWh · yalnızca Florentia Village (İstanbul) istasyonunda, 15 Aralık – 2 Ocak (genel AC 9,99 / DC 13,50)",
+          "son": "2 Ocak",
+          "link": "https://www.oncharge.com.tr/kampanyalar",
+          "bas": "2026-12-15",
+          "bit": "2027-01-02",
+          "kosul": "Yeni yıl şarj indirimi: 15 Aralık 2026 – 2 Ocak 2027 arasında yalnızca Oncharge Florentia Village (İstanbul) istasyonunda AC 8,00, DC 11,00 TL/kWh (genel fiyat AC 9,99 / DC 13,50; KDV dahil). Kaynak: oncharge.com.tr Fiyatlar ve Kampanyalar sayfaları.",
+          "eklendi": "2026-12-23"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 11,00 TL/kWh",
+        "sub": "AC 8,00 · Florentia Village · 15 Aralık – 2 Ocak",
+        "son": "2 Ocak"
+      }
+    },
+    {
+      "id": "lumicle",
+      "name": "Lumicle",
+      "own": [
+        {
+          "big": "DC'de %10 indirim",
+          "kisa": "Tak-Başlat ile",
+          "herkese": false,
+          "det": "Lumicle DC istasyonlarında Tak-Başlat özelliğiyle başlatılan şarjda · 31 Aralık'a kadar",
+          "son": "31 Aralık",
+          "link": "https://lumicle.com.tr/kampanyalar/",
+          "bas": "",
+          "bit": "2026-12-31",
+          "kosul": "31 Aralık 2026'ya kadar Lumicle DC şarj istasyonlarında Tak-Başlat özelliğiyle gerçekleştirilen şarj işlemlerinde %10 indirim. Başlangıç tarihi sayfada yazmıyor. Kaynak: lumicle.com.tr Kampanyalar sayfası.",
+          "eklendi": "2026-12-23"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC'de %10 indirim",
+        "sub": "Tak-Başlat ile · 31 Aralık'a kadar",
+        "son": "31 Aralık"
+      }
     }
   ]
 }

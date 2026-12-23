@@ -1739,9 +1739,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Listede şarjla ilgili tek kampanya: \"Ovolt'ta 350 TL ve üzeri alışverişe 75 TL bonus!\" → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-ziraat-bankasi",
@@ -1752,9 +1752,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "\"Elektrikli Şarj İstasyonlarında 750 TL Jest Lira\" → veride; başka şarj kampanyası yok.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-yapi-kredi",
@@ -1765,9 +1765,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Şarjla ilgili tek kampanya \"World'ün 35. yılına özel WAT Mobilite'de 400 TL ve üzeri harcamaya 435 TL'ye varan Worldpuan!\" → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-qnb",
@@ -1778,9 +1778,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "\"Elektrikli Araç Şarj İstasyonlarında 500 TL'ye Varan ParaPuan Kazanın!\" → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-kuveyt-turk",
@@ -1791,9 +1791,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Kart kampanyaları listesinde şarjla ilgili kampanya yok.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-ziraat-katilim",
@@ -1804,9 +1804,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Güncel: \"Elektrikli Araç Şarj İstasyonlarında 750 TL Bankkart Lira!\" → veride; diğerleri arşiv.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-vakif-katilim",
@@ -1817,9 +1817,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Listede (tümü açıldı) şarjla ilgili güncel kampanya yok.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-n-kolay",
@@ -1830,9 +1830,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Şarj kampanyaları eski: \"1-31 Ağustos 2026\", \"1-31 Ağustos 2025\", Passo \"2-30 Haziran 2026\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-zes",
@@ -1843,9 +1843,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Veride olmayanlar eski: \"21 Aralık 2026 21:00 – 22 Aralık 2026 08:00\" (%21, bitti), Voltify \"Kod geçerlilik tarihi: 30 Haziran 2026\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-otopriz",
@@ -1856,9 +1856,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "4 kampanya (Obilet, indirimli istasyonlar, favori istasyon, Otopriz Günü) → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-ovolt",
@@ -1869,9 +1869,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Tek duyuru \"Yeni Üyelere Özel 50 TL VoltPuan Kampanyası\" (15 Ekim – 31 Aralık 2026) → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-wat-mobilite",
@@ -1882,9 +1882,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Güncel olanlar veride; veride olmayanlar eski: \"250 kWh şarj edin\" (1–31 Temmuz 2026), World Ekim versiyonu (\"15 Ekim-30 Kasım 2026\").",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-aksa-sarj",
@@ -1895,9 +1895,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Güncel kampanyalar sekmesinde yalnızca \"Bursa'da Yol Üstündeki Yeni Şarj Durağınız Biçen Plaza!\" → veride.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-liste-beefull",
@@ -1908,9 +1908,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Listedeki şarj kampanyaları eski (en yenisi DenizBank, \"31 Temmuz 2026 tarihine kadar\"); güncel kampanya yok.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-akbank-axess",
@@ -1921,9 +1921,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Not: Akbank şu an 'kampanyasız banka' listesinde. (bulunduğu yer: WebSearch: Axess şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"Bu kampanya sona ermiştir.\" (6 – 22 Kasım 2026).",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-kuveyt-turk",
@@ -1934,9 +1934,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Not: Kuveyt Türk şu an 'kampanyasız banka' listesinde; başlıkta 750 TL, adreste 1000 TL geçiyor. (bulunduğu yer: WebSearch: Kuveyt Türk şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: sayfa kaldırılmış (HTTP 404, \"Aradığınız sayfaya ulaşılamıyor\").",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-is-bankasi-maximum",
@@ -1947,9 +1947,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Zeplin Enerji istasyonlarına özel. (bulunduğu yer: WebSearch: Maximum şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"Kampanya Bulunamadı.\" Geçmiş kampanyalarda 15 Eylül 2026.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-vakif-katilim",
@@ -1960,9 +1960,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Aynı adın _1/_2 sürümleri de var; güncel olanı al. (bulunduğu yer: WebSearch: Vakıf Katılım şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"Kampanya Süresi Dolmuştur\" (31 Ağustos 2026'ya kadar).",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-n-kolay",
@@ -1973,9 +1973,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. (bulunduğu yer: WebSearch: N Kolay şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"1-31 Ağustos 2026 tarihleri arasında geçerlidir.\"",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-halkbank-paraf",
@@ -1986,9 +1986,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Verideki iki Paraf kampanyasından farklı mı? (bulunduğu yer: WebSearch: Paraf şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"01-30 Haziran 2025 tarihleri arasında\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-vakifbank",
@@ -1999,9 +1999,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Hafta sonuna özel (gunler alanı). (bulunduğu yer: WebSearch: Vakıfkart şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"11-13 Eylül 2026 tarihleri arasında\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-vakifbank-2",
@@ -2012,9 +2012,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. En Yakıt istasyonlarına özel. (bulunduğu yer: WebSearch: Vakıfkart şarj)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"1 Ağustos-10 Eylül 2026 tarihleri arasında\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-beefull-denizbank",
@@ -2025,9 +2025,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. DenizBank kampanyası: DenizBank'ın kendi sayfasında (denizkartim.com) da ara; DenizBank şu an 'kampanyasız banka' listesinde. (bulunduğu yer: WebSearch: şarj ağları)",
    "eklendi": "2026-12-23T15:11:46+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: \"Kampanya 31 Temmuz 2026 tarihine kadar geçerlidir.\"",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-powersarj",
@@ -2038,9 +2038,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Anket karşılığı %15 indirim (herkese: false). (bulunduğu yer: WebSearch: şarj ağları)",
    "eklendi": "2026-12-23T15:11:47+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: anket kampanyası, \"Çekiliş sonuçları 14 Haziran 2024\".",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-kesif-hyundai",
@@ -2051,9 +2051,9 @@
    "aranan": "Veride olmayan şarj kampanyası: hâlâ yayında mı; başlangıç–bitiş tarihi, oran/tutar, üst sınır, geçerli istasyonlar/kartlar (birebir alıntı). Güncelse CLAUDE.md kurallarıyla ekle ve gönderisini hazırla; eskiyse 'eski' yaz. Hyundai sahiplerine şarj desteği (arac: Hyundai); hangi ağda geçerli? (bulunduğu yer: WebSearch: genel)",
    "eklendi": "2026-12-23T15:11:47+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: sayfada kampanya yok (\"Kampanyalar güncellenmektedir.\").",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-aday-oncharge-florentia",
@@ -2064,9 +2064,9 @@
    "aranan": "Florentia Village AVM istasyonunda AC 8 / DC 11 TL/kWh kampanyası (15 Aralık 2026 – 2 Ocak 2027) resmi sitede/kampanya duyurusunda var mı; tarih ve fiyatla birebir alıntı",
    "eklendi": "2026-12-23T15:16:26+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "\"Florentia Village · Yeni yıl şarj indirimi · İstanbul · 15 Aralık 2026 – 2 Ocak 2027 · AC şarj 8,00 TL/kWh · DC hızlı şarj 11,00 TL/kWh\" → istasyonlar/oncharge olarak eklendi (eklendi 2026-12-23), gönderi queue/2026-12-25-oncharge.json; Oncharge liste fiyatı (AC 9,99 / DC 13,50) aynı, kontrol tarihi güncellendi.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-aday-lumicle-takbaslat",
@@ -2077,9 +2077,9 @@
    "aranan": "'Tak-Başlat' %10 indirim kampanyası (31 Aralık 2026'ya kadar) resmi sitede var mı; koşul, oran ve tarih alıntısı",
    "eklendi": "2026-12-23T15:16:26+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "lumicle.com.tr/kampanyalar: \"31 Aralık 2026'ya kadar Lumicle DC şarj istasyonlarında Tak-Başlat özelliğiyle gerçekleştireceğiniz şarj işlemlerinde %10 indirim\" → istasyonlar/lumicle olarak eklendi (başlangıç tarihi sayfada yok, bas boş), gönderi queue/2026-12-26-lumicle.json. Not: istasyonlar sayfası artık fiyat göstermiyor, tarifelerimiz sayfası boş; Lumicle fiyatına dokunulmadı.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-aday-esarj-secili",
@@ -2090,9 +2090,9 @@
    "aranan": "'Seçili lokasyonlarda' 9,90–10,90 TL/kWh fiyatı kampanya mı yoksa liste fiyatı mı; hangi istasyonlar, tarih var mı",
    "eklendi": "2026-12-23T15:16:26+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Kampanya değil, liste fiyatı: sayfada \"DC ... 9,90 - 14,90 TL/kWh\", \"Şarj istasyonunun bulunduğu lokasyona göre farklı fiyatlar uygulanabilir\"; lokasyon bazlı fiyat listesi var, tarih yok. tarifeler.json'daki Eşarj aralığı zaten aynı; işlem yapılmadı.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   },
   {
    "id": "2026-12-23-aday-aos-ilgazfest",
@@ -2103,9 +2103,9 @@
    "aranan": "'Ilgaz Fest' DC 9 TL/kWh kampanyası (14–17 Ocak ve 3–7 Şubat 2027) sitede/kampanyalar sayfasında var mı; istasyon, tarih ve fiyat alıntısı",
    "eklendi": "2026-12-23T15:16:26+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Bulunamadı: aostechnology.com.tr/kampanyalar'da tek aktif kampanya \"Ihlamur Evleri AC Şarj Kampanyası ... 31 Aralık 2026 tarihine kadar\" (%10); duyurular boş. Ilgaz Fest işlenmedi. Ihlamur Evleri kampanyası veride yok ama istasyon AOS listesinde/haritada bulunamadığı (il belirsiz) için eklenmedi, rapora yazıldı.",
+   "isleme": "2026-12-23T16:40:00+03:00"
   }
  ]
 }

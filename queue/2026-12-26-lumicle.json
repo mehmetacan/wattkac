@@ -1,0 +1,51 @@
+[
+ {
+  "grup": "2026-12-26-lumicle",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Lumicle Kampanyalar: Tak-Başlat ile her şarjda %10 indirim",
+    "url": "https://lumicle.com.tr/kampanyalar/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "lumicle_post",
+  "tip": "karusel",
+  "zaman": "2026-12-26T18:30:00+03:00",
+  "baslik": "Lumicle Tak-Başlat: DC'de %10 indirim",
+  "gorseller": [
+   "media/2026-12-26-lumicle/lumicle/post.jpg"
+  ],
+  "alt": [
+   "Lumicle yazısı ve 'DC'de %10 indirim' başlığı. 31 Aralık'a kadar Lumicle DC istasyonlarında Tak-Başlat ile başlatılan şarjda %10; DC liste 13,49 TL/kWh'ye göre yaklaşık 12,14 TL/kWh."
+  ],
+  "aciklama": "⚡ Lumicle'da Tak-Başlat ile DC şarjda %10 indirim!\n\n📅 31 Aralık 2026'ya kadar\n📍 Lumicle DC şarj istasyonlarında\n\n🔌 Tak-Başlat özelliğiyle başlatılan şarjlarda geçerli: uygulamaya tekrar girmeden aracını tak, şarjın başlasın.\n\n💰 Lumicle'ın DC liste fiyatı 13,49 TL/kWh; %10 ile yaklaşık 12,14 TL/kWh (WattKaç'ta kayıtlı liste fiyatına %10 uygulanarak hesapladık, güncel fiyat uygulamada görünür).\n\nTüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Lumicle'da şarj eden arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#lumicle #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2026-12-26-lumicle",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Lumicle Kampanyalar: Tak-Başlat ile her şarjda %10 indirim",
+    "url": "https://lumicle.com.tr/kampanyalar/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "lumicle_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-26T20:00:00+03:00",
+  "baslik": "Lumicle Tak-Başlat: DC'de %10 indirim (hikâye)",
+  "gorseller": [
+   "media/2026-12-26-lumicle/lumicle/hikaye.jpg"
+  ],
+  "aciklama": "⚡ Lumicle'da Tak-Başlat ile DC şarjda %10 indirim!\n\n📅 31 Aralık 2026'ya kadar\n📍 Lumicle DC şarj istasyonlarında\n\n🔌 Tak-Başlat özelliğiyle başlatılan şarjlarda geçerli: uygulamaya tekrar girmeden aracını tak, şarjın başlasın.\n\n💰 Lumicle'ın DC liste fiyatı 13,49 TL/kWh; %10 ile yaklaşık 12,14 TL/kWh (WattKaç'ta kayıtlı liste fiyatına %10 uygulanarak hesapladık, güncel fiyat uygulamada görünür).\n\nTüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Lumicle'da şarj eden arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#lumicle #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]
