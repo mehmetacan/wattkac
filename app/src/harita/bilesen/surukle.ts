@@ -1,8 +1,8 @@
-// Alt pencereyi tutamaktan (ya da istasyon detayının başlığından) sürükleme.
+// Alt pencereyi sürükleme: tutamaktan ve istasyon detayının başlığından her yöne, parmakla pencerenin her yerinden.
 // Sürüklerken yalnızca alt pencereye ve üstündeki düğmelere transform yazılır (yerleşim hesabı yok, kare başına bir kez);
 // bırakınca en yakın konuma (hızlı fırlatmada hareket yönündeki konuma) geçilir ve CSS geçişi oradan devam eder.
 import { useEffect, type RefObject } from "react"
-import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
+import { hedefKonum, surBasla, surIlerle, type Nokta, type Surukleme } from "@/lib/sheet"
 import { E, M, genis, gorunumOlcusu, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
 import { sheetBirak } from "../cekirdek/secim"
 import type { Durum } from "../cekirdek/tipler"
@@ -49,23 +49,21 @@ function birak(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
   }, 50)
 }
 
-/** Alt pencereye sürükleme dinleyicilerini bağlar (dar ekranda). */
-export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const sh = sheet.current
-    if (!sh) return
-    let x: Hal | null = null
-    const down = (e: PointerEvent) => {
-      const el = genis() ? null : tutulan(e.target)
-      if (!el) return
+/** Bir sürüklemenin yaşamı: başla, ilerle, bırak. Tutamak ve pencerenin gövdesi aynı sürücüyü kullanır. */
+function surucuKur(sh: HTMLElement, ust: RefObject<HTMLElement | null>) {
+  let x: Hal | null = null
+  return {
+    basla(e: Nokta) {
       const H = E.view?.clientHeight ?? 0
-      const st = duraklar(H)
-      const h0 = panelYuksekligi(M.s, H)
-      const tam = sh.offsetHeight
-      x = { ...surBasla(e, h0), kare: 0, st, tam, sira: panelSirasi() }
-      el.setPointerCapture(e.pointerId)
-    }
-    const move = (e: PointerEvent) => {
+      x = {
+        ...surBasla(e, panelYuksekligi(M.s, H)),
+        kare: 0,
+        st: duraklar(H),
+        tam: sh.offsetHeight,
+        sira: panelSirasi(),
+      }
+    },
+    ilerle(e: Nokta) {
       if (!x) return
       if (surIlerle(x, e, x.st.peek, x.st.full)) {
         sh.classList.add("surukle")
@@ -74,22 +72,111 @@ export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<
       if (!x.oynadi) return
       const hal = x
       x.kare ||= requestAnimationFrame(() => yaz(sh, ust.current, hal))
-    }
-    const end = () => {
+    },
+    bitir() {
       const hal = x
       x = null
       if (hal?.oynadi) birak(sh, ust.current, hal)
+    },
+  }
+}
+type Surucu = ReturnType<typeof surucuKur>
+
+/** Tutamak ve detay başlığı: her yöne sürüklenir (fare, kalem, parmak). */
+function tutamakDinle(sh: HTMLElement, s: Surucu, signal: AbortSignal) {
+  const down = (e: PointerEvent) => {
+    const el = genis() ? null : tutulan(e.target)
+    if (!el) return
+    s.basla(e)
+    el.setPointerCapture(e.pointerId)
+  }
+  sh.addEventListener("pointerdown", down, { signal })
+  sh.addEventListener("pointermove", s.ilerle, { signal })
+  sh.addEventListener("pointerup", s.bitir, { signal })
+  sh.addEventListener("pointercancel", s.bitir, { signal })
+}
+
+/** Parmağın yönü bu kadar pikselden sonra belli sayılır. */
+const YON_PX = 3
+/** Kaydırma listenin başına geldikten sonra parmak bu kadar daha çekilirse pencere yarıma iner. */
+const CEKME_PX = 120
+
+type Parmak = {
+  x: number
+  y: number
+  /** yok: yön belli değil; yatay: çip satırı kayıyor; kaydir: içerik kayıyor; surukle: pencere parmağı izliyor */
+  is: "yok" | "yatay" | "kaydir" | "surukle"
+  /** İçerik kaydırılırken listenin başına gelindiği andaki parmak yeri. */
+  basta: number | null
+}
+
+const icerikBasta = () => (E.shb?.scrollTop ?? 0) <= 0
+
+/** Pencere parmağı izlesin mi: tam açık değilken her dikey hareket; tam açıkken içerik baştayken (ya da başlıkta) aşağı çekme. */
+const pencereMi = (hedef: EventTarget | null, dy: number) =>
+  M.s !== "full" || (dy > 0 && (!(hedef instanceof Node && E.shb?.contains(hedef)) || icerikBasta()))
+
+function isBelirle(p: Parmak, hedef: EventTarget | null, t: Touch): Parmak["is"] {
+  const dx = Math.abs(t.clientX - p.x)
+  const dy = t.clientY - p.y
+  if (Math.max(dx, Math.abs(dy)) < YON_PX) return "yok"
+  if (dx > Math.abs(dy)) return "yatay"
+  return pencereMi(hedef, dy) ? "surukle" : "kaydir"
+}
+
+/**
+ * Pencerenin geri kalanı (içerik, düğmeler, kartlar) parmakla sürüklenir. İçerik kaydırması tarayıcıda kalır; yalnızca
+ * pencereyi oynatan hareket (ilk touchmove'da) tarayıcıdan alınır. Başlamış kaydırma alınamaz: içerik başa geldikten sonra
+ * çekmeye devam edilirse pencere bırakınca yarıma iner.
+ */
+function govdeDinle(sh: HTMLElement, s: Surucu, signal: AbortSignal) {
+  let p: Parmak | null = null
+  // Tutamaktan sürüklemeyi tutamakDinle yürütür: burada yalnızca bu dinleyicinin başlattığı sürükleme bitirilir
+  const birakPencere = () => {
+    if (p?.is === "surukle") s.bitir()
+    p = null
+  }
+  const start = (e: TouchEvent) => {
+    birakPencere()
+    const t = e.touches[0]
+    const olur = e.touches.length === 1 && !genis() && !tutulan(e.target) && !(e.target as Element).closest("input")
+    p = olur ? { x: t.clientX, y: t.clientY, is: "yok", basta: null } : null
+  }
+  const move = (e: TouchEvent) => {
+    if (!p) return
+    const t = e.touches[0]
+    const an = { clientY: t.clientY, timeStamp: e.timeStamp }
+    if (p.is === "yok") {
+      p.is = isBelirle(p, e.target, t)
+      if (p.is === "surukle") s.basla(an)
     }
-    sh.addEventListener("pointerdown", down)
-    sh.addEventListener("pointermove", move)
-    sh.addEventListener("pointerup", end)
-    sh.addEventListener("pointercancel", end)
-    return () => {
-      sh.removeEventListener("pointerdown", down)
-      sh.removeEventListener("pointermove", move)
-      sh.removeEventListener("pointerup", end)
-      sh.removeEventListener("pointercancel", end)
-    }
+    if (p.is === "kaydir" && icerikBasta()) p.basta ??= t.clientY
+    if (p.is !== "surukle") return
+    if (e.cancelable) e.preventDefault()
+    s.ilerle(an)
+  }
+  const end = (e: TouchEvent) => {
+    const basta = p?.basta ?? null
+    const cekildi = basta !== null && e.changedTouches[0].clientY - basta > CEKME_PX
+    birakPencere()
+    if (cekildi && M.s === "full" && icerikBasta()) sheetBirak(panelSirasi().at(-2) ?? "peek")
+  }
+  sh.addEventListener("touchstart", start, { signal, passive: true })
+  sh.addEventListener("touchmove", move, { signal, passive: false })
+  sh.addEventListener("touchend", end, { signal })
+  sh.addEventListener("touchcancel", birakPencere, { signal })
+}
+
+/** Alt pencereye sürükleme dinleyicilerini bağlar (dar ekranda). */
+export function useSurukle(sheet: RefObject<HTMLElement | null>, ust: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const sh = sheet.current
+    if (!sh) return
+    const c = new AbortController()
+    const s = surucuKur(sh, ust)
+    tutamakDinle(sh, s, c.signal)
+    govdeDinle(sh, s, c.signal)
+    return () => c.abort()
   }, [sheet, ust])
 }
 

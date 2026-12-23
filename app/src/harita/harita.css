@@ -3828,10 +3828,13 @@ dialog.ob .chip svg {
   margin: 0 0 12px;
 }
 
-/* Detay tam açılınca haritanın üstünü örter: arama, süzgeçler ve harita düğmeleri gizlenir */
+/* Detay tam açılınca haritanın üstünü örter: arama, süzgeçler ve harita düğmeleri gizlenir. Çentikli telefonda üstte haritadan
+   ince bir şerit kalır, köşeler orada yuvarlaktır */
 @media (width <= 899.98px) {
+  /* Durum çubuğunun (çentik) altında biter. Android'de bildirim panelini açan bölge çubuğun 12 px altına iner: tutamak orada
+     kalmasın diye çentikli telefonda 14 px boşluk (depo.ts → ustBosluk ile aynı) */
   .mapview.detay[data-s="full"] {
-    --h: 100cqh;
+    --h: calc(100cqh - var(--ust) - min(var(--ust), 14px));
   }
 
   .mapview.detay[data-s="full"] .ov {
@@ -3839,7 +3842,7 @@ dialog.ob .chip svg {
   }
 
   .mapview.detay[data-s="full"] .sheet {
-    border-radius: 0;
+    border-radius: min(var(--r-xl), var(--ust)) min(var(--r-xl), var(--ust)) 0 0;
     box-shadow: none;
   }
 }
@@ -4685,6 +4688,31 @@ dialog.ob .chip svg {
 .dust .dyon svg {
   width: 20px;
   height: 20px;
+}
+
+/* Kampanyalar başlığı; "Kampanyaları göster" yalnızca telefonda, kampanyalar henüz görünmezken (pencere tam açık değilken) durur */
+.sheet.det .kbas {
+  margin: 0 0 12px;
+  color: var(--txt);
+  font: 800 18px/1.3 var(--font);
+  letter-spacing: -0.01em;
+}
+
+/* Odak yalnızca ekran okuyucu için buraya taşınır; başlık bir denetim değildir */
+.sheet.det .kbas:focus-visible {
+  outline: none;
+}
+
+@media (width <= 899.98px) {
+  .mapview[data-s="full"] .sheet.det .dacts {
+    display: none;
+  }
+}
+
+@media (width > 899.98px) {
+  .sheet.det .dacts {
+    display: none;
+  }
 }
 
 /* Kampanyaları göster: kampanyalar başa kayabilsin diye bölüm en az liste boyunda */

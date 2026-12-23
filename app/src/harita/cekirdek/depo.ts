@@ -171,8 +171,13 @@ export function panelSirasi(): Durum[] {
   return ["peek", "half", "full"]
 }
 
-/** Alt pencerenin yüksekliği: kapalıyken yalnızca başlık; yarım %46, tam %80 (istasyon detayında %100). CSS'teki değerlerle aynı. */
-const PANEL_ORAN = { half: 0.46, full: 0.8, detay: 1 }
+/** Alt pencerenin yüksekliği: kapalıyken yalnızca başlık; yarım %46, tam %80 (istasyon detayında durum çubuğunun altına kadar). CSS'teki değerlerle aynı. */
+const PANEL_ORAN = { half: 0.46, full: 0.8 }
+/** Tam açık detayın üstünde kalan boşluk: durum çubuğu (çentik, CSS --ust) ve altındaki pay. */
+function ustBosluk() {
+  const cubuk = E.view ? parseFloat(getComputedStyle(E.view).getPropertyValue("--ust")) || 0 : 0
+  return cubuk + Math.min(cubuk, 14)
+}
 /** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */
 export const tutamak = () => E.shb?.offsetTop || 64
 /** Görünümün CSS değişkeni; yalnızca değişince yazılır (her yazış haritadaki bütün öğelerin stilini yeniden hesaplatır). */
@@ -190,7 +195,7 @@ export function yarimAyarla(px: number) {
 export function panelYuksekligi(s: Durum, H: number) {
   if (s === "peek") return tutamak()
   if (s === "half") return yarimPx ? Math.min(yarimPx, H) : H * PANEL_ORAN.half
-  return H * (M.sel ? PANEL_ORAN.detay : PANEL_ORAN.full)
+  return M.sel ? H - ustBosluk() : H * PANEL_ORAN.full
 }
 /** Alt pencerenin haritayı örttüğü yükseklik (en çok haritanın `oran` kadarı); masaüstünde 0. */
 export function altPanel(oran = 0.5) {

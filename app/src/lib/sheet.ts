@@ -12,10 +12,13 @@ export function hedefKonum<K extends string>(sira: readonly K[], st: Record<K, n
   return sira.reduce((a, k) => (Math.abs(st[k] - h) < Math.abs(st[a] - h) ? k : a), sira[0])
 }
 
+/** Fare, kalem ya da parmağın bir andaki yeri. */
+export type Nokta = { clientY: number; timeStamp: number }
+
 /** Sürüklenen yükseklik ve hız takibi. */
 export type Surukleme = { y0: number; h0: number; h: number; son: number; sonT: number; hiz: number; oynadi: boolean }
 
-export const surBasla = (e: PointerEvent | React.PointerEvent, h0: number): Surukleme => ({
+export const surBasla = (e: Nokta, h0: number): Surukleme => ({
   y0: e.clientY,
   h0,
   h: h0,
@@ -26,7 +29,7 @@ export const surBasla = (e: PointerEvent | React.PointerEvent, h0: number): Suru
 })
 
 /** İşaretçi hareketi: eşiği geçtiyse yeni yükseklik (alt–üst arasında) ve hız; ilk geçişte true döner. */
-export function surIlerle(x: Surukleme, e: PointerEvent | React.PointerEvent, alt: number, ust: number) {
+export function surIlerle(x: Surukleme, e: Nokta, alt: number, ust: number) {
   const dy = e.clientY - x.y0
   if (!x.oynadi && Math.abs(dy) < ESIK_PX) return false
   const ilk = !x.oynadi

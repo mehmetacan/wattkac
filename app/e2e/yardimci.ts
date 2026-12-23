@@ -159,3 +159,18 @@ export const durumYanitla = (page: Page, durum: string) =>
     const c = (new URL(r.request().url()).searchParams.get("c") || "").split(",").filter(Boolean)
     return r.fulfill({ json: { ok: true, cihazlar: Object.fromEntries(c.map(x => [decodeURIComponent(x), durum])) } })
   })
+
+/** Listeden kampanyası olan ilk istasyonu açar. */
+export async function kampanyaliAc(page: Page) {
+  await haritaAc(page)
+  await listeyiAc(page)
+  await listeDurulsun(page)
+  const n = await page.locator(".stn").count()
+  for (let i = 0; i < n; i++) {
+    await page.locator(".stn").nth(i).click()
+    await expect(page.locator(".dhead")).toBeVisible()
+    if (await page.locator("#dkamp-h").count()) return
+    await page.getByRole("button", { name: "Listeye dön" }).click()
+  }
+  throw new Error("kampanyalı istasyon yok")
+}

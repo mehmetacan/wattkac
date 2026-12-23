@@ -1,7 +1,7 @@
 // İstasyon detayı: özet (durum, fiyat, yakındakiler, Kampanyaları göster) ve altında kampanyalar (#dkamp'tan başlar).
 // Telefonda yarım pencere özetin altında biter (altta yarım görünen bölüm kalmaz); özet büyüyüp küçülünce yeniden ölçülür.
 import { useEffect, useRef } from "react"
-import { E, genis, sheetDurum, yarimAyarla } from "../cekirdek/depo"
+import { E, M, genis, sheetDurum, yarimAyarla } from "../cekirdek/depo"
 
 /** #dkamp'ın `ust` öğesinin tepesine uzaklığı (kaydırılmış içerik dahil). */
 function dkampa(ust: HTMLElement | null) {
@@ -15,7 +15,10 @@ export function useYarimDetay() {
   useEffect(() => {
     const o = ozet.current
     if (!o) return
-    const g = new ResizeObserver(() => yarimAyarla(Math.ceil(dkampa(E.sheet))))
+    const g = new ResizeObserver(() => {
+      // Tam açıkken "Kampanyaları göster" gizlidir: yarım yükseklik düğmeyle birlikte ölçülür
+      if (genis() || M.s !== "full") yarimAyarla(Math.ceil(dkampa(E.sheet)))
+    })
     g.observe(o)
     return () => {
       g.disconnect()
@@ -27,11 +30,13 @@ export function useYarimDetay() {
 
 /** Kampanyaların başı listenin tepesine gelir (#dkamp en az liste boyu: kısa içerikte de kayabilir). */
 function kaydir() {
+  // Basılan düğme gizlendi: odak kaybolmasın
+  document.getElementById("dkamp-h")?.focus({ preventScroll: true })
   E.shb?.scrollTo({ top: dkampa(E.shb), behavior: "smooth" })
 }
 
-/** Kampanyaları göster: telefonda pencere tam açılır, geçiş (0,22 sn) bitince kampanyalar başa kayar. */
+/** Kampanyaları göster (yalnızca telefonda): pencere tam açılır, düğmenin yerini "Kampanyalar" başlığı alır, geçiş (0,22 sn) bitince kampanyalar başa kayar. */
 export function kampanyalariAc() {
-  if (!genis()) sheetDurum("full")
+  sheetDurum("full")
   setTimeout(kaydir, 260)
 }

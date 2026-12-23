@@ -346,6 +346,11 @@ function DetayIcerik({ s0, onYol }: { s0: HIst; onYol: () => void }) {
         )}
       </div>
       <div id="dkamp">
+        {here.length > 0 && (
+          <h3 className="kbas" id="dkamp-h" tabIndex={-1}>
+            Kampanyalar
+          </h3>
+        )}
         {d.uygs.length >= 2 && secim && <UygulamaSecimi s0={s0} d={{ ...d, secim }} />}
         <Kampanyalar s={s} list={here} />
         <DetayBilgi s={s} here={here} uygSayisi={d.uygs.length} ag={ag} />

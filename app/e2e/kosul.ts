@@ -11,7 +11,7 @@ export const GEREKCE = {
   mobilWebkitKaydirma: "Mobil WebKit'te fare tekerleği yok; Playwright dokunmatik kaydırmayı orada taklit edemiyor",
   webPushYok: "bu tarayıcıda web push yok",
   istasyonVerisindeYok: "istasyon verisinde yok",
-  yalnizcaChromium: "işlemci yavaşlatma ve LoAF yalnızca Chromium'da",
+  yalnizcaChromium: "işlemci yavaşlatma, LoAF ve gerçek dokunma olayları (CDP) yalnızca Chromium'da",
   yalnizcaTelefon: "alt pencere sürüklemesi telefonda",
 } as const
 
