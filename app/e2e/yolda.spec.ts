@@ -3,6 +3,8 @@ import { durakAc, durumYanitla, plan, planla, profilliAc } from "./yardimci"
 
 // Duraklarda anlık durum (ağın sistemi / EPDK, /api/durum/*) ve "Yoldayım: kalan yolu yeniden planla"
 
+const AD = "Yoldayım: kalan yolu yeniden planla"
+
 test.describe("Anlık durum", () => {
   test("duraklarda planlama anındaki soket durumu yazılır", async ({ page }) => {
     // Her istasyonda bütün soketler şarjda: "dolu"
@@ -36,17 +38,19 @@ test.describe("Yoldayım", () => {
           timestamp: Date.now(),
         } as GeolocationPosition)
     })
-    const ac = plan(page).getByRole("button", {
-      name: "Yoldayım: kalan yolu yeniden planla",
-    })
+    // Yazısız simge plan ekranının üstünde, paneli kaydırmadan görünür (23 Aralık 2026, kullanıcı isteği)
+    const ac = page.getByRole("button", { name: AD })
+    await expect(ac).toBeInViewport({ ratio: 1 })
+    await expect(ac).toHaveText("")
     await ac.click()
-    await expect(ac).toHaveAttribute("aria-expanded", "true")
-    const sarj = plan(page).getByRole("slider", { name: "Şu anki şarjım" })
+    const pencere = page.getByRole("dialog", { name: "Yoldayım" })
+    await expect(pencere).toBeVisible()
+    const sarj = pencere.getByRole("slider", { name: "Şu anki şarjım" })
     await sarj.focus()
     for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowLeft")
     await expect(sarj).toHaveAttribute("aria-valuetext", "%40")
-    await plan(page).getByRole("button", { name: "Kalan yolu planla" }).click()
-    await expect(ac).toHaveAttribute("aria-expanded", "false")
+    await pencere.getByRole("button", { name: "Kalan yolu planla" }).click()
+    await expect(pencere).toBeHidden()
     await expect(plan(page).getByText(/^Çıkış .* · %40 şarj/)).toBeVisible()
     await expect(plan(page).getByRole("heading", { name: "Konumum" })).toBeVisible()
     // Yol kısaldı: İstanbul kaydının ikinci yarısı
@@ -61,8 +65,8 @@ test.describe("Yoldayım", () => {
       navigator.geolocation.getCurrentPosition = (_ok, hata) =>
         hata?.({ code: 1, message: "izin yok" } as GeolocationPositionError)
     })
-    await plan(page).getByRole("button", { name: "Yoldayım: kalan yolu yeniden planla" }).click()
-    await plan(page).getByRole("button", { name: "Kalan yolu planla" }).click()
-    await expect(plan(page).getByRole("alert").filter({ hasText: "kalan yol için konum izni gerekiyor" })).toBeVisible()
+    await page.getByRole("button", { name: AD }).click()
+    await page.getByRole("button", { name: "Kalan yolu planla" }).click()
+    await expect(page.getByRole("alert").filter({ hasText: "kalan yol için konum izni gerekiyor" })).toBeVisible()
   })
 })

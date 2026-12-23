@@ -1,4 +1,4 @@
-// Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar, Google Haritalar'a aktarma ve "Yoldayım".
+// Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
 import { useId, useState } from "react"
 import { Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -11,7 +11,6 @@ import type { Ayar, Alt, Enerji, Plan, Yol } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
 import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
 import { googleUrl } from "./metin"
-import { Yoldayim } from "./Yoldayim"
 import { YukseklikProfili } from "./YukseklikProfili"
 
 function sicaklik(en: Enerji) {
@@ -206,7 +205,6 @@ type Oz = {
   /** Kullanıcı durak eklediyse ya da çıkardıysa önerilen duraklara dönüş. */
   sifirla: (() => void) | null
   tercihAc: () => void
-  yoldayim: (sarj: number) => Promise<string>
   profilBos: boolean
   agSuz: boolean
   ulasmaz: number | null
@@ -237,7 +235,6 @@ export function PlanPanel(p: Oz) {
         <PlanYok s0={ay.s0} ulasmaz={p.ulasmaz} agSuz={p.agSuz} tercihAc={p.tercihAc} sifirla={p.sifirla} />
       )}
       {plan && <Aktar yol={yol} plan={plan} sifirla={p.sifirla} />}
-      <Yoldayim calistir={p.yoldayim} />
     </div>
   )
 }

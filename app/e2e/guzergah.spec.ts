@@ -39,7 +39,7 @@ function yolYani() {
 
 /** Harita hareketi bitince seçili olmayan güzergâhın yanına dokunur. */
 async function yolaDokun(page: Page) {
-  await dursun(page.locator(".gb.sec"))
+  await dursun(page.locator(".gb").first())
   const n = kesin(await page.evaluate(yolYani), "yolun yanında boş yer")
   await page.mouse.click(n.x, n.y)
 }
@@ -147,21 +147,25 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
 test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeniden kurulur", async ({ page }) => {
   await profilliAc(page)
   await planla(page)
+  const mesafe = (km: string) => plan(page).getByText(`${km} km`, { exact: true })
+  await expect(mesafe("759")).toBeVisible()
+  // Yalnızca öbür güzergâhın balonu var: seçilininki yolundaki istasyonları örtmesin (23 Aralık 2026, kullanıcı kararı)
   const balon = page.locator(".gb")
-  await expect(balon).toHaveCount(2)
-  await expect(page.locator(".gb.sec")).toContainText("759 km")
+  await expect(balon).toHaveCount(1)
+  await expect(balon).toContainText("854 km")
   // Balon şarj durağının önüne geçmez (23 Aralık 2026, kullanıcı bildirimi)
   await expect(page.locator(".wk-durak").first()).toBeVisible()
   // Dokunma hedefi kuralı kabı büyütürse balon ucundan kayar
-  await expect(page.locator(".gbx").first()).toHaveCSS("height", "0px")
+  await expect(page.locator(".gbx")).toHaveCSS("height", "0px")
   await expect.poll(() => page.evaluate(ortulenDurak)).toBe(0)
-  const diger = balon.filter({ hasText: "854 km" })
-  await expect(diger).toBeInViewport()
-  await diger.click()
-  await expect(page.locator(".gb.sec")).toContainText("854 km")
+  await expect(balon).toBeInViewport()
+  await balon.click()
+  await expect(balon).toHaveCount(1)
+  await expect(balon).toContainText("759 km")
   // Plan özetindeki mesafe yeni güzergâhınki
-  await expect(plan(page).getByText("854 km", { exact: true })).toBeVisible()
+  await expect(mesafe("854")).toBeVisible()
   await expect.poll(() => page.evaluate(ortulenDurak)).toBe(0)
   await yolaDokun(page)
-  await expect(page.locator(".gb.sec")).toContainText("759 km")
+  await expect(mesafe("759")).toBeVisible()
+  await expect(balon).toContainText("854 km")
 })

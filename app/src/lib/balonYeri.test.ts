@@ -69,6 +69,16 @@ describe("güzergâh balonu", () => {
     expect(a.yer).toEqual(uzak)
   })
 
+  it("hafif işaretlerden kaçar; yer kalmazsa yalnızca onları örter", () => {
+    const [ilk] = balonDiz(ikisi, [], OLCU)
+    const ustunde: [number, number] = [ilk.yer[0] + 0.45, ilk.yer[1]]
+    const [d] = balonDiz(ikisi, [{ yer: ustunde, alan: DURAK, hafif: true }], OLCU)
+    expect(d).toEqual({ yer: ilk.yer, yon: "sag" })
+    const her = [...dogu, ...bati].map(yer => ({ yer, alan: { x0: -200, x1: 200, y0: -200, y1: 200 }, hafif: true }))
+    const [e] = balonDiz(ikisi, [...her, { yer: ustunde, alan: DURAK }], OLCU)
+    expect(e).toEqual({ yer: ilk.yer, yon: "sag" })
+  })
+
   it("her yer doluysa en iyi yerin üstünde kalır", () => {
     const l = balonAdaylari([{ p: dogu, km: 500, dk: 300 }])
     const hepsi = dogu.map(yer => ({ yer, alan: DURAK }))

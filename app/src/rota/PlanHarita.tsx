@@ -338,7 +338,7 @@ export const PlanHarita = memo(function PlanHarita({
     >
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution={OSM} />
       <YolKatmani yol={yol} />
-      <Balonlar yol={yol} plan={plan} alts={alts} sec={guzergahSec} />
+      <Balonlar yol={yol} plan={plan} alts={alts} noktalar={noktalar} sec={guzergahSec} />
       <Noktalar noktalar={noktalar} plan={plan} fiyat={fiyat} ekle={eylem.durakEkle} />
       {eski && alts.map(o => <Alternatif key={o.x.s.id} o={o} eski={eski} acik={acik} t0={t0} sec={eylem.degistir} />)}
       {plan?.dur.map((z, i) => (

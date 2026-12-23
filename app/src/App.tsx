@@ -16,6 +16,7 @@ import { PlanEkrani } from "@/rota/PlanEkrani"
 import { PlanHarita } from "@/rota/PlanHarita"
 import { PlanPanel } from "@/rota/PlanPanel"
 import { RotaFormu, type Guzergah } from "@/rota/RotaFormu"
+import { Yoldayim } from "@/rota/Yoldayim"
 import { useAraDuraklar } from "@/rota/useAraDuraklar"
 import { usePlan } from "@/rota/usePlan"
 
@@ -171,11 +172,13 @@ function PlanUst({
   tur,
   turSec,
   tercihAc,
+  yoldayim,
 }: {
   kapat: () => void
   tur: Tur
   turSec: (t: Tur) => void
   tercihAc: () => void
+  yoldayim: (sarj: number) => Promise<string>
 }) {
   return (
     <>
@@ -203,6 +206,7 @@ function PlanUst({
       >
         <SlidersHorizontal aria-hidden="true" />
       </Button>
+      <Yoldayim calistir={yoldayim} />
     </>
   )
 }
@@ -240,7 +244,7 @@ function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc,
       genis={genis}
       acik={P.acik}
       harita={harita}
-      ust={<PlanUst kapat={kapat} tur={P.tur} turSec={P.eylem.turSec} tercihAc={tercihAc} />}
+      ust={<PlanUst kapat={kapat} tur={P.tur} turSec={P.eylem.turSec} tercihAc={tercihAc} yoldayim={yoldayim} />}
     >
       <PlanPanel
         yol={yol}
@@ -253,7 +257,6 @@ function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc,
         eylem={P.eylem}
         sifirla={P.degisti ? P.eylem.sifirla : null}
         tercihAc={tercihAc}
-        yoldayim={yoldayim}
         profilBos={veri.motor.profileEmpty()}
         agSuz={P.agSuz}
         ulasmaz={P.ulasmaz}

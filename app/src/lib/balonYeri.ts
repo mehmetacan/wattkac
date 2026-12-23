@@ -52,8 +52,8 @@ export const balonYerleri = (l: Guz[]) => balonAdaylari(l).map(a => a[0])
 type Nokta = { x: number; y: number }
 /** Dikdörtgen alan, px (y aşağı doğru artar). */
 export type Kutu = { x0: number; x1: number; y0: number; y1: number }
-/** Balonun örtmemesi gereken işaret: yeri ve o noktaya göre kapladığı alan. */
-export type Engel = { yer: [number, number]; alan: Kutu }
+/** Balonun örtmemesi gereken işaret: yeri ve o noktaya göre kapladığı alan. hafif: yer kalmazsa örtülebilir. */
+export type Engel = { yer: [number, number]; alan: Kutu; hafif?: boolean }
 /** Balon noktanın neresinde: üstünde (olağan), sağında, solunda, altında. */
 export type Yon = "ust" | "sag" | "sol" | "alt"
 type BalonYeri = { yer: [number, number]; yon: Yon }
@@ -114,18 +114,19 @@ function sirayla(l: Cizgi[], sira: number[], o: { engeller: Kutu[]; alan: Kutu; 
 /**
  * Balonları işaretlerin ve birbirinin üstüne binmeyen, ekrandan taşmayan ilk adaya koyar; gerekirse balon noktanın
  * yanına ya da altına açılır. Yer bulamayan balon bir kez de öne alınarak denenir (öbürü yerini kapmış olabilir);
- * yine olmazsa en iyi adayının üstünde kalır.
+ * yine olmazsa hafif işaretler sayılmaz, o da olmazsa en iyi adayının üstünde kalır.
  */
 export function balonDiz(l: Cizgi[], engeller: Engel[], { px, ekran }: Olcu): BalonYeri[] {
   if (!l.length) return []
-  const o = {
-    engeller: engeller.map(e => tasi(e.alan, px(e.yer))),
-    alan: gorunenAlan(l.flat().map(px), ekran),
-    px,
-  }
+  const alan = gorunenAlan(l.flat().map(px), ekran)
   const sira = l.map((_, i) => i)
-  const ilk = sirayla(l, sira, o)
-  const bulamayan = sira.filter(i => !ilk[i])
-  const son = bulamayan.length ? sirayla(l, [...bulamayan, ...sira.filter(i => ilk[i])], o) : ilk
+  const dene = (e: Engel[]) => {
+    const o = { engeller: e.map(x => tasi(x.alan, px(x.yer))), alan, px }
+    const ilk = sirayla(l, sira, o)
+    const bulamayan = sira.filter(i => !ilk[i])
+    return bulamayan.length ? sirayla(l, [...bulamayan, ...sira.filter(i => ilk[i])], o) : ilk
+  }
+  const hepsi = dene(engeller)
+  const son = hepsi.includes(null) ? dene(engeller.filter(e => !e.hafif)) : hepsi
   return son.map((b, i) => b ?? { yer: l[i][0], yon: "ust" })
 }
