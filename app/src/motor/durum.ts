@@ -82,7 +82,9 @@ function durumOzet(vals: Ham[]): DurumDeger {
   return n.ariza ? "ariza" : null
 }
 
-const SAKLA_MS = 90_000
+export const SAKLA_MS = 90_000
+/** Ekranda açık duran bilgi, süresi dolmadan bu yaşta yeniden istenir. */
+export const YENILE_MS = 70_000
 /** EPDK toplu ucu olmazsa listenin ilk kaç istasyonu tek tek sorulur. */
 const EPDK_TEK = 6
 const EPDK_DAKIKA = 12
@@ -95,10 +97,13 @@ const EPDK_T: number[] = []
 const dinle = new Set<() => void>()
 let surum = 0
 
-function yaz(id: string, v: DurumDeger) {
-  LD.set(id, { v, t: Date.now() })
+function haberVer() {
   surum++
   for (const f of dinle) f()
+}
+function yaz(id: string, v: DurumDeger) {
+  LD.set(id, { v, t: Date.now() })
+  haberVer()
 }
 
 export function durumDinle(f: () => void) {
@@ -111,9 +116,9 @@ export function durumDinle(f: () => void) {
 /** Her yeni durum bilgisinde artar (useSyncExternalStore için). */
 export const durumSurumu = () => surum
 
-function taze(id: string, simdi: number) {
+function taze(id: string, simdi: number, enYas = SAKLA_MS) {
   const c = LD.get(id)
-  return c && simdi - c.t < SAKLA_MS ? c : null
+  return c && simdi - c.t < enYas ? c : null
 }
 
 /** Son bilinen durum; anlık durum yoksa ağın günlük listesindeki pasif bilgisi. */
@@ -180,23 +185,56 @@ function tarayicidan(slug: string, ss: DIst[]) {
     .catch(() => bitir(ss, null))
 }
 
-function sunucudan(ag: string, enCok: number, ss: DIst[]) {
-  const ids = [...new Set(ss.flatMap(cihazlari))].slice(0, enCok)
-  jsonAl(`/api/durum/${ag}?c=` + kodla(ids))
-    .then(j => {
-      const c = j?.ok ? j.cihazlar || {} : null
-      bitir(ss, c ? s => durumOzet(cihazlari(s).flatMap(id => c[id] ?? [])) : null)
-    })
-    .catch(() => bitir(ss, null))
+/** Bir listede ağ başına en çok istek; aşan istasyonlar sorulmamış kalır. */
+const ISTEK_EN_COK = 8
+type Parca = { ss: DIst[]; ids: Set<string | number> }
+
+/** İstasyonlar istek başına en çok enCok cihazlık parçalara ayrılır; bir istasyonun cihazları bölünmez. */
+function parcala(ss: DIst[], enCok: number) {
+  const l: Parca[] = []
+  for (const s of ss) {
+    const p = l.at(-1)
+    const birlikte = new Set([...(p?.ids ?? []), ...cihazlari(s)])
+    if (p && birlikte.size <= enCok) {
+      p.ss.push(s)
+      p.ids = birlikte
+    } else l.push({ ss: [s], ids: new Set(cihazlari(s)) })
+  }
+  return l
 }
 
-/** EPDK tek tek: listenin ilk 6'sı, son bir dakikada 12 istek olmadıkça. */
+/** Parçalar sırayla sorulur: ilki sunucunun önbelleğini doldurur, kalanlar kaynağa gitmez. Hatada kalanlar sorulmaz. */
+async function sirayla(ag: string, enCok: number, l: Parca[]): Promise<void> {
+  const p = l.shift()
+  if (!p) return
+  const c = await cihazDurumlari(ag, [...p.ids].slice(0, enCok))
+  if (!c)
+    return bitir(
+      [p, ...l].flatMap(x => x.ss),
+      null,
+    )
+  bitir(p.ss, s => durumOzet(cihazlari(s).flatMap(id => c[id] ?? [])))
+  return sirayla(ag, enCok, l)
+}
+function sunucudan(ag: string, enCok: number, ss: DIst[]) {
+  const l = parcala(ss, enCok)
+  for (const s of l.splice(ISTEK_EN_COK).flatMap(p => p.ss)) BEK.delete(s.id)
+  void sirayla(ag, enCok, l)
+}
+const cihazDurumlari = (ag: string, ids: (string | number)[]) =>
+  jsonAl(`/api/durum/${ag}?c=` + kodla(ids)).then(
+    j => (j?.ok ? j.cihazlar || {} : null),
+    () => null,
+  )
+
+/** EPDK tek tek: listenin ilk 6'sı, son bir dakikada 12 istek olmadıkça. Sorulmayan "bilinmiyor" yazılır: hemen yinelenmez. */
 function epdkTekTek(ss: DIst[]) {
   for (const s of ss) BEK.delete(s.id)
   const t = Date.now()
   while (EPDK_T.length && t - EPDK_T[0] > 60_000) EPDK_T.shift()
-  for (const s of ss.slice(0, EPDK_TEK)) {
-    if (EPDK_T.length >= EPDK_DAKIKA) break
+  const n = Math.min(EPDK_TEK, EPDK_DAKIKA - EPDK_T.length)
+  bitir(ss.slice(n), null)
+  for (const s of ss.slice(0, n)) {
     EPDK_T.push(t)
     BEK.add(s.id)
     jsonAl(`/api/durum/epdk?c=${encodeURIComponent(s.eid ?? "")}`)
@@ -217,12 +255,12 @@ function epdkden(ss: DIst[]) {
 }
 
 /** Sorulacak istasyonlar ağa göre; tazesi olan ve beklenen atlanır, EPDK'den en çok 40. */
-function grupla(items: DIst[]) {
+function grupla(items: DIst[], enYas: number) {
   const simdi = Date.now()
   const gruplar = new Map<string, DIst[]>()
   let epdk = 0
   for (const s of items) {
-    const ag = taze(s.id, simdi) || BEK.has(s.id) ? null : durumAg(s)
+    const ag = taze(s.id, simdi, enYas) || BEK.has(s.id) ? null : durumAg(s)
     if (!ag || (ag === "epdk" && ++epdk > EPDK_TOPLU)) continue
     const l = gruplar.get(ag)
     if (l) l.push(s)
@@ -232,14 +270,27 @@ function grupla(items: DIst[]) {
 }
 
 /** Listedeki istasyonların anlık durumunu ister; gelince dinleyenlere haber verilir. */
-export function durumIste(items: DIst[]) {
-  for (const [ag, ss] of grupla(items)) {
+export function durumIste(items: DIst[], enYas = SAKLA_MS) {
+  for (const [ag, ss] of grupla(items, enYas)) {
     for (const s of ss) BEK.add(s.id)
     const a = DURUM_AG[ag]
     if (a.yol === "tarayici") tarayicidan(a.slug, ss)
     else if (ag === "epdk") epdkden(ss)
     else sunucudan(ag, a.enCok || 20, ss)
   }
+}
+
+/** Bütün listesi tarayıcıya inen ağ (100 KB'tan büyük); kendiliğinden yenilenmez. */
+export const listesiIniyor = (ag: string | null) => !!ag && DURUM_AG[ag].yol === "tarayici"
+
+/** Ekranda açık duran istasyonlar: eskimek üzere olan yeniden istenir, yenilenemeyip süresi dolan ekrandan kalkar. */
+export function durumYenile(items: DIst[]) {
+  durumIste(
+    items.filter(s => !listesiIniyor(durumAg(s))),
+    YENILE_MS,
+  )
+  const simdi = Date.now()
+  if (items.some(s => LD.has(s.id) && !taze(s.id, simdi))) haberVer()
 }
 
 export const DURUM_YAZI: Record<string, string> = {
@@ -267,7 +318,7 @@ async function sunucuDetay(s: DIst, ag: string, signal: AbortSignal): Promise<De
   return j?.ok && j.cihazlar ? { cihazlar: j.cihazlar } : null
 }
 
-/** İstasyon detayı için tek istek (yoklama yok): {cihazlar} ya da null; listedeki durum da güncellenir. İptalde null. */
+/** İstasyon detayı için tek istek: {cihazlar} ya da null; listedeki durum da güncellenir. İptalde null. */
 export async function durumDetay(s: DIst, signal: AbortSignal): Promise<Detay> {
   const ag = durumAg(s)
   if (!ag) return null

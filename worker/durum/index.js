@@ -1,5 +1,5 @@
-// Anlık durum uçları. Tek kullanıcısı sitedir: yalnızca biri haritada ağın istasyon detayını açınca çağrılır; zamanlanmış
-// görev ya da arka planda yoklama yoktur.
+// Anlık durum uçları. Tek kullanıcısı sitedir: biri haritada listeyi ya da istasyon detayını açınca, sonra bunlar ekranda
+// göründükçe yaklaşık 70 sn'de bir çağrılır; zamanlanmış görev ya da arka planda yoklama yoktur.
 //   GET /api/durum/<ağ>?c=id1,id2 → {ok, zaman, cihazlar: {id: "bos" | "sarj" | "bilinmiyor" | {bos, dolu, toplam}}}
 //                                    (EPSIS ayrıca guncel: kaynağın son yenilemesi)
 //   GET /api/durum/epdk?c=14574290 → EPDK Şarj@TR tek istasyonunun müsait / dolu durumu

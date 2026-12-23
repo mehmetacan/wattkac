@@ -2,8 +2,8 @@
 import { memo, useRef, useSyncExternalStore } from "react"
 import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
-import { durum, durumDinle, durumSurumu } from "@/motor/durum"
-import { M, filtreAc, motor, sheetDurum, useHarita, veri } from "../cekirdek/depo"
+import { durum, durumDinle, durumSurumu, durumYenile } from "@/motor/durum"
+import { M, filtreAc, genis, motor, sheetDurum, useHarita, veri } from "../cekirdek/depo"
 import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
@@ -12,6 +12,7 @@ import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
 import { AkimDugmeleri, HizliFiltre } from "./Ustler"
 import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
+import { useGorunurken } from "./gorunurken"
 import { useYarimListe } from "./yarimListe"
 
 function siralamalar(yol: boolean): [Siralama, string][] {
@@ -172,6 +173,13 @@ function ListeBos() {
   )
 }
 
+/** Liste açıkken anlık durumu tazeler. Ayrı bileşen: alt pencere açılıp kapanınca satırlar yeniden çizilmez. */
+function DurumTazele() {
+  const acik = useHarita(() => M.s !== "peek" || genis())
+  useGorunurken(acik, () => durumYenile(listeOgeleri()))
+  return null
+}
+
 /** Görünen satırlar; anlık durum gelince yalnızca durumu değişen satır yeniden çizilir. */
 function Satirlar() {
   const x = useHarita(() => ({
@@ -244,4 +252,9 @@ function ListeIcerik() {
 }
 
 /** Alt pencerenin konumu değişince yeniden çizilmez; kendi seçtiği değerlere abonedir. */
-export const Liste = memo(ListeIcerik)
+export const Liste = memo(() => (
+  <>
+    <DurumTazele />
+    <ListeIcerik />
+  </>
+))

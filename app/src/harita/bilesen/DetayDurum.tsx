@@ -1,7 +1,16 @@
 // İstasyon detayında anlık soket durumu: soket satırında boş/toplam (ör. 3/4), boş soket varsa simge yeşil.
-import { useEffect, useState } from "react"
-import { DURUM_AG, durumDetay, type Detay as DurumSonuc, type Ham } from "@/motor/durum"
+import { useEffect, useRef, useState } from "react"
+import {
+  DURUM_AG,
+  SAKLA_MS,
+  YENILE_MS,
+  durumDetay,
+  listesiIniyor,
+  type Detay as DurumSonuc,
+  type Ham,
+} from "@/motor/durum"
 import type { HIst } from "../cekirdek/tipler"
+import { useGorunurken } from "./gorunurken"
 
 type Sayac = { bos: number; dolu: number; ar: number; bil: number }
 
@@ -64,19 +73,36 @@ export function soketOzeti(ag: string, d: DurumSonuc | undefined): SoketOzet | n
   return { bos: n.bos, oran, cumle: "Şimdi: " + durumCumlesi(n, doluSozu(ag), DURUM_AG[ag].birim) }
 }
 
-/** Seçili istasyonun anlık durumu: detay açılınca bir istek; kapanınca ya da başka istasyon seçilince iptal. */
+type Kayit = { d: DurumSonuc | undefined; t: number }
+const BOS: Kayit = { d: undefined, t: 0 }
+
+/**
+ * Seçili istasyonun anlık durumu: detay açılınca istenir, açık ve görünür kaldıkça yenilenir; kapanınca iptal edilir.
+ * Yenilenemeyen bilgi süresi dolunca kalkar. (Detay istasyon başına yeniden kurulur, eski istasyonun bilgisi kalmaz.)
+ */
 export function useDurum(s: HIst, ag: string | null) {
-  const [d, setD] = useState<{ id: string; d: DurumSonuc | undefined }>({
-    id: s.id,
-    d: undefined,
-  })
-  useEffect(() => {
-    if (!ag) return
+  const [k, setK] = useState(BOS)
+  const istek = useRef<{ ac: AbortController; t: number } | null>(null)
+  const iste = () => {
+    istek.current?.ac.abort()
     const ac = new AbortController()
-    void durumDetay(s, ac.signal).then(x => {
-      if (!ac.signal.aborted) setD({ id: s.id, d: x })
+    istek.current = { ac, t: Date.now() }
+    void durumDetay(s, ac.signal).then(d => {
+      if (!ac.signal.aborted) setK({ d, t: Date.now() })
     })
-    return () => ac.abort()
-  }, [s, ag])
-  return d.id === s.id ? d.d : undefined
+  }
+  useGorunurken(!!ag, () => {
+    const simdi = Date.now()
+    if (k.d && simdi - k.t >= SAKLA_MS) setK({ d: null, t: k.t })
+    const son = istek.current?.t
+    if (son === undefined || (simdi - son >= YENILE_MS && !listesiIniyor(ag))) iste()
+  })
+  useEffect(
+    () => () => {
+      istek.current?.ac.abort()
+      istek.current = null
+    },
+    [],
+  )
+  return k.d
 }
