@@ -2054,6 +2054,58 @@
    "durum": "bekliyor",
    "sonuc": null,
    "isleme": null
+  },
+  {
+   "id": "2026-12-23-aday-oncharge-florentia",
+   "url": "https://www.oncharge.com.tr/fiyatlar",
+   "amac": "aday",
+   "kurum": "Oncharge",
+   "ilgili": "aday:17916922548571734",
+   "aranan": "Florentia Village AVM istasyonunda AC 8 / DC 11 TL/kWh kampanyası (15 Aralık 2026 – 2 Ocak 2027) resmi sitede/kampanya duyurusunda var mı; tarih ve fiyatla birebir alıntı",
+   "eklendi": "2026-12-23T15:16:26+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
+  },
+  {
+   "id": "2026-12-23-aday-lumicle-takbaslat",
+   "url": "https://lumicle.com.tr/istasyonlar/",
+   "amac": "aday",
+   "kurum": "Lumicle",
+   "ilgili": "aday:17916922548571734",
+   "aranan": "'Tak-Başlat' %10 indirim kampanyası (31 Aralık 2026'ya kadar) resmi sitede var mı; koşul, oran ve tarih alıntısı",
+   "eklendi": "2026-12-23T15:16:26+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
+  },
+  {
+   "id": "2026-12-23-aday-esarj-secili",
+   "url": "https://esarj.com/fiyatlandirma",
+   "amac": "aday",
+   "kurum": "Eşarj",
+   "ilgili": "aday:17916922548571734",
+   "aranan": "'Seçili lokasyonlarda' 9,90–10,90 TL/kWh fiyatı kampanya mı yoksa liste fiyatı mı; hangi istasyonlar, tarih var mı",
+   "eklendi": "2026-12-23T15:16:26+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
+  },
+  {
+   "id": "2026-12-23-aday-aos-ilgazfest",
+   "url": "https://aostechnology.com.tr/sarj-istasyonlarimiz/",
+   "amac": "aday",
+   "kurum": "AOS Technology",
+   "ilgili": "aday:17916922548571734",
+   "aranan": "'Ilgaz Fest' DC 9 TL/kWh kampanyası (14–17 Ocak ve 3–7 Şubat 2027) sitede/kampanyalar sayfasında var mı; istasyon, tarih ve fiyat alıntısı",
+   "eklendi": "2026-12-23T15:16:26+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
   }
  ]
 }
