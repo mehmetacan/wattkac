@@ -3341,7 +3341,7 @@
   }
 
   .zl li small {
-    color: var(--muted, #64748b);
+    color: var(--mut);
   }
 
   .cvd {

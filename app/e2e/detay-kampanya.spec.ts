@@ -1,6 +1,6 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { dursun, kampanyaliAc, kutu, mobil } from "./yardimci"
+import { dursun, kampanyaliAc, kesin, kutu, mobil } from "./yardimci"
 
 // İstasyon detayı (kullanıcı kararı, 20 Aralık 2026): yol tarifi sağda hata bildirin altında; "Kampanyaları göster"
 // pencereyi tam açar ve kampanyaları "Kampanyalar" başlığıyla başa getirir. Telefonda yarım pencere bu düğmenin altında biter (yarım öğe yok).
@@ -34,6 +34,36 @@ test("Kampanyaları göster kampanyaları başa getirir; yol tarifi sağda", asy
     expect(t).toBeLessThan(2)
   }).toPass()
   await expect(page.getByText("Banka kartıyla").or(page.getByText("Şarj uygulamasıyla")).first()).toBeInViewport()
+})
+
+const kanal = (x = 0) => (x <= 10 ? x / 3294.6 : ((x / 255 + 0.055) / 1.055) ** 2.4)
+/** "rgb(119, 113, 106)" renginin bağıl parlaklığı. */
+function parlaklik(renk: string) {
+  const [r, g, b] = (renk.match(/[\d.]+/g) ?? []).map(Number)
+  return 0.2126 * kanal(r) + 0.7152 * kanal(g) + 0.0722 * kanal(b)
+}
+/** Yazının rengi ile arkasındaki ilk dolu zeminin kontrast oranı (WCAG 1.4.3). */
+async function kontrast(l: Locator) {
+  const [yazi, zemin] = await l.evaluate(el => {
+    let z = el
+    while (getComputedStyle(z).backgroundColor === "rgba(0, 0, 0, 0)" && z.parentElement) z = z.parentElement
+    return [getComputedStyle(el).color, getComputedStyle(z).backgroundColor] as const
+  })
+  const [koyu = 0, acik = 0] = [parlaklik(yazi), parlaklik(zemin)].toSorted((a, b) => a - b)
+  return (acik + 0.05) / (koyu + 0.05)
+}
+
+test("yakındaki restoran ve kafelerin mesafesi okunur", async ({ page }) => {
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  type Kayit = { i: string; b?: string; z?: [string, number][] }
+  const { istasyonlar }: { istasyonlar: Kayit[] } = await (await page.request.get("/istasyonlar.json")).json()
+  const ist = istasyonlar.find(s => s.b && s.z?.some(([zincir]) => zincir === "burgerking"))
+  await page.goto("/harita/#ist=" + kesin(ist, "yakınında Burger King olan istasyon").i)
+  await page.getByText(/^Yakındaki restoran ve kafeler/).click()
+  const mesafe = page.getByText(/^~[\d.,]+ k?m$/).first()
+  await expect(mesafe).toBeVisible()
+  expect(await kontrast(mesafe)).toBeGreaterThanOrEqual(4.5)
 })
 
 test("telefonda yarım detay Kampanyaları göster düğmesinin altında biter", async ({ page }) => {
