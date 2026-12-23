@@ -19,5 +19,14 @@
       { "kes": [12.43, 14.55], "sahne": 12.9 },
       { "kes": [14.71, 16.99], "sahne": 15.6 }
     ]
+  },
+  "03_hizli": {
+    "anlatici": "Celal (SpeechGenAI, Fast)",
+    "parcalar": [
+      { "kes": [0, 3.3], "sahne": 0.3 },
+      { "kes": [3.7, 5.35], "sahne": 5.1 },
+      { "kes": [5.66, 7.5], "sahne": 8.6 },
+      { "kes": [7.95, 10.99], "sahne": 11.95 }
+    ]
   }
 }
