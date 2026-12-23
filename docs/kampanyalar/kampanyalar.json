@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-22",
-  "son_kontrol": "2026-12-22",
+  "guncelleme": "2026-12-23",
+  "son_kontrol": "2026-12-23",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -897,19 +897,6 @@
       "id": "zes",
       "name": "ZES",
       "own": [
-        {
-          "big": "%21 indirim",
-          "kisa": "En uzun gece",
-          "herkese": false,
-          "det": "21 Aralık 21:00 – 22 Aralık 08:00 arası başlatılan şarjda, kampanyaya dahil lokasyonlarda · AC 10,99 → 8,68 · DC 12,99–16,49 → 10,26–13,03 TL/kWh",
-          "son": "22 Aralık 08:00",
-          "link": "https://zes.net/tr/kampanyalar/21aralik",
-          "bas": "2026-12-21",
-          "bit": "2026-12-22",
-          "join": "Kod gerekmez; Zes uygulaması, RFID kart ya da Autocharge ile başlatılan şarjda otomatik uygulanır",
-          "kosul": "21 Aralık 2026 21:00 – 22 Aralık 2026 08:00 arasında başlatılan şarjlarda, Zes'in kampanyaya dahil lokasyonlarında şarj bedeline (TL/kWh, KDV dahil) %21 indirim. Başlangıç saati esas; 08:00'den önce başlayan şarjın tamamına uygulanır. Yalnızca bireysel müşteriler; roaming istasyonlar, blokaj ve rezervasyon bedeli hariç; başka kampanya, kupon ve puanla birleşmez. İndirimli fiyatlar zes.net/tr/fiyatlandirma liste fiyatına (21 Aralık 2026) %21 uygulanarak hesaplandı.",
-          "eklendi": "2026-12-21"
-        },
         {
           "big": "%15 indirim",
           "kisa": "Vodafone Red",
