@@ -44,11 +44,11 @@ export async function asistanSor(metin: string): Promise<AsistanIstegi | string>
 }
 
 const ANAHTAR = "wk.asistan"
-/** Asistan sunucuda açık mı; oturumda bir kez sorulur. Kapalıysa ya da öğrenilemezse düğmesi çizilmez. */
+/** Asistan sunucuda açık mı; açıksa oturumda bir kez sorulur. Kapalıysa ya da öğrenilemezse düğmesi çizilmez. */
 export function useAsistanAcik() {
   const [acik, setAcik] = useState(() => oku(ANAHTAR, "session") === "1")
   useEffect(() => {
-    if (oku(ANAHTAR, "session") !== null) return
+    if (oku(ANAHTAR, "session") === "1") return
     void fetch(UC)
       .then(r => (r.ok ? r.json() : null))
       .then((j: { acik?: boolean } | null) => {

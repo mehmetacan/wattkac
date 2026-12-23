@@ -1,13 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
-import { bugun, istek, ortam, sahteAg, sinirlayici, worker } from "./yardimci.mjs"
+import { bugun, istek, ortam, sinirlayici, worker } from "./yardimci.mjs"
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}))
 afterEach(() => {
-  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
 
-const ADRES = "https://generativelanguage.googleapis.com/"
 const YOL = "/api/asistan"
 const TAM = {
   tur: "rota",
@@ -21,33 +19,33 @@ const TAM = {
   tercih: "yok",
   yapilamayan: [],
 }
-const yanit = o =>
-  Response.json({
-    status: "completed",
-    steps: [
-      { type: "thought" },
-      { type: "model_output", content: [{ type: "text", text: typeof o === "string" ? o : JSON.stringify(o) }] },
-    ],
-  })
-const env = (ek = {}) => ortam({ GEMINI_ANAHTAR: "deneme", ...ek })
-const sor = async (e, o) => {
-  const ag = sahteAg([[ADRES, () => (o instanceof Response ? o : yanit(o))]])
-  return { r: await istek(await worker(), e, YOL, { govde: { metin: "Ankara'ya gidiyorum" } }), ag }
+/** Workers AI'nin sahtesi: her çağrıda sıradaki yanıt (metin, nesne ya da fırlatılacak hata). */
+function ai(...yanitlar) {
+  const cagri = []
+  return {
+    cagri,
+    run: async (model, girdi) => {
+      cagri.push({ model, girdi })
+      const y = yanitlar[cagri.length - 1]
+      if (y instanceof Error) throw y
+      return { choices: [{ message: { content: typeof y === "string" ? y : JSON.stringify(y) } }] }
+    },
+  }
 }
+const sor = async (AI, ek = {}) =>
+  istek(await worker(), ortam({ AI, ...ek }), YOL, { govde: { metin: "Ankara'ya gidiyorum" } })
 
 describe("asistan", () => {
-  test("anahtar yoksa kapalıdır ve dış hizmete gidilmez", async () => {
-    const ag = sahteAg([])
+  test("bağlantı yoksa kapalıdır", async () => {
     const w = await worker()
     expect((await istek(w, ortam(), YOL)).j).toEqual({ ok: true, acik: false })
     expect((await istek(w, ortam(), YOL, { govde: { metin: "Ankara'ya git" } })).durum).toBe(503)
-    expect((await istek(w, env(), YOL)).j).toEqual({ ok: true, acik: true })
-    expect(ag).toEqual([])
+    expect((await istek(w, ortam({ AI: ai() }), YOL)).j).toEqual({ ok: true, acik: true })
   })
 
-  test("cümle alanlara ayrılır; anahtar başlıkta gider, kayıt kapalıdır", async () => {
-    const { r, ag } = await sor(env(), TAM)
-    expect(r.j).toEqual({
+  test("cümle alanlara ayrılır; modele yalnızca cümle gider", async () => {
+    const a = ai("```json\n" + JSON.stringify(TAM) + "\n```")
+    expect((await sor(a)).j).toEqual({
       ok: true,
       istek: {
         tur: "rota",
@@ -62,23 +60,33 @@ describe("asistan", () => {
         yapilamayan: [],
       },
     })
-    expect(ag[0].url).not.toContain("deneme")
-    expect(ag[0].init.headers["x-goog-api-key"]).toBe("deneme")
-    expect(JSON.parse(ag[0].init.body)).toMatchObject({ store: false, input: "Ankara'ya gidiyorum" })
+    expect(a.cagri).toHaveLength(1)
+    expect(a.cagri[0].girdi.messages[1]).toEqual({ role: "user", content: "Ankara'ya gidiyorum" })
+  })
+
+  test("ilk model yanıt vermezse yedeği denenir; günlük hak bittiyse denenmez", async () => {
+    const a = ai(new Error("3040: Capacity temporarily exceeded"), TAM)
+    expect((await sor(a)).j.istek.varis).toBe("Ankara")
+    expect(new Set(a.cagri.map(c => c.model)).size).toBe(2)
+    const d = ai(new Error("3036: you have used up your daily free allocation of 10,000 neurons"), TAM)
+    expect((await sor(d)).j).toEqual({ ok: false, hata: "gunluk" })
+    expect(d.cagri).toHaveLength(1)
   })
 
   test("beklenmeyen değerler atılır", async () => {
-    const { r } = await sor(env(), {
-      tur: "sil",
-      varis: 5,
-      sarj: 300,
-      menzil_km: -4,
-      bir_durakta: ["restoran", "uzay"],
-      her_durakta: ["restoran"],
-      tercih: "x",
-      yapilamayan: "yok",
-      fazla: "<script>",
-    })
+    const r = await sor(
+      ai({
+        tur: "sil",
+        varis: 5,
+        sarj: 300,
+        menzil_km: -4,
+        bir_durakta: ["restoran", "uzay"],
+        her_durakta: ["restoran"],
+        tercih: "x",
+        yapilamayan: "yok",
+        fazla: "<script>",
+      }),
+    )
     expect(r.j.istek).toEqual({
       tur: "belirsiz",
       baslangic: null,
@@ -95,23 +103,22 @@ describe("asistan", () => {
 
   test("kısa metin, bozuk yanıt ve hizmet hatası", async () => {
     const w = await worker()
-    expect((await istek(w, env(), YOL, { govde: { metin: " a " } })).durum).toBe(400)
-    expect((await istek(w, env(), YOL, { govde: "{" })).durum).toBe(400)
-    expect((await istek(w, env(), YOL, { yontem: "PUT", govde: {} })).durum).toBe(405)
-    expect((await sor(env(), "metin")).r.durum).toBe(502)
-    expect((await sor(env(), new Response("", { status: 500 }))).r.j).toEqual({ ok: false, hata: "hizmet" })
+    const e = ortam({ AI: ai() })
+    expect((await istek(w, e, YOL, { govde: { metin: " a " } })).durum).toBe(400)
+    expect((await istek(w, e, YOL, { govde: "{" })).durum).toBe(400)
+    expect((await istek(w, e, YOL, { yontem: "PUT", govde: {} })).durum).toBe(405)
+    expect((await sor(ai("metin", "{bozuk}"))).durum).toBe(502)
+    expect((await sor(ai(new Error("x"), new Error("y")))).j).toEqual({ ok: false, hata: "hizmet" })
   })
 
   test("kişinin dakikalık ve sitenin günlük sınırı", async () => {
-    const e = env({ ASISTAN_KISI: sinirlayici(1) })
-    expect((await sor(e, TAM)).r.durum).toBe(200)
-    expect((await sor(e, TAM)).r.j).toEqual({ ok: false, hata: "sinir" })
-    const g = env()
-    await g.DB.prepare("INSERT INTO analiz (gun, olay, deger, sayi) VALUES (?, 'asistan', '', 1000)")
-      .bind(bugun())
-      .run()
-    const { r, ag } = await sor(g, TAM)
-    expect(r.j).toEqual({ ok: false, hata: "gunluk" })
-    expect(ag).toEqual([])
+    const ek = { ASISTAN_KISI: sinirlayici(1) }
+    expect((await sor(ai(TAM), ek)).durum).toBe(200)
+    expect((await sor(ai(TAM), ek)).j).toEqual({ ok: false, hata: "sinir" })
+    const { DB } = ortam()
+    await DB.prepare("INSERT INTO analiz (gun, olay, deger, sayi) VALUES (?, 'asistan', '', 1000)").bind(bugun()).run()
+    const a = ai(TAM)
+    expect((await sor(a, { DB })).j).toEqual({ ok: false, hata: "gunluk" })
+    expect(a.cagri).toEqual([])
   })
 })

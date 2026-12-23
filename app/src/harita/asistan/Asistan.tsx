@@ -129,8 +129,8 @@ function Soru({ h, formId }: { h: Hal; formId: string }) {
       </div>
       <Ornekler sec={h.setMetin} />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Yazdığın cümle anlaşılması için Google'ın yapay zekâsına (Gemini) gönderilir; konumun, aracın ve hesabın
-        gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
+        Yazdığın cümle anlaşılması için Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın gönderilmez.
+        Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
       </p>
     </form>
   )

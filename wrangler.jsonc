@@ -26,9 +26,11 @@
     { "name": "OSRM_KISI", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
     { "name": "OSRM_GENEL", "namespace_id": "4102", "simple": { "limit": 120, "period": 60 } },
     { "name": "OLAY_KISI", "namespace_id": "4103", "simple": { "limit": 30, "period": 60 } },
-    // Asistan (/api/asistan): ücretli dış hizmete gider
+    // Asistan (/api/asistan): yapay zekâ hakkını harcar
     { "name": "ASISTAN_KISI", "namespace_id": "4104", "simple": { "limit": 6, "period": 60 } }
   ]
+  // Asistan (worker/asistan.js): Cloudflare Workers AI; anahtar gerekmez. Ücretsiz planda günlük hak dolunca ertesi güne kadar yanıt vermez.
+  ,"ai": { "binding": "AI" }
   // Bildirim gönderimi: her gün 09:00–21:45 (Türkiye saati) arası 15 dakikada bir; her çalışmada en çok 35 bildirim (worker/index.js → bildirimGonder)
   ,"triggers": { "crons": ["*/15 6-18 * * *"] }
   ,"routes": [
