@@ -2,7 +2,7 @@
 // Kaynak OSRM (OpenStreetMap verisiyle yol bulma). Ziyaretçinin IP'si dış hizmete gitmez (istek Worker'dan çıkar); uçlar
 // ~100 m'ye yuvarlanır, sonuç 7 gün önbellekte kalır. Yanıt: {ok, km, dk, p: [[enlem, boylam], …], t?, alt: [aynı biçimde
 // en çok 3 güzergâh]}; üst alanlar ilk (en hızlı) güzergâhtır. Çizgi ~40 m hassasiyete sadeleştirilir.
-import { json, onbellegeYaz, onbellekten, tanitim } from "./ortak.js"
+import { json, onbellegeYaz, onbellekten, osrmSiniri, tanitim } from "./ortak.js"
 
 const OSRM = "https://router.project-osrm.org/route/v1/driving/"
 export const ROTA_SN = 7 * 86400
@@ -99,6 +99,8 @@ export async function rotaIstek(request, url, env, ctx) {
   const anahtar = `https://wattkac.com/__rota3/${a.join(",")}/${b.join(",")}`
   const kayit = await onbellekten(anahtar)
   if (kayit) return kayit
+  const dolu = await osrmSiniri(request, env, "rota")
+  if (dolu) return dolu
   const j = await osrmRota(a, b).catch(() => null)
   if (!j) return json({ ok: false, hata: "yol hizmeti" }, 502)
   const yollar = (j.code === "Ok" && Array.isArray(j.routes) ? j.routes : [])

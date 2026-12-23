@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest"
-import { baglam, istek, ortam, sahteAg, sahteOnbellek, worker } from "./yardimci.mjs"
+import { baglam, istek, ortam, sahteAg, sahteOnbellek, sinirlayici, worker } from "./yardimci.mjs"
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -266,5 +266,46 @@ describe("yer arama", () => {
     const ag = sahteAg([[/photon/, () => Response.json({ features: [] })]])
     expect((await istek(w, ortam(), "/api/yer?q=bursa%20otogar&lat=39.9&lon=32.9")).j).toEqual({ ok: true, l: [] })
     expect(ag.map(x => x.url.includes("osm_tag=amenity:bus_station"))).toEqual([false, true])
+  })
+})
+
+const rotaIste = (w, env, ip, b = "41.0,29.0") =>
+  istek(w, env, `/api/rota?a=39.9,32.8&b=${b}`, { baslik: { "cf-connecting-ip": ip } })
+const osrmSahte = () => sahteAg([[/route\/v1/, () => Response.json({ code: "Ok", routes: [osrmYolu(3)] })]])
+
+describe("OSRM istek sınırı", () => {
+  test("kişi sınırı aşılınca 429 ve OSRM'e istek gitmez; başka IP etkilenmez", async () => {
+    const w = await worker()
+    const ag = osrmSahte()
+    const env = ortam({ OSRM_KISI: sinirlayici(1), OSRM_GENEL: sinirlayici(100) })
+    expect((await rotaIste(w, env, "1.1.1.1")).durum).toBe(200)
+    const r = await rotaIste(w, env, "1.1.1.1")
+    expect(r).toMatchObject({ durum: 429, j: { ok: false, hata: "Çok fazla istek, bir dakika sonra tekrar dene." } })
+    expect(r.baslik.get("retry-after")).toBe("60")
+    expect((await rotaIste(w, env, "2.2.2.2")).durum).toBe(200)
+    expect(ag).toHaveLength(2)
+  })
+
+  test("site sınırı ve sapma ucu", async () => {
+    const w = await worker()
+    osrmSahte()
+    const env = ortam({ OSRM_KISI: sinirlayici(100), OSRM_GENEL: sinirlayici(0) })
+    expect((await rotaIste(w, env, "1.1.1.1")).durum).toBe(429)
+    const govde = { l: [[39.9, 32.8, 39.8, 32.7, 10, 40, 32.9, 10]] }
+    expect((await istek(w, env, "/api/sapma", { govde })).durum).toBe(429)
+  })
+
+  test("önbellekteki yanıt sınıra takılmaz; sınırlayıcı hata verirse istek geçer", async () => {
+    const w = await worker()
+    sahteOnbellek()
+    osrmSahte()
+    const env = ortam({ OSRM_KISI: sinirlayici(1) })
+    const b = baglam()
+    const u = "https://wattkac.com/api/rota?a=39.9,32.8&b=41.0,29.0"
+    await w.fetch(new Request(u), env, b)
+    await b.bitir()
+    expect((await w.fetch(new Request(u), env, baglam())).status).toBe(200)
+    const bozuk = { limit: () => Promise.reject(new Error("x")) }
+    expect((await rotaIste(w, ortam({ OSRM_KISI: bozuk }), "1.1.1.1", "40.0,30.0")).durum).toBe(200)
   })
 })

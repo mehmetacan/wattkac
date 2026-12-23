@@ -3,7 +3,7 @@
 // önceki (A) ve ~5 km sonraki (B) noktayı yolun yönüyle gönderir. Sapma = (A → S) + (S → B) − (A → B). A ve B yolun yönüne
 // kilitlenir (bearings): bölünmüş yolda karşı şeride oturtulmaz, karşı taraftaki istasyon için dönüşe gidip gelmek de hesaba
 // girer. Tek OSRM "table" isteğiyle en çok EN_COK istasyon; aynı istek 7 gün önbellekte.
-import { govdeYaDa, json, onbellegeYaz, onbellekten, ozetle, tanitim, tr5 } from "./ortak.js"
+import { govdeYaDa, json, onbellegeYaz, onbellekten, osrmSiniri, ozetle, tanitim, tr5 } from "./ortak.js"
 import { ROTA_SN, ROTA_SURE_MS } from "./rota.js"
 
 const OSRM = "https://router.project-osrm.org/table/v1/driving/"
@@ -64,6 +64,24 @@ function sapmalar(D, T, n) {
   })
 }
 
+/** Noktaların sapma yanıtı: önbellekten, yoksa OSRM'den. */
+async function sapmaYaniti(N, request, env, ctx) {
+  const yaricapli = tabloAdresi(N, true)
+  const anahtar = "https://wattkac.com/__sapma/" + (await ozetle(yaricapli))
+  const kayit = await onbellekten(anahtar)
+  if (kayit) return kayit
+  const dolu = await osrmSiniri(request, env, "sapma")
+  if (dolu) return dolu
+  // Bir yol noktası 100 m içinde oturmazsa (OSRM NoSegment) tüm grup düşmesin diye yarıçapsız yeniden denenir
+  const j = (await tablo(yaricapli)) || (await tablo(tabloAdresi(N, false)))
+  if (!j) return json({ ok: false, hata: "yol hizmeti" }, 502)
+  const yanit = json({ ok: true, l: sapmalar(j.distances, j.durations, N.S.length) }, 200, {
+    "cache-control": `public, max-age=${ROTA_SN}`,
+  })
+  onbellegeYaz(ctx, anahtar, yanit)
+  return yanit
+}
+
 /** POST /api/sapma */
 export async function sapmaIstek(request, url, env, ctx) {
   if (request.method !== "POST") return json({ ok: false }, 405)
@@ -71,16 +89,5 @@ export async function sapmaIstek(request, url, env, ctx) {
   if (!Array.isArray(l) || !l.length || l.length > EN_COK) return json({ ok: false, hata: "istek" }, 400)
   const N = noktalar(l)
   if (typeof N === "string") return json({ ok: false, hata: N }, 400)
-  const yaricapli = tabloAdresi(N, true)
-  const anahtar = "https://wattkac.com/__sapma/" + (await ozetle(yaricapli))
-  const kayit = await onbellekten(anahtar)
-  if (kayit) return kayit
-  // Bir yol noktası 100 m içinde oturmazsa (OSRM NoSegment) tüm grup düşmesin diye yarıçapsız yeniden denenir
-  const j = (await tablo(yaricapli)) || (await tablo(tabloAdresi(N, false)))
-  if (!j) return json({ ok: false, hata: "yol hizmeti" }, 502)
-  const yanit = json({ ok: true, l: sapmalar(j.distances, j.durations, l.length) }, 200, {
-    "cache-control": `public, max-age=${ROTA_SN}`,
-  })
-  onbellegeYaz(ctx, anahtar, yanit)
-  return yanit
+  return sapmaYaniti(N, request, env, ctx)
 }

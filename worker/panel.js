@@ -4,7 +4,7 @@
 //   GET  /api/panel/ozet?gun=30    → analiz özetleri
 //   GET  /api/panel/geri-bildirim?durum=acik|tum
 //   POST /api/panel/geri-bildirim {id, durum, yanit?} → "cozuldu"da yanıt kaydedilir, kişi bildirime açıksa push gider
-import { AYRINTI_SINIRI } from "./analiz.js"
+import { AYRINTI_SINIRI, YAZIM } from "./analiz.js"
 import { gbCozuldu, gbTablo } from "./geri-bildirim.js"
 import { b64u, enc, esit, govdeYaDa, gunTR, json } from "./ortak.js"
 
@@ -77,12 +77,14 @@ async function ozet(url, env) {
       "SELECT gun, olay, SUM(sayi) AS n FROM analiz WHERE gun >= ? AND olay IN ('ziyaret','tekil','istasyon','kampanya','yol_tarifi','geri_bildirim') GROUP BY gun, olay ORDER BY gun",
     ).bind(bas),
     env.DB.prepare(
-      "SELECT olay, deger, SUM(sayi) AS n FROM analiz WHERE gun >= ? GROUP BY olay, deger ORDER BY n DESC",
-    ).bind(bas),
+      "SELECT olay, deger, SUM(sayi) AS n FROM analiz WHERE gun >= ? AND olay <> ? GROUP BY olay, deger ORDER BY n DESC",
+    ).bind(bas, YAZIM),
     env.DB.prepare("SELECT durum, COUNT(*) AS n FROM geri_bildirim GROUP BY durum"),
   ])
-  const bugun = await env.DB.prepare("SELECT COUNT(*) AS satir, COALESCE(SUM(sayi),0) AS n FROM analiz WHERE gun = ?")
-    .bind(gunTR())
+  const bugun = await env.DB.prepare(
+    "SELECT COUNT(*) AS satir, COALESCE(SUM(sayi),0) AS n FROM analiz WHERE gun = ? AND olay <> ?",
+  )
+    .bind(gunTR(), YAZIM)
     .first()
   return json({
     ok: true,

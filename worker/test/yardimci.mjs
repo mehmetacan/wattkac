@@ -80,3 +80,15 @@ export function sahteOnbellek() {
   })
   return depo
 }
+
+/** Cloudflare hız sınırlayıcısının sahtesi: anahtar başına en çok n istek. */
+export function sinirlayici(n) {
+  const sayac = new Map()
+  return {
+    limit: async ({ key }) => {
+      const k = (sayac.get(key) || 0) + 1
+      sayac.set(key, k)
+      return { success: k <= n }
+    },
+  }
+}

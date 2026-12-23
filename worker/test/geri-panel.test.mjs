@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest"
-import { UC, istek, ortam, sahteAg, worker } from "./yardimci.mjs"
+import { UC, istek, ortam, sahteAg, worker, sinirlayici } from "./yardimci.mjs"
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -89,7 +89,7 @@ describe("analiz", () => {
     })
     expect(r.j).toEqual({ ok: true })
     await istek(w, env, "/api/olay", { govde: { e: [["ziyaret"]] } })
-    const satir = env.DB.db.prepare("SELECT olay, deger, sayi FROM analiz ORDER BY olay").all()
+    const satir = env.DB.db.prepare("SELECT olay, deger, sayi FROM analiz WHERE olay <> 'yazim' ORDER BY olay").all()
     expect(satir).toEqual([
       { olay: "istasyon", deger: "Zes", sayi: 50 },
       { olay: "ziyaret", deger: "", sayi: 2 },
@@ -101,7 +101,34 @@ describe("analiz", () => {
     await istek(w, env, "/api/olay", { govde: { e: [["ziyaret"]] } })
     env.DB.db.exec("UPDATE analiz SET sayi = 5000")
     await istek(w, env, "/api/olay", { govde: { e: [["ziyaret"], ["kampanya", "a"]] } })
-    expect(env.DB.db.prepare("SELECT COUNT(*) n, MAX(sayi) s FROM analiz").get()).toEqual({ n: 1, s: 5001 })
+    expect(env.DB.db.prepare("SELECT COUNT(*) n, MAX(sayi) s FROM analiz WHERE olay <> 'yazim'").get()).toEqual({
+      n: 1,
+      s: 5001,
+    })
+  })
+  test("günlük yazma sınırında önce ayrıntı, sonra bütün sayım durur; yazma sayacını istemci değiştiremez", async () => {
+    const w = await worker()
+    const env = ortam()
+    const yolla = e => istek(w, env, "/api/olay", { govde: { e } })
+    const satir = olay => env.DB.db.prepare("SELECT SUM(sayi) n FROM analiz WHERE olay = ?").get(olay).n
+    await yolla([["ziyaret"], ["istasyon", "Zes"], ["yazim", "", 50]])
+    expect(satir("yazim")).toBe(3)
+    env.DB.db.exec("UPDATE analiz SET sayi = 20000 WHERE olay = 'yazim'")
+    await yolla([["ziyaret"], ["istasyon", "Zes"]])
+    expect([satir("ziyaret"), satir("istasyon")]).toEqual([2, 1])
+    env.DB.db.exec("UPDATE analiz SET sayi = 30000 WHERE olay = 'yazim'")
+    expect((await yolla([["ziyaret"]])).j).toEqual({ ok: true })
+    expect([satir("ziyaret"), satir("yazim")]).toEqual([2, 30000])
+  })
+  test("bir IP sınırı doldurunca yalnızca o IP 429 alır, veritabanına yazılmaz", async () => {
+    const w = await worker()
+    const env = ortam({ OLAY_KISI: sinirlayici(2) })
+    const yolla = ip => istek(w, env, "/api/olay", { govde: { e: [["ziyaret"]] }, baslik: { "cf-connecting-ip": ip } })
+    expect([await yolla("1.1.1.1"), await yolla("1.1.1.1"), await yolla("1.1.1.1")].map(r => r.durum)).toEqual([
+      200, 200, 429,
+    ])
+    expect((await yolla("2.2.2.2")).durum).toBe(200)
+    expect(env.DB.db.prepare("SELECT sayi FROM analiz WHERE olay = 'ziyaret'").get().sayi).toBe(3)
   })
 })
 

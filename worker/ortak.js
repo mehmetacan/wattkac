@@ -85,3 +85,25 @@ export const tanitim = amac => ({
   "user-agent": `WattKac/1.0 (+https://wattkac.com; ${amac})`,
   accept: "application/json",
 })
+
+/** Cloudflare hız sınırlayıcısı (wrangler.jsonc → ratelimits) anahtara izin veriyor mu; tanımlı değilse ya da hata verirse evet. */
+async function izinli(sinirlayici, anahtar) {
+  if (!sinirlayici) return true
+  const r = await sinirlayici.limit({ key: anahtar }).catch(() => null)
+  return r?.success !== false
+}
+
+/** İsteği gönderenin (IP) dakikalık sınırı aşıldı mı. IP yalnızca sayaç anahtarıdır, saklanmaz. */
+export const kisiSiniriAsildi = async (sinirlayici, request, uc) =>
+  !(await izinli(sinirlayici, `${uc}:${request.headers.get("cf-connecting-ip") || ""}`))
+
+/**
+ * OSRM'e gidecek istek için 429 yanıtı ya da null: önce kişinin, sonra bütün sitenin dakikalık sınırı. Yalnızca önbellekte
+ * olmayan istekte çağrılır.
+ */
+export async function osrmSiniri(request, env, uc) {
+  const dolu = (await kisiSiniriAsildi(env.OSRM_KISI, request, uc)) || !(await izinli(env.OSRM_GENEL, uc))
+  return dolu
+    ? json({ ok: false, hata: "Çok fazla istek, bir dakika sonra tekrar dene." }, 429, { "retry-after": "60" })
+    : null
+}
