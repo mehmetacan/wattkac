@@ -1,4 +1,4 @@
-// 20 saniyelik tanıtım videoları: uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
+// Kısa tanıtım videoları (20 sn; yolustu 45 sn): uygulamanın gerçek ekran kaydı telefon çerçevesinde, üstte başlık; açılış ve kapanış kartı.
 // 1080×1920, 30 fps, açık tema, sessiz (müzik/ses ayrı eklenir). Videolar: diger, yolustu, rota, kart.
 // Önce: cd app && npm run build && PORT=4173 node e2e/sunucu.mjs   (kayıtlı güzergâhla çalışır, dış rota hizmetine gidilmez)
 // Kullanım: node tools/ozel/video/tanitim_20sn.cjs <çıktı-klasörü> <video>   → <klasör>/<video>.mp4 + <video>_kapak.png
@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path"), { execFileSync } = require("ch
 
 const cikti = path.resolve(process.argv[2] || "."), AD = process.argv[3];
 const KOK = path.resolve(__dirname, "../../.."), URL_ = process.env.WK_URL || "http://localhost:4173";
-const FPS = 30, KAPANIS = 3.0, TOPLAM = 20;
+const FPS = 30;
 const TEL = { x: 180, y: 410, w: 720, h: 1274, r: 56 }, EKRAN = { width: 390, height: 690 };
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(path.join(KOK, f)).toString("base64");
@@ -40,20 +40,27 @@ const VIDEO = {
   },
   yolustu: {
     konum: ANTALYA, yol: "/harita/",
-    kanca: ["Şarj planı yapmayı sevmiyor musun?", "Yapma o zaman!"], kancaSn: 3.2, vurgu: 1.5, slogan: "Gideceğin yeri yaz,<br><i>yol üstünü gör.</i>", yer: "Harita → Nereye?",
+    kanca: ["Şarj planı yapmayı sevmiyor musun?", "Yapma o zaman!"], kancaSn: 4, vurgu: 2, kapanisSn: 4, halkaMs: 750,
+    slogan: "Gideceğin yeri yaz,<br><i>yol üstünü gör.</i>", yer: "Harita → Nereye?",
     akis: async (k, s) => {
-      await s("Gideceğin yeri<br><i>yaz</i>", 2.7, async () => {
+      await s("Gideceğin yeri<br><i>yaz</i>", 5.0, async () => {
         const kutu = k.p.getByRole("combobox", { name: /^Yer ara/ });
-        await bekle(200); await k.dokun(kutu); await k.p.keyboard.type("İstanbul", { delay: 90 }); await bekle(500);
-        await k.dokun(k.p.getByRole("region", { name: "Arama sonuçları" }).getByRole("button", { name: /^İstanbul/ }).first()); await k.kes(() => bekle(1500)); await bekle(900); });
-      await s("Yoldan ne kadar<br><i>sapacağını seç</i>", 2.2, async () => {
-        await k.dokun(k.dugme("Yol üstü istasyonlar")); await bekle(600); await k.dokun(k.p.getByRole("button", { name: "1 km", exact: true }));
-        await k.kes(async () => { await k.p.locator("#sh-h", { hasText: "İstanbul yolunda" }).waitFor(); await bekle(1800); }); await bekle(300); });
-      await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 1.7, async () => { await bekle(1700); });
-      await s("Menzilini seç,<br><i>varabileceklerini gör</i>", 4.0, async () => {
-        await k.surgu(k.p.getByRole("slider").first(), 0.42, 1500); await bekle(2100); });
-      await s("Yol sırasıyla:<br><i>fiyat, güç, sapma</i>", 3.2, async () => {
-        await k.dokun(k.p.locator("#sh-h").getByText("Listele")); await bekle(700); await k.kaydir("#sh-b", 0, 300, 1200); await bekle(700); });
+        await bekle(500); await k.dokun(kutu); await k.p.keyboard.type("İstanbul", { delay: 150 }); await bekle(700);
+        await k.dokun(k.p.getByRole("region", { name: "Arama sonuçları" }).getByRole("button", { name: /^İstanbul/ }).first()); await k.kes(() => bekle(1500)); await bekle(1000); });
+      await s("Yoldan ne kadar<br><i>sapacağını seç</i>", 4.0, async () => {
+        await k.dokun(k.dugme("Yol üstü istasyonlar")); await bekle(1100); await k.dokun(k.p.getByRole("button", { name: "1 km", exact: true }));
+        await k.kes(async () => { await k.p.locator("#sh-h", { hasText: "İstanbul yolunda" }).waitFor(); await bekle(1800); }); await bekle(700); });
+      await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 3.0, async () => { await bekle(3000); });
+      await s("Menzilini seç,<br><i>varabileceklerini gör</i>", 6.0, async () => {
+        await bekle(500); await k.surgu(k.p.getByRole("slider").first(), 0.65, 2300); await bekle(2200); });
+      await s("Yalnızca<br><i>çok hızlı şarj</i>", 4.0, async () => {
+        await bekle(700); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(2300); });
+      await s("Şarj olurken<br><i>nerede yiyeceksin?</i>", 9.0, async () => {
+        await k.dokun("#handle .sh-y"); await bekle(800); await k.kaydir(".sbcevre", 400, 0, 1300); await bekle(300); await k.dokun(".chip.pen"); await bekle(1100);
+        await k.dokun(k.dugme(/^McDonald's: /)); await bekle(500); await k.dokun(k.dugme(/^Burger King: /)); await bekle(900); await k.dokun("#mzn-ok"); await bekle(1000); });
+      await s("Fiyatı, gücü, yakınındakiler<br><i>tek ekranda</i>", 6.0, async () => {
+        await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(1400); await k.dokun(".stn >> nth=0"); await bekle(1100);
+        await k.dokun(k.p.getByText(/^Yakındaki restoran ve kafeler/)); await bekle(1500); });
     },
   },
   rota: {
@@ -122,7 +129,7 @@ async function kaydet(b, v, dir) {
   const gizle = () => p.evaluate(() => { const t = document.getElementById("dokun"); if (t?.matches(":popover-open")) t.hidePopover(); });
   const k = { p, git,
     dugme: name => p.getByRole("button", { name }).first(),
-    isaretle: async el => { const q = await el.boundingBox(); await halka(q.x + q.width / 2, q.y + q.height / 2); await bekle(380); await gizle(); },
+    isaretle: async el => { const q = await el.boundingBox(); await halka(q.x + q.width / 2, q.y + q.height / 2); await bekle(v.halkaMs || 380); await gizle(); },
     dokun: async sel => { const el = typeof sel === "string" ? p.locator(sel) : sel; await el.waitFor(); await k.isaretle(el); await el.click(); },
     // Sürgü parmakla çekilir: halka tutamakla birlikte gider
     surgu: async (el, oran, ms) => { const q = await el.boundingBox(), y = q.y + q.height / 2, x0 = q.x + q.width - 12, x1 = q.x + q.width * oran, n = Math.round(ms / 40);
@@ -136,7 +143,8 @@ async function kaydet(b, v, dir) {
   // Ön geçiş: aynı adımlar kaydedilmeden bir kez yapılır; harita döşemeleri önbelleğe girer, kayıtta gri zemin görünmez
   if (v.hazir) await v.hazir(k);
   await v.akis(k, (_b, _sn, is) => is()); kesik = [];
-  await p.goto("about:blank"); await git(v.yol); await bekle(4500);
+  // Ön geçişte kalan harita görünümü ve seçimler silinir: kayıt temiz başlar
+  await p.goto(URL_ + "/icons/favicon-32.png"); await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await git(v.yol); await bekle(4500);
   if (v.hazir) await v.hazir(k);
   const cdp = await ctx.newCDPSession(p);
   cdp.on("Page.screencastFrame", f => { const d = path.join(dir, `ham${String(kareler.length).padStart(5, "0")}.jpg`); fs.writeFileSync(d, Buffer.from(f.data, "base64")); kareler.push([d, f.metadata.timestamp]);
@@ -188,18 +196,20 @@ async function kartlar(b, v, sahneler, dir) {
 /* ---------- Kurgu ---------- */
 function kurgula(v, sahneler, dir) {
   const KANCA = v.kancaSn || 2.4, vurgu = v.vurgu || 0.55;
-  const f = n => path.join(dir, n), son = TOPLAM - KAPANIS, ekran = sahneler.reduce((t, s) => t + s.sn, 0);
-  const resim = n => ["-loop", "1", "-framerate", String(FPS), "-t", String(TOPLAM), "-i", f(n + ".png")];
+  const KAPANIS = v.kapanisSn || 3, ekran = sahneler.reduce((t, s) => t + s.sn, 0), TOPLAM = KANCA + ekran + KAPANIS;
+  const f = n => path.join(dir, n), son = TOPLAM - KAPANIS;
+  const resim = n => ["-framerate", String(FPS), "-i", f(n + ".png")];
+  // Resim bir kez çözülür, süzgeçte yinelenir (her karede yeniden çözmek kurguyu çok yavaşlatıyor)
+  const don = `loop=-1:1:0,setpts=N/${FPS}/TB,trim=duration=${TOPLAM}`, SERIT = { y: 150, h: 240 };
   const giris = [...resim("zemin"), "-framerate", String(FPS), "-i", f("k%05d.jpg"), ...resim("maske"), ...resim("kanca1"), ...resim("kanca2"), ...resim("son1"), ...resim("son2"), ...sahneler.flatMap((_, i) => resim("b" + i))];
   const x = [`[1:v]scale=${TEL.w}:${TEL.h}:flags=lanczos,format=rgba,tpad=start_mode=clone:start_duration=${KANCA}:stop_mode=clone:stop_duration=${KAPANIS + 1}[ek]`,
-    `[2:v]crop=${TEL.w}:${TEL.h}:0:0,format=gray[ms]`, "[ek][ms]alphamerge[tel]", `[0:v][tel]overlay=${TEL.x}:${TEL.y}:shortest=0[t0]`];
+    `[2:v]crop=${TEL.w}:${TEL.h}:0:0,format=gray,${don}[ms]`, "[ek][ms]alphamerge[tel]", `[0:v]${don}[z0]`, `[z0][tel]overlay=${TEL.x}:${TEL.y}:shortest=0[t0]`];
   let bas = KANCA, son_ = "t0";
   sahneler.forEach((s, i) => { const z = bas + s.sn;
-    x.push(`[${7 + i}:v]format=rgba,fade=in:st=${bas.toFixed(2)}:d=0.25:alpha=1,fade=out:st=${(z - 0.2).toFixed(2)}:d=0.2:alpha=1[y${i}]`,
-      `[${son_}][y${i}]overlay=0:'36*pow(1-min(1,max(0,(t-${bas.toFixed(2)})/0.35)),3)':enable='between(t,${bas.toFixed(2)},${z.toFixed(2)})'[c${i}]`); son_ = "c" + i; bas = z; });
-  x.push(`[4:v]format=rgba,fade=in:st=${vurgu}:d=0.2:alpha=1[k2]`, "[3:v][k2]overlay=0:0,format=rgba" + `,fade=out:st=${KANCA - 0.35}:d=0.35:alpha=1[k]`, `[${son_}][k]overlay=0:0:enable='lt(t,${KANCA})'[m]`,
-    `[6:v]format=rgba,fade=in:st=${son + 0.6}:d=0.25:alpha=1[s2]`, `[5:v][s2]overlay=0:0,format=rgba,fade=in:st=${son}:d=0.35:alpha=1[s]`, `[m][s]overlay=0:0:enable='gte(t,${son})',format=yuv420p[o]`);
-  if (Math.abs(KANCA + ekran + KAPANIS - TOPLAM) > 0.05) throw new Error("süre " + (KANCA + ekran + KAPANIS));
+    x.push(`[${7 + i}:v]crop=1080:${SERIT.h}:0:${SERIT.y},format=rgba,${don},fade=in:st=${bas.toFixed(2)}:d=0.25:alpha=1,fade=out:st=${(z - 0.2).toFixed(2)}:d=0.2:alpha=1[y${i}]`,
+      `[${son_}][y${i}]overlay=0:'${SERIT.y}+36*pow(1-min(1,max(0,(t-${bas.toFixed(2)})/0.35)),3)':enable='between(t,${bas.toFixed(2)},${z.toFixed(2)})'[c${i}]`); son_ = "c" + i; bas = z; });
+  x.push(`[4:v]format=rgba,${don},fade=in:st=${vurgu}:d=0.2:alpha=1[k2]`, `[3:v]format=rgba,${don}[k1];[k1][k2]overlay=0:0,format=rgba` + `,fade=out:st=${KANCA - 0.35}:d=0.35:alpha=1[k]`, `[${son_}][k]overlay=0:0:enable='lt(t,${KANCA})'[m]`,
+    `[6:v]format=rgba,${don},fade=in:st=${son + 0.6}:d=0.25:alpha=1[s2]`, `[5:v]format=rgba,${don}[s1];[s1][s2]overlay=0:0,format=rgba,fade=in:st=${son}:d=0.35:alpha=1[s]`, `[m][s]overlay=0:0:enable='gte(t,${son})',format=yuv420p[o]`);
   const mp4 = path.join(cikti, AD + ".mp4");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...giris, "-filter_complex", x.join(";"), "-map", "[o]", "-t", String(TOPLAM), "-r", String(FPS), "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-movflags", "+faststart", mp4], { stdio: "inherit" });
   fs.copyFileSync(f("kanca2.png"), path.join(cikti, AD + "_kapak.png"));

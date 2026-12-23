@@ -1,33 +1,42 @@
-ŞARJ PLANI YAPMAYI SEVMİYOR MUSUN? YAPMA O ZAMAN! · 20 sn · Seslendirme metni (40 kelime)
-Ton: esprili, rahat; açılışta soru sorup minik bir es ver, "Yapma o zaman!"ı gülümseyerek söyle. Köşeli parantez: sahnenin başı–sonu (saniye). WattKaç "vat kaç" diye okunur.
+ŞARJ PLANI YAPMAYI SEVMİYOR MUSUN? YAPMA O ZAMAN! · 45 sn · Seslendirme metni (74 kelime)
+Ton: esprili, rahat, acelesiz; açılışta soru sorup minik bir es ver, "Yapma o zaman!"ı gülümseyerek söyle. Köşeli parantez: sahnenin başı–sonu (saniye). WattKaç "vat kaç" diye okunur.
 
-[00,0–03,2] Açılış ("Yapma o zaman!" 1,5. saniyede gelir)
+[00–04] Açılış ("Yapma o zaman!" 2. saniyede gelir)
 Şarj planı yapmayı sevmiyor musun? Yapma o zaman!
 
-[03,2–05,9] Aramaya İstanbul yazılır
-Gideceğin yeri yaz.
+[04–09] Aramaya İstanbul yazılır
+WattKaç'ı aç, gideceğin yeri yaz. Biz İstanbul'a gidiyoruz.
 
-[05,9–08,1] Sapma seçilir
-Yoldan ne kadar sapacağını seç.
+[09–13] Sapma seçilir
+Yoldan en fazla ne kadar sapacağını seç.
 
-[08,1–09,8] Yol üstü harita
-İstasyonlar yol üstünde hazır!
+[13–16] Yol üstü harita
+Yol üstündeki istasyonlar karşında!
 
-[09,8–13,8] Menzil çubuğu çekilir, harita daralır
-Menzilini seç, şarjın bitmeden varabileceğin istasyonları gör.
+[16–22] Menzil çubuğu çekilir, harita daralır
+Şarjın ne kadar yeter? Menzilini seç, varabileceğin istasyonları gör.
 
-[13,8–17,0] Liste kayar
-Fiyatı, gücü, yola uzaklığı: hepsi sırayla.
+[22–26] DC+ süzgeci
+Acelen mi var? Yalnızca çok hızlı şarjı göster.
 
-[17,0–20,0] Kapanış
+[26–35] "Diğer" penceresi, iki restoran seçilir
+Karnın mı acıktı? Diğer'e dokun, sevdiğin restoranları seç. Araç şarj olurken sen de yemeğini ye.
+
+[35–41] İstasyon listesi ve ayrıntısı
+Fiyatı, gücü, yakınında ne olduğu; hepsi tek ekranda.
+
+[41–45] Kapanış
 Gideceğin yeri yaz, yol üstünü gör. WattKaç.
 
 DÜZ OKUMA
-Şarj planı yapmayı sevmiyor musun? Yapma o zaman! Gideceğin yeri yaz. Yoldan ne kadar sapacağını seç. İstasyonlar yol üstünde hazır! Menzilini seç, şarjın bitmeden varabileceğin istasyonları gör. Fiyatı, gücü, yola uzaklığı: hepsi sırayla. Gideceğin yeri yaz, yol üstünü gör. WattKaç.
+Şarj planı yapmayı sevmiyor musun? Yapma o zaman! WattKaç'ı aç, gideceğin yeri yaz. Biz İstanbul'a gidiyoruz. Yoldan en fazla ne kadar sapacağını seç. Yol üstündeki istasyonlar karşında! Şarjın ne kadar yeter? Menzilini seç, varabileceğin istasyonları gör. Acelen mi var? Yalnızca çok hızlı şarjı göster. Karnın mı acıktı? Diğer'e dokun, sevdiğin restoranları seç. Araç şarj olurken sen de yemeğini ye. Fiyatı, gücü, yakınında ne olduğu; hepsi tek ekranda. Gideceğin yeri yaz, yol üstünü gör. WattKaç.
 
 
 INSTAGRAM AÇIKLAMASI (öneri)
-Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 😄⚡ Gideceğin yeri yaz, "Yol üstü istasyonlar"a dokun. Menzilini seç, şarjın bitmeden varabileceğin istasyonları gör.
+Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 😄⚡ Gideceğin yeri yaz, "Yol üstü istasyonlar"a dokun:
+✅ Menzilini seç, varabileceğin istasyonları gör
+✅ Yalnızca çok hızlı şarjı göster
+✅ "Diğer"den sevdiğin restoranları seç, araç şarj olurken yemeğini ye
 👉 wattkac.com → Harita → Nereye?
 
 ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.
