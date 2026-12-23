@@ -1,72 +1,42 @@
-PLANLAMA, YOL ÜSTÜNE BAK · 90 sn · Seslendirme metni (130 kelime)
-Ton: arkadaşına yolculuğunu anlatır gibi; doğal, esprili, acelesiz. Açılışta soru sorup minik bir es ver, "Yapma o zaman!"ı gülümseyerek söyle; "Eyvah"ı abart, "Panik yok"ta rahatla. Köşeli parantez: sahnenin başı–sonu (saniye). WattKaç "vat kaç" diye okunur.
+PLANLAMA, YOL ÜSTÜNE BAK · 29,7 sn · Seslendirme metni (59 kelime)
+Ton: arkadaşına yolculuğunu anlatır gibi; canlı, esprili, akıcı. "Eyvah"ı abart, "Rahat ol"da rahatla. Köşeli parantez: sahnenin başı–sonu (saniye). WattKaç "vat kaç" diye okunur.
 
-[0:00,0–0:04,4] Araba bekler, sorular uçuşur ("Yapma o zaman!" 2. saniyede gelir)
+[00,0–02,5] Araba bekler, sorular uçuşur ("Yapma o zaman!" 1. saniyede gelir)
 Şarj planı yapmayı sevmiyor musun? Yapma o zaman!
 
-[0:04,4–0:09,0] Telefonda İstanbul yazılır
-İstanbul'a gidiyoruz. WattKaç'ı açtık, gideceğimiz yeri yazdık.
+[02,5–05,5] Telefonda İstanbul yazılır
+İstanbul'a gidiyoruz, WattKaç'a yazdık.
 
-[0:09,0–0:13,2] Sapma seçilir
-Yoldan en fazla bir kilometre sapalım dedik.
+[05,5–08,3] Çubuk 300 km'ye çekilir
+Şarjın kaç kilometre götürür? O kadarını seç.
 
-[0:13,2–0:19,2] Çubuk 300 km'ye çekilir
-Şarjın seni kaç kilometre götürür? O kadarını seç. Bizimki şimdilik üç yüz.
+[08,3–12,2] Köfteci seçilir, Sandıklı açılır
+Yemeği Köfteci Yusuf'ta yeriz; şarj da hemen yanında.
 
-[0:19,2–0:22,8] Çok hızlı şarj
-Acelemiz var, yalnızca çok hızlı şarj olsun.
+[12,2–15,3] Araba yola çıkar, molada şarj olur
+Haydi! Biz yerken araba da doysun.
 
-[0:22,8–0:31,4] Köfteci seçilir, Sandıklı açılır
-Yemeği Köfteci Yusuf'ta yeriz. Bak, Sandıklı'da var; şarj da hemen yanında.
+[15,3–18,0] Araba yolda, şarj azalır, balon kızarır
+Yoldayız… Eyvah, elli kilometre kaldı!
 
-[0:31,4–0:35,4] Araba yola çıkar
-Haydi, yola çıktık!
+[18,0–20,4] Çubuk 50 km'ye çekilir (telefona yan koltuktaki bakar)
+Yan koltuk, yol üstüne bak!
 
-[0:35,4–0:38,6] Araba şarjda
-Biz yerken araba da doysun.
+[20,4–23,5] En ucuz istasyon açılır: Bilecik
+En ucuzu yirmi iki kilometre ileride.
 
-[0:38,6–0:43,8] Çubuk 250 km'ye çekilir
-Şarj şimdi iki yüz elli kilometre götürüyor. Yol üstüne yeniden bakalım.
+[23,5–27,3] Araba yetişir, şarj olur, İstanbul görünür
+Rahat ol, yetiştik. Geldik sayılır!
 
-[0:43,8–0:52,0] Starbucks seçilir, Kütahya açılır
-E, yemeğin üstüne kahve şart! Onu da Kütahya'da, Starbucks'ta içeriz.
-
-[0:52,0–0:55,6] Araba yolda
-Devam! Sıradaki durak: kahve.
-
-[0:55,6–0:58,8] Kısa şarj
-Kahve kısa sürdü, şarj da yarım kaldı.
-
-[0:58,8–1:02,2] Araba yolda, şarj azalıyor
-Yoldayız ama gözümüz şarjda…
-
-[1:02,2–1:05,2] Balon kızarır: 50 km
-Eyvah, elli kilometre kaldı!
-
-[1:05,2–1:10,0] Çubuk 50 km'ye çekilir (telefona yan koltuktaki bakar)
-Panik yok. Yan koltuk, yol üstüne bak!
-
-[1:10,0–1:16,0] En ucuz istasyon açılır: Bilecik
-Varabileceğimiz istasyonlar burada. En ucuzu yirmi iki kilometre ileride, Bilecik'te.
-
-[1:16,0–1:19,0] Araba istasyona gider
-Rahat ol, yetişiyoruz.
-
-[1:19,0–1:21,8] Araba şarjda
-Ohh… Karnı doydu!
-
-[1:21,8–1:25,8] İstanbul görünür
-Geldik sayılır…
-
-[1:25,8–1:30,4] Kapanış
+[27,3–29,7] Kapanış
 Planlama, yol üstüne bak. WattKaç.
 
 DÜZ OKUMA
-Şarj planı yapmayı sevmiyor musun? Yapma o zaman! İstanbul'a gidiyoruz. WattKaç'ı açtık, gideceğimiz yeri yazdık. Yoldan en fazla bir kilometre sapalım dedik. Şarjın seni kaç kilometre götürür? O kadarını seç. Bizimki şimdilik üç yüz. Acelemiz var, yalnızca çok hızlı şarj olsun. Yemeği Köfteci Yusuf'ta yeriz. Bak, Sandıklı'da var; şarj da hemen yanında. Haydi, yola çıktık! Biz yerken araba da doysun. Şarj şimdi iki yüz elli kilometre götürüyor. Yol üstüne yeniden bakalım. E, yemeğin üstüne kahve şart! Onu da Kütahya'da, Starbucks'ta içeriz. Devam! Sıradaki durak: kahve. Kahve kısa sürdü, şarj da yarım kaldı. Yoldayız ama gözümüz şarjda… Eyvah, elli kilometre kaldı! Panik yok. Yan koltuk, yol üstüne bak! Varabileceğimiz istasyonlar burada. En ucuzu yirmi iki kilometre ileride, Bilecik'te. Rahat ol, yetişiyoruz. Ohh… Karnı doydu! Geldik sayılır… Planlama, yol üstüne bak. WattKaç.
+Şarj planı yapmayı sevmiyor musun? Yapma o zaman! İstanbul'a gidiyoruz, WattKaç'a yazdık. Şarjın kaç kilometre götürür? O kadarını seç. Yemeği Köfteci Yusuf'ta yeriz; şarj da hemen yanında. Haydi! Biz yerken araba da doysun. Yoldayız… Eyvah, elli kilometre kaldı! Yan koltuk, yol üstüne bak! En ucuzu yirmi iki kilometre ileride. Rahat ol, yetiştik. Geldik sayılır! Planlama, yol üstüne bak. WattKaç.
 
 
 INSTAGRAM AÇIKLAMASI (öneri)
-Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 😄🚗⚡ Antalya'dan İstanbul'a gidiyoruz: yemek Köfteci Yusuf'ta, kahve Starbucks'ta, 50 km kalınca en ucuz durak yol üstünde. ☕
+Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 😄🚗⚡ Antalya'dan İstanbul'a gidiyoruz: yemek Köfteci Yusuf'ta, 50 km kalınca en ucuz durak yol üstünde.
 ✅ Gideceğin yeri yaz
 ✅ Şarjın o an kaç km götürüyorsa o kadarını seç
 ✅ Şarj azaldıkça yol üstüne yeniden bak
