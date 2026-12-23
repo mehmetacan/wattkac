@@ -15,7 +15,7 @@ const kayitSenaryosu = { konum: ANTALYA, yol: "/harita/", halkaMs: 700, akis: as
   const mola = (yer, ad) => k.kes(async () => { await k.dugme("Listeye dön").click(); await bekle(500); await cip(ad).click(); await bekle(300);
     await k.p.locator("#handle").click({ position: { x: 60, y: 12 } }); await bekle(600); await k.konum(yer); await bekle(1500);
     // 250 km'nin çubuktaki yeri kalan yola göre değişir: tuşlarla bulunur, sonra çubuk "Varışa kadar"a alınır
-    const m = menzil(); await m.press("End"); for (let i = 0; i < 40 && !(await k.p.locator("#sh").innerText()).includes("250 km'ye"); i++) await m.press("ArrowLeft");
+    const m = menzil(); await m.press("End"); for (let i = 0; i < 40 && !(await k.p.getByText("250 km'ye kadar").count()); i++) await m.press("ArrowLeft");
     yeri = await m.evaluate(e => (e.value - e.min) / (e.max - e.min)); await m.press("End"); await m.evaluate(e => e.blur()); await bekle(1800); });
   let yeri = 0.53;
   await s("ara", 4.6, async () => {
@@ -120,8 +120,8 @@ function sahne({ AKIS, TOPLAM, FPS, kareler }) {
     const s = S.findLast(s => t >= s.a) || S[0], u = t - s.a, d = konum(t), [n, o] = oran(t), dt = 1 / FPS, hiz = (konum(t + dt) - konum(t - dt)) / (2 * dt), ivme = (konum(t + .1) - 2 * konum(t) + konum(t - .1)) / .01, c = kamera(t);
     // Dünya
     const b = 1 + .22 * c; T("dunya", `translate(${540 * (1 - b)} ${ALT * (1 - b) - 285 * c}) scale(${b})`);
-    T("gunes", `translate(${970 - 670 * t / TOPLAM} ${1050 + 90 * Math.abs(t / TOPLAM - .4)})`); $("aksam").setAttribute("opacity", .55 * yum((t - TOPLAM * .55) / (TOPLAM * .4)));
-    kay("bulut", d * .5 + t * 34, .1); kay("dag", d, .07); kay("tepe", d, .2); kay("agac", d, .62); T("yer", `translate(${-d} 0)`); T("serit", `translate(${-d} 0)`); T("uzak", `translate(${-YER[4] + 320 - (d - YER[4]) * .55} 0)`);
+    T("gunes", `translate(${970 - 840 * t / TOPLAM} ${1050 + 90 * Math.abs(t / TOPLAM - .4)})`); $("aksam").setAttribute("opacity", .55 * yum((t - TOPLAM * .55) / (TOPLAM * .4)));
+    kay("bulut", d * .5 + t * 34, .1); $("bulut").setAttribute("opacity", s.ek.son ? 1 - yum(u / .5) : 1); kay("dag", d, .07); kay("tepe", d, .2); kay("agac", d, .62); T("yer", `translate(${-d} 0)`); T("serit", `translate(${-d} 0)`); T("uzak", `translate(${-YER[4] + 320 - (d - YER[4]) * .55} 0)`);
     // Araba: tekerlek, süspansiyon, kalkış/duruş yatması
     const v = kis(hiz / 1500), zipla = s.ek.kanca ? -46 * Math.max(0, Math.sin(kis((u - 2.25) / .45) * Math.PI)) : 0, yat = kis(-ivme / 2600, -2.2, 2.2);
     T("araba", `translate(${ARABA - 215} ${ALT - 190 + zipla})`); T("govde", `translate(0 ${2.4 * v * Math.sin(t * 31) + 1.5 * Math.sin(t * 5)}) rotate(${yat} 215 150)`);
