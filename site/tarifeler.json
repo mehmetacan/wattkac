@@ -1,6 +1,6 @@
 {
   "_not": "Şarj ağlarının kendi resmi sayfalarında doğrulanan liste fiyatları (TL/kWh). Fiyatlar konuma göre aralık olarak yayınlanıyor: min-max. 'kontrol' sayfanın okunduğu tarih, 'gecerlilik' sayfanın kendi belirttiği tarih (yoksa null). Doğrulanamayan ağlarda ac/dc null kalır ve haritada 'Fiyat yok' görünür. Kampanya indirimleri bu fiyatlara dahil değildir.",
-  "guncelleme": "2026-12-22",
+  "guncelleme": "2026-12-23",
   "aglar": {
     "Eşarj": {
       "ac": {
@@ -68,7 +68,7 @@
         "max": 13.9
       },
       "kaynak": "https://otopriz.com.tr/uyelik-ve-tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-01-20",
       "not": "KDV dahil. İstasyon bazlı güncel fiyat Otopriz uygulamasında."
     },
@@ -82,7 +82,7 @@
         "max": 14.49
       },
       "kaynak": "https://ovolt.com.tr/tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "not": "Sayfa geçerlilik tarihi vermiyor; DC fiyat lokasyona göre değişiyor."
     },
@@ -278,7 +278,7 @@
         "max": 13.99
       },
       "kaynak": "https://www.aksasarj.com.tr/ucretler",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-08-07",
       "adlar": [
         "AKSA ŞARJ"
@@ -397,7 +397,7 @@
         "max": 13.99
       },
       "kaynak": "https://sarjon.com.tr/fiyatlar/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "ŞARJON"
@@ -563,7 +563,7 @@
         "max": 13.88
       },
       "kaynak": "https://acropolsarj.com/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "ACROPOL",
@@ -634,7 +634,7 @@
         "max": 13.45
       },
       "kaynak": "https://wattarya.com/tarifeler",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "Wattarya"
@@ -929,7 +929,7 @@
         "max": 15.9
       },
       "kaynak": "https://5sarj.com/tr/fiyatlandirma",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "5 Şarj",
@@ -983,7 +983,7 @@
         "max": 12.8
       },
       "kaynak": "https://ekaenerjiteknoloji.com.tr/sarj/fiyat",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-08-27",
       "adlar": [
         "EKA Enerji",
@@ -1023,7 +1023,7 @@
         "max": 13.39
       },
       "kaynak": "https://toger.co/pricing",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "TOGER",
@@ -1043,7 +1043,7 @@
         "max": 12.49
       },
       "kaynak": "https://sarj.360enerji.com.tr/tarifeler/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-12-17",
       "adlar": [
         "360° ENERJİ",
@@ -1122,7 +1122,7 @@
         "max": 11.99
       },
       "kaynak": "https://www.petrolofisi.com.tr/urun-ve-hizmetler/e-power",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "Petrol Ofisi e-POWER",
@@ -1159,7 +1159,7 @@
         "max": 12.99
       },
       "kaynak": "https://pgdenerji.com/fiyatlandirma",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "Plug&drive",
@@ -1250,7 +1250,7 @@
         "max": 14.98
       },
       "kaynak": "https://www.fixcharge.io/fiyatlar",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "fixcharge",
@@ -1285,7 +1285,7 @@
         "max": 12.99
       },
       "kaynak": "https://enhsarj.com/",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "CLIXOLAR",
@@ -1320,7 +1320,7 @@
         "max": 10.99
       },
       "kaynak": "https://avrupasarj.com/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "AVRUPA ŞARJ"
@@ -1329,21 +1329,21 @@
     },
     "GelDol": {
       "ac": {
-        "min": 9.99,
-        "max": 9.99
+        "min": 11.49,
+        "max": 11.49
       },
       "dc": {
-        "min": 12.99,
-        "max": 12.99
+        "min": 13.99,
+        "max": 13.99
       },
       "kaynak": "https://geldol.com/tarifelerimiz/",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-03-18",
       "adlar": [
         "GEL DOL",
         "Gel Dol"
       ],
-      "not": "AC 9,99, DC 12,99 TL/kWh, KDV dahil. AC fiyatı bazı lokasyonlarda sözleşmeye göre farklı olabilir."
+      "not": "AC 11,49, DC 13,99 TL/kWh, KDV dahil (sayfa 23 Aralık 2026; önceki 9,99 / 12,99; sayfadaki geçerlilik ibaresi \"18.03.2026 tarihinden itibaren\" değişmemiş). AC fiyatı bazı lokasyonlarda sözleşmeye göre farklı olabilir."
     },
     "Arcona": {
       "ac": {
@@ -1492,7 +1492,7 @@
         "max": 11
       },
       "kaynak": "https://www.electrise.com.tr/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "Electrise"
@@ -1509,7 +1509,7 @@
         "max": 13.99
       },
       "kaynak": "https://dogusdijitalenerji.com/",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "Doğuş Dijital Enerji",
@@ -1596,7 +1596,7 @@
         "max": 12.98
       },
       "kaynak": "https://www.bladeco.com.tr/tarifeler/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "BLADECO"
@@ -1648,7 +1648,7 @@
         "max": 12.9
       },
       "kaynak": "https://aktifsarj.com/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": "2026-10-08",
       "adlar": [
         "AKTİF ŞARJ"
@@ -1719,7 +1719,7 @@
         "max": 13.99
       },
       "kaynak": "https://tam-sarj.com/tarifeler/",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "TAMŞARJ",
@@ -1773,7 +1773,7 @@
         "max": 12.9
       },
       "kaynak": "https://www.powerpay.com.tr/",
-      "kontrol": "2026-12-22",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "powerpay by metropolcard",
@@ -1878,7 +1878,7 @@
         "max": 13.64
       },
       "kaynak": "https://wattreise.com/tr/fiyatlar",
-      "kontrol": "2026-11-19",
+      "kontrol": "2026-12-23",
       "gecerlilik": null,
       "adlar": [
         "WATTREISE"
