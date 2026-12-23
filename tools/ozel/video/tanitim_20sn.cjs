@@ -82,9 +82,10 @@ const VIDEO = {
 async function kaydet(b, v, dir) {
   const ctx = await b.newContext({ viewport: EKRAN, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "tr-TR", timezoneId: "Europe/Istanbul",
     geolocation: v.konum, permissions: ["geolocation"] });
-  await ctx.addInitScript(p => { try { localStorage.setItem("wk.kurulum", "1"); localStorage.setItem("wk.install", "kuruldu"); localStorage.setItem("wattkac.profil.v1", JSON.stringify(p)); } catch {} }, PROFIL);
+  await ctx.addInitScript(p => { try { localStorage.setItem("wk.kurulum", "1"); localStorage.setItem("wk.install", "kuruldu"); if (p) localStorage.setItem("wattkac.profil.v1", JSON.stringify(p)); } catch {} }, v.profil === undefined ? PROFIL : v.profil);
   await ctx.route("**/api/olay", r => r.fulfill({ status: 204, body: "" }));
   await ctx.route("**/photon.komoot.io/**", r => r.abort());
+  if (v.ag) await v.ag(ctx);   // videoya özel ağ yanıtları
   // Saat kaydırılır ama akar: durdurulursa Leaflet döşemeleri görünür yapmaz
   if (v.saat) await ctx.addInitScript(f => { const D = Date; globalThis.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + f); } static now() { return D.now() + f; } }; }, new Date(v.saat) - Date.now());
   const p = await ctx.newPage(); p.setDefaultTimeout(20000); p.on("pageerror", e => console.log("sayfa hatası:", e.message));
@@ -194,7 +195,7 @@ function kurgula(v, sahneler, dir) {
   fs.copyFileSync(f("kanca2.png"), path.join(cikti, AD + "_kapak.png"));
 }
 
-module.exports = { chromium, kaydet, kareSirasi, bekle, STIL, LOGO, ANTALYA, FPS };
+module.exports = { chromium, kaydet, PROFIL, kareSirasi, bekle, STIL, LOGO, ANTALYA, FPS };
 if (require.main === module) (async () => {
   const v = VIDEO[AD]; if (!v) throw new Error("video: " + Object.keys(VIDEO).join(", "));
   const dir = path.join(cikti, "_" + AD); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
