@@ -1,0 +1,26 @@
+[
+ {
+  "id": "fiyat_reels",
+  "grup": "2026-12-26-fiyat",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2026-12-26T21:00:00+03:00",
+  "baslik": "Reels · Aynı şehir, iki fiyat (sesli, 18 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2026-12-26_fiyat.mp4"
+  ],
+  "kapak_ms": 2200,
+  "aciklama": "Aynı şehir, aynı elektrik; kWh'i bir yerde 12,90 TL, biraz ötede 16,49 TL. 😳\n50 kWh'lik tek şarjda fark yaklaşık 180 TL.\n✅ Haritada listeyi aç\n✅ Sırala: En ucuz\n👉 wattkac.com\n💬 Sen en son kaça şarj ettin?\n\nFiyatlar: Eskişehir, 120 kW ve üzeri DC, kampanyasız (23 Aralık 2026). Değişebilir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #eskişehir #tasarruf #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

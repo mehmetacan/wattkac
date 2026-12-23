@@ -1,0 +1,26 @@
+[
+ {
+  "id": "uygulama_reels",
+  "grup": "2027-01-01-uygulama",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-01T19:00:00+03:00",
+  "baslik": "Reels · Kaç şarj uygulaman var? (sesli, 19 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-01_uygulama.mp4"
+  ],
+  "kapak_ms": 2800,
+  "aciklama": "Telefonunda kaç tane şarj uygulaması var? 📱😅\nİstasyon ararken hepsini tek tek açma: fiyat, güç, mesafe, boş mu dolu mu, yakınında ne var; hepsi tek haritada.\n(Şarjı başlatmak için yine ağın kendi uygulaması gerekir.)\n👉 wattkac.com\n💬 Sende kaç tane var?\n\nVideodaki fiyatlar kayıt anına aittir (23 Aralık 2026) ve değişebilir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #şarjuygulaması #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

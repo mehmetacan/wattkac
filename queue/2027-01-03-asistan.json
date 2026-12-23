@@ -1,0 +1,26 @@
+[
+ {
+  "id": "asistan_reels",
+  "grup": "2027-01-03-asistan",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-03T19:00:00+03:00",
+  "baslik": "Reels · Rota planı yapmıyorum, söylüyorum (sesli, 21 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-03_asistan.mp4"
+  ],
+  "kapak_ms": 4300,
+  "aciklama": "Rota planı yapmıyorum, söylüyorum. 😎🎙️\n\"İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum.\"\nWattKaç Asistan durakları, süreyi ve maliyeti çıkardı.\n👉 wattkac.com → Harita → ✨ Asistan\n🅿️ Direksiyondayken telefona bakma; yan koltuk baksın ya da park et.\n💬 Sen ona ne derdin?\n\nSüre ve maliyet yaklaşık hesaptır.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #yapayzeka #rotaplanlama #uzunyol #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

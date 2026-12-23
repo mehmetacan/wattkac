@@ -1,0 +1,26 @@
+[
+ {
+  "id": "yeter_reels",
+  "grup": "2026-12-27-yeter",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2026-12-27T19:00:00+03:00",
+  "baslik": "Reels · \"Yeter yeter\" kavgası (sesli, 20 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç: Rota planla",
+    "url": "https://wattkac.com/rota/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2026-12-27_yeter.mp4"
+  ],
+  "kapak_ms": 1400,
+  "aciklama": "— Şarj yeter mi?\n— Yeter yeter.\n— Emin misin?!\n— YETEEER! 😅\nTartışma yok: gideceğin yeri ve şarjını yaz, WattKaç nerede duracağını ve varınca yüzde kaç kalacağını göstersin.\n👉 wattkac.com → Rota planla\n🅿️ Direksiyondayken telefona bakma; yan koltuk baksın ya da park et.\n👇 Sizde \"yeter yeter\" diyen kim? Etiketle!\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #yolculuk #uzunyol #şarjistasyonu #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

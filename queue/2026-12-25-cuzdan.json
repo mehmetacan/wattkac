@@ -1,0 +1,26 @@
+[
+ {
+  "id": "cuzdan_reels",
+  "grup": "2026-12-25-cuzdan",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2026-12-25T21:00:00+03:00",
+  "baslik": "Reels · Cüzdanın konuşuyor (sesli, 17 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç: Profil → Kartlarım",
+    "url": "https://wattkac.com/profil/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2026-12-25_cuzdan.mp4"
+  ],
+  "kapak_ms": 2400,
+  "aciklama": "Pişşt! Cüzdanındaki kart şarjda indirim yapıyor olabilir. 💳⚡\n✅ Bankanı işaretle (kart numarası yok)\n✅ Sana uyan kampanyaları gör\n✅ Hangi istasyonda geçiyor, haritada bak\n👉 wattkac.com → Profil → Kartlarım\n💬 Senin kartında var mı?\n\nVideodaki kampanyalar 23 Aralık 2026'da geçerliydi; güncel listeye siteden bak.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjkampanyası #bankakartı #indirim #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

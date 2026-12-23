@@ -1,0 +1,26 @@
+[
+ {
+  "id": "dolu_reels",
+  "grup": "2027-01-02-dolu",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-02T19:00:00+03:00",
+  "baslik": "Reels · Vardın, ikisi de dolu (sesli, 16 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-02_dolu.mp4"
+  ],
+  "kapak_ms": 2200,
+  "aciklama": "Şarja vardın, ikisi de dolu… 😩 Tanıdık mı?\n🟢 Yeşil nokta: boş\n🟡 Sarı nokta: dolu\nAnlık durumu paylaşan istasyonlarda, gitmeden önce görürsün.\n👉 wattkac.com → Harita → Listele\n💬 En uzun kaç dakika sıra bekledin?\n\nVideodaki fiyatlar kayıt anına aittir (23 Aralık 2026) ve değişebilir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #şarjsırası #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

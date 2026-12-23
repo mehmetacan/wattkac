@@ -1,0 +1,26 @@
+[
+ {
+  "id": "hizli_reels",
+  "grup": "2027-01-05-hizli",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-05T19:00:00+03:00",
+  "baslik": "Reels · 6 dakika için 182 TL (sesli, 15 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç: Rota planla",
+    "url": "https://wattkac.com/rota/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-05_hizli.mp4"
+  ],
+  "kapak_ms": 2400,
+  "aciklama": "6 dakika erken varmak için 182 TL verir misin? 🤔\nAntalya → İstanbul:\n🏎️ En hızlı: 9 sa 49 dk · 2.059 TL\n💰 En ucuz: 9 sa 55 dk · 1.877 TL\nWattKaç rotada ikisini de hesaplıyor, seçim senin.\n👉 wattkac.com → Rota planla\n💬 Yoruma yaz: hızlı mı, ucuz mu?\n\nÖrnek hesap: Togg T10X, %100 şarjla çıkış. Yaklaşıktır; tarih ve fiyat değişince sonuç da değişir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #uzunyol #rotaplanlama #togg #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]
