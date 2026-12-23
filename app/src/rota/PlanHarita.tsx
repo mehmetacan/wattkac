@@ -15,11 +15,11 @@ import {
 } from "react-leaflet"
 import { Button } from "@/components/ui/button"
 import { saat, sayi } from "@/lib/bicim"
-import { balonYerleri } from "@/lib/balonYeri"
-import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/guzergahBalon"
+import { yakinGuzergah } from "@/lib/guzergahBalon"
 import { pretty } from "@/lib/metin"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
+import { Balonlar, GriGuzergahlar } from "./Guzergahlar"
 import { BAS_IKON, SON_IKON, adIkon, altIkon, araIkon, durakIkon } from "./ikonlar"
 import { farkYazisi, gucYazisi } from "./metin"
 import { PlanPad, type Pad } from "./PlanEkrani"
@@ -247,43 +247,11 @@ function Alternatif({ o, eski, acik, t0, sec }: AltOz) {
   )
 }
 
-/** Seçili olmayan güzergâhlar (gri; dokunuş: BosTik) ve her güzergâhın süresini yazan balon. */
-function Guzergahlar({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
-  const alt = yol.alt
-  const yerler = useMemo(() => (alt ? balonYerleri(alt) : []), [alt])
-  if (!alt) return null
-  return (
-    <>
-      {/* Gri güzergâhlar seçili yolun altında kalsın diye ayrı katmanda (seçim değişince sıra bozulmaz) */}
-      <Pane name="guzergahlar" style={{ zIndex: 390 }}>
-        {alt.flatMap((a, i) =>
-          i === yol.ai
-            ? []
-            : [
-                <Polyline key={`k${a.km}|${a.dk}`} positions={a.p} pathOptions={GUZ_KENAR} />,
-                <Polyline key={`c${a.km}|${a.dk}`} positions={a.p} pathOptions={GUZ_ALT} />,
-              ],
-        )}
-      </Pane>
-      {alt.map((a, i) => (
-        <Marker
-          key={`b${a.km}|${a.dk}`}
-          position={yerler[i]}
-          icon={balonIkon(a, i === yol.ai)}
-          title={balonAdi(a, i === yol.ai)}
-          zIndexOffset={i === yol.ai ? 1600 : 1500}
-          eventHandlers={{ click: () => sec(i) }}
-        />
-      ))}
-    </>
-  )
-}
-
 /** Yol, başlangıç, varış ve ara duraklar (yalnızca yol değişince çizilir). */
-const YolKatmani = memo(function YolKatmani({ yol, sec }: { yol: Yol; sec: (i: number) => void }) {
+const YolKatmani = memo(function YolKatmani({ yol }: { yol: Yol }) {
   return (
     <>
-      <Guzergahlar yol={yol} sec={sec} />
+      <GriGuzergahlar yol={yol} />
       <Polyline positions={yol.p} pathOptions={YOL_ALT} />
       <Polyline positions={yol.p} pathOptions={YOL_UST} />
       <Marker position={yol.p[0]} icon={BAS_IKON} keyboard={false} />
@@ -369,7 +337,8 @@ export const PlanHarita = memo(function PlanHarita({
       attributionControl
     >
       <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution={OSM} />
-      <YolKatmani yol={yol} sec={guzergahSec} />
+      <YolKatmani yol={yol} />
+      <Balonlar yol={yol} plan={plan} alts={alts} sec={guzergahSec} />
       <Noktalar noktalar={noktalar} plan={plan} fiyat={fiyat} ekle={eylem.durakEkle} />
       {eski && alts.map(o => <Alternatif key={o.x.s.id} o={o} eski={eski} acik={acik} t0={t0} sec={eylem.degistir} />)}
       {plan?.dur.map((z, i) => (

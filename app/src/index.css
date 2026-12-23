@@ -300,8 +300,11 @@
 }
 
 /* Alternatif güzergâh balonu (lib/guzergahBalon.ts; harita yol üstü ve rota planlama): süre ve km, ucu çizgide.
-   Seçili güzergâh dolu mavi, diğerleri beyaz; dokununca o güzergâh seçilir. */
-.gbx {
+   Seçili güzergâh dolu mavi, diğerleri beyaz; dokununca o güzergâh seçilir.
+   Kap 0 px kalmalı: dokunma hedefi (--hedef) kabı büyütürse balon ucundan kayar. Hedef boyu balonun kendisinde. */
+.gbx.leaflet-marker-icon {
+  min-block-size: 0;
+  min-inline-size: 0;
   cursor: pointer;
 }
 
@@ -313,6 +316,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  min-block-size: var(--hedef);
   padding: 5px 11px 6px;
   border: 1.5px solid #c4ccd8;
   border-radius: 12px;
@@ -341,6 +346,52 @@
   border-right: inherit;
   border-bottom: inherit;
   transform: rotate(45deg);
+}
+
+/* Balon noktanın altında, sağında, solunda (rota planında şarj durağını örtmesin diye; lib/balonYeri.ts → balonDiz) */
+.gb.y-alt {
+  top: 11px;
+  bottom: auto;
+}
+
+.gb.y-alt::after {
+  top: -7px;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+
+.gb.y-sag,
+.gb.y-sol {
+  top: 0;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.gb.y-sag {
+  left: 11px;
+}
+
+.gb.y-sol {
+  right: 11px;
+  left: auto;
+}
+
+.gb.y-sag::after,
+.gb.y-sol::after {
+  top: 50%;
+  bottom: auto;
+  margin: -5.5px 0 0;
+}
+
+.gb.y-sag::after {
+  left: -7px;
+  transform: rotate(135deg);
+}
+
+.gb.y-sol::after {
+  right: -7px;
+  left: auto;
+  transform: rotate(-45deg);
 }
 
 .gb.sec {

@@ -3,17 +3,17 @@
 // böylece ortak yol parçasında balonlar üst üste binmez ve hangi çizginin hangi balona ait olduğu görünür.
 import L from "leaflet"
 import { adet, sure } from "./bicim"
-import type { Guz } from "./balonYeri"
+import type { Guz, Yon } from "./balonYeri"
 
 /** Balonun erişilebilir adı. */
 export const balonAdi = (g: Guz, secili: boolean) =>
   `${secili ? "Seçili güzergâh" : "Bu güzergâhı seç"}: ${sure(g.dk)}, ${adet(g.km)} km`
 
-/** Balon simgesi: süre kalın, altında km; seçili olan dolu mavi. */
-export function balonIkon(g: Guz, secili: boolean) {
+/** Balon simgesi: süre kalın, altında km; seçili olan dolu mavi. yon: balon noktanın neresinde. */
+export function balonIkon(g: Guz, secili: boolean, yon: Yon = "ust") {
   return L.divIcon({
     className: "gbx",
-    html: `<span class="gb${secili ? " sec" : ""}"><b>${sure(g.dk)}</b><small>${adet(g.km)} km</small></span>`,
+    html: `<span class="gb y-${yon}${secili ? " sec" : ""}"><b>${sure(g.dk)}</b><small>${adet(g.km)} km</small></span>`,
     iconSize: [0, 0],
   })
 }

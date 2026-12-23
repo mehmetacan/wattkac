@@ -44,6 +44,15 @@ async function yolaDokun(page: Page) {
   await page.mouse.click(n.x, n.y)
 }
 
+/** Süre balonlarının üstüne bindiği şarj durağı sayısı; tarayıcıda çalışır. */
+function ortulenDurak() {
+  const balon = [...document.querySelectorAll(".gb")].map(e => e.getBoundingClientRect())
+  return [...document.querySelectorAll(".wk-durak")].filter(e => {
+    const d = e.getBoundingClientRect()
+    return balon.some(b => b.left < d.right && d.left < b.right && b.top < d.bottom && d.top < b.bottom)
+  }).length
+}
+
 /** Yol üstünde pencere yukarı çekilince önce yarımda durur: menzil, süzgeçler ve "Listele" düğmesi; istasyon görünmez. */
 async function yarimPencere(page: Page) {
   await dursun(page.locator("#handle"))
@@ -141,12 +150,18 @@ test("rota planlama: alternatif güzergâh haritada seçilince plan o yolla yeni
   const balon = page.locator(".gb")
   await expect(balon).toHaveCount(2)
   await expect(page.locator(".gb.sec")).toContainText("759 km")
+  // Balon şarj durağının önüne geçmez (23 Aralık 2026, kullanıcı bildirimi)
+  await expect(page.locator(".wk-durak").first()).toBeVisible()
+  // Dokunma hedefi kuralı kabı büyütürse balon ucundan kayar
+  await expect(page.locator(".gbx").first()).toHaveCSS("height", "0px")
+  await expect.poll(() => page.evaluate(ortulenDurak)).toBe(0)
   const diger = balon.filter({ hasText: "854 km" })
   await expect(diger).toBeInViewport()
   await diger.click()
   await expect(page.locator(".gb.sec")).toContainText("854 km")
   // Plan özetindeki mesafe yeni güzergâhınki
   await expect(plan(page).getByText("854 km", { exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(ortulenDurak)).toBe(0)
   await yolaDokun(page)
   await expect(page.locator(".gb.sec")).toContainText("759 km")
 })

@@ -8,12 +8,6 @@ import type { Arac } from "@/motor/veri"
 import { aracAd, aracSuz } from "@/lib/aracAra"
 import { vg } from "@/lib/bicim"
 
-const KAYNAK: Record<string, string> = {
-  resmi: "üreticinin resmi sayfası",
-  oed: "OpenEV Data",
-  db: "dolubatarya.com (üçüncü taraf derleme, resmi sayfada doğrulanmadı)",
-}
-
 type ListeOz = {
   acik: boolean
   kapat: () => void
@@ -47,7 +41,7 @@ function AracListesi({ acik, kapat, araclar, benim, secili, sec }: ListeOz) {
   )
 }
 
-/** Araç seçme düğmesi; altında seçili aracın batarya, tüketim ve kaynak bilgisi. */
+/** Araç seçme düğmesi (batarya, tüketim ve kaynak bilgisi profildeki araç formunda). */
 export function AracSec({
   araclar,
   benim,
@@ -62,7 +56,7 @@ export function AracSec({
   const [acik, setAcik] = useState(false)
   const ad = secili ? [aracAd(secili), secili.surum].filter(Boolean).join(" · ") : "Aracını seç"
   return (
-    <div className="min-w-0 space-y-1.5">
+    <div className="min-w-0">
       <Button
         variant="outline"
         aria-haspopup="dialog"
@@ -87,12 +81,6 @@ export function AracSec({
           setAcik(false)
         }}
       />
-      {secili && (
-        <p className="text-[13px] leading-snug text-muted-foreground">
-          {vg(secili.kwh)} kWh · ortalama {vg(secili.wh / 10)} kWh/100 km (WLTP)
-          {secili.dc ? ` · DC en çok ${Math.round(secili.dc)} kW` : ""} · kaynak: {KAYNAK[secili.k || ""] || "—"}
-        </p>
-      )}
     </div>
   )
 }
