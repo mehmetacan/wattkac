@@ -10,6 +10,7 @@ import { butceDoldu, devreAcik, devreYaz, noronYaz, sakla, saklanan } from "./as
 import { hazirla } from "./asistan/metin.js"
 import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, planSiniri, sozler } from "./asistan/sozler.js"
+import { tamamla } from "./asistan/tamamla.js"
 import { yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
 import { govdeYaDa, json, kisiSiniriAsildi, temiz } from "./ortak.js"
@@ -51,7 +52,7 @@ async function anla(request, env, ctx, { metin, yol }) {
   const y = yerelMotor(env, metin, yol)
   if (y.guven === 1) return { komut: y.komut, kaynak: "yerel" }
   const z = await yzAnla(request, env, ctx, metin)
-  if (!z.hata) return z
+  if (!z.hata) return { ...z, komut: tamamla(z.komut, y.komut, metin) }
   return yedek(y) ?? z
 }
 

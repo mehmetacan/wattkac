@@ -23,7 +23,7 @@ Tam tur, son paket düzenlemesinden önceki derlemeyle yapıldı; son derlemede 
 | Karmaşık komutta en çok 1 yapay zekâ çağrısı | 1; ilk model yanıt vermezse 2 | |
 | Bozuk JSON'un çalıştırılması | 0 | Sahte yanıtlarla |
 | Uydurma istasyon, fiyat, kampanya | 0 | Şemada bu alanlar yok |
-| Ek ücretli kullanım | 0 | Canlı yapay zekâ hiç çağrılmadı |
+| Ek ücretli kullanım | 0 | Ücretsiz plan; canlı denemede 11 çağrı |
 
 Görülmemiş kümenin ilk sonucu %95 hedefinin altındadır; gerçek kullanımda yanlış anlama beklenmelidir. Üç cümlenin beklentisi, motorun yorumu da doğru sayıldığı için değiştirildi.
 
@@ -34,6 +34,11 @@ Görülmemiş kümenin ilk sonucu %95 hedefinin altındadır; gerçek kullanımd
 - Eklenen durak, bağlantıya dokunulmasa da rota sayfasına taşınıyordu; söylenen şarj plana geçmiyordu.
 - "1.000 TL'ye varan" gibi üst sınırlar kazanç sanılabiliyordu; yüzde ve en az tutar ayrı hesaplanıyor.
 
+## Canlı deneme (23.12.2026, yayından sonra)
+
+6 basit cümle yerel motorla doğru anlaşıldı. 11 zor cümle Workers AI'ye gitti (0,7–4,3 sn); konu dışı ikisi geri çevrildi, üçünde bir koşul haber verilmeden atlandı: banka, yavaş şarj ile otele yakınlık, saat.
+Düzeltme: `worker/asistan/tamamla.js`. Canlı yanıtlar yerelde yeniden oynatıldı: üçü düzeldi, altısı değişmedi. Düzeltmenin kendisi canlıda denenmedi.
+
 ## Denenmeyenler
 
-Canlı Gemma / Llama yanıtları ve gerçek nöron tüketimi, model karşılaştırması, gerçek telefon, gerçek ses, iPhone, sürüş.
+Gerçek nöron tüketimi, model karşılaştırması, gerçek telefon, gerçek ses, iPhone, sürüş.

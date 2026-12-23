@@ -116,7 +116,7 @@ describe("asistan", () => {
     expect(r.j.komut).toMatchObject({
       varis: null,
       yer: null,
-      sarj: null,
+      sarj: 10, // yanıttaki 85 değil, cümlede söylenen
       menzilKm: null,
       guc: null,
       ag: [],
@@ -126,7 +126,7 @@ describe("asistan", () => {
       herDurakta: ["restoran"],
       banka: [],
       tercih: null,
-      yapilamayan: [],
+      yapilamayan: [expect.stringContaining("saat 5")],
     })
     expect(r.j.komut).not.toHaveProperty("eylem")
   })
@@ -174,6 +174,60 @@ describe("asistan: sorular", () => {
       "soru",
     )
     expect((await sor(ai(), {}, { metin: "yardım", s: 2 })).j.yazi).toMatch(/Şunları söyleyebilirsin/)
+  })
+})
+
+const coz = async (metin, yanit) => (await sor(ai(yanit), {}, { metin, s: 2 })).j
+
+describe("asistan: yapay zekânın atladıkları", () => {
+  // Canlıda görülen üç yanıt (23.12.2026)
+  test("banka, şarj türü ve saat yerel motordan tamamlanır", async () => {
+    const g = await coz("Garanti kartım var bana en çok kazandıracak yer neresi olur dersin", {
+      niyet: "FIND_CAMPAIGN",
+    })
+    expect(g).toMatchObject({ kaynak: "yz", komut: { banka: ["garanti"], kampanya: false, yer: null } })
+    const k = await coz("Konya merkezde gece kalacağım, otele yakın yavaş şarj bakıyorum", {
+      niyet: "SEARCH_LOCATION",
+      yer: "Konya",
+    })
+    expect(k.komut).toMatchObject({ yer: "Konya", akim: ["ac"], yapilamayan: ["otele yakınlık"] })
+    const e = await coz("saat beşte Eskişehir'de toplantım var, yetişecek şekilde planla", {
+      niyet: "PLAN_ROUTE",
+      varis: "Eskişehir",
+    })
+    expect(e.komut).toMatchObject({ varis: "Eskişehir", yapilamayan: ["saat 5"] })
+  })
+
+  test("olumsuz cümlede koşul ters uygulanmaz, atlandığı söylenir", async () => {
+    const k = await coz("şu Trugo'lara gitmek istemiyorum artık, bana başka firma bul", { niyet: "SEARCH_NEARBY" })
+    expect(k.komut).toMatchObject({ ag: [], agHaric: [], yapilamayan: ["şarj ağı"] })
+    const a = await coz("arabam 22 kW üstünü çekmiyor, ona göre istasyon lazım", { niyet: "SEARCH_NEARBY" })
+    expect(a.komut).toMatchObject({ guc: null, yapilamayan: ["şarj türü ya da gücü"] })
+    const n = await coz("acıktık da Trugo olmasın diyorum, Ankara yolunda şarj 10 kaldı", {
+      niyet: "PLAN_ROUTE",
+      varis: "Ankara",
+      agHaric: ["Trugo"],
+    })
+    expect(n.komut).toMatchObject({ sarj: null, yapilamayan: ["10 değeri"] })
+  })
+
+  test("yanıttaki dolu alan ve başka alana yazılmış sayı değişmez", async () => {
+    const t = await coz("şu Trugo'lara gitmek istemiyorum artık, başka firma bul", {
+      niyet: "SEARCH_NEARBY",
+      agHaric: ["Trugo"],
+    })
+    expect(t.komut).toMatchObject({ ag: [], agHaric: ["Trugo"], yapilamayan: [] })
+    const s = await coz("hanımla Bursa'ya kaçacağız, batarya kırk civarı, yolda kahve şart", {
+      niyet: "PLAN_ROUTE",
+      varis: "Bursa",
+      varisSarj: 40,
+    })
+    expect(s.komut).toMatchObject({ sarj: null, varisSarj: 40, birDurakta: ["kafe"] })
+  })
+
+  test("kampanya sorulup banka söylenmediyse bütün kampanyalar", async () => {
+    const k = await coz("bana bugün en kârlı yer neresiymiş söylesene", { niyet: "FIND_CAMPAIGN" })
+    expect(k.komut).toMatchObject({ banka: [], kampanya: true })
   })
 })
 

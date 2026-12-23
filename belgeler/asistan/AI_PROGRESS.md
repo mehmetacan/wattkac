@@ -3,7 +3,8 @@
 Dal: `asistan-hibrit` (yerel). Yayın sahibinin onayıyla gönderiliyor (23.12.2026).
 
 - Tamamlanan: analiz, yerel motor, yapay zekâ katmanı ve kota koruması, komutların bağlanması, acil/kampanya/maliyet, testler, belgeler
-- Bekleyen: yayından sonra canlı yapay zekâ ve telefon denemesi
+- Yayında: ilk sürüm (`94a5e14`)
+- Bekleyen: atlanan koşul düzeltmesinin (`tamamla.js`) yayını; gerçek telefon ve ses denemesi
 - Test durumu: kalite kapısı geçti, 543 birim test geçti; ayrıntı `AI_TEST_RESULTS.md`
 - Not: `app/vite.config.ts` içinde her sayfanın yüklediği küçük parçalar birleştirildi (paket sınırı için). Giriş dosyası `baslat-*` ayrı kalmalı: `surum.spec.ts` adına bakar.
 

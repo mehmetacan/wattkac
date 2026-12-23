@@ -1,6 +1,7 @@
 # Bilinen sınırlar
 
-- **Canlı yapay zekâ denenmedi.** Yeni talimatla Gemma ve Llama'nın doğruluğu ölçülmedi; modeller aynı kümede karşılaştırılmadı.
+- Canlı yapay zekâ yalnızca 11 cümleyle denendi; modeller aynı kümede karşılaştırılmadı.
+- Yapay zekânın atladığı koşullar yerel motordan tamamlanır (`tamamla.js`). Yerel motorun da tanımadığı bir koşul yine fark edilmeden atlanabilir. Olumsuz cümlede atlanan koşul uygulanmaz, yalnızca söylenir.
 - **Gerçek telefon, gerçek ses ve sürüş denenmedi.** Android sonuçları masaüstü Chrome'da telefon boyutuyla alındı.
 - 312 cümlelik küme motoru geliştirirken kullanıldı; %100 sonuç gerçek kullanım başarısı değildir. Görülmemiş kümenin ilk sonucu daha gerçekçidir.
 - `MODIFY_ROUTE` ve `OPTIMIZE_ROUTE` yok: durakların sırası yeniden hesaplatılamaz, rota sayfasında elle değiştirilir.
