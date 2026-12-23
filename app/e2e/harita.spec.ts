@@ -201,22 +201,87 @@ test("ilk ziyarette hızlı kurulum açılır; seçimler profile yazılır, bir 
   await d.getByRole("button", { name: "İleri" }).click()
   await expect(d).toContainText("Hangi şarj uygulamalarını kullanıyorsun?")
   await d.getByRole("button", { name: "İleri" }).click()
-  await d.getByRole("searchbox", { name: "Araç ara" }).fill("t10x")
-  await d.getByRole("button", { name: "Togg T10X" }).click()
-  await d
-    .getByRole("button", { name: /^V2 RWD Uzun Menzil/ })
-    .first()
-    .click()
-  await expect(d).toContainText("Seçili: Togg T10X")
+  // Araç: marka → model → sürüm açılır listeleri. Yarım bırakılan seçim uyarılır, sessizce kaybolmaz
+  const liste = (name: string) => d.getByRole("combobox", { name })
+  await expect(liste("Model")).toBeDisabled()
+  await liste("Marka").selectOption("Togg")
+  await d.getByRole("button", { name: "Bitir" }).click()
+  await expect(d.getByRole("alert")).toContainText("Modeli seç")
+  await expect(liste("Model")).toBeFocused()
+  await liste("Model").selectOption("T10X")
+  const surum = await liste("Sürüm").locator("option", { hasText: "V2 RWD Uzun Menzil" }).first().getAttribute("value")
+  await liste("Sürüm").selectOption(surum)
+  await expect(d.getByRole("alert")).toBeEmpty()
   await d.getByRole("button", { name: "Bitir" }).click()
   await expect(d).toBeHidden()
   const p = await page.evaluate(() => JSON.parse(localStorage.getItem("wattkac.profil.v1") || "{}"))
   expect(p.banka).toEqual(["garanti"])
-  expect(p.araclar[0].marka).toBe("Togg")
+  expect(p.araclar).toHaveLength(1)
+  expect(p.araclar[0]).toMatchObject({ id: surum, marka: "Togg", model: "T10X" })
   expect(p.arac).toBe("Togg")
   await page.reload()
   await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
   await expect(page.getByRole("dialog", { name: "Hızlı kurulum" })).toBeHidden()
+})
+
+test("hızlı kurulum: tek sürümlü modelde sürüm sorulmaz; araç seçilmeden de bitirilir", async ({ page }) => {
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.route("**/araclar.json", r =>
+    r.fulfill({
+      json: {
+        araclar: [
+          {
+            id: "a1",
+            marka: "Örnek",
+            model: "Tek",
+            surum: "Std",
+            kwh: 50,
+            wh: 150,
+            menzil: 333,
+            k: "resmi",
+            yil: [2025, 2025],
+          },
+          {
+            id: "b1",
+            marka: "Diğeri",
+            model: "Bir",
+            surum: "Std",
+            kwh: 60,
+            wh: 150,
+            menzil: 400,
+            k: "resmi",
+            yil: [2025, 2025],
+          },
+          {
+            id: "b2",
+            marka: "Diğeri",
+            model: "İki",
+            surum: "Std",
+            kwh: 70,
+            wh: 150,
+            menzil: 460,
+            k: "resmi",
+            yil: [2025, 2025],
+          },
+        ],
+      },
+    }),
+  )
+  await page.goto("/harita/")
+  const d = page.getByRole("dialog", { name: "Hızlı kurulum" })
+  await d.getByRole("button", { name: "İleri" }).click()
+  await d.getByRole("button", { name: "İleri" }).click()
+  // Markanın tek modeli ve sürümü kendiliğinden seçilir; vazgeçilince ("Marka seç") araç yazılmadan bitirilir
+  const marka = d.getByRole("combobox", { name: "Marka" })
+  await marka.selectOption("Örnek")
+  await expect(d.getByRole("combobox", { name: "Model" })).toHaveValue("Tek")
+  await expect(d.getByRole("combobox", { name: "Sürüm" })).toHaveCount(0)
+  await expect(d).toContainText("50 kWh")
+  await marka.selectOption("")
+  await d.getByRole("button", { name: "Bitir" }).click()
+  await expect(d).toBeHidden()
+  const p = await page.evaluate(() => JSON.parse(localStorage.getItem("wattkac.profil.v1") || "{}"))
+  expect(p.araclar ?? []).toEqual([])
 })
 
 test("arama kutusu odakta içte siyah çerçeve çizmez; yer kartında Rota planla ve Yol üstü istasyonlar", async ({

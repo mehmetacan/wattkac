@@ -1,14 +1,13 @@
-// Hızlı kurulum: haritanın ilk açılışında bir kez (kartlar → uygulamalar → araç). Seçimler doğrudan profile yazılır;
+// Hızlı kurulum: haritanın ilk açılışında bir kez (kartlar → uygulamalar → araç). Kart ve uygulamalar dokununca, araç pencere kapanırken profile yazılır;
 // kapanınca (Atla, ✕, Bitir, Esc) bir daha açılmaz.
-import { useEffect, useRef, useState } from "react"
-import { fold } from "@/motor/kampanya"
+import { useRef, useState } from "react"
 import type { Motor } from "@/motor/kampanya"
 import { oku, yaz } from "@/lib/depo"
 import { an } from "@/lib/olay"
-import { trSira } from "@/lib/metin"
 import { IC } from "@/components/simge"
 import { KapatDugme, Pencere } from "@/components/Pencere"
-import { aracAd, aracKopya, aracVeri, surumYazisi, type AracKayit } from "./arac"
+import { aracKopya, surumYazisi } from "./arac"
+import { Secimler, surumleri, useAracListesi, useSecim } from "./AracSecici"
 import { profilDegisti, useProfilSurumu } from "./degisim"
 import { aracOneAl, tersle } from "./kayit"
 import { oneCikanlar, uygListesi } from "./secenek"
@@ -20,32 +19,6 @@ const ADIMLAR: Adim[] = [
   { baslik: "Hangi şarj uygulamalarını kullanıyorsun?", tur: "ag" },
   { baslik: "Aracın hangisi?", tur: "arac" },
 ]
-/** Türkiye'de en çok satanlar (ODMD 2026); araclar.json'da olanlar gösterilir. */
-const POP = [
-  "Togg T10X",
-  "Togg T10F",
-  "Tesla Model Y",
-  "Mini Countryman",
-  "Volvo EX30",
-  "Volvo EX40",
-  "BMW iX1",
-  "Kia EV3",
-  "Hyundai IONIQ 5",
-  "Hyundai IONIQ 3",
-  "BYD Sealion 7",
-  "Škoda Elroq",
-  "BYD Atto 2",
-  "Ford Explorer EV",
-  "Kia EV2",
-  "BMW iX3",
-  "Mercedes-Benz CLA EV",
-  "Renault 5 E-Tech",
-  "BYD Seal U",
-  "Peugeot e-3008",
-  "Citroën ë-C3",
-  "Tesla Model 3",
-]
-
 /** Kurulum hiç yapılmadıysa ve profil boşsa true. */
 export const kurulumGerekli = (K: Motor) => !oku(ANAHTAR) && K.profileEmpty() && !K.profil.arac
 
@@ -88,135 +61,45 @@ function Cipler({ K, degisti, banka }: Oz & { banka: boolean }) {
 /** Adım ya da liste değişince pencerenin kaydırılan gövdesi başa döner. */
 const basaKaydir = (el: HTMLElement | null) => el?.closest(".fs-b")?.scrollTo(0, 0)
 
-const modelAdi = (x: { marka: string; model: string }) => `${x.marka} ${x.model}`
+const EKSIK = "ob-eksik"
 
-/** Aranan sözcüklerin hepsini içeren modeller; arama boşsa çok satanlar. */
-function modelBul(L: AracKayit[], q: string) {
-  const modeller = [...new Set(L.map(modelAdi))]
-  const w = fold(q.trim()).split(/\s+/).filter(Boolean)
-  if (!w.length) return { liste: POP.filter(x => modeller.includes(x)), arama: false }
-  const uyan = modeller.filter(x => w.every(y => fold(x).includes(y)))
-  return { liste: uyan.toSorted(trSira).slice(0, 40), arama: true }
-}
-
-function Surumler({
-  L,
-  model,
-  K,
-  sec,
-  geri,
-}: {
-  L: AracKayit[]
-  model: string
-  K: Motor
-  sec: (x: AracKayit) => void
-  geri: () => void
-}) {
-  const secili = K.profil.araclar[0]
-  return (
-    <>
-      <p className="ob-s">
-        <button type="button" className="linkbtn" style={{ padding: 0 }} onClick={geri}>
-          ‹ Modeller
-        </button>{" "}
-        · <b>{model}</b> sürümünü seç
-      </p>
-      <div className="chips">
-        {L.filter(x => modelAdi(x) === model).map(x => (
-          <button type="button" key={x.id} className="chip" aria-pressed={secili?.id === x.id} onClick={() => sec(x)}>
-            {surumYazisi(x)}
-          </button>
-        ))}
-      </div>
-    </>
-  )
-}
-
-function Modeller({ L, q, K, sec }: { L: AracKayit[]; q: string; K: Motor; sec: (m: string) => void }) {
-  const secili = K.profil.araclar[0]
-  const { liste, arama } = modelBul(L, q)
-  return (
-    <>
-      {secili && (
-        <p className="ob-s">
-          Seçili: <b>{aracAd(secili)}</b>
-          {secili.surum ? " · " + secili.surum : ""}
-        </p>
-      )}
-      {!arama && <p className="ob-s">Çok satanlar</p>}
-      <div className="chips">
-        {liste.length ? (
-          liste.map(x => (
-            <button
-              type="button"
-              key={x}
-              className="chip"
-              aria-pressed={!!secili && modelAdi(secili) === x}
-              onClick={() => sec(x)}
-            >
-              {x}
-            </button>
-          ))
-        ) : (
-          <p className="ob-s">Bulunamadı. Başka bir yazımla dene (ör. "model y", "t10x").</p>
-        )}
-      </div>
-    </>
-  )
-}
-
-/** Araç: ara → model → sürüm. Seçilen sürüm varsayılan araç olur. */
-function AracAdimi({ K, degisti }: Oz) {
-  const [L, setL] = useState<AracKayit[] | null>(null)
-  const [hata, setHata] = useState(false)
-  const [q, setQ] = useState("")
-  const [model, setModel] = useState("")
-  const govde = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    aracVeri().then(
-      d => setL(d.araclar),
-      () => setHata(true),
-    )
-  }, [])
-  const modelSec = (m: string) => {
-    setModel(m)
-    basaKaydir(govde.current)
-  }
-  const surumSec = (x: AracKayit) => {
-    const [a] = K.aracNorm([aracKopya(x)])
-    if (!a) return
+/** Araç adımının seçimi. Liste adım açılınca iner; seçilen araç pencere kapanırken varsayılan araç olarak yazılır. */
+function useAracAdimi(K: Motor, acik: boolean) {
+  const { L, hata } = useAracListesi(acik)
+  const s = useSecim(L, null)
+  const [uyar, setUyar] = useState(false)
+  const kaydet = () => {
+    const [a] = s.k ? K.aracNorm([aracKopya(s.k)]) : []
+    if (!a) return false
     aracOneAl(K.profil, a)
-    modelSec("")
     an("profil", "kurulum araç " + a.marka)
-    degisti()
+    return true
   }
-  let icerik
-  if (!L)
-    icerik = (
-      <p className="ob-s">
-        {hata ? "Araç listesi yüklenemedi. Bağlantını kontrol edip yeniden dene." : "Araç listesi yükleniyor…"}
-      </p>
-    )
-  else if (model) icerik = <Surumler L={L} model={model} K={K} sec={surumSec} geri={() => modelSec("")} />
-  else icerik = <Modeller L={L} q={q} K={K} sec={modelSec} />
+  /** Marka seçilip model ya da sürüm boş bırakıldıysa uyarır ve boş listeye odaklanır. */
+  const eksikMi = () => {
+    const eksik = !!s.marka && !s.k
+    setUyar(eksik)
+    if (eksik) document.getElementById(s.model ? "as-surum" : "as-model")?.focus()
+    return eksik
+  }
+  return { L, hata, s, uyar: uyar && !!s.marka && !s.k, kaydet, eksikMi }
+}
+
+/** Araç: marka → model (→ birden çoksa sürüm) açılır listeleri. */
+function AracAdimi({ a }: { a: ReturnType<typeof useAracAdimi> }) {
+  const { L, hata, s, uyar } = a
   return (
-    <div className="chips" id="ob-c" ref={govde}>
-      <input
-        id="ob-q"
-        className="ob-q"
-        type="search"
-        placeholder="Aracını ara: ör. Togg T10X, Model Y"
-        autoComplete="off"
-        aria-label="Araç ara"
-        value={q}
-        onChange={e => {
-          setQ(e.target.value)
-          modelSec("")
-        }}
-      />
-      <div id="ob-ar" className="ob-ar">
-        {icerik}
-      </div>
+    <div id="ob-c">
+      <p className="ob-s">
+        {hata
+          ? "Araç listesi yüklenemedi. Aracını sonra Profilim'den ekleyebilirsin."
+          : "Rota planında menzil ve şarj durakları aracına göre hesaplanır."}
+      </p>
+      <Secimler L={L} hata={hata} s={s} kisa eksik={uyar ? EKSIK : undefined} />
+      <p className="ob-e" id={EKSIK} role="alert">
+        {uyar && `${s.model ? "Sürümü" : "Modeli"} seç ya da aracı eklemeden geçmek için Atla'ya dokun.`}
+      </p>
+      {L && s.k && surumleri(L, s.marka, s.model).length === 1 && <p className="ob-s">{surumYazisi(s.k)}</p>}
     </div>
   )
 }
@@ -239,19 +122,22 @@ export function Kurulum({ acik, K, kapandi, degisti }: KurulumOz) {
   const govde = useRef<HTMLDivElement>(null)
   const { baslik, tur } = ADIMLAR[i]
   const son = i === ADIMLAR.length - 1
-  const kapat = () => {
-    yaz(ANAHTAR, "1")
-    kapandi()
-  }
+  const arac = useAracAdimi(K, acik && tur === "arac")
   const yenile = () => {
     profilDegisti(K)
     degisti()
+  }
+  const kapat = () => {
+    yaz(ANAHTAR, "1")
+    if (arac.kaydet()) yenile()
+    kapandi()
   }
   const ileri = () => {
     if (!son) {
       setI(i + 1)
       return basaKaydir(govde.current)
     }
+    if (arac.eksikMi()) return
     an("filtre", "kurulum bitti")
     kapat()
   }
@@ -264,7 +150,7 @@ export function Kurulum({ acik, K, kapandi, degisti }: KurulumOz) {
         </div>
         <div className="fs-b" ref={govde}>
           {tur === "arac" ? (
-            acik && <AracAdimi K={K} degisti={yenile} />
+            acik && <AracAdimi a={arac} />
           ) : (
             <Cipler key={tur} K={K} degisti={yenile} banka={tur === "banka"} />
           )}

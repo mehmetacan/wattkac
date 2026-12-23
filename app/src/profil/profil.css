@@ -564,13 +564,6 @@
       background: var(--fill);
     }
 
-    #ob .ob-q {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      box-shadow: 0 -12px 0 var(--card);
-    }
-
     .rp-tkh {
       display: flex;
       align-items: center;
