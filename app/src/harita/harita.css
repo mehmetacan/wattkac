@@ -4252,19 +4252,86 @@ dialog.ob .chip svg {
   overflow: visible;
 }
 
-/* Yakındaki yer çipleri: araç satırının altında; sığmayan alt satıra geçer (kenarda yarım çip kalmaz) */
+@property --sol-solma {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --sag-solma {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Yakındaki yer çipleri: araç satırının altında, yana kayan tek sıra. Devamı olan kenar solar; sona gelince solma kalkar. */
 .sbcevre {
-  flex: 0 0 100%;
+  --solma: 32px;
+
+  flex: 0 0 calc(100% + 24px);
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 5px;
-  margin-top: 2px;
+  gap: 5px;
+  margin: -2px -12px -4px;
+  padding: 4px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--solma);
+  touch-action: pan-x;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--sol-solma) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--sag-solma) 100% no-repeat no-clip;
+  animation:
+    sol-solma linear both,
+    sag-solma linear both;
+  animation-timeline: scroll(self inline);
+  animation-range:
+    0 var(--solma),
+    calc(100% - var(--solma)) 100%;
+}
+
+@keyframes sol-solma {
+  to {
+    --sol-solma: var(--solma);
+  }
+}
+
+@keyframes sag-solma {
+  from {
+    --sag-solma: var(--solma);
+  }
+}
+
+/* Parmakla kayar, çubuk gerekmez; fareyle ince çubuk kalır */
+@media (pointer: coarse) {
+  .sbcevre {
+    scrollbar-width: none;
+  }
+}
+
+@media (pointer: fine) {
+  .sbcevre {
+    scrollbar-width: thin;
+  }
 }
 
 .sbcevre .chip {
   min-height: 44px;
   padding: 5px 8px;
   font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* Pencere açan çip: Uygulama seçicisi gibi aşağı ok */
+.sbcevre .chip.pen::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 3px 7px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
 }
 
 .sortbar .sbind,

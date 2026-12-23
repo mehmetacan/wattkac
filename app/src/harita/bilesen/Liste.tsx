@@ -27,7 +27,7 @@ function siralamalar(yol: boolean): [Siralama, string][] {
   return [["yakin", "En yakın"], ["ucuz", "En ucuz"], ...kart, ["guc", "En güçlü"], ["pahali", "En pahalı"]]
 }
 
-/** Yakındaki yer süzgeçleri: [bit, kısa ad]; ardından "Diğer" (öbür zincirler). */
+/** Yakındaki yer süzgeçleri: [bit, kısa ad]; en sonda "Diğer" (öbür zincirler). */
 const YAKIN: [number, string][] = [
   [1, "Market"],
   [4, "Restoran"],
@@ -35,21 +35,18 @@ const YAKIN: [number, string][] = [
   [32, "AVM"],
   [128, "Starbucks"],
   [256, "Köfteci"],
-]
-/** "Diğer" çipinden sonra gelenler. */
-const YAKIN_SON: [number, string][] = [
   [16, "Petrol"],
   [64, "Mescit"],
 ]
 
-/** Öbür restoran ve kafe zincirlerini seçme penceresi: seçim yoksa "Diğer", varsa ilk seçilenin adı ("Mado +1"). */
+/** Öbür restoran ve kafe zincirlerini seçme penceresini açar (aşağı ok): seçim yoksa "Diğer", varsa "Mado +1". */
 function DigerCipi() {
   const ad = useHarita(() => zincirAdlari().join("|"))
   const l = ad ? ad.split("|") : []
   return (
     <button
       type="button"
-      className={"chip" + (ad ? " on" : "")}
+      className={"chip pen" + (ad ? " on" : "")}
       aria-haspopup="dialog"
       aria-label={"Yakınında diğer restoran ve kafeler" + (ad ? ": " + l.join(", ") : "")}
       onClick={zincirAc}
@@ -81,7 +78,6 @@ function CevreCipleri() {
     <div className="sbcevre" role="group" aria-label="Yakınında">
       {YAKIN.map(yakinCipi)}
       {veri.zincirler.length > 0 && <DigerCipi />}
-      {YAKIN_SON.map(yakinCipi)}
     </div>
   )
 }

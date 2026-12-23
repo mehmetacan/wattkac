@@ -21,7 +21,7 @@ test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listel
   await expect(page.locator(".panel-ust .seg")).toBeHidden()
   await expect(page.locator(".qf")).toBeHidden()
 
-  // Pencere Listele düğmesinin hemen altında biter; hiçbir çip kenarda kesilmez
+  // Pencere Listele düğmesinin hemen altında biter; çipler tek sıradır
   const v = await kutu(gorunum(page))
   const listele = page.getByRole("button", { name: /istasyonu listele$/ })
   await expect
@@ -38,10 +38,20 @@ test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listel
       ).length,
   )
   expect(kartlar).toBe(0)
-  for (const c of await page.locator(".sbcevre .chip").all()) {
-    const b = await kutu(c)
-    expect(b.x + b.width).toBeLessThanOrEqual(v.width)
-  }
+  // Yakındaki yerler yana kayan tek sıradır; en sonda pencere açan "Diğer" vardır
+  const cipler = page.locator(".sbcevre .chip")
+  const ilk = await kutu(cipler.first())
+  const diger = cipler.last()
+  expect((await kutu(diger)).y).toBe(ilk.y)
+  await expect(diger).toContainText("Diğer")
+  await expect(diger).toHaveAttribute("aria-haspopup", "dialog")
+  await page.locator(".sbcevre").evaluate(e => e.scrollTo({ left: e.scrollWidth }))
+  await expect
+    .poll(async () => {
+      const b = await kutu(diger)
+      return b.x + b.width
+    })
+    .toBeLessThanOrEqual(v.width)
   // İndirim düğmeleri akım anahtarı ile uygulama seçicisinin tam ortasında
   const ind = await kutu(page.locator(".sbind")),
     seg = await kutu(page.locator(".sortbar .seg")),
