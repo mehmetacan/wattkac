@@ -19,6 +19,9 @@ export type RotaIstegi = {
   ayar: { s0?: number; sv?: number }
   tur: Tur
   kosul: Kosul
+  /** Durulacak ve durulmayacak istasyonlar (kimlik). */
+  zorla?: string[]
+  haric?: string[]
 }
 
 let bekleyen: RotaIstegi | null = null

@@ -15,7 +15,8 @@ import {
   tutamagaOdakla,
   useHarita,
 } from "../cekirdek/depo"
-import { akimSec, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
+import { akimSec, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
+import { ekAd } from "../cekirdek/ek"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
@@ -122,6 +123,20 @@ function UygulamaCipi({ n }: { n: number }) {
   )
 }
 
+function EkCipi({ ad }: { ad: string }) {
+  return (
+    <Cip
+      etiket={`Asistan koşulları: ${ad}. Filtreleri aç`}
+      simge={<U id="s-asistan" />}
+      ac={suzgecleriAc}
+      kaldirAd="Asistan koşullarını kaldır"
+      kaldir={sonraFiltre(ekTemizle)}
+    >
+      <b>{ad}</b>
+    </Cip>
+  )
+}
+
 const aramaya = () => E.mq?.focus()
 function AramaCipi({ q, n }: { q: string; n: number }) {
   return (
@@ -150,12 +165,14 @@ export function FiltreCipleri() {
     uyg: M.f.uyg,
     ag: M.f.brands,
     q: M.f.q,
+    ek: M.f.ek,
   }))
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
       {x.yol && <YolCipi n={x.n} />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
+      {x.ek && <EkCipi ad={ekAd(x.ek)} />}
       {x.q && <AramaCipi q={x.q} n={x.n} />}
     </div>
   )

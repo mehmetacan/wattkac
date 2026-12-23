@@ -5,15 +5,33 @@ import { TOGG, haritaAc, plan, profilAraci } from "./yardimci"
 
 const DUGME = "Asistan: ne istediğini söyle"
 const BOS = {
-  tur: "rota",
+  niyet: "PLAN_ROUTE",
   baslangic: null,
   varis: "İstanbul",
+  yer: null,
   sarj: null,
+  hedefSarj: null,
   varisSarj: null,
   menzilKm: null,
+  kwh: null,
+  akim: null,
+  guc: null,
+  ag: [],
+  agHaric: [],
+  agTercih: [],
+  agEkle: false,
+  musait: false,
+  yakinKm: null,
+  sapmaKm: null,
+  sapmaDk: null,
+  cevre: [],
   birDurakta: [],
   herDurakta: [],
+  banka: [],
+  kampanya: false,
+  sira: null,
   tercih: null,
+  siraNo: null,
   yapilamayan: [],
 }
 
@@ -23,7 +41,7 @@ async function asistanKur(page: Page, istek: Record<string, unknown>, arac = tru
   await page.route("**/api/asistan", r => {
     if (r.request().method() === "GET") return r.fulfill({ json: { ok: true, acik: true } })
     giden.push(r.request().postDataJSON())
-    return r.fulfill({ json: { ok: true, istek: { ...BOS, ...istek } } })
+    return r.fulfill({ json: { ok: true, komut: { ...BOS, ...istek } } })
   })
   if (arac)
     await page.addInitScript(p => localStorage.setItem("wattkac.profil.v1", JSON.stringify(p)), {
@@ -56,7 +74,7 @@ test("rota: şarj ve durak koşulu plana geçer, koşul kaldırılabilir", async
   await expect(d.getByRole("slider", { name: "Başlangıçta şarjım" })).toHaveAttribute("aria-valuetext", "%60")
   await expect(d.getByText("Bolu'ya uğramak")).toBeVisible()
   // Yalnızca cümle gider: konum, araç ve profil gönderilmez
-  expect(giden).toEqual([{ metin: cumle }])
+  expect(giden).toEqual([{ metin: cumle, s: 2, yol: false }])
   await d.getByRole("link", { name: "Rotayı planla" }).click()
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   const kosul = plan(page).getByRole("button", { name: "Her durakta: Restoran. Koşulu kaldır" })
@@ -76,7 +94,7 @@ test("rota: araç kayıtlı değilse form açılır ve araç istenir", async ({ 
 })
 
 test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10–40 şarjla varılır", async ({ page }) => {
-  await asistanKur(page, { tur: "yolustu", sarj: 60, birDurakta: ["kofteciyusuf"] })
+  await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", sarj: 60, birDurakta: ["kofteciyusuf"] })
   const d = await sor(page, "İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum")
   await expect(d.getByText("%10–40 şarjla varılacak istasyonda")).toBeVisible()
   await d.getByRole("link", { name: "Rotayı planla" }).click()
@@ -88,7 +106,7 @@ test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10
 })
 
 test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
-  await asistanKur(page, { tur: "yolustu", menzilKm: 200 })
+  await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 200 })
   const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
   await expect(d.getByRole("spinbutton")).toHaveValue("180")
   await d.getByRole("button", { name: "İstasyonları göster" }).click()
@@ -99,7 +117,7 @@ test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
 
 test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden eklenmez", async ({ page, context }) => {
   await context.setGeolocation({ latitude: 37.03, longitude: 30.6 })
-  await asistanKur(page, { tur: "yolustu", menzilKm: 200 })
+  await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 200 })
   const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
   await d.getByRole("button", { name: "İstasyonları göster" }).click()
   const menzil = page.locator("#mz-v")
@@ -121,7 +139,7 @@ test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden ek
 })
 
 test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async ({ page }) => {
-  await asistanKur(page, { tur: "yolustu", sarj: 10 })
+  await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", sarj: 10 })
   const d = await sor(page, "Şu an İstanbul'a gidiyorum, şarjım %10")
   await expect(d.getByText(/%10 şarjla yaklaşık; güvenlik payı bırakıldı/)).toBeVisible()
   const km = Number(await d.getByRole("spinbutton").inputValue())
@@ -131,18 +149,21 @@ test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async
 })
 
 test("menzilde istasyon yoksa nedeni yazılır", async ({ page }) => {
-  await asistanKur(page, { tur: "yolustu", menzilKm: 1, herDurakta: ["restoran"] })
+  await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 1, herDurakta: ["restoran"] })
   const d = await sor(page, "İstanbul'a gidiyorum, 1 km gidebilirim")
   await d.getByRole("button", { name: "İstasyonları göster" }).click()
   await expect(page.locator("#mapmsg")).toContainText("süzgeçlerine uyan istasyon yok")
 })
 
 test("eksik ya da anlaşılmayan cümlede ne yapılacağı yazılır, cümle silinmez", async ({ page }) => {
-  await asistanKur(page, { varis: null })
+  await asistanKur(page, {})
+  await page.route("**/api/asistan", r => (r.request().method() === "GET" ? r.fallback() : r.continue()))
   const d = await sor(page, "rota planla")
   await expect(d.getByRole("alert")).toContainText("Nereye gideceğini anlayamadım")
   await expect(d.getByRole("textbox")).toHaveValue("rota planla")
-  await page.route("**/api/asistan", r => r.fulfill({ status: 429, json: { ok: false, hata: "sinir" } }))
+  await page.route("**/api/asistan", r =>
+    r.fulfill({ status: 429, json: { ok: false, hata: "sinir", ileti: "Bir dakika sonra tekrar dene." } }),
+  )
   await d.getByRole("button", { name: "Gönder" }).click()
   await expect(d.getByRole("alert")).toContainText("Bir dakika sonra")
 })

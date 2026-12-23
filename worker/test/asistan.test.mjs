@@ -1,23 +1,22 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
-import { bugun, istek, ortam, sinirlayici, worker } from "./yardimci.mjs"
+import { baglam, bugun, istek, ortam, sahteOnbellek, sinirlayici, worker } from "./yardimci.mjs"
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}))
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 const YOL = "/api/asistan"
+/** Yerel motorun emin olmadığı cümle: yapay zekâya gider. */
+const ZOR = "Ankara'ya gidelim diyoruz da şarj 10, yemeği Köfteci Yusuf'ta yeriz, saat beşte orada olalım"
 const TAM = {
-  tur: "rota",
-  baslangic: null,
+  niyet: "PLAN_ROUTE",
   varis: "Ankara",
   sarj: 10,
-  varis_sarj: null,
-  menzil_km: null,
-  bir_durakta: ["kofteciyusuf"],
-  her_durakta: ["restoran"],
-  tercih: "yok",
-  yapilamayan: [],
+  birDurakta: ["kofteciyusuf"],
+  herDurakta: ["restoran"],
+  yapilamayan: ["saat beşte orada olmak"],
 }
 /** Workers AI'nin sahtesi: her çağrıda sıradaki yanıt (metin, nesne ya da fırlatılacak hata). */
 function ai(...yanitlar) {
@@ -28,12 +27,15 @@ function ai(...yanitlar) {
       cagri.push({ model, girdi })
       const y = yanitlar[cagri.length - 1]
       if (y instanceof Error) throw y
-      return { choices: [{ message: { content: typeof y === "string" ? y : JSON.stringify(y) } }] }
+      return {
+        choices: [{ message: { content: typeof y === "string" ? y : JSON.stringify(y) } }],
+        usage: { prompt_tokens: 1000, completion_tokens: 100 },
+      }
     },
   }
 }
-const sor = async (AI, ek = {}) =>
-  istek(await worker(), ortam({ AI, ...ek }), YOL, { govde: { metin: "Ankara'ya gidiyorum" } })
+const sor = async (AI, ek = {}, govde = { metin: ZOR, s: 2 }) =>
+  istek(await worker(), ortam({ AI, ...ek }), YOL, { govde })
 
 describe("asistan", () => {
   test("bağlantı yoksa kapalıdır", async () => {
@@ -43,62 +45,90 @@ describe("asistan", () => {
     expect((await istek(w, ortam({ AI: ai() }), YOL)).j).toEqual({ ok: true, acik: true })
   })
 
-  test("cümle alanlara ayrılır; modele yalnızca cümle gider", async () => {
-    const a = ai("```json\n" + JSON.stringify(TAM) + "\n```")
-    expect((await sor(a)).j).toEqual({
+  test("basit komut yapay zekâya gitmez", async () => {
+    const a = ai()
+    const r = await sor(a, {}, { metin: "yakınımda Trugo olmasın, 180 kW ve üzeri", s: 2 })
+    expect(r.j).toMatchObject({ ok: true, kaynak: "yerel" })
+    expect(r.j.komut).toMatchObject({
+      niyet: "SEARCH_NEARBY",
+      agHaric: ["Trugo"],
+      guc: { enAz: 180, enCok: null, dahil: true },
+    })
+    expect(a.cagri).toEqual([])
+  })
+
+  test("önceki sürüm istemci aynı biçimi alır", async () => {
+    const r = await sor(ai(), {}, { metin: "Ankara'ya gidiyorum, şarjım %10" })
+    expect(r.j).toEqual({
       ok: true,
       istek: {
-        tur: "rota",
+        tur: "yolustu",
         baslangic: null,
         varis: "Ankara",
         sarj: 10,
         varisSarj: null,
         menzilKm: null,
-        birDurakta: ["kofteciyusuf"],
-        herDurakta: ["restoran"],
+        birDurakta: [],
+        herDurakta: [],
         tercih: null,
         yapilamayan: [],
       },
     })
+  })
+
+  test("zor cümle yapay zekâya gider; modele yalnızca cümle verilir", async () => {
+    const a = ai("```json\n" + JSON.stringify(TAM) + "\n```")
+    const r = await sor(a)
+    expect(r.j).toMatchObject({ ok: true, kaynak: "yz", komut: { ...TAM, yer: null, eksik: [] } })
     expect(a.cagri).toHaveLength(1)
-    expect(a.cagri[0].girdi.messages[1]).toEqual({ role: "user", content: "Ankara'ya gidiyorum" })
+    expect(a.cagri[0].girdi.messages[1]).toEqual({ role: "user", content: ZOR })
   })
 
   test("ilk model yanıt vermezse yedeği denenir; günlük hak bittiyse denenmez", async () => {
     const a = ai(new Error("3040: Capacity temporarily exceeded"), TAM)
-    expect((await sor(a)).j.istek.varis).toBe("Ankara")
+    expect((await sor(a)).j.komut.varis).toBe("Ankara")
     expect(new Set(a.cagri.map(c => c.model)).size).toBe(2)
     const d = ai(new Error("3036: you have used up your daily free allocation of 10,000 neurons"), TAM)
-    expect((await sor(d)).j).toEqual({ ok: false, hata: "gunluk" })
+    expect((await sor(d)).j).toMatchObject({ ok: false, hata: "gunluk" })
     expect(d.cagri).toHaveLength(1)
   })
 
-  test("beklenmeyen değerler atılır", async () => {
+  test("beklenmeyen değerler ve cümlede geçmeyen bilgiler atılır", async () => {
     const r = await sor(
       ai({
-        tur: "sil",
-        varis: 5,
-        sarj: 300,
-        menzil_km: -4,
-        bir_durakta: ["restoran", "uzay"],
-        her_durakta: ["restoran"],
+        niyet: "FILTER_STATIONS",
+        varis: "Paris",
+        yer: 5,
+        sarj: 85,
+        menzilKm: -4,
+        guc: { enAz: 9999 },
+        ag: ["Uydurma Şarj", "Trugo"],
+        akim: ["ac", "x"],
+        cevre: ["uzay"],
+        birDurakta: ["restoran", "uzay"],
+        herDurakta: ["restoran"],
+        banka: ["sahte"],
         tercih: "x",
         yapilamayan: "yok",
-        fazla: "<script>",
+        eylem: "<script>",
       }),
     )
-    expect(r.j.istek).toEqual({
-      tur: "belirsiz",
-      baslangic: null,
+    expect(r.j.komut).toMatchObject({
       varis: null,
+      yer: null,
       sarj: null,
-      varisSarj: null,
       menzilKm: null,
+      guc: null,
+      ag: [],
+      akim: ["ac"],
+      cevre: [],
       birDurakta: [],
       herDurakta: ["restoran"],
+      banka: [],
       tercih: null,
       yapilamayan: [],
     })
+    expect(r.j.komut).not.toHaveProperty("eylem")
   })
 
   test("kısa metin, bozuk yanıt ve hizmet hatası", async () => {
@@ -108,17 +138,140 @@ describe("asistan", () => {
     expect((await istek(w, e, YOL, { govde: "{" })).durum).toBe(400)
     expect((await istek(w, e, YOL, { yontem: "PUT", govde: {} })).durum).toBe(405)
     expect((await sor(ai("metin", "{bozuk}"))).durum).toBe(502)
-    expect((await sor(ai(new Error("x"), new Error("y")))).j).toEqual({ ok: false, hata: "hizmet" })
+    expect((await sor(ai({ ...TAM, niyet: "SIL" }, "[]"))).durum).toBe(502)
+    expect((await sor(ai(new Error("x"), new Error("y")))).j).toMatchObject({ ok: false, hata: "hizmet" })
+  })
+})
+
+describe("asistan: sorular", () => {
+  test.each([
+    ["rota planla", {}, /Nereye/],
+    ["yol üstündeki hızlı şarjlar", {}, /Nereye/],
+    ["kaç TL tutar", {}, /Ne kadar şarj/],
+    ["kaç km giderim", {}, /yüzde kaç/],
+  ])("%s", async (metin, ek, soru) => {
+    expect((await sor(ai(), {}, { metin, s: 2, ...ek })).j.soru).toMatch(soru)
   })
 
-  test("kişinin dakikalık ve sitenin günlük sınırı", async () => {
+  test("rota planının bilmediği koşullar söylenir; yol üstünde uygulanır", async () => {
+    const plan = await sor(ai(), {}, { metin: "Ankara'ya rota planla, müsait olsun", s: 2 })
+    expect(plan.j.komut.yapilamayan).toEqual(["müsaitlik"])
+    const yol = await sor(ai(), {}, { metin: "Ankara'ya gidiyorum, müsait olsun", s: 2 })
+    expect(yol.j.komut).toMatchObject({ musait: true, yapilamayan: [] })
+  })
+
+  test("anlaşılmayan cümlede ve hatada açıklama yazılır", async () => {
+    expect((await sor(ai({ niyet: "UNKNOWN" }))).j).toMatchObject({
+      ok: false,
+      hata: "anlasilmadi",
+      ileti: expect.any(String),
+    })
+    expect((await sor(ai(TAM), { ASISTAN_KISI: sinirlayici(0) })).j.ileti).toMatch(/Bir dakika/)
+  })
+
+  test("eksik yoksa sorulmaz; yardım yazısı sunucudan gelir", async () => {
+    expect((await sor(ai(), {}, { metin: "yol üstündeki hızlı şarjlar", s: 2, yol: true })).j).not.toHaveProperty(
+      "soru",
+    )
+    expect((await sor(ai(), {}, { metin: "yardım", s: 2 })).j.yazi).toMatch(/Şunları söyleyebilirsin/)
+  })
+})
+
+describe("asistan: hakkın korunması", () => {
+  test("kişinin dakikalık ve sitenin günlük sınırı yalnızca yapay zekâyı durdurur", async () => {
     const ek = { ASISTAN_KISI: sinirlayici(1) }
     expect((await sor(ai(TAM), ek)).durum).toBe(200)
-    expect((await sor(ai(TAM), ek)).j).toEqual({ ok: false, hata: "sinir" })
+    expect((await sor(ai(TAM), ek)).j).toMatchObject({ ok: false, hata: "sinir" })
     const { DB } = ortam()
     await DB.prepare("INSERT INTO analiz (gun, olay, deger, sayi) VALUES (?, 'asistan', '', 1000)").bind(bugun()).run()
     const a = ai(TAM)
-    expect((await sor(a, { DB })).j).toEqual({ ok: false, hata: "gunluk" })
+    expect((await sor(a, { DB })).j).toMatchObject({ ok: false, hata: "gunluk" })
+    expect((await sor(a, { DB }, { metin: "sadece Trugo", s: 2 })).j.kaynak).toBe("yerel")
     expect(a.cagri).toEqual([])
+  })
+
+  test("nöron bütçesi: harcanan yazılır, dolunca yapay zekâ çağrılmaz", async () => {
+    const { DB } = ortam()
+    const ek = { DB, ASISTAN_NORON: "20" }
+    // 1.000 giriş ve 100 çıkış belirteci: 9,1 + 2,7 → 12 nöron
+    expect((await sor(ai(TAM), ek)).j.kaynak).toBe("yz")
+    const r = await DB.prepare("SELECT sayi FROM analiz WHERE olay = 'asistan_noron'").first()
+    expect(r.sayi).toBe(12)
+    expect((await sor(ai(TAM), ek)).j.kaynak).toBe("yz")
+    const a = ai(TAM)
+    expect((await sor(a, ek)).j).toMatchObject({ ok: false, hata: "gunluk" })
+    expect(a.cagri).toEqual([])
+  })
+
+  test("sayılamıyorsa harcanmaz; bütçe ücretsiz hakkı aşamaz", async () => {
+    const DB = { prepare: () => ({ bind: () => ({}) }), batch: async () => Promise.reject(new Error("D1")) }
+    const a = ai(TAM)
+    expect((await sor(a, { DB })).j).toMatchObject({ ok: false, hata: "gunluk" })
+    expect(a.cagri).toEqual([])
+    const { noronButcesi } = await import("../asistan/kota.js")
+    expect([noronButcesi({}), noronButcesi({ ASISTAN_NORON: "50000" }), noronButcesi({ ASISTAN_NORON: "x" })]).toEqual([
+      9000, 10_000, 9000,
+    ])
+  })
+
+  test("yapay zekâ yanıt veremezse anlaşılan bölüm, anlaşılmayan söylenerek uygulanır", async () => {
+    const h = [new Error("x"), new Error("y")]
+    const r = await sor(ai(...h), {}, { metin: "sadece Trugo falanfilan", s: 2 })
+    expect(r.j).toMatchObject({ kaynak: "yedek", komut: { ag: ["Trugo"], yapilamayan: ["falanfilan"] } })
+    // Anlaşılmayan bölüm olumsuzluk içeriyorsa ters bir komut çalıştırılmaz
+    expect((await sor(ai(...h), {}, { metin: "Trugo dedim ama yok sakın", s: 2 })).j.ok).toBe(false)
+  })
+
+  test("üç hatadan sonra bir dakika çağrılmaz", async () => {
+    const w = await worker()
+    const a = ai(...Array.from({ length: 12 }, () => new Error("x")))
+    const e = ortam({ AI: a })
+    const bir = () => istek(w, e, YOL, { govde: { metin: ZOR, s: 2 } })
+    await bir()
+    await bir()
+    await bir()
+    expect(a.cagri).toHaveLength(6)
+    expect((await bir()).j).toMatchObject({ ok: false, hata: "hizmet" })
+    expect(a.cagri).toHaveLength(6)
+  })
+
+  test("aynı cümle ikinci kez sorulmaz; önbellek anahtarında cümle yoktur", async () => {
+    const depo = sahteOnbellek()
+    const ozel = ai(TAM)
+    await sor(ozel)
+    // Kişinin kendi sözcüklerini taşıyan yanıt saklanmaz
+    expect(depo.size).toBe(0)
+    const a = ai({ ...TAM, yapilamayan: [] })
+    expect((await sor(a)).j.kaynak).toBe("yz")
+    const b = ai()
+    expect((await sor(b)).j).toMatchObject({ kaynak: "onbellek", komut: { varis: "Ankara" } })
+    expect([...depo.keys()].join()).not.toMatch(/ankara/i)
+  })
+
+  test("özellik anahtarları: yerel motor ya da yapay zekâ kapatılabilir", async () => {
+    const a = ai({ niyet: "FILTER_STATIONS", ag: ["Trugo"] })
+    const g = { metin: "sadece Trugo", s: 2 }
+    expect((await sor(a, { ASISTAN_YEREL: "0" }, g)).j).toMatchObject({ kaynak: "yz", komut: { ag: ["Trugo"] } })
+    expect((await sor(a, { ASISTAN_YZ: "0" })).j).toMatchObject({ ok: false, hata: "kapali" })
+    expect((await sor(a, { ASISTAN_YZ: "0" }, g)).j.kaynak).toBe("yerel")
+  })
+
+  test("sayaçlarda cümle, yer ve kişi bilgisi yoktur", async () => {
+    const w = await worker()
+    const e = ortam({ AI: ai() })
+    const c = baglam()
+    const r = new Request("https://wattkac.com" + YOL, {
+      method: "POST",
+      body: JSON.stringify({ metin: "Ankara'ya gidiyorum, şarjım 40", s: 2 }),
+    })
+    await w.fetch(r, e, c)
+    await c.bitir()
+    const l = (await e.DB.prepare("SELECT olay, deger FROM analiz ORDER BY olay").all()).results
+    expect(l.map(x => `${x.olay}:${x.deger}`)).toEqual([
+      "asistan_kaynak:yerel",
+      "asistan_niyet:SEARCH_ALONG_ROUTE",
+      "asistan_sure:<100 ms",
+      "yazim:",
+    ])
   })
 })

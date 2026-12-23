@@ -35,7 +35,7 @@ class Ifade {
     return { meta: { last_row_id: Number(r.lastInsertRowid), changes: Number(r.changes) } }
   }
   calistir() {
-    return /^\s*(SELECT|WITH)/i.test(this.sql) ? this.all() : this.run()
+    return /^\s*(SELECT|WITH)|RETURNING/i.test(this.sql) ? this.all() : this.run()
   }
 }
 

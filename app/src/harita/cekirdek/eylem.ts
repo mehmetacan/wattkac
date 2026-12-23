@@ -47,6 +47,7 @@ export function uygSec(id: string) {
   an("filtre", "uygulama: " + id)
   filtrele({ uyg: degistir(M.f.uyg, id) })
 }
+export const ekTemizle = () => filtrele({ ek: null })
 export const uygTemizle = () => filtrele({ uyg: new Set(), brands: new Set() })
 
 export function kampUygula(id: string, odakla = true) {

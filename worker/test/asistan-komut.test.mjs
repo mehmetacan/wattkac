@@ -1,0 +1,64 @@
+// Yerel komut motoru: 380'den fazla Türkçe cümle (veri/*.txt). Dış hizmete ve yapay zekâya gidilmez.
+import { readFileSync } from "node:fs"
+import { describe, expect, test } from "vitest"
+import { hazirla } from "../asistan/metin.js"
+import { komutTemizle } from "../asistan/sema.js"
+import { yerelAnla } from "../asistan/yerel.js"
+
+/** "cümle | niyet | alanlar | bayraklar" satırları, "## bölüm" başlıklarıyla. */
+function oku(dosya) {
+  let bolum = ""
+  return readFileSync(new URL(`veri/${dosya}`, import.meta.url), "utf8")
+    .split("\n")
+    .flatMap(s => {
+      if (s.startsWith("## ")) bolum = s.slice(3)
+      if (!s || s.startsWith("#")) return []
+      const [cumle, niyet, alanlar, bayrak = ""] = s.split("|")
+      return [{ bolum, cumle, niyet, alanlar: JSON.parse(alanlar), bayrak: bayrak.split(" ") }]
+    })
+}
+const TEMEL = oku("asistan-komutlar.txt")
+const HEPSI = [...TEMEL, ...oku("asistan-gorulmemis.txt")]
+const s = x => hazirla(x).s.trim()
+const anla = o => yerelAnla(o.cumle, { yol: o.bayrak.includes("yol") })
+
+describe("yerel komut motoru", () => {
+  test("test kümesi yeterli ve yinelemesiz", () => {
+    expect(TEMEL.length).toBeGreaterThanOrEqual(300)
+    expect(new Set(HEPSI.map(o => o.cumle)).size).toBe(HEPSI.length)
+  })
+
+  test.each(HEPSI)("$bolum: $cumle", o => {
+    const { komut, guven } = anla(o)
+    if (o.bayrak.includes("yz")) return expect(guven).toBeLessThan(1)
+    expect(guven).toBe(1)
+    const eksik = o.bayrak.includes("soru") ? ["varis"] : []
+    expect(komut).toMatchObject({ niyet: o.niyet, ...o.alanlar, eksik })
+    // Denetimden değişmeden geçer: yerel motor şema dışında bir şey üretmez
+    expect(komutTemizle(komut)).toEqual(komut)
+  })
+
+  test("basit komutların en az %90'ı yapay zekâsız çözülür", () => {
+    const l = TEMEL.filter(o => !["belirsiz", "karmasik"].includes(o.bolum))
+    expect(l.filter(o => anla(o).guven === 1).length / l.length).toBeGreaterThan(0.9)
+  })
+
+  test("%95'i 100 ms'nin altında", () => {
+    const sure = HEPSI.map(o => {
+      const t = performance.now()
+      anla(o)
+      return performance.now() - t
+    }).toSorted((a, b) => a - b)
+    expect(sure[Math.floor(sure.length * 0.95)]).toBeLessThan(100)
+  })
+
+  test("yazıyla sayı, yüzde ve ekler", () => {
+    expect(s("yüz elli kW")).toBe("150 kw")
+    expect(s("iki yüz elli")).toBe("250")
+    expect(s("%80'e")).toBe("yuzde 80")
+    expect(s("yirmi altı")).toBe("26")
+    expect(s("yüz elli altı olmasın")).toBe("150 alti olmasin")
+    expect(s("onu göster")).toBe("onu goster")
+    expect(s("1.250 km")).toBe("1250 km")
+  })
+})

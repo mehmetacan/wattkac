@@ -82,7 +82,7 @@ async function ozet(url, env) {
     env.DB.prepare("SELECT durum, COUNT(*) AS n FROM geri_bildirim GROUP BY durum"),
   ])
   const bugun = await env.DB.prepare(
-    "SELECT COUNT(*) AS satir, COALESCE(SUM(sayi),0) AS n FROM analiz WHERE gun = ? AND olay <> ?",
+    "SELECT COUNT(*) AS satir, COALESCE(SUM(sayi),0) AS n FROM analiz WHERE gun = ? AND olay NOT IN (?, 'asistan_noron')",
   )
     .bind(gunTR(), YAZIM)
     .first()

@@ -2,12 +2,14 @@
 //   /rota/, /harita/, /app-assets/ → app/dist (React sayfaları; yayında site/ altına kopyalanır)
 //   /kampanyalar.json  → data/kampanyalar.json (yayında iş akışı kopyalar)
 //   /api/rota          → e2e/veri/rota/<a>_<b>.json (kaydedilmiş yanıt; dış hizmete gidilmez, testler tekrarlanabilir)
+//   POST /api/asistan  → gerçek yerel komut motoru (worker/asistan.js); yapay zekâ hep hata verir, dış hizmete gidilmez
 //   /api/*             → 404 / hata (yer arama vb.)
 //   diğer              → site/ (ana uygulama, veri dosyaları, sw.js, manifest, simgeler)
 import { createServer } from "node:http"
 import { readFile, stat } from "node:fs/promises"
 import { extname, join, normalize, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
+import { asistanIstek } from "../../worker/asistan.js"
 
 const KOK = resolve(fileURLToPath(import.meta.url), "../../..")
 const DIST = join(KOK, "app/dist"),
@@ -52,8 +54,19 @@ const guvenli = (kok, p) => {
   return y.startsWith(kok) ? y : null
 }
 
+/** Asistan: yalnızca POST yanıtlanır (açık olup olmadığını test kendisi belirler). */
+async function asistan(req, res) {
+  const parca = []
+  for await (const p of req) parca.push(p)
+  const istek = new Request("http://localhost/api/asistan", { method: "POST", body: Buffer.concat(parca) })
+  const AI = { run: () => Promise.reject(new Error("testte yapay zekâ yok")) }
+  const r = await asistanIstek(istek, null, { AI })
+  json(res, r.status, await r.json())
+}
+
 /** /api/* isteklerini yanıtlar. */
-async function api(res, p, u) {
+async function api(req, res, p, u) {
+  if (p === "/api/asistan" && req.method === "POST") return asistan(req, res)
   if (p === "/api/rota") {
     const f = guvenli(join(VERI, "rota"), `${u.searchParams.get("a")}_${u.searchParams.get("b")}.json`)
     if (f && (await dosya(res, f))) return
@@ -79,7 +92,7 @@ async function sayfa(res, p, kok) {
 async function yanitla(req, res) {
   const u = new URL(req.url, "http://x")
   const p = decodeURIComponent(u.pathname)
-  if (p.startsWith("/api/")) return api(res, p, u)
+  if (p.startsWith("/api/")) return api(req, res, p, u)
   if (p === "/kampanyalar.json") return dosya(res, join(KOK, "data/kampanyalar.json"))
   const kok = SAYFALAR.find(x => p === x || p.startsWith(x + "/"))
   if (kok) return sayfa(res, p, kok)

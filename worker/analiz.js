@@ -65,17 +65,22 @@ export async function olay(request, url, env) {
   const b = await govdeYaDa(request, 4000)
   if (!b) return json({ ok: false }, 400)
   const sayac = say(b.e)
-  if (!sayac.size) return json({ ok: true })
+  if (sayac.size)
+    await sayacYaz(
+      env,
+      [...sayac].map(([k, n]) => k.split("\u0001").concat(n)),
+    )
+  return json({ ok: true })
+}
+
+/** Sayaçları [olay, değer, sayı (yoksa 1)] günün satırlarına ekler; günlük yazma sınırına uyar. */
+export async function sayacYaz(env, l) {
   const gun = gunTR()
   const yazilir = await yazilabilir(env, gun)
   const st = env.DB.prepare(
     "INSERT INTO analiz (gun, olay, deger, sayi) VALUES (?, ?, ?, ?) ON CONFLICT (gun, olay, deger) DO UPDATE SET sayi = sayi + excluded.sayi",
   )
   const islemler = []
-  for (const [k, n] of sayac) {
-    const [ad, deger] = k.split("\u0001")
-    if (yazilir(ad)) islemler.push(st.bind(gun, ad, deger, n))
-  }
+  for (const [ad, deger, n = 1] of l) if (yazilir(ad)) islemler.push(st.bind(gun, ad, deger, n))
   if (islemler.length) await env.DB.batch([...islemler, st.bind(gun, YAZIM, "", islemler.length + 1)])
-  return json({ ok: true })
 }

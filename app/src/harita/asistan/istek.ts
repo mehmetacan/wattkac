@@ -2,46 +2,61 @@
 import { useEffect, useState } from "react"
 import { oku, yaz } from "@/lib/depo"
 
-/** Cümleden anlaşılanlar (worker/asistan.js → istegiTemizle). */
-export type AsistanIstegi = {
-  tur: "rota" | "yolustu" | "belirsiz"
+/** Cümleden anlaşılanlar (worker/asistan/sema.js → komutTemizle); null ya da boş: söylenmedi. */
+export type Komut = {
+  niyet: string
   baslangic: string | null
   varis: string | null
-  /** Şu anki ve varışta istenen şarj, %. */
+  /** Çevresinde istasyon aranan yer. */
+  yer: string | null
+  /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: number | null
+  hedefSarj: number | null
   varisSarj: number | null
   /** Şarj etmeden gidebileceğini söylediği yol. */
   menzilKm: number | null
+  kwh: number | null
+  akim: string[] | null
+  guc: { enAz: number | null; enCok: number | null; dahil: boolean } | null
+  /** Yalnızca istenen, istenmeyen ve olursa iyi olan ağlar; agEkle: seçililere eklenir. */
+  ag: string[]
+  agHaric: string[]
+  agTercih: string[]
+  agEkle: boolean
+  musait: boolean
+  yakinKm: number | null
+  sapmaKm: number | null
+  sapmaDk: number | null
+  cevre: string[]
   birDurakta: string[]
   herDurakta: string[]
+  banka: string[]
+  kampanya: boolean
+  sira: "yakin" | "ucuz" | "pahali" | "guc" | "kamp" | null
   tercih: "ucuz" | "hizli" | null
+  /** "ikinciyi" → 2. */
+  siraNo: number | null
   /** Karşılanamayan istekler, kişinin sözcükleriyle. */
   yapilamayan: string[]
 }
 
 const UC = "/api/asistan"
 const SURE_MS = 15_000
-const HATALAR: Record<string, string> = {
-  sinir: "Çok sık sordun. Bir dakika sonra tekrar dene.",
-  gunluk: "Asistan bugünlük sınırına ulaştı. Aramayı ve Rota planla'yı kullanabilirsin.",
-  kapali: "Asistan şu an kapalı.",
-}
-const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip tekrar dene."
+export const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip tekrar dene."
 
-type Yanit = { ok?: boolean; hata?: string; istek?: AsistanIstegi } | null
+/** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir); yazi: hazır yanıt. */
+type Cozum = { komut?: Komut; ileti?: string; soru?: string; yazi?: string }
 
-/** Cümlenin isteği ya da kullanıcıya gösterilecek hata. */
-export async function asistanSor(metin: string): Promise<AsistanIstegi | string> {
-  const j = (await fetch(UC, {
+/** Cümlenin komutu ya da neden çalıştırılamayacağı. yol: haritada yol üstü açık ("sadece hızlılar" ona uygulanır). */
+export const asistanSor = (metin: string, yol: boolean): Promise<Cozum> =>
+  fetch(UC, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ metin }),
+    body: JSON.stringify({ metin, s: 2, yol }),
     signal: AbortSignal.timeout(SURE_MS),
   })
     .then(r => r.json())
-    .catch(() => null)) as Yanit
-  return j?.istek ?? HATALAR[j?.hata ?? ""] ?? ULASILAMADI
-}
+    .catch(() => ({}))
 
 const ANAHTAR = "wk.asistan"
 /** Asistan sunucuda açık mı; açıksa oturumda bir kez sorulur. Kapalıysa ya da öğrenilemezse düğmesi çizilmez. */

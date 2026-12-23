@@ -1,0 +1,102 @@
+// Komuttaki süzgeçlerin haritaya uygulanması: yeni aramada baştan, takip cümlesinde mevcut süzgeçlerin üstüne.
+import { ZINCIR, cevreBit } from "@/lib/cevre"
+import { durum, durumIste, durumSurumu } from "@/motor/durum"
+import { M, bosFiltre, motor } from "../cekirdek/depo"
+import { ekDisi } from "../cekirdek/ek"
+import { bastan } from "../cekirdek/suzme"
+import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
+import type { Komut } from "./istek"
+
+/** Söylenen ağların istasyonlardaki marka adları. */
+const markalar = (l: string[]) =>
+  new Set(l.length ? [...new Set(M.all.map(s => s.brand))].filter(b => l.some(a => motor.K.agEsit(a, b))) : [])
+
+const BOS_EK: Ek = {
+  enAz: null,
+  enCok: null,
+  dahil: true,
+  haric: new Set(),
+  haricAd: "",
+  yakin: null,
+  sapDk: null,
+  musait: null,
+}
+
+/** Önceki koşulların üstüne yalnızca söylenenler yazılır. */
+export function ekKur(f: Filtre, k: Komut): Ek | null {
+  if (!k.guc && !k.agHaric.length && !k.yakinKm && !k.sapmaDk) return f.ek
+  const e = { ...(f.ek ?? BOS_EK), ...k.guc }
+  if (k.agHaric.length) {
+    e.haric = new Set([...e.haric, ...markalar(k.agHaric)])
+    e.haricAd = [...new Set([...e.haricAd.split(", "), ...k.agHaric])].filter(Boolean).join(", ")
+  }
+  if (k.yakinKm) e.yakin = k.yakinKm * 1000
+  if (k.sapmaDk) e.sapDk = k.sapmaDk
+  return e
+}
+
+function agSec(f: Filtre, k: Komut) {
+  const secili = markalar(k.ag.length ? k.ag : k.agTercih)
+  const haric = markalar(k.agHaric)
+  const l = secili.size && !k.agEkle ? secili : new Set([...f.brands, ...secili])
+  return new Set([...l].filter(b => !haric.has(b)))
+}
+
+/** Rota planında durulmayacak istasyonlar: söylenen ağ, güç ve akım koşuluna uymayanlar. */
+export function rotaDisi(k: Komut) {
+  const ek = ekKur(bosFiltre(), { ...k, yakinKm: null, sapmaDk: null })
+  const ag = markalar(k.ag)
+  if (!ek && !ag.size) return []
+  return M.all.filter(s => (ag.size && !ag.has(s.brand)) || (ek && ekDisi(ek, s))).map(s => s.id)
+}
+
+/** Süzgeçler; `yeni` ise öncekiler bırakılır. */
+export function suz(k: Komut, yeni: boolean) {
+  const f = yeni ? bosFiltre() : M.f
+  const l = [...k.cevre, ...k.herDurakta]
+  const ag = agSec(f, k)
+  M.f = {
+    ...f,
+    akim: k.akim ? new Set(k.akim) : f.akim,
+    brands: ag,
+    uyg: k.ag.length ? new Set() : f.uyg,
+    cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),
+    zincir: new Set([...f.zincir, ...l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined)]),
+    ek: ekKur({ ...f, brands: ag }, k),
+    kbk: f.kbk || (k.kampanya && !k.banka.length),
+    kuy: f.kuy || (k.kampanya && !k.banka.length),
+  }
+  // "Mümkünse Trugo": hiç yoksa ağ koşulu bırakılır
+  bastan()
+  if (k.agTercih.length && !M.filtered.length) {
+    M.f = { ...M.f, brands: f.brands }
+    bastan()
+  }
+}
+
+const DURUM_BEKLE_MS = 6000
+const SESSIZ_MS = 1500
+const bekle = (ms: number) => new Promise(ok => setTimeout(ok, ms))
+/** Anlık durumlar istenir; yanıtlar kesilince ya da süre dolunca döner. */
+export async function durumBekle(l: HIst[]) {
+  durumIste(l)
+  const son = Date.now() + DURUM_BEKLE_MS
+  const tur = async (surum: number): Promise<void> => {
+    await bekle(SESSIZ_MS)
+    if (Date.now() < son && durumSurumu() !== surum) return tur(durumSurumu())
+  }
+  await tur(-1)
+}
+
+const SORULAN = 40
+/** Listenin başındaki istasyonların durumu sorulur, yalnızca müsait görünenler kalır. Bilinmeyen müsait sayılmaz. */
+export async function musaitSuz() {
+  const l = M.view.slice(0, SORULAN)
+  await durumBekle(l)
+  const musait = new Set(l.filter(s => durum(s) === "bos").map(s => s.id))
+  if (musait.size) {
+    M.f = { ...M.f, ek: { ...(M.f.ek ?? BOS_EK), musait } }
+    bastan()
+  }
+  return musait.size
+}

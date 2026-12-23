@@ -30,6 +30,8 @@
     { "name": "ASISTAN_KISI", "namespace_id": "4104", "simple": { "limit": 6, "period": 60 } }
   ]
   // Asistan (worker/asistan.js): Cloudflare Workers AI; anahtar gerekmez. Ücretsiz planda günlük hak dolunca ertesi güne kadar yanıt vermez.
+  // İsteğe bağlı "vars": ASISTAN_YEREL "0" (yerel komut motoru kapalı), ASISTAN_YZ "0" (yapay zekâ kapalı), ASISTAN_NORON (günlük nöron
+  // bütçesi; varsayılan 9000, en çok 10000). Ayrıntı: belgeler/asistan/AI_CONFIGURATION.md
   ,"ai": { "binding": "AI" }
   // Bildirim gönderimi: her gün 09:00–21:45 (Türkiye saati) arası 15 dakikada bir; her çalışmada en çok 35 bildirim (worker/index.js → bildirimGonder)
   ,"triggers": { "crons": ["*/15 6-18 * * *"] }

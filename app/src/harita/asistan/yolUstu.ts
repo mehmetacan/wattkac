@@ -3,6 +3,8 @@ import { M, degisti, setMsg, sheetDurum } from "../cekirdek/depo"
 import { bastan } from "../cekirdek/suzme"
 import type { Yer, Yol } from "../cekirdek/tipler"
 import { yerAc } from "../cekirdek/yer"
+import type { Komut } from "./istek"
+import { musaitSuz, suz } from "./komutSuz"
 import { yolKur } from "../cekirdek/yol"
 
 const SAPMA_BEKLE_MS = 20_000
@@ -41,15 +43,19 @@ function bosKaldiysa(menzil: number | null) {
   sheetDurum("half")
 }
 
-export async function yolUstuGoster(y: Yer, menzil: number | null, cevre: number) {
+/** Yol üstü kurulur; komuttaki öbür koşullar da (ağ, güç, sapma, kampanya) uygulanır. */
+export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut) {
   yerAc(y)
-  M.f = { ...M.f, cevre, zincir: new Set() }
+  M.f = { ...M.f, cevre: 0, zincir: new Set(), ek: null }
   degisti()
   const onceki = M.yol
   await yolKur(y, { menzil })
   // Konum izni yoksa ya da varış çok yakınsa yol kurulmaz: nedeni yer kartında yazar
-  if (M.yol !== onceki && (await sapmaBitti(M.yol))) {
-    bastan()
-    bosKaldiysa(menzil)
-  }
+  if (M.yol === onceki) return
+  if (k.sira === "ucuz") M.sort = "ucuz"
+  suz(k, false)
+  if (!(await sapmaBitti(M.yol))) return
+  bastan()
+  if (k.musait && !(await musaitSuz())) uyar("Şu an müsait olduğu bilinen istasyon yok; hepsi gösteriliyor.")
+  bosKaldiysa(menzil)
 }

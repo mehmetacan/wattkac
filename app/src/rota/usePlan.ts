@@ -1,14 +1,20 @@
 // Planın durumu: yol, aday istasyonlar, gerçek sapmalar, kullanıcının durak değişiklikleri ve en iyi plan.
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { durumIste } from "@/motor/durum"
 import { adaylar, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
-import { KOSULSUZ, type Kosul } from "@/lib/rotaIstegi"
+import { KOSULSUZ, rotaIstegiOku, type Kosul } from "@/lib/rotaIstegi"
 
 /** Haritadan eklenen (zorla) ve plandan çıkarılan (haric) istasyonlar. */
 type Secim = { zorla: Set<string>; haric: Set<string> }
 const BOS: Secim = { zorla: new Set(), haric: new Set() }
+
+/** Asistandan gelen istekteki duraklar ve istenmeyen istasyonlar. */
+function ilkSecim(): Secim {
+  const r = rotaIstegiOku()
+  return { zorla: new Set(r?.zorla), haric: new Set(r?.haric) }
+}
 
 const ekle = (s: Set<string>, id: string) => new Set(s).add(id)
 function cikar(s: Set<string>, id: string) {
@@ -110,7 +116,8 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   const [yol, setYol] = useState<Yol | null>(null)
   const [tur, setTur] = useState<Tur>(ilkTur)
   const [acik, setAcik] = useState(-1)
-  const [secim, setSecim] = useState(BOS)
+  const [secim, setSecim] = useState(ilkSecim)
+  const ilkYol = useRef(true)
   const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap, kosul.bir)
   const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
@@ -127,7 +134,9 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
     () => ({
       yolKoy(y: Yol) {
         sapmaSifirla()
-        setSecim(BOS)
+        // İlk yolda asistanın istediği duraklar korunur
+        if (!ilkYol.current) setSecim(BOS)
+        ilkYol.current = false
         setAcik(-1)
         setYol(y)
       },

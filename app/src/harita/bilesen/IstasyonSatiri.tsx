@@ -125,6 +125,7 @@ type Oz = {
   kartli: boolean
   yol: boolean
   durum: string
+  sec?: (id: string) => void
 }
 
 /** Akım ve güç etiketi, yanında kartlı fiyatı veren kampanya ya da kampanya rozetleri. */
@@ -154,14 +155,14 @@ function AltSatir({ s, sapma }: { s: HIst; sapma: boolean }) {
 /** İstasyon adı ayrıca yazılı ve markadan farklıysa markanın altında gösterilir. */
 const altAd = (s: HIst) => (s.brand && s.named && s.name !== s.brand ? s.name : "")
 
-function Satir({ s, secili, ucuz, kartli, yol, durum }: Oz) {
+function Satir({ s, secili, ucuz, kartli, yol, durum, sec = selectStation }: Oz) {
   const alt = altAd(s)
   return (
     <button
       type="button"
       className={siniflar("stn", secili && "sel", ucuz && "ucuz")}
       data-sid={s.id}
-      onClick={() => selectStation(s.id)}
+      onClick={() => sec(s.id)}
     >
       <div className="sl">
         <div className="r1">

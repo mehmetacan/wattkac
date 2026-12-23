@@ -1,0 +1,210 @@
+// Cümledeki şarj ağları, akım türü, sayılı koşullar, bankalar ve yakındaki yerler. Tanınan her parça cümleden çıkarılır;
+// sonunda kalan sözcükler "anlaşılmadı" demektir ve güveni düşürür.
+import { AGLAR, BANKA_SOZ, YER_SOZ, YERLER } from "./sozluk.js"
+import { kokler } from "./metin.js"
+
+/** İlk eşleşmeyi cümleden çıkarır ve döndürür. */
+export function al(c, r) {
+  const m = r.exec(c.s)
+  if (m) c.s = `${c.s.slice(0, m.index)} ${c.s.slice(m.index + m[0].length)}`.replace(/ +/g, " ")
+  return m
+}
+/** Bütün eşleşmeler çıkarılır; bulunduysa true. */
+export function hepsi(c, r) {
+  let n = 0
+  while (n < 9 && al(c, r)) n++
+  return n > 0
+}
+
+const OLMASIN =
+  "(?:haric\\w*|disinda\\w*|olmasin\\w*|istemi\\w*|istemem|istemez\\w*|gosterme\\w*|gizle\\w*|cikar\\w*|kaldir\\w*|degil|olmayan\\w*|yok|sevmi\\w*|haricinde)"
+const ARA = "(?: (?:istasyon\\w*|ag\\w*|marka\\w*|olan\\w*|sarj\\w*|cihaz\\w*|unite\\w*|soket\\w*|gucunde\\w*|hic))*"
+
+/** En çok 4 sözcüklük en uzun ağ adı; son sözcük ek alabilir. */
+function agBul(l, i) {
+  for (let n = Math.min(4, l.length - i); n > 0; n--) {
+    const bas = l.slice(i, i + n - 1).join("")
+    for (const k of kokler(l[i + n - 1])) {
+      const ad = AGLAR.get(bas + k)
+      if (ad) return { ad, n }
+    }
+  }
+  return null
+}
+
+/** Ağ adları "@0", "@1" olur. */
+function isaretle(c) {
+  const l = c.s.split(" ").filter(Boolean)
+  const adlar = []
+  const out = []
+  for (let i = 0; i < l.length;) {
+    const b = agBul(l, i)
+    out.push(b ? `@${adlar.push(b.ad) - 1}` : l[i])
+    i += b?.n ?? 1
+  }
+  c.s = ` ${out.join(" ")} `
+  return adlar
+}
+
+const DIZI = "((?:@\\d+(?: (?:ve|ile|veya|ya|da|de|hem|ne))* )+)"
+const sec = (m, adlar) => [...m[1].matchAll(/@(\d+)/g)].map(x => adlar[x[1]])
+
+/** Ağlar: istenen, istenmeyen, "mümkünse" ile söylenen ve öncekine eklenen. */
+export function aglar(c) {
+  const adlar = isaretle(c)
+  const o = { ag: [], agHaric: [], agTercih: [], agEkle: false }
+  const topla = (alan, r) => {
+    for (let m = al(c, r); m; m = al(c, r)) o[alan].push(...sec(m, adlar))
+  }
+  topla("agHaric", new RegExp(`${DIZI}${ARA.replace("(?: ", "(?:").replace("))*", ") )*")}${OLMASIN}(?= )`))
+  topla("agTercih", new RegExp(`(?:mumkunse|tercihen|oncelikle) ${DIZI}`))
+  topla("agTercih", new RegExp(`${DIZI}(?:olursa|tercih\\w*)(?: (?:iyi|guzel|ederim|sebebim))*(?= )`))
+  if (/@\d+ (?:da |de )?(?:ekle|dahil|olsun)/.test(c.s)) o.agEkle = /@\d+ (?:da|de) |ekle|dahil/.test(c.s)
+  topla("ag", new RegExp(DIZI))
+  if (o.agEkle) hepsi(c, / (?:ekle|dahil)(?= )/)
+  return o
+}
+
+const AKIM = [
+  [/ (?:ultra|super|cok|asiri) hizli(?: (?:sarj\w*|istasyon\w*|dc))?(?= )| hpc(?= )/, ["hpc"]],
+  [
+    / hizli (?:sarj\w*|istasyon\w*|olan\w*|unite\w*|cihaz\w*|soket\w*)(?= )| dc(?:ler\w*|yi|ye|den|li|lik)?(?= )| dogru akim(?= )/,
+    ["dc", "hpc"],
+  ],
+  [
+    / (?:yavas|normal) (?:sarj\w*|istasyon\w*|olan\w*)(?= )| ac(?:ler\w*|yi|ye|den|li|lik)?(?= )| alternatif akim(?= )/,
+    ["ac"],
+  ],
+]
+const TERS = { ac: ["dc", "hpc"], dc: ["ac"], hpc: ["ac", "dc"] }
+
+/** Akım türleri (haritadaki çiplerle aynı: ac, dc 120 kW altı, hpc 120 kW ve üstü); null söylenmedi. */
+export function akim(c) {
+  let secili = null
+  for (const [r, l] of AKIM) {
+    const olumsuz = al(c, new RegExp(`(?:${r.source})(?: ve)?${ARA} ${OLMASIN}(?= )`))
+    if (olumsuz) secili = TERS[l[0]]
+    else if (al(c, r)) secili = [...new Set([...(secili ?? []), ...l])]
+  }
+  return secili
+}
+
+const N = "(\\d{1,4})"
+const KW = "(?: (?:kw|kilovat|kilowatt|kilovatt)\\w*)"
+const ALT = "(?:alti\\w*|asagi\\w*|dusuk\\w*|az\\w*)"
+const UST = "(?:uzeri\\w*|ustu\\w*|ust|yukari\\w*|fazla\\w*|yuksek\\w*|buyuk\\w*|guclu\\w*)"
+/** Güç koşulları sırayla: [kalıp, eşleşmeden koşul]. "150 üzeri" 150'yi dışarıda, "150 ve üzeri" içeride bırakır. */
+const GUC = [
+  [`${N}${KW}? (?:dan |den )?${ALT}(?: olan\\w*)? ${OLMASIN}`, n => ({ enAz: n, dahil: true })],
+  [`${N}${KW}? (?:dan |den )?${UST}(?: olan\\w*)? ${OLMASIN}`, n => ({ enCok: n })],
+  [`(?:en az|minimum|asgari|min) ${N}${KW}`, n => ({ enAz: n, dahil: true })],
+  [`(?:en fazla|en cok|maksimum|azami|max) ${N}${KW}`, n => ({ enCok: n })],
+  [`${N}${KW}? (?:ve|veya|ya da)(?: daha)? ${UST}`, n => ({ enAz: n, dahil: true })],
+  [`${N}${KW}? (?:dan |den )?(?:daha )?${UST}`, n => ({ enAz: n, dahil: false })],
+  [`${N}${KW}? (?:ve |dan |den )?(?:daha )?${ALT}`, n => ({ enCok: n })],
+  [`${N}${KW}? (?:lik|luk)\\w*`, n => ({ enAz: n, dahil: true })],
+  [`${N}${KW}`, n => ({ enAz: n, dahil: true })],
+].map(([r, f]) => [new RegExp(` ${r}(?= )`), f])
+
+/** Güç koşulu, kW; söylenmediyse null. */
+export function guc(c) {
+  for (const [r, f] of GUC) {
+    const m = r.exec(c.s)
+    const n = Number(m?.[1])
+    if (!m || n < 3 || n > 1000) continue
+    al(c, r)
+    return { enAz: null, enCok: null, dahil: true, ...f(n) }
+  }
+  return null
+}
+
+const KM = "(?:km|kilometre)\\w*"
+const DK = "(?:dk|dakika)\\w*"
+/** Sayılı koşullar: [alan, kalıp]; ilk uyan geçerlidir. */
+const SAYILI = [
+  ["hedef", / yuzde (\d{1,3}) (?:e |a )?(?:kadar|doldur\w*|cikar\w*|sarj et\w*|cikmak)(?= )/],
+  [
+    "varisSarj",
+    / (?:vardigim\w*|varinca|varis\w*)(?: (?:sarj\w*|batarya\w*|en az))* yuzde (\d{1,3})(?: (?:kalsin|olsun|ile|sarj\w*))*(?= )/,
+  ],
+  [
+    "sarj",
+    / (?:sarj\w*|batarya\w*|pil\w*|aku\w*)(?: (?:su an|simdi|seviye\w*|durumu\w*|sadece))* (?:yuzde )?(\d{1,3})(?: (?:kaldi\w*|var|oldu|kalmis|dustu))?(?= (?!kw|km|dk|dakika|tl))/,
+  ],
+  ["sarj", / yuzde (\d{1,3})(?: (?:sarj\w*|batarya\w*|pil\w*))?(?: (?:kaldi\w*|var|oldu|kalmis|dustu|ile))?(?= )/],
+  [
+    "sapmaDk",
+    new RegExp(` (?:en fazla |en cok |maksimum )?${N} ${DK}(?: (?:dan|den|fazla|uzun|cok))*(?: sap\\w*| uza\\w*)(?= )`),
+  ],
+  ["sapmaDk", new RegExp(` sapma\\w*(?: (?:en|fazla|cok|suresi))* ${N} ${DK}(?: (?:gecmesin|olsun|asmasin))?(?= )`)],
+  [
+    "sapmaKm",
+    new RegExp(
+      ` (?:en fazla |en cok |maksimum )?${N} ${KM}(?: (?:dan|den|fazla|uzun|cok|yoldan))*(?: sap\\w*| uzat\\w*| uzas\\w*)(?= )`,
+    ),
+  ],
+  ["sapmaKm", new RegExp(` sapma\\w*(?: (?:en|fazla|cok))* ${N} ${KM}(?: (?:gecmesin|olsun|asmasin))?(?= )`)],
+  [
+    "menzilKm",
+    new RegExp(
+      ` (?:menzil\\w*|en fazla|en cok|ancak|sadece)?(?: (?:kalan|yaklasik))? ?${N} ${KM}(?: (?:daha|yol|kadar))*(?: (?:gid\\w*|menzil\\w*|yeter\\w*)(?: kaldi\\w*)?)(?= )`,
+    ),
+  ],
+  ["menzilKm", new RegExp(` menzil\\w*(?: (?:kalan|yaklasik))* ${N}(?: ${KM})?(?: kaldi\\w*)?(?= )`)],
+  [
+    "yaklasikKm",
+    new RegExp(
+      ` (?:yaklasik|asagi yukari|asagiyukari|civari) ${N} ${KM}(?: (?:ic\\w*|yakin\\w*|cevre\\w*|mesafe\\w*|civar\\w*|cap\\w*|uzak\\w*))*(?= )`,
+    ),
+  ],
+  [
+    "yakinKm",
+    new RegExp(
+      ` (?:en fazla |en cok |maksimum )?${N} ${KM}(?: (?:ic\\w*|yakin\\w*|cevre\\w*|mesafe\\w*|civar\\w*|cap\\w*|uzak\\w*|den|dan|gecmesin|yaricap\\w*))*(?= )`,
+    ),
+  ],
+  ["kwh", / (\d{1,3}) kwh\w*(?= )/],
+]
+const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sapmaDk: 120, kwh: 250 }
+
+/** Söylenen sayılar: şarj yüzdeleri, menzil, uzaklık, sapma ve enerji; aralık dışındakiler alınmaz. */
+export function sayilar(c) {
+  const o = {}
+  for (const [alan, r] of SAYILI) {
+    const n = Number(r.exec(c.s)?.[1] ?? NaN)
+    if (o[alan] !== undefined || !(n >= 0 && n <= (ARALIK[alan] ?? 100))) continue
+    al(c, r)
+    o[alan] = n
+  }
+  return o
+}
+
+const soz = x => new RegExp(` ${x}(?:${x.length < 4 ? "" : "[a-z]{0,6}"})(?= )`)
+const kimlikler = l => l.map(([x, id]) => [soz(x), id])
+const BANKA_R = kimlikler(BANKA_SOZ)
+const YER_R = kimlikler(YER_SOZ)
+
+/** Sözlükteki bütün kimlikler, bir kez. */
+function kimlikAl(c, l) {
+  const o = new Set()
+  for (const [r, id] of l) if (hepsi(c, r)) o.add(id)
+  return [...o]
+}
+export function bankalar(c) {
+  return kimlikAl(c, BANKA_R)
+}
+
+const YEMEK = new Set(["restoran", "kafe"])
+const GENEL = new Set([...YEMEK, "market", "avm", "akaryakit", "mescit"])
+const HER =
+  / (?:her durak\w*|durakta|duraklarda|durdugum\w*(?: yer\w*)?|sarj durag\w*|duraginda|sarj ederken|sarj olurken|muhakkak|mutlaka)(?= )/
+/** Yakındaki yerler: her durakta ya da bir kez istenen; planın tanımadığı zincirler yalnızca haritada süzülür. */
+export function cevre(c) {
+  const her = HER.test(c.s)
+  const bulunan = kimlikAl(c, YER_R)
+  // "Köfteci Yusuf'ta yemek", "Starbucks'ta kahve": yer adı söylendiyse genel sözcük ayrı bir koşul değildir
+  const l = bulunan.some(x => !GENEL.has(x)) ? bulunan.filter(x => !YEMEK.has(x)) : bulunan
+  if (l.length) hepsi(c, HER)
+  const plan = l.filter(x => YERLER.includes(x))
+  return { cevre: l, birDurakta: her ? [] : plan, herDurakta: her ? plan : [] }
+}

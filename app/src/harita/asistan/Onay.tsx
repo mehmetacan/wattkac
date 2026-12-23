@@ -7,8 +7,11 @@ import { aracAd } from "@/lib/aracAra"
 import { cevre } from "@/lib/cevre"
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
 import { MOLA } from "@/motor/plan/tipler"
+import { bosFiltre } from "../cekirdek/depo"
 import type { Yer } from "../cekirdek/tipler"
 import { rotaLink } from "../cekirdek/yer"
+import { ekAd } from "../cekirdek/ek"
+import { ekKur } from "./komutSuz"
 import type { Taslak } from "./taslak"
 import { yolUstuGoster } from "./yolUstu"
 
@@ -44,10 +47,17 @@ const rotaSatirlari = (t: Taslak) => [
   ["Plan", t.plan === "hizli" ? "En hızlı" : "En ucuz"],
 ]
 
+/** Ağ ve güç koşulları: "Trugo · 180 kW ve üstü". */
+function kosulAdi({ komut: k }: Taslak) {
+  const ek = ekKur(bosFiltre(), k)
+  return [...k.ag, ek && ekAd(ek)].filter(Boolean).join(" · ")
+}
+
 /** Söylenen koşullar ve karşılanamayan istekler. */
 function Anlasilan({ t }: { t: Taslak }) {
   const l = [
     ["Nereden", t.a ? yerYazisi(t.a) : "Bulunduğun yer"],
+    ["İstasyon", kosulAdi(t)],
     ["Her durakta", yerler(t.kosul.her)],
     ["Yolda bir kez", yerler(t.kosul.bir)],
     ...(t.tur === "rota" ? rotaSatirlari(t) : []),
@@ -87,6 +97,7 @@ function RotaOnayi({ t, duzelt, bitir }: Oz) {
       ayar: { s0, ...(t.sv === null ? {} : { sv: t.sv }) },
       tur: t.plan,
       kosul: t.kosul,
+      haric: t.haric,
     })
     bitir()
   }
@@ -113,7 +124,7 @@ function YolUstuOnayi({ t, duzelt, bitir }: Oz) {
     e.preventDefault()
     const n = parseInt(km, 10)
     bitir()
-    void yolUstuGoster(t.varislar[i], n > 0 ? n : null, t.kosul.her)
+    void yolUstuGoster(t.varislar[i], n > 0 ? n : null, t.komut)
   }
   return (
     <form className="space-y-4 pb-3" onSubmit={goster}>

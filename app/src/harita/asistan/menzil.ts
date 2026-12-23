@@ -4,7 +4,7 @@ import { enerji, net } from "@/motor/plan/enerji"
 import { ADIM } from "@/motor/plan/profil"
 import type { Ayar } from "@/motor/plan/tipler"
 import type { Arac } from "@/motor/veri"
-import type { AsistanIstegi } from "./istek"
+import type { Komut } from "./istek"
 
 /** Şarj yüzdesinden hesaplanan yolun kullanılan bölümü. */
 const SARJ_PAYI = 0.8
@@ -31,7 +31,7 @@ const payliKm = (km: number) => Math.max(1, Math.floor(km * KM_PAYI))
 const kmSarji = (a: Arac, km: number, ay: Ayar) =>
   Math.min(100, Math.max(1, Math.floor(((km * kmTuketimi(a, ay)) / net(a)) * 100)))
 
-type Sarj = Pick<AsistanIstegi, "menzilKm" | "sarj">
+type Sarj = Pick<Komut, "menzilKm" | "sarj">
 
 /** Menzil ve nasıl bulunduğu: söylenen kilometre, yoksa şarj yüzdesi ve kayıtlı araç. */
 export function menzilBul(i: Sarj, arac: Arac | null, ay: Ayar) {

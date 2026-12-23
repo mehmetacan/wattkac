@@ -114,7 +114,8 @@ const fmt = n => Number(n || 0).toLocaleString("tr-TR");
 const ST = { gun: 30, f: "acik" };
 const BASLIK = { kaynak: "Nereden geldiler", cihaz: "Cihaz", uygulama: "Nasıl açtılar", gorunum: "Açılan sayfa", istasyon: "Detayı açılan ağlar",
   kampanya: "Tıklanan kampanyalar (kurum)", yol_tarifi: "Yol tarifi (ağ)", filtre: "Kullanılan filtreler", siralama: "Sıralama seçimi",
-  konum: "Konum izni", geri_bildirim: "Geri bildirim konusu", kurulum: "Ana ekrana ekleme", seo_sayfa: "Google sayfaları (statik)" };
+  konum: "Konum izni", geri_bildirim: "Geri bildirim konusu", kurulum: "Ana ekrana ekleme", seo_sayfa: "Google sayfaları (statik)",
+  asistan_kaynak: "Asistan: komutu kim çözdü", asistan_niyet: "Asistan: istenen işlem", asistan_sure: "Asistan: yanıt süresi", asistan_noron: "Asistan: harcanan nöron (günde 10.000 ücretsiz)" };
 const SIRALAMA = { yakin: "En yakın", ucuz: "En ucuz", pahali: "En pahalı", guc: "En güçlü", kamp: "Kartımla en ucuz" };
 const FBTUR = { fiyat: "Yanlış fiyat", istasyon: "İstasyon / konum", kampanya: "Kampanya", hata: "Site hatası", oneri: "Öneri", diger: "Diğer" };
 
@@ -183,7 +184,7 @@ function render(d) {
     ["Kampanya tıklaması", tot.kampanya, "resmi sayfaya gidiş"], ["Yol tarifi", tot.yol_tarifi, "Google Haritalar'a gidiş"], ["Yeni geri bildirim", gb.yeni || 0, `toplam ${fmt(Object.values(gb).reduce((a, b) => a + b, 0) - (gb.cop || 0))}`]];
   $("kpis").innerHTML = k.map(([l, v, s]) => `<div class="card kpi"><div class="l">${l}</div><div class="v">${fmt(v)}</div><div class="s">${s}</div></div>`).join("");
   chart(d);
-  const order = ["kaynak", "istasyon", "kampanya", "gorunum", "cihaz", "uygulama", "yol_tarifi", "konum", "filtre", "siralama", "geri_bildirim", "kurulum", "seo_sayfa"];
+  const order = ["kaynak", "istasyon", "kampanya", "gorunum", "cihaz", "uygulama", "yol_tarifi", "konum", "filtre", "siralama", "geri_bildirim", "kurulum", "seo_sayfa", "asistan_kaynak", "asistan_niyet", "asistan_sure", "asistan_noron"];
   $("lists").innerHTML = order.filter(o => grp[o]).map(o => {
     const rows = grp[o].slice(0, 10), mx = Math.max(...rows.map(r => r.n)), more = grp[o].length - rows.length;
     const lab = r => o === "siralama" ? (SIRALAMA[r.deger] || r.deger) : o === "geri_bildirim" ? (FBTUR[r.deger] || r.deger) : r.deger || "—";

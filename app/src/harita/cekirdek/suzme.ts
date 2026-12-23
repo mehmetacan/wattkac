@@ -4,6 +4,7 @@ import { cevreSay, cevreUygun, tesisUygun } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { trSira } from "@/lib/metin"
 import { E, M, PAGE, altPanel, degisti, genis, motor, tutamak } from "./depo"
+import { ekDisi } from "./ek"
 import { campKinds, istUyg, prep, qOk, qWords, stationMine, type Turler } from "./hesap"
 import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
@@ -79,7 +80,8 @@ function suzgec() {
 type Suzgec = ReturnType<typeof suzgec>
 
 /** Seçili kampanya ya da "bana uygun" filtresi istasyonu dışarıda bırakıyor mu. */
-const disarida = (x: Suzgec, s: HIst) => (x.kc && !kampSt(x.kc, s)) || (x.f.bana && !stationMine(s.brand))
+const disarida = (x: Suzgec, s: HIst) =>
+  (x.kc && !kampSt(x.kc, s)) || (x.f.bana && !stationMine(s.brand)) || (!!x.f.ek && ekDisi(x.f.ek, s))
 
 /**
  * Bölüm sayılarına hiç girmeyen istasyonları eler (yol dışı, tanımsız, kampanya ya da "bana uygun" dışı).
@@ -264,6 +266,7 @@ const mFiltreSay = () =>
   +!!M.f.kamp +
   cevreSay(M.f.cevre) +
   M.f.zincir.size +
+  +!!M.f.ek +
   +!!M.yol
 export const mFiltreVar = () => !!(mFiltreSay() || M.f.q)
 
@@ -296,11 +299,11 @@ function odakKutusu() {
   return kutu(M.me && mesafe(M.me, pts[0]) < 40000 ? [...pts, M.me] : pts)
 }
 
-/** Süzülmüş istasyonlar haritadaki alanda yoksa (ya da 3'ten azsa) haritayı onlara getirir. */
-export function odak(zorla: boolean) {
+/** Süzülmüş istasyonlar haritadaki alanda yoksa (ya da 3'ten azsa) haritayı onlara getirir; hepsi: süzgeç olmasa da. */
+export function odak(zorla: boolean, hepsi = false) {
   const map = M.map
   if (map && gizli()) bekleyen.odak = true
-  if (!map || gizli() || !odakGerek(zorla)) return
+  if (!map || gizli() || !(hepsi ? M.filtered.length : odakGerek(zorla))) return
   const b = odakKutusu()
   const w = genis()
   map.fitBounds(

@@ -8,7 +8,8 @@ import { ayarOku, kayitliArac } from "@/rota/ayar"
 import { motor } from "../cekirdek/depo"
 import type { Yer } from "../cekirdek/tipler"
 import { yerCoz } from "../cekirdek/yer"
-import type { AsistanIstegi } from "./istek"
+import type { Komut } from "./istek"
+import { rotaDisi } from "./komutSuz"
 import { menzilBul, sarjBul } from "./menzil"
 
 export type Taslak = {
@@ -28,22 +29,24 @@ export type Taslak = {
   kosul: Kosul
   plan: Tur
   yapilamayan: string[]
+  /** Rotada durulmayacak istasyonlar (istenmeyen ağ, yetersiz güç). */
+  haric: string[]
+  komut: Komut
 }
 
-const NEREYE = "Nereye gideceğini anlayamadım. Gideceğin yeri de ekle, ör. “Ankara'ya gidiyorum”."
-const bulunamadi = (ad: string) => `“${ad}” bulunamadı. Yeri il ya da ilçesiyle birlikte yaz.`
+export const bulunamadi = (ad: string) => `“${ad}” bulunamadı. Yeri il ya da ilçesiyle birlikte yaz.`
 
 const maske = (l: string[]) => l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0)
 
-async function aracAl() {
+export async function aracAl() {
   if (!motor.K.profil.araclar.length) return null
   const j = (await jsonAl("/araclar.json")) as { araclar?: Arac[] } | null
   return kayitliArac({ motor: motor.K, araclar: j?.araclar ?? [] })
 }
 
 /** Yerler: varış zorunlu, başlangıç söylendiyse. Bulunamazsa gösterilecek hata. */
-async function yerleriBul(i: AsistanIstegi) {
-  if (!i.varis) return NEREYE
+async function yerleriBul(i: Komut) {
+  if (!i.varis) return bulunamadi("")
   const [varislar, bas] = await Promise.all([yerCoz(i.varis), i.baslangic ? yerCoz(i.baslangic) : null])
   if (!varislar.length) return bulunamadi(i.varis)
   if (bas && !bas.length) return bulunamadi(i.baslangic ?? "")
@@ -51,16 +54,17 @@ async function yerleriBul(i: AsistanIstegi) {
 }
 
 /** Çalıştırılmaya hazır taslak ya da kullanıcıya gösterilecek hata. */
-export async function taslakKur(i: AsistanIstegi): Promise<Taslak | string> {
+export async function taslakKur(i: Komut): Promise<Taslak | string> {
   const yer = await yerleriBul(i)
   if (typeof yer === "string") return yer
   const arac = await aracAl()
   const ay = ayarOku()
   const m = menzilBul(i, arac, ay)
   const kosul = { bir: maske(i.birDurakta), her: maske(i.herDurakta) }
+  const yolustu = i.niyet === "SEARCH_ALONG_ROUTE" && !yer.a && !kosul.bir
   return {
     // Yol üstü hep bulunulan yerden başlar ve durak seçmez: başka başlangıç ya da yolda bir mola istendiyse rota planlanır
-    tur: i.tur === "yolustu" && !yer.a && !kosul.bir ? "yolustu" : "rota",
+    tur: yolustu ? "yolustu" : "rota",
     ...yer,
     arac,
     s0: sarjBul(i, arac, ay),
@@ -70,5 +74,7 @@ export async function taslakKur(i: AsistanIstegi): Promise<Taslak | string> {
     kosul,
     plan: i.tercih ?? "ucuz",
     yapilamayan: i.yapilamayan,
+    haric: yolustu ? [] : rotaDisi(i),
+    komut: i,
   }
 }

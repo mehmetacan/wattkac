@@ -1,0 +1,262 @@
+// Komutların çalıştırılması. Yalnızca buradaki işlevler çağrılabilir; hepsi sitenin var olan işlevlerini kullanır.
+// Yanıttaki her sayı haritadaki durumdan okunur: metin ile ekran birbirini tutar.
+import { adet, tarih, uzaklik } from "@/lib/bicim"
+import { mesafe } from "@/lib/konum"
+import { pretty } from "@/lib/metin"
+import { net } from "@/motor/plan/enerji"
+import { KOSULSUZ, type RotaIstegi } from "@/lib/rotaIstegi"
+import { durum } from "@/motor/durum"
+import { ayarOku } from "@/rota/ayar"
+import { M, bosFiltre, motor } from "../cekirdek/depo"
+import { mTemizle } from "../cekirdek/eylem"
+import { gosterilenFiyat, prep } from "../cekirdek/hesap"
+import { kampId } from "../cekirdek/kampanya"
+import { konumTaze, locate } from "../cekirdek/konum"
+import { selectStation } from "../cekirdek/secim"
+import { bastan, odak } from "../cekirdek/suzme"
+import type { HIst, Yer } from "../cekirdek/tipler"
+import { rotaLink, yerAc, yerCoz, yerKapat } from "../cekirdek/yer"
+import { korSec, yolKaldir } from "../cekirdek/yol"
+import { YOL_KOR } from "../cekirdek/yolHesap"
+import type { Komut } from "./istek"
+import { durumBekle, musaitSuz, suz } from "./komutSuz"
+import { maliyetYaz } from "./maliyet"
+import { menzilBul } from "./menzil"
+import { aracAl, bulunamadi, taslakKur, type Taslak } from "./taslak"
+
+/** Yanıt: yazı, gösterilecek istasyonlar ve varsa rota planının bağlantısı. kapat: sonuç haritada, pencere kapanır. */
+export type Sonuc = { yazi: string; l?: HIst[]; rota?: { yol: string; istek: RotaIstegi }; kapat?: boolean }
+type Cevap = Sonuc | Taslak | string
+
+const KART = 3
+const KONUM_YOK = { yazi: "Bunun için konum izni gerekiyor. Telefonun ayarlarından izin ver ya da bir yer adı söyle." }
+const ONCE_ARA = { yazi: "Önce istasyonları listele, ör. “yakınımdaki DC istasyonlar”." }
+const gorunum = () => M.map && { c: M.map.getCenter(), z: M.map.getZoom() }
+/** Oturumun bağlamı: geri alınacak süzgeçler, son yanıttaki istasyonlar ve rotaya eklenen duraklar. */
+const bag = {
+  k: null as ReturnType<typeof gorunum>,
+  /** Yolculuk için son söylenen şarj, %. */
+  sarj: null as number | null,
+  f: bosFiltre(),
+  sort: M.sort,
+  l: [] as HIst[],
+  duraklar: [] as string[],
+  yer: null as Yer | null,
+}
+
+const ad = (s: HIst) => pretty(s.brand) || s.name
+const kaynak = () => (M.yol ? M.filtered : M.view)
+
+function goster(yazi: string, l = kaynak()): Sonuc {
+  bag.l = l.slice(0, KART).map(prep)
+  return { yazi, l: bag.l }
+}
+
+function ozet(on = "") {
+  const n = kaynak().length
+  if (!n) return goster(`${on}Bu koşullara uyan istasyon yok.`)
+  return goster(`${on}${M.yol ? "Yol üstünde" : "Haritada"} ${adet(n)} istasyon var.`)
+}
+
+/** "En fazla 3 km sapma": seçilebilen sapma sınırlarından onu aşmayan en büyüğü. */
+const sapmaSec = (m: number) => korSec(YOL_KOR.findLast(x => x <= m) ?? YOL_KOR[0], false)
+
+/** Haritadaki alanda uyan yoksa harita en yakın uyan istasyonlara gider ve bu yazılır. */
+function uzaktaysa() {
+  if (M.yol || M.view.length || !M.filtered.length) return ""
+  odak(true, true)
+  return "Haritadaki alanda yoktu, en yakındakilere gidildi. "
+}
+
+/** Süzgeç, sıralama ve müsaitlik uygulanır; sonuç özetlenir. */
+async function suzgecle(k: Komut, yeni: boolean, odakla = false) {
+  if (k.sapmaKm && M.yol) sapmaSec(k.sapmaKm * 1000)
+  M.sort = k.sira ?? (yeni ? "yakin" : M.sort)
+  suz(k, yeni)
+  if (odakla) odak(true, true)
+  const not = uzaktaysa()
+  if (!k.musait || (await musaitSuz())) return ozet(not)
+  return ozet("Şu an müsait olduğu bilinen istasyon yok; durumu bilinmeyenler de listede. ")
+}
+
+async function yakin(k: Komut) {
+  await konumTaze()
+  if (!M.me) return KONUM_YOK
+  yolKaldir(false)
+  yerKapat()
+  return suzgecle(k, true, true)
+}
+
+async function yerde(k: Komut) {
+  const [y] = await yerCoz(k.yer ?? "")
+  if (!y) return bulunamadi(k.yer ?? "")
+  yolKaldir(false)
+  yerAc(y)
+  return k.banka.length ? kampanya(k) : suzgecle(k, true)
+}
+
+async function kampanya(k: Komut) {
+  if (!k.banka.length) return suzgecle(k, false)
+  const l = motor.K.kampanyalar.filter(c => k.banka.includes(c.kid) && !c.kontrol)
+  const c = l[0]
+  if (!c) return { yazi: "Bu bankanın doğrulanmış, güncel bir şarj kampanyası yok." }
+  M.f = { ...M.f, kamp: kampId(c) }
+  const s = await suzgecle(k, false)
+  const bilgi = [c.det, c.join && `Katılım: ${c.join}`, c.bit && `Son gün ${tarih(c.bit)}`].filter(Boolean).join(" · ")
+  const cok = l.length > 1 ? ` (${l.length} kampanyadan ilki)` : ""
+  return { ...s, yazi: `${c.kurum}, ${c.big}${cok}. ${bilgi}. ${s.yazi}` }
+}
+
+/** Söz edilen istasyon: "ikinciyi" → son yanıttaki 2., söylenmediyse açık olan ya da ilki. */
+const hedef = (k: Komut) => (k.siraNo ? bag.l[k.siraNo - 1] : (M.byId.get(M.sel ?? "") ?? bag.l[0]))
+
+async function sarjMiktari(k: Komut) {
+  if (k.kwh) return k.kwh
+  const a = await aracAl()
+  return a && k.sarj !== null ? Math.max(0, (net(a) * ((k.hedefSarj ?? 80) - k.sarj)) / 100) : 0
+}
+
+async function maliyet(k: Komut) {
+  const s = hedef(k) ?? kaynak()[0]
+  if (!s) return ONCE_ARA
+  const kwh = await sarjMiktari(k)
+  if (!kwh) return "Aracın kayıtlı değil: kaç kWh şarj edeceğini söyle, ör. “40 kWh kaç TL”."
+  prep(s)
+  const p = s.price
+  if (!p) return { yazi: `${ad(s)} fiyatını bilmiyorum, tutarı hesaplayamam.` }
+  const c = k.banka.length ? s.camp.find(x => k.banka.includes(x.kid)) : s.deal?.c
+  const l = maliyetYaz((s.final ?? p.v) * kwh, p.v * kwh, c ?? null)
+  return { yazi: [`${ad(s)}, ${Math.round(kwh)} kWh:`, ...l].join(" "), l: [s] }
+}
+
+async function menzil(k: Komut) {
+  const m = menzilBul(k, await aracAl(), ayarOku())
+  return m.km
+    ? { yazi: `Yaklaşık ${m.km} km. ${m.not} Yol, hava ve hıza göre değişir; garanti değildir.` }
+    : { yazi: m.not }
+}
+
+/** Karayolu, kuş uçuşundan bu kadar uzun sayılır (acil aramada, yol hesabı beklenmeden). */
+const YOL_KAT = 1.3
+const ACIL_ADAY = 20
+/** Şarj bitmek üzere: en yakın, çalışan ve dolu olmadığı bilinen istasyonlar; menzil biliniyorsa yalnızca varılabilenler. */
+async function acil(k: Komut) {
+  await konumTaze()
+  const me = M.me
+  if (!me) return KONUM_YOK
+  const a = await aracAl()
+  const { km } = menzilBul(k, a, ayarOku())
+  yolKaldir(false)
+  yerKapat()
+  Object.assign(M, { f: bosFiltre(), sort: "yakin" })
+  bastan()
+  odak(true, true)
+  const aday = M.all
+    .filter(s => s.known && !s.pasif && (s.hasAc || a?.dc !== null))
+    .toSorted((x, y) => mesafe(me, x) - mesafe(me, y))
+    .slice(0, ACIL_ADAY)
+  await durumBekle(aday)
+  const acikta = aday.filter(s => !["dolu", "ariza"].includes(durum(s) ?? ""))
+  const varilir = km ? acikta.filter(s => mesafe(me, s) * YOL_KAT <= km * 1000) : acikta
+  const l = varilir.length ? varilir : acikta
+  if (!l[0]) return { yazi: "Yakınında çalışan istasyon bulamadım. Güvenli bir yerde dur ve yol yardımını ara." }
+  const nerede = `En yakını ${ad(l[0])}, kuş uçuşu ${uzaklik(mesafe(me, l[0]))}.`
+  if (km && !varilir.length)
+    return goster(`Hesaba göre varabileceğin istasyon yok. Güvenli bir yerde dur ve yol yardımını ara. ${nerede}`, l)
+  const bilinen = durum(l[0]) === "bos" ? "Şu an müsait." : "Müsait olduğu bilinmiyor."
+  return goster(
+    `${nerede} ${bilinen} Yavaş git, klimayı kapat.${km ? "" : " Şarj yüzdeni söylersen varabileceklerini ayırırım."}`,
+    l,
+  )
+}
+
+function karsilastir() {
+  const l = bag.l.length > 1 ? bag.l : kaynak().slice(0, KART).map(prep)
+  if (l.length < 2) return ONCE_ARA
+  const enAz = (f: (s: HIst) => number | null) => {
+    const v = l.filter(s => f(s) !== null).toSorted((x, y) => (f(x) ?? 0) - (f(y) ?? 0))[0]
+    return v ? ad(v) : "bilinmiyor"
+  }
+  const guclu = enAz(s => (s.kw ? -s.kw : null))
+  return goster(`En yakın: ${enAz(s => s.d)}. En ucuz: ${enAz(gosterilenFiyat)}. En güçlü: ${guclu}.`, l)
+}
+
+/** Eklenen duraklarla rota planı; plan onları duraklara zorlar. */
+function rotaYaniti(yer: Yer, yazi: string): Sonuc {
+  const ayar = bag.sarj === null ? {} : { s0: bag.sarj }
+  const istek: RotaIstegi = { a: null, ayar, tur: "ucuz", kosul: KOSULSUZ, zorla: [...bag.duraklar] }
+  return { yazi, rota: { yol: rotaLink(yer), istek } }
+}
+
+function durakEkle(k: Komut) {
+  const yer = M.yol?.yer
+  const s = hedef(k)
+  if (!yer) return { yazi: "Durak eklemek için önce yola çık, ör. “Ankara'ya gidiyorum”." }
+  if (!s) return ONCE_ARA
+  if (bag.yer !== yer) Object.assign(bag, { yer, duraklar: [] })
+  bag.duraklar = [...new Set([...bag.duraklar, s.id])]
+  return rotaYaniti(yer, `${ad(s)} durak olarak eklendi (${bag.duraklar.length} durak). Rotayı planlayınca yer alır.`)
+}
+
+function durakSil() {
+  const s = M.byId.get(bag.duraklar.pop() ?? "")
+  if (!s || !bag.yer) return { yazi: "Eklediğin bir durak yok." }
+  return rotaYaniti(bag.yer, `${ad(s)} çıkarıldı. ${bag.duraklar.length} eklenen durak kaldı.`)
+}
+
+function detay(k: Komut) {
+  const s = hedef(k)
+  if (!s) return ONCE_ARA
+  selectStation(s.id)
+  return { yazi: "", kapat: true }
+}
+
+function geri() {
+  const { f, sort, k } = bag
+  Object.assign(M, { f, sort })
+  if (k && !M.yol) M.map?.setView(k.c, k.z, { animate: false })
+  bastan()
+  return ozet("Önceki süzgeçlere dönüldü. ")
+}
+const yap = (f: () => void, yazi: string) => () => {
+  f()
+  return { yazi }
+}
+
+/** Var olan süzgeçlerin üstüne. */
+const uzerine = (k: Komut) => suzgecle(k, false)
+
+const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
+  SEARCH_NEARBY: yakin,
+  SEARCH_LOCATION: yerde,
+  FILTER_STATIONS: uzerine,
+  SORT_STATIONS: uzerine,
+  FIND_NEARBY_POI: k => suzgecle(k, false, true),
+  FIND_CAMPAIGN: kampanya,
+  COMPARE_STATIONS: karsilastir,
+  STATION_DETAILS: detay,
+  PLAN_ROUTE: taslakKur,
+  SEARCH_ALONG_ROUTE: k => (k.varis ? taslakKur(k) : uzerine(k)),
+  ADD_STOP: durakEkle,
+  REMOVE_STOP: durakSil,
+  CALCULATE_COST: maliyet,
+  CALCULATE_RANGE: menzil,
+  LOW_BATTERY_ASSISTANCE: acil,
+  RESET_FILTERS: yap(mTemizle, "Bütün filtreler kaldırıldı."),
+  CLEAR_ROUTE: yap(yolKaldir, "Yol üstü kapatıldı."),
+  SHOW_LOCATION: () => {
+    locate(false)
+    return { yazi: "", kapat: true }
+  },
+  FOLLOW_UP: geri,
+}
+const DEGISTIRMEZ = new Set(["FOLLOW_UP", "COMPARE_STATIONS", "CALCULATE_COST", "CALCULATE_RANGE"])
+
+/** Komutu çalıştırır; sonuç, onaylanacak rota taslağı ya da gösterilecek uyarı. */
+export async function calistir(k: Komut): Promise<Cevap> {
+  if (!DEGISTIRMEZ.has(k.niyet)) Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
+  if (k.varis) bag.sarj = k.sarj
+  const r = await ISLEV[k.niyet](k)
+  if (typeof r === "string" || "tur" in r || !k.yapilamayan.length) return r
+  return { ...r, yazi: `${r.yazi} Bunu yapamıyorum, hesaba katılmadı: ${k.yapilamayan.join(", ")}.` }
+}

@@ -6,6 +6,9 @@ import tailwindcss from "@tailwindcss/vite"
 // Geliştirmede veri ve API canlı siteden okunur (aynı yollar, yayında aynı kökenden gelir)
 const canli = { target: "https://wattkac.com", changeOrigin: true, secure: true }
 
+const ORTAK =
+  /src[\\/](lib[\\/](olay|bicim|metin|depo|surum|sayfa|gb)\.|components[\\/](Kabuk|yerli|simge|GeriBildirimKarti|ipucu)|harita[\\/]semboller|uygulama[\\/](yol|Uygulama)|motor[\\/]kampanya[\\/]profil\.)/
+
 export default defineConfig({
   // Çok sayfalı: her taşınan bölüm kendi adresinde (rota/index.html → /rota/, harita/index.html → /harita/).
   // Yayın iş akışı dist/ içeriğini site/'a kopyalar; ortak dosyalar /app-assets/ altında (site/ ile çakışmaz).
@@ -23,7 +26,13 @@ export default defineConfig({
       },
       // React çalışma zamanı ayrı parçada: sürümler arasında değişmez, tarayıcı önbelleğinde kalır.
       output: {
-        codeSplitting: { groups: [{ name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }] },
+        // Ortak: beş sayfanın hepsinin yüklediği küçük modüller tek parçada (ayrı parçalar daha kötü sıkışır).
+        codeSplitting: {
+          groups: [
+            { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: "ortak", minShareCount: 5, test: ORTAK },
+          ],
+        },
       },
     },
   },

@@ -1,55 +1,80 @@
 // Asistan penceresi: cümle yazılır ya da söylenir, anlaşılanlar gösterilir, onaylanınca rota ya da yol üstü açılır.
-import { useId, useState } from "react"
+import { useId, useRef, useState } from "react"
 import { Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { AltPencere } from "@/components/yerli"
 import { an } from "@/lib/olay"
-import { asistanSor } from "./istek"
+import { M } from "../cekirdek/depo"
+import { calistir, type Sonuc } from "./calistir"
+import { ULASILAMADI, asistanSor } from "./istek"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
-import { taslakKur, type Taslak } from "./taslak"
+import { Yanit } from "./Yanit"
+import type { Taslak } from "./taslak"
 
 const ORNEKLER = [
+  "Yakınımdaki 180 kW ve üzeri istasyonlar",
   "Ankara'ya rota planla, yolda Köfteci Yusuf'ta yemek istiyorum",
   "Şu an Ankara'ya gidiyorum, şarjım %10",
-  "Bursa'ya gidiyorum, en fazla 50 km gidebilirim",
+  "Şarjım bitiyor",
 ]
 const EN_COK = 400
-const ANLAMADIM = "Bunu anlayamadım. Nereye gideceğini ve varsa şarjını söyle; örneklerden birine dokunabilirsin."
 
-/** Cümlenin çalıştırılmaya hazır karşılığı ya da gösterilecek hata. */
-async function sor(metin: string) {
-  const i = await asistanSor(metin)
-  if (typeof i === "string") return i
-  if (i.tur === "belirsiz" && !i.varis) return ANLAMADIM
-  return taslakKur(i)
+/** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
+async function cevapla(metin: string, gecerli: () => boolean) {
+  const { komut, ileti, soru, yazi } = await asistanSor(metin, !!M.yol)
+  if (yazi) return { r: { yazi }, soru: false }
+  if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru: !!soru }
+  return { r: await calistir(komut).catch(() => ULASILAMADI), soru: false }
 }
 
-function useAsistan() {
+function useAsistan(kapat: () => void) {
   const [metin, setMetin] = useState("")
   const [hata, setHata] = useState("")
+  /** Eksik bir bilgi soruldu mu. */
+  const [soru, setSoru] = useState(false)
   const [bek, setBek] = useState(false)
   const [taslak, setTaslak] = useState<Taslak | null>(null)
+  const [sonuc, setSonuc] = useState<Sonuc | null>(null)
+  /** Pencere kapanınca artar: geç gelen yanıt haritayı değiştirmez. */
+  const tur = useRef(0)
+  const isle = (r: Awaited<ReturnType<typeof calistir>>) => {
+    if (typeof r === "string") return setHata(r)
+    if ("tur" in r) return setTaslak(r)
+    setMetin("")
+    if (r.kapat) kapat()
+    else setSonuc(r)
+  }
   const gonder = async (m: string) => {
     if (bek) return
     if (m.trim().length < 3) return setHata("Ne istediğini yaz ya da mikrofona basıp söyle.")
     an("filtre", "asistan")
     setHata("")
+    setSonuc(null)
     setBek(true)
-    const t = await sor(m.trim()).finally(() => setBek(false))
-    if (typeof t === "string") setHata(t)
-    else setTaslak(t)
+    const t = tur.current
+    const gecerli = () => t === tur.current
+    const c = await cevapla(m.trim(), gecerli)
+    setBek(false)
+    if (!gecerli()) return
+    setSoru(c.soru)
+    isle(c.r)
   }
   /** Söylenen cümle hemen gönderilir; eksik bir bilgi sorulduysa öncekinin sonuna eklenir. */
   const soyle = (m: string) => {
     if (!m) return
-    const yeni = (hata && metin ? `${metin}. ${m}` : m).slice(0, EN_COK)
+    const yeni = (soru && metin ? `${metin}. ${m}` : m).slice(0, EN_COK)
     setMetin(yeni)
     void gonder(yeni)
   }
-  return { metin, setMetin, hata, bek, taslak, setTaslak, gonder, soyle }
+  const birak = () => {
+    tur.current++
+    setTaslak(null)
+    setSonuc(null)
+  }
+  return { metin, setMetin, hata, bek, taslak, setTaslak, sonuc, gonder, soyle, birak }
 }
 type Hal = ReturnType<typeof useAsistan>
 
@@ -92,7 +117,7 @@ const Ornekler = ({ sec }: { sec: (m: string) => void }) => (
   </ul>
 )
 
-function Soru({ h, formId }: { h: Hal; formId: string }) {
+function Soru({ h, formId, kapat }: { h: Hal; formId: string; kapat: () => void }) {
   const id = useId()
   const gonder = (e: React.FormEvent) => {
     e.preventDefault()
@@ -100,6 +125,7 @@ function Soru({ h, formId }: { h: Hal; formId: string }) {
   }
   return (
     <form id={formId} className="space-y-4" onSubmit={gonder} noValidate>
+      <Yanit r={h.sonuc} soyle={h.soyle} kapat={kapat} />
       <Mikrofon soyle={h.soyle} kapali={h.bek} />
       <div className="grid gap-1">
         <label htmlFor={id} className="text-[13.5px] font-medium">
@@ -127,21 +153,21 @@ function Soru({ h, formId }: { h: Hal; formId: string }) {
           {h.hata}
         </p>
       </div>
-      <Ornekler sec={h.setMetin} />
+      {!h.sonuc && <Ornekler sec={h.setMetin} />}
       <p className="text-xs leading-relaxed text-muted-foreground">
-        Yazdığın cümle anlaşılması için Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın gönderilmez.
-        Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
+        Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın
+        gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
       </p>
     </form>
   )
 }
 
 export default function Asistan({ acik, kapat }: { acik: boolean; kapat: () => void }) {
-  const h = useAsistan()
+  const h = useAsistan(kapat)
   const formId = useId()
   const bitir = () => {
     kapat()
-    h.setTaslak(null)
+    h.birak()
   }
   const dugme = (
     <Button
@@ -157,7 +183,11 @@ export default function Asistan({ acik, kapat }: { acik: boolean; kapat: () => v
   )
   return (
     <AltPencere acik={acik} kapat={bitir} baslik="Asistan" alt={h.taslak ? undefined : dugme}>
-      {h.taslak ? <Onay t={h.taslak} duzelt={() => h.setTaslak(null)} bitir={bitir} /> : <Soru h={h} formId={formId} />}
+      {h.taslak ? (
+        <Onay t={h.taslak} duzelt={() => h.setTaslak(null)} bitir={bitir} />
+      ) : (
+        <Soru h={h} formId={formId} kapat={bitir} />
+      )}
     </AltPencere>
   )
 }

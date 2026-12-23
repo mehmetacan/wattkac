@@ -25,6 +25,7 @@ export const bosFiltre = (): Filtre => ({
   q: "",
   cevre: 0,
   zincir: new Set(),
+  ek: null,
 })
 
 export const M = {

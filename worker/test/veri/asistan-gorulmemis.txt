@@ -1,0 +1,73 @@
+# Motor yazıldıktan sonra, sonucuna bakılmadan yazılan cümleler (biçim: asistan-komutlar.txt)
+
+## gorulmemis
+bana en yakın istasyonu söyle|SEARCH_NEARBY|{}
+buraya yakın DC var mı|SEARCH_NEARBY|{"akim":["dc","hpc"]}
+yakınlarda ücretsiz istasyon var mı|SEARCH_NEARBY|{}|yz
+evimin yakınındaki istasyonlar|SEARCH_LOCATION|{}|yz
+Sakarya'da ZES göster|SEARCH_LOCATION|{"yer":"Sakarya","ag":["ZES"]}
+Mersin Tarsus istasyonları|SEARCH_LOCATION|{"yer":"Tarsus, Mersin"}
+Ankara Çankaya'da hızlı şarj|SEARCH_LOCATION|{"yer":"Çankaya, Ankara","akim":["dc","hpc"]}
+Urfa'da istasyon var mı|SEARCH_LOCATION|{"yer":"Şanlıurfa"}
+bir tek Eşarj kalsın|FILTER_STATIONS|{"ag":["Eşarj"]}
+Astor ve Beefull göster|FILTER_STATIONS|{"ag":["ASTOR Şarj","Beefull"]}
+yalnızca Petrol Ofisi istasyonları|FILTER_STATIONS|{"ag":["Petrol Ofisi e-POwer"]}
+90 kW'tan yüksek olanlar|FILTER_STATIONS|{"guc":{"enAz":90,"enCok":null,"dahil":false}}
+minimum 100 kilovat|FILTER_STATIONS|{"guc":{"enAz":100,"enCok":null,"dahil":true}}
+22 kW AC istasyon|FILTER_STATIONS|{"akim":["ac"],"guc":{"enAz":22,"enCok":null,"dahil":true}}
+300 kW'lık istasyonlar|FILTER_STATIONS|{"guc":{"enAz":300,"enCok":null,"dahil":true}}
+Trugo'yu gösterme|FILTER_STATIONS|{"agHaric":["Trugo"]}
+Trugo ve Tesla'yı çıkar|FILTER_STATIONS|{"agHaric":["Trugo","Tesla"]}
+Trugo'dan başka bir şey olsun|FILTER_STATIONS|{"agHaric":["Trugo"]}|yz
+ZES istemem|FILTER_STATIONS|{"agHaric":["ZES"]}
+Shell olmayanları göster|FILTER_STATIONS|{"agHaric":["Shell Recharge"]}
+8 kilometre yakınımdaki istasyonlar|FILTER_STATIONS|{"yakinKm":8}
+15 km çapında DC|FILTER_STATIONS|{"yakinKm":15,"akim":["dc","hpc"]}
+ucuzdan pahalıya sırala|SORT_STATIONS|{"sira":"ucuz"}
+pahalıdan ucuza sırala|SORT_STATIONS|{"sira":"pahali"}
+en uygun fiyatlı istasyon hangisi|SORT_STATIONS|{"sira":"ucuz"}
+seçimleri temizle|RESET_FILTERS|{}|yz
+filtreyi kapat|RESET_FILTERS|{}
+Çanakkale'ye rota|PLAN_ROUTE|{"varis":"Çanakkale"}
+Ankara'dan çıkıp Samsun'a gideceğim|PLAN_ROUTE|{"baslangic":"Ankara","varis":"Samsun"}|yz
+Rize'ye yol tarifi|PLAN_ROUTE|{"varis":"Rize"}
+İzmir'e nasıl giderim|PLAN_ROUTE|{"varis":"İzmir"}|yz
+Muğla Marmaris'e rota oluştur|PLAN_ROUTE|{"varis":"Marmaris, Muğla"}
+Ordu'ya rota yap şarjım elli|PLAN_ROUTE|{"varis":"Ordu","sarj":50}
+Ankara'ya rota planla her durakta kafe olsun|PLAN_ROUTE|{"varis":"Ankara","herDurakta":["kafe"]}
+Van'dan Erzurum'a en kısa sürede|PLAN_ROUTE|{"baslangic":"Van","varis":"Erzurum","tercih":"hizli"}
+navigasyonu kapat|CLEAR_ROUTE|{}
+yol üstü modunu kapat|CLEAR_ROUTE|{}|yz
+son durağı iptal et|REMOVE_STOP|{}
+dördüncüyü durak olarak ekle|ADD_STOP|{"siraNo":4}
+yol üstünde AC olmasın|SEARCH_ALONG_ROUTE|{"akim":["dc","hpc"]}|yol
+rotadaki ZES istasyonları|SEARCH_ALONG_ROUTE|{"ag":["ZES"]}|yol
+Afyon'a gidiyoruz şarjımız yüzde 35|SEARCH_ALONG_ROUTE|{"varis":"Afyonkarahisar","sarj":35}
+Kayseri'ye gidiyorum 70 km yol kaldı|SEARCH_ALONG_ROUTE|{"varis":"Kayseri"}|yz
+Bankkart kampanyası göster|FIND_CAMPAIGN|{"banka":["ziraat"]}
+Maximum kart indirimi|FIND_CAMPAIGN|{"banka":["isbank"]}
+Eşarj kampanyası var mı|FIND_CAMPAIGN|{"ag":["Eşarj"],"kampanya":true}
+hangi banka daha avantajlı|FIND_CAMPAIGN|{}|yz
+60 kWh kaç lira yapar|CALCULATE_COST|{"kwh":60}
+ikincide 25 kWh ne kadar tutar|CALCULATE_COST|{"siraNo":2,"kwh":25}
+yüzde 10'dan yüzde 90'a kadar şarj maliyeti|CALCULATE_COST|{"sarj":10,"hedefSarj":90}
+bataryam yüzde otuz beş ne kadar gider|CALCULATE_RANGE|{"sarj":35}
+%90 şarjla kaç km yol giderim|CALCULATE_RANGE|{"sarj":90}
+menzilim 40 km kaldı|CALCULATE_RANGE|{"menzilKm":40}
+şarjım tükeniyor yardım et|LOW_BATTERY_ASSISTANCE|{}
+yolda kaldım|LOW_BATTERY_ASSISTANCE|{}
+yüzde 7 şarj kaldı nereye gideyim|LOW_BATTERY_ASSISTANCE|{"sarj":7}
+şarj bitti bitecek|LOW_BATTERY_ASSISTANCE|{}
+hızlısı hangisi|SORT_STATIONS|{"sira":"guc"}|yz
+beşincinin detayına bak|STATION_DETAILS|{"siraNo":5}
+hangisi daha ucuz|SORT_STATIONS|{"sira":"ucuz"}
+filitreyi temizle|RESET_FILTERS|{}
+yakindaki istasyonlari göstr|SEARCH_NEARBY|{}
+otopirz göster|FILTER_STATIONS|{"ag":["Otopriz"]}
+Trugo ucuz mu|UNKNOWN|{}|yz
+şarj kablosu nereden alınır|UNKNOWN|{}|yz
+aracım kaç kilo|UNKNOWN|{}|yz
+kaç istasyon var|SEARCH_NEARBY|{}
+Togg mu Tesla mı alayım|UNKNOWN|{}|yz
+en yakın hastane|UNKNOWN|{}|yz
+en yakın Burger King|SEARCH_NEARBY|{"cevre":["burgerking"]}

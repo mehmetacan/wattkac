@@ -106,6 +106,23 @@ export type Filtre = {
   /** Yakındaki yerler (bit maskesi) ve "Diğer" penceresinde seçilen zincirler. */
   cevre: number
   zincir: ReadonlySet<string>
+  /** Asistanla söylenen ek koşullar (ek.ts). */
+  ek: Ek | null
+}
+/** null: koşul yok. */
+export type Ek = {
+  /** Güç, kW; dahil: enAz'ın kendisi de uyar ("150 ve üzeri"). */
+  enAz: number | null
+  enCok: number | null
+  dahil: boolean
+  /** İstenmeyen ağlar (istasyon markaları) ve söylenen adları. */
+  haric: ReadonlySet<string>
+  haricAd: string
+  /** Kuş uçuşu en çok uzaklık, m. */
+  yakin: number | null
+  sapDk: number | null
+  /** Sorulduğu anda müsait görünen istasyonlar. */
+  musait: ReadonlySet<string> | null
 }
 export type Siralama = "yol" | "yakin" | "ucuz" | "pahali" | "guc" | "kamp"
 export type Sayim = Record<"all" | "unk" | "ac" | "dc" | "hpc" | "kag" | "kbk" | "kuy", number>
