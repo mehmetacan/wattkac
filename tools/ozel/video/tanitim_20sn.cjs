@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path"), { execFileSync } = require("ch
 
 const cikti = path.resolve(process.argv[2] || "."), AD = process.argv[3];
 const KOK = path.resolve(__dirname, "../../.."), URL_ = process.env.WK_URL || "http://localhost:4173";
-const FPS = 30, KANCA = 2.4, KAPANIS = 3.0, TOPLAM = 20;
+const FPS = 30, KAPANIS = 3.0, TOPLAM = 20;
 const TEL = { x: 180, y: 410, w: 720, h: 1274, r: 56 }, EKRAN = { width: 390, height: 690 };
 const bekle = ms => new Promise(r => setTimeout(r, ms));
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(path.join(KOK, f)).toString("base64");
@@ -20,7 +20,7 @@ const PROFIL = { v: 1, banka: ["vakifbank", "ziraat"], ag: ["ASTOR Şarj", "Trug
 const ISTANBUL = { latitude: 41.043, longitude: 29.0 }, ANTALYA = { latitude: 37.03, longitude: 30.6 }, YOLDA = { latitude: 39.8932, longitude: 30.0846 };
 const MERKEZ = { latitude: 36.8969, longitude: 30.7133 };
 
-/* ---------- Senaryolar: s(başlık, süre sn, iş) ---------- */
+/* ---------- Senaryolar: s(başlık, süre sn, iş); kancaSn açılış süresi, vurgu ikinci satırın geldiği an ---------- */
 const VIDEO = {
   diger: {
     konum: ISTANBUL, yol: "/harita/",
@@ -40,19 +40,20 @@ const VIDEO = {
   },
   yolustu: {
     konum: ANTALYA, yol: "/harita/",
-    kanca: ["Yola çıkıyorsun.", "Şarj nerede?"], slogan: "Gideceğin yeri yaz,<br><i>yol üstünü gör.</i>", yer: "Harita → Nereye?",
+    kanca: ["Şarj planı yapmayı sevmiyor musun?", "Yapma o zaman!"], kancaSn: 3.2, vurgu: 1.5, slogan: "Gideceğin yeri yaz,<br><i>yol üstünü gör.</i>", yer: "Harita → Nereye?",
     akis: async (k, s) => {
-      await s("Gideceğin yeri<br><i>yaz</i>", 3.4, async () => {
+      await s("Gideceğin yeri<br><i>yaz</i>", 2.7, async () => {
         const kutu = k.p.getByRole("combobox", { name: /^Yer ara/ });
         await bekle(200); await k.dokun(kutu); await k.p.keyboard.type("İstanbul", { delay: 90 }); await bekle(500);
         await k.dokun(k.p.getByRole("region", { name: "Arama sonuçları" }).getByRole("button", { name: /^İstanbul/ }).first()); await k.kes(() => bekle(1500)); await bekle(900); });
-      await s("Yoldan ne kadar<br><i>sapacağını seç</i>", 3.0, async () => {
+      await s("Yoldan ne kadar<br><i>sapacağını seç</i>", 2.2, async () => {
         await k.dokun(k.dugme("Yol üstü istasyonlar")); await bekle(600); await k.dokun(k.p.getByRole("button", { name: "1 km", exact: true }));
         await k.kes(async () => { await k.p.locator("#sh-h", { hasText: "İstanbul yolunda" }).waitFor(); await bekle(1800); }); await bekle(300); });
-      await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 3.4, async () => {
-        await bekle(1500); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(1300); });
-      await s("Yol sırasıyla:<br><i>fiyat, güç, sapma</i>", 4.8, async () => {
-        await k.dokun(k.p.locator("#sh-h").getByText("Listele")); await bekle(900); await k.kaydir("#sh-b", 0, 420, 1700); await bekle(1200); });
+      await s("Yol üstündeki istasyonlar<br><i>bir bakışta</i>", 1.7, async () => { await bekle(1700); });
+      await s("Menzilini seç,<br><i>varabileceklerini gör</i>", 4.0, async () => {
+        await k.surgu(k.p.getByRole("slider").first(), 0.42, 1500); await bekle(2100); });
+      await s("Yol sırasıyla:<br><i>fiyat, güç, sapma</i>", 3.2, async () => {
+        await k.dokun(k.p.locator("#sh-h").getByText("Listele")); await bekle(700); await k.kaydir("#sh-b", 0, 300, 1200); await bekle(700); });
     },
   },
   rota: {
@@ -123,9 +124,19 @@ async function kaydet(b, v, dir) {
     dugme: name => p.getByRole("button", { name }).first(),
     isaretle: async el => { const q = await el.boundingBox(); await halka(q.x + q.width / 2, q.y + q.height / 2); await bekle(380); await gizle(); },
     dokun: async sel => { const el = typeof sel === "string" ? p.locator(sel) : sel; await el.waitFor(); await k.isaretle(el); await el.click(); },
+    // Sürgü parmakla çekilir: halka tutamakla birlikte gider
+    surgu: async (el, oran, ms) => { const q = await el.boundingBox(), y = q.y + q.height / 2, x0 = q.x + q.width - 12, x1 = q.x + q.width * oran, n = Math.round(ms / 40);
+      await halka(x0, y); await bekle(350); await p.mouse.move(x0, y); await p.mouse.down();
+      for (let i = 1; i <= n; i++) { const a = i / n, x = x0 + (x1 - x0) * (a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2); await p.mouse.move(x, y);
+        await p.evaluate(x => { document.getElementById("dokun").style.left = x + "px"; }, x); await bekle(30); }
+      await p.mouse.up(); await bekle(150); await gizle(); },
     kes: async is => { const a = Date.now() / 1000; await is(); kesik.push([a, Date.now() / 1000]); },
     kaydir: (sel, dx, dy, ms) => p.evaluate(([sel, dx, dy, ms]) => new Promise(r => { const el = sel ? document.querySelector(sel) : document.scrollingElement, x0 = el.scrollLeft, y0 = el.scrollTop, t0 = performance.now();
       (function f(t) { const a = Math.min(1, Math.max(0, (t - t0) / ms)), e = a < .5 ? 2 * a * a : 1 - Math.pow(-2 * a + 2, 2) / 2; el.scrollTo({ left: x0 + dx * e, top: y0 + dy * e, behavior: "instant" }); a < 1 ? requestAnimationFrame(f) : r(); })(t0); }), [sel, dx, dy, ms]) };
+  // Ön geçiş: aynı adımlar kaydedilmeden bir kez yapılır; harita döşemeleri önbelleğe girer, kayıtta gri zemin görünmez
+  if (v.hazir) await v.hazir(k);
+  await v.akis(k, (_b, _sn, is) => is()); kesik = [];
+  await p.goto("about:blank"); await git(v.yol); await bekle(4500);
   if (v.hazir) await v.hazir(k);
   const cdp = await ctx.newCDPSession(p);
   cdp.on("Page.screencastFrame", f => { const d = path.join(dir, `ham${String(kareler.length).padStart(5, "0")}.jpg`); fs.writeFileSync(d, Buffer.from(f.data, "base64")); kareler.push([d, f.metadata.timestamp]);
@@ -176,6 +187,7 @@ async function kartlar(b, v, sahneler, dir) {
 
 /* ---------- Kurgu ---------- */
 function kurgula(v, sahneler, dir) {
+  const KANCA = v.kancaSn || 2.4, vurgu = v.vurgu || 0.55;
   const f = n => path.join(dir, n), son = TOPLAM - KAPANIS, ekran = sahneler.reduce((t, s) => t + s.sn, 0);
   const resim = n => ["-loop", "1", "-framerate", String(FPS), "-t", String(TOPLAM), "-i", f(n + ".png")];
   const giris = [...resim("zemin"), "-framerate", String(FPS), "-i", f("k%05d.jpg"), ...resim("maske"), ...resim("kanca1"), ...resim("kanca2"), ...resim("son1"), ...resim("son2"), ...sahneler.flatMap((_, i) => resim("b" + i))];
@@ -185,7 +197,7 @@ function kurgula(v, sahneler, dir) {
   sahneler.forEach((s, i) => { const z = bas + s.sn;
     x.push(`[${7 + i}:v]format=rgba,fade=in:st=${bas.toFixed(2)}:d=0.25:alpha=1,fade=out:st=${(z - 0.2).toFixed(2)}:d=0.2:alpha=1[y${i}]`,
       `[${son_}][y${i}]overlay=0:'36*pow(1-min(1,max(0,(t-${bas.toFixed(2)})/0.35)),3)':enable='between(t,${bas.toFixed(2)},${z.toFixed(2)})'[c${i}]`); son_ = "c" + i; bas = z; });
-  x.push(`[4:v]format=rgba,fade=in:st=0.55:d=0.2:alpha=1[k2]`, "[3:v][k2]overlay=0:0,format=rgba" + `,fade=out:st=${KANCA - 0.35}:d=0.35:alpha=1[k]`, `[${son_}][k]overlay=0:0:enable='lt(t,${KANCA})'[m]`,
+  x.push(`[4:v]format=rgba,fade=in:st=${vurgu}:d=0.2:alpha=1[k2]`, "[3:v][k2]overlay=0:0,format=rgba" + `,fade=out:st=${KANCA - 0.35}:d=0.35:alpha=1[k]`, `[${son_}][k]overlay=0:0:enable='lt(t,${KANCA})'[m]`,
     `[6:v]format=rgba,fade=in:st=${son + 0.6}:d=0.25:alpha=1[s2]`, `[5:v][s2]overlay=0:0,format=rgba,fade=in:st=${son}:d=0.35:alpha=1[s]`, `[m][s]overlay=0:0:enable='gte(t,${son})',format=yuv420p[o]`);
   if (Math.abs(KANCA + ekran + KAPANIS - TOPLAM) > 0.05) throw new Error("süre " + (KANCA + ekran + KAPANIS));
   const mp4 = path.join(cikti, AD + ".mp4");
