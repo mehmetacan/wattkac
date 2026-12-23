@@ -1,42 +1,44 @@
-// "Yol üstü" tanıtımı, çizgi film gibi: araba Antalya'dan İstanbul'a gider, her molada telefonda yol üstüne yeniden bakılır.
+// "Yol üstü" tanıtımı, çizgi film gibi: araba Antalya'dan İstanbul'a gider, molada ve yolda şarjı azaldıkça (300, 250, 50 km) yol üstüne yeniden bakılır.
 // Telefondaki görüntü uygulamanın gerçek ekran kaydıdır (konum molalara taşınır); yol, araba ve duraklar SVG ile kare kare çizilir.
 // 1080×1920, 30 fps, açık tema, sessiz. Önce: cd app && npm run build && PORT=4173 node e2e/sunucu.mjs
 // Kullanım: node tools/ozel/video/yol_arkadasi.cjs <çıktı-klasörü>   → yolustu.mp4 + yolustu_kapak.png (WK_KAYIT=1: varsa eski ekran kaydı kullanılır)
 const fs = require("fs"), path = require("path"), { spawn } = require("child_process");
 const { chromium, kaydet, kareSirasi, bekle, STIL, LOGO, ANTALYA, FPS } = require("./tanitim_20sn.cjs");
 const cikti = path.resolve(process.argv[2] || "."), dir = path.join(cikti, "_yolustu");
-const SANDIKLI = { latitude: 38.43476, longitude: 30.249825 }, KUTAHYA = { latitude: 39.413213, longitude: 30.010105 };
+const SANDIKLI = { latitude: 38.43476, longitude: 30.249825 }, YOLDA = { latitude: 40.08028, longitude: 30.017 };   // yolun 445. kilometresi
 
 /* ---------- Ekran kaydı ---------- */
 const kayitSenaryosu = { konum: ANTALYA, yol: "/harita/", halkaMs: 700, akis: async (k, s) => {
   const cip = ad => k.p.locator(".sbcevre .chip", { hasText: ad }), durak = ad => k.p.locator(".stn", { hasText: ad }).first(), menzil = () => k.p.getByRole("slider").first();
   const istasyonaGit = async ad => { await k.getir("#sh-b", durak(ad), 250, 1000); await bekle(300); await k.dokun(durak(ad)); };
-  // Mola: istasyondan çıkılır, seçili yer kaldırılır, harita yeni konuma gelir (kayıtta görünmez)
-  const mola = (yer, ad) => k.kes(async () => { await k.dugme("Listeye dön").click(); await bekle(500); await cip(ad).click(); await bekle(300);
-    await k.p.locator("#handle").click({ position: { x: 60, y: 12 } }); await bekle(600); await k.konum(yer); await bekle(1500);
-    // 250 km'nin çubuktaki yeri kalan yola göre değişir: tuşlarla bulunur, sonra çubuk "Varışa kadar"a alınır
-    const m = menzil(); await m.press("End"); for (let i = 0; i < 40 && !(await k.p.getByText("250 km'ye kadar").count()); i++) await m.press("ArrowLeft");
-    yeri = await m.evaluate(e => (e.value - e.min) / (e.max - e.min)); await m.press("End"); await m.evaluate(e => e.blur()); await bekle(1800); });
-  let yeri = 0.53;
+  // Çubukta istenen km'nin yeri kalan yola göre değişir: tuşlarla bulunur, sonra çubuk "Varışa kadar"a alınır (kayıtta görünmez)
+  let yeri = 0.5;
+  const kmBul = async km => { const m = menzil(), bas = async t => { await m.press(t, { delay: 100 }); await bekle(80); };
+    await bas("End"); for (let i = 0; i < 24 && (await m.getAttribute("aria-valuetext")) !== `${km} km'ye kadar`; i++) await bas("ArrowLeft");
+    yeri = await m.evaluate(e => (e.value - e.min) / (e.max - e.min)); await bas("End"); await m.evaluate(e => e.blur()); await bekle(1800); };
+  // İstasyondan çıkılır, seçili yer kaldırılır, harita yeni konuma gelir
+  const ilerle = (yer, ad, km) => k.kes(async () => { await k.dugme("Listeye dön").click(); await bekle(500); await cip(ad).click(); await bekle(300);
+    await k.p.locator("#handle").click({ position: { x: 60, y: 12 } }); await bekle(600); await k.konum(yer); await bekle(1500); await kmBul(km); });
   await s("ara", 4.6, async () => {
     await bekle(500); await k.dokun(k.p.getByRole("combobox", { name: /^Yer ara/ })); await k.p.keyboard.type("İstanbul", { delay: 140 }); await bekle(600);
     await k.dokun(k.p.getByRole("region", { name: "Arama sonuçları" }).getByRole("button", { name: /^İstanbul/ }).first()); await k.kes(() => bekle(1500)); await bekle(700); });
   await s("sapma", 4.2, async () => {
     await k.dokun(k.dugme("Yol üstü istasyonlar")); await bekle(900); await k.dokun(k.p.getByRole("button", { name: "1 km", exact: true }));
     await k.kes(async () => { await k.p.locator("#sh-h", { hasText: "İstanbul yolunda" }).waitFor(); await bekle(1800); }); await bekle(1300); });
-  await s("km1", 6.0, async () => { await bekle(700); await k.surgu(menzil(), 0.53, 2200); await bekle(2200); });
+  await s("km1", 6.0, async () => { await k.kes(() => kmBul(300)); await bekle(700); await k.surgu(menzil(), yeri, 2200); await bekle(2200); });
   await s("dc", 3.6, async () => { await bekle(500); await k.dokun(k.dugme(/^Çok hızlı DC/)); await bekle(2000); });
   await s("yemek", 8.6, async () => {
     await k.dokun("#handle .sh-y"); await bekle(500); await k.getir(".sbcevre", cip("Starbucks"), 40, 700); await k.dokun(cip("Köfteci")); await bekle(700);
     await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(600); await istasyonaGit("Köfteci Yusuf Sandıklı"); await bekle(2000); });
-  await s("km2", 5.2, async () => { await mola(SANDIKLI, "Köfteci"); await bekle(900); await k.surgu(menzil(), yeri, 1600); await bekle(1900); });
+  await s("km2", 5.2, async () => { await ilerle(SANDIKLI, "Köfteci", 250); await bekle(900); await k.surgu(menzil(), yeri, 1600); await bekle(1900); });
   await s("kahve", 8.2, async () => {
     await k.dokun("#handle .sh-y"); await bekle(500); await k.getir(".sbcevre", cip("Starbucks"), 40, 700); await k.dokun(cip("Starbucks")); await bekle(700);
     await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(600); await istasyonaGit("Kütahya Merkez"); await bekle(2000); });
-  await s("km3", 5.0, async () => { await mola(KUTAHYA, "Starbucks"); await bekle(900); await k.surgu(menzil(), yeri, 1400); await bekle(2000); });
+  await s("km3", 4.8, async () => { await ilerle(YOLDA, "Starbucks", 50); await bekle(700); await k.surgu(menzil(), yeri, 1700); await bekle(1700); });
+  await s("durak", 6.0, async () => { await k.dokun("#handle .sh-y"); await bekle(500); await k.dokun(k.dugme(/istasyonu listele$/)); await bekle(900); await istasyonaGit("Bilecik Gömlek"); await bekle(2200); });
 } };
 
-/* ---------- Zaman çizelgesi: [tür, süre, başlık, ek] ---------- */
+/* ---------- Zaman çizelgesi: [tür, süre, başlık, ekran kaydı ya da ek, yol] · git: kaçıncı yol parçası (art arda sahneler tek sürüştür), km: o sahnede geçilen km ---------- */
 const AKIS = [
   ["cizim", 4.4, "", { kanca: 1 }],
   ["tel", 4.6, "İstanbul'a gidiyoruz:<br><i>WattKaç'a yazdık</i>", "ara"],
@@ -45,14 +47,17 @@ const AKIS = [
   ["tel", 3.6, "Acelemiz var:<br><i>yalnızca çok hızlı şarj</i>", "dc"],
   ["tel", 8.6, "Yemeği<br><i>Köfteci Yusuf'ta</i> yeriz", "yemek"],
   ["cizim", 4.0, "Haydi,<br><i>yola çıktık!</i>", { git: 1 }],
-  ["cizim", 3.2, "Biz yerken<br><i>araba da doysun</i>", { dol: [32, 90] }],
-  ["tel", 5.2, "Kalkmadan yol üstüne<br><i>bir daha bak</i>", "km2"],
+  ["cizim", 3.2, "Biz yerken<br><i>araba da doysun</i>", { dol: [28.5, 75] }],
+  ["tel", 5.2, "Şarj şimdi 250 km:<br><i>yeniden bak</i>", "km2"],
   ["tel", 8.2, "Kahveyi de<br><i>Starbucks'ta</i> içeriz", "kahve"],
   ["cizim", 3.6, "Devam!<br><i>Sıradaki durak: kahve</i>", { git: 2 }],
-  ["cizim", 3.0, "Bir kahve bize,<br><i>bir dolum arabaya</i>", { dol: [44, 90] }],
-  ["tel", 5.0, "Her molada<br><i>yeniden bak</i>", "km3"],
-  ["cizim", 3.4, "Son bir mola,<br><i>az kaldı</i>", { git: 3 }],
-  ["cizim", 1.8, "Son bir mola,<br><i>az kaldı</i>", { dol: [46, 95], surer: 1 }],
+  ["cizim", 3.2, "Kahve kısa sürdü,<br><i>şarj da yarım kaldı</i>", { dol: [33, 45] }],
+  ["cizim", 3.4, "Yoldayız,<br><i>gözümüz şarjda</i>", { git: 3, km: [345, 435] }],
+  ["cizim", 3.0, "Eyvah,<br><i>50 km kaldı!</i>", { git: 3, km: [435, 445] }],
+  ["tel", 4.8, "Yan koltuk,<br><i>yol üstüne bak!</i>", "km3", { git: 3, km: [445, 446] }],
+  ["tel", 6.0, "En ucuzu<br><i>22 km ileride</i>", "durak", { git: 3, km: [446, 447] }],
+  ["cizim", 3.0, "Rahat ol,<br><i>yetişiyoruz</i>", { git: 3, km: [447, 467] }],
+  ["cizim", 2.8, "Ohh…<br><i>Karnı doydu!</i>", { dol: [8.4, 100] }],
   ["cizim", 4.0, "Geldik sayılır…", { git: 4 }],
   ["cizim", 4.6, "", { son: 1 }],
 ];
@@ -62,12 +67,12 @@ const TOPLAM = AKIS.reduce((t, a) => t + a[1], 0);
 function sahne({ AKIS, TOPLAM, FPS, kareler }) {
   const $ = id => document.getElementById(id), kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), yum = x => { x = kis(x); return x * x * (3 - 2 * x); };
   const sek = x => { x = kis(x) - 1; return 1 + 2.2 * x * x * x + 1.2 * x * x; };   // hafif taşarak yerine oturur
-  let t0 = 0, kare = 0; const S = AKIS.map(([tur, sn, baslik, ek], i) => { const s = { tur, sn, baslik, ek, i, a: t0, z: t0 + sn, kare }; t0 += sn; if (tur === "tel") kare += Math.round(sn * FPS); return s; });
-  const YER = [0, 5200, 9800, 14000, 19800], KM = [0, 205, 345, 485, 759], YUZDE = [90, 32, 44, 46, 18], CIKIS = [90, 90, 90, 95];
-  const gidis = S.filter(s => s.ek.git);
+  let t0 = 0, kare = 0; const S = AKIS.map(([tur, sn, baslik, ek, yol], i) => { const s = { tur, sn, baslik, ek: tur === "tel" ? yol || {} : ek, i, a: t0, z: t0 + sn, kare }; t0 += sn; if (tur === "tel") kare += Math.round(sn * FPS); return s; });
+  const YER = [0, 5200, 9800, 33800, 39600], KM = [0, 205, 345, 467, 759], CIKIS = [90, 75, 45, 100], HARCAMA = .3;   // %/km: %15 şarj ≈ 50 km
+  const gidis = [1, 2, 3, 4].map(n => { const g = S.filter(s => s.ek.git === n); return { n: n - 1, a: g[0].a, sn: g.at(-1).z - g[0].a }; });
   // Yumuşak kalkış, sabit hız, yumuşak duruş
   const yolda = x => { x = kis(x); const r = .3, v = 1 / (1 - r); return x < r ? v * x * x / (2 * r) : x > 1 - r ? 1 - v * (1 - x) * (1 - x) / (2 * r) : v * (x - r / 2); };
-  const oran = t => { let n = 0, o = 0; for (const s of gidis) if (t >= s.a) { n = s.ek.git - 1; o = yolda((t - s.a - .15) / (s.sn - .3)); } return [n, o]; };
+  const oran = t => { let n = 0, o = 0; for (const s of gidis) if (t >= s.a) { n = s.n; o = yolda((t - s.a - .15) / (s.sn - .3)); } return [n, o]; };
   const konum = t => { const [n, o] = oran(t); return YER[n] + (YER[n + 1] - YER[n]) * o; };
   // Kamera: çizim sahnesinde yakın ve yukarıda, telefon varken aşağıda
   const kamera = t => { let c = 1; for (const s of S) { const h = s.tur === "cizim" ? 1 : 0, o = s.i && S[s.i - 1].tur === "cizim" ? 1 : 0; if (t >= s.a) c = s.i ? o + (h - o) * yum((t - s.a) / .6) : h; } return c; };
@@ -98,7 +103,7 @@ function sahne({ AKIS, TOPLAM, FPS, kareler }) {
     <path d="M118 83Q150 44 192 42H218V83Z" fill="#D8EDF4"/><path d="M232 42H262Q294 44 324 83H232Z" fill="#D8EDF4"/>${kafa(184, "#F0C39B", "#3B2A20")}${kafa(262, "#EDB98C", "#7A4A24")}
     <path d="M150 83L176 44M246 83L272 44" stroke="#fff" stroke-width="7" opacity=".45"/><path d="M225 42V128" stroke="#D79F00" stroke-width="3"/><rect x="238" y="97" width="26" height="6" rx="3" fill="#B98900"/><rect x="150" y="97" width="26" height="6" rx="3" fill="#B98900"/>
     <path d="M300 98l-16 24h12l-4 18 17-25h-12z" fill="#0F1B3D"/><ellipse cx="408" cy="109" rx="10" ry="12" fill="#fff"/><path d="M20 104q-2 12 0 20h9v-22z" fill="#E2483D"/><circle cx="58" cy="106" r="10" fill="#0F1B3D"/><circle id="soket" cx="58" cy="106" r="5" fill="#34D399"/></g>${teker(98)}${teker(338)}`;
-  let isaret = ""; for (let i = 0; i < 175; i++) isaret += `<rect x="${i * 150 - 1200}" y="${ALT + 22}" width="80" height="10" rx="5" fill="#fff" opacity=".9"/>`;
+  let isaret = ""; for (let i = 0; i < 290; i++) isaret += `<rect x="${i * 150 - 1200}" y="${ALT + 22}" width="80" height="10" rx="5" fill="#fff" opacity=".9"/>`;
   const X = n => YER[n] + ARABA;
   $("sv").innerHTML = `<defs><linearGradient id="gk" x2="0" y2="1"><stop stop-color="#FFE9A8" stop-opacity="0"/><stop offset="1" stop-color="#FFC7A1"/></linearGradient><radialGradient id="gn"><stop stop-color="#FFE27A"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs>
     <rect id="aksam" width="1080" height="1920" fill="url(#gk)" opacity="0"/>
@@ -106,14 +111,14 @@ function sahne({ AKIS, TOPLAM, FPS, kareler }) {
     ${g("dag", ikiz(tepe("#CFE0E8", 1330, 210, 5, 3)))}${g("tepe", ikiz(tepe("#B9DCCB", 1510, 150, 6, 8)))}<rect x="-900" y="${ALT - 60}" width="2900" height="1400" fill="#CDE8D8"/>
     <g id="uzak">${istanbul(YER[4] - 620)}</g>${g("agac", ikiz(agaclar))}
     <g id="yer">${bina(X(1) + 85, "Köfteci Yusuf", "#F7E3CF", "#E2725B", buhar(330, -365))}${bina(X(2) + 85, "Starbucks", "#DDEFE6", "#2F8F6B", buhar(90, -365))}
-      ${levha(1700, "İstanbul", "759 km")}${levha(X(1) - 1500, "Sandıklı", "10 km")}${levha(X(2) - 1400, "Kütahya", "10 km")}${levha(X(3) - 1300, "Osmaneli", "10 km")}${levha(X(4) - 1700, "İstanbul", "Hoş geldiniz")}
+      ${levha(1700, "İstanbul", "759 km")}${levha(X(1) - 1500, "Sandıklı", "10 km")}${levha(X(2) - 1400, "Kütahya", "10 km")}${levha(X(3) - 2300, "Bilecik", "10 km")}${levha(X(4) - 1700, "İstanbul", "Hoş geldiniz")}
       ${[1, 2, 3].map(n => sarj(X(n) - 300, n)).join("")}</g>
     <rect x="-900" y="${ALT - 34}" width="2900" height="120" fill="#5B6780"/><rect x="-900" y="${ALT - 34}" width="2900" height="7" fill="#fff" opacity=".7"/><g id="serit">${isaret}</g>
     <path id="kablo" fill="none" stroke="#0F1B3D" stroke-width="9" stroke-linecap="round"/><path id="akim" fill="none" stroke="#FFD400" stroke-width="5" stroke-linecap="round" stroke-dasharray="16 34"/>
-    <g id="toz"></g><g id="araba">${araba}<g id="pil"><path d="M150-128H280a22 22 0 0 1 22 22v36a22 22 0 0 1-22 22H232l-17 20-17-20H150a22 22 0 0 1-22-22v-36a22 22 0 0 1 22-22Z" fill="#fff" stroke="#DCE3EE" stroke-width="3"/><rect x="146" y="-105" width="56" height="34" rx="8" fill="none" stroke="#0F1B3D" stroke-width="5"/><rect x="204" y="-95" width="6" height="14" rx="3" fill="#0F1B3D"/><rect id="dolu" x="151" y="-100" height="24" rx="4"/><text id="yz" x="253" y="-77" class="yz"></text></g></g></g>`;
+    <g id="toz"></g><g id="araba">${araba}<g id="pil"><path d="M80-134H350a24 24 0 0 1 24 24v42a24 24 0 0 1-24 24H232l-17 20-17-20H80a24 24 0 0 1-24-24v-42a24 24 0 0 1 24-24Z" fill="#fff" stroke="#DCE3EE" stroke-width="3"/><rect x="76" y="-106" width="56" height="34" rx="8" fill="none" stroke="#0F1B3D" stroke-width="5"/><rect x="134" y="-96" width="6" height="14" rx="3" fill="#0F1B3D"/><rect id="dolu" x="81" y="-101" height="24" rx="4"/><text id="yz" x="187" y="-78" class="yz"></text><path d="M238-110V-68" stroke="#DCE3EE" stroke-width="3"/><text id="yk" x="305" y="-77" class="yk"></text></g></g>`;
   $("not").innerHTML = ["kaç km?", "%20 mi?", "nerede?", "kaç dk?", "ya doluysa?", "kaç TL?"].map((m, i) => `<div class="not" style="background:${["#FFF1B8", "#DDEFF3", "#FCE0D6", "#DDEFE6", "#FFF1B8", "#E6E3F5"][i]}">${m}</div>`).join("");
   const LX = km => 70 + 760 * km / 759;
-  $("hat").innerHTML = `<svg width="900" height="150"><path d="M70 62H830" stroke="#D5DCE6" stroke-width="12" stroke-linecap="round"/><path id="gidilen" stroke="#0E7490" stroke-width="12" stroke-linecap="round"/>${["Antalya", "Sandıklı", "Kütahya", "Osmaneli", "İstanbul"].map((a, i) => `<circle id="nk${i}" cx="${LX(KM[i])}" cy="62" r="13" fill="#fff" stroke="#0E7490" stroke-width="7"/><text x="${LX(KM[i])}" y="116" class="hs">${a}</text>`).join("")}<g id="ben"><rect x="-62" y="-58" width="124" height="42" rx="21" fill="#0F1B3D"/><text id="bkm" y="-28" class="hk"></text><circle r="17" fill="#FFCC14" stroke="#0F1B3D" stroke-width="6"/></g></svg>`;
+  $("hat").innerHTML = `<svg width="900" height="150"><path d="M70 62H830" stroke="#D5DCE6" stroke-width="12" stroke-linecap="round"/><path id="gidilen" stroke="#0E7490" stroke-width="12" stroke-linecap="round"/>${["Antalya", "Sandıklı", "Kütahya", "Bilecik", "İstanbul"].map((a, i) => `<circle id="nk${i}" cx="${LX(KM[i])}" cy="62" r="13" fill="#fff" stroke="#0E7490" stroke-width="7"/><text x="${LX(KM[i])}" y="116" class="hs">${a}</text>`).join("")}<g id="ben"><rect x="-62" y="-58" width="124" height="42" rx="21" fill="#0F1B3D"/><text id="bkm" y="-28" class="hk"></text><circle r="17" fill="#FFCC14" stroke="#0F1B3D" stroke-width="6"/></g></svg>`;
   const img = $("ek"); let sonSrc = "";
   const T = (id, v) => $(id).setAttribute("transform", v), kay = (id, d, hiz) => T(id, `translate(${-((d * hiz) % 2160)} 0)`);
   window.ciz = async t => {
@@ -127,18 +132,19 @@ function sahne({ AKIS, TOPLAM, FPS, kareler }) {
     T("araba", `translate(${ARABA - 215} ${ALT - 190 + zipla})`); T("govde", `translate(0 ${2.4 * v * Math.sin(t * 31) + 1.5 * Math.sin(t * 5)}) rotate(${yat} 215 150)`);
     document.querySelectorAll(".tk").forEach(e => e.setAttribute("transform", `rotate(${(d / 40) * 57.3})`));
     $("toz").innerHTML = v > .15 ? [0, 1, 2, 3].map(i => { const f = (t * 1.6 + i / 4) % 1; return `<circle cx="${ARABA - 225 - f * 190}" cy="${ALT - 14 - f * 34 - i * 4}" r="${6 + f * 20}" fill="#fff" opacity="${.65 * v * (1 - f)}"/>`; }).join("") : "";
-    // Batarya
+    // Yolun km'si ve batarya
+    const km = s.ek.km ? s.ek.km[0] + (s.ek.km[1] - s.ek.km[0]) * (s.ek.km[1] === 467 ? 1 - Math.pow(1 - kis(u / s.sn), 1.6) : kis(u / s.sn * (s.ek.km[1] === 445 ? 6 : 1))) : KM[n] + (KM[n + 1] - KM[n]) * o;
     const dol = S.findLast(s => s.ek.dol && t >= s.a), git = gidis.findLast(s => t >= s.a); let y = 90;
-    if (git) y = CIKIS[n] + (YUZDE[n + 1] - CIKIS[n]) * o; if (dol && dol.a >= (git?.a ?? 0)) y = dol.ek.dol[0] + (dol.ek.dol[1] - dol.ek.dol[0]) * yum((t - dol.a - .5) / (dol.sn - 1));
-    $("dolu").setAttribute("width", Math.max(5, 46 * y / 100)); $("dolu").setAttribute("fill", y < 25 ? "#E2483D" : y < 50 ? "#F2A413" : "#1BAA74"); $("yz").textContent = "%" + Math.round(y);
+    if (git) y = CIKIS[n] - (km - KM[n]) * HARCAMA; if (dol && dol.a >= (git?.a ?? 0)) y = dol.ek.dol[0] + (dol.ek.dol[1] - dol.ek.dol[0]) * yum((t - dol.a - .5) / (dol.sn - 1));
+    $("dolu").setAttribute("width", Math.max(5, 46 * y / 100)); $("dolu").setAttribute("fill", y < 20 ? "#E2483D" : y < 50 ? "#F2A413" : "#1BAA74"); $("yz").textContent = "%" + Math.round(y); $("yk").textContent = Math.round(y / HARCAMA / 5) * 5 + " km"; $("yk").setAttribute("fill", y < 20 ? "#E2483D" : "#0E7490"); { const b = y < 20 && git && !s.ek.son ? 1 + .09 * Math.abs(Math.sin(t * 5)) : 1; T("pil", `translate(${215 * (1 - b)} ${-30 * (1 - b)}) scale(${b})`); }
     $("pil").setAttribute("opacity", s.ek.kanca ? 0 : yum(c * 2 - .6)); 
     // Şarj kablosu: molada takılı (telefona bakılırken de)
     const takili = dol && dol.a >= (git?.a ?? 0) ? yum((t - dol.a - .1) / .35) : 0, cx = ARABA - 215 + 58, cy = ALT - 190 + 106, dx = ARABA - 300 + 37, dy = ALT - 130;
-    const kb = `M${dx} ${dy}Q${(dx + cx) / 2} ${dy + 90} ${dx + (cx - dx) * takili} ${dy + (cy - dy) * takili}`; for (const id of ["kablo", "akim"]) { $(id).setAttribute("d", kb); $(id).setAttribute("opacity", takili > .02 ? (id === "akim" ? +(takili > .98 && y < 94.5) : 1) : 0); } $("akim").setAttribute("stroke-dashoffset", -t * 130);
+    const kb = `M${dx} ${dy}Q${(dx + cx) / 2} ${dy + 90} ${dx + (cx - dx) * takili} ${dy + (cy - dy) * takili}`; for (const id of ["kablo", "akim"]) { $(id).setAttribute("d", kb); $(id).setAttribute("opacity", takili > .02 ? (id === "akim" ? +(takili > .98 && dol && t < dol.z - .4) : 1) : 0); } $("akim").setAttribute("stroke-dashoffset", -t * 130);
     $("soket").setAttribute("r", 5 + 2 * Math.abs(Math.sin(t * 5)) * takili);
     document.querySelectorAll(".buhar").forEach(e => { const f = (t * .7 + e.dataset.i / 3) % 1; e.setAttribute("transform", `translate(0 ${-f * 34})`); e.setAttribute("opacity", Math.sin(f * Math.PI)); });
     // Yol çizgisi (Antalya → İstanbul)
-    const km = KM[n] + (KM[n + 1] - KM[n]) * o, gor = s.ek.kanca || s.ek.son ? 0 : yum(c * 2 - 1) * (s.i === S.length - 2 ? 1 - yum((u - s.sn + .4) / .3) : 1);
+    const gor = s.ek.kanca || s.ek.son ? 0 : yum(c * 2 - 1) * (s.i === S.length - 2 ? 1 - yum((u - s.sn + .4) / .3) : 1);
     $("hat").style.opacity = gor; $("hat").style.transform = `translateY(${-40 * (1 - gor)}px)`; $("gidilen").setAttribute("d", `M70 62H${LX(km) + .1}`); T("ben", `translate(${LX(km)} 62)`); $("bkm").textContent = Math.round(km) + " km"; KM.forEach((k, i) => $("nk" + i).setAttribute("fill", km >= k - 1 ? "#0E7490" : "#fff"));
     // Başlık: aynı başlık sürerse yeniden girmez
     const onceki = S[s.i - 1]?.baslik === s.baslik, sonraki = S[s.i + 1]?.baslik === s.baslik; $("bas").innerHTML = s.baslik;
@@ -156,7 +162,7 @@ function sahne({ AKIS, TOPLAM, FPS, kareler }) {
     $("konfeti").innerHTML = e >= 0 ? Array.from({ length: 46 }, (_, i) => { const f = e - sayi(i, 1) * .5, x = 540 + (sayi(i, 2) - .5) * 1250 * kis(f * 1.3), y = 1150 - 900 * f * (1 + sayi(i, 3)) + 620 * f * f; return f > 0 ? `<rect x="${x}" y="${y}" width="16" height="24" rx="4" fill="${["#FFD400", "#0E7490", "#E2725B", "#34D399"][i % 4]}" transform="rotate(${f * 400 * (sayi(i, 4) - .5) * 3} ${x} ${y})" opacity="${kis(3.4 - f)}"/>` : ""; }).join("") : "";
   };
 }
-const CSS = `body{overflow:hidden}svg{position:absolute;left:0;top:0;font-family:PJS}text{text-anchor:middle;font-weight:800}.lv{font-size:40px;fill:#fff}.lk{font-size:30px;fill:#D9F1F6}.tb{font-size:44px;fill:#0F1B3D;letter-spacing:-1px}.yz{font-size:36px;fill:#0F1B3D}.hs{font-size:25px;fill:#334155}.hk{font-size:27px;fill:#fff}
+const CSS = `body{overflow:hidden}svg{position:absolute;left:0;top:0;font-family:PJS}text{text-anchor:middle;font-weight:800}.lv{font-size:40px;fill:#fff}.lk{font-size:30px;fill:#D9F1F6}.tb{font-size:44px;fill:#0F1B3D;letter-spacing:-1px}.yz{font-size:33px;fill:#0F1B3D}.yk{font-size:33px}.hs{font-size:25px;fill:#334155}.hk{font-size:27px;fill:#fff}
  h2{will-change:transform}#hat{position:absolute;left:90px;top:400px;width:900px;height:150px}#hat svg{overflow:visible}
  #tel{position:absolute;left:201px;top:388px;width:678px;height:1178px;border-radius:66px;background:#0F1B3D;box-shadow:0 40px 90px rgba(15,27,61,.32)}#ek{position:absolute;left:14px;top:14px;width:650px;height:1150px;border-radius:52px}
  #kanca,#son{position:absolute;left:50px;right:50px;top:190px;display:flex;flex-direction:column;align-items:center;gap:44px}#kanca h1{font-size:92px}#k2{display:inline-block;margin-top:14px}
