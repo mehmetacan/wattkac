@@ -29,9 +29,18 @@ export function conditional(b: Baglam, c: Kamp) {
   if (typeof c.herkese === "boolean") return !c.herkese
   return KOSUL.test(kosulMetni(c))
 }
+/** Kampanya metnindeki koşul; metin değişmediğinden kampanya başına bir kez aranır (her istasyonda sorulur). */
+const kosulluMetin = new WeakMap<Kamp, boolean>()
+function metniKosullu(c: Kamp) {
+  let v = kosulluMetin.get(c)
+  if (v === undefined) {
+    v = KOSUL.test(kosulMetni(c).replace(/seçili (şarj )?ağ\S*/gi, ""))
+    kosulluMetin.set(c, v)
+  }
+  return v
+}
 /** Kart kampanyasında kullanıcıyı dışarıda bırakan koşul var mı ("seçili ağlarda" koşul sayılmaz). */
-const bankCond = (b: Baglam, c: Kamp) =>
-  aracDisi(b, c) || KOSUL.test(kosulMetni(c).replace(/seçili (şarj )?ağ\S*/gi, ""))
+const bankCond = (b: Baglam, c: Kamp) => aracDisi(b, c) || metniKosullu(c)
 
 /** Her ağda geçerli, doğrulanmış ve bugün geçerli kart / uygulama kampanyaları. */
 export const generalOffers = (b: VeriBaglami) =>
