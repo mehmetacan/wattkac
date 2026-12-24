@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-23",
+  "guncelleme": "2026-12-24",
   "son_kontrol": "2026-12-24",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1952,6 +1952,30 @@
       "cover": {
         "big": "DC'de %10 indirim",
         "sub": "Tak-Başlat ile · 31 Aralık'a kadar",
+        "son": "31 Aralık"
+      }
+    },
+    {
+      "id": "gioev",
+      "name": "GIOEV",
+      "own": [
+        {
+          "big": "DC 10,99 TL/kWh",
+          "kisa": "Tüm DC'lerde",
+          "herkese": true,
+          "det": "Tüm GIO EV DC istasyonlarında, 24–31 Aralık (standart DC tarifesi 13,73)",
+          "son": "31 Aralık",
+          "link": "https://gioev.com/fiyatlandirma",
+          "bas": "2026-12-24",
+          "bit": "2026-12-31",
+          "kosul": "Yılbaşı kampanyası: 24–31 Aralık 2026 arasında tüm GIO EV istasyonlarında DC şarj 10,99 TL/kWh. Standart DC tarifesi 13,73 TL/kWh (gioev.com, 23 Aralık 2026); seçili istasyonlardaki 11,99 ve 12,99 TL'lik fiyatların da altında. AC şarj kampanyaya dahil değil. Kaynak: GIO EV uygulaması (24 Aralık 2026'da kontrol edildi); gioev.com'da henüz duyurulmadı.",
+          "eklendi": "2026-12-24"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 10,99 TL/kWh",
+        "sub": "Tüm DC istasyonlarında · yılbaşı",
         "son": "31 Aralık"
       }
     }
