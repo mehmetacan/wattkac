@@ -9,6 +9,10 @@ const canli = { target: "https://wattkac.com", changeOrigin: true, secure: true 
 const ORTAK =
   /src[\\/](lib[\\/](olay|bicim|metin|depo|surum|sayfa|gb)\.|components[\\/](Kabuk|yerli|simge|GeriBildirimKarti|ipucu)|harita[\\/]semboller|uygulama[\\/](yol|Uygulama)|motor[\\/]kampanya[\\/]profil\.)/
 
+/** Birkaç sayfanın birden yüklediği küçük modüller (profil resmi, sayfa kabuğu, kurulum, bildirim) tek parçada. */
+const KUCUK =
+  /src[\\/](lib[\\/](bildirim|kurulum|karsilama|veri|marka)\.|components[\\/]SayfaKabugu|profil[\\/]ProfilResmi)/
+
 export default defineConfig({
   // Çok sayfalı: her taşınan bölüm kendi adresinde (rota/index.html → /rota/, harita/index.html → /harita/).
   // Yayın iş akışı dist/ içeriğini site/'a kopyalar; ortak dosyalar /app-assets/ altında (site/ ile çakışmaz).
@@ -31,6 +35,7 @@ export default defineConfig({
           groups: [
             { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: "ortak", minShareCount: 5, test: ORTAK },
+            { name: "kucuk", minShareCount: 2, test: KUCUK },
           ],
         },
       },

@@ -1,5 +1,6 @@
 // Leaflet haritasının kurulması ve harita olayları.
 import L from "leaflet"
+import { karsilamaBitince, karsilamaGerekli } from "@/lib/karsilama"
 import { kayitliAbone } from "@/lib/kayitliYer"
 import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
@@ -83,7 +84,9 @@ export function haritaKur(el: HTMLElement) {
   })
   // Konum veriyi beklemez: son konum hemen çizilir, taze konum istenirken istasyonlar paralel yüklenir
   sonKonumuGoster()
-  void acilistaKonum()
+  // Karşılama ekranı açıkken telefonun konum izni penceresi üstüne binmesin
+  if (karsilamaGerekli()) karsilamaBitince(() => void acilistaKonum())
+  else void acilistaKonum()
   void loadAll()
   setTimeout(() => map.invalidateSize(), 50)
 }

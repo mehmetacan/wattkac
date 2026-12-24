@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { TIP } from "@/components/ipucu"
 import { UstCubuk } from "@/components/Kabuk"
+import { karsilamaGerekli } from "@/lib/karsilama"
+import { Karsilama } from "@/profil/Karsilama"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 import { ProfilBaglantisi } from "@/profil/ProfilResmi"
 import { E, M, degisti, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
@@ -62,12 +64,19 @@ function useSayfaOlaylari() {
   }, [])
 }
 
-/** İlk ziyarette hızlı kurulum (kartlar → uygulamalar → araç); kapanınca bir daha açılmaz. */
+const motorAl = () => motorYukle().then(() => motor.K)
+
+/**
+ * İlk ziyarette hızlı kurulum (kartlar → uygulamalar → araç); kapanınca bir daha açılmaz. Telefon uygulamasında önce
+ * karşılama ekranı açılır; hesabında kayıtlı seçimi olana kurulum sorulmaz.
+ */
 function IlkKurulum() {
+  const [karsila, setKarsila] = useState(karsilamaGerekli)
   const [acik, setAcik] = useState(false)
   useEffect(() => {
-    void motorYukle().then(() => setAcik(kurulumGerekli(motor.K)))
-  }, [])
+    if (!karsila) void motorYukle().then(() => setAcik(kurulumGerekli(motor.K)))
+  }, [karsila])
+  if (karsila) return <Karsilama motorAl={motorAl} girdi={profilDegisti} bitti={() => setKarsila(false)} />
   return <Kurulum acik={acik} K={motor.K} kapandi={() => setAcik(false)} degisti={profilDegisti} />
 }
 
