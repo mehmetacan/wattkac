@@ -10,7 +10,7 @@
    }
   ],
   "durum": "hata",
-  "deneme": 1,
+  "deneme": 2,
   "ig_media_id": null,
   "hata": "HTTP 400: Only photo or video can be accepted as media type.",
   "id": "gioev_yilbasi_post",
