@@ -18,7 +18,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 38545
+   "takipci": 38558
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -36,7 +36,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 26941
+   "takipci": 26943
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9371
+   "takipci": 9372
   },
   "astorsarj": {
    "goruldu": [
@@ -115,7 +115,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 15974
+   "takipci": 15979
   },
   "chargesquare": {
    "goruldu": [
@@ -132,7 +132,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1174
+   "takipci": 1172
   },
   "trugocharging": {
    "goruldu": [
@@ -149,7 +149,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37865
+   "takipci": 37863
   },
   "varrcomtr": {
    "goruldu": [
@@ -166,7 +166,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 401
+   "takipci": 400
   },
   "powersarj.tr": {
    "goruldu": [
@@ -202,7 +202,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 3942
+   "takipci": 3947
   },
   "zes_net": {
    "goruldu": [],
@@ -232,7 +232,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 11965
+   "takipci": 11977
   },
   "otopriz": {
    "goruldu": [
@@ -280,7 +280,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188324
+   "takipci": 188349
   },
   "aksasarj": {
    "goruldu": [
@@ -299,7 +299,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2178
+   "takipci": 2179
   },
   "zeplinenerji": {
    "goruldu": [
@@ -352,7 +352,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 31840
+   "takipci": 31845
   },
   "esarj": {
    "goruldu": [
@@ -371,7 +371,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23608
+   "takipci": 23611
   },
   "voltrunnet": {
    "goruldu": [
@@ -389,7 +389,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10251
+   "takipci": 10253
   },
   "otowattcharging": {
    "goruldu": [
