@@ -3133,6 +3133,19 @@
    "durum": "bekliyor",
    "sonuc": null,
    "isleme": null
+  },
+  {
+   "id": "2026-12-24-ctg-omerli",
+   "url": "https://ctgelektrik.com/",
+   "amac": "aday",
+   "kurum": "CTG Elektrik",
+   "ilgili": "aday:18082747991461771",
+   "aranan": "CTG Elektrik'in kendi sitesinde ya da resmi Instagram hesabında: Ömerli (Ömerli Migros, Çekmeköy) ve Türsan Dinlenme Tesisi istasyonlarında yıl sonuna (31 Aralık 2026) kadar DC 9,99 TL/kWh (%20 indirim, liste 12,49) kampanyası var mı; başlangıç tarihi, birebir alıntı. Ayrıca ağın AC/DC liste fiyatı (tarifeler.json'da CTG kaydı yok). Not: buluttan ctgelektrik.com http↔https yönlendirme döngüsüne giriyor.",
+   "eklendi": "2026-12-24T10:11:00+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
   }
  ]
 }

@@ -273,8 +273,9 @@
     "media/ig_adaylar/18050405312831405_3.jpg",
     "media/ig_adaylar/18050405312831405_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. GIO EV yılbaşı kampanyası (24–31 Aralık tüm DC 10,99 TL/kWh) bugün zaten veride (GIO EV uygulamasıyla doğrulandı, CLAUDE.md istisnası) ve gönderisi kuyrukta (queue/2026-12-24-gioev.json). Yeni bilgi yok.",
+   "isleme": "2026-12-24T10:11:00+03:00"
   },
   {
    "id": "18082747991461771",
@@ -291,8 +292,9 @@
     "media/ig_adaylar/18082747991461771_2.jpg",
     "media/ig_adaylar/18082747991461771_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "bilgisayarda",
+   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. İddia: CTG Elektrik Ömerli (Ömerli Migros) ve Türsan istasyonlarında 31 Aralık'a kadar DC 9,99 TL/kWh (%20, liste 12,49). CTG'nin resmi sitesi (ctgelektrik.com) buluttan açılamadı (yönlendirme döngüsü), web aramasında resmi duyuru bulunamadı; bilgisayardan kontrole bırakıldı (bekleyen_kontroller: 2026-12-24-ctg-omerli). Veriye yazılmadı.",
+   "isleme": "2026-12-24T10:11:00+03:00"
   }
  ]
 }
