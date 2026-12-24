@@ -1,0 +1,26 @@
+[
+ {
+  "id": "klima_reels",
+  "grup": "2027-01-08-klima",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-08T19:00:00+03:00",
+  "baslik": "Reels · Klimayı kapat, şarj gidiyor (sesli, 13 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç: Rota planla",
+    "url": "https://wattkac.com/rota/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-08_klima.mp4"
+  ],
+  "kapak_ms": 900,
+  "aciklama": "— Klimayı kapat, şarj gidiyor!\n— Donuyorum! 🥶\n\nWattKaç rotayı planlarken havanın soğuğunu da hesaba katıyor. Battaniye şart değil. 😄\n👉 wattkac.com → Rota planla\n💬 Sizde klimayı kim kapatıyor?\n\nYaklaşık hesaptır; hız, yokuş ve araca göre değişir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #kışınelektrikliaraç #uzunyol #şarj #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

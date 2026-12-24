@@ -1,0 +1,26 @@
+[
+ {
+  "id": "yuzde_reels",
+  "grup": "2027-01-07-yuzde",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-07T19:00:00+03:00",
+  "baslik": "Reels · \"Yüzde yüz olmadan kalkmam!\" (sesli, 15 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç: Rota planla",
+    "url": "https://wattkac.com/rota/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-07_yuzde.mp4"
+  ],
+  "kapak_ms": 1200,
+  "aciklama": "— %100 olmadan kalkmam!\n— Arkada üç araba var! 😅\n\nRota planı, nerede duracağını ve yüzde kaça kadar şarj edeceğini yazıyor. Videodaki örnek yolda %65 yetti.\n👉 wattkac.com → Rota planla\n👇 Şarjdan kalkmayan arkadaşını etiketle\n\nYaklaşık hesaptır; hava, hız ve araca göre değişir.\n🅿️ Direksiyondayken telefona bakma; yan koltuk baksın ya da park et.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #hızlışarj #şarjistasyonu #uzunyol #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]

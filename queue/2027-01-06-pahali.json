@@ -1,0 +1,26 @@
+[
+ {
+  "id": "pahali_reels",
+  "grup": "2027-01-06-pahali",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-06T19:00:00+03:00",
+  "baslik": "Reels · Pahalı şarj daha çok götürür mü? (sesli, 16 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç haritası",
+    "url": "https://wattkac.com/harita/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-06_pahali.mp4"
+  ],
+  "kapak_ms": 1200,
+  "aciklama": "— Ben pahalısından alıyorum, daha çok götürüyor!\n— Elektrik bu, zeytinyağı değil! 🫒😄\n\n1 kWh her yerde 1 kWh. Değişen tek şey fiyatı.\n✅ Haritada listeyi aç\n✅ Sırala: En ucuz\n👉 wattkac.com\n👇 \"Benimki sızma\" diyen arkadaşını etiketle\n\nVideodaki fiyatlar kayıt anına aittir (Eskişehir, 23 Aralık 2026) ve değişebilir.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #şarj #elektrikliarabamizahı #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]
