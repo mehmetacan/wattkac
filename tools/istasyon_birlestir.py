@@ -625,6 +625,9 @@ def cevre_ekle(recs):
 # taze listeyle yeniden eşleştirir; dosya elle yeniden üretildiğinde de kimlikler kaybolmasın diye burada da yazılır.
 def eid_ekle(recs):
     import epdk_durum_esle as e
+    for r in recs:
+        if r.get("e") in e.ARIZALI_NO:
+            r["pasif"] = 1
     if not e.KOPYA.exists():
         return
     grid = e.izgara_olustur([tuple(x) for x in json.loads(e.KOPYA.read_text(encoding="utf-8"))])

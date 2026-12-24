@@ -86,9 +86,14 @@ def en_yakin(lat, lng, grid):
 ELLE = KOK / "data" / "konum_elle.json"
 ESKI_KONUM = {x["e"]: x["epdk"] for x in json.loads(ELLE.read_text(encoding="utf-8"))["istasyonlar"]} if ELLE.exists() else {}
 
+ARIZALI = KOK / "data" / "arizali_istasyonlar.json"
+ARIZALI_NO = {x["e"] for x in json.loads(ARIZALI.read_text(encoding="utf-8"))["istasyonlar"]} if ARIZALI.exists() else set()
+
 
 def kimlik(ist, grid):
     """Konumu elle düzeltilen istasyon Şarj@TR'de hâlâ eski yerinde olabilir: önce oraya, sonra şimdiki yerine bakılır."""
+    if ist.get("e") in ARIZALI_NO:
+        return None  # EPDK "boş" dese de ağın uygulamasında arızalı
     eski = ESKI_KONUM.get(ist.get("e"))
     return (eski and en_yakin(*eski, grid)) or en_yakin(ist["a"], ist["o"], grid)
 

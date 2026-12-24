@@ -1,0 +1,7 @@
+{
+  "_aciklama": "Ağın kendi uygulamasında tamamı arızalı görünen ama EPDK'nın anlık durumu 'boş' bildiren istasyonlar. istasyon_birlestir.py bunlara pasif: 1 yazar, epdk_durum_esle.py EPDK durum kimliği (eid) vermez. İstasyon onarılınca kayıt silinir.",
+  "istasyonlar": [
+    {"e": "ŞRJ/6431", "n": "ÇET ÇINAR", "b": "ENH ŞARJ", "neden": "İstasyonun tamamı arızalı; EPDK anlık durumu 'boş' bildiriyor.",
+     "kaynak": "ENH Şarj uygulaması (kullanıcı kontrolü)", "tarih": "2026-12-24"}
+  ]
+}
