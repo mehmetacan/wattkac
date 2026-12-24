@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest"
 import type { Ayar } from "@/motor/plan/tipler"
 import type { Arac } from "@/motor/veri"
-import { menzilBul, sarjBul } from "./menzil"
+import { menzilBul, planGucu, sarjBul } from "./menzil"
 
 const ARAC: Arac = { id: "t", marka: "Test", model: "EV", surum: "", kwh: 60, wh: 160 }
 const ay = (hz: number, tarih = "2026-05-15T12:00:00+03:00"): Ayar => ({
@@ -54,4 +54,15 @@ describe("asistanın menzil hesabı", () => {
     expect(sarjBul({ sarj: null, menzilKm: 100 }, null, ay(110))).toBe(80)
     expect(sarjBul({ sarj: null, menzilKm: null }, ARAC, ay(110))).toBe(80)
   })
+})
+
+const g = (akim: string[] | null, enAz: number | null = null, enCok: number | null = null) =>
+  planGucu({ akim, guc: enAz === null && enCok === null ? null : { enAz, enCok, dahil: true } }, ay(110))
+test("planın en düşük gücü yalnızca söylenen koşul gerektirirse iner", () => {
+  expect(g(["dc"], 50)).toBe(50)
+  expect(g(["dc"], null, 120)).toBe(50)
+  expect(g(["dc"], null, 50)).toBe(0)
+  expect(g(["dc", "hpc"])).toBeUndefined()
+  expect(g(["hpc"], 150)).toBeUndefined()
+  expect(g(["dc", "hpc"], 100, 200)).toBeUndefined()
 })

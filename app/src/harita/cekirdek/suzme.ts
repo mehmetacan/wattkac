@@ -18,6 +18,10 @@ export const HIZLI_KW = 120
 
 const hizli = (s: HIst) => s.hasDc && (s.kw || 0) >= HIZLI_KW
 
+/** İstasyon seçili akım sınıflarından birinde mi: ac, dc (120 kW altı), hpc (DC+). */
+export const akimUyar = (akim: ReadonlySet<string>, s: HIst) =>
+  (akim.has("ac") && s.hasAc) || (akim.has("dc") && s.hasDc && !hizli(s)) || (akim.has("hpc") && hizli(s))
+
 /** Haritanın listeyle örtülmeyen alanı içinde mi sınayan işlev. */
 function alanSinayici() {
   const map = M.map
@@ -64,8 +68,7 @@ function suzgec() {
   const f = M.f
   const qw = f.q ? qWords(f.q) : null
   const ind = f.kbk || f.kuy
-  const akimOk = (s: HIst) =>
-    (f.akim.has("ac") && s.hasAc) || (f.akim.has("dc") && s.hasDc && !hizli(s)) || (f.akim.has("hpc") && hizli(s))
+  const akimOk = (s: HIst) => akimUyar(f.akim, s)
   const indOk = (s: HIst, k: Turler, sec: Secim) => (f.kbk && k.bk.length > 0) || (f.kuy && uygIndirimi(s, k, sec))
   return {
     f,

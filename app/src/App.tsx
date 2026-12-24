@@ -50,7 +50,9 @@ function useVeri() {
 /** Tercihler (asistanda şarj söylendiyse onunla); her değişiklik kaydedilir. */
 function useAyar() {
   const [ay, setAy] = useState(() => ({ ...ayarOku(), ...rotaIstegiOku()?.ayar }))
-  useEffect(() => ayarYaz(ay), [ay])
+  // Asistanın bu plan için indirdiği en düşük güç kaydedilmez; kayıtlı tercih kalır
+  const [guc] = useState(() => ({ kayitli: ayarOku().guc, plan: rotaIstegiOku()?.ayar.guc }))
+  useEffect(() => ayarYaz(ay.guc === guc.plan ? { ...ay, guc: guc.kayitli } : ay), [ay, guc])
   const set = useCallback((p: Partial<Ayar>) => setAy(o => ({ ...o, ...p })), [])
   return [ay, set] as const
 }
@@ -253,9 +255,18 @@ type PlanOz = KosulOz & {
   kapat: () => void
   tercihAc: () => void
   yoldayim: (sarj: number) => Promise<string>
+  not?: string
 }
 
-function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim, ...kosul }: PlanOz) {
+/** Asistanla söylenen koşullar ve katılamayanlar; plan açıkken planın başında, değilse formun üstünde. */
+const AsistanNotu = ({ not }: { not?: string }) =>
+  not && (
+    <p role="status" className="mb-3 rounded-xl bg-warn-soft px-3 py-2 text-[13px] leading-snug text-warn">
+      {not}
+    </p>
+  )
+
+function PlanGorunumu({ not, veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim, ...kosul }: PlanOz) {
   const genis = useMedya("(min-width: 768px)")
   const harita = (
     <PlanHarita
@@ -277,6 +288,7 @@ function PlanGorunumu({ veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc,
       harita={harita}
       ust={<PlanUst kapat={kapat} tur={P.tur} turSec={P.eylem.turSec} tercihAc={tercihAc} yoldayim={yoldayim} />}
     >
+      <AsistanNotu not={not} />
       <PlanPanel
         yol={yol}
         plan={P.plan}
@@ -318,11 +330,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
-      {istek?.not && (
-        <p role="status" className="bg-warn-soft px-4 py-2 text-[13px] text-warn">
-          {istek.not}
-        </p>
-      )}
+      {!ekran.plan && <AsistanNotu not={istek?.not} />}
       <RotaFormu
         {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla, kosul, kosulSec }}
         agOzet={P.agOzet}
@@ -331,6 +339,7 @@ export default function App() {
       {ekran.plan && veri && yol && arac && D && (
         <PlanGorunumu
           {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, kosul, kosulSec }}
+          not={istek?.not}
           kapat={ekran.kapat}
         />
       )}

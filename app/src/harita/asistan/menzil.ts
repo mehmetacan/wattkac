@@ -50,3 +50,15 @@ export function sarjBul(i: Sarj, arac: Arac | null, ay: Ayar) {
   if (i.sarj !== null) return i.sarj
   return i.menzilKm && arac ? kmSarji(arac, i.menzilKm, ay) : ay.s0
 }
+
+/**
+ * Planın "istasyonun en düşük gücü" tercihi söylenen koşula uyan istasyonları eleyecekse bu plan için inilecek
+ * değer (tercihteki seçeneklerden); gerekmiyorsa undefined.
+ */
+export function planGucu(k: Pick<Komut, "guc" | "akim">, ay: Ayar) {
+  if (!k.guc && k.akim?.join() !== "dc") return undefined
+  const { enAz, enCok } = k.guc ?? { enAz: null, enCok: null }
+  const alt = enAz ?? (enCok !== null && enCok <= 50 ? 0 : 50)
+  const v = [100, 50].find(x => x <= alt) ?? 0
+  return v < ay.guc ? v : undefined
+}

@@ -15,8 +15,8 @@ export const KOSULSUZ: Kosul = { bir: 0, her: 0 }
 export type RotaIstegi = {
   /** Başlangıç; null ise bulunulan yer. */
   a: Yer | null
-  /** Söylenen şarj yüzdeleri (başlangıç, varış). */
-  ayar: { s0?: number; sv?: number }
+  /** Söylenen şarj yüzdeleri (başlangıç, varış) ve yalnızca bu plan için istasyonun en düşük gücü. */
+  ayar: { s0?: number; sv?: number; guc?: number }
   tur: Tur
   kosul: Kosul
   /** Durulacak ve durulmayacak istasyonlar (kimlik). */

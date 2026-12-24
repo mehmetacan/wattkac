@@ -3,7 +3,7 @@ import { ZINCIR, cevreBit } from "@/lib/cevre"
 import { durum, durumIste, durumSurumu } from "@/motor/durum"
 import { M, bosFiltre, motor } from "../cekirdek/depo"
 import { ekDisi } from "../cekirdek/ek"
-import { HIZLI_KW, bastan } from "../cekirdek/suzme"
+import { HIZLI_KW, akimUyar, bastan } from "../cekirdek/suzme"
 import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
 import type { Komut } from "./istek"
 
@@ -42,12 +42,23 @@ function agSec(f: Filtre, k: Komut) {
   return new Set([...l].filter(b => !haric.has(b)))
 }
 
+/** Planda durulacak tek DC sınıfı; ikisi de uyuyorsa null (AC'de plan yapılmaz). */
+export function rotaSinifi(k: Komut) {
+  const l = (k.akim ?? []).filter(a => a !== "ac")
+  return l.length === 1 ? l[0] : null
+}
+export const SINIF_AD: Record<string, string> = { dc: "DC (120 kW altı)", hpc: "DC+ (120 kW ve üstü)" }
+
 /** Rota planında durulmayacak istasyonlar: söylenen ağ, güç ve akım koşuluna uymayanlar. */
 export function rotaDisi(k: Komut) {
   const ek = ekKur(bosFiltre(), { ...k, yakinKm: null, sapmaDk: null })
   const ag = markalar(k.ag)
-  if (!ek && !ag.size) return []
-  return M.all.filter(s => (ag.size && !ag.has(s.brand)) || (ek && ekDisi(ek, s))).map(s => s.id)
+  const sinif = rotaSinifi(k)
+  const akim = sinif && new Set([sinif])
+  if (!ek && !ag.size && !akim) return []
+  return M.all
+    .filter(s => (ag.size && !ag.has(s.brand)) || (ek && ekDisi(ek, s)) || (akim && !akimUyar(akim, s)))
+    .map(s => s.id)
 }
 
 /** Fiyat kişinin kartıyla hesaplanabilir mi: söylenen banka, söylenmediyse herhangi bir kart ya da uygulama profilde. */

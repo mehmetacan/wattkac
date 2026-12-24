@@ -33,4 +33,5 @@
 
 - "DC" elektrik türüdür: haritadaki DC (120 kW altı) ve DC+ (120 kW ve üzeri) düğmeleri, söylenen güç sınırının düştüğü sınıflara göre seçilir; sayısal sınır ayrıca uygulanır.
 - Sınırsız söylenen güç ("50 kW DC") en az sayılır ve kendi sınıfında kalır: 50–119 kW. "150 kW DC": 150 kW ve üzeri.
-- Rota planında güç sınırı uygulanır, DC/DC+ sınıfı uygulanmaz ("50 kW DC ile rota planla" 120 kW üzerinde de durabilir).
+- Rota planında da duraklar DC ya da DC+ sınıfından seçilir. Plan tercihindeki "istasyonun en düşük gücü" (varsayılan 100 kW) söylenen koşula uyanları eleyecekse yalnızca o plan için iner; kayıtlı tercih değişmez.
+- Planda "Önerilen duraklara dön" denince asistanla söylenen ağ, güç ve sınıf koşulları da kalkar. AC istasyonlarda duran plan yapılmaz, bu söylenir.

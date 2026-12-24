@@ -243,6 +243,33 @@ test("rota: istenmeyen ağ ve güç koşulu plana geçer", async ({ page }) => {
   for (const t of await plan(page).locator("[data-durak]").allInnerTexts()) expect(t).not.toMatch(/trugo|\bzes\b/i)
 })
 
+for (const [cumle, not, enAz, enCok] of [
+  ["50 kW DC ile", "Duraklar: DC (120 kW altı) · 50 kW ve üstü. En düşük istasyon gücü bu plan için 50 kW.", 50, 119],
+  ["DC+ ile", "Duraklar: DC+ (120 kW ve üstü).", 120, 999],
+  ["150–250 kW DC ile", "Duraklar: DC+ (120 kW ve üstü) · 150 kW ve üstü · en fazla 250 kW.", 150, 250],
+] as const)
+  test(`rota: DC/DC+ ayrımı duraklara uygulanır: ${cumle}`, async ({ page }) => {
+    const d = await ac(page)
+    await soyle(d, `İstanbul'a ${cumle} rota planla, şarjım %60`)
+    await expect(plan(page).getByText(not)).toBeVisible()
+    const durak = plan(page).locator("[data-durak]")
+    await expect(durak.first()).toBeVisible()
+    await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
+    // Güç, durağa dokununca açılan bölümde yazar
+    const gucuUyar = async (l: typeof durak) => {
+      await l.getByRole("button").first().click()
+      const y = l.getByText(/km · DC \d+ kW/)
+      await expect(y).toBeVisible()
+      const kw = Number(/DC (\d+) kW/.exec(await y.innerText())?.[1])
+      expect(kw).toBeGreaterThanOrEqual(enAz)
+      expect(kw).toBeLessThanOrEqual(enCok)
+    }
+    await gucuUyar(durak.first())
+    await gucuUyar(durak.last())
+    // Kayıtlı tercih değişmez
+    expect(await page.evaluate(() => Object.values(localStorage).find(v => /"guc":/.test(v)))).toContain('"guc":100')
+  })
+
 test("şarj bitiyor: istasyon ve bilinmeyen müsaitlik açıkça yazılır", async ({ page }) => {
   await durumYanitla(page, "bilinmiyor")
   const d = await ac(page)

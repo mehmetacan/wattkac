@@ -10,7 +10,7 @@ import type { Yer } from "../cekirdek/tipler"
 import { yerCoz } from "../cekirdek/yer"
 import type { Komut } from "./istek"
 import { rotaDisi } from "./komutSuz"
-import { menzilBul, sarjBul } from "./menzil"
+import { menzilBul, planGucu, sarjBul } from "./menzil"
 
 export type Taslak = {
   tur: "rota" | "yolustu"
@@ -30,6 +30,8 @@ export type Taslak = {
   yapilamayan: string[]
   /** Rotada durulmayacak istasyonlar (istenmeyen ağ, yetersiz güç). */
   haric: string[]
+  /** Bu plan için istasyonun en düşük gücü, kW; tercih yetiyorsa yok. */
+  guc?: number
   komut: Komut
 }
 
@@ -71,8 +73,10 @@ export async function taslakKur(i: Komut): Promise<Taslak | string> {
     menzilNotu: m.not,
     kosul,
     plan: i.tercih ?? "ucuz",
-    yapilamayan: i.yapilamayan,
+    yapilamayan:
+      !yolustu && i.akim?.join() === "ac" ? [...i.yapilamayan, "yalnızca AC istasyonlarda durmak"] : i.yapilamayan,
     haric: yolustu ? [] : rotaDisi(i),
+    guc: planGucu(i, ay),
     komut: i,
   }
 }
