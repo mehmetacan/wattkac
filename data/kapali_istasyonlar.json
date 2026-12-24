@@ -6,6 +6,9 @@
      "kaynak": "Kullanıcı geri bildirimi + WAT Mobilite uygulaması + Google Haritalar 'Kalıcı olarak kapalı'", "tarih": "2026-11-16"},
     {"i": "bigstation287", "a": 37.07046, "o": 30.63024, "b": "BIG Station", "n": "AOSB Naturmed",
      "neden": "Halka açık değil: Antalya OSB'de bir tesisin kendi istasyonu; BIG Station listesinde ve EPDK'da hâlâ görünüyor.",
-     "kaynak": "Kullanıcı geri bildirimi (30 Kasım 2026), kullanıcı kararıyla kaldırıldı", "tarih": "2026-11-30"}
+     "kaynak": "Kullanıcı geri bildirimi (30 Kasım 2026), kullanıcı kararıyla kaldırıldı", "tarih": "2026-11-30"},
+    {"i": "e4682", "a": 41.19577, "o": 28.61164, "b": "ENH ŞARJ", "n": "AKPINAR SANAYİ SİTESİ",
+     "neden": "ENH Şarj uygulamasında yok; EPDK'da ve enhsarj.com/lokasyonlar'da hâlâ görünüyor. Uygulamaya geri gelirse bu kayıt silinir.",
+     "kaynak": "Kullanıcı kontrolü (ENH Şarj uygulaması), kullanıcı kararıyla kaldırıldı", "tarih": "2026-12-24"}
   ]
 }

@@ -1,8 +1,11 @@
 {
   "_aciklama": "EPDK'daki koordinatı yanlış olan ve doğru yeri resmi kaynakla doğrulanan istasyonlar. istasyon_birlestir.py bu konumu EPDK'nınkinin yerine kullanır; epdk_durum_esle.py anlık durum kimliğini (eid) EPDK'nın eski konumundan (epdk) bulur. EPDK düzeltince kayıt silinebilir.",
   "istasyonlar": [
-    {"e": "ŞRJ/5310", "n": "AYYÜZ AKARYAKIT", "b": "ENH ŞARJ", "a": 40.757708, "o": 29.803842, "epdk": [40.77121, 29.80669],
-     "neden": "EPDK konumu 1,5 km kuzeyde, Yenikent'te bir çocuk parkının yanında. enhsarj.com/lokasyonlar koordinatı iki ondalıklı ve yaklaşık (40.75, 29.81); benzinliğin kesin yeri Aytemiz'in resmi istasyon listesinden (aynı ad ve adres: İbnisina Mah. İstiklal Cad. No:320), OSM'de 22 m ötede aynı caddede benzinlik var.",
-     "kaynak": "https://www.aytemiz.com.tr/haritalar/en-yakin-aytemiz", "tarih": "2026-12-24"}
+    {"e": "ŞRJ/5310", "n": "AYYÜZ AKARYAKIT", "b": "ENH ŞARJ", "a": 40.757954, "o": 29.803977, "epdk": [40.77121, 29.80669],
+     "neden": "EPDK konumu 1,5 km kuzeyde, Yenikent'te bir çocuk parkının yanında. enhsarj.com/lokasyonlar koordinatı iki ondalıklı ve yaklaşık (40.75, 29.81); konum ENH uygulamasından; Aytemiz'in resmi istasyon listesindeki yer (aynı ad ve adres: İbnisina Mah. İstiklal Cad. No:320) 30 m ötede.",
+     "kaynak": "ENH Şarj uygulaması (kullanıcı paylaştı) + https://www.aytemiz.com.tr/haritalar/en-yakin-aytemiz", "tarih": "2026-12-24"},
+    {"e": "ŞRJ/5314", "n": "SANOTO OTO EGSOZ MUAYENE ISTASYONU", "b": "ENH ŞARJ", "a": 41.060377, "o": 28.654508, "epdk": [41.06148, 28.65913],
+     "neden": "EPDK konumu 400 m doğuda, Orhan Gazi Mahallesi'nde; adres Selahaddin Eyyubi Mahallesi ve ENH uygulamasındaki nokta o mahallede.",
+     "kaynak": "ENH Şarj uygulaması (kullanıcı paylaştı)", "tarih": "2026-12-24"}
   ]
 }
