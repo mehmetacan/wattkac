@@ -371,6 +371,33 @@
           "eklendi": "2026-12-04"
         }
       ]
+    },
+    {
+      "id": "tokenflex",
+      "name": "TokenFlex",
+      "sub": "TokenFlex üyeleri",
+      "tur": "Yan hak kartı",
+      "cover": {
+        "big": "%5 indirim",
+        "sub": "WAT Mobilite istasyonlarında, kodla",
+        "son": "31 Ocak"
+      },
+      "offers": [
+        {
+          "big": "%5 indirim",
+          "det": "Her şarjda, tüm AC ve DC'lerde · ödeme kredi ya da banka kartıyla",
+          "st": [
+            "WAT Mobilite"
+          ],
+          "son": "31 Ocak",
+          "join": "TokenFlex uygulamasından kodu al, WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile bir kez tanımla",
+          "link": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
+          "bas": "2026-12-15",
+          "bit": "2027-01-31",
+          "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
+          "eklendi": "2026-12-22"
+        }
+      ]
     }
   ],
   "uygulamalar": [
@@ -1707,18 +1734,6 @@
           "bit": "",
           "kosul": "KoçAilem üyeleri; KoçAilem uygulamasından ayda 1 kez alınan kod WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır; kod alındığı ayın son günü 23.59'a kadar geçerli, her ay yeni kod gerekir. Her şarjda güncel tarifeye %12 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir. Resmi sayfada bitiş tarihi yok (duyuru 18 Aralık 2026).",
           "eklendi": "2026-12-22"
-        },
-        {
-          "big": "%5 indirim",
-          "kisa": "TokenFlex kodu",
-          "herkese": false,
-          "det": "TokenFlex uygulamasından alınan kodla · tüm AC ve DC şarjlarda, kartla ödemede",
-          "son": "31 Ocak",
-          "link": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
-          "bas": "2026-12-15",
-          "bit": "2027-01-31",
-          "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
-          "eklendi": "2026-12-22"
         }
       ],
       "banks": [
@@ -1733,6 +1748,10 @@
         [
           "Ziraat Bankkart",
           "%20 Jest Lira"
+        ],
+        [
+          "TokenFlex",
+          "%5 indirim (kodla)"
         ]
       ],
       "cover": {
