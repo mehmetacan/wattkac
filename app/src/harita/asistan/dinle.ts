@@ -8,6 +8,8 @@ export const SUS_MS = 3000
 const SON_MS = 1500
 
 type Haber = {
+  /** Mikrofon açıldı: konuşulabilir. */
+  basladi?: () => void
   /** O ana dek söylenenler. */
   ara: (metin: string) => void
   /** Dinleme bitti: söylenenler ("" olabilir) ve varsa hizmetin hata kodu. */
@@ -17,7 +19,7 @@ export type Dinleme = { bitir: () => void; vazgec: () => void }
 
 const ekle = (a: string, b: string) => [a, b.trim()].filter(Boolean).join(" ")
 
-type Olaylar = { soz: () => void; sonuc: (metin: string) => void; bitti: (hata: string) => void }
+type Olaylar = { basladi?: () => void; soz: () => void; sonuc: (metin: string) => void; bitti: (hata: string) => void }
 
 /** Tek dinleme oturumu; başlatılamazsa hatayla biter. */
 function oturum(Ses: TanimaSinifi, o: Olaylar) {
@@ -25,6 +27,7 @@ function oturum(Ses: TanimaSinifi, o: Olaylar) {
   const s = new Ses()
   s.lang = "tr-TR"
   if ("interimResults" in s) s.interimResults = true
+  if (o.basladi) s.addEventListener("start", o.basladi)
   s.addEventListener("speechstart", o.soz)
   s.addEventListener("result", e => o.sonuc(Array.from(e.results, r => r[0]?.transcript ?? "").join("")))
   s.addEventListener("error", e => (hata = e.error))
@@ -33,7 +36,7 @@ function oturum(Ses: TanimaSinifi, o: Olaylar) {
   return s
 }
 
-export function dinle(Ses: TanimaSinifi, { ara, bitti }: Haber): Dinleme {
+export function dinle(Ses: TanimaSinifi, { basladi, ara, bitti }: Haber): Dinleme {
   let tamam = ""
   let bolum = ""
   let bitiyor = false
@@ -73,14 +76,14 @@ export function dinle(Ses: TanimaSinifi, { ara, bitti }: Haber): Dinleme {
   /** Hizmet duraksamada bitti: söz geldiyse bölüm saklanır ve yeniden dinlenir. */
   const oturumBitti = (hata: string) => {
     if (kapali) return
-    if (bitiyor || hata || !bolum.trim()) return son(hata)
+    if (bitiyor || hata || s?.tek || !bolum.trim()) return son(hata)
     tamam = ekle(tamam, bolum)
     bolum = ""
     basla()
   }
   const basla = () => {
     try {
-      s = oturum(Ses, { soz: () => tamam && duyuldu(), sonuc, bitti: oturumBitti })
+      s = oturum(Ses, { basladi, soz: () => tamam && duyuldu(), sonuc, bitti: oturumBitti })
     } catch {
       son("audio-capture")
     }

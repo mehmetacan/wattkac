@@ -398,6 +398,9 @@
 @media (pointer: coarse) {
   :root {
     --hedef: 44px;
+
+    /* Yalnızca dokunmatikte: Safari 26'da kökteki dikey sınır fare tekerleğini durduruyor (e2e: tek-sayfa) */
+    overscroll-behavior-y: none;
   }
 }
 
@@ -409,7 +412,7 @@ body,
 
 html {
   text-size-adjust: 100%;
-  overscroll-behavior: none;
+  overscroll-behavior-x: none;
 
   /* Harita dışında sayfa yakınlaştırması kapalı; kılavuzdan bilinçli sapma (bkz. KURALLAR.md) */
   touch-action: pan-x pan-y;

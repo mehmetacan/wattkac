@@ -1,7 +1,7 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
 import { useId, useState, type ReactNode } from "react"
 import { Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button, ButtonLink } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { IC } from "@/components/simge"
 import { acan } from "@/components/yerli"
@@ -212,12 +212,16 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
 function Aktar({ yol, plan, sifirla }: { yol: Yol; plan: Plan; sifirla: (() => void) | null }) {
   return (
     <div className="flex flex-wrap gap-2 pt-1 pb-2">
-      <Button asChild size="lg" className="h-11 rounded-full font-bold">
-        <a href={googleUrl(yol, plan)} target="_blank" rel="noopener">
-          <Navigation />
-          Google Haritalar'da başlat
-        </a>
-      </Button>
+      <ButtonLink
+        size="lg"
+        className="h-11 rounded-full font-bold"
+        href={googleUrl(yol, plan)}
+        target="_blank"
+        rel="noopener"
+      >
+        <Navigation />
+        Google Haritalar'da başlat
+      </ButtonLink>
       {sifirla && (
         <Button size="lg" variant="outline" className="h-11 rounded-full" onClick={sifirla}>
           <MapPinned />

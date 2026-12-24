@@ -58,6 +58,8 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 
 ## Safari notu
 - macOS/iOS Safari tıklanan düğmeye odak vermez. Pencere açan düğmeler `acan()` ile önce odağı alır, böylece pencere kapanınca odak o düğmeye döner. Bu farkı yalnızca CI'daki macOS işi yakalar; Linux WebKit'te görünmez.
+- iOS 27'de ses tanıma uygulama açıldıktan sonra bir kez duyar (WebKit 321436). `src/harita/cekirdek/sesIos.ts` her dinlemeden önce telefona "Dinliyorum" dedirtir ve dinlemeyi yarıda kesmez; WebKit düzelince kaldırılır. Ana ekrandaki uygulamada mikrofon izninin her açılışta yeniden sorulması da WebKit'tendir (327237), sayfadan düzeltilemez.
+- Kökte `overscroll-behavior-y` yalnızca dokunmatikte yazılır: Safari 26'da fare tekerleğini durduruyor (e2e: `tek-sayfa`).
 
 ## Anlık durum
 - `src/motor/durum.ts` anlık soket durumunu okur (DURUM_AG, listeDurumIste, ocpiHarita); harita ve rota sayfaları bunu kullanır.

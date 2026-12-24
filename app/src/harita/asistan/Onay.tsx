@@ -1,6 +1,6 @@
 // Asistanın anladıkları: varış, şarj ya da menzil ve durak koşulları. Kişi düzeltir, sonra çalıştırır.
 import { useId, useState } from "react"
-import { Button } from "@/components/ui/button"
+import { Button, ButtonLink } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Aralik } from "@/components/yerli"
 import { aracAd } from "@/lib/aracAra"
@@ -106,11 +106,9 @@ function RotaOnayi({ t, duzelt, bitir }: Oz) {
       <Varis l={t.varislar} i={i} sec={setI} />
       <Aralik ad="Başlangıçta şarjım" deger={s0} degis={setS0} min={1} adim={1} />
       <Anlasilan t={t} />
-      <Button asChild size="lg" className={DUGME}>
-        <a href={rotaLink(t.varislar[i])} onClick={git}>
-          Rotayı planla
-        </a>
-      </Button>
+      <ButtonLink size="lg" className={DUGME} href={rotaLink(t.varislar[i])} onClick={git}>
+        Rotayı planla
+      </ButtonLink>
       <Duzelt duzelt={duzelt} />
     </div>
   )

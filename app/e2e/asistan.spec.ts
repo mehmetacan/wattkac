@@ -167,3 +167,64 @@ test("eksik ya da anlaşılmayan cümlede ne yapılacağı yazılır, cümle sil
   await d.getByRole("button", { name: "Gönder" }).click()
   await expect(d.getByRole("alert")).toContainText("Bir dakika sonra")
 })
+
+/** Cihazdaki davranış: ilk dinleme duyar; sonraki yalnızca arada telefon konuştuysa ve hiçbir dinleme kesilmediyse. */
+function telefonKur() {
+  const t = { oturum: 0, soz: false, kesildi: false }
+  const cumleler = ["İstanbul'a rota planla", "İstanbul'a gidiyorum"]
+  class Ses extends EventTarget {
+    olay = (tur: string, ek = {}) => this.dispatchEvent(Object.assign(new Event(tur), ek))
+    start() {
+      const metin = cumleler[t.oturum]
+      const duyar = !t.oturum++ || (t.soz && !t.kesildi)
+      t.soz = false
+      setTimeout(() => this.olay("start"), 50)
+      if (!duyar) return
+      setTimeout(() => this.olay("result", { results: [[{ transcript: metin }]] }), 600)
+      setTimeout(() => this.olay("end"), 900)
+    }
+    stop() {
+      t.kesildi = true
+      this.olay("end")
+    }
+    abort() {
+      this.stop()
+    }
+  }
+  const speak = (s: EventTarget) =>
+    setTimeout(() => {
+      t.soz = true
+      s.dispatchEvent(new Event("end"))
+    }, 400)
+  for (const [ad, value] of Object.entries({
+    SpeechRecognition: Ses,
+    webkitSpeechRecognition: Ses,
+    SpeechSynthesisUtterance: class extends EventTarget {},
+    speechSynthesis: { speak, cancel: () => {} },
+  }))
+    Object.defineProperty(window, ad, { value, configurable: true })
+}
+
+// iOS 27'de ses tanıma uygulama açıldıktan sonra yalnızca bir kez duyuyor (24 Aralık 2026, kullanıcı bildirimi; WebKit 321436)
+test.describe("iPhone, iOS 27", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  })
+
+  test("mikrofon arka arkaya iki kez dinler", async ({ page }) => {
+    await page.addInitScript(telefonKur)
+    const giden = await asistanKur(page, { niyet: "PLAN_ROUTE" })
+    const d = page.getByRole("dialog", { name: "Asistan" })
+    for (const metin of ["İstanbul'a rota planla", "İstanbul'a gidiyorum"]) {
+      await page.getByRole("button", { name: DUGME }).click()
+      await d.getByRole("button", { name: "Sesle söyle" }).click()
+      await expect(d.getByText("Hazırlanıyor…")).toBeVisible()
+      await expect(d.getByText("Dinliyorum… Bitince dokun")).toBeVisible()
+      await expect(d.getByRole("combobox", { name: "Nereye" })).toHaveText(/İstanbul/)
+      expect(giden.at(-1)).toMatchObject({ metin })
+      await d.getByRole("button", { name: "Kapat" }).click()
+      await expect(d).toBeHidden()
+    }
+  })
+})

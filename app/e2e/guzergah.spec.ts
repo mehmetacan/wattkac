@@ -69,7 +69,10 @@ async function yarimPencere(page: Page) {
   await expect(listele).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole("slider")).toBeInViewport()
   await expect(page.getByRole("group", { name: "Yakınında" })).toBeInViewport()
-  await listele.click()
+  // Parmak gibi yerinden basılır: Playwright'ın tıklaması düğmeyi görünür yapmak için listeyi ara sıra kaydırıyor
+  await dursun(listele)
+  const l = await kutu(listele)
+  await page.mouse.click(l.x + l.width / 2, l.y + l.height / 2)
   await expect(v).toHaveAttribute("data-s", "full")
   await expect(page.locator(".stn").first()).toBeInViewport()
   await dursun(page.locator("#handle"))
