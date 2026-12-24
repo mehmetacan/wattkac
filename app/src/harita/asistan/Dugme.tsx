@@ -1,17 +1,19 @@
-// Asistan düğmesi: yalnızca sunucuda asistan açıksa çizilir; penceresi ilk açılışta indirilir.
+// Asistan penceresi ve masaüstündeki düğmesi (telefonda düğme alt çubuğun ortasındadır): yalnızca sunucuda asistan açıksa
+// çizilir; pencere ilk açılışta indirilir.
 import { Suspense, lazy, useState } from "react"
 import { U } from "@/components/simge"
 import { acan } from "@/components/yerli"
+import { asistanPencere, useAsistanAcik, useAsistanPencere } from "@/lib/asistanAc"
 import { kapatHepsi } from "../cekirdek/depo"
-import { useAsistanAcik } from "./istek"
 
 const Asistan = lazy(() => import("./Asistan"))
 
 export function AsistanDugmesi() {
   const var_ = useAsistanAcik()
-  const [acik, setAcik] = useState(false)
+  const acik = useAsistanPencere()
   /** Pencere bir kez açıldıktan sonra bellekte kalır (kapanma geçişi ve yazılan cümle korunur). */
   const [yuklu, setYuklu] = useState(false)
+  if (acik && !yuklu) setYuklu(true)
   if (!var_) return null
   return (
     <>
@@ -23,15 +25,14 @@ export function AsistanDugmesi() {
         aria-haspopup="dialog"
         onClick={acan(() => {
           kapatHepsi()
-          setYuklu(true)
-          setAcik(true)
+          asistanPencere(true)
         })}
       >
         <U id="s-asistan" />
       </button>
       {yuklu && (
         <Suspense fallback={null}>
-          <Asistan acik={acik} kapat={() => setAcik(false)} />
+          <Asistan acik={acik} kapat={() => asistanPencere(false)} />
         </Suspense>
       )}
     </>

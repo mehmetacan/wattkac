@@ -1,6 +1,5 @@
 // Asistanın sunucu ucu (/api/asistan): cümle gider, alanlara ayrılmış istek gelir. Konum ve profil gönderilmez.
-import { useEffect, useState } from "react"
-import { oku, yaz } from "@/lib/depo"
+import { ASISTAN_UC as UC } from "@/lib/asistanAc"
 
 /** Cümleden anlaşılanlar (worker/asistan/sema.js → komutTemizle); null ya da boş: söylenmedi. */
 export type Komut = {
@@ -43,7 +42,6 @@ export type Komut = {
   yapilamayan: string[]
 }
 
-const UC = "/api/asistan"
 const SURE_MS = 15_000
 export const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip tekrar dene."
 
@@ -60,21 +58,3 @@ export const asistanSor = (metin: string, yol: boolean): Promise<Cozum> =>
   })
     .then(r => r.json())
     .catch(() => ({}))
-
-const ANAHTAR = "wk.asistan"
-/** Asistan sunucuda açık mı; açıksa oturumda bir kez sorulur. Kapalıysa ya da öğrenilemezse düğmesi çizilmez. */
-export function useAsistanAcik() {
-  const [acik, setAcik] = useState(() => oku(ANAHTAR, "session") === "1")
-  useEffect(() => {
-    if (oku(ANAHTAR, "session") === "1") return
-    void fetch(UC)
-      .then(r => (r.ok ? r.json() : null))
-      .then((j: { acik?: boolean } | null) => {
-        if (!j) return
-        yaz(ANAHTAR, j.acik ? "1" : "0", "session")
-        setAcik(!!j.acik)
-      })
-      .catch(() => undefined)
-  }, [])
-  return acik
-}

@@ -1,5 +1,5 @@
 // Alt pencere (masaüstünde soldaki liste): tutamak ve başlık, yol üstü menzil çubuğu, liste ya da istasyon detayı.
-import { useRef, type ReactNode, type RefObject } from "react"
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { useMedya } from "@/lib/medya"
@@ -155,6 +155,22 @@ function YerUst() {
 /** Aranan yerin kartı; telefonda liste tam açılınca (`tam`) yerini listeye bırakır. */
 const yerUstVar = (tam: boolean) => !M.sel && !M.group && !!M.yer && !M.yol && !tam
 
+/** Pencerenin geçişi (harita.css → --kayma) bittikten sonra. */
+const KAYMA_MS = 260
+
+/**
+ * Kapalı pencerenin içeriği odaklanamaz (inert). Geçiş bitince değişir: inert bütün satırlara miras kalır, hareketin ilk
+ * karesinde değişirse pencere geç başlar.
+ */
+function useKapali(peek: boolean) {
+  const [kapali, setKapali] = useState(peek)
+  useEffect(() => {
+    const t = setTimeout(() => setKapali(peek), KAYMA_MS)
+    return () => clearTimeout(t)
+  }, [peek])
+  return kapali
+}
+
 export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
   const sheet = useRef<HTMLDivElement>(null)
   const shb = useRef<HTMLDivElement>(null)
@@ -164,6 +180,7 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
     peek: M.s === "peek",
     yerUst: yerUstVar(dar && M.s === "full"),
   }))
+  const kapali = useKapali(peek)
   useSurukle(sheet, ust)
   useTutamak(shb)
   const geri = () => {
@@ -196,7 +213,7 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
       <div
         className="sh-b"
         id="sh-b"
-        inert={dar && peek}
+        inert={dar && kapali}
         ref={el => {
           shb.current = el
           E.shb = el

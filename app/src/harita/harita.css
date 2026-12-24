@@ -1,5 +1,12 @@
 /* Harita sayfası: ana sitedeki (site/index.html) harita CSS'inin aynısı; sınıf adları ve görünüm birebir.
    tools yok: elle eşitlenir. @layer components içinde: Tailwind yardımcı sınıfları (üst çubuk, pencereler) üstün kalır. */
+
+/* Alt pencerenin görünen yüksekliği (bkz. .sheet) */
+@property --pen {
+  syntax: "*";
+  inherits: false;
+}
+
 @layer components {
   :root {
     /* Tasarım sistemi v5 (16 Aralık 2026, kullanıcı kararı): logo teması. Kırık beyaz sayfa zemini, beyaz kartlar; dolgular logo sarısı
@@ -712,6 +719,13 @@
     color: var(--pri);
   }
 
+  /* Telefonda asistan alt çubuğun ortasındadır (Kabuk.tsx) */
+  @media (width < 900px) {
+    .asbtn {
+      display: none;
+    }
+  }
+
   .yrdbtn {
     font: 800 20px var(--font);
   }
@@ -802,24 +816,31 @@
     min-height: 0;
   }
 
-  /* Alt pencere: yüksekliği hep haritanın tamamı, görünen kısmı (--h) transform ile; konum değişince yalnızca transform canlanır,
-   yerleşim yeniden hesaplanmaz. Üstündeki düğmeler (.panel-ust) pencereyle birlikte kayar. Sürüklerken (.surukle) geçiş kapalı. */
+  /* Alt pencere: yüksekliği hep haritanın tamamı, görünen kısmı (--pen) transform ile; konum değişince yalnızca transform canlanır,
+   yerleşim yeniden hesaplanmaz. --pen miras kalmaz ve yalnızca kullanan öğelere yazılır: haritanın kendisinde dursaydı her açılıp
+   kapanmada bütün işaretlerin ve satırların stili baştan hesaplanır, hareket geç başlardı. Üstündeki düğmeler (.panel-ust) pencereyle birlikte kayar. Sürüklerken (.surukle) geçiş kapalı. */
   .mapview {
     position: relative;
     height: calc(100dvh - var(--top) - var(--nav));
     container-type: size;
     overflow: clip;
 
-    --h: var(--tutamak, 64px);
     --ust: 0px;
+
+    /* Hızlı başlar, yavaşlayarak durur: parmak bırakılınca hareket kesilmeden sürer */
+    --kayma: 0.25s cubic-bezier(0.22, 0.8, 0.3, 1);
   }
 
-  .mapview[data-s="half"] {
-    --h: 46cqh;
+  .mapview :is(.sheet, .sh-b, .panel-ust, .mqr) {
+    --pen: var(--tutamak, 64px);
   }
 
-  .mapview[data-s="full"] {
-    --h: 80cqh;
+  .mapview[data-s="half"] :is(.sheet, .sh-b, .panel-ust, .mqr) {
+    --pen: 46cqh;
+  }
+
+  .mapview[data-s="full"] :is(.sheet, .sh-b, .panel-ust, .mqr) {
+    --pen: 80cqh;
   }
 
   .panel-ust {
@@ -828,8 +849,8 @@
     right: 0;
     bottom: 0;
     z-index: 1000;
-    transform: translate3d(0, calc(-1 * var(--h)), 0);
-    transition: transform 0.22s ease;
+    transform: translate3d(0, calc(-1 * var(--pen)), 0);
+    transition: transform var(--kayma);
   }
 
   .sheet {
@@ -839,8 +860,8 @@
     bottom: 0;
     height: 100cqh;
     z-index: 1100;
-    transform: translate3d(0, calc(100cqh - var(--h)), 0);
-    transition: transform 0.22s ease;
+    transform: translate3d(0, calc(100cqh - var(--pen)), 0);
+    transition: transform var(--kayma);
     will-change: transform;
     display: flex;
     flex-direction: column;
@@ -1137,7 +1158,7 @@
     flex: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 4px 12px calc(14px + 100cqh - var(--h));
+    padding: 4px 12px calc(14px + 100cqh - var(--pen));
   }
 
   .sheet.surukle,
@@ -2208,8 +2229,8 @@
   }
 
   @media (width >= 900px) {
-    .mapview[data-s] {
-      --h: 0px;
+    .mapview[data-s] :is(.sheet, .sh-b, .panel-ust, .mqr) {
+      --pen: 0px;
     }
 
     .sheet {
@@ -2691,7 +2712,7 @@
     left: 10px;
     right: 10px;
     z-index: 1160;
-    max-height: calc(100% - 78px - var(--ust) - var(--h));
+    max-height: calc(100% - 78px - var(--ust) - var(--pen));
     overflow-y: auto;
     background: var(--card);
     color: var(--txt);
@@ -3840,8 +3861,8 @@ dialog.ob .chip svg {
 @media (width <= 899.98px) {
   /* Durum çubuğunun (çentik) altında biter. Android'de bildirim panelini açan bölge çubuğun 12 px altına iner: tutamak orada
      kalmasın diye çentikli telefonda 14 px boşluk (depo.ts → ustBosluk ile aynı) */
-  .mapview.detay[data-s="full"] {
-    --h: calc(100cqh - var(--ust) - min(var(--ust), 14px));
+  .mapview.detay[data-s="full"] :is(.sheet, .sh-b, .panel-ust, .mqr) {
+    --pen: calc(100cqh - var(--ust) - min(var(--ust), 14px));
   }
 
   .mapview.detay[data-s="full"] .ov {
@@ -4797,8 +4818,8 @@ dialog.ob .chip svg {
 
 /* Telefonda yarım pencere içeriğe göre biter: detayda Kampanyaları göster, listede Listele düğmesinin altında (--yarim) */
 @media (width <= 899.98px) {
-  .mapview[data-s="half"] {
-    --h: min(var(--yarim, 46cqh), 100cqh);
+  .mapview[data-s="half"] :is(.sheet, .sh-b, .panel-ust, .mqr) {
+    --pen: min(var(--yarim, 46cqh), 100cqh);
   }
 }
 

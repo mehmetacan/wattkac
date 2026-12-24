@@ -1,5 +1,8 @@
 // Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar); Profilim sağ üstteki profil resmindedir.
 import { U } from "@/components/simge"
+import { acan } from "@/components/yerli"
+import { asistanPencere, useAsistanAcik } from "@/lib/asistanAc"
+import { git } from "@/uygulama/yol"
 
 const BOLUM = [
   { id: "harita", ad: "Harita", ikon: "c-harita" },
@@ -40,21 +43,47 @@ export function UstCubuk({ sag }: { sag?: React.ReactNode } = {}) {
   )
 }
 
+/** Telefonda alt çubuğun ortasındaki asistan düğmesi: başka bölümdeyken önce haritaya geçilir. */
+function AsistanOrta() {
+  if (!useAsistanAcik()) return null
+  return (
+    <button
+      type="button"
+      className="wk-as"
+      aria-label="Asistan: ne istediğini söyle"
+      aria-haspopup="dialog"
+      onClick={acan(() => {
+        git("/harita/")
+        asistanPencere(true)
+      })}
+    >
+      <U id="s-asistan" />
+    </button>
+  )
+}
+
+function BolumBagi({ b: { id, ad, ikon }, secili }: { b: (typeof BOLUM)[number]; secili: string }) {
+  const burada = id === secili
+  return (
+    <a
+      href={`/${id}/`}
+      aria-label={ad}
+      title={ad}
+      aria-current={burada ? "page" : undefined}
+      onClick={burada ? e => e.preventDefault() : undefined}
+    >
+      <U id={ikon} />
+    </a>
+  )
+}
+
 export function BolumCubugu({ secili }: { secili: string }) {
+  const [harita, kampanya] = BOLUM
   return (
     <nav className="wk-nav" aria-label="Bölümler">
-      {BOLUM.map(b => (
-        <a
-          key={b.id}
-          href={`/${b.id}/`}
-          aria-label={b.ad}
-          title={b.ad}
-          aria-current={b.id === secili ? "page" : undefined}
-          onClick={b.id === secili ? e => e.preventDefault() : undefined}
-        >
-          <U id={b.ikon} />
-        </a>
-      ))}
+      <BolumBagi b={harita} secili={secili} />
+      <AsistanOrta />
+      <BolumBagi b={kampanya} secili={secili} />
     </nav>
   )
 }

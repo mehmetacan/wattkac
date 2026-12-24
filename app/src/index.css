@@ -475,6 +475,8 @@ body {
 
 /* ---- Alttan açılan pencere: <dialog> ---- */
 dialog.wk-alt {
+  /* Gizlenen bir öğenin (tam açık istasyonda haritanın üst çubuğu) içindeyken de görünür */
+  visibility: visible;
   margin: auto auto 0;
   padding: 0;
   border: 0;
@@ -768,6 +770,21 @@ input.wk-anahtar:focus-visible {
   position: relative;
 }
 
+/* Asistan: çubuğun ortasında, çubuğun içinde kalan yuvarlak düğme (üstündeki alt pencereye taşmaz). */
+.wk-as {
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--on-fill);
+  box-shadow: 0 2px 8px rgb(33 30 25 / 18%);
+}
+
 /* Haritada alt pencere sekme çubuğuyla tek yüzey olur: aradaki çizgi yok. */
 [data-bolum="harita"] .wk-nav {
   border-block-start: 0;
@@ -788,6 +805,10 @@ input.wk-anahtar:focus-visible {
   .wk-nav a {
     flex: none;
     inline-size: 64px;
+  }
+
+  .wk-as {
+    display: none;
   }
 }
 

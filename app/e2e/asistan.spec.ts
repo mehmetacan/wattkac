@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { TOGG, haritaAc, haritalariYakala, plan, profilAraci } from "./yardimci"
+import { TOGG, haritaAc, haritalariYakala, listeyiAc, plan, profilAraci } from "./yardimci"
 
 // Asistan: cümle → rota planı ya da yol üstü (onay ekranı yok). Yapay zekâ yanıtı burada sabittir; dış hizmete gidilmez.
 
@@ -252,4 +252,30 @@ test.describe("iPhone, iOS 27", () => {
       await expect(d).toBeHidden()
     }
   })
+})
+
+test("telefonda asistan alt çubuğun ortasındadır; Kampanyalar'dan da haritada açılır", async ({ page }) => {
+  await page.route("**/api/asistan", r => r.fulfill({ json: { acik: true } }))
+  await haritaAc(page)
+  const d = page.getByRole("button", { name: DUGME })
+  await expect(d).toHaveCount(1)
+  const cubukta = page.getByRole("navigation", { name: "Bölümler" }).getByRole("button", { name: DUGME })
+  const genis = (page.viewportSize()?.width ?? 0) >= 900
+  await expect(cubukta).toHaveCount(genis ? 0 : 1)
+  if (genis) return
+  await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(page).toHaveURL(/\/kampanya\/$/)
+  await cubukta.click()
+  await expect(page).toHaveURL(/\/harita\/$/)
+  await expect(page.getByRole("dialog", { name: "Asistan" })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("dialog", { name: "Asistan" })).toBeHidden()
+  // İstasyon tam açıkken haritanın üst çubuğu gizlidir; pencere yine görünür
+  await listeyiAc(page)
+  await page.locator(".stn").first().click()
+  await expect(page.locator(".dhead")).toBeVisible()
+  await page.getByRole("button", { name: "Kampanyaları göster" }).click()
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
+  await cubukta.click()
+  await expect(page.getByRole("dialog", { name: "Asistan" })).toBeVisible()
 })
