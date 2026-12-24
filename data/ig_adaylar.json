@@ -256,6 +256,43 @@
    "durum": "islendi",
    "sonuc": "Derleme (keşif) gönderisi, kaynak değil. Veride zaten olanlar: Trugo Togg %20, Astor AC 8,99/DC 10,90, Otopriz %30 seçili + ayın son günü, ChargeMate, ChargeSquare, Rotawatt ve WAT salı, PowerŞarj, AOS yıl sonu (kontrol), ZES Pirelli/Metro/Vodafone Red, Mercury (kontrol), Varr (kontrol), Voltrun ve tüm banka kampanyaları (Garanti-Shell/Ovolt, Ziraat, ON, Maximum, VakıfBank, Recycle, Paraf, Paraf Doğal, QNB, World-WAT). Veride olmayanlar: Oncharge Florentia Village AC 8/DC 11, Lumicle Tak-Başlat %10, Eşarj seçili lokasyon 9,90–10,90, AOS Ilgaz Fest DC 9 TL — resmi sayfalar buluttan açılamadı (WebFetch izni reddedildi), bekleyen_kontroller'e bırakıldı. Şarjlan 'Şarjlan'manın Vakti' DC 10,99: resmi site bulunamadı, doğrulanamadı. Voltrun ortak indirimleri (Hankook, Obilet vb.) ayrıntısız, işlenmedi. | Bilgisayardan kontrol (23 Aralık): Oncharge Florentia Village (oncharge.com.tr) ve Lumicle Tak-Başlat %10 (lumicle.com.tr) resmi sitede doğrulandı ve eklendi; Eşarj seçili lokasyon fiyatı kampanya değil liste fiyatı; AOS Ilgaz Fest resmi sitede bulunamadı.",
    "isleme": "2026-12-23T16:40:00+03:00"
+  },
+  {
+   "id": "18050405312831405",
+   "kullanici": "sarjkampanyalari",
+   "kurum": "Şarj kampanyaları (derleme)",
+   "tur": "kesif",
+   "zaman": "2026-12-24T06:35:48+00:00",
+   "eklendi": "2026-12-24T07:03:17+00:00",
+   "permalink": "https://www.instagram.com/p/DhUkp0ojSam/",
+   "medya_turu": "CAROUSEL_ALBUM",
+   "metin": "GioEV'den yılbaşı fırsatı ❗\n\n🗓️24-31 Aralık tarihleri arasında,\n👉Tüm DC şarj sadece 10,99 TL/kWh! \n⚡Yeni yilin enerjisini GIO EV ile yakala...\n\nBilgiler şirketin sayfasından alınmıştır.\nReklam ve işbirliği değildir.\n\ngioevcharger #gioev #yeniyılenerjisi\n#sarjkampayalari #hızlışarj",
+   "medya": [
+    "media/ig_adaylar/18050405312831405_1.jpg",
+    "media/ig_adaylar/18050405312831405_2.jpg",
+    "media/ig_adaylar/18050405312831405_3.jpg",
+    "media/ig_adaylar/18050405312831405_4.jpg"
+   ],
+   "durum": "yeni",
+   "sonuc": null
+  },
+  {
+   "id": "18082747991461771",
+   "kullanici": "sarjkampanyalari",
+   "kurum": "Şarj kampanyaları (derleme)",
+   "tur": "kesif",
+   "zaman": "2026-12-24T06:12:59+00:00",
+   "eklendi": "2026-12-24T07:03:18+00:00",
+   "permalink": "https://www.instagram.com/p/DhUiCvUjSYO/",
+   "medya_turu": "CAROUSEL_ALBUM",
+   "metin": "Ctg Elektrik Türsan Dinlenme Tesisiyle birlikte Ömerli lokasyonunda da DC şarj fiyatı yıl sonuna kadar 9.99 TL ⚡\n\n🫰 İndirim şarj işlemi sonunda otomatik  uygulanıyor kampanya seçilmesine gerek yok. \n\n👉 Reklam ve işbirliği değildir.\n\n#ctgsarj ctgelektrik ctgsarj #ömerli #dchızlışarj #sarjkampanyaları",
+   "medya": [
+    "media/ig_adaylar/18082747991461771_1.jpg",
+    "media/ig_adaylar/18082747991461771_2.jpg",
+    "media/ig_adaylar/18082747991461771_3.jpg"
+   ],
+   "durum": "yeni",
+   "sonuc": null
   }
  ]
 }

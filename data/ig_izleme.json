@@ -12,13 +12,15 @@
     "17878085121602025",
     "17870212929696672",
     "18109327115351690",
-    "17916922548571734"
+    "17916922548571734",
+    "18050405312831405",
+    "18082747991461771"
    ],
    "son_kontrol": "2026-12-24",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 38558
+   "takipci": 38563
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -36,7 +38,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 26943
+   "takipci": 26942
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -60,7 +62,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9372
+   "takipci": 9373
   },
   "astorsarj": {
    "goruldu": [
@@ -115,7 +117,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 15979
+   "takipci": 15978
   },
   "chargesquare": {
    "goruldu": [
@@ -132,7 +134,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1172
+   "takipci": 1171
   },
   "trugocharging": {
    "goruldu": [
@@ -149,7 +151,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37863
+   "takipci": 37868
   },
   "varrcomtr": {
    "goruldu": [
@@ -184,7 +186,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3606
+   "takipci": 3607
   },
   "aostechnologytr": {
    "goruldu": [
@@ -280,7 +282,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188349
+   "takipci": 188356
   },
   "aksasarj": {
    "goruldu": [
@@ -299,7 +301,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2179
+   "takipci": 2178
   },
   "zeplinenerji": {
    "goruldu": [
@@ -352,7 +354,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 31845
+   "takipci": 31846
   },
   "esarj": {
    "goruldu": [
@@ -371,7 +373,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23611
+   "takipci": 23612
   },
   "voltrunnet": {
    "goruldu": [
@@ -425,6 +427,23 @@
    "hata": null,
    "ad": "5 Şarj",
    "takipci": 6910
+  },
+  "gioevcharger": {
+   "goruldu": [
+    "18136861120773550",
+    "17907223581373730",
+    "18151983991499525",
+    "18150050872502906",
+    "18058208261776950",
+    "17896952685559589",
+    "18085140446155342",
+    "18001197707952832"
+   ],
+   "son_kontrol": "2026-12-24",
+   "durum": "ok",
+   "hata": null,
+   "ad": "GİOev Araç Şarj İstasyonları",
+   "takipci": 4545
   }
  },
  "guncelleme": "2026-12-24"
