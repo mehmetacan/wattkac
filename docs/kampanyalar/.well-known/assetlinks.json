@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.wattkac.app",
+      "sha256_cert_fingerprints": [
+        "27:1F:EE:5F:16:A7:42:49:BA:38:7E:0F:8B:6D:1E:A3:2A:2E:69:D4:DE:2D:BB:E1:B8:53:55:5A:D1:B1:FA:F6",
+        "F4:B8:83:36:54:CD:1C:80:7A:8E:77:0D:AC:FB:E6:EC:C6:23:0B:60:6E:27:CA:BA:B8:4F:D1:BA:7F:34:FD:F9",
+        "1A:60:F2:A7:0C:EB:F3:43:4D:96:3E:2B:3D:3A:96:BC:5E:DC:2C:D6:93:01:0A:B6:8B:CB:A3:AC:49:B1:BD:34",
+        "7A:2F:88:73:14:F5:27:CD:1C:2F:D9:EA:C1:EA:0C:6D:67:3F:03:B9:23:29:E2:9A:3D:C7:F9:19:50:E0:D8:32"
+      ]
+    }
+  }
+]
