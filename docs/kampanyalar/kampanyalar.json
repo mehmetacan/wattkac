@@ -1647,19 +1647,19 @@
           "big": "DC 9,90 TL/kWh",
           "kisa": "Seçili istasyonlarda",
           "herkese": true,
-          "det": "Seçili 8 istasyonda DC şarj AC fiyatına · Aralık boyunca (liste DC 14,90)",
+          "det": "Seçili 19 istasyonda DC şarj AC fiyatına · yıl sonuna kadar (liste DC 14,90)",
           "son": "31 Aralık",
           "link": "https://varr.com.tr/tr/kampanyaniz-varr-92",
           "bas": "2026-12-01",
           "bit": "2026-12-31",
-          "kosul": "Aralık 2026 boyunca yalnızca listedeki istasyonlarda DC şarj 9,90 TL/kWh (AC fiyatı): Çetin ve Akifoğulları Tarım (Niğde), Karabelen - Fettahoğlu Ulu Zeytin (Manavgat), Büyüksoylu Otomotiv (Menemen), Hampton By Hilton Denizli, L'aura Garden İAOSB (Çiğli), ALOSBİ Otel Bölgesi (Aliağa), Bod-Room Petrol Akhisar, Aytemiz Merpez Petrol (Köyceğiz). Kaynak: varr.com.tr 'Kampanyanız varr!' duyurusu ve kampanya görseli (1 Aralık 2026).",
+          "kosul": "Yıl sonuna (31 Aralık 2026) kadar yalnızca listedeki istasyonlarda DC şarj 9,90 TL/kWh (AC fiyatı): İzmir: L'aura Garden İAOSB, Büyüksoylu Otomotiv, Sahra Sultan, Altınyunus Otel DC, Oğuzhan Özkaya Eğitim Kurumları, B.Equine Range Hotel & Riding Club; Samsun: Sevgi Cafe, Samulaş Büyük Cami Yeraltı Otoparkı; Aydın: MAIA Luxury Beach Hotel, Aymira Hotel & Spa; Ankara: Yaşar Centre; Bolu: Hampton By Hilton Bolu; Denizli: Hampton By Hilton Denizli; Sakarya: Rest&More by Dedeman Sakarya Erenler; Antalya: Karabelen - Fettahoğlu Ulu Zeytin; Fethiye: Ölüdeniz Manzara Hotel; Akhisar: Bod-Room Petrol Akhisar; Nevşehir: Mustafa Cappadocia Resort; Niğde: Çetin ve Akifoğulları Tarım. Kaynak: varr.com.tr 'Kampanyanız varr!' duyurusu ve kampanya görseli (23 Aralık 2026'da güncellenmiş).",
           "eklendi": "2026-12-01"
         }
       ],
       "banks": [],
       "cover": {
         "big": "DC 9,90 TL/kWh",
-        "sub": "Seçili 8 istasyonda DC, AC fiyatına",
+        "sub": "Seçili 19 istasyonda DC, AC fiyatına",
         "son": "31 Aralık"
       }
     },
