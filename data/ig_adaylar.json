@@ -311,8 +311,9 @@
     "media/ig_adaylar/18135501280863865_2.jpg",
     "media/ig_adaylar/18135501280863865_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "bilgisayarda",
+   "sonuc": "Asplus Şarj 27 Aralık–3 Ocak %15 yılbaşı indirimi (derleme görseli: AC 9,49→8,07, DC 13,90→11,82). asplussarj.com (ana sayfa, /fiyatlar, /duyurular) buluttan açıldı, kampanya yok; derleme 'şirketin Instagram hesabından' diyor, resmi Instagram buluttan okunamıyor. Bilgisayardan kontrole bırakıldı (2026-12-24-asplus-yilbasi).",
+   "isleme": "2026-12-24T14:25:00+00:00"
   },
   {
    "id": "18134335006848628",
@@ -329,8 +330,9 @@
     "media/ig_adaylar/18134335006848628_2.jpg",
     "media/ig_adaylar/18134335006848628_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "GIO EV 24–31 Aralık tüm DC'lerde 10,99 TL/kWh kampanyası veride (gioev own, eklendi 2026-12-24). Yeni bilgi yok.",
+   "isleme": "2026-12-24T14:25:00+00:00"
   },
   {
    "id": "18102676043662544",
@@ -345,8 +347,9 @@
    "medya": [
     "media/ig_adaylar/18102676043662544_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Eşarj Mobil uygulama yenilemesi tanıtımı; kampanya yok.",
+   "isleme": "2026-12-24T14:25:00+00:00"
   },
   {
    "id": "17917397409486650",
@@ -361,8 +364,9 @@
    "medya": [
     "media/ig_adaylar/17917397409486650_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "OtoPriz uygulama genel tanıtımı; kampanya yok.",
+   "isleme": "2026-12-24T14:25:00+00:00"
   },
   {
    "id": "18164930377502838",
@@ -377,8 +381,9 @@
    "medya": [
     "media/ig_adaylar/18164930377502838_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Shell ClubSmart yakıt alımına Marvel oyuncak çekilişi; şarj kampanyası değil.",
+   "isleme": "2026-12-24T14:25:00+00:00"
   }
  ]
 }

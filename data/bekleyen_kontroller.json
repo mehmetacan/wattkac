@@ -3146,6 +3146,19 @@
    "durum": "tamam",
    "sonuc": "ctgelektrik.com/kampanyalar'da yalnızca eski 'Şarjda %10 İndirim Zamanı!' (24–30 Eylül 2026); Ömerli/Türsan 9,99 kampanyası ve liste fiyatı sitede yok. Aday 'dogrulanamadi' yapıldı, veriye yazılmadı.",
    "isleme": "2026-12-24T09:06:00+00:00"
+  },
+  {
+   "id": "2026-12-24-asplus-yilbasi",
+   "url": "https://asplussarj.com/",
+   "amac": "aday",
+   "kurum": "As Plus Şarj",
+   "ilgili": "aday:18135501280863865",
+   "aranan": "As Plus Şarj'ın kendi sitesinde ya da resmi Instagram hesabında: 27 Aralık 2026 – 3 Ocak 2027 arasında şarjlarda %15 yılbaşı indirimi var mı (derleme görseli: AC 9,49→8,07, DC 13,90→11,82 TL/kWh); tüm istasyonlarda mı, uygulama/koşul var mı; birebir alıntı. Not: sitede (ana sayfa, /fiyatlar, /duyurular) buluttan bakıldı, kampanya yok; derleme hesap kaynağı 'şirketin Instagram hesabı' diyor, resmi Instagram buluttan okunamıyor.",
+   "eklendi": "2026-12-24T17:25:00+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
   }
  ]
 }
