@@ -398,8 +398,9 @@
    "medya": [
     "media/ig_adaylar/18145184557641708_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Astor Şarj uygulama fiyatı AC 8,99 / DC 10,90 TL hatırlatması; veride (astor own, 31 Aralık'a kadar). Yeni bilgi (tarih/oran değişikliği) yok.",
+   "isleme": "2026-12-24T17:15:00+00:00"
   },
   {
    "id": "17999711400116794",
@@ -414,8 +415,9 @@
    "medya": [
     "media/ig_adaylar/17999711400116794_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "GIO EV 24–31 Aralık tüm DC'lerde 10,99 TL/kWh yılbaşı kampanyası veride (gioev own, eklendi 2026-12-24). Gönderideki tarih, oran ve 13,73 TL standart fiyat veriyle aynı; yeni bilgi yok.",
+   "isleme": "2026-12-24T17:15:00+00:00"
   },
   {
    "id": "18428237773154214",
@@ -430,8 +432,9 @@
    "medya": [
     "media/ig_adaylar/18428237773154214_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "GIO EV yılbaşı DC 10,99 TL/kWh (24–31 Aralık) duyurusu; veride (gioev own). Yeni bilgi yok.",
+   "isleme": "2026-12-24T17:15:00+00:00"
   },
   {
    "id": "17895892413460639",
@@ -446,8 +449,9 @@
    "medya": [
     "media/ig_adaylar/17895892413460639_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "TokenFlex kullanıcılarına WAT Mobilite'de %5 indirim; veride (bankalar → tokenflex, 15.12.2026–31.01.2027, eklendi 2026-12-22). Yeni bilgi yok.",
+   "isleme": "2026-12-24T17:15:00+00:00"
   },
   {
    "id": "17885668479543153",
@@ -465,8 +469,9 @@
     "media/ig_adaylar/17885668479543153_3.jpg",
     "media/ig_adaylar/17885668479543153_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "TokenFlex Doğum Günü (kurumsal hediye bakiyesi) tanıtımı; şarj kampanyası değil.",
+   "isleme": "2026-12-24T17:15:00+00:00"
   }
  ]
 }
