@@ -100,6 +100,7 @@ SECILI = pathlib.Path("data/secili_istasyonlar.json")  # yalnızca seçili istas
 SECILI_AG = {"otopriz": r"otopriz|dicle kok", "enyakit": r"en ?yakit", "otowatt": r"\botowatt\b|\baydem plus enerji"}
 SAATLI = pathlib.Path("data/saatli_tarife.json")  # saate göre fiyatın (ör. gece tarifesi) yalnızca listedeki istasyonlarda geçerli olduğu ağlar
 SAATLI_AG = {"shell": r"\bshell\b", "mypower": r"\bmy ?power\b"}
+KONUM_ELLE = pathlib.Path("data/konum_elle.json")  # EPDK koordinatı yanlış, doğru yeri resmi kaynakla doğrulanan istasyonlar
 KAPALI = pathlib.Path("data/kapali_istasyonlar.json")  # kapandığı doğrulanan ama kaynakta hâlâ görünen istasyonlar
 SITE_TARIFE = pathlib.Path("data/site_tarifesi.json")  # konut sitelerine özel indirimli fiyat (ad deseniyle)
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site/istasyonlar.json")
@@ -176,7 +177,8 @@ def main():
     poi = json.loads(POI.read_text(encoding="utf-8")) if POI.exists() else {}
     osm = json.loads(OSM.read_text(encoding="utf-8"))["istasyonlar"] if OSM.exists() else []
     ocm = json.loads(OCM.read_text(encoding="utf-8"))["istasyonlar"] if OCM.exists() else []
-    epdk = list(epdk_kayitlari())
+    elle = {x["e"]: (x["a"], x["o"]) for x in json.loads(KONUM_ELLE.read_text(encoding="utf-8"))["istasyonlar"]} if KONUM_ELLE.exists() else {}
+    epdk = [x[:6] + (elle.get(x[0], x[6]),) + x[7:] for x in epdk_kayitlari()]
 
     # Konum denetimi: hatalı koordinatlar birleştirmeden önce düzeltilir ya da çıkarılır (mükerrer eşleşmesi de doğru konumla yapılır)
     ilk = {}
@@ -628,7 +630,7 @@ def eid_ekle(recs):
     grid = e.izgara_olustur([tuple(x) for x in json.loads(e.KOPYA.read_text(encoding="utf-8"))])
     n = 0
     for r in recs:
-        eid = e.en_yakin(r["a"], r["o"], grid)
+        eid = e.kimlik(r, grid)
         if eid:
             r["eid"] = eid; n += 1
         else:

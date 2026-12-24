@@ -83,6 +83,16 @@ def en_yakin(lat, lng, grid):
     return en_iyi if en_uzak <= ESIK_M else None
 
 
+ELLE = KOK / "data" / "konum_elle.json"
+ESKI_KONUM = {x["e"]: x["epdk"] for x in json.loads(ELLE.read_text(encoding="utf-8"))["istasyonlar"]} if ELLE.exists() else {}
+
+
+def kimlik(ist, grid):
+    """Konumu elle düzeltilen istasyon Şarj@TR'de hâlâ eski yerinde olabilir: önce oraya, sonra şimdiki yerine bakılır."""
+    eski = ESKI_KONUM.get(ist.get("e"))
+    return (eski and en_yakin(*eski, grid)) or en_yakin(ist["a"], ist["o"], grid)
+
+
 def main():
     sarjtr = cek()
     if not sarjtr:
@@ -103,7 +113,7 @@ def main():
         if not lat or not lng:
             ist.pop("eid", None)
             continue
-        eid = en_yakin(lat, lng, grid)
+        eid = kimlik(ist, grid)
         if eid:
             ist["eid"] = eid
             eslesen += 1
