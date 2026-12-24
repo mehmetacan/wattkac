@@ -14,9 +14,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18103620887404910",
   "hata": null,
   "id": "oncharge_post",
   "tip": "karusel",
@@ -28,7 +28,8 @@
   "alt": [
    "Oncharge yazısı ve 'DC 11,00 TL/kWh' başlığı. İstanbul Florentia Village istasyonunda yeni yıl indirimi, 15 Aralık – 2 Ocak; AC 9,99'dan 8,00'e, DC 13,50'den 11,00 TL/kWh'ye."
   ],
-  "aciklama": "⚡ Oncharge'tan yeni yıl şarj indirimi: Florentia Village'da DC 11,00 TL/kWh!\n\n📍 İstanbul, Florentia Village istasyonu\n📅 15 Aralık 2026 – 2 Ocak 2027\n\n💰 DC hızlı şarj 13,50 → 11,00 TL/kWh\n💰 AC şarj 9,99 → 8,00 TL/kWh\n(Oncharge'ın genel fiyatlarına göre, KDV dahil)\n\n📲 Kod gerekmez; şarjı QR kodla ya da Oncharge kartla başlat. Başlatma ücreti yok. İndirimli fiyat yalnızca Florentia Village'da, diğer Oncharge istasyonlarında genel fiyat geçerli.\n\nİstanbul'daki tüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Florentia Village'a yolu düşen arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#oncharge #istanbul #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+  "aciklama": "⚡ Oncharge'tan yeni yıl şarj indirimi: Florentia Village'da DC 11,00 TL/kWh!\n\n📍 İstanbul, Florentia Village istasyonu\n📅 15 Aralık 2026 – 2 Ocak 2027\n\n💰 DC hızlı şarj 13,50 → 11,00 TL/kWh\n💰 AC şarj 9,99 → 8,00 TL/kWh\n(Oncharge'ın genel fiyatlarına göre, KDV dahil)\n\n📲 Kod gerekmez; şarjı QR kodla ya da Oncharge kartla başlat. Başlatma ücreti yok. İndirimli fiyat yalnızca Florentia Village'da, diğer Oncharge istasyonlarında genel fiyat geçerli.\n\nİstanbul'daki tüm istasyonlar ve fiyatlar haritada: wattkac.com\n\nKaydet 🔖 Florentia Village'a yolu düşen arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#oncharge #istanbul #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+  "paylasim_zamani": "2026-12-24T09:30:05+00:00"
  },
  {
   "grup": "2026-12-25-oncharge",
