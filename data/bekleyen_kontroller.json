@@ -2116,9 +2116,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: şarjla ilgili 'Ovolt'ta 350 TL ve üzeri alışverişe 75 TL bonus' ve 'Shell Recharge'da 500 TL ve üzeri alışverişe %50 bonus' (ikisi de veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-ziraat-bankasi",
@@ -2129,9 +2129,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: yalnızca 'Elektrikli Şarj İstasyonlarında 750 TL Jest Lira' (veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-yapi-kredi",
@@ -2142,9 +2142,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: yalnızca WAT Mobilite 435 TL Worldpuan (Aralık, veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-qnb",
@@ -2155,9 +2155,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: yalnızca 'Elektrikli Araç Şarj İstasyonlarında 500 TL'ye Varan ParaPuan' (veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-kuveyt-turk",
@@ -2168,9 +2168,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Kart kampanyaları sayfasında şarj/elektrikli araç kampanyası yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-ziraat-katilim",
@@ -2181,9 +2181,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: güncel olan yalnızca '...750 TL Bankkart Lira!' (-5, veride); diğerleri arşiv. Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-vakif-katilim",
@@ -2194,9 +2194,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Kampanya listesinde (ilk 2 sayfa) şarj kampanyası yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-n-kolay",
@@ -2207,9 +2207,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Kampanyalar sayfasında şarj kampanyası yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-zes",
@@ -2220,9 +2220,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: Vodafone Red, Vodafone Pay, Pirelli, Anadolu Sigorta, TAV, Metro veride; '21 Aralık En Uzun Gece' (21–22 Aralık) bitti; Voltify 'Kampanya tarihi: 1 Ağustos – 30 Haziran 2026' eski. Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-otopriz",
@@ -2233,9 +2233,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: Obilet, seçili istasyon %30 (Aralık), Favori İstasyon (veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-ovolt",
@@ -2246,9 +2246,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Duyurular: yalnızca 'Yeni Üyelere Özel 50 TL VoltPuan Kampanyası' (veride). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-wat-mobilite",
@@ -2259,9 +2259,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Liste: KoçAilem, TokenFlex, World 435 TL (Aralık), Salı Mode ON, Ford %4 veride; diğerleri eski (ör. 250 kWh: 1–31 Temmuz 2026). Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-aksa-sarj",
@@ -2272,9 +2272,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Biçen Plaza %15 veride; Duru Park '12.11.2026 – 12.12.2026', Karaköprü '26.10.2026 – 26.11.2026', 29 Ekim bitti. Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-liste-beefull",
@@ -2285,9 +2285,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-24T07:07:27+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "En yeni: Sigortam.net sigorta indirimi (şarj indirimi değil); 'Şarjda 500 TL'ye Varan İndirim' 'Kampanya 31 Temmuz 2026 tarihine kadar geçerlidir' eski. Yeni kampanya yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-is-bankasi-maximum",
@@ -2298,9 +2298,9 @@
    "aranan": "ZES'te %30 indirim kampanyası güncel mi; tarih, oran, üst sınır (bulunduğu yer: WebSearch: Maximum elektrikli şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:09+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: sayfa maximum.com.tr/kampanyalar listesine yönlendiriyor, kampanya yayında değil. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-is-bankasi-maximum-2",
@@ -2311,9 +2311,9 @@
    "aranan": "Shell Recharge noktalarında indirim kampanyası güncel mi; tarih, oran (bulunduğu yer: WebSearch: Maximum elektrikli şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:09+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: 'Kampanya Bulunamadı.' Son dönem '01 Haziran 2026 Shell Recharge Noktalarında %50 İndirim Fırsatı'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-halkbank-paraf",
@@ -2324,9 +2324,9 @@
    "aranan": "200 TL ParafPara şarj kampanyası güncel mi; tarih (bulunduğu yer: WebSearch: Paraf elektrikli araç şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:09+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '1-30 Nisan 2026 tarihleri arasında ... toplam 200 TL ParafPara'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-halkbank-paraf-2",
@@ -2337,9 +2337,9 @@
    "aranan": "500 TL ParafPara şarj kampanyası güncel mi; tarih (bulunduğu yer: WebSearch: Paraf elektrikli araç şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:09+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '01-30 Eylül 2025 tarihleri arasında ... toplam 500 TL ParafPara'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-vakifbank",
@@ -2350,9 +2350,9 @@
    "aranan": "Şarj istasyonu %20 indirim (40904) güncel mi; tarih (bulunduğu yer: WebSearch: Vakıfkart elektrikli şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:09+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '25-27 Eylül 2026 tarihleri arasında seçili elektrikli şarj istasyonlarında ... %20'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-vakif-katilim",
@@ -2363,9 +2363,9 @@
    "aranan": "VKart ile Şarj Et Yola Devam Et (_2) güncel mi; tarih, oran (bulunduğu yer: WebSearch: Vakıf Katılım VKart şarj kampanya)",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '31 Ocak 2026 tarihine kadar ... %20, toplamda 500 TL'ye varan iade'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-teb",
@@ -2376,9 +2376,9 @@
    "aranan": "TEB ticari banka kartıyla Eşarj %20 indirim güncel mi; tarih, koşul (ticari kart) (bulunduğu yer: WebSearch: kredi kartı elektrikli araç şarj istasyonu kampanya)",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '15 Ekim - 31 Aralık 2023 tarihleri arasında ... %20 indirim'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-kia-voltrun",
@@ -2389,9 +2389,9 @@
    "aranan": "Kia Fan Premium üyelerine Voltrun %20 indirim güncel mi; tarih (arac: Kia) (bulunduğu yer: WebSearch: elektrikli araç şarj desteği kampanya)",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski: '1-31 Aralık 2024 tarihleri arasında Kia Fan ... %20 indirim'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-petrol-ofisi",
@@ -2402,9 +2402,9 @@
    "aranan": "Kampanya e-POwer şarjı kapsıyor mu, güncel mi; tarih (bulunduğu yer: WebSearch: elektrikli araç şarj kampanya)",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "eski ve e-POWER değil: Borusan EnBW '5' ünitelerinde Tchibo kahve, '1 Mayıs – 31 Temmuz 2026'. Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-ovolt",
@@ -2415,9 +2415,9 @@
    "aranan": "Ovolt 'Şarj Günü' her ayın 12'sinde %12 indirim sürüyor mu (Para Dergi 9.12.2026 haberinden ipucu); resmi duyuru, bitiş (bulunduğu yer: WebSearch: elektrikli araç şarj kampanyası (genel))",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "ovolt.com.tr ana sayfa ve duyurularda 'Şarj Günü'/%12 duyurusu yok (yalnızca 50 TL VoltPuan). Resmi kaynakta doğrulanamadı, eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kesif-lumicle",
@@ -2428,9 +2428,9 @@
    "aranan": "Salı günlerine özel %10 indirim var mı (Para Dergi 9.12.2026 ipucu); tarih, koşul (bulunduğu yer: WebSearch: elektrikli araç şarj kampanyası (genel))",
    "eklendi": "2026-12-24T07:14:10+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "lumicle.com.tr ana sayfa ve kampanyalarda salı %10 yok; yalnızca 'Tak-Başlat %10 İndirim' (veride). Eklenmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-garanti-bbva",
@@ -2441,9 +2441,9 @@
    "aranan": "'75 TL bonus' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'1 - 31 Aralık 2026' · 'Ovolt'ta tek seferde gerçekleştirilen, 350 TL ve üzeri harcamaya 75 TL bonus', toplam 750 TL. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-yapi-kredi",
@@ -2454,9 +2454,9 @@
    "aranan": "'435 TL Worldpuan' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerli olacaktır.' 400 TL+ harcamaya 100 TL, toplam 435 TL Worldpuan. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-halkbank",
@@ -2467,9 +2467,9 @@
    "aranan": "'%10 indirim' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride –)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Paraf Doğal ile Elektrikli Araç Şarj İstasyonu harcamalarınızda %10 indirim fırsatı!' ayda en fazla 300 TL; süre yok. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-halkbank-2",
@@ -2480,9 +2480,9 @@
    "aranan": "'75 TL ParafPara' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.' 350 TL+ harcamaya 75 TL, toplam 450 TL ParafPara. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ziraat-bankasi",
@@ -2493,9 +2493,9 @@
    "aranan": "'%20 Jest Lira' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'1-31 Aralık 2026 tarihleri arasında ... her ödemenizde %20, toplam 750 TL Jest Lira'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ziraat-katilim",
@@ -2506,9 +2506,9 @@
    "aranan": "'%20 Bankkart Lira' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-08–2027-01-07)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'8 Aralık 2026 - 7 Ocak 2027 tarihleri arasında ... %20, toplam 750 TL Bankkart Lira'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-vakifbank",
@@ -2519,9 +2519,9 @@
    "aranan": "'%20 indirim' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'1-31 Aralık 2026 tarihleri arasında ... seçili elektrikli şarj istasyonlarından yapacağınız harcamaların %20'si'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-vakifbank-2",
@@ -2532,9 +2532,9 @@
    "aranan": "'%20 indirim' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Recycle Card: '1-31 Aralık 2026 tarihleri arasında ... %20'si değerinde ekstre indirimi'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-on-dijital",
@@ -2545,9 +2545,9 @@
    "aranan": "'%20 iade' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'01.12.2026 00:01 ile 31.12.2026 23:59' · '%20'si, en fazla 500 TL iade'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-qnb",
@@ -2558,9 +2558,9 @@
    "aranan": "'50 TL ParaPuan' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.' her 750 TL+ harcamaya 50 TL, toplam 500 TL ParaPuan. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-qnb-2",
@@ -2571,9 +2571,9 @@
    "aranan": "'125 mil' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 1 – 31 Aralık 2026 tarihleri arasında geçerlidir.' Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-is-bankasi",
@@ -2584,9 +2584,9 @@
    "aranan": "'%20 MaxiPuan' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2027-01-04)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'1 Aralık 2026 – 4 Ocak 2027' · her 400 TL+ ödemeye %20, toplam 500 TL MaxiPuan (TROY logolu kartlar). Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-shell-recharge",
@@ -2597,9 +2597,9 @@
    "aranan": "'%50 bonus' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'01 Aralık – 31 Aralık 2026 ... Garanti BBVA kredi kartları ile 500 TL ve üzeri ... %50 bonus', en fazla 750 TL. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-opet-mobil-ultrasarj",
@@ -2610,9 +2610,9 @@
    "aranan": "'200 TL market puanı' kampanyası sürüyor mu; tarih (birebir alıntı), oran ve üst sınır veriyle aynı mı (veride 2026-09-18–2027-01-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'31 Ocak 2027 tarihine kadar Opet Mobil'den Ultraşarj ile şarj ... 200 TL değerinde Opet market puan'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-esarj",
@@ -2623,9 +2623,9 @@
    "aranan": "'%10 Eşarj Puan' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-07-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Allianz: 'Kampanya 01.07.2026-31.12.2026 tarihleri arasında geçerlidir.' 400 TL+ şarja %10 Eşarj Puan. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes",
@@ -2636,9 +2636,9 @@
    "aranan": "'%15 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-02-16–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'16 Şubat 2026 – 31 Aralık 2026' · kodla her şarja %15 indirim. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes-2",
@@ -2649,9 +2649,9 @@
    "aranan": "'%15 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-05-05–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "TAV Passport: '5 Mayıs 2026 – 31 Aralık 2026' · ayda bir kez %15. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes-3",
@@ -2662,9 +2662,9 @@
    "aranan": "'%15 nakit iade' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-07-24–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'24.07.2026 - 31.12.2026' · her harcamada %15, en fazla 500 TL nakit iade. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes-4",
@@ -2675,9 +2675,9 @@
    "aranan": "'1.250 TL şarj desteği' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-02–2026-12-30)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'2 Kasım – 30 Aralık 2026' · 1.250 TL şarj desteği (4 Pirelli ELECT lastik). Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes-5",
@@ -2688,9 +2688,9 @@
    "aranan": "'30 kWh şarj hediyesi' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-10-30–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya, 31 Aralık 2026 tarihlerine kadar ... 30 kWh şarj hediyesi'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-zes-6",
@@ -2701,9 +2701,9 @@
    "aranan": "'%10 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –2027-03-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Anadolu Sigorta: 'Kampanya, 31 Mart 2027 tarihine kadar geçerlidir.' %10, ayda bir. Veriyle aynı (not: ZES'in kendi sayfası '20.01.2026-31.12.2026' yazıyor).",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-voltrun",
@@ -2714,9 +2714,9 @@
    "aranan": "'AC'de %15 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Sayfa yayında: 'Evim + İşyerim Kampanyası – Seçtiğiniz İki İstasyonda İndirim Fırsatı!', '%15 İNDİRİMLİ AC Şarj İşlemlerinde'; süre yazmıyor. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otopriz",
@@ -2727,9 +2727,9 @@
    "aranan": "'%30 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 31 Aralık 2026 saat 23:59'a kadar geçerlidir.' 45 ilde seçili istasyonlarda %30. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otopriz-2",
@@ -2740,9 +2740,9 @@
    "aranan": "'DC'de %30 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-30–)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Her Ayın Son Günü Artık \"Ayın Otopriz Günü\"' · DC %30, otomatik. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otopriz-3",
@@ -2753,9 +2753,9 @@
    "aranan": "'DC'de %10 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'2 DC ... favori istasyonun olarak belirle ... otomatik %10 indirim'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otopriz-4",
@@ -2766,9 +2766,9 @@
    "aranan": "'Doğum gününde %20' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Sayfa yayında: 'doğum gününüzün bulunduğu ay içerisinde ... bir şarj işleminde %20 indirim'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otopriz-5",
@@ -2779,9 +2779,9 @@
    "aranan": "'Obilet indirim kodu' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-09-18–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 18 Eylül – 31 Aralık 2026 tarihleri arasında geçerlidir.' 500 TL+ şarja Obilet kodu. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ovolt",
@@ -2792,9 +2792,9 @@
    "aranan": "'50 TL VoltPuan' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-10-15–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya, 15 Ekim 2026 – 31 Aralık 2026 tarihleri arasında geçerlidir.' Yeni üyeye 50 TL VoltPuan. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-shell-recharge-2",
@@ -2805,9 +2805,9 @@
    "aranan": "'Gece tarifesi' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-01–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Fiyat tarifesi sayfasında tarife ayrıntısı yok ('Fiyat Tarifesi sayfamızı ziyaret edebilirsiniz' dışında içerik yok). Gece tarifesi kullanıcı istisnasıyla doğrulanmış; veri değiştirilmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-varr",
@@ -2818,9 +2818,9 @@
    "aranan": "'DC 9,90 TL/kWh' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-01–2026-12-31); kayıt kontrol:true, resmi sitede doğrulanırsa kontrol silinir",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Resmi sayfadaki görsel (varr.com.tr/files/…23-12-2026): 'YIL SONUNA KADAR KAMPANYAMIZ VARR · AC FİYATINA DC 9.90 TL · Seçili İstasyonlarımızda Geçerlidir'. Doğrulandı, kontrol alanı silindi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-wat-mobilite",
@@ -2831,9 +2831,9 @@
    "aranan": "'Her salı %10 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-17–2026-12-29)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'17 Kasım 2026 – 29 Aralık 2026 tarihleri arasındaki salı günlerinde' %10. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-wat-mobilite-2",
@@ -2844,9 +2844,9 @@
    "aranan": "'Ford'a %4 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-03–2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya 3.11.2026 – 31.12.2026 tarihine kadar geçerlidir.' Ford'a %4. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-wat-mobilite-3",
@@ -2857,9 +2857,9 @@
    "aranan": "'%12 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "KoçAilem kodu '%12 oranındaki indirim'; kod alındığı ayın sonuna kadar, her ay yenilenir; süre yok. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-wat-mobilite-4",
@@ -2870,9 +2870,9 @@
    "aranan": "'%5 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-15–2027-01-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Kampanya, 15.12.2026–31.01.2027 tarihleri arasında geçerlidir.' TokenFlex %5. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-enyakit",
@@ -2883,9 +2883,9 @@
    "aranan": "'200 kWh'ye 15 Starbucks yıldızı' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-01–2027-04-30)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Sayfa yayında: 'her 200 kWh şarj tüketimi karşılığında 1 adet Starbucks Stars Code' (15 yıldız); metinde bitiş tarihi yok. Veri değiştirilmedi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-otowatt",
@@ -2896,9 +2896,9 @@
    "aranan": "'%25 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-11-25–2026-12-24); bugün bitiyor: uzatıldı mı (uzatıldıysa yeni bitiş)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'25 Kasım 2026 saat 00.00 ile 24 Aralık 2026 saat 23.59 tarihleri arasında geçerlidir.' Bugün son gün; veriyle aynı (yarınki taramada çıkar).",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-powersarj",
@@ -2909,9 +2909,9 @@
    "aranan": "'DC 10,90 TL/kWh' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-10–2027-01-01)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Fiyatlandırma sayfası: 'AC ... ₺9,90 kWh', 'DC ... ₺10,90 kWh'; sayfada tarih yok. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-oncharge",
@@ -2922,9 +2922,9 @@
    "aranan": "'DC 11,00 TL/kWh' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride 2026-12-15–2027-01-02)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'Florentia Village · Yeni yıl şarj indirimi · 15 Aralık 2026 – 2 Ocak 2027' DC 11,00 TL/kWh (genel 13,50). Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-lumicle",
@@ -2935,9 +2935,9 @@
    "aranan": "'DC'de %10 indirim' kampanyası sürüyor mu; tarih (birebir alıntı) ve oran veriyle aynı mı (veride –2026-12-31)",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'31 Aralık 2026'ya kadar Lumicle DC şarj istasyonlarında Tak-Başlat ... %10 indirim'. Veriyle aynı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-aos-technology",
@@ -2948,9 +2948,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-19",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Sitede fiyat yayımlanmıyor (sayfada TL/kWh yok). Fiyata dokunulmadı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-arcona",
@@ -2961,9 +2961,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'9,90 TL/kWh', '12,95 TL/kWh', işgaliye '3,00 TL/dk'. Değişiklik yok; kontrol tarihi güncellendi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-as-plus-sarj",
@@ -2974,9 +2974,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'AC Tip 22 KW Soket - 9.49 ₺ / kWh', 'DC Tip 60/120/180 KW Soket - 13.90 ₺ / kWh'. DC 12,49 → 13,90 güncellendi.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-bolgem-mobilite",
@@ -2987,9 +2987,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "acilamadi",
+   "sonuc": "Sayfa açılmadı: bolgem.com.tr TLS sertifikası geçersiz (ERR_CERT_DATE_INVALID).",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-checkpoint",
@@ -3000,9 +3000,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "checkpoint.com.tr/fiyatlandirma'ya yönleniyor: '9,49₺ / kWh', '7,89₺ / kWh', '1 Mart 2026 tarihinden itibaren geçerli · KDV dâhil'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ekos-mobility",
@@ -3013,9 +3013,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'9,99 TL/kWh', '14,99 TL/kWh', 'Fiyatlarımıza KDV dahildir.' Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ecobox",
@@ -3026,9 +3026,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'9.29 TL/kWh', '11.90 TL/kWh', 'Tüm fiyatlarımıza KDV dahildir.' Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-gioev",
@@ -3039,9 +3039,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'30 Eylül 2026 tarihli güncel fiyatlamadır.' 'Standart tarife 13,73 TL/kWh', AC 'Standart tarife 9,99'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-geta-charge",
@@ -3052,9 +3052,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'AC Tip 2 soketler 9,90 TL/kWh', 'DC CCS soketler 13,90 TL/kWh'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-hizzlan",
@@ -3065,9 +3065,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'AC Soket: 9.99 TL / kWh', 'DC Soket: 12.99 TL / kWh'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kes",
@@ -3078,9 +3078,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'tüm AC soketler 11.00 TL / kWh', 'tüm DC Soketler 13.00 TL / kWh', KDV dahil. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-karkin-enerji",
@@ -3091,9 +3091,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'AC Şarj Fiyatı: 9₺ / kWh', 'DC Şarj Fiyatı: 11₺ / kWh'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-kofteci-yusuf-sarj",
@@ -3104,9 +3104,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'9,95 TL / kWh', '14,98TL / kWh'. Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-minus-energy",
@@ -3117,9 +3117,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "acilamadi",
+   "sonuc": "Tarayıcı minusenergy.net'e gitmeyi reddetti (site izni yok olabilir): minusenergy.net.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-obisarj",
@@ -3130,9 +3130,9 @@
    "aranan": "AC/DC TL/kWh fiyatı (KDV dahil, birebir alıntı), geçerlilik tarihi; veride kontrol 2026-11-20",
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "'₺10,99 /kWh', '₺15,95 /kWh', 'Tüm fiyatlarımıza KDV dahildir.' Değişiklik yok.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   },
   {
    "id": "2026-12-24-ctg-omerli",
@@ -3143,9 +3143,9 @@
    "aranan": "CTG Elektrik'in kendi sitesinde ya da resmi Instagram hesabında: Ömerli (Ömerli Migros, Çekmeköy) ve Türsan Dinlenme Tesisi istasyonlarında yıl sonuna (31 Aralık 2026) kadar DC 9,99 TL/kWh (%20 indirim, liste 12,49) kampanyası var mı; başlangıç tarihi, birebir alıntı. Ayrıca ağın AC/DC liste fiyatı (tarifeler.json'da CTG kaydı yok). Not: buluttan ctgelektrik.com http↔https yönlendirme döngüsüne giriyor.",
    "eklendi": "2026-12-24T10:11:00+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "ctgelektrik.com/kampanyalar'da yalnızca eski 'Şarjda %10 İndirim Zamanı!' (24–30 Eylül 2026); Ömerli/Türsan 9,99 kampanyası ve liste fiyatı sitede yok. Aday 'dogrulanamadi' yapıldı, veriye yazılmadı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   }
  ]
 }

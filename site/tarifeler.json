@@ -685,7 +685,7 @@
         "max": 13.9
       },
       "kaynak": "https://getacharge.com.tr/fiyatlar/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "getacharge",
@@ -703,7 +703,7 @@
         "max": 13.73
       },
       "kaynak": "https://gioev.com/fiyatlandirma",
-      "kontrol": "2026-12-23",
+      "kontrol": "2026-12-24",
       "gecerlilik": "2026-09-30",
       "adlar": [
         "GIOEV"
@@ -787,16 +787,17 @@
         "max": 9.49
       },
       "dc": {
-        "min": 12.49,
-        "max": 12.49
+        "min": 13.9,
+        "max": 13.9
       },
       "kaynak": "https://asplussarj.com/fiyatlar",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "ASPLUS",
         "AS PLUS"
-      ]
+      ],
+      "not": "AC 7,5/11/22 kW 9,49, DC 60/120/180 kW 13,90 TL/kWh (24 Aralık 2026). Sayfada KDV bilgisi yok."
     },
     "Şarjstop": {
       "ac": {
@@ -843,7 +844,7 @@
         "max": 13
       },
       "kaynak": "https://kessarj.com/fiyat-ve-tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "KES",
@@ -878,8 +879,8 @@
         "min": 9.49,
         "max": 9.49
       },
-      "kaynak": "https://checkpointsarj.com.tr/fiyatlandirma",
-      "kontrol": "2026-11-20",
+      "kaynak": "https://checkpoint.com.tr/fiyatlandirma",
+      "kontrol": "2026-12-24",
       "gecerlilik": "2026-03-01",
       "adlar": [
         "CheckPoint"
@@ -915,7 +916,7 @@
         "max": 12.99
       },
       "kaynak": "https://hizzlan.com/ucretlendirme-ve-tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "HIZZLAN Charge N'Drive",
@@ -1216,7 +1217,7 @@
         "max": 14.99
       },
       "kaynak": "https://ekosmobility.com/fiyatlandirma/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "EKOS",
@@ -1358,7 +1359,7 @@
         "max": 12.95
       },
       "kaynak": "https://arconasarj.com/tarife",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "AARCONA",
@@ -1565,7 +1566,7 @@
         "max": 11.9
       },
       "kaynak": "https://www.ecoboxsarj.com/tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "ECOBOX"
@@ -1704,7 +1705,7 @@
         "max": 11
       },
       "kaynak": "https://karkinenerji.com.tr/guncel-sarj-fiyatlari/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "ACROBAT",
@@ -1811,7 +1812,7 @@
         "max": 15.95
       },
       "kaynak": "https://obisarj.com/tarifeler/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "Obişarj"
@@ -1864,7 +1865,7 @@
         "max": 14.98
       },
       "kaynak": "https://kofteciyusufsarj.com/fiyat",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-24",
       "gecerlilik": null,
       "adlar": [
         "KÖFTECİ YUSUF"

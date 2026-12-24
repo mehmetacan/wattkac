@@ -292,9 +292,9 @@
     "media/ig_adaylar/18082747991461771_2.jpg",
     "media/ig_adaylar/18082747991461771_3.jpg"
    ],
-   "durum": "bilgisayarda",
-   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. İddia: CTG Elektrik Ömerli (Ömerli Migros) ve Türsan istasyonlarında 31 Aralık'a kadar DC 9,99 TL/kWh (%20, liste 12,49). CTG'nin resmi sitesi (ctgelektrik.com) buluttan açılamadı (yönlendirme döngüsü), web aramasında resmi duyuru bulunamadı; bilgisayardan kontrole bırakıldı (bekleyen_kontroller: 2026-12-24-ctg-omerli). Veriye yazılmadı.",
-   "isleme": "2026-12-24T10:11:00+03:00"
+   "durum": "dogrulanamadi",
+   "sonuc": "Derleme (keşif) gönderisi, kaynak değil. CTG Elektrik'in resmi sitesinde (ctgelektrik.com/kampanyalar, bilgisayardan açıldı) Ömerli/Türsan DC 9,99 TL/kWh kampanyası yok; sitede yalnızca eski 24–30 Eylül 2026 %10 kampanyası var. Veriye yazılmadı.",
+   "isleme": "2026-12-24T09:06:00+00:00"
   }
  ]
 }
