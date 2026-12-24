@@ -2819,7 +2819,7 @@
    "eklendi": "2026-12-24T07:14:34+03:00",
    "ekleyen": "gunluk",
    "durum": "tamam",
-   "sonuc": "Resmi sayfadaki görsel (varr.com.tr/files/…23-12-2026): 'YIL SONUNA KADAR KAMPANYAMIZ VARR · AC FİYATINA DC 9.90 TL · Seçili İstasyonlarımızda Geçerlidir'. Doğrulandı, kontrol alanı silindi.",
+   "sonuc": "Resmi sayfadaki görsel (varr.com.tr/files/…23-12-2026): 'YIL SONUNA KADAR KAMPANYAMIZ VARR · AC FİYATINA DC 9.90 TL · Seçili İstasyonlarımızda Geçerlidir'. Doğrulandı, kontrol alanı silindi. | Ek (ikinci bilgisayar çalışması): kampanya görseli (23.12.2026 yüklenmiş) artık 19 istasyon listeliyor; data/secili_istasyonlar.json → varr ve kampanya metni 19 istasyonla güncellendi (ALOSBİ Otel Bölgesi ve Aytemiz Merpez Petrol listeden çıkmış).",
    "isleme": "2026-12-24T09:06:00+00:00"
   },
   {

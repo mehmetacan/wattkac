@@ -857,28 +857,8 @@
   "kaynak": "https://varr.com.tr/tr/kampanyaniz-varr-92",
   "baslik": "Seçili istasyonlarda AC fiyatına DC şarj (9,90 TL/kWh)",
   "bitis": "31 Aralık 2026",
-  "not": "Liste Varr'ın kampanya görselinden elle girildi (1 Aralık 2026).",
+  "not": "Liste Varr'ın kampanya görselinden elle girildi (görsel 23 Aralık 2026'da güncellenmiş; 24 Aralık 2026'da işlendi).",
   "istasyonlar": [
-   {
-    "il": "Niğde",
-    "ilce": "",
-    "ad": "Çetin ve Akifoğulları Tarım"
-   },
-   {
-    "il": "Antalya",
-    "ilce": "Manavgat",
-    "ad": "Karabelen"
-   },
-   {
-    "il": "İzmir",
-    "ilce": "Menemen",
-    "ad": "Büyüksoylu Otomotiv"
-   },
-   {
-    "il": "Denizli",
-    "ilce": "",
-    "ad": "Hampton by Hilton Denizli"
-   },
    {
     "il": "İzmir",
     "ilce": "Çiğli",
@@ -886,8 +866,78 @@
    },
    {
     "il": "İzmir",
-    "ilce": "Aliağa",
-    "ad": "ALOSBİ Otel Bölgesi"
+    "ilce": "Menemen",
+    "ad": "Büyüksoylu Otomotiv"
+   },
+   {
+    "il": "İzmir",
+    "ilce": "",
+    "ad": "Sahra Sultan"
+   },
+   {
+    "il": "İzmir",
+    "ilce": "",
+    "ad": "Altınyunus Otel DC"
+   },
+   {
+    "il": "İzmir",
+    "ilce": "",
+    "ad": "Oğuzhan Özkaya Eğitim Kurumları"
+   },
+   {
+    "il": "İzmir",
+    "ilce": "",
+    "ad": "B.Equine Range Hotel & Riding Club"
+   },
+   {
+    "il": "Samsun",
+    "ilce": "",
+    "ad": "Sevgi Cafe"
+   },
+   {
+    "il": "Samsun",
+    "ilce": "",
+    "ad": "Samulaş Büyük Cami Yeraltı Otoparkı"
+   },
+   {
+    "il": "Aydın",
+    "ilce": "",
+    "ad": "MAIA Luxury Beach Hotel"
+   },
+   {
+    "il": "Aydın",
+    "ilce": "",
+    "ad": "Aymira Hotel & Spa"
+   },
+   {
+    "il": "Ankara",
+    "ilce": "",
+    "ad": "Yaşar Centre"
+   },
+   {
+    "il": "Bolu",
+    "ilce": "",
+    "ad": "Hampton by Hilton Bolu"
+   },
+   {
+    "il": "Denizli",
+    "ilce": "",
+    "ad": "Hampton by Hilton Denizli"
+   },
+   {
+    "il": "Sakarya",
+    "ilce": "Erenler",
+    "ad": "Rest&More by Dedeman Sakarya Erenler"
+   },
+   {
+    "il": "Antalya",
+    "ilce": "Manavgat",
+    "ad": "Karabelen"
+   },
+   {
+    "il": "Muğla",
+    "ilce": "Fethiye",
+    "ad": "Ölüdeniz Manzara Hotel"
    },
    {
     "il": "Manisa",
@@ -895,9 +945,14 @@
     "ad": "Bod-Room Petrol Akhisar"
    },
    {
-    "il": "Muğla",
-    "ilce": "Köyceğiz",
-    "ad": "Aytemiz Merpez Petrol"
+    "il": "Nevşehir",
+    "ilce": "",
+    "ad": "Mustafa Cappadocia Resort"
+   },
+   {
+    "il": "Niğde",
+    "ilce": "",
+    "ad": "Çetin ve Akifoğulları Tarım"
    }
   ]
  }
