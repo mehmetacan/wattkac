@@ -1,6 +1,6 @@
 // Alt pencereyi sürükleme: tutamaktan ve istasyon detayının başlığından her yöne, parmakla pencerenin her yerinden.
 // Sürüklerken yalnızca alt pencereye ve üstündeki düğmelere transform yazılır (yerleşim hesabı yok, kare başına bir kez);
-// bırakınca en yakın konuma (hızlı fırlatmada hareket yönündeki konuma) geçilir ve CSS geçişi oradan devam eder.
+// bırakınca çekildiği yöndeki konuma geçilir (lib/sheet.ts) ve CSS geçişi oradan devam eder.
 import { useEffect, type RefObject } from "react"
 import { hedefKonum, surBasla, surIlerle, type Nokta, type Surukleme } from "@/lib/sheet"
 import { E, M, genis, gorunumOlcusu, panelSirasi, panelYuksekligi } from "../cekirdek/depo"
@@ -36,7 +36,7 @@ function yaz(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
 
 function birak(sheet: HTMLElement, ust: HTMLElement | null, x: Hal) {
   cancelAnimationFrame(x.kare)
-  const hedef = hedefKonum(x.sira, x.st, x.h, x.hiz)
+  const hedef = hedefKonum(x.sira, x.st, x)
   for (const el of [sheet, ust]) {
     if (!el) continue
     el.classList.remove("surukle")
@@ -104,6 +104,8 @@ const CEKME_PX = 120
 type Parmak = {
   x: number
   y: number
+  /** Dokunma anı (pencerenin hızı buradan ölçülür). */
+  t: number
   /** yok: yön belli değil; yatay: çip satırı kayıyor; kaydir: içerik kayıyor; surukle: pencere parmağı izliyor */
   is: "yok" | "yatay" | "kaydir" | "surukle"
   /** İçerik kaydırılırken listenin başına gelindiği andaki parmak yeri. */
@@ -116,8 +118,16 @@ const icerikBasta = () => (E.shb?.scrollTop ?? 0) <= 0
 const pencereMi = (hedef: EventTarget | null, dy: number) =>
   M.s !== "full" || (dy > 0 && (!(hedef instanceof Node && E.shb?.contains(hedef)) || icerikBasta()))
 
+/** Yana kayan çip satırları. */
+const YANA_KAYAN = ".sortbar, .sbcevre, .uygsec, .ysk"
+/** Parmak yana kayabilen bir satırda mı: başka yerde çapraz başlayan çekiş de pencereyi oynatır. */
+function yanaKayar(hedef: EventTarget | null) {
+  const el = hedef instanceof Element ? hedef.closest(YANA_KAYAN) : null
+  return !!el && el.scrollWidth > el.clientWidth
+}
+
 function isBelirle(p: Parmak, hedef: EventTarget | null, t: Touch): Parmak["is"] {
-  const dx = Math.abs(t.clientX - p.x)
+  const dx = yanaKayar(hedef) ? Math.abs(t.clientX - p.x) : 0
   const dy = t.clientY - p.y
   if (Math.max(dx, Math.abs(dy)) < YON_PX) return "yok"
   if (dx > Math.abs(dy)) return "yatay"
@@ -140,7 +150,7 @@ function govdeDinle(sh: HTMLElement, s: Surucu, signal: AbortSignal) {
     birakPencere()
     const t = e.touches[0]
     const olur = e.touches.length === 1 && !genis() && !tutulan(e.target) && !(e.target as Element).closest("input")
-    p = olur ? { x: t.clientX, y: t.clientY, is: "yok", basta: null } : null
+    p = olur ? { x: t.clientX, y: t.clientY, t: e.timeStamp, is: "yok", basta: null } : null
   }
   const move = (e: TouchEvent) => {
     if (!p) return
@@ -148,7 +158,7 @@ function govdeDinle(sh: HTMLElement, s: Surucu, signal: AbortSignal) {
     const an = { clientY: t.clientY, timeStamp: e.timeStamp }
     if (p.is === "yok") {
       p.is = isBelirle(p, e.target, t)
-      if (p.is === "surukle") s.basla(an)
+      if (p.is === "surukle") s.basla({ clientY: p.y, timeStamp: p.t })
     }
     if (p.is === "kaydir" && icerikBasta()) p.basta ??= t.clientY
     if (p.is !== "surukle") return

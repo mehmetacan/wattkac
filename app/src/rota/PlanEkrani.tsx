@@ -71,7 +71,7 @@ function Tutamak({
     sheet.current?.classList.remove("surukle")
     sheet.current?.style.removeProperty("transform")
     surdu.current = x.oynadi
-    if (x.oynadi) sec(hedefKonum(SIRA, yuk, x.h, x.hiz))
+    if (x.oynadi) sec(hedefKonum(SIRA, yuk, x))
   }
   const tik = () => {
     if (surdu.current) surdu.current = false

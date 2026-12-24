@@ -183,9 +183,22 @@ function ustBosluk() {
 }
 /** Kapalı alt pencerede görünen başlığın yüksekliği (tutamak; detayda istasyon başlığı da): içerik bu çizginin altından başlar. */
 export const tutamak = () => E.shb?.offsetTop || 64
-/** Görünümün CSS değişkeni; yalnızca değişince yazılır (her yazış haritadaki bütün öğelerin stilini yeniden hesaplatır). */
+/** Alt pencerenin ölçülerini kullanan öğeler (harita.css). */
+const OLCU_SECICI = "#v-harita :is(.sheet, .sh-b, .panel-ust, .mqr, .atif)"
+let olcuStili: CSSStyleDeclaration | null = null
+/** Ölçüler haritanın kendisine yazılsaydı bütün işaretlere miras kalır, istasyon açılırken hepsinin stili yeniden hesaplanırdı. */
+function olcuKurali() {
+  if (olcuStili) return olcuStili
+  const el = document.createElement("style")
+  el.textContent = OLCU_SECICI + "{}"
+  document.head.append(el)
+  const kural = el.sheet?.cssRules[0]
+  if (kural instanceof CSSStyleRule) olcuStili = kural.style
+  return olcuStili
+}
+/** Alt pencerenin CSS ölçüsü; yalnızca değişince yazılır. */
 export function gorunumOlcusu(ad: string, px: number) {
-  const st = E.view?.style
+  const st = olcuKurali()
   if (st && st.getPropertyValue(ad) !== `${px}px`) st.setProperty(ad, `${px}px`)
 }
 /** Yarım pencere içeriğe göre biter (detayda Kampanyaları göster, listede Listele düğmesinin altında); 0 ise oran kullanılır. */
@@ -193,7 +206,7 @@ let yarimPx = 0
 export function yarimAyarla(px: number) {
   yarimPx = px
   if (px) gorunumOlcusu("--yarim", px)
-  else E.view?.style.removeProperty("--yarim")
+  else olcuKurali()?.removeProperty("--yarim")
 }
 export function panelYuksekligi(s: Durum, H: number) {
   if (s === "peek") return tutamak()
