@@ -28,9 +28,10 @@ function sahne({ LOGO, IKON, EKR }) {
       + madde(u, 1.2, 860, "📱", "Android telefonun varsa") + madde(u, 1.9, 1025, "⚡", "Uygulamayı yükle, kullan") + madde(u, 2.6, 1190, "💬", "Gördüğünü bize yaz")
       + maskot(540, 1520 - 12 * zip(u, 1.2), .72, { agiz: "gul", by: -.8, kapak: goz(u) })],
     // 3 · nasıl katılırsın
-    [4.6, u => { const n = Math.floor(kis((u - 1) / .8) * 4), git = yum((u - 2.1) / .3); return zemin(1500) + pop(u, 0, 540, 400, yazi(0, 0, "Katılmak çok kolay", 92)) + pop(u, .3, 540, 560, yazi(0, 0, "Yorumlara", 84, G))
-      + g(540, 760, 1 + .05 * sal(u, 1.1), vurgu(28, "TEST".slice(0, n) + (u < 2.1 && u % .5 < .3 ? "|" : ""), 150, 640, "#fff")) + g(540, 760, 1 + .05 * sal(u, 1.1), kutu(-320, -119, 640, 201, 24, "none", `stroke="${S}" stroke-width="10"`)) + (git > 0 ? pop(u, 2.1, 540, 960, yazi(0, 0, "yaz, sana mesaj atalım", 78)) : "")
-      + pop(u, 2.7, 330, 1160, kutu(-240, -62, 480, 124, 50, T) + yazi(0, 18, "Hoş geldin! 👋", 52, "#fff"), -3) + maskot(650, 1450 - 18 * zip(u, 1.4), .82, { agiz: u > 2.1 ? "dis" : "gul", bx: -.4, by: -.7, kapak: goz(u) }); }],
+    [4.6, u => zemin(1500) + pop(u, 0, 540, 400, yazi(0, 0, "Katılmak çok kolay", 92)) + pop(u, .3, 540, 560, vurgu(0, "Mail adresini", 112, 800)) + pop(u, .6, 540, 715, yazi(0, 0, "özelden gönder 📩", 96))
+      + pop(u, 1, 540, 815, yazi(0, 0, "Google Play'de kullandığın adres", 46, G))
+      + pop(u, 1.5, 680, 940, kutu(-310, -66, 620, 132, 50, "#fff", 'stroke="#DCE3EE" stroke-width="5"') + yazi(0, 17, "adresin@gmail.com", 52), 2)
+      + pop(u, 2.4, 330, 1110, kutu(-240, -62, 480, 124, 50, T) + yazi(0, 18, "Hoş geldin! 👋", 52, "#fff"), -3) + maskot(650, 1450 - 18 * zip(u, 1.4), .82, { agiz: u > 2.4 ? "dis" : "gul", bx: -.4, by: -.7, kapak: goz(u) })],
     // 4 · iPhone: web uygulaması
     [5.2, u => pop(u, 0, 540, 360, yazi(0, 0, "iPhone'un mu var?", 98)) + pop(u, .3, 540, 500, vurgu(0, "Şimdiden kullanabilirsin", 68, 900))
       + g(290 - 500 * (1 - yum(u / .5)), 1090, 1.08, telefon(`<image href="${EKR}" x="-199" y="-424" width="398" height="848" preserveAspectRatio="xMidYMin slice"/>`), -2)
