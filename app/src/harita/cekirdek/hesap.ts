@@ -18,7 +18,7 @@ function akimSec(s: HIst): Akim | null {
 }
 
 /** Uzaklığın ölçüldüğü nokta: aranan yer (yol yokken), konum ya da harita merkezi. */
-const referans = () => (!M.yol && M.yer) || M.me || M.center
+export const referans = () => (!M.yol && M.yer) || M.me || M.center
 
 /** Yol üstündeki konum: başlangıçtan uzaklık (yk) ve yoldan sapma (ys), metre. */
 function yolKonumu(s: HIst) {
@@ -51,7 +51,7 @@ const TURLER = new WeakMap<HIst, { surum: number; t: Turler }>()
 export function campKinds(s: HIst): Turler {
   const onceki = TURLER.get(s)
   if (onceki && onceki.surum === motor.surum) return onceki.t
-  const l = s.camp.filter(c => !s.viaShell?.includes(c))
+  const l = s.camp.filter(c => c.tip === "uygulama" || !s.viaShell?.includes(c))
   const t = {
     ag: l.filter(c => c.tip === "ag" && !motor.K.conditional(c) && akimOk(c, s)),
     bk: l.filter(c => c.tip === "banka" || (c.tip === "uygulama" && !!c.kart)),

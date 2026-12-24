@@ -2,12 +2,14 @@
 .as-mik {
   display: grid;
   place-items: center;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
   border: 0;
   border-radius: 50%;
   background: var(--fill-strong);
   color: #211e19;
+  box-shadow: 0 0 0 0.75rem color-mix(in srgb, var(--fill-strong) 18%, transparent);
+  margin: 0.75rem;
 }
 
 .as-mik svg {
@@ -38,24 +40,65 @@
   }
 }
 
-.as-metin {
-  inline-size: 100%;
-  field-sizing: content;
-  min-block-size: 3lh;
-  max-block-size: 7lh;
-  resize: none;
-  padding: 0.6rem 0.75rem;
+.as-form {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Yazı kutusu: gönder düğmesi içinde, cümle uzadıkça büyür. */
+.as-kutu {
+  display: flex;
+  align-items: end;
+  gap: 0.25rem;
+  padding: 0.3rem;
   border: 1px solid var(--input);
-  border-radius: 0.75rem;
+  border-radius: 1.75rem;
+  background: var(--secondary);
+}
+
+.as-kutu:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.as-metin {
+  flex: 1;
+  min-inline-size: 0;
+  field-sizing: content;
+  min-block-size: 2.75rem;
+  max-block-size: 8.5rem;
+  resize: none;
+  padding: 0.6rem 0.25rem 0.6rem 0.9rem;
+  border: 0;
+  outline: 0;
   background: transparent;
   color: var(--foreground);
   font: inherit;
   font-size: 1rem;
+  line-height: 1.5;
 }
 
-.as-metin:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
+.as-gonder {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-strong);
+  color: #211e19;
+}
+
+.as-gonder svg {
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+}
+
+.as-gonder:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
 }
 
 /* Yanıt: yazı, istasyon satırları ve sıradaki adımlar. */
@@ -84,7 +127,7 @@
   }
 }
 
-/* Örnek cümleler ve yer seçenekleri. */
+/* Birden çok yer uyunca seçenekler. */
 .as-secenek {
   inline-size: 100%;
   min-block-size: 2.75rem;

@@ -11,7 +11,8 @@ const GIT =
 /** "gitme", "Google Haritalar'ı açma": kimse siteden çıkarılmaz. */
 const VAZGEC = / (?:gitmek istemi\w*|(?:gitme|acma|gonderme|goturme|baslatma)(?: |$))/
 const ISTASYONA = / (?:istasyon|sarj|unite|cihaz)\w*[ae](?= )/
-const EN = / en (?:yakin|ucuz|guclu|hizli|uygun|hesapli|ekonomik|yuksek)\w*(?= )/
+const EN =
+  / en (?:yakin|ucuz|guclu|hizli|uygun|hesapli|ekonomik|yuksek|karli|avantajli|indirimli|cok indirim|cok kazan)\w*(?= )| (?:bana uygun|oner|onerir|onerin)\w*(?= )/
 const COGUL =
   / (?:istasyonlar\w*|olanlar\w*|yerler\w*|cihazlar\w*|noktalar\w*|sirala\w*|listele\w*|hepsi\w*|once)(?= )| en (?:yakin|ucuz)\w* \d/
 /** Tek istasyon isteniyor: haritada o istasyon açılır. */

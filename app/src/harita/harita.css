@@ -695,8 +695,7 @@
     margin-top: 0;
   }
 
-  /* Sağ altta üst üste: asistan (açıksa), konum, altında yardım */
-  .asbtn.mbtn,
+  /* Sağ altta üst üste: konum, altında yardım */
   .locbtn,
   .yrdbtn.mbtn {
     position: absolute;
@@ -708,13 +707,9 @@
     bottom: 68px;
   }
 
-  .asbtn.mbtn {
-    bottom: 122px;
+  /* Üstte, arama kutusu ile profil arasında */
+  .asbtn {
     color: var(--pri);
-  }
-
-  .panel-ust:has(.asbtn) .mapmsg {
-    bottom: 176px;
   }
 
   .yrdbtn {
@@ -724,10 +719,6 @@
   /* Kısa ekranda istasyon açıkken yer dar: yardım gizlenir, konum üstteki süzgeçlere binmesin diye aşağı iner */
   @container (height < 660px) {
     .detay .yrdbtn {
-      display: none;
-    }
-
-    .detay .asbtn {
       display: none;
     }
 

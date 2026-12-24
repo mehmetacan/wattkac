@@ -214,6 +214,9 @@ const SIRALAMA: Record<Siralama, Karsilastir> = {
   kamp: gore(kartli),
 }
 
+/** Seçili sıralamayla: istasyonların uzaklığı ve fiyatı önceden hesaplanmış olmalı. */
+export const sirali = (l: HIst[]) => l.toSorted(SIRALAMA[M.sort])
+
 /**
  * Başka bölüm açıkken haritanın boyutu 0'dır: o sırada görünen alan hesaplanırsa liste ve işaretler boşalır.
  * Gizliyken istenen hesap ve odaklama saklanır, bölüm yeniden görününce yapılır.
@@ -245,7 +248,7 @@ export function refresh() {
   M.brands = [...t.bc].toSorted((x, y) => y[1] - x[1] || trSira(x[0], y[0]))
   for (const s of list) prep(s)
   if (M.sort === "yol" && !M.yol) M.sort = "yakin"
-  M.view = list.toSorted(SIRALAMA[M.sort])
+  M.view = sirali(list)
   M.hesap++
   if (M.sel && !M.filtered.some(s => s.id === M.sel)) M.sel = null
   renderMarkers()

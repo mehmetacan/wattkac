@@ -127,6 +127,7 @@ function HaritaAlani() {
         <div id="map" ref={harita} role="application" aria-label="Şarj istasyonları haritası" />
         <div className="ov mtop">
           <AramaKutusu />
+          <AsistanDugmesi />
           <ProfilBaglantisi sinif="mbtn pfl" />
         </div>
         <AramaSonuclari />
@@ -134,7 +135,6 @@ function HaritaAlani() {
         <YukleDugmesi />
         <HizliFiltre />
         <div className="panel-ust" ref={ust}>
-          <AsistanDugmesi />
           <KonumDugmesi />
           <YardimDugmesi />
           <Ileti />

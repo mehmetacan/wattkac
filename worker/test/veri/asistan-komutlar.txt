@@ -168,6 +168,14 @@ bonus veren istasyonlar|FIND_CAMPAIGN|{"kampanya":true}
 Ziraat Katılım kampanyası|FIND_CAMPAIGN|{"banka":["ziraatkatilim"]}
 Paraf kartıma indirim|FIND_CAMPAIGN|{"banka":["halkbank"]}
 kartımla en ucuz istasyon|SORT_STATIONS|{"sira":"kamp"}
+profilimdeki karta göre bana en uygun istasyonu bul|SORT_STATIONS|{"sira":"kamp","tek":true}
+kartıma göre en uygun istasyonu bul|SORT_STATIONS|{"sira":"kamp","tek":true}
+bana en uygun istasyona git|SEARCH_NEARBY|{"sira":"kamp","git":true}
+kayıtlı kartıma göre istasyon öner|SORT_STATIONS|{"sira":"kamp","tek":true}
+bankama göre en ucuz yer|SORT_STATIONS|{"sira":"kamp","tek":true}
+profilimdeki bankaya göre en ucuz trugo|FILTER_STATIONS|{"ag":["Trugo"],"sira":"kamp","tek":true}
+garanti bbva kartıma göre en ucuz istasyonu bul|FIND_CAMPAIGN|{"banka":["garanti"],"sira":"kamp","tek":true}
+yüzde 50 indirimli istasyonlar|FIND_CAMPAIGN|{"sarj":null}
 kampanyayla en ucuz istasyon|SORT_STATIONS|{"sira":"kamp"}
 yakınımda indirimli istasyon|FIND_CAMPAIGN|{"kampanya":true}
 Ankara'da kampanyalı istasyonlar|SEARCH_LOCATION|{"yer":"Ankara","kampanya":true}

@@ -99,6 +99,14 @@ export function appPrice(b: VeriBaglami, s: Hesap, c: Kamp, r: number) {
   return { v: (ek && s.net ? s.net.v : liste) * (1 - r), ek }
 }
 
+/** Kart ya da uygulama kampanyasıyla fiyat; burada geçmiyorsa null. */
+function teklifFiyati(b: Baglam, s: Hesap, c: Kamp, r: number) {
+  // Shell sahasındaki Trugo: Shell Recharge uygulamasıyla ödenince uygulamanın kampanyası liste fiyatına uygulanır
+  // (14,98 → 7,49); Trugo'nun kendi indirimi ve Shell'in öbür kampanyaları geçmez
+  if (shelldenGelen(s, c)) return c.tip === "uygulama" ? { v: (s.price?.v ?? 0) * (1 - r), ek: false } : null
+  return c.tip === "uygulama" ? appPrice(b, s, c, r) : cardPrice(s, c, r)
+}
+
 /** Profildeki kart ya da uygulama kampanyasıyla en düşük fiyat. */
 export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
   if (!s.price) return null
@@ -106,8 +114,9 @@ export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
   for (const c of stationOffers(b, s)) {
     if (c.tip === "ag") continue
     const r = campRate(c)
-    if (!r || bankCond(b, c) || shelldenGelen(s, c)) continue
-    const k = c.tip === "uygulama" ? appPrice(b, s, c, r) : cardPrice(s, c, r)
+    if (!r || bankCond(b, c)) continue
+    const k = teklifFiyati(b, s, c, r)
+    if (!k) continue
     if (!best || k.v < best.v) best = { v: k.v, r, c, ek: k.ek }
   }
   return best

@@ -50,6 +50,20 @@ export function rotaDisi(k: Komut) {
   return M.all.filter(s => (ag.size && !ag.has(s.brand)) || (ek && ekDisi(ek, s))).map(s => s.id)
 }
 
+/** Fiyat kişinin kartıyla hesaplanabilir mi: söylenen banka, söylenmediyse herhangi bir kart ya da uygulama profilde. */
+export function kartVar(k: Komut) {
+  const { banka, uyg } = motor.K.profil
+  return k.banka.length ? k.banka.some(b => banka.includes(b)) : !!(banka.length || uyg.length)
+}
+
+/** İstenen sıralama. Profilde kart varsa "en ucuz", kişinin gerçekten ödeyeceği kartlı fiyata göredir. */
+export function siraSec(k: Komut) {
+  const fiyat = k.sira === "ucuz" || k.sira === "kamp" || (!k.sira && k.kampanya)
+  if (!fiyat) return k.sira
+  if (kartVar(k)) return "kamp"
+  return k.sira && "ucuz"
+}
+
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
   const f = yeni ? bosFiltre() : M.f

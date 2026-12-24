@@ -4,7 +4,7 @@ import { bastan } from "../cekirdek/suzme"
 import type { Yer, Yol } from "../cekirdek/tipler"
 import { yerAc } from "../cekirdek/yer"
 import type { Komut } from "./istek"
-import { musaitSuz, suz } from "./komutSuz"
+import { musaitSuz, siraSec, suz } from "./komutSuz"
 import { yolKur } from "../cekirdek/yol"
 
 const SAPMA_BEKLE_MS = 20_000
@@ -60,7 +60,7 @@ export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut, not
   await yolKur(y, { menzil })
   // Konum izni yoksa ya da varış çok yakınsa yol kurulmaz: nedeni yer kartında yazar
   if (M.yol === onceki) return
-  if (k.sira === "ucuz") M.sort = "ucuz"
+  M.sort = siraSec(k) ?? M.sort
   suz(k, false)
   if (!(await sapmaBitti(M.yol))) return
   bastan()

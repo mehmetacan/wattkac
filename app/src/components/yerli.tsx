@@ -1,6 +1,6 @@
 // Yerli HTML denetimleri, shadcn görünümünde (modern-web-guidance: native dialog, range, switch, radio).
 // Radix'in div tabanlı Dialog/Sheet/Slider/Switch/ToggleGroup bileşenleri yerine bunlar kullanılır.
-import { useEffect, useEffectEvent, useId, useRef } from "react"
+import { useEffect, useEffectEvent, useId, useState, useRef } from "react"
 import type { ComponentProps, ReactNode } from "react"
 import { IC } from "@/components/simge"
 import { cn } from "@/lib/utils"
@@ -55,6 +55,19 @@ export function usePencere(acik: boolean, kapat: () => void, o: { ilkOdak?: stri
   return ref
 }
 
+const BilgiDugmesi = ({ id, acik, degis }: { id: string; acik: boolean; degis: (v: boolean) => void }) => (
+  <button
+    type="button"
+    className="wk-ikon -mt-1"
+    aria-label="Bilgi"
+    aria-expanded={acik}
+    aria-controls={id}
+    onClick={() => degis(!acik)}
+  >
+    {IC.bilgi}
+  </button>
+)
+
 /* Alttan açılan pencere: başlık, kaydırılan içerik ve alt satır. */
 export function AltPencere({
   acik,
@@ -64,6 +77,7 @@ export function AltPencere({
   children,
   alt,
   ilkOdak,
+  bilgi,
 }: {
   acik: boolean
   kapat: () => void
@@ -72,9 +86,12 @@ export function AltPencere({
   children: ReactNode
   alt?: ReactNode
   ilkOdak?: string
+  /** ⓘ düğmesine dokununca başlığın altında açılan açıklama. */
+  bilgi?: string
 }) {
   const ref = usePencere(acik, kapat, { ilkOdak }),
     id = useId()
+  const [bilgiAcik, setBilgiAcik] = useState(false)
   return (
     <dialog ref={ref} className="wk-alt" aria-labelledby={id} {...({ closedby: "any" } as object)}>
       <div className="wk-alt-ic">
@@ -85,10 +102,20 @@ export function AltPencere({
             </h1>
             {aciklama && <p className="text-sm text-muted-foreground">{aciklama}</p>}
           </div>
+          {bilgi && <BilgiDugmesi id={`${id}-b`} acik={bilgiAcik} degis={setBilgiAcik} />}
           <button type="button" className="wk-ikon -mt-1 -mr-1" aria-label="Kapat" onClick={() => ref.current?.close()}>
             {IC.x}
           </button>
         </header>
+        {bilgi && (
+          <p
+            id={`${id}-b`}
+            hidden={!bilgiAcik}
+            className="mx-5 mb-3 rounded-xl bg-secondary p-3 text-[13px] leading-relaxed"
+          >
+            {bilgi}
+          </p>
+        )}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-3">{children}</div>
         {alt && <footer className="px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{alt}</footer>}
       </div>

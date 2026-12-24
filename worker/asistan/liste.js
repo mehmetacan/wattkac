@@ -43,7 +43,13 @@ const YER_AD = {
   kofteciyusuf: "Köfteci Yusuf",
   starbucks: "Starbucks",
 }
-const SIRA_AD = { ucuz: "en ucuz önce", pahali: "en pahalı önce", guc: "en güçlü önce", yakin: "en yakın önce" }
+const SIRA_AD = {
+  ucuz: "en ucuz önce",
+  pahali: "en pahalı önce",
+  guc: "en güçlü önce",
+  yakin: "en yakın önce",
+  kamp: "kartınla en ucuz önce",
+}
 const gucAd = g => [
   g?.enAz ? `${g.enAz} kW ${g.dahil ? "ve üzeri" : "üzeri"}` : "",
   g?.enCok ? `en fazla ${g.enCok} kW` : "",

@@ -141,7 +141,7 @@ export const DOLGU = new Set(
   soyler hey wattkac asistan arac aracim araba arabam arabami elektrikli almak alayim alabilirim alacagim olayim
   fiyat fiyati fiyata fiyatli gore guc gucu gucunde siralasana kadar daha cok en bul onume onumde onumdeki kart karti
   kartim kartimla kartla kartlarim kartlari kartli ederim ettir durak duragi duraklar yolda yolum yolumu yolumun
-  yol yolu yolun yoldan kullanmaliyim kullanayim kullansam konumuna konumunu konumu beni detayac acar gonder gonderir baslat tanesine tanesini noktasi noktasina noktasini hadi haydi yiyeyim yiyelim sectigim secili actigim oraya direk direkt dogrudan birine`.split(
+  yol yolu yolun yoldan kullanmaliyim kullanayim kullansam konumuna konumunu konumu beni detayac acar gonder gonderir baslat tanesine tanesini noktasi noktasina noktasini hadi haydi yiyeyim yiyelim sectigim secili actigim oraya karta kartta kartin kartimin kartimda kartimdaki kartimi bankam bankama bankamin bankaya profil profilim profilime profilimdeki profildeki profilimde kayitli gelir etsem uygulamasi uygulamasinda uygulamasindaki uygulamasiyla uygulama uygulamada uygulamayla oner onerir onerin onerisi oneri tavsiye karli avantajli kazandiran uygun gecerli gecen direk direkt dogrudan birine`.split(
     /\s+/,
   ),
 )

@@ -8,6 +8,7 @@ import { pretty, siniflar } from "@/lib/metin"
 import type { Kamp } from "@/motor/kampanya"
 import { motor } from "../cekirdek/depo"
 import { kampSayilari } from "../cekirdek/detay"
+import { kampAraci } from "../cekirdek/kampanya"
 import { selectStation } from "../cekirdek/secim"
 import type { HIst } from "../cekirdek/tipler"
 import { sapmaTxt } from "../cekirdek/sapma"
@@ -46,15 +47,14 @@ function CevreEmoji({ y }: { y: number }) {
 function FiyatVeren({ c }: { c: Kamp }) {
   if (c.tip === "uygulama" && !c.kart)
     return (
-      <span className="tag uy" title={`${c.kurum} uygulamasıyla`}>
+      <span className="tag uy" title={kampAraci(c)}>
         {IC.uygulama}
         {c.kurum.split(" ")[0]}
       </span>
     )
   const banka = c.tip === "uygulama" && c.kart ? motor.K.bankName(c.kart) : c.kurum
-  const title = c.tip === "uygulama" ? `${c.kurum} uygulaması + ${banka} kartınla` : `${c.kurum} kartınla`
   return (
-    <span className="tag bk" title={title}>
+    <span className="tag bk" title={kampAraci(c)}>
       {IC.banka}
       {banka.split(" ")[0]}
     </span>

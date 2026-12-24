@@ -21,3 +21,10 @@
 - "Ankara yolundaki en ucuz istasyona git" yol üstü listesini açar, istasyonu kendisi seçip yola çıkarmaz.
 - Tarayıcı yeni sekmeye izin vermezse Google Haritalar aynı sekmede açılır.
 - Gerçek telefonda denenmedi; Google Haritalar'ın açılması testlerde adres yakalanarak doğrulandı.
+
+## Karta göre en uygun istasyon
+
+- Fiyat, profildeki kart ve uygulamalarla hesaplanır; cümlede söylenen banka profilde yoksa kartlı fiyat gösterilmez, bu söylenir.
+- Bonus veren kampanyada (ör. Shell Recharge + Garanti) gösterilen fiyat etkin maliyettir: kasada liste fiyatı ödenir. En az harcama, katılım ve kalan sınır kişi için bilinmez.
+- "En ucuz / en uygun tek istasyon" önce 10 km'de, yoksa 30 ve 100 km'de aranır; her km uzaklık fiyata 0,15 TL/kWh ekler (30 kWh'lik şarjda gidiş dönüşün yaklaşık bedeli, varsayım).
+- Bir banka söylenince süzgeç, bankanın oranı en yüksek kampanyasıdır; öbür kampanyaları sayıyla belirtilir.

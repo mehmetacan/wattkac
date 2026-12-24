@@ -65,6 +65,27 @@ test("en yakın istasyonu göster: tek istasyon haritada açılır, siteden çı
   expect(await acilan()).toEqual([])
 })
 
+test("karta göre en uygun: tek istasyon açılır, fiyatı ve nedeni yazılır; kart yoksa söylenir", async ({ page }) => {
+  const d = await ac(page, false)
+  await soyle(d, "profilimdeki karta göre bana en uygun istasyonu bul")
+  await expect(d).toBeHidden()
+  await expect(page.locator(".dhead")).toBeVisible()
+  await expect(page.locator("#mapmsg")).toContainText(/ km: [\d,]+ TL\/kWh.*Profilinde kart seçili değil/)
+})
+
+test("açıklama bilgi düğmesinin arkasında; düğme arama kutusu ile profil arasında", async ({ page }) => {
+  const d = await ac(page, false)
+  const dugme = page.getByRole("button", { name: "Asistan: ne istediğini söyle" })
+  const sol = async (l: typeof dugme) => (await l.boundingBox())?.x ?? NaN
+  expect(await sol(dugme)).toBeGreaterThan(await sol(page.getByRole("search")))
+  expect(await sol(dugme)).toBeLessThan(await sol(page.locator(".mtop .pfl")))
+  await dugme.click()
+  const yazi = d.getByText(/Cümlen sunucumuzda anlaşılır/)
+  await expect(yazi).toBeHidden()
+  await d.getByRole("button", { name: "Bilgi" }).click()
+  await expect(yazi).toBeVisible()
+})
+
 for (const [cumle, ag] of [
   ["en yakın DC istasyon konumuna git", null],
   ["en yakın Trugo'ya git", /trugo/i],

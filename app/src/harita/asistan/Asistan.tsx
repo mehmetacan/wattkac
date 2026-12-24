@@ -1,8 +1,7 @@
 // Asistan penceresi: cümle yazılır ya da söylenir ve yapılır; sonuç haritada, rota planında ya da Google Haritalar'da açılır.
 import { useId, useRef, useState } from "react"
-import { Loader2 } from "lucide-react"
+import { ArrowUp, Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
-import { Button } from "@/components/ui/button"
 import { AltPencere } from "@/components/yerli"
 import { an } from "@/lib/olay"
 import { M } from "../cekirdek/depo"
@@ -14,12 +13,6 @@ import { Onay } from "./Onay"
 import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
 
-const ORNEKLER = [
-  "En yakın DC istasyona git",
-  "Yakınımdaki 180 kW ve üzeri istasyonlar",
-  "Ankara'ya rota planla ve Google Haritalar'da aç",
-  "Isparta yolunda yemek yiyebileceğim istasyonlar",
-]
 const EN_COK = 400
 
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
@@ -83,7 +76,7 @@ function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boole
   const ses = useDinle(soyle)
   if (!ses.var) return null
   return (
-    <div className="grid justify-items-center gap-1">
+    <div className="grid justify-items-center gap-3">
       <button
         type="button"
         className="as-mik"
@@ -94,49 +87,35 @@ function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boole
       >
         <U id="s-mik" />
       </button>
-      <p role="status" className="text-[13px] text-muted-foreground">
+      <p role="status" className="text-center text-[15px] font-semibold">
         {ses.ileti || "Dokun ve söyle"}
       </p>
     </div>
   )
 }
 
-const Ornekler = ({ sec }: { sec: (m: string) => void }) => (
-  <ul aria-label="Örnekler" className="grid gap-2">
-    {ORNEKLER.map(o => (
-      <li key={o}>
-        <button type="button" className="as-secenek" onClick={() => sec(o)}>
-          “{o}”
-        </button>
-      </li>
-    ))}
-  </ul>
-)
-
-function Soru({ h, formId, kapat }: { h: Hal; formId: string; kapat: () => void }) {
+function Soru({ h, kapat }: { h: Hal; kapat: () => void }) {
   const id = useId()
   const gonder = (e: React.FormEvent) => {
     e.preventDefault()
     void h.gonder(h.metin)
   }
   return (
-    <form id={formId} className="space-y-4" onSubmit={gonder} noValidate>
+    <form className="as-form" onSubmit={gonder} noValidate>
       <Yanit r={h.sonuc} soyle={h.soyle} kapat={kapat} />
       <Mikrofon soyle={h.soyle} kapali={h.bek} />
-      <div className="grid gap-1">
-        <label htmlFor={id} className="text-[13.5px] font-medium">
-          Ne istiyorsun?
-        </label>
+      <div className="as-kutu">
         <textarea
           id={id}
           className="as-metin"
-          rows={2}
+          rows={1}
           maxLength={EN_COK}
           enterKeyHint="send"
           autoComplete="off"
+          aria-label="Ne istiyorsun?"
           aria-describedby={`${id}-h`}
           aria-invalid={!!h.hata}
-          placeholder="ör. Ankara'ya gidiyorum, şarjım %40, durduğum yerde restoran olsun"
+          placeholder="ör. Kartıma en uygun istasyona git"
           value={h.metin}
           onChange={e => h.setMetin(e.target.value)}
           onKeyDown={e => {
@@ -145,41 +124,34 @@ function Soru({ h, formId, kapat }: { h: Hal; formId: string; kapat: () => void 
             e.currentTarget.form?.requestSubmit()
           }}
         />
-        <p id={`${id}-h`} role="alert" className="text-sm font-semibold text-warn empty:hidden">
-          {h.hata}
-        </p>
+        <button
+          type="submit"
+          className="as-gonder"
+          aria-label={h.bek ? "Anlamaya çalışıyorum…" : "Gönder"}
+          disabled={h.bek}
+        >
+          {h.bek ? <Loader2 className="animate-spin" aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
+        </button>
       </div>
-      {!h.sonuc && <Ornekler sec={h.soyle} />}
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın
-        gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
+      <p id={`${id}-h`} role="alert" className="text-sm font-semibold text-warn empty:hidden">
+        {h.hata}
       </p>
     </form>
   )
 }
 
+const BILGI =
+  "Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın."
+
 export default function Asistan({ acik, kapat }: { acik: boolean; kapat: () => void }) {
   const h = useAsistan(kapat)
-  const formId = useId()
   const bitir = () => {
     kapat()
     h.birak()
   }
-  const dugme = (
-    <Button
-      type="submit"
-      form={formId}
-      size="lg"
-      className="h-12 w-full rounded-full text-[15px] font-bold"
-      disabled={h.bek}
-    >
-      {h.bek && <Loader2 className="animate-spin" aria-hidden="true" />}
-      {h.bek ? "Anlamaya çalışıyorum…" : "Gönder"}
-    </Button>
-  )
   return (
-    <AltPencere acik={acik} kapat={bitir} baslik="Asistan" alt={h.taslak ? undefined : dugme}>
-      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} formId={formId} kapat={bitir} />}
+    <AltPencere acik={acik} kapat={bitir} baslik="Asistan" bilgi={BILGI}>
+      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} />}
     </AltPencere>
   )
 }

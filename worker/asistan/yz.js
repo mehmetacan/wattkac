@@ -25,7 +25,7 @@ niyet: PLAN_ROUTE = yolculuk planı istiyor. SEARCH_ALONG_ROUTE = şu an yolda (
 - ag: istenen şarj ağları; agHaric: istenmeyenler; agTercih: "mümkünse" denilenler. musait: true = boş soket istiyor.
 - yakinKm: en çok uzaklık. sapmaKm, sapmaDk: yoldan en çok sapma.
 - birDurakta: yolda bir kez istenen yer; herDurakta: bütün duraklarda istenen; cevre: rota yokken istasyonun yanında istenen. Değerler: ${YERLER.join(", ")}. cevre ayrıca: ${CEVRE.filter(x => !YERLER.includes(x)).join(", ")}.
-- banka: ${BANKALAR.join(", ")}. sira: yakin, ucuz, pahali, guc, kamp. tercih (yalnızca rota): ucuz, hizli. siraNo: "ikinciyi" → 2.
+- banka: ${BANKALAR.join(", ")}. sira: yakin, ucuz, pahali, guc, kamp (kişinin kartına ya da profiline göre en uygun). tercih (yalnızca rota): ucuz, hizli. siraNo: "ikinciyi" → 2.
 - yapilamayan: bu alanlara sığmayan istekler, kişinin sözcükleriyle ve kısa ("saat 5'te orada olmak", "Bolu'ya uğramak").
 Yanıtın yalnızca bir JSON nesnesidir, başka hiçbir şey yazma. Örnek:
 {"niyet":"PLAN_ROUTE","varis":"Ankara","sarj":60,"birDurakta":["restoran"]}`

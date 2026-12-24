@@ -29,13 +29,15 @@ export function duygSec(id: string) {
   degisti()
 }
 
-/** Varsayılan uygulama: bu oturumda seçilen (burada geçerliyse), profildeki ilk geçerli, yoksa ağın kendi uygulaması. */
-function uygSecimi(list: IstasyonUygulamasi[]) {
+/** Varsayılan uygulama: bu oturumda seçilen (burada geçerliyse), kartlı fiyatı veren, profildeki ilk geçerli, yoksa ağın kendi uygulaması. */
+function uygSecimi(list: IstasyonUygulamasi[], s: HIst) {
   const K = motor.K
   const ok = list.filter(x => x.ok)
   const profilde = (x: IstasyonUygulamasi) =>
     K.profil.uyg.includes(x.app.id) || (!!x.app.ag && K.agler().some(n => K.agEsit(n, x.app.ag)))
-  return ok.find(x => x.app.id === DUYG.v) || ok.find(profilde) || list[0]
+  // Shell sahasındaki Trugo'da kartlı fiyatı veren uygulama: listede yazan fiyat detayda da görünür
+  const veren = s.deal && s.viaShell?.includes(s.deal.c) ? s.deal.c.kid : null
+  return ok.find(x => x.app.id === DUYG.v) || ok.find(x => x.app.id === veren) || ok.find(profilde) || list[0]
 }
 
 const yerKosul = (c: Kamp) => /istasyon/i.test([c.kisa, c.big].join(" "))
@@ -80,7 +82,7 @@ function tumKampanyalar(s: HIst) {
 /** Seçili uygulamaya göre istasyonun fiyatı (başka uygulamada ağın indirimi yoktur) ve geçerli kampanyalar. */
 export function detayHazirla(s0: HIst) {
   const uygs = motor.K.uygulamalarOf(s0)
-  const secim = uygs.length ? uygSecimi(uygs) : null
+  const secim = uygs.length ? uygSecimi(uygs, s0) : null
   const kendi = !secim || secim.tip === "kendi"
   const s: HIst = kendi ? { ...s0 } : { ...s0, net: null }
   akimaGore(s, s0, secim?.akim)

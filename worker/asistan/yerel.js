@@ -81,6 +81,10 @@ const R = {
     / (?:donus yol\w*|karsi (?:yon\w*|serit\w*|taraf\w*)|saat \d+\w*|yarin\w*|aksam\w*|sabah\w*|rezerv\w*|randevu\w*|hava durumu\w*|trafik\w*)(?: (?:gosterme\w*|olmasin|varmak|orada|ol\w*|et\w*|yap\w*))*(?= )/,
 }
 
+/** Kişinin kendi kartına göre istiyor; "bana en uygun", "öner" ve "en avantajlı" da profile bakar. */
+const KARTLI =
+  / (?:kart(?!al)\w*|banka\w*|profil\w*|bana (?:en )?uygun\w*|oner\w*|tavsiye\w*|en (?:karli|avantajli|indirimli|cok indirim|cok kazan)\w*)(?= )/
+
 const SIRALAMA = [
   ["yakin", / en yakin\w* (?:(?:dan )?sirala\w*|hangisi|once)(?= )/],
   ["kamp", / (?:kart\w*|kampanya\w*) en (?:ucuz\w*|uygun\w*)(?= )/],
@@ -183,6 +187,13 @@ const anlasilmayan = c =>
 
 const uzaklik = s => (s.yaklasikKm ? Math.round(s.yaklasikKm * 1.2) : (s.yakinKm ?? null))
 
+/** Sıralama; kişinin kartı söz konusuysa en ucuz, onun ödeyeceği fiyata göredir. */
+function sirala(c) {
+  const kartli = KARTLI.test(c.s)
+  const sira = SIRALAMA.find(([, r]) => al(c, r))?.[0] ?? null
+  return kartli && (!sira || sira === "ucuz") ? "kamp" : sira
+}
+
 function doldur(c, b) {
   const k = bosKomut()
   k.siraNo = siraNo(c)
@@ -201,7 +212,7 @@ function doldur(c, b) {
     kwh: s.kwh ?? null,
   })
   k.banka = bankalar(c)
-  k.sira = SIRALAMA.find(([, r]) => al(c, r))?.[0] ?? null
+  k.sira = sirala(c)
   Object.assign(k, cevre(c))
   digerBelirtiler(c, b)
   k.musait = b.musait
@@ -229,6 +240,8 @@ const EKSIK = {
 export function yerelAnla(metin, bag = {}) {
   const { s, ozgun } = hazirla(metin)
   const c = { s: duzelt(s), ilk: s }
+  // "%50 indirimli": şarj yüzdesi değil kampanya oranı
+  hepsi(c, / (?:yuzde |%)? ?\d+ (?=(?:indirim|bonus)\w* )/)
   const acele = hepsi(c, / (?:acelem|acele|bir an once|cabucak|en kisa surede)(?= )/)
   const dis = hepsi(c, HARITALAR)
   const { yerler, kalan } = yerleriAl(c.s, ozgun)

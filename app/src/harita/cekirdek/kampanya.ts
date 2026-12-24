@@ -70,6 +70,11 @@ export function kisaDeger(c: Kamp) {
   const m = /(\d[\d.,]*)\s*(TL|mil)(?![\p{L}])/iu.exec(b)
   return m ? `${m[1]} ${m[2]}` : b
 }
+/** Kart ya da uygulama kampanyasından nasıl yararlanılacağı: "Shell Recharge uygulaması + Garanti BBVA kartınla". */
+export const kampAraci = (c: Kamp) => {
+  if (c.tip !== "uygulama") return `${c.kurum} kartınla`
+  return c.kart ? `${c.kurum} uygulaması + ${motor.K.bankName(c.kart)} kartınla` : `${c.kurum} uygulamasıyla`
+}
 export const kampAd = (c: Kamp) => `${pretty(c.kurum)} ${kisaDeger(c)}`
 
 function zamanNotu(c: Kamp) {
