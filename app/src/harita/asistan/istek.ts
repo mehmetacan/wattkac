@@ -36,6 +36,9 @@ export type Komut = {
   tercih: "ucuz" | "hizli" | null
   /** "ikinciyi" → 2. */
   siraNo: number | null
+  /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
+  git: boolean
+  tek: boolean
   /** Karşılanamayan istekler, kişinin sözcükleriyle. */
   yapilamayan: string[]
 }

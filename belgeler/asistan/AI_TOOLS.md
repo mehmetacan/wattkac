@@ -10,8 +10,8 @@ Hepsi `app/src/harita/asistan/calistir.ts` → `ISLEV`. Değer aralıkları `AI_
 | FIND_CAMPAIGN | — | `kampId`, `bastan` | Süzgeç | Doğrulanmış kampanya yoksa yazılır |
 | COMPARE_STATIONS | liste | `gosterilenFiyat` | — | Önce listeleme istenir |
 | STATION_DETAILS | liste | `selectStation` | Detay açılır | Önce listeleme istenir |
-| PLAN_ROUTE | `varis` | `taslakKur`, `rotaIstegiKoy` | Onaydan sonra rota sayfası | Varış sorulur |
-| SEARCH_ALONG_ROUTE | `varis` ya da açık yol | `yolKur`, `sapmaTumu` | Onaydan sonra yol | Varış sorulur |
+| PLAN_ROUTE | `varis` | `taslakKur`, `rotaIstegiKoy` | Onay istemeden rota sayfası açılır ve plan kurulur; `git` ise plan kesinleşince Google Haritalar | Varış sorulur |
+| SEARCH_ALONG_ROUTE | `varis` ya da açık yol | `yolKur`, `sapmaTumu` | Onay istemeden yol açılır | Varış sorulur |
 | ADD_STOP, REMOVE_STOP | açık yol | `rotaIstegiKoy` (`zorla`) | Dokununca rota sayfası | Önce yol istenir |
 | CALCULATE_COST | `kwh` ya da `sarj` | `prep`, `campRate` | — | Miktar sorulur |
 | CALCULATE_RANGE | `sarj` ya da `menzilKm` | `menzilBul` | — | Şarj sorulur |

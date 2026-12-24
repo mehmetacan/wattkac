@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
-import { TOGG, haritaAc, plan, profilAraci } from "./yardimci"
+import { TOGG, haritaAc, haritalariYakala, plan, profilAraci } from "./yardimci"
 
-// Asistan: cümle → anlaşılanlar → rota planı ya da yol üstü. Yapay zekâ yanıtı burada sabittir; dış hizmete gidilmez.
+// Asistan: cümle → rota planı ya da yol üstü (onay ekranı yok). Yapay zekâ yanıtı burada sabittir; dış hizmete gidilmez.
 
 const DUGME = "Asistan: ne istediğini söyle"
 const BOS = {
@@ -32,6 +32,8 @@ const BOS = {
   sira: null,
   tercih: null,
   siraNo: null,
+  git: false,
+  tek: false,
   yapilamayan: [],
 }
 
@@ -69,13 +71,11 @@ test("asistan sunucuda kapalıysa düğmesi görünmez", async ({ page }) => {
 test("rota: şarj ve durak koşulu plana geçer, koşul kaldırılabilir", async ({ page }) => {
   const giden = await asistanKur(page, { sarj: 60, herDurakta: ["restoran"], yapilamayan: ["Bolu'ya uğramak"] })
   const cumle = "İstanbul'a rota planla, şarjım %60, durakta restoran olsun"
-  const d = await sor(page, cumle)
-  await expect(d.getByRole("combobox", { name: "Nereye" })).toHaveText(/İstanbul/)
-  await expect(d.getByRole("slider", { name: "Başlangıçta şarjım" })).toHaveAttribute("aria-valuetext", "%60")
-  await expect(d.getByText("Bolu'ya uğramak")).toBeVisible()
+  await sor(page, cumle)
+  // Düğmeye basılmadan plan ekranı açılır ve hesaplanır
+  await expect(page.getByText(/hesaba katılmadı: Bolu'ya uğramak/)).toBeVisible()
   // Yalnızca cümle gider: konum, araç ve profil gönderilmez
   expect(giden).toEqual([{ metin: cumle, s: 2, yol: false }])
-  await d.getByRole("link", { name: "Rotayı planla" }).click()
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   const kosul = plan(page).getByRole("button", { name: "Her durakta: Restoran. Koşulu kaldır" })
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
@@ -86,18 +86,18 @@ test("rota: şarj ve durak koşulu plana geçer, koşul kaldırılabilir", async
 
 test("rota: araç kayıtlı değilse form açılır ve araç istenir", async ({ page }) => {
   await asistanKur(page, { birDurakta: ["kofteciyusuf"] }, false)
-  const d = await sor(page, "İstanbul'a git, yolda Köfteci Yusuf")
-  await d.getByRole("link", { name: "Rotayı planla" }).click()
+  await sor(page, "İstanbul'a git, yolda Köfteci Yusuf")
   await expect(page.getByText("Aracını seç.")).toBeVisible()
   await expect(page.getByRole("button", { name: /^Nereye\? İstanbul/ })).toBeVisible()
   await expect(page.getByRole("button", { name: /^Yolda bir kez: Köfteci Yusuf/ })).toBeVisible()
+  // Asistan yer seçtirmeden plan ekranını açtı; harita sayfasına geri dönülebilir
+  await page.goBack()
+  await expect(page.getByRole("button", { name: DUGME })).toBeVisible()
 })
 
 test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10–40 şarjla varılır", async ({ page }) => {
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", sarj: 60, birDurakta: ["kofteciyusuf"] })
-  const d = await sor(page, "İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum")
-  await expect(d.getByText("%10–40 şarjla varılacak istasyonda")).toBeVisible()
-  await d.getByRole("link", { name: "Rotayı planla" }).click()
+  await sor(page, "İstanbul'a gidiyorum, şarjım %60, yolda Köfteci Yusuf'ta yemek istiyorum")
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
@@ -108,8 +108,6 @@ test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10
 test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 200 })
   const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
-  await expect(d.getByRole("spinbutton")).toHaveValue("180")
-  await d.getByRole("button", { name: "İstasyonları göster" }).click()
   await expect(d).toBeHidden()
   await expect(page.locator("#mz-v")).toHaveText("180 km'ye kadar")
   await expect(page.getByRole("button", { name: /^Yol üstü: İstanbul, [1-9]\d* istasyon/ })).toBeVisible()
@@ -118,8 +116,7 @@ test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
 test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden eklenmez", async ({ page, context }) => {
   await context.setGeolocation({ latitude: 37.03, longitude: 30.6 })
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 200 })
-  const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
-  await d.getByRole("button", { name: "İstasyonları göster" }).click()
+  await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
   const menzil = page.locator("#mz-v")
   await expect(menzil).toHaveText("180 km'ye kadar")
   // Yolun yaklaşık 70. kilometresi
@@ -140,9 +137,10 @@ test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden ek
 
 test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async ({ page }) => {
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", sarj: 10 })
-  const d = await sor(page, "Şu an İstanbul'a gidiyorum, şarjım %10")
-  await expect(d.getByText(/%10 şarjla yaklaşık; güvenlik payı bırakıldı/)).toBeVisible()
-  const km = Number(await d.getByRole("spinbutton").inputValue())
+  await sor(page, "Şu an İstanbul'a gidiyorum, şarjım %10")
+  const menzil = page.locator("#mz-v")
+  await expect(menzil).toHaveText(/^\d+ km'ye kadar/)
+  const km = parseInt(await menzil.innerText(), 10)
   // 89,6 kWh'lik araç: %10 şarj en iyi koşulda bile 60 km'nin altında gösterilir
   expect(km).toBeGreaterThan(15)
   expect(km).toBeLessThan(60)
@@ -150,8 +148,7 @@ test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async
 
 test("menzilde istasyon yoksa nedeni yazılır", async ({ page }) => {
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 1, herDurakta: ["restoran"] })
-  const d = await sor(page, "İstanbul'a gidiyorum, 1 km gidebilirim")
-  await d.getByRole("button", { name: "İstasyonları göster" }).click()
+  await sor(page, "İstanbul'a gidiyorum, 1 km gidebilirim")
   await expect(page.locator("#mapmsg")).toContainText("süzgeçlerine uyan istasyon yok")
 })
 
@@ -166,6 +163,31 @@ test("eksik ya da anlaşılmayan cümlede ne yapılacağı yazılır, cümle sil
   )
   await d.getByRole("button", { name: "Gönder" }).click()
   await expect(d.getByRole("alert")).toContainText("Bir dakika sonra")
+})
+
+test("rota planla ve Google Haritalar'da aç: plan kesinleşince durakları ile bir kez açılır", async ({ page }) => {
+  const acilan = await haritalariYakala(page)
+  await asistanKur(page, { sarj: 60, git: true })
+  await sor(page, "İstanbul'a rota planla ve Google Haritalar'da aç")
+  await expect.poll(() => acilan().then(l => l.length), { timeout: 40_000 }).toBe(1)
+  const u = new URL((await acilan())[0])
+  expect(u.origin + u.pathname).toBe("https://www.google.com/maps/dir/")
+  // Planın durakları da gider
+  const durak = await plan(page).locator("[data-durak]").count()
+  expect(durak).toBeGreaterThan(0)
+  expect((u.searchParams.get("waypoints") ?? "").split("|")).toHaveLength(durak)
+  await page.waitForTimeout(2000)
+  expect(await acilan()).toHaveLength(1)
+})
+
+test("rota: istenmediyse Google Haritalar açılmaz", async ({ page }) => {
+  const acilan = await haritalariYakala(page)
+  await asistanKur(page, { sarj: 60 })
+  await sor(page, "İstanbul'a rota planla")
+  await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
+  await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
+  await page.waitForTimeout(2000)
+  expect(await acilan()).toEqual([])
 })
 
 /** Cihazdaki davranış: ilk dinleme duyar; sonraki yalnızca arada telefon konuştuysa ve hiçbir dinleme kesilmediyse. */
@@ -221,9 +243,12 @@ test.describe("iPhone, iOS 27", () => {
       await d.getByRole("button", { name: "Sesle söyle" }).click()
       await expect(d.getByText("Hazırlanıyor…")).toBeVisible()
       await expect(d.getByText("Dinliyorum… Bitince dokun")).toBeVisible()
-      await expect(d.getByRole("combobox", { name: "Nereye" })).toHaveText(/İstanbul/)
+      // Söylenen cümleyle plan kendiliğinden açılır; haritaya dönüp yeniden konuşulur
+      await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
       expect(giden.at(-1)).toMatchObject({ metin })
-      await d.getByRole("button", { name: "Kapat" }).click()
+      // Plan ekranı ile form ayrı geri adımlarıdır
+      await page.goBack()
+      await page.goBack()
       await expect(d).toBeHidden()
     }
   })

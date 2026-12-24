@@ -1,5 +1,6 @@
 // Navigasyon uygulamaları (Google, Apple, Yandex; Android'de telefondaki diğerleri): bir noktaya yol tarifi.
 import type { ReactNode } from "react"
+import { tarifUrl } from "@/lib/haritalar"
 
 export type Hedef = { lat: number; lon: number; ad: string }
 
@@ -28,7 +29,7 @@ function secenekler(h: Hedef): Secenek[] {
       ad: "Google Haritalar",
       renk: "#1A73E8",
       simge: "G",
-      url: `https://www.google.com/maps/dir/?api=1&destination=${ll}`,
+      url: tarifUrl(h),
       k: "google",
     },
   ]

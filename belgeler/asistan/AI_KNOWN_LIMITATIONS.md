@@ -13,3 +13,11 @@
 - Asistan çevrimdışı çalışmaz (yerel motor sunucudadır).
 - Panelde ortalama ve p95 süre yerine süre aralıkları vardır (<100 ms, <1 sn, <3 sn, <8 sn).
 - Tarayıcı paketi 260 kB sınırının çok az altındadır; yeni ekran özelliği eklemek için yer açmak gerekir.
+
+## Google Haritalar'a geçiş
+
+- "En yakın" kuş uçuşu uzaklığa göredir. "En ucuz istasyona git" haritada görünen yakın çevredeki istasyonlar arasından seçer.
+- "Müsait istasyona git" denip hiçbirinin müsait olduğu bilinmiyorsa Google Haritalar açılmaz; istasyon ve uyarı haritada kalır.
+- "Ankara yolundaki en ucuz istasyona git" yol üstü listesini açar, istasyonu kendisi seçip yola çıkarmaz.
+- Tarayıcı yeni sekmeye izin vermezse Google Haritalar aynı sekmede açılır.
+- Gerçek telefonda denenmedi; Google Haritalar'ın açılması testlerde adres yakalanarak doğrulandı.

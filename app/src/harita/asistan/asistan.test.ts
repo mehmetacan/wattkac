@@ -43,7 +43,7 @@ describe("asistanın menzil hesabı", () => {
   test("araç bilinmiyorsa kilometre uydurulmaz, sorulur", () => {
     const m = menzilBul({ sarj: 10, menzilKm: null }, null, ay(110))
     expect(m.km).toBeNull()
-    expect(m.not).toContain("kaç km gidebileceğini yaz")
+    expect(m.not).toContain("kaç km gidebileceğini söyle")
     expect(menzilBul({ sarj: null, menzilKm: null }, ARAC, ay(110)).km).toBeNull()
   })
 

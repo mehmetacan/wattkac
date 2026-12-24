@@ -116,7 +116,7 @@ son durağı sil|REMOVE_STOP|{}
 ilkini rotama ekle|ADD_STOP|{"siraNo":1}
 üçüncüyü rotaya ekle|ADD_STOP|{"siraNo":3}
 bunu rotama ekle|ADD_STOP|{}
-Gaziantep'ten Mersin'e nasıl giderim rota yap|PLAN_ROUTE|{"baslangic":"Gaziantep","varis":"Mersin"}|yz
+Gaziantep'ten Mersin'e nasıl giderim rota yap|PLAN_ROUTE|{"baslangic":"Gaziantep","varis":"Mersin"}
 Denizli'ye en ucuz şekilde gitmek istiyorum|PLAN_ROUTE|{"varis":"Denizli","tercih":"ucuz"}|yz
 
 ## yolustu
@@ -225,8 +225,8 @@ peki en yakını hangisi|SORT_STATIONS|{"sira":"yakin"}
 peki müsait olan var mı|FILTER_STATIONS|{"musait":true}
 bir de AC olmasın|FILTER_STATIONS|{"akim":["dc","hpc"]}
 bunları karşılaştır|COMPARE_STATIONS|{}
-yol tarifi al|STATION_DETAILS|{}
-ikincisine yol tarifi ver|STATION_DETAILS|{"siraNo":2}
+yol tarifi al|STATION_DETAILS|{"git":true}
+ikincisine yol tarifi ver|STATION_DETAILS|{"siraNo":2,"git":true}
 en güçlüsü hangisi|SORT_STATIONS|{"sira":"guc"}
 şimdi sadece ZES göster|FILTER_STATIONS|{"ag":["ZES"]}
 sadece DC olanlar kalsın|FILTER_STATIONS|{"akim":["dc","hpc"]}
@@ -336,3 +336,64 @@ Eskişehir'den Bursa'ya giderken 150 kW üzeri Eşarj göster|SEARCH_ALONG_ROUTE
 yakınımdaki ultra hızlı istasyonlardan Tesla ve ZES hariç olanlar|SEARCH_NEARBY|{"akim":["hpc"],"agHaric":["Tesla","ZES"]}
 Konya'ya en ucuz rota, yolda Starbucks olsun, şarjım yüzde 80|PLAN_ROUTE|{"varis":"Konya","tercih":"ucuz","birDurakta":["starbucks"],"sarj":80}
 yarın sabah Ankara'ya rota planla|PLAN_ROUTE|{"varis":"Ankara"}
+
+## git
+en yakın DC istasyon konumuna git|SEARCH_NEARBY|{"akim":["dc","hpc"],"git":true}
+en yakın Trugo'ya git|SEARCH_NEARBY|{"ag":["Trugo"],"git":true}
+yakınımdaki en ucuz istasyona git|SEARCH_NEARBY|{"sira":"ucuz","git":true}
+en yakın istasyona git|SEARCH_NEARBY|{"git":true}
+beni en yakın istasyona götür|SEARCH_NEARBY|{"git":true}
+beni en yakın ZES'e götür|SEARCH_NEARBY|{"ag":["ZES"],"git":true}
+en yakın istasyona gitmek istiyorum|SEARCH_NEARBY|{"git":true}
+en yakın Trugo'ya gidelim|SEARCH_NEARBY|{"ag":["Trugo"],"git":true}
+en yakın istasyona yol tarifi ver|SEARCH_NEARBY|{"git":true}
+en yakın Eşarj'a yol tarifi al|SEARCH_NEARBY|{"ag":["Eşarj"],"git":true}
+en yakın hızlı şarj istasyonuna rota oluştur|SEARCH_NEARBY|{"akim":["dc","hpc"],"git":true}
+en yakın 180 kW üzeri istasyona git|SEARCH_NEARBY|{"guc":{"enAz":180,"enCok":null,"dahil":false},"git":true}
+en yakın müsait istasyona git|SEARCH_NEARBY|{"musait":true,"git":true}
+Trugo'ya git|SEARCH_NEARBY|{"ag":["Trugo"],"git":true}
+en ucuz istasyona git|SEARCH_NEARBY|{"sira":"ucuz","git":true}
+en yakın istasyonu Google Haritalar'da aç|SEARCH_NEARBY|{"git":true}
+en yakın Trugo'yu Google Maps'te aç|SEARCH_NEARBY|{"ag":["Trugo"],"git":true}
+en yakın istasyonun konumunu Google Haritalar'a gönder|SEARCH_NEARBY|{"git":true}
+Isparta'daki en ucuz istasyona git|SEARCH_LOCATION|{"yer":"Isparta","sira":"ucuz","git":true}
+Isparta'ya en yakın istasyona git|SEARCH_LOCATION|{"yer":"Isparta","varis":null,"git":true}
+ikincisine git|STATION_DETAILS|{"siraNo":2,"git":true}
+Google Haritalar'da aç|STATION_DETAILS|{"git":true}
+haritalarda aç|STATION_DETAILS|{"git":true}
+navigasyonu başlat|STATION_DETAILS|{"git":true}
+şarjım bitiyor en yakın istasyona git|LOW_BATTERY_ASSISTANCE|{"git":true}
+yol üstündeki en ucuz istasyona git|SEARCH_ALONG_ROUTE|{"sira":"ucuz","git":true}|yol
+Ankara'ya rota planla ve Google Haritalar'da aç|PLAN_ROUTE|{"varis":"Ankara","git":true}
+Isparta'ya rota planla Google Haritalar'a gönder|PLAN_ROUTE|{"varis":"Isparta","git":true}
+bana Ankara'ya rota planla ve haritalarda aç|PLAN_ROUTE|{"varis":"Ankara","git":true}
+İzmir'e rota çiz, şarjım %60, Google Maps'te aç|PLAN_ROUTE|{"varis":"İzmir","sarj":60,"git":true}
+Ankara'ya gidiyorum Google Haritalar'da aç|PLAN_ROUTE|{"varis":"Ankara","git":true}
+rota planla ve Google Haritalar'da aç|PLAN_ROUTE|{"git":true}|soru
+rota planla, yolda restoran olsun|PLAN_ROUTE|{}|soru
+Ankara'ya git|PLAN_ROUTE|{"varis":"Ankara","git":false}
+bu istasyona git|STATION_DETAILS|{"git":true}
+seçtiğim istasyona yol tarifi aç|STATION_DETAILS|{"git":true}
+rotayı Google Haritalar'da aç|STATION_DETAILS|{"git":true}|yol
+yanında restoran olan en yakın istasyona götür|SEARCH_NEARBY|{"cevre":["restoran"],"git":true}
+bana yakınımdaki en ucuz istasyona gitmek için Google Haritaları aç|SEARCH_NEARBY|{"sira":"ucuz","git":true}
+en yakın Voltrun'a nasıl giderim|SEARCH_NEARBY|{"ag":["Voltrun"],"git":true}
+en yakın istasyona sür|SEARCH_NEARBY|{"git":true}
+Ankara'ya nasıl giderim|PLAN_ROUTE|{"varis":"Ankara"}
+hadi Ankara'ya gidelim|PLAN_ROUTE|{"varis":"Ankara"}
+Isparta'ya rota planla şarjım yüzde 70 yolda yemek yiyeyim haritalarda aç|PLAN_ROUTE|{"varis":"Isparta","sarj":70,"birDurakta":["restoran"],"git":true}
+rota planla ve Google Haritalar'da aç. Ankara|PLAN_ROUTE|{"varis":"Ankara","git":true}
+en yakın Sharz.net'e git|SEARCH_NEARBY|{"git":true}
+Google Haritaları açma|UNKNOWN|{"git":false}|yz
+Ankara yolundaki en ucuz istasyona git|SEARCH_ALONG_ROUTE|{"varis":"Ankara","sira":"ucuz","git":false}
+
+## tek
+bana en yakın DC istasyonunun konumunu aç|SEARCH_NEARBY|{"akim":["dc","hpc"],"tek":true}
+bana en ucuz Trugo'yu göster|FILTER_STATIONS|{"ag":["Trugo"],"sira":"ucuz","tek":true}
+en yakın istasyon|SEARCH_NEARBY|{"tek":true,"git":false}
+en yakın istasyonu bul|SEARCH_NEARBY|{"tek":true,"git":false}
+en yakın DC istasyonu göster|SEARCH_NEARBY|{"akim":["dc","hpc"],"tek":true}
+en yakın istasyonları göster|SEARCH_NEARBY|{"tek":false}
+en yakın Trugo istasyonlarını listele|SEARCH_NEARBY|{"ag":["Trugo"],"tek":false}
+Bursa'daki en güçlü istasyonu göster|SEARCH_LOCATION|{"yer":"Bursa","sira":"guc","tek":true}
+en yakın istasyonu haritada göster|SEARCH_NEARBY|{"tek":true,"git":false}

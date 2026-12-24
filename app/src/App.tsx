@@ -6,6 +6,8 @@ import { Tercihler } from "@/components/Tercihler"
 import { Button } from "@/components/ui/button"
 import { SecimGrubu, acan } from "@/components/yerli"
 import { useMedya } from "@/lib/medya"
+import { haritalarAc } from "@/lib/haritalar"
+import { googleUrl } from "@/rota/metin"
 import { KOSULSUZ, rotaIstegiOku, rotaIstegiSil } from "@/lib/rotaIstegi"
 import { guzergahYol, ilerle, profil, yolAl } from "@/motor/plan"
 import type { Ayar, Durum, Tur, Yol } from "@/motor/plan"
@@ -120,15 +122,16 @@ function usePlanla({ veri, arac, g, yolKoy, ac }: Kurucu) {
     setYuk(true)
     setMesaj(await kur(g.b, veri).finally(() => setYuk(false)))
   }
-  // Asistandan gelindiyse veri yüklenince plan kendiliğinden kurulur (bir kez)
+  // Asistandan gelindiyse plan kendiliğinden kurulur (bir kez)
   const otomatik = useRef(rotaIstegiOku() !== null)
   const basla = useEffectEvent(calis)
   useEffect(() => {
     rotaIstegiSil()
     if (!veri || !otomatik.current) return
-    otomatik.current = false
+    // Araç kayıtlı değilse istenir; seçilince plan yine kendiliğinden kurulur
+    otomatik.current = !arac
     void basla()
-  }, [veri])
+  }, [veri, arac])
   const planla = (e: React.FormEvent) => {
     e.preventDefault()
     void calis()
@@ -153,6 +156,20 @@ function useGuzergahSec(veri: Veri | null, yol: Yol | null, yolKoy: (y: Yol) => 
     },
     [veri, yol, yolKoy],
   )
+}
+
+const DURULMA_MS = 1200
+/** Asistanla istendiyse plan kesinleşince (gerçek sapmalar gelip durulunca) Google Haritalar bir kez açılır. */
+function useHaritalaraGec(iste: boolean, { yol, plan, sapBek }: ReturnType<typeof usePlan>) {
+  const bekliyor = useRef(iste)
+  useEffect(() => {
+    if (!bekliyor.current || !yol || !plan || sapBek) return
+    const t = setTimeout(() => {
+      bekliyor.current = false
+      haritalarAc(googleUrl(yol, plan))
+    }, DURULMA_MS)
+    return () => clearTimeout(t)
+  }, [yol, plan, sapBek])
 }
 
 type YoldaOz = {
@@ -289,6 +306,8 @@ export default function App() {
   const [ilkTur] = useState(() => rotaIstegiOku()?.tur ?? "ucuz")
   const [kosul, kosulSec] = useState(() => rotaIstegiOku()?.kosul ?? KOSULSUZ)
   const P = usePlan({ veri, arac, ay, kosul, ilkTur })
+  const [istek] = useState(rotaIstegiOku)
+  useHaritalaraGec(!!istek?.git, P)
   const ekran = useEkran()
   const [tercih, setTercih] = useState(false)
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
@@ -299,6 +318,11 @@ export default function App() {
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
+      {istek?.not && (
+        <p role="status" className="bg-warn-soft px-4 py-2 text-[13px] text-warn">
+          {istek.not}
+        </p>
+      )}
       <RotaFormu
         {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla, kosul, kosulSec }}
         agOzet={P.agOzet}

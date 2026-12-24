@@ -1,4 +1,4 @@
-// Asistan penceresi: cümle yazılır ya da söylenir, anlaşılanlar gösterilir, onaylanınca rota ya da yol üstü açılır.
+// Asistan penceresi: cümle yazılır ya da söylenir ve yapılır; sonuç haritada, rota planında ya da Google Haritalar'da açılır.
 import { useId, useRef, useState } from "react"
 import { Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
@@ -15,10 +15,10 @@ import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
 
 const ORNEKLER = [
+  "En yakın DC istasyona git",
   "Yakınımdaki 180 kW ve üzeri istasyonlar",
-  "Ankara'ya rota planla, yolda Köfteci Yusuf'ta yemek istiyorum",
-  "Şu an Ankara'ya gidiyorum, şarjım %10",
-  "Şarjım bitiyor",
+  "Ankara'ya rota planla ve Google Haritalar'da aç",
+  "Isparta yolunda yemek yiyebileceğim istasyonlar",
 ]
 const EN_COK = 400
 
@@ -74,7 +74,7 @@ function useAsistan(kapat: () => void) {
     setTaslak(null)
     setSonuc(null)
   }
-  return { metin, setMetin, hata, bek, taslak, setTaslak, sonuc, gonder, soyle, birak }
+  return { metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
 }
 type Hal = ReturnType<typeof useAsistan>
 
@@ -105,11 +105,7 @@ const Ornekler = ({ sec }: { sec: (m: string) => void }) => (
   <ul aria-label="Örnekler" className="grid gap-2">
     {ORNEKLER.map(o => (
       <li key={o}>
-        <button
-          type="button"
-          className="min-h-11 w-full rounded-xl bg-secondary px-3 py-2 text-left text-[13.5px] leading-snug"
-          onClick={() => sec(o)}
-        >
+        <button type="button" className="as-secenek" onClick={() => sec(o)}>
           “{o}”
         </button>
       </li>
@@ -153,7 +149,7 @@ function Soru({ h, formId, kapat }: { h: Hal; formId: string; kapat: () => void 
           {h.hata}
         </p>
       </div>
-      {!h.sonuc && <Ornekler sec={h.setMetin} />}
+      {!h.sonuc && <Ornekler sec={h.soyle} />}
       <p className="text-xs leading-relaxed text-muted-foreground">
         Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın
         gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın.
@@ -183,11 +179,7 @@ export default function Asistan({ acik, kapat }: { acik: boolean; kapat: () => v
   )
   return (
     <AltPencere acik={acik} kapat={bitir} baslik="Asistan" alt={h.taslak ? undefined : dugme}>
-      {h.taslak ? (
-        <Onay t={h.taslak} duzelt={() => h.setTaslak(null)} bitir={bitir} />
-      ) : (
-        <Soru h={h} formId={formId} kapat={bitir} />
-      )}
+      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} formId={formId} kapat={bitir} />}
     </AltPencere>
   )
 }

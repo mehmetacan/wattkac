@@ -174,3 +174,16 @@ export async function kampanyaliAc(page: Page) {
   }
   throw new Error("kampanyalı istasyon yok")
 }
+
+/** Google Haritalar'a gidiş yakalanır (dış siteye çıkılmaz); açılan adresleri okuyan işlev döner. */
+export async function haritalariYakala(page: Page) {
+  await page.addInitScript(() => {
+    const l: string[] = []
+    Object.assign(globalThis, { acilanlar: l })
+    globalThis.open = u => {
+      l.push(String(u))
+      return globalThis.window
+    }
+  })
+  return () => page.evaluate(() => (Reflect.get(globalThis, "acilanlar") as string[]).slice())
+}

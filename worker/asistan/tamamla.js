@@ -54,7 +54,9 @@ export function tamamla(k, yerel, metin) {
   const olumsuz = OLUMSUZ.test(s)
   const g = gruplar(k, yerel, olumsuz)
   const n = sayilar(k, yerel, olumsuz)
-  const t = { ...k, ...n.alan, ...g.alan }
+  const t = { ...k, ...n.alan, ...g.alan, git: yerel.git, tek: yerel.tek }
+  // Yapılacak iş cümlenin kendisinden okunur: istasyona gidişte model rota planı demiş olabilir
+  if (yerel.git && !k.varis) t.niyet = k.yer && yerel.niyet === "SEARCH_NEARBY" ? "SEARCH_LOCATION" : yerel.niyet
   t.yapilamayan = [...yapilamayan(k, yerel, s), ...g.not, ...n.not].slice(0, 4)
   // "En çok kazandıran yer": banka söylenmediyse bütün kampanyalar
   if (k.niyet === "FIND_CAMPAIGN" && !t.banka.length) t.kampanya = true

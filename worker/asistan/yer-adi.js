@@ -1,6 +1,6 @@
 // Cümledeki il ve ilçe adları (yerler.json) ve ekten anlaşılan görevi: "Ankara'ya" varış, "İzmir'den" başlangıç, "Bolu'da" arama yeri.
 import yerler from "../../site/yerler.json" with { type: "json" }
-import { sade } from "./sozluk.js"
+import { AGLAR, anahtar, sade } from "./sozluk.js"
 
 const DIGER_AD = {
   afyon: "Afyonkarahisar",
@@ -48,6 +48,8 @@ function cozum(w) {
 /** Sözlükte olmayan ama kesme işaretiyle yazılmış yer ("Kartalkaya'ya"). */
 function ozgunYer(w, ozgun) {
   const o = ozgun.get(w)
+  // "Trugo'ya": gidilecek yer adı değil, şarj ağı
+  if (o && AGLAR.has(anahtar(o.ad))) return null
   const g = o && gorev(o.ek)
   return g === "varis" || g === "baslangic" ? { ad: o.ad, g, il: false } : null
 }

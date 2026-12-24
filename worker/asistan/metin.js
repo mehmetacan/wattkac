@@ -66,6 +66,7 @@ const ONCE = [
   [/(^|[\s,.])(?:işe|işyerine|iş yerine)(?=$|[\s,.!?])/gi, "$1isyeri'ye"],
   [/(^|[\s,.])eve(?=$|[\s,.!?])/gi, "$1ev'e"],
   [/on dijital/gi, "ondijital"],
+  [/sharz\.net/gi, "sharz"],
   [/%\s*(\d)/g, " yuzde $1"],
   [/(\d)\s*%/g, "yuzde $1"],
   [/(\d)[.,](\d{3})(?!\d)/g, "$1$2"],

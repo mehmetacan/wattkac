@@ -10,6 +10,9 @@ import { yolKur } from "../cekirdek/yol"
 const SAPMA_BEKLE_MS = 20_000
 const YOKLAMA_MS = 400
 const UYARI_MS = 12_000
+/** Bundan kısa bilgi iletisi çabuk kapanır. */
+const KISA = 80
+const KISA_MS = 4000
 
 /** Yolun sapma hesapları bitince true; o arada yol değiştiyse ya da süre dolduysa false. */
 async function sapmaBitti(y: Yol | null, son = Date.now() + SAPMA_BEKLE_MS): Promise<boolean> {
@@ -19,12 +22,17 @@ async function sapmaBitti(y: Yol | null, son = Date.now() + SAPMA_BEKLE_MS): Pro
   return sapmaBitti(y, son)
 }
 
-function uyar(t: string) {
+/** Haritadaki ileti; kotu: uyarı rengiyle. */
+export function uyar(t: string, kotu = true) {
   setMsg(t, true)
-  const m = M.msg
-  setTimeout(() => {
-    if (M.msg === m) setMsg("")
-  }, UYARI_MS)
+  const m = { t, bad: kotu }
+  M.msg = m
+  setTimeout(
+    () => {
+      if (M.msg === m) setMsg("")
+    },
+    kotu || t.length > KISA ? UYARI_MS : KISA_MS,
+  )
 }
 
 /** Hiç istasyon kalmadıysa: önce yer koşulu bırakılır, yine yoksa ne yapılacağı yazılır. */
@@ -44,7 +52,7 @@ function bosKaldiysa(menzil: number | null) {
 }
 
 /** Yol üstü kurulur; komuttaki öbür koşullar da (ağ, güç, sapma, kampanya) uygulanır. */
-export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut) {
+export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut, not: string) {
   yerAc(y)
   M.f = { ...M.f, cevre: 0, zincir: new Set(), ek: null }
   degisti()
@@ -57,5 +65,6 @@ export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut) {
   if (!(await sapmaBitti(M.yol))) return
   bastan()
   if (k.musait && !(await musaitSuz())) uyar("Şu an müsait olduğu bilinen istasyon yok; hepsi gösteriliyor.")
+  if (not) uyar(not)
   bosKaldiysa(menzil)
 }

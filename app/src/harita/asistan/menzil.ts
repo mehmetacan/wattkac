@@ -39,8 +39,8 @@ export function menzilBul(i: Sarj, arac: Arac | null, ay: Ayar) {
     const km = payliKm(i.menzilKm)
     return { km, not: `${i.menzilKm} km dedin; güvenlik payıyla ${km} km.` }
   }
-  if (i.sarj === null) return { km: null, not: "Boş bırakırsan varışa kadar olan istasyonlar gösterilir." }
-  if (!arac) return { km: null, not: `Aracın kayıtlı değil: %${i.sarj} şarjla kaç km gidebileceğini yaz.` }
+  if (i.sarj === null) return { km: null, not: "" }
+  if (!arac) return { km: null, not: `Aracın kayıtlı değil: %${i.sarj} şarjla kaç km gidebileceğini söyle.` }
   const km = sarjMenzili(arac, i.sarj, ay)
   return { km, not: `${arac.marka} ${arac.model}, %${i.sarj} şarjla yaklaşık; güvenlik payı bırakıldı.` }
 }

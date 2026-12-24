@@ -1,4 +1,4 @@
-/* Asistan penceresi: mikrofon düğmesi, cümle kutusu ve yer seçimi. */
+/* Asistan penceresi: mikrofon düğmesi, cümle kutusu ve seçenekler. */
 .as-mik {
   display: grid;
   place-items: center;
@@ -38,10 +38,12 @@
   }
 }
 
-.as-metin,
-.as-sec {
+.as-metin {
   inline-size: 100%;
-  min-block-size: 2.75rem;
+  field-sizing: content;
+  min-block-size: 3lh;
+  max-block-size: 7lh;
+  resize: none;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--input);
   border-radius: 0.75rem;
@@ -51,15 +53,7 @@
   font-size: 1rem;
 }
 
-.as-metin {
-  field-sizing: content;
-  min-block-size: 3lh;
-  max-block-size: 7lh;
-  resize: none;
-}
-
-.as-metin:focus-visible,
-.as-sec:focus-visible {
+.as-metin:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
@@ -88,4 +82,17 @@
     font-size: 0.85rem;
     font-weight: 600;
   }
+}
+
+/* Örnek cümleler ve yer seçenekleri. */
+.as-secenek {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 0.85rem;
+  text-align: start;
 }

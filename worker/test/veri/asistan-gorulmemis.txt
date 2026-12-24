@@ -31,7 +31,7 @@ filtreyi kapat|RESET_FILTERS|{}
 Çanakkale'ye rota|PLAN_ROUTE|{"varis":"Çanakkale"}
 Ankara'dan çıkıp Samsun'a gideceğim|PLAN_ROUTE|{"baslangic":"Ankara","varis":"Samsun"}|yz
 Rize'ye yol tarifi|PLAN_ROUTE|{"varis":"Rize"}
-İzmir'e nasıl giderim|PLAN_ROUTE|{"varis":"İzmir"}|yz
+İzmir'e nasıl giderim|PLAN_ROUTE|{"varis":"İzmir"}
 Muğla Marmaris'e rota oluştur|PLAN_ROUTE|{"varis":"Marmaris, Muğla"}
 Ordu'ya rota yap şarjım elli|PLAN_ROUTE|{"varis":"Ordu","sarj":50}
 Ankara'ya rota planla her durakta kafe olsun|PLAN_ROUTE|{"varis":"Ankara","herDurakta":["kafe"]}

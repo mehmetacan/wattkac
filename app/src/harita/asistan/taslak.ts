@@ -1,4 +1,4 @@
-// Anlaşılan isteğin sitedeki karşılığı: yerler aranır, şarj kilometreye çevrilir. Sonuç çalıştırılmadan önce gösterilir.
+// Anlaşılan isteğin sitedeki karşılığı: yerler aranır, şarj kilometreye çevrilir. Çalıştırılması: yolculuk.ts.
 import { cevreBit } from "@/lib/cevre"
 import { jsonAl } from "@/lib/veri"
 import type { Kosul } from "@/lib/rotaIstegi"
@@ -18,7 +18,6 @@ export type Taslak = {
   varislar: Yer[]
   /** Başlangıç; null ise bulunulan yer. */
   a: Yer | null
-  arac: Arac | null
   /** Rota: başlangıç şarjı, %. */
   s0: number
   sv: number | null
@@ -66,7 +65,6 @@ export async function taslakKur(i: Komut): Promise<Taslak | string> {
     // Yol üstü hep bulunulan yerden başlar ve durak seçmez: başka başlangıç ya da yolda bir mola istendiyse rota planlanır
     tur: yolustu ? "yolustu" : "rota",
     ...yer,
-    arac,
     s0: sarjBul(i, arac, ay),
     sv: i.varisSarj,
     menzil: m.km,

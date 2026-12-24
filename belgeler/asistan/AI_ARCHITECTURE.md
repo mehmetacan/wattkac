@@ -8,7 +8,7 @@ cümle ─► POST /api/asistan {metin, s:2, yol}
           4. devre kesici · kişi sınırı (6/dk) · günlük istek ve nöron bütçesi
           5. Workers AI: Gemma, olmazsa bir kez Llama ─ denetim ► komut
           6. olmadıysa yerel motorun güvenli bölümü ("yedek") ya da açıklama
-komut ─► tarayıcı: calistir.ts (sabit işlev listesi) ─► harita / onay ekranı / rota sayfası
+komut ─► tarayıcı: calistir.ts (sabit işlev listesi) ─► harita / rota sayfası / Google Haritalar (onay ekranı yok)
 ```
 
 - **Yerel motor**: cümle sadeleştirilir (`metin.js`), yerler, ağlar, sayılar ayrılır (`yer-adi.js`, `varlik.js`), niyet kuralla seçilir.

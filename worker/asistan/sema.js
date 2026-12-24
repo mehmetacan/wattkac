@@ -63,6 +63,9 @@ export const bosKomut = () => ({
   tercih: null,
   /** "ikinciyi" → 2: son listedeki sıra. */
   siraNo: null,
+  /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
+  git: false,
+  tek: false,
   eksik: [],
   yapilamayan: [],
 })
@@ -132,6 +135,8 @@ export const komutTemizle = o => ({
   sira: biri(o.sira, SIRA),
   tercih: biri(o.tercih, TERCIH),
   siraNo: sayi(o.siraNo, 1, 40),
+  git: o.git === true,
+  tek: o.tek === true,
   eksik: secili(o.eksik, ["varis"]),
   yapilamayan: liste(o.yapilamayan).slice(0, 4).map(ad).filter(Boolean),
 })

@@ -32,8 +32,9 @@ describe("yerel komut motoru", () => {
     const { komut, guven } = anla(o)
     if (o.bayrak.includes("yz")) return expect(guven).toBeLessThan(1)
     expect(guven).toBe(1)
+    // Beklenmedikçe kimse siteden çıkarılmaz: git yalnızca istenince true
     const eksik = o.bayrak.includes("soru") ? ["varis"] : []
-    expect(komut).toMatchObject({ niyet: o.niyet, ...o.alanlar, eksik })
+    expect(komut).toMatchObject({ niyet: o.niyet, git: false, ...o.alanlar, eksik })
     // Denetimden değişmeden geçer: yerel motor şema dışında bir şey üretmez
     expect(komutTemizle(komut)).toEqual(komut)
   })

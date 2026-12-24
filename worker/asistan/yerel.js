@@ -3,6 +3,7 @@
 import { DOLGU } from "./sozluk.js"
 import { birHata, hazirla, kokler } from "./metin.js"
 import { aglar, akim, al, bankalar, cevre, guc, hepsi, sayilar } from "./varlik.js"
+import { HARITALAR, eylemEkle } from "./eylem.js"
 import { bosKomut } from "./sema.js"
 import { yerleriAl } from "./yer-adi.js"
 
@@ -70,7 +71,7 @@ const R = {
   yolTarifi: / (?:yol tarifi\w*|navigasyon\w*|tarif et\w*)(?: (?:al\w*|ver\w*|baslat\w*|ac\w*))?(?= )/,
   yolUstu:
     / (?:yol(?:un|um|umun)? ustu\w*|guzergah\w* ustu\w*|yol(?:umu|u) uzatma\w*|yoldan sapma\w*|yolumdaki\w*|yoldaki\w*|yolundaki\w*|yolunda|yolda(?= .*(?:istasyon|yerler))|yolu(?= (?:sarj )?istasyon)|(?:yol\w*|guzergah\w*|rota\w*) (?:uzeri\w*|boyu\w*)|(?:istikamet|yonunde|guzergahinda|rotasinda)\w*|giden yol\w*|yolu ustu\w*|rotamdaki\w*|rotadaki\w*|guzergahtaki\w*|guzergahimdaki\w*|onumde\w*|onumuzde\w*|ilerideki\w*)(?= )/,
-  plan: / (?:rota\w*|guzergah\w*|yolculu\w*|seyahat\w*)(?: (?:planla\w*|olustur\w*|ciz\w*|yap\w*|hesapla\w*|kur\w*|cikar\w*))?(?= )| (?:planla\w*|gidecegim|gitmek|gitmeli\w*|gidelim|gitmem|git)(?= )/,
+  plan: / (?:rota\w*|guzergah\w*|yolculu\w*|seyahat\w*)(?: (?:planla\w*|olustur\w*|ciz\w*|yap\w*|hesapla\w*|kur\w*|cikar\w*))?(?= )| (?:planla\w*|gidecegim|gitmek|gitmeli\w*|gidelim|gideyim|gidebil\w*|gitmem|git|sur|nasil (?:gid|ulas|var)\w*|gotur\w*|surelim|yonlendir\w*|yol (?:goster|ciz)\w*)(?= )/,
   gidis: / (?:gidiyor\w*|giderken|yoldayim|yola ciktim|gidis\w*|variyorum)(?= )/,
   yakin:
     / (?:en yakin\w*|yakin\w*|cevre\w*|etraf\w*|civar\w*|buraya|burada|buralarda|bulundugum yer\w*|konumum\w*)(?= )/,
@@ -165,7 +166,7 @@ const NIYETLER = [
   ["SEARCH_LOCATION", ({ k }) => k.yer],
   ["FIND_CAMPAIGN", ({ b, k }) => b.kampanya || k.banka.length],
   ["SEARCH_NEARBY", ({ b }) => b.yakin],
-  ["SHOW_LOCATION", ({ b }) => b.konum],
+  ["SHOW_LOCATION", ({ b, k }) => b.konum && !suzgecVar(k) && !k.sira],
   ["FIND_NEARBY_POI", ({ k }) => k.cevre.length && !suzgecVar({ ...k, cevre: [] })],
   ["SORT_STATIONS", ({ k }) => k.sira && !suzgecVar(k)],
   ["FILTER_STATIONS", ({ k }) => suzgecVar(k)],
@@ -229,14 +230,16 @@ export function yerelAnla(metin, bag = {}) {
   const { s, ozgun } = hazirla(metin)
   const c = { s: duzelt(s), ilk: s }
   const acele = hepsi(c, / (?:acelem|acele|bir an once|cabucak|en kisa surede)(?= )/)
+  const dis = hepsi(c, HARITALAR)
   const { yerler, kalan } = yerleriAl(c.s, ozgun)
   c.s = kalan
   const b = belirtiler(c)
-  b.acele = acele
-  const k = doldur(c, b)
+  Object.assign(b, { acele, yolAcik: bag.yol === true })
+  let k = doldur(c, b)
   const { fazla, ...yer } = yerGorevi(yerler, b)
   Object.assign(k, yer)
   k.niyet = NIYETLER.find(([, f]) => f({ k, b, bag, c }))?.[0] ?? "UNKNOWN"
+  k = eylemEkle(k, b, s, dis)
   planaUyarla(k, b)
   k.eksik = EKSIK[k.niyet]?.(k, bag) ?? []
   if (b.yapamaz) k.yapilamayan.push(b.yapamaz)

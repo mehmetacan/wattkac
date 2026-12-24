@@ -54,7 +54,7 @@ export const kaydirmaGeriYukle = (b: Bolum) => scrollTo(0, kaydirma.get(b) ?? 0)
 const bolumDegisti = (b: Bolum) => startTransition(() => degisti(b))
 
 /** Bağlantıyı uygulama içinde açar; başka bölüme ait değilse (dış sayfa, aynı bölüm) false döner. */
-function git(href: string) {
+export function git(href: string) {
   const u = new URL(href, location.href)
   const b = u.origin === location.origin ? bolumBul(u.pathname) : null
   if (!b || u.pathname === location.pathname) return false

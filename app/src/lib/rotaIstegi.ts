@@ -22,6 +22,10 @@ export type RotaIstegi = {
   /** Durulacak ve durulmayacak istasyonlar (kimlik). */
   zorla?: string[]
   haric?: string[]
+  /** Plan çıkınca Google Haritalar açılsın. */
+  git?: boolean
+  /** Hesaba katılamayan istekler. */
+  not?: string
 }
 
 let bekleyen: RotaIstegi | null = null

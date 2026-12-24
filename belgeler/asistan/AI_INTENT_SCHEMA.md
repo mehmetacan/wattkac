@@ -22,3 +22,8 @@ Kesin koşul ile tercih ayrıdır: "Trugo olsun" `ag`, "mümkünse Trugo" `agTer
 
 Yanıt: `{ok, komut, kaynak, soru?, yazi?}` ya da `{ok:false, hata, ileti}`. `kaynak`: `yerel`, `yz`, `onbellek`, `yedek`.
 Eski istemci `{metin}` gönderir ve önceki `{ok, istek}` biçimini alır.
+
+## Yapılacak iş (`git`, `tek`)
+
+- `git: true` — sonuç bulununca Google Haritalar açılır. Yalnızca yerel motor cümleden okur (`worker/asistan/eylem.js`); yapay zekânın yanıtından alınmaz. Adres tarayıcıda gerçek istasyonun ya da planın koordinatlarından kurulur.
+- `tek: true` — liste değil, en uygun tek istasyon haritada açılır ("en yakın istasyonu göster").

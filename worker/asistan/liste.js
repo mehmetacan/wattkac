@@ -13,7 +13,7 @@ const planGerek = k => k.baslangic || k.sarj !== null || k.menzilKm !== null
 
 /** "Isparta yolunda yemek yiyebileceğim istasyonlar": rota planı değil, Yol üstü listesi; yemek yeri süzgeç olur. */
 export function listeye(k, metin) {
-  if (!yolculuk(k) || !k.varis || planGerek(k)) return k
+  if (!yolculuk(k) || !k.varis || k.git || planGerek(k)) return k
   const { s } = hazirla(metin)
   if (!LISTE.test(s) || !YOL.test(s) || PLAN.test(s)) return k
   return {

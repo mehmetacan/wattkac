@@ -1,4 +1,4 @@
-// Asistanın yanıtı: yazı, haritadaki ilk istasyonlar ve sıradaki adımlar.
+// Asistanın yanıtı: haritada gösterilemeyenler (maliyet, menzil, karşılaştırma, sonuç yok).
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
 import { M } from "../cekirdek/depo"
@@ -7,13 +7,6 @@ import { IstasyonSatiri } from "../bilesen/IstasyonSatiri"
 import type { Sonuc } from "./calistir"
 
 type Oz = { r: Sonuc | null; soyle: (m: string) => void; kapat: () => void }
-
-/** Dokununca söylenmiş gibi gönderilen kısa komutlar. */
-const adimlar = ({ l }: Sonuc) => {
-  if (!l) return []
-  if (!l.length) return ["Geri al", "Filtreleri temizle"]
-  return ["En ucuzu", "En güçlüsü", "Müsait olanlar", "Karşılaştır", M.yol ? "Birinciyi rotaya ekle" : "", "Geri al"]
-}
 
 function Satirlar({ l, kapat }: { l: Sonuc["l"]; kapat: () => void }) {
   const ac = (id: string) => {
@@ -57,14 +50,8 @@ export function Yanit({ r, soyle, kapat }: Oz) {
           <Satirlar l={r.l} kapat={kapat} />
           <div className="as-adim">
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}
-            {r.l && (
-              <button type="button" onClick={kapat}>
-                Haritada göster
-              </button>
-            )}
-            {adimlar(r)
-              .filter(Boolean)
-              .map(a => (
+            {r.l?.length === 0 &&
+              ["Geri al", "Filtreleri temizle"].map(a => (
                 <button key={a} type="button" onClick={() => soyle(a)}>
                   {a}
                 </button>
