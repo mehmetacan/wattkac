@@ -28,3 +28,9 @@
 - Bonus veren kampanyada (ör. Shell Recharge + Garanti) gösterilen fiyat etkin maliyettir: kasada liste fiyatı ödenir. En az harcama, katılım ve kalan sınır kişi için bilinmez.
 - "En ucuz / en uygun tek istasyon" önce 10 km'de, yoksa 30 ve 100 km'de aranır; her km uzaklık fiyata 0,15 TL/kWh ekler (30 kWh'lik şarjda gidiş dönüşün yaklaşık bedeli, varsayım).
 - Bir banka söylenince süzgeç, bankanın oranı en yüksek kampanyasıdır; öbür kampanyaları sayıyla belirtilir.
+
+## DC ve güç
+
+- "DC" elektrik türüdür: haritadaki DC (120 kW altı) ve DC+ (120 kW ve üzeri) düğmeleri, söylenen güç sınırının düştüğü sınıflara göre seçilir; sayısal sınır ayrıca uygulanır.
+- Sınırsız söylenen güç ("50 kW DC") en az sayılır ve kendi sınıfında kalır: 50–119 kW. "150 kW DC": 150 kW ve üzeri.
+- Rota planında güç sınırı uygulanır, DC/DC+ sınıfı uygulanmaz ("50 kW DC ile rota planla" 120 kW üzerinde de durabilir).

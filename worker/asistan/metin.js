@@ -52,7 +52,9 @@ function rakamla(l) {
   let acik = false
   l.forEach((w, i) => {
     const v = deger(w, out.at(-1), acik, l[i + 1])
-    const b = acik && v !== undefined ? birlestir(Number(out.at(-1)), v) : null
+    // "yüz elli iki yüz elli": ikinci "yüz"den önceki rakam yeni sayıyı başlatır
+    const yeni = v > 1 && v < 10 && sayiDegeri(l[i + 1] ?? "") === 100
+    const b = acik && v !== undefined && !yeni ? birlestir(Number(out.at(-1)), v) : null
     if (b === null) out.push(String(v ?? w))
     else out[out.length - 1] = String(b)
     acik = v !== undefined
@@ -71,6 +73,8 @@ const ONCE = [
   [/(\d)\s*%/g, "yuzde $1"],
   [/(\d)[.,](\d{3})(?!\d)/g, "$1$2"],
   [/(\d)[.,]\d+/g, "$1"],
+  [/(\d\s*(?:kw)?)\s*[-–—]\s*(?=\d+\s*(?:kw|kilo))/gi, "$1 ile "],
+  [/dc\s*(?:\+|plus|artı)/gi, " hpc "],
   [/(\d|kw)\s*\+/gi, "$1 ve uzeri "],
   [/(\d)\.(?=\s)/g, "$1inci"],
 ]

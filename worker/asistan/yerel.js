@@ -2,7 +2,7 @@
 // Emin değilse (anlaşılmayan sözcük, belirsiz niyet) cümle yapay zekâya bırakılır; hiçbir komut tahminle çalıştırılmaz.
 import { DOLGU } from "./sozluk.js"
 import { birHata, hazirla, kokler } from "./metin.js"
-import { aglar, akim, al, bankalar, cevre, guc, hepsi, sayilar } from "./varlik.js"
+import { aglar, akim, al, bankalar, cevre, guc, hepsi, sayilar, gucAraligi, sinifla } from "./varlik.js"
 import { HARITALAR, eylemEkle } from "./eylem.js"
 import { bosKomut } from "./sema.js"
 import { yerleriAl } from "./yer-adi.js"
@@ -194,13 +194,21 @@ function sirala(c) {
   return kartli && (!sira || sira === "ucuz") ? "kamp" : sira
 }
 
+/** Güç koşulu ve ona uyan akım sınıfları. */
+function gucSinif(akimlar, g) {
+  if (!g) return { guc: null, akim: akimlar }
+  const { enAz, enCok, dahil, yalin } = g
+  return { guc: { enAz, enCok, dahil }, akim: sinifla(akimlar, g, yalin) }
+}
+
 function doldur(c, b) {
   const k = bosKomut()
   k.siraNo = siraNo(c)
   Object.assign(k, aglar(c))
   k.akim = akim(c)
+  const aralik = gucAraligi(c)
   const s = sayilar(c)
-  k.guc = guc(c)
+  Object.assign(k, gucSinif(k.akim, aralik ?? guc(c)))
   Object.assign(k, {
     sarj: s.sarj ?? null,
     hedefSarj: s.hedef ?? null,

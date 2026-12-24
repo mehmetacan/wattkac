@@ -3,7 +3,7 @@ import { ZINCIR, cevreBit } from "@/lib/cevre"
 import { durum, durumIste, durumSurumu } from "@/motor/durum"
 import { M, bosFiltre, motor } from "../cekirdek/depo"
 import { ekDisi } from "../cekirdek/ek"
-import { bastan } from "../cekirdek/suzme"
+import { HIZLI_KW, bastan } from "../cekirdek/suzme"
 import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
 import type { Komut } from "./istek"
 
@@ -64,6 +64,19 @@ export function siraSec(k: Komut) {
   return k.sira && "ucuz"
 }
 
+/**
+ * Haritadaki AC/DC/DC+ düğmeleri. Yalnızca güç söylenen takip cümlesinde ("50 kW altı olsun") DC sınıfı güce göre
+ * yeniden seçilir: önceki DC+ seçimi kalsaydı hiç istasyon kalmazdı.
+ */
+function akimSec(f: Filtre, k: Komut) {
+  if (k.akim) return new Set(k.akim)
+  if (!k.guc || !(f.akim.has("dc") || f.akim.has("hpc"))) return f.akim
+  const s = new Set<string>(f.akim.has("ac") ? ["ac"] : [])
+  if ((k.guc.enAz ?? 0) < HIZLI_KW) s.add("dc")
+  if ((k.guc.enCok ?? HIZLI_KW) >= HIZLI_KW) s.add("hpc")
+  return s
+}
+
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
   const f = yeni ? bosFiltre() : M.f
@@ -71,7 +84,7 @@ export function suz(k: Komut, yeni: boolean) {
   const ag = agSec(f, k)
   M.f = {
     ...f,
-    akim: k.akim ? new Set(k.akim) : f.akim,
+    akim: akimSec(f, k),
     brands: ag,
     uyg: k.ag.length ? new Set() : f.uyg,
     cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),

@@ -111,7 +111,7 @@ export type Filtre = {
 }
 /** null: koşul yok. */
 export type Ek = {
-  /** Güç, kW; dahil: enAz'ın kendisi de uyar ("150 ve üzeri"). */
+  /** Güç, kW; dahil: sınırın kendisi de uyar ("150 ve üzeri"); aralıkta hep uyar. */
   enAz: number | null
   enCok: number | null
   dahil: boolean

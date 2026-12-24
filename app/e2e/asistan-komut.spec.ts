@@ -56,6 +56,38 @@ test("yakın arama ve süzme: liste haritada açılır, sayı ve çip birbirini 
   await expect(cip(page)).toHaveCount(0)
 })
 
+// DC elektrik türüdür; haritadaki DC (120 kW altı) ve DC+ düğmeleri söylenen güce göre seçilir
+for (const [cumle, dc, hpc, enAz, enCok] of [
+  ["DC göster", true, true, 0, 999],
+  ["50 kW DC", true, false, 50, 119],
+  ["120 kW altı DC", true, false, 0, 119],
+  ["150 kW üzeri DC", false, true, 151, 999],
+  ["100–200 kW DC", true, true, 100, 200],
+  ["150–250 kW DC", false, true, 150, 250],
+] as const)
+  test(`DC sınıfı ve gücü: ${cumle}`, async ({ page }) => {
+    const d = await ac(page, false)
+    await soyle(d, `yakınımda ${cumle}`)
+    expect(await sayi(d)).toBeGreaterThan(0)
+    const dugme = (ad: string) => page.getByRole("button", { name: ad, exact: true })
+    await expect(dugme("DC: hızlı şarj (120 kW altı)")).toHaveAttribute("aria-pressed", String(dc))
+    await expect(dugme("Çok hızlı DC: 120 kW ve üzeri")).toHaveAttribute("aria-pressed", String(hpc))
+    for (const t of await satirlar(page).allInnerTexts()) {
+      const kw = Number(/DC · (\d+) kW/.exec(t)?.[1])
+      expect(kw).toBeGreaterThanOrEqual(enAz)
+      expect(kw).toBeLessThanOrEqual(enCok)
+    }
+  })
+
+test("yalnızca güç değişince DC sınıfı da değişir", async ({ page }) => {
+  const d = await ac(page, false)
+  await soyle(d, "yakınımda 150 kW üzeri DC")
+  await sayi(d)
+  await soyle(d, "100 kW altı olsun")
+  await expect(cip(page)).toContainText("100 kW altı")
+  expect(await sayi(d)).toBeGreaterThan(0)
+})
+
 test("en yakın istasyonu göster: tek istasyon haritada açılır, siteden çıkılmaz", async ({ page }) => {
   const acilan = await haritalariYakala(page)
   const d = await ac(page, false)

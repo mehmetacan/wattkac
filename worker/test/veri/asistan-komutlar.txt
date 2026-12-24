@@ -54,7 +54,21 @@ ZES, Eşarj ve Trugo göster|FILTER_STATIONS|{"ag":["ZES","Eşarj","Trugo"]}
 en az 120 kW olsun|FILTER_STATIONS|{"guc":{"enAz":120,"enCok":null,"dahil":true}}
 180kw+ olanlar|FILTER_STATIONS|{"guc":{"enAz":180,"enCok":null,"dahil":true}}
 en fazla 50 kW|FILTER_STATIONS|{"guc":{"enAz":null,"enCok":50,"dahil":true}}
-60 kW altı istasyonlar|FILTER_STATIONS|{"guc":{"enAz":null,"enCok":60,"dahil":true}}
+60 kW altı istasyonlar|FILTER_STATIONS|{"guc":{"enAz":null,"enCok":60,"dahil":false}}
+DC göster|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":null}
+DC+ göster|FILTER_STATIONS|{"akim":["hpc"],"guc":null}
+50 kW DC|FILTER_STATIONS|{"akim":["dc"],"guc":{"enAz":50,"enCok":null,"dahil":true}}
+120 kW DC|FILTER_STATIONS|{"akim":["hpc"],"guc":{"enAz":120,"enCok":null,"dahil":true}}
+120 kW altı DC|FILTER_STATIONS|{"akim":["dc"],"guc":{"enAz":null,"enCok":120,"dahil":false}}
+en fazla 120 kW DC|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":null,"enCok":120,"dahil":true}}
+150 kW'a kadar DC|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":null,"enCok":150,"dahil":true}}
+150 kW üzeri DC|FILTER_STATIONS|{"akim":["hpc"],"guc":{"enAz":150,"enCok":null,"dahil":false}}
+50 kW üzeri DC|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":50,"enCok":null,"dahil":false}}
+100–200 kW DC|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":100,"enCok":200,"dahil":true}}
+150-250 kW DC|FILTER_STATIONS|{"akim":["hpc"],"guc":{"enAz":150,"enCok":250,"dahil":true}}
+yüz ile iki yüz kilovat arası DC|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":100,"enCok":200,"dahil":true}}
+yüz elli iki yüz elli kilovat arası DC|FILTER_STATIONS|{"akim":["hpc"],"guc":{"enAz":150,"enCok":250,"dahil":true}}
+100 kW'dan 200 kW'a kadar hızlı şarj|FILTER_STATIONS|{"akim":["dc","hpc"],"guc":{"enAz":100,"enCok":200,"dahil":true}}
 iki yüz kilovat üstü|FILTER_STATIONS|{"guc":{"enAz":200,"enCok":null,"dahil":false}}
 yüz elli kw ve üzeri ZES|FILTER_STATIONS|{"ag":["ZES"],"guc":{"enAz":150,"enCok":null,"dahil":true}}
 AC'leri gizle|FILTER_STATIONS|{"akim":["dc","hpc"]}
@@ -329,7 +343,7 @@ pilim bitecek en yakın istasyonu bul|LOW_BATTERY_ASSISTANCE|{}
 
 ## karmasik
 Antalya'dan Ankara'ya rota planla şarjım yüzde 60 en hızlı olsun|PLAN_ROUTE|{"baslangic":"Antalya","varis":"Ankara","sarj":60,"tercih":"hizli"}
-yakınımda 5 km içinde 150 kW ve üzeri müsait DC istasyon|SEARCH_NEARBY|{"yakinKm":5,"guc":{"enAz":150,"enCok":null,"dahil":true},"musait":true,"akim":["dc","hpc"]}
+yakınımda 5 km içinde 150 kW ve üzeri müsait DC istasyon|SEARCH_NEARBY|{"yakinKm":5,"guc":{"enAz":150,"enCok":null,"dahil":true},"musait":true,"akim":["hpc"]}
 Ankara'ya gidiyorum şarjım 30 Trugo olmasın 180 kW üzeri olsun|SEARCH_ALONG_ROUTE|{"varis":"Ankara","sarj":30,"agHaric":["Trugo"],"guc":{"enAz":180,"enCok":null,"dahil":false}}
 yakınımdaki ZES ve Trugo istasyonlarını en ucuzdan sırala|SEARCH_NEARBY|{"ag":["ZES","Trugo"],"sira":"ucuz"}
 Bursa'da Tesla hariç hızlı şarj istasyonlarını en ucuzdan sırala|SEARCH_LOCATION|{"yer":"Bursa","agHaric":["Tesla"],"akim":["dc","hpc"],"sira":"ucuz"}

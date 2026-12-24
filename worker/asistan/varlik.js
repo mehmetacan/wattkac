@@ -93,7 +93,39 @@ const N = "(\\d{1,4})"
 const KW = "(?: (?:kw|kilovat|kilowatt|kilovatt)\\w*)"
 const ALT = "(?:alti\\w*|asagi\\w*|dusuk\\w*|az\\w*)"
 const UST = "(?:uzeri\\w*|ustu\\w*|ust|yukari\\w*|fazla\\w*|yuksek\\w*|buyuk\\w*|guclu\\w*)"
-/** Güç koşulları sırayla: [kalıp, eşleşmeden koşul]. "150 üzeri" 150'yi dışarıda, "150 ve üzeri" içeride bırakır. */
+/** "100-200 kW", "100 ile 200 kW arası"; birim en az bir kez söylenmeli (yüzde ve km aralığıyla karışmasın). */
+const ARASI = "(?:kadar|ara[ls]\\w*)"
+const GUC_ARALIGI = [
+  `${N}${KW}? (?:ile |ve |ila )?${N}${KW} ${ARASI}`,
+  `${N}${KW} (?:ile |ve |ila )?${N} ara[ls]\\w*`,
+  `${N}${KW}? (?:ile|ila) ${N}${KW}(?! ${UST}| ${ALT})`,
+].map(r => new RegExp(` ${r}(?= )`))
+/** Güç aralığı; şarj yüzdesinden önce ayrılır ("hızlı şarj 100-200 kW"). */
+export function gucAraligi(c) {
+  const m = GUC_ARALIGI.map(r => al(c, r)).find(Boolean)
+  if (!m) return null
+  const [a, b] = [Number(m[1]), Number(m[2])].toSorted((x, y) => x - y)
+  return { enAz: a, enCok: b, dahil: true }
+}
+
+/** Haritadaki DC+ sınırı, kW. */
+const HIZLI_KW = 120
+/**
+ * "DC" elektrik türüdür (dc ve hpc); söylenen güç hangi güç sınıflarına düşüyorsa yalnızca onlar seçilir.
+ * yalin: "50 kW DC" gibi sınırsız söylenen güç kendi sınıfında kalır.
+ */
+export function sinifla(akimlar, g, yalin = false) {
+  if (!akimlar || !g) return akimlar
+  const uyan = {
+    ac: true,
+    dc: g.enAz === null || g.enAz < HIZLI_KW,
+    hpc: yalin ? g.enAz >= HIZLI_KW : g.enCok === null || g.enCok > HIZLI_KW || (g.enCok === HIZLI_KW && g.dahil),
+  }
+  const l = akimlar.filter(a => uyan[a])
+  return l.length ? l : akimlar
+}
+
+/** Güç koşulları sırayla: [kalıp, eşleşmeden koşul]. "150 üzeri" ve "150 altı" 150'yi dışarıda, "150 ve üzeri" içeride bırakır. */
 const GUC = [
   [`${N}${KW}? (?:dan |den )?${ALT}(?: olan\\w*)? ${OLMASIN}`, n => ({ enAz: n, dahil: true })],
   [`${N}${KW}? (?:dan |den )?${UST}(?: olan\\w*)? ${OLMASIN}`, n => ({ enCok: n })],
@@ -101,12 +133,14 @@ const GUC = [
   [`(?:en fazla|en cok|maksimum|azami|max) ${N}${KW}`, n => ({ enCok: n })],
   [`${N}${KW}? (?:ve|veya|ya da)(?: daha)? ${UST}`, n => ({ enAz: n, dahil: true })],
   [`${N}${KW}? (?:dan |den )?(?:daha )?${UST}`, n => ({ enAz: n, dahil: false })],
-  [`${N}${KW}? (?:ve |dan |den )?(?:daha )?${ALT}`, n => ({ enCok: n })],
-  [`${N}${KW}? (?:lik|luk)\\w*`, n => ({ enAz: n, dahil: true })],
-  [`${N}${KW}`, n => ({ enAz: n, dahil: true })],
+  [`${N}${KW} kadar`, n => ({ enCok: n })],
+  [`${N}${KW}? ve (?:daha )?${ALT}`, n => ({ enCok: n })],
+  [`${N}${KW}? (?:dan |den )?(?:daha )?${ALT}`, n => ({ enCok: n, dahil: false })],
+  [`${N}${KW}? (?:lik|luk)\\w*`, n => ({ enAz: n, yalin: true })],
+  [`${N}${KW}`, n => ({ enAz: n, yalin: true })],
 ].map(([r, f]) => [new RegExp(` ${r}(?= )`), f])
 
-/** Güç koşulu, kW; söylenmediyse null. */
+/** Güç koşulu, kW; söylenmediyse null. yalin: sınır belirtilmeden söylendi ("50 kW"). */
 export function guc(c) {
   for (const [r, f] of GUC) {
     const m = r.exec(c.s)

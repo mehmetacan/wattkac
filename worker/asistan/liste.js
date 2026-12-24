@@ -50,10 +50,8 @@ const SIRA_AD = {
   yakin: "en yakın önce",
   kamp: "kartınla en ucuz önce",
 }
-const gucAd = g => [
-  g?.enAz ? `${g.enAz} kW ${g.dahil ? "ve üzeri" : "üzeri"}` : "",
-  g?.enCok ? `en fazla ${g.enCok} kW` : "",
-]
+const ustSinir = g => (g.enAz || g.dahil ? `en fazla ${g.enCok} kW` : `${g.enCok} kW altı`)
+const gucAd = g => [g?.enAz ? `${g.enAz} kW ${g.dahil ? "ve üzeri" : "üzeri"}` : "", g?.enCok ? ustSinir(g) : ""]
 const yerAd = l => {
   const ad = l.map(x => YER_AD[x]).filter(Boolean)
   return ad.length ? `yanında ${ad.join(", ")} olan` : ""

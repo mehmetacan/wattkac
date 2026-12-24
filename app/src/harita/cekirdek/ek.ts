@@ -5,10 +5,14 @@ import { mesafe } from "@/lib/konum"
 import { M } from "./depo"
 import type { Ek, HIst } from "./tipler"
 
+/** "150 kW altı": sınırın kendisi uymaz. */
+const altinda = (e: Ek) => !e.dahil && e.enAz === null
+
 /** Gücü bilinmeyen istasyon hiçbir güç koşuluna uymaz. */
 function gucDisi(e: Ek, kw: number) {
   if (e.enAz !== null && (e.dahil ? kw < e.enAz : kw <= e.enAz)) return true
-  return e.enCok !== null && (!kw || kw > e.enCok)
+  if (e.enCok === null) return false
+  return !kw || kw > e.enCok || (altinda(e) && kw === e.enCok)
 }
 
 /** Yol üstünde gerçek sapma süresi sınırı aşıyor mu; süresi alınamayan da sayılmaz. */
@@ -25,9 +29,10 @@ export const ekDisi = (e: Ek, s: HIst) =>
   (e.musait !== null && !e.musait.has(s.id)) ||
   sapmaDisi(e.sapDk, s)
 
+const ustSinir = (e: Ek) => (altinda(e) ? `${e.enCok} kW altı` : `en fazla ${e.enCok} kW`)
 const gucAdi = (e: Ek) => [
   e.enAz === null ? "" : `${e.enAz} kW${e.dahil ? " ve üstü" : " üstü"}`,
-  e.enCok === null ? "" : `en fazla ${e.enCok} kW`,
+  e.enCok === null ? "" : ustSinir(e),
 ]
 /** Koşulların okunur hâli: "180 kW ve üstü · Trugo hariç". */
 export const ekAd = (e: Ek) =>

@@ -20,8 +20,8 @@ Söylenmeyen alanı hiç yazma; tahmin etme.
 niyet: PLAN_ROUTE = yolculuk planı istiyor. SEARCH_ALONG_ROUTE = şu an yolda ("Ankara'ya gidiyorum, şarjım %10") ya da yol üstündeki istasyonları istiyor. SEARCH_NEARBY = yakınındaki istasyonlar. SEARCH_LOCATION = bir yerdeki istasyonlar (yer). FILTER_STATIONS = listeyi süzme. SORT_STATIONS = sıralama, "hangisi en ucuz". FIND_CAMPAIGN = kart ya da kampanya. FIND_NEARBY_POI = yanında yemek, kahve… olan istasyon. CALCULATE_COST = şarj tutarı. CALCULATE_RANGE = kaç km gidebilirim. LOW_BATTERY_ASSISTANCE = şarjı bitmek üzere, acil. STATION_DETAILS, COMPARE_STATIONS, ADD_STOP, REMOVE_STOP, CLEAR_ROUTE, RESET_FILTERS, FOLLOW_UP = önceki listeye dönme, HELP. Hiçbiri değilse UNKNOWN.
 - baslangic, varis, yer: yer adı, ek almadan ("ankaraya" → "Ankara"). İlçe ya da semtse ili de yaz ("Kadıköy, İstanbul"). "Buradan" → yazma. "Eve" → "Ev", "işe" → "İşyeri".
 - sarj: şu anki batarya yüzdesi. hedefSarj: doldurulacak yüzde. varisSarj: varışta kalması istenen yüzde. menzilKm: şarj etmeden gidebileceği km; yolun uzunluğu değildir. kwh: şarj miktarı.
-- akim: "ac" (yavaş), "dc" ve "hpc" (hızlı); ultra hızlı yalnızca "hpc". "AC istemiyorum" → ["dc","hpc"].
-- guc: {"enAz":150,"dahil":false} = 150'den fazla; "150 ve üzeri" → dahil true; "en fazla 50" → {"enCok":50}.
+- akim: "ac" (yavaş), "dc" ve "hpc" (hızlı); ultra hızlı ve "DC+" yalnızca "hpc". "AC istemiyorum" → ["dc","hpc"].
+- guc: {"enAz":150,"dahil":false} = 150'den fazla; "150 ve üzeri" → dahil true; "en fazla 50" → {"enCok":50}; "50'nin altı" → {"enCok":50,"dahil":false}; "100-200 kW" → {"enAz":100,"enCok":200}.
 - ag: istenen şarj ağları; agHaric: istenmeyenler; agTercih: "mümkünse" denilenler. musait: true = boş soket istiyor.
 - yakinKm: en çok uzaklık. sapmaKm, sapmaDk: yoldan en çok sapma.
 - birDurakta: yolda bir kez istenen yer; herDurakta: bütün duraklarda istenen; cevre: rota yokken istasyonun yanında istenen. Değerler: ${YERLER.join(", ")}. cevre ayrıca: ${CEVRE.filter(x => !YERLER.includes(x)).join(", ")}.

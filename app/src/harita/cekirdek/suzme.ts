@@ -14,7 +14,7 @@ import { yolIcinde } from "./yolHesap"
 
 /** Masaüstünde listenin kapladığı sol şerit, piksel. */
 export const YAN_PANEL = 414
-const HIZLI_KW = 120
+export const HIZLI_KW = 120
 
 const hizli = (s: HIst) => s.hasDc && (s.kw || 0) >= HIZLI_KW
 

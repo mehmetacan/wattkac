@@ -1,6 +1,7 @@
 // Yapay zekânın atladığı koşullar: yerel motorun aynı cümlede bulduğu, yanıtta boş kalan alanlar eklenir. Dolu alana dokunulmaz.
 // Olumsuz cümlede ("Trugo istemiyorum") yerel motor yönü ters anlayabilir: koşul uygulanmaz, hesaba katılmadığı söylenir.
 import { hazirla } from "./metin.js"
+import { sinifla } from "./varlik.js"
 
 const OLUMSUZ =
   / (?:degil|yok|haric\w*|disinda\w*|sakin|istemem\w*|gosterme\w*|\w+m[iu]yor\w*|\w+masin\w*|\w+mesin\w*)(?= )/
@@ -47,6 +48,12 @@ function yapilamayan(k, yerel, s) {
   return [...yerel.yapilamayan, ...VERISI_YOK.filter(([r]) => r.test(s)).map(([, ad]) => ad)]
 }
 
+/** Sayıyla söylenen güç sınırı yerel motorda kesindir; DC sınıfı da ona göre seçilir. */
+function gucVeSinif(t, yerel) {
+  if (yerel.guc) return { guc: yerel.guc, akim: yerel.akim ?? sinifla(t.akim, yerel.guc) }
+  return { akim: sinifla(t.akim, t.guc) }
+}
+
 /** k: yapay zekânın denetlenmiş komutu, yerel: yerel motorun aynı cümledeki komutu. */
 export function tamamla(k, yerel, metin) {
   if (k.niyet === "UNKNOWN") return k
@@ -57,6 +64,7 @@ export function tamamla(k, yerel, metin) {
   const t = { ...k, ...n.alan, ...g.alan, git: yerel.git, tek: yerel.tek }
   // Yapılacak iş cümlenin kendisinden okunur: istasyona gidişte model rota planı demiş olabilir
   if (yerel.git && !k.varis) t.niyet = k.yer && yerel.niyet === "SEARCH_NEARBY" ? "SEARCH_LOCATION" : yerel.niyet
+  Object.assign(t, gucVeSinif(t, olumsuz ? {} : yerel))
   if (yerel.sira === "kamp") t.sira = "kamp"
   t.yapilamayan = [...yapilamayan(k, yerel, s), ...g.not, ...n.not].slice(0, 4)
   // "En çok kazandıran yer": banka söylenmediyse bütün kampanyalar
