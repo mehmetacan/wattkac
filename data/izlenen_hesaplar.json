@@ -153,6 +153,12 @@
    "kurum": "GIO EV",
    "tur": "resmi",
    "aktif": true
+  },
+  {
+   "kullanici": "token.flex",
+   "kurum": "TokenFlex",
+   "tur": "resmi",
+   "aktif": true
   }
  ]
 }

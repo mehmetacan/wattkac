@@ -31,6 +31,7 @@ Bu depo @wattkac Instagram sayfasının kampanya verisini, görsellerini ve payl
 
 ## Post kuralı (7 Kasım 2026)
 - **Banka postu:** Kart kampanyası ve geçerli olduğu istasyonlar (`st` listesi) burada yazılır.
+- **TokenFlex (24 Aralık 2026, kullanıcı kararı):** TokenFlex banka gibi işlenir (`bankalar` → `tokenflex`); WAT Mobilite %5 kod indirimi burada durur, WAT'ın `own` listesine ayrıca yazılmaz.
 - **Şarj ağı postu:** Yalnızca ağın **kendi** indirimi varsa yapılır (`own` boş değilse).
   - Banka kampanyaları istasyon postunda tekrar edilmez. Kendi indirimi olmayan ağ için post üretilmez; `render.py` bunları otomatik atlar.
 - **Uygulama postu:** Birçok ağda geçerli, bir şarj/ödeme uygulamasından (ör. Rotawatt) başlatılan şarjdaki kampanya (`uygulamalar`) için yapılır; yalnızca kart koşulu olmayan teklifler girer. `kart` alanı olan uygulama kampanyası o bankanın postunda yazılır, ayrı uygulama postu üretilmez (`render.py` otomatik ayırır).
