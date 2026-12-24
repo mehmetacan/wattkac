@@ -311,9 +311,9 @@
     "media/ig_adaylar/18135501280863865_2.jpg",
     "media/ig_adaylar/18135501280863865_3.jpg"
    ],
-   "durum": "bilgisayarda",
-   "sonuc": "Asplus Şarj 27 Aralık–3 Ocak %15 yılbaşı indirimi (derleme görseli: AC 9,49→8,07, DC 13,90→11,82). asplussarj.com (ana sayfa, /fiyatlar, /duyurular) buluttan açıldı, kampanya yok; derleme 'şirketin Instagram hesabından' diyor, resmi Instagram buluttan okunamıyor. Bilgisayardan kontrole bırakıldı (2026-12-24-asplus-yilbasi).",
-   "isleme": "2026-12-24T14:25:00+00:00"
+   "durum": "dogrulanamadi",
+   "sonuc": "Asplus Şarj 27 Aralık–3 Ocak %15 yılbaşı indirimi: asplussarj.com ve resmi Instagram (@asplussarj) gönderilerinde bulunamadı (bilgisayardan kontrol 24 Ara, 2026-12-24-asplus-yilbasi). Derleme hesabı kaynak değil; veriye yazılmadı.",
+   "isleme": "2026-12-24T15:10:00+00:00"
   },
   {
    "id": "18134335006848628",
