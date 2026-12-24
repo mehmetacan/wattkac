@@ -36,7 +36,7 @@ export function Karsilama({ motorAl, girdi, bitti }: Oz) {
           <h2 id="krs-t" tabIndex={-1}>
             WattKaç'a hoş geldin
           </h2>
-          <p>Kartına ve aracına göre en uygun şarjı bul.</p>
+          <p>Şarj etmeden önce bak</p>
         </div>
         <div>
           {K && <GirisYollari K={K} mesaj={setHata} girdi={giris} devam />}
@@ -44,9 +44,9 @@ export function Karsilama({ motorAl, girdi, bitti }: Oz) {
             Misafir olarak devam et
           </button>
           <p role="alert">{hata}</p>
-          <p className="hs-k">
-            Giriş yaparsan kart ve araç seçimlerin telefon değiştirsen de kaybolmaz. Giriş yaparak{" "}
-            <a href="/gizlilik.html">Aydınlatma Metni</a>'ni okuduğunu kabul edersin.
+          <p className="hs-k krs-a">
+            <span>WattKaç © 2026</span>
+            <a href="/gizlilik.html">Aydınlatma Metni</a>
           </p>
         </div>
       </div>

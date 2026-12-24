@@ -4879,3 +4879,17 @@ dialog.krs {
 .krs [role="alert"]:empty {
   display: none;
 }
+
+/* Alt satır: solda ad ve yıl, sağda Aydınlatma Metni (parmakla kolay basılsın diye boşluklu) */
+.krs-a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 16px;
+}
+
+.krs-a a {
+  padding-block: 12px;
+  color: inherit;
+  font-weight: 600;
+}
