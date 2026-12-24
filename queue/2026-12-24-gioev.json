@@ -1,0 +1,58 @@
+[
+ {
+  "grup": "2026-12-24-gioev",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "GIO EV uygulaması (24 Aralık 2026'da kontrol edildi) ve gioev.com fiyatlandırma",
+    "url": "https://gioev.com/fiyatlandirma",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "gioev_yilbasi_post",
+  "tip": "karusel",
+  "zaman": "2026-12-24T12:00:00+03:00",
+  "baslik": "GIO EV: tüm DC'lerde 10,99 TL/kWh",
+  "gorseller": [
+   "media/2026-12-24-gioev/gioev/post.jpg"
+  ],
+  "alt": [
+   "GIO EV yazısı ve 'DC 10,99 TL/kWh' başlığı. Tüm GIO EV DC istasyonlarında 24–31 Aralık; standart DC tarifesi 13,73 TL/kWh. 50 kWh şarj 686,50 yerine 549,50 TL."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "gioevcharger",
+    "x": 0.5,
+    "y": 0.23
+   }
+  ],
+  "aciklama": "🎄 GIO EV'den yılbaşı fırsatı: tüm DC istasyonlarında 10,99 TL/kWh!\n\n📅 24 – 31 Aralık 2026\n⚡ DC şarj: 13,73 yerine 10,99 TL/kWh (standart tarifeye göre yaklaşık %20 daha ucuz)\n📍 Tüm GIO EV DC istasyonlarında geçerli\n\n💰 Örnek: 50 kWh DC şarj 686,50 TL yerine 549,50 TL, yani 137 TL cebinde.\n\n🔌 Kampanya yalnızca DC şarjda; AC fiyatı değişmiyor.\n\nGIO EV istasyonları ve diğer ağların güncel fiyatları haritada: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nFiyatı 24 Aralık'ta GIO EV uygulamasında kontrol ettik; şarjdan önce uygulamadan bakmayı unutma.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#gioev #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2026-12-24-gioev",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "GIO EV uygulaması (24 Aralık 2026'da kontrol edildi) ve gioev.com fiyatlandırma",
+    "url": "https://gioev.com/fiyatlandirma",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "gioev_yilbasi_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-24T14:00:00+03:00",
+  "baslik": "GIO EV: tüm DC'lerde 10,99 TL/kWh (hikâye)",
+  "gorseller": [
+   "media/2026-12-24-gioev/gioev/hikaye.jpg"
+  ],
+  "aciklama": "🎄 GIO EV'den yılbaşı fırsatı: tüm DC istasyonlarında 10,99 TL/kWh!\n\n📅 24 – 31 Aralık 2026\n⚡ DC şarj: 13,73 yerine 10,99 TL/kWh (standart tarifeye göre yaklaşık %20 daha ucuz)\n📍 Tüm GIO EV DC istasyonlarında geçerli\n\n💰 Örnek: 50 kWh DC şarj 686,50 TL yerine 549,50 TL, yani 137 TL cebinde.\n\n🔌 Kampanya yalnızca DC şarjda; AC fiyatı değişmiyor.\n\nGIO EV istasyonları ve diğer ağların güncel fiyatları haritada: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nFiyatı 24 Aralık'ta GIO EV uygulamasında kontrol ettik; şarjdan önce uygulamadan bakmayı unutma.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#gioev #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]

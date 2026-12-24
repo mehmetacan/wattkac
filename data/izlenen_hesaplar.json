@@ -147,6 +147,12 @@
    "tur": "resmi",
    "aktif": false,
    "not": "Kullanıcı adı bulunamadı; doğrusunu panelden yazıp Takipte'yi açın"
+  },
+  {
+   "kullanici": "gioevcharger",
+   "kurum": "GIO EV",
+   "tur": "resmi",
+   "aktif": true
   }
  ]
 }
