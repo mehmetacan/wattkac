@@ -489,8 +489,9 @@
     "media/ig_adaylar/18136790683937792_3.jpg",
     "media/ig_adaylar/18136790683937792_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Eşarj'ın kampanya değil güncel lokasyon bazlı tarifesi (DC 9,90/10,90 TL/kWh ve kademeli). site/tarifeler.json'da Eşarj DC 9,90–14,90 TL/kWh olarak zaten var (kaynak esarj.com/fiyatlandirma). Derleme hesabı, kaynak gösterilmedi; değişiklik yok.",
+   "isleme": "2026-12-24T23:15:00+03:00"
   },
   {
    "id": "17920222734589656",
@@ -508,8 +509,9 @@
     "media/ig_adaylar/17920222734589656_3.jpg",
     "media/ig_adaylar/17920222734589656_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "WAT Mobilite güncel tarifesi (DC 11,99 TL/kWh) site/tarifeler.json'da zaten var (DC 11,99–14,49); salı %10 indirimi veride (own, 29 Aralık 2026'ya kadar). Derleme hesabı, kaynak gösterilmedi; yeni bilgi yok.",
+   "isleme": "2026-12-24T23:15:00+03:00"
   },
   {
    "id": "17984361302918600",
@@ -524,8 +526,9 @@
    "medya": [
     "media/ig_adaylar/17984361302918600_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "En Yakıt × THY Shop&Miles: Miles&Smiles millerini En Yakıt'ta kWh'a dönüştürme tanıtımı; indirim, oran ya da tarih yok (genel tanıtım). THY sayfaları buluttan içeriksiz geldi; ilgisiz olduğu için bilgisayara bırakılmadı.",
+   "isleme": "2026-12-24T23:15:00+03:00"
   }
  ]
 }
