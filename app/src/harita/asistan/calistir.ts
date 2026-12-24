@@ -22,6 +22,7 @@ import type { Komut } from "./istek"
 import { durumBekle, musaitSuz, suz } from "./komutSuz"
 import { maliyetYaz } from "./maliyet"
 import { menzilBul } from "./menzil"
+import { yolUstuGoster } from "./yolUstu"
 import { aracAl, bulunamadi, taslakKur, type Taslak } from "./taslak"
 
 /** Yanıt: yazı, gösterilecek istasyonlar ve varsa rota planının bağlantısı. kapat: sonuç haritada, pencere kapanır. */
@@ -91,7 +92,7 @@ async function yerde(k: Komut) {
   const [y] = await yerCoz(k.yer ?? "")
   if (!y) return bulunamadi(k.yer ?? "")
   yolKaldir(false)
-  yerAc(y)
+  yerAc(y, false)
   return k.banka.length ? kampanya(k) : suzgecle(k, true)
 }
 
@@ -226,6 +227,14 @@ const yap = (f: () => void, yazi: string) => () => {
 /** Var olan süzgeçlerin üstüne. */
 const uzerine = (k: Komut) => suzgecle(k, false)
 
+/** Sorulacak bir şey yoksa (tek varış, menzil söylenmedi) Yol üstü hemen açılır; yoksa önce onay ekranı. */
+async function yolUstu(k: Komut) {
+  const t = await taslakKur(k)
+  if (typeof t === "string" || t.tur === "rota" || t.varislar[1] || t.menzil !== null || k.yapilamayan.length) return t
+  void yolUstuGoster(t.varislar[0], null, k)
+  return { yazi: "", kapat: true }
+}
+
 const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
   SEARCH_NEARBY: yakin,
   SEARCH_LOCATION: yerde,
@@ -236,7 +245,7 @@ const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
   COMPARE_STATIONS: karsilastir,
   STATION_DETAILS: detay,
   PLAN_ROUTE: taslakKur,
-  SEARCH_ALONG_ROUTE: k => (k.varis ? taslakKur(k) : uzerine(k)),
+  SEARCH_ALONG_ROUTE: k => (k.varis ? yolUstu(k) : uzerine(k)),
   ADD_STOP: durakEkle,
   REMOVE_STOP: durakSil,
   CALCULATE_COST: maliyet,
@@ -253,10 +262,12 @@ const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
 const DEGISTIRMEZ = new Set(["FOLLOW_UP", "COMPARE_STATIONS", "CALCULATE_COST", "CALCULATE_RANGE"])
 
 /** Komutu çalıştırır; sonuç, onaylanacak rota taslağı ya da gösterilecek uyarı. */
-export async function calistir(k: Komut): Promise<Cevap> {
+export async function calistir(k: Komut, olcut?: string): Promise<Cevap> {
   if (!DEGISTIRMEZ.has(k.niyet)) Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
   if (k.varis) bag.sarj = k.sarj
   const r = await ISLEV[k.niyet](k)
-  if (typeof r === "string" || "tur" in r || !k.yapilamayan.length) return r
+  if (typeof r === "string" || "tur" in r) return r
+  if (olcut && r.l) r.yazi = `${olcut}: ${r.yazi}`
+  if (!k.yapilamayan.length) return r
   return { ...r, yazi: `${r.yazi} Bunu yapamıyorum, hesaba katılmadı: ${k.yapilamayan.join(", ")}.` }
 }

@@ -1,6 +1,7 @@
 // Haritanın üstündeki denetimler: etkin filtre çipleri, hızlı filtreler, akım türü düğmeleri, konum düğmesi ve iletiler.
 import type { ReactNode } from "react"
 import { IC, U } from "@/components/simge"
+import { ZINCIR, cevre } from "@/lib/cevre"
 import { adet } from "@/lib/bicim"
 import { INAPP } from "@/lib/olay"
 import type { Kamp } from "@/motor/kampanya"
@@ -15,7 +16,8 @@ import {
   tutamagaOdakla,
   useHarita,
 } from "../cekirdek/depo"
-import { akimSec, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
+import { akimSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
+import type { Filtre } from "../cekirdek/tipler"
 import { ekAd } from "../cekirdek/ek"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
@@ -137,6 +139,23 @@ function EkCipi({ ad }: { ad: string }) {
   )
 }
 
+/** Yakınında istenen yerler ("Restoran", "Köfteci Yusuf"): liste kapalıyken de görünsün. */
+function CevreCipi({ f }: { f: Filtre }) {
+  const ad = [...cevre(f.cevre).map(c => c[2]), ...[...f.zincir].map(z => ZINCIR[z][1])].join(", ")
+  if (!ad) return null
+  return (
+    <Cip
+      etiket={`Yakınında: ${ad}. Filtreleri aç`}
+      simge={<U id="s-asistan" />}
+      ac={suzgecleriAc}
+      kaldirAd="Yakınında filtresini kaldır"
+      kaldir={sonraFiltre(cevreTemizle)}
+    >
+      Yakınında <b>{ad}</b>
+    </Cip>
+  )
+}
+
 const aramaya = () => E.mq?.focus()
 function AramaCipi({ q, n }: { q: string; n: number }) {
   return (
@@ -166,12 +185,14 @@ export function FiltreCipleri() {
     ag: M.f.brands,
     q: M.f.q,
     ek: M.f.ek,
+    f: M.f,
   }))
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
       {x.yol && <YolCipi n={x.n} />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
+      <CevreCipi f={x.f} />
       {x.ek && <EkCipi ad={ekAd(x.ek)} />}
       {x.q && <AramaCipi q={x.q} n={x.n} />}
     </div>

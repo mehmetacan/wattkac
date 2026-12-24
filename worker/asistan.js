@@ -10,6 +10,7 @@ import { butceDoldu, devreAcik, devreYaz, noronYaz, sakla, saklanan } from "./as
 import { hazirla } from "./asistan/metin.js"
 import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, planSiniri, sozler } from "./asistan/sozler.js"
+import { listeye, olcut } from "./asistan/liste.js"
 import { tamamla } from "./asistan/tamamla.js"
 import { yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
@@ -87,8 +88,14 @@ export async function asistanIstek(request, _url, env, ctx) {
   const y = await anla(request, env, ctx, { metin, yol: b.yol === true })
   say(env, ctx, y, bas)
   if (y.hata) return hataYaz(y.hata, y.durum)
-  const komut = komutTemizle(y.komut)
+  const komut = listeye(komutTemizle(y.komut), metin)
   if (b.s !== 2) return json({ ok: true, istek: eskiBicim(komut) })
   if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
-  return json({ ok: true, komut: planSiniri(komut), kaynak: y.kaynak, ...sozler(komut, b.yol === true) })
+  return json({
+    ok: true,
+    komut: planSiniri(komut),
+    kaynak: y.kaynak,
+    olcut: olcut(komut),
+    ...sozler(komut, b.yol === true),
+  })
 }

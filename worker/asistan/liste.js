@@ -1,0 +1,73 @@
+// Yol üstündeki istasyonların listesi mi isteniyor, yolculuk planı mı; ve yanıtta neye göre arandığının yazısı.
+import { hazirla } from "./metin.js"
+
+const LISTE = / (?:istasyon\w*|listele\w*|goster\w*|yerler\w*)(?= )/
+const YOL = / (?:yol\w*|guzergah\w*|rota\w*|kadar|istikamet\w*|yonunde\w*)(?= )/
+/** Durak seçilmesi istenen sözler: bunlarda liste değil plan gerekir. */
+const PLAN =
+  / (?:planla\w*|olustur\w*|hesapla\w*|ciz\w*|(?:yemek|kahve|icmek|durmak) isti?yo\w*|mola\w*|bir (?:kez|kere|yerde)|dur\w*lim|durayim|yiyelim|yiyeyim|icelim)(?= )/
+
+const yolculuk = k => k.niyet === "SEARCH_ALONG_ROUTE" || k.niyet === "PLAN_ROUTE"
+/** Şarj ya da menzil söylendiyse durak ona göre seçilir: plan kalır. */
+const planGerek = k => k.baslangic || k.sarj !== null || k.menzilKm !== null
+
+/** "Isparta yolunda yemek yiyebileceğim istasyonlar": rota planı değil, Yol üstü listesi; yemek yeri süzgeç olur. */
+export function listeye(k, metin) {
+  if (!yolculuk(k) || !k.varis || planGerek(k)) return k
+  const { s } = hazirla(metin)
+  if (!LISTE.test(s) || !YOL.test(s) || PLAN.test(s)) return k
+  return {
+    ...k,
+    niyet: "SEARCH_ALONG_ROUTE",
+    cevre: [...new Set([...k.cevre, ...k.birDurakta, ...k.herDurakta])],
+    birDurakta: [],
+    herDurakta: [],
+  }
+}
+
+const NEREDE = {
+  SEARCH_NEARBY: () => "Yakınında",
+  SEARCH_LOCATION: k => `${k.yer} çevresinde`,
+  FILTER_STATIONS: () => "",
+  SORT_STATIONS: () => "",
+  FIND_NEARBY_POI: () => "",
+  SEARCH_ALONG_ROUTE: () => "",
+}
+const YER_AD = {
+  restoran: "restoran",
+  kafe: "kafe",
+  market: "market",
+  avm: "AVM",
+  mescit: "mescit",
+  akaryakit: "akaryakıt istasyonu",
+  kofteciyusuf: "Köfteci Yusuf",
+  starbucks: "Starbucks",
+}
+const SIRA_AD = { ucuz: "en ucuz önce", pahali: "en pahalı önce", guc: "en güçlü önce", yakin: "en yakın önce" }
+const gucAd = g => [
+  g?.enAz ? `${g.enAz} kW ${g.dahil ? "ve üzeri" : "üzeri"}` : "",
+  g?.enCok ? `en fazla ${g.enCok} kW` : "",
+]
+const yerAd = l => {
+  const ad = l.map(x => YER_AD[x]).filter(Boolean)
+  return ad.length ? `yanında ${ad.join(", ")} olan` : ""
+}
+const AKIM_AD = l => (l ? l.map(x => (x === "hpc" ? "DC+" : x.toUpperCase())).join("/") : "")
+
+/** Yanıtın başına yazılan arama ölçütü: "Isparta çevresinde · DC/DC+ · yanında restoran olan". */
+export function olcut(k) {
+  const nerede = NEREDE[k.niyet]
+  if (!nerede) return undefined
+  const l = [
+    nerede(k),
+    AKIM_AD(k.akim),
+    ...gucAd(k.guc),
+    k.ag.join(", "),
+    k.agHaric.length ? `${k.agHaric.join(", ")} hariç` : "",
+    yerAd([...k.cevre, ...k.herDurakta]),
+    k.yakinKm ? `${k.yakinKm} km içinde` : "",
+    k.musait ? "müsait" : "",
+    SIRA_AD[k.sira],
+  ].filter(Boolean)
+  return l.join(" · ") || undefined
+}

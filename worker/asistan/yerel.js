@@ -69,7 +69,7 @@ const R = {
   detay: / (?:detay\w*|ayrinti\w*|bilgi\w*)(?= )/,
   yolTarifi: / (?:yol tarifi\w*|navigasyon\w*|tarif et\w*)(?: (?:al\w*|ver\w*|baslat\w*|ac\w*))?(?= )/,
   yolUstu:
-    / (?:yol(?:un|um|umun)? ustu\w*|guzergah\w* ustu\w*|yol(?:umu|u) uzatma\w*|yoldan sapma\w*|yolumdaki\w*|yoldaki\w*|yolundaki\w*|yolunda|yolu ustu\w*|rotamdaki\w*|rotadaki\w*|guzergahtaki\w*|guzergahimdaki\w*|onumde\w*|onumuzde\w*|ilerideki\w*)(?= )/,
+    / (?:yol(?:un|um|umun)? ustu\w*|guzergah\w* ustu\w*|yol(?:umu|u) uzatma\w*|yoldan sapma\w*|yolumdaki\w*|yoldaki\w*|yolundaki\w*|yolunda|yolda(?= .*(?:istasyon|yerler))|yolu(?= (?:sarj )?istasyon)|(?:yol\w*|guzergah\w*|rota\w*) (?:uzeri\w*|boyu\w*)|(?:istikamet|yonunde|guzergahinda|rotasinda)\w*|giden yol\w*|yolu ustu\w*|rotamdaki\w*|rotadaki\w*|guzergahtaki\w*|guzergahimdaki\w*|onumde\w*|onumuzde\w*|ilerideki\w*)(?= )/,
   plan: / (?:rota\w*|guzergah\w*|yolculu\w*|seyahat\w*)(?: (?:planla\w*|olustur\w*|ciz\w*|yap\w*|hesapla\w*|kur\w*|cikar\w*))?(?= )| (?:planla\w*|gidecegim|gitmek|gitmeli\w*|gidelim|gitmem|git)(?= )/,
   gidis: / (?:gidiyor\w*|giderken|yoldayim|yola ciktim|gidis\w*|variyorum)(?= )/,
   yakin:

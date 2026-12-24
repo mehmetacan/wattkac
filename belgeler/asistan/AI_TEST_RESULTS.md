@@ -39,6 +39,16 @@ Görülmemiş kümenin ilk sonucu %95 hedefinin altındadır; gerçek kullanımd
 6 basit cümle yerel motorla doğru anlaşıldı. 11 zor cümle Workers AI'ye gitti (0,7–4,3 sn); konu dışı ikisi geri çevrildi, üçünde bir koşul haber verilmeden atlandı: banka, yavaş şarj ile otele yakınlık, saat.
 Düzeltme: `worker/asistan/tamamla.js`. Canlı yanıtlar yerelde yeniden oynatıldı: üçü düzeldi, altısı değişmedi. Düzeltmenin kendisi canlıda denenmedi.
 
+## Yol üstü ve yer araması düzeltmesi (24.12.2026)
+
+Sahibinin bildirdiği iki hata ve taramada çıkan üçüncüsü:
+
+- "Yol üstünde yemek yiyebileceğim istasyonlar" rota planına gidiyordu. Liste istekleri artık Yol üstü'nü açar, yemek yeri Restoran süzgeci olur (`worker/asistan/liste.js`). Mola ya da şarj söylenirse durak seçen plan kalır.
+- "Isparta yolu üzerindeki istasyonlar" Isparta'nın içini listeliyordu.
+- "Isparta'daki…" aramasında harita oraya varmadan süzüldüğü için bulunulan yerin istasyonları geliyordu.
+
+Yanıt artık neye göre arandığını yazar; seçili yakın yerler haritada çip olarak görünür. Önceki testler yalnızca komutu ölçüyordu, ekrandaki sonucu değil.
+
 ## Denenmeyenler
 
 Gerçek nöron tüketimi, model karşılaştırması, gerçek telefon, gerçek ses, iPhone, sürüş.

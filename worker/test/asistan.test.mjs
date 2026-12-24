@@ -231,6 +231,63 @@ describe("asistan: yapay zekânın atladıkları", () => {
   })
 })
 
+const sorYol = async metin => (await sor(ai(new Error("yok")), {}, { metin, s: 2 })).j
+
+describe("asistan: yol üstü listesi", () => {
+  const LISTE = [
+    "Isparta yolundaki istasyonları göster",
+    "Isparta yolu üzerindeki istasyonları göster",
+    "Isparta yolu istasyonları",
+    "Isparta yolu üstündeki istasyonlar",
+    "Isparta güzergahındaki istasyonlar",
+    "Isparta güzergahı üzerindeki istasyonlar",
+    "Isparta rotasındaki istasyonlar",
+    "Isparta istikametindeki istasyonlar",
+    "Isparta yönündeki istasyonlar",
+    "Isparta'ya giden yoldaki istasyonlar",
+    "Isparta'ya kadar olan istasyonlar",
+    "Isparta yolu boyunca istasyonlar",
+  ]
+  test.each(LISTE)("%s", async m => {
+    expect((await sorYol(m)).komut).toMatchObject({ niyet: "SEARCH_ALONG_ROUTE", varis: "Isparta", yer: null })
+  })
+
+  test.each([
+    ["Isparta yolunda yemek yiyebileceğim istasyonlar", "restoran"],
+    ["Isparta yolundaki yemek yerleri", "restoran"],
+    ["Isparta'ya giderken yol üstünde restoran olan istasyonlar", "restoran"],
+    ["Isparta yolu üzerinde köfteci yusuf olan istasyonlar", "kofteciyusuf"],
+  ])("yemek yeri süzgeçtir, rota koşulu değildir: %s", async (m, yer) => {
+    expect((await sorYol(m)).komut).toMatchObject({
+      niyet: "SEARCH_ALONG_ROUTE",
+      varis: "Isparta",
+      cevre: [yer],
+      birDurakta: [],
+      herDurakta: [],
+    })
+  })
+
+  test("mola ya da şarj söylenince durak seçen plan kalır", async () => {
+    for (const m of [
+      "Ankara'ya gidiyorum yolda Köfteci Yusuf'ta yemek istiyorum",
+      "Ankara'ya gidiyorum şarjım %60, yol üstünde köfteci yusuf olan istasyonlar",
+      "Ankara'ya rota planla, yolda restoran olsun",
+    ]) {
+      expect((await sorYol(m)).komut.birDurakta).toHaveLength(1)
+    }
+  })
+
+  test("yerdeki istasyonlar yol üstü sayılmaz; neye göre arandığı yazılır", async () => {
+    const y = await sorYol("Isparta'daki 100 kW üzeri istasyonlar, Trugo olmasın")
+    expect(y).toMatchObject({
+      komut: { niyet: "SEARCH_LOCATION" },
+      olcut: "Isparta çevresinde · 100 kW üzeri · Trugo hariç",
+    })
+    expect((await sorYol("yakınımda restoranı olan istasyonlar")).olcut).toBe("Yakınında · yanında restoran olan")
+    expect((await sorYol("yolda yemek yiyebileceğim istasyonları göster")).soru).toMatch(/Nereye/)
+  })
+})
+
 describe("asistan: hakkın korunması", () => {
   test("kişinin dakikalık ve sitenin günlük sınırı yalnızca yapay zekâyı durdurur", async () => {
     const ek = { ASISTAN_KISI: sinirlayici(1) }

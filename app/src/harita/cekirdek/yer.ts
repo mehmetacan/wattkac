@@ -165,7 +165,8 @@ const YER_IGNE: L.MarkerOptions = {
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
 const YER_PAYI = [0.012, 0.016]
 /** Aranan yer: haritada iğne, listenin üstünde kart; liste o yerin çevresindeki istasyonlar. */
-export function yerAc(y: Yer) {
+/** kayarak: false ise harita hemen oraya geçer (ardından gelen süzme eski alanla yapılmaz). */
+export function yerAc(y: Yer, kayarak = true) {
   const map = M.map
   if (!map) return
   an("filtre", "yer ara")
@@ -195,7 +196,7 @@ export function yerAc(y: Yer) {
       [b[2], b[3]],
     ],
     72,
-    { maxZoom: 15, animate: true },
+    { maxZoom: 15, animate: kayarak },
   )
   refresh()
   listeBasi()

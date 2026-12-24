@@ -89,6 +89,54 @@ test("yol üstü: süzgeç eklenir, durak eklenip çıkarılır ve plana geçer"
   await expect(plan(page).getByRole("button", { name: "Önerilen duraklara dön" })).toBeVisible()
 })
 
+test("yol üstü listesi: söylenen yolda açılır, yemek yeri gerçek süzgeçtir", async ({ page }) => {
+  const d = await ac(page, false)
+  await soyle(d, "İstanbul yolu üzerindeki istasyonları göster")
+  const yol = page.getByRole("button", { name: /^Yol üstü: İstanbul, [1-9]/ })
+  await expect(yol).toBeVisible()
+  await expect(d).toBeHidden()
+  const say = async () => Number(/(\d+) istasyon/.exec((await yol.getAttribute("aria-label")) ?? "")?.[1])
+  // Sapmalar hesaplandıkça sayı artar: durulan sayı okunur
+  const durulan = async () => {
+    let n = 0
+    await expect(async () => {
+      n = await say()
+      await page.waitForTimeout(1200)
+      expect(await say()).toBe(n)
+    }).toPass()
+    return n
+  }
+  const hepsi = await durulan()
+  await page.getByRole("button", { name: "Asistan: ne istediğini söyle" }).click()
+  await soyle(d, "İstanbul yolunda yemek yiyebileceğim istasyonlar")
+  await expect(d).toBeHidden()
+  const yemek = page.getByRole("button", { name: /^Yakınında: Restoran/ })
+  await expect(yemek).toBeVisible()
+  const yemekli = await durulan()
+  expect(yemekli).toBeGreaterThan(0)
+  expect(yemekli).toBeLessThan(hepsi)
+  expect(page.url()).toContain("/harita/")
+  // Listedeki Restoran düğmesi de basılıdır ve her satırda yakınında restoran vardır
+  await yemek.click()
+  await expect(
+    page.getByRole("group", { name: "Yakınında" }).getByRole("button", { name: /Restoran/ }),
+  ).toHaveAttribute("aria-pressed", "true")
+  for (const t of await page.locator("#v-harita .stn").allInnerTexts()) expect(t).toContain("🍲")
+  await page.getByRole("button", { name: "Yakınında filtresini kaldır" }).click()
+  expect(await durulan()).toBe(hepsi)
+})
+
+test("yerdeki istasyonlar: yanıtta neye göre arandığı yazar", async ({ page }) => {
+  const d = await ac(page, false)
+  await soyle(d, "Isparta'daki istasyonlar")
+  await expect(d.getByText(/^Isparta çevresinde: Haritada [1-9]\d* istasyon var/)).toBeVisible()
+  // Harita oraya varmadan süzülürse bulunulan yerin (84 km ötedeki) istasyonları gelirdi
+  for (const t of await d.locator(".stn").allInnerTexts()) {
+    const m = /([\d,.]+) (k?m)\b/.exec(t)
+    expect(Number(m?.[1].replace(",", ".")) / (m?.[2] === "m" ? 1000 : 1)).toBeLessThan(20)
+  }
+})
+
 test("rota: istenmeyen ağ ve güç koşulu plana geçer", async ({ page }) => {
   const d = await ac(page)
   await soyle(d, "İstanbul'a rota planla, şarjım %60, Trugo ve ZES olmasın")

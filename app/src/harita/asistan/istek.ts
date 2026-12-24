@@ -44,8 +44,8 @@ const UC = "/api/asistan"
 const SURE_MS = 15_000
 export const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip tekrar dene."
 
-/** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir); yazi: hazır yanıt. */
-type Cozum = { komut?: Komut; ileti?: string; soru?: string; yazi?: string }
+/** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir); yazi: hazır yanıt; olcut: neye göre arandığı. */
+type Cozum = { komut?: Komut; ileti?: string; soru?: string; yazi?: string; olcut?: string }
 
 /** Cümlenin komutu ya da neden çalıştırılamayacağı. yol: haritada yol üstü açık ("sadece hızlılar" ona uygulanır). */
 export const asistanSor = (metin: string, yol: boolean): Promise<Cozum> =>

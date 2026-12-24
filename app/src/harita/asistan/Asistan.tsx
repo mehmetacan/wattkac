@@ -24,10 +24,10 @@ const EN_COK = 400
 
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
 async function cevapla(metin: string, gecerli: () => boolean) {
-  const { komut, ileti, soru, yazi } = await asistanSor(metin, !!M.yol)
+  const { komut, ileti, soru, yazi, olcut } = await asistanSor(metin, !!M.yol)
   if (yazi) return { r: { yazi }, soru: false }
   if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru: !!soru }
-  return { r: await calistir(komut).catch(() => ULASILAMADI), soru: false }
+  return { r: await calistir(komut, olcut).catch(() => ULASILAMADI), soru: false }
 }
 
 function useAsistan(kapat: () => void) {
