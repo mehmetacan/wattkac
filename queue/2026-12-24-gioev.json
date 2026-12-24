@@ -9,10 +9,10 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
-  "deneme": 0,
+  "durum": "hata",
+  "deneme": 1,
   "ig_media_id": null,
-  "hata": null,
+  "hata": "HTTP 400: Only photo or video can be accepted as media type.",
   "id": "gioev_yilbasi_post",
   "tip": "karusel",
   "zaman": "2026-12-24T12:00:00+03:00",
