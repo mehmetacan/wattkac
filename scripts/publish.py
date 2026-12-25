@@ -54,7 +54,11 @@ def public_url(rel):
     if rel.startswith("docs/"):  # videolar GitHub Pages'ten (doğru video/mp4 türüyle) sunulur
         owner, name = repo.split("/")
         return f"https://{owner.lower()}.github.io/{name}/{urllib.parse.quote(rel[5:])}"
-    ref = os.environ.get("GITHUB_SHA", "main")
+    # Çalışma saatlerce açık kalıp yeni kuyruk öğelerini çekiyor; GITHUB_SHA çalışmanın başladığı sürüm olduğundan
+    # sonradan eklenen görsel orada bulunmaz. Bu yüzden görseli içeren son yayımlanmış commit kullanılır.
+    import subprocess
+    r = subprocess.run(["git", "log", "-1", "--format=%H", "origin/main", "--", rel], cwd=ROOT, capture_output=True, text=True)
+    ref = r.stdout.strip() or "main"
     return f"https://raw.githubusercontent.com/{repo}/{ref}/{urllib.parse.quote(rel)}"
 
 

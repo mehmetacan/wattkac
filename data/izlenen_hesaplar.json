@@ -159,6 +159,12 @@
    "kurum": "TokenFlex",
    "tur": "resmi",
    "aktif": true
+  },
+  {
+   "kullanici": "asplussarj",
+   "kurum": "As Plus Şarj",
+   "tur": "resmi",
+   "aktif": true
   }
  ]
 }
