@@ -47,8 +47,8 @@ export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, siralar
 export const KAMPANYA_REHBERI: RehberSatiri[] = [
   {
     i: rehberIkonu("c-etiket", "ico"),
-    b: "Şarj ağları ve Bankalar",
-    t: "Satıra dokun, kampanyaları açılsın; kampanyaya dokun, nasıl katılacağını gör. Birden çok ağda geçen banka kampanyaları “Birçok ağda geçerli” satırındadır.",
+    b: "Şarj ağları, Bankalar ve Diğer",
+    t: "Satıra dokun, kampanyaları açılsın; kampanyaya dokun, nasıl katılacağını gör. Birden çok ağda geçen banka kampanyaları “Birçok ağda geçerli” satırındadır. Diğer'de Vodafone, TokenFlex gibi markaların kampanyaları durur.",
   },
   {
     i: <span className="bdg gun">Her salı</span>,

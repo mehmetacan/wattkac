@@ -29,6 +29,8 @@ export type Kamp = {
   arac?: string[]
   iller?: string[]
   kart?: string
+  /** Banka ya da şarj ağı olmayan marka (Vodafone, TokenFlex): "Diğer" sekmesinde bu adla durur. */
+  marka?: string
   eklendi?: string
   resmi?: boolean
 }
@@ -40,6 +42,8 @@ type Teklif = Omit<Kamp, "kid" | "kurum" | "tip" | "st"> & {
 type Kurum = { id: string; name: string; sub?: string; offers?: Teklif[] }
 export type KampanyaDosyasi = {
   bankalar?: Kurum[]
+  /** Profilde seçilebilen bütün bankalar; kampanyası olmayanlar da (kaynak: BDDK listeleri). */
+  banka_listesi?: { id: string; name: string }[]
   istasyonlar?: { id: string; name: string; own?: Teklif[] }[]
   uygulamalar?: Kurum[]
   /** Bu dönem doğrulanmış kampanyası olmayan bankalar ("Ad (not)"). */

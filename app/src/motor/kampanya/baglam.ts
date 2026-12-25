@@ -2,7 +2,7 @@
 import { trSira } from "@/lib/metin"
 import { agDesenleri } from "./eslestirme"
 import { tarifeDizini, type TarifeBul } from "./fiyat"
-import { ALL, kampanyalariDuzlestir } from "./kural"
+import { ALL, kampanyalariDuzlestir, tumBankalar } from "./kural"
 import type { Kamp, KampanyaDosyasi, Profil, Tarife, TarifeDosyasi, Uygulama, UygulamaDosyasi } from "./tipler"
 
 type Kurum = { id: string; name: string }
@@ -16,6 +16,7 @@ export type VeriBaglami = {
   uygulamalar: Uygulama[]
   /** Kendi kampanyası olan şarj ağlarının adları. */
   kampanyaAglari: string[]
+  /** Profilde seçilebilen bütün bankalar (kampanyası olmayanlar da). */
   bankalar: Kurum[]
   /** Kampanyası olan uygulamalar. */
   uygulamaKurumlari: Kurum[]
@@ -50,7 +51,7 @@ export function veriBaglami(
     tarifeBul: tarifeDizini(tarifeler),
     uygulamalar: uyg?.uygulamalar || [],
     kampanyaAglari,
-    bankalar: kurumlar(veri.bankalar),
+    bankalar: kurumlar(tumBankalar(veri)),
     uygulamaKurumlari: kurumlar(veri.uygulamalar),
     agKampanyalari: agaGore(kampanyalar),
     desenler: agDesenleri(kampanyaAglari, kampanyalar),

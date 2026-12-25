@@ -74,19 +74,28 @@ function benimki(K: Motor, c: Kamp) {
   return c.tip === "uygulama" && K.profil.uyg.includes(c.kid || "") ? "Uygulaman" : ""
 }
 
-/** Banka kampanyasının geçtiği ağlar: "Ovolt istasyonlarında", "Ovolt ve 2 ağda", "Tüm istasyonlarda". */
+/** Kampanyanın geçtiği ağlar: "Ovolt istasyonlarında", "Ovolt ve 2 ağda", "Tüm istasyonlarda". */
 function agSarti([ilk, ...diger]: string[]) {
   if (!ilk || ilk === ALL) return "Tüm istasyonlarda"
   return diger.length ? `${ilk} ve ${diger.length} ağda` : `${ilk} istasyonlarında`
 }
 
+/** "Diğer" sekmesinde koşul ve ağ: "Vodafone Red · ZES istasyonlarında". */
+const markaSarti = (c: Kamp, ad: string) => [c.kisa === ad ? "" : c.kisa, agSarti(c.st)].filter(Boolean).join(" · ")
+
+/** Ağ ve uygulama satırında koşul (başlıkta zaten geçiyorsa yazılmaz). */
+function agYazisi(c: Kamp, ad: string) {
+  const kisa = c.alt && c.kart ? c.alt : c.kisa
+  const sart = kisa && !c.big?.includes(kisa) ? kisa : ""
+  return [c.kurum === ad ? "" : c.kurum, sart].filter(Boolean).join(" · ")
+}
+
 /** Kampanyanın altındaki kısa yazı: satırda zaten yazan ad tekrar edilmez (bankada ağlar, ağda banka ya da koşul). */
 function altYazi(c: Kamp, g: Grup) {
   if (g.kid) return agSarti(c.st)
-  if (c.tip === "banka") return ortakSatir(g) ? `${c.kurum} · ${agSarti(c.st)}` : c.kurum
-  const kisa = c.alt && c.kart ? c.alt : c.kisa
-  const sart = kisa && !c.big?.includes(kisa) ? kisa : ""
-  return [c.kurum === g.ad ? "" : c.kurum, sart].filter(Boolean).join(" · ")
+  if (g.marka) return markaSarti(c, g.ad)
+  if (c.tip !== "banka") return agYazisi(c, g.ad)
+  return ortakSatir(g) ? `${c.kurum} · ${agSarti(c.st)}` : c.kurum
 }
 
 /** Ağ kampanyasında katılım yazısı koşulla aynıysa tekrar yazılmaz. */

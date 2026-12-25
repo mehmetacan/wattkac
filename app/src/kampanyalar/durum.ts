@@ -11,15 +11,23 @@ export const SIRALAR = [
 ] as const
 type Sira = (typeof SIRALAR)[number][0]
 
+/** Sekmeler; ilki varsayılan. */
+export const SEKMELER = [
+  ["ag", "Şarj ağları"],
+  ["banka", "Bankalar"],
+  ["diger", "Diğer"],
+] as const
+type Sekme = (typeof SEKMELER)[number][0]
+
 export type Durum = {
   banka: Set<string>
   ag: Set<string>
-  /** Şarj ağları ya da Bankalar (adreste tip=banka). */
-  sekme: "ag" | "banka"
+  /** Şarj ağları, Bankalar ya da Diğer (adreste tip=banka, tip=diger). */
+  sekme: Sekme
   q: string
   sort: Sira
-  /** "Bana uyanlar": seçilmediyse profil doluysa açık. */
-  bana: boolean | null
+  /** "Bana uyanlar": yalnızca kullanıcı seçince ya da bildirimden gelince (bana=1) açık (kullanıcı kararı, 25 Aralık 2026). */
+  bana: boolean
 }
 
 const SECIMLER = ["banka", "ag"] as const
@@ -29,30 +37,25 @@ export const tr = (a: string, b: string) => a.localeCompare(b, "tr")
 
 const ayrik = (p: URLSearchParams, x: string) => new Set((p.get(x) || "").split(",").filter(Boolean))
 
-function banaOku(v: string | null) {
-  if (v === "1") return true
-  return v === "0" ? false : null
-}
-
 export function hashOku(): Durum {
   const p = new URLSearchParams(location.hash.slice(1))
   return {
     banka: ayrik(p, "banka"),
     ag: ayrik(p, "ag"),
-    sekme: p.get("tip") === "banka" ? "banka" : "ag",
+    sekme: SEKMELER.find(x => x[0] === p.get("tip"))?.[0] ?? "ag",
     q: p.get("q") || "",
     sort: SIRALAR.find(x => x[0] === p.get("sirala"))?.[0] ?? "cok",
-    bana: banaOku(p.get("bana")),
+    bana: p.get("bana") === "1",
   }
 }
 
 export function hashYaz(S: Durum) {
   const p = new URLSearchParams()
-  if (S.sekme === "banka") p.set("tip", "banka")
+  if (S.sekme !== "ag") p.set("tip", S.sekme)
   for (const k of SECIMLER) if (S[k].size) p.set(k, [...S[k]].join(","))
   if (S.q) p.set("q", S.q)
   if (S.sort !== "cok") p.set("sirala", S.sort)
-  if (S.bana !== null) p.set("bana", S.bana ? "1" : "0")
+  if (S.bana) p.set("bana", "1")
   const h = p.toString()
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search)
 }
@@ -85,18 +88,17 @@ export const gorulenAnahtari = (c: Kamp) => `${c.kid}|${c.big}|${c.bas || ""}`
 
 function metinUyar(c: Kamp, kelimeler: string[]) {
   if (!kelimeler.length) return true
-  const h = fold([c.kurum, c.alt, c.big, c.det, c.join, c.kosul, ...c.st].join(" "))
+  const h = fold([c.kurum, c.alt, c.big, c.det, c.join, c.kosul, c.marka, ...c.st].join(" "))
   return kelimeler.every(w => h.includes(w))
 }
 
 /** Durumdaki süzgeçlere uyan kampanya mı. */
 export function suzgec(K: Motor, S: Durum) {
-  const bana = S.bana ?? !K.profileEmpty()
   const kelimeler = fold(S.q).split(/\s+/).filter(Boolean)
   return (c: Kamp) =>
     (!S.banka.size || S.banka.has(kartKid(c))) &&
     (!S.ag.size || c.st.includes(ALL) || c.st.some(s => S.ag.has(s))) &&
-    (!bana || K.kampUyar(c)) &&
+    (!S.bana || K.kampUyar(c)) &&
     metinUyar(c, kelimeler)
 }
 

@@ -1,4 +1,4 @@
-// Kampanyalar sayfası (/kampanya/): "Şarj ağları" ve "Bankalar" sekmeleri, arama, süzgeçler ve kapanan satırlar.
+// Kampanyalar sayfası (/kampanya/): "Şarj ağları", "Bankalar" ve "Diğer" sekmeleri, arama, süzgeçler ve kapanan satırlar.
 import { useCallback, useEffect, useMemo, useState } from "react"
 import type { ReactNode } from "react"
 import { TipDugme } from "@/components/ipucu"
@@ -12,7 +12,9 @@ import {
   hashOku,
   hashYaz,
   kalanGun,
+  kartKid,
   kontrolYazisi,
+  SEKMELER,
   siralama,
   SIRALAR,
   suzgec,
@@ -25,10 +27,7 @@ import { Satir } from "./Kart"
 import { FiltrePenceresi, KAMPANYA_REHBERI } from "./Pencereler"
 import { odaklaVe, SayfaKabugu } from "@/components/SayfaKabugu"
 
-const SEKMELER = [
-  ["ag", "Şarj ağları"],
-  ["banka", "Bankalar"],
-] as const
+const SATIR_ADI = { ag: "ağ ve uygulama", banka: "banka", diger: "marka" }
 
 const SEO_AGLAR = [
   ["trugo", "Trugo"],
@@ -238,14 +237,13 @@ function Arama({ S, degis, n, filtreAc }: AramaOz) {
 
 /** Sayı ve sağında "Bana uyanlar" (profil boşsa seçmeye götürür). */
 function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n: number; satir: number }) {
-  const bana = S.bana ?? !K.profileEmpty()
   return (
     <div className="bar">
       <div className="count" id="count" aria-live="polite">
         {n} kampanya{" "}
         {satir > 0 && (
           <span>
-            · {satir} {S.sekme === "banka" ? "banka" : "ağ ve uygulama"}
+            · {satir} {SATIR_ADI[S.sekme]}
           </span>
         )}
       </div>
@@ -254,7 +252,7 @@ function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n:
           + Kartlarını seç
         </a>
       ) : (
-        <Cip secili={bana} sec={() => degis(() => ({ bana: !bana }))}>
+        <Cip secili={S.bana} sec={() => degis(s => ({ bana: !s.bana }))}>
           Bana uyanlar
         </Cip>
       )}
@@ -269,6 +267,8 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
   const C = K.kampanyalar
   const l = gruplar(K, S, C.filter(suzgec(K, S)).toSorted(siralama(S, K.agler())))
   const aglar = useMemo(() => [...new Set(C.flatMap(c => c.st.filter(s => s !== ALL)))].toSorted(tr), [C])
+  // Filtrede yalnızca kampanyası olan bankalar; profilde bütün bankalar seçilebilir
+  const kampanyali = K.bankalar.filter(b => S.banka.has(b.id) || C.some(c => kartKid(c) === b.id))
   const kapat = useCallback(() => setFiltre(false), [])
   const sifirla = () => degis(() => ({ ...BOS_SECIM, q: "", bana: false }))
   const cip = (alan: SecimAlani) => (v: string, ad: string) => (
@@ -302,7 +302,7 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
             {ad}
           </Cip>
         ))}
-        bankalar={K.bankalar.map(b => cip("banka")(b.id, b.name))}
+        bankalar={kampanyali.map(b => cip("banka")(b.id, b.name))}
         aglar={aglar.map(a => cip("ag")(a, a))}
       />
     </>

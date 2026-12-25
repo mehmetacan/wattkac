@@ -150,8 +150,10 @@ const ORNEK_BANKA = {
 }
 
 /** Gerçek kampanya verisine her istasyonda geçerli, süresi dolmayan bir test kart kampanyası ekler. */
-export const ornekKampanya = (page: Page) =>
-  page.route("**/kampanyalar.json", r => r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, ORNEK_BANKA] } }))
+export const ornekKampanya = (page: Page, banka: { id?: string; name?: string } = {}) =>
+  page.route("**/kampanyalar.json", r =>
+    r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, { ...ORNEK_BANKA, ...banka }] } }),
+  )
 
 /** Anlık durum isteklerini (/api/durum/*) yanıtlar: istenen her cihaz verilen durumdadır. */
 export const durumYanitla = (page: Page, durum: string) =>

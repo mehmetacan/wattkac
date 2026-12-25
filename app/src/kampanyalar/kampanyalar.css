@@ -413,7 +413,7 @@
   /* Şarj ağları | Bankalar */
   .ksek {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     margin-bottom: 10px;
     padding: 4px;

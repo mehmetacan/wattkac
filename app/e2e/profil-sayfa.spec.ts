@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
+import { ornekKampanya } from "./yardimci"
 
 // Profilim sayfası (/profil/): ana sitedeki Profilim ile aynı seçimler, aynı kayıt (localStorage "wattkac.profil.v1")
 
@@ -61,6 +62,23 @@ test.describe("Profilim", () => {
     await page.getByRole("link", { name: "Göster" }).click()
     await expect(page).toHaveURL(/\/kampanya\/#bana=1$/)
     await expect(page.getByRole("button", { name: "Bana uyanlar" })).toHaveAttribute("aria-pressed", "true")
+  })
+
+  test("kampanyası olmayan banka seçilebilir; sonradan kampanyası çıkınca Bana uyanlar'da görünür", async ({
+    page,
+  }) => {
+    await ac(page)
+    await page.getByRole("button", { name: "Kartlarım", exact: true }).click()
+    const d = page.getByRole("dialog", { name: "Kartlarım" })
+    await d.getByRole("checkbox", { name: "Şekerbank" }).click()
+    await d.getByRole("button", { name: "Tamam" }).click()
+    await page.reload()
+    await expect(satirDeger(page, "Kartlarım")).toHaveText("Şekerbank")
+    await ornekKampanya(page, { id: "sekerbank", name: "Şekerbank" })
+    await page.goto("/kampanya/#tip=banka&bana=1")
+    await expect(page.locator("#list .ksatir")).toHaveCount(1)
+    await expect(page.locator("#list .card")).toContainText("%50 indirim")
+    await expect(page.locator("#list .bdg.me")).toHaveText("Kartın")
   })
 
   test("tek uygulama listesi: önce en çok kullanılanlar, küçük ağlar Tümünü göster ile; seçilen uygulamanın ağları sayılır", async ({

@@ -78,6 +78,8 @@ def teklif_denetle(yer, o, bugun, banka):
         hata(f"{yer}: 'eklendi' YYYY-AA-GG biçiminde değil ({ek})")
     if banka and not o.get("st"):
         hata(f"{yer}: geçerli istasyon listesi (st) boş")
+    if "marka" in o and (not isinstance(o["marka"], str) or not o["marka"].strip()):
+        hata(f"{yer}: 'marka' boş ya da metin değil")
     if o.get("kontrol"):
         uyari(f"{yer}: resmi sayfası açılamamış (\"kontrol\": true); sitede 'Doğrulanıyor' etiketiyle görünür")
     # isteğe bağlı: yalnızca haftanın belli günlerinde geçerli (sitede bugün listede değilse haritada uygulanmaz)
@@ -174,9 +176,18 @@ def kampanyalar(bugun, guncellik):
             for st in o.get("st", []):
                 if st != ALL:
                     st_banka.setdefault(st, set()).add(b.get("id"))
+    # Profilde seçilebilen bütün bankalar: kampanya eklenince aynı kimlik kullanılmalı (yoksa seçen kişiye görünmez, bildirim gitmez)
+    liste = {b.get("id"): b.get("name") for b in d.get("banka_listesi", [])}
+    if len(liste) != len(d.get("banka_listesi", [])):
+        hata("banka_listesi: id tekrar ediyor")
+    for b in d.get("bankalar", []):
+        if any(o.get("marka") for o in b.get("offers", [])):
+            continue
+        if liste.get(b.get("id")) != b.get("name"):
+            hata(f"banka {b.get('id')}: 'banka_listesi'nde aynı id ve adla yok")
     # Uygulama kampanyaları: birçok ağda (st), uygulama üzerinden başlatılan şarjda; banka teklifiyle aynı denetim.
     # Bağlantı resmi sayfa ya da uygulama sahibinin resmi sosyal medya hesabı/gönderisi olabilir (instagram.com kabul).
-    banka_idler = {b.get("id") for b in d.get("bankalar", [])}
+    banka_idler = {b.get("id") for b in d.get("bankalar", [])} | set(liste)
     uygulamalar = d.get("uygulamalar", [])
     if not isinstance(uygulamalar, list):
         hata("kampanyalar.json: 'uygulamalar' liste olmalı")

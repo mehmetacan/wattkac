@@ -191,9 +191,15 @@ const agKampanyalari = (d: KampanyaDosyasi): Kamp[] =>
     ),
   )
 
+/** Kampanyası olan ve olmayan bütün bankalar, her biri bir kez. */
+export function tumBankalar(d: KampanyaDosyasi): { id: string; name: string }[] {
+  const olan = d.bankalar || []
+  return [...olan, ...(d.banka_listesi || []).filter(x => !olan.some(b => b.id === x.id))]
+}
+
 /** Uygulama kampanyası; kartla sınırlıysa alt alanında "<banka> kartıyla" yazar (kartta şart olarak gösterilir). */
 function uygulamaKampanyalari(d: KampanyaDosyasi): Kamp[] {
-  const bankaAdi = (id: string) => d.bankalar?.find(b => b.id === id)?.name || id
+  const bankaAdi = (id: string) => tumBankalar(d).find(b => b.id === id)?.name || id
   return (d.uygulamalar || []).flatMap(u =>
     (u.offers || []).map(o =>
       Object.assign({ kid: u.id, kurum: u.name, tip: "uygulama" as const, st: [] }, o, {

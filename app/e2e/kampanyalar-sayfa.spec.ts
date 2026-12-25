@@ -143,26 +143,53 @@ test.describe("Kampanyalar sayfası", () => {
     await expect(page).toHaveURL(/#tip=banka&sirala=yeni$/)
   })
 
+  test("Diğer sekmesinde banka ve şarj ağı olmayan markalar listelenir; TokenFlex Bankalar'da yoktur", async ({
+    page,
+  }) => {
+    await ac(page)
+    await sekme(page, "Diğer").click()
+    await expect(page).toHaveURL(/#tip=diger$/)
+    await expect(page.locator("#count")).toHaveText(/^\d+ kampanya · \d+ marka$/)
+    await satir(page, "Vodafone").getByRole("button").click()
+    await expect(satir(page, "Vodafone").locator(".card").first()).toContainText("ZES istasyonlarında")
+    await expect(satir(page, "TokenFlex")).toBeVisible()
+    await expect(satir(page, "ZES")).toHaveCount(0)
+    await sekme(page, "Bankalar").click()
+    await expect(satir(page, "Garanti BBVA")).toBeVisible()
+    await expect(satir(page, "TokenFlex")).toHaveCount(0)
+  })
+
+  test("filtrede yalnızca kampanyası olan bankalar vardır", async ({ page }) => {
+    await ac(page)
+    await page.getByRole("button", { name: "Filtre" }).click()
+    const d = page.getByRole("dialog", { name: "Filtreler" })
+    await expect(d.getByRole("button", { name: "Garanti BBVA" })).toBeVisible()
+    await expect(d.getByRole("button", { name: "Şekerbank" })).toHaveCount(0)
+  })
+
   for (const tip of ["ag", "uygulama"])
     test(`eski tip=${tip} bağlantısı Şarj ağları sekmesini açar`, async ({ page }) => {
       await ac(page, "/kampanya/#tip=" + tip)
       await expect(sekme(page, "Şarj ağları")).toHaveAttribute("aria-pressed", "true")
     })
 
-  test("profildeki karta uyanlar: Bana uyanlar açık, kart rozeti görünür", async ({ page }) => {
+  test("Bana uyanlar kapalı gelir; seçilince profildeki karta uyanlar kalır, kart rozeti görünür", async ({ page }) => {
     await ornekKampanya(page)
     await ac(page, "/kampanya/", { banka: ["ornekbank"] })
     const bana = page.getByRole("button", { name: "Bana uyanlar" })
-    await expect(bana).toHaveAttribute("aria-pressed", "true")
+    await expect(bana).toHaveAttribute("aria-pressed", "false")
     await sekme(page, "Bankalar").click()
+    const hepsi = await sayi(page)
+    await bana.click()
+    await expect(bana).toHaveAttribute("aria-pressed", "true")
+    await expect(page).toHaveURL(/#tip=banka&bana=1$/)
     const ornek = satir(page, "Örnek Bank").locator(".card")
     await expect(ornek.locator(".bdg.me")).toHaveText("Kartın")
     await expect(ornek).toHaveClass(/mine/)
-    const uyan = await sayi(page)
+    expect(await sayi(page)).toBeLessThan(hepsi)
     await bana.click()
-    await expect(bana).toHaveAttribute("aria-pressed", "false")
-    await expect(page).toHaveURL(/#tip=banka&bana=0$/)
-    expect(await sayi(page)).toBeGreaterThan(uyan)
+    await expect(page).toHaveURL(/#tip=banka$/)
+    expect(await sayi(page)).toBe(hepsi)
   })
 
   test("kampanyaya dokununca ayrıntısı açılır (katılım, şartlar, resmi sayfa); harita simgesi kampanyayı haritada süzer", async ({
@@ -208,7 +235,7 @@ test.describe("Kampanyalar sayfası", () => {
     await ac(page)
     await page.getByRole("button", { name: /^Yardım/ }).click()
     const d = page.getByRole("dialog", { name: "Yardım" })
-    await expect(d).toContainText("Şarj ağları ve Bankalar")
+    await expect(d).toContainText("Şarj ağları, Bankalar ve Diğer")
     await d.getByRole("button", { name: "Tamam" }).click()
     await expect(d).toBeHidden()
   })

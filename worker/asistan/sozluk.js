@@ -62,6 +62,8 @@ export const AGLAR = new Map(
 /** Banka kimliği (kampanyalar.json) → söyleyişler. Kampanyası olmayan bankalar da tanınır: site bunu söyler. */
 const BANKA = {
   ziraatkatilim: ["ziraat katilim"],
+  ziraatdinamik: ["ziraat dinamik"],
+  vakifkatilim: ["vakif katilim"],
   garanti: ["garanti bbva", "garanti", "bonus kart"],
   yapikredi: ["yapi kredi", "yapikredi", "worldcard", "world kart", "world"],
   halkbank: ["halkbank", "halk bankasi", "paraf"],
@@ -77,6 +79,27 @@ const BANKA = {
   ing: ["ing bank", "ing"],
   kuveytturk: ["kuveyt turk", "kuveytturk"],
   papara: ["papara"],
+  albaraka: ["albaraka"],
+  alternatifbank: ["alternatif bank", "alternatifbank"],
+  anadolubank: ["anadolubank", "anadolu bank"],
+  burgan: ["burgan"],
+  colendi: ["colendi"],
+  dunyakatilim: ["dunya katilim"],
+  emlakkatilim: ["emlak katilim"],
+  fibabanka: ["fibabanka", "fiba banka"],
+  freedom: ["freedom bank"],
+  fups: ["fups"],
+  hadi: ["hadi katilim", "tom bank", "tombank"],
+  hayatfinans: ["hayat finans"],
+  hepsibank: ["hepsi bank", "hepsibank"],
+  hsbc: ["hsbc"],
+  icbc: ["icbc"],
+  nkolay: ["n kolay", "nkolay", "aktif bank"],
+  odeabank: ["odeabank", "odea bank", "odea"],
+  sekerbank: ["sekerbank", "seker bank"],
+  tbank: ["turkland"],
+  turkticaret: ["turk ticaret bankasi"],
+  turkiyefinans: ["turkiye finans"],
 }
 export const BANKALAR = Object.keys(BANKA)
 

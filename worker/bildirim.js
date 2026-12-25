@@ -36,7 +36,7 @@ async function icerik(env, endpoint) {
 
 async function abone(env, endpoint, { profil: p }) {
   const profil = JSON.stringify({
-    banka: liste(p?.banka, 30),
+    banka: liste(p?.banka, 60),
     ag: liste(p?.ag, 40),
     uyg: liste(p?.uyg, 20),
     arac: temiz(p?.arac, 30),
