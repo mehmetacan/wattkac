@@ -244,9 +244,9 @@ export function izinIpucu() {
   clearTimeout(msgT)
   degisti()
 }
-/** Konum alınamadı iletisi (metni bileşen seçer: uygulama içi tarayıcıya göre). */
-export function konumIletisi(sureMs: number) {
-  M.msg = { t: "", tur: "konum" }
+/** Konum alınamadı ya da profilde ağ seçilmemiş iletisi (metni bileşen seçer). */
+export function konumIletisi(sureMs: number, tur: "konum" | "bana" = "konum") {
+  M.msg = { t: "", tur }
   clearTimeout(msgT)
   msgT = window.setTimeout(() => setMsg(""), sureMs)
   degisti()

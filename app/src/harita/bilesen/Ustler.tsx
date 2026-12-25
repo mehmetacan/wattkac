@@ -16,14 +16,16 @@ import {
   tutamagaOdakla,
   useHarita,
 } from "../cekirdek/depo"
-import { akimSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
+import { akimSec, banaSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
 import type { Filtre } from "../cekirdek/tipler"
 import { ekAd } from "../cekirdek/ek"
+import { benimAdlar } from "../cekirdek/hesap"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
 import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
+import { git } from "@/uygulama/yol"
 import { konumDugme, korAd, yolKaldir, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
@@ -125,6 +127,21 @@ function UygulamaCipi({ n }: { n: number }) {
   )
 }
 
+function BanaCipi({ n }: { n: number }) {
+  const l = benimAdlar()
+  return (
+    <Cip
+      etiket={`Bana özel: ${l.join(", ")}, ${n} istasyon. Seçimi değiştir`}
+      simge={<U id="s-bana" />}
+      ac={() => git("/profil/")}
+      kaldirAd="Bana özel filtresini kaldır"
+      kaldir={sonraFiltre(banaSec)}
+    >
+      Bana özel <b>{kisaAdlar(l, 2)}</b> · {adet(n)} istasyon
+    </Cip>
+  )
+}
+
 function EkCipi({ ad }: { ad: string }) {
   return (
     <Cip
@@ -192,6 +209,7 @@ export function FiltreCipleri() {
       {x.yol && <YolCipi n={x.n} />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
+      {x.f.bana && <BanaCipi n={x.n} />}
       <CevreCipi f={x.f} />
       {x.ek && <EkCipi ad={ekAd(x.ek)} />}
       {x.q && <AramaCipi q={x.q} n={x.n} />}
@@ -199,11 +217,29 @@ export function FiltreCipleri() {
   )
 }
 
+/** "Bana özel": haritada simge düğmesi, alt penceredeki süzgeçlerde yazılı çip. */
+export function BanaDugmesi({ cip = false }: { cip?: boolean }) {
+  const secili = useHarita(() => M.f.bana)
+  return (
+    <button
+      type="button"
+      className={cip ? "chip" : "mbtn"}
+      title="Bana özel"
+      aria-label="Bana özel: profilinde seçtiğin ağlar"
+      aria-pressed={secili}
+      onClick={banaSec}
+    >
+      <U id="s-bana" />
+      {cip && " Bana özel"}
+    </button>
+  )
+}
+
 /** Kart ve uygulama indirimi düğmeleri: haritada sağda, (telefonda liste açıkken) liste araç satırında. */
-export function HizliFiltre({ cls = "ov qf" }: { cls?: string }) {
+export function HizliFiltre({ cls }: { cls?: string }) {
   const f = useHarita(() => ({ kbk: M.f.kbk, kuy: M.f.kuy, cnt: M.cnt }))
   return (
-    <div className={cls} role="group" aria-label="Hızlı filtreler">
+    <div className={cls || "ov qf"} role="group" aria-label="Hızlı filtreler">
       {INDIRIM.map(([k, ad, simge]) => {
         const dis = kapali(k, f[k])
         return (
@@ -221,6 +257,7 @@ export function HizliFiltre({ cls = "ov qf" }: { cls?: string }) {
           </button>
         )
       })}
+      {!cls && <BanaDugmesi />}
     </div>
   )
 }
@@ -306,7 +343,19 @@ function KaliciIzin() {
   )
 }
 
-function KonumMetni({ tur }: { tur: "konum" | "izin" }) {
+/** Profilde ağ seçilmemişken "Bana özel"e dokununca. */
+const BanaBos = () => (
+  <>
+    Profilinde seçili şarj ağı yok.
+    <br />
+    <a className="btn" href="/profil/">
+      Ağlarımı seç
+    </a>
+  </>
+)
+
+function KonumMetni({ tur }: { tur: "konum" | "izin" | "bana" }) {
+  if (tur === "bana") return <BanaBos />
   if (tur === "izin") return <KaliciIzin />
   if (INAPP) return <UygulamaIci />
   return "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."
@@ -317,7 +366,7 @@ export function Ileti() {
   if (!m) return <div className="mapmsg" id="mapmsg" hidden />
   // Alttan sabitli kutu metin uzayınca yukarı büyür: konum uyarısı ayrı öğe olarak çizilir ("yükleniyor" kutusu
   // büyümüş sayılmaz, düzen kayması/CLS olmaz)
-  if (m.tur === "konum" || m.tur === "izin")
+  if (m.tur)
     return (
       <div key={m.tur} className="mapmsg soft" id="mapmsg">
         <KonumMetni tur={m.tur} />

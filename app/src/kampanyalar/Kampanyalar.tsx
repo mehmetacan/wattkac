@@ -1,5 +1,5 @@
-// Kampanyalar sayfası (/kampanya/): süzgeçler, arama, sıralama ve kampanya kartları.
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react"
+// Kampanyalar sayfası (/kampanya/): "Şarj ağları" ve "Bankalar" sekmeleri, arama, süzgeçler ve kapanan satırlar.
+import { useCallback, useEffect, useMemo, useState } from "react"
 import type { ReactNode } from "react"
 import { TipDugme } from "@/components/ipucu"
 import { IC, U } from "@/components/simge"
@@ -14,20 +14,21 @@ import {
   kalanGun,
   kontrolYazisi,
   siralama,
+  SIRALAR,
   suzgec,
   tr,
-  uygulamaMi,
   type Durum,
   type SecimAlani,
 } from "./durum"
-import { Kart } from "./Kart"
+import { gruplar, type Grup } from "./gruplar"
+import { Satir } from "./Kart"
 import { FiltrePenceresi, KAMPANYA_REHBERI } from "./Pencereler"
 import { odaklaVe, SayfaKabugu } from "@/components/SayfaKabugu"
 
-const TURLER: [string, string][] = [
-  ["banka", "Banka kartı"],
-  ["uygulama", "Şarj uygulaması"],
-]
+const SEKMELER = [
+  ["ag", "Şarj ağları"],
+  ["banka", "Bankalar"],
+] as const
 
 const SEO_AGLAR = [
   ["trugo", "Trugo"],
@@ -41,7 +42,7 @@ const SEO_AGLAR = [
   ["astor-sarj", "ASTOR"],
 ] as const
 
-const BOS_SECIM = { banka: new Set<string>(), ag: new Set<string>(), tip: new Set<string>() }
+const BOS_SECIM = { banka: new Set<string>(), ag: new Set<string>() }
 
 /** Sayfa durumu adres çubuğuyla eşit tutulur (geri/ileri ve paylaşılan bağlantı aynı görünümü açar). */
 function useDurum(yaz: boolean) {
@@ -65,38 +66,16 @@ function useGorulen(K: Motor | null) {
   }, [K])
 }
 
-type Bolum = { cls: string; ic: ReactNode; baslik: string; l: Kamp[] }
-const UYG_BASLIK = "Şarj uygulaması kampanyaları"
-const BANKA_BASLIK = "Banka kartı kampanyaları"
+/** Sonuç bu kadar satıra inince (arama, tek banka) satırlar açık gelir. */
+const ACIK_SATIR = 2
+/** Uzun listede önce bu kadar satır; kalanı "Diğer … göster" açar. */
+const ILK_SATIR = 14
 
-/** Liste bölümleri: "Yeniden eskiye"de tek liste; yoksa önce uygulama, sonra banka kampanyaları. */
-function bolumler(list: Kamp[], yeni: boolean): Bolum[] {
-  if (yeni) return [{ cls: "", ic: null, baslik: "", l: list }]
-  const uy = list.filter(uygulamaMi)
-  const di = list.filter(c => !uygulamaMi(c))
-  if (uy.length && di.length)
-    return [
-      { cls: "uy", ic: IC.uygulama, baslik: UYG_BASLIK, l: uy },
-      { cls: "", ic: IC.banka, baslik: BANKA_BASLIK, l: di },
-    ]
-  if (uy.length) return [{ cls: "uy", ic: IC.uygulama, baslik: UYG_BASLIK, l: list }]
-  return [{ cls: "", ic: IC.banka, baslik: BANKA_BASLIK, l: list }]
-}
-
-function Liste({
-  list,
-  K,
-  S,
-  kid,
-  sifirla,
-}: {
-  list: Kamp[]
-  K: Motor
-  S: Durum
-  kid: WeakMap<Kamp, string>
-  sifirla: () => void
-}) {
-  if (!list.length)
+type ListeOz = { l: Grup[]; K: Motor; kid: WeakMap<Kamp, string>; sifirla: () => void }
+function Liste({ l, K, kid, sifirla }: ListeOz) {
+  const [hepsi, setHepsi] = useState(false)
+  const [ters, setTers] = useState(() => new Set<string>())
+  if (!l.length)
     return (
       <div className="empty">
         Bu seçime uyan kampanya yok.
@@ -106,19 +85,26 @@ function Liste({
         </button>
       </div>
     )
-  return bolumler(list, S.sort === "yeni").map(b => (
-    <Fragment key={b.baslik}>
-      {b.baslik && (
-        <h2 className={"lh " + b.cls}>
-          {b.ic}
-          {b.baslik}
-        </h2>
-      )}
-      {b.l.map(c => (
-        <Kart key={kid.get(c)} c={c} K={K} kid={kid.get(c) || ""} />
+  const gizli = hepsi || l.length <= ILK_SATIR + 2 ? 0 : l.length - ILK_SATIR
+  return (
+    <>
+      {l.slice(0, gizli ? ILK_SATIR : undefined).map(g => (
+        <Satir
+          key={g.ad}
+          g={g}
+          K={K}
+          kid={kid}
+          acik={l.length <= ACIK_SATIR !== ters.has(g.ad)}
+          degis={() => setTers(degistir(ters, g.ad))}
+        />
       ))}
-    </Fragment>
-  ))
+      {gizli > 0 && (
+        <button type="button" className="dgr" onClick={() => setHepsi(true)}>
+          Diğer {gizli} ağı göster
+        </button>
+      )}
+    </>
+  )
 }
 
 function Yukleniyor({ hata }: { hata: boolean }) {
@@ -194,29 +180,30 @@ function Alt() {
   )
 }
 
-type CipOz = {
-  alan: SecimAlani
-  v: string
-  S: Durum
-  degis: (f: (s: Durum) => Partial<Durum>) => void
-  cls?: string
-  children: ReactNode
-}
+type Degis = (f: (s: Durum) => Partial<Durum>) => void
+type CipOz = { secili: boolean; sec: () => void; children: ReactNode }
 
-function Cip({ alan, v, S, degis, cls = "", children }: CipOz) {
+function Cip({ secili, sec, children }: CipOz) {
   return (
-    <button
-      type="button"
-      className={"chip " + cls}
-      aria-pressed={S[alan].has(v)}
-      onClick={() => degis(s => ({ [alan]: degistir(s[alan], v) }))}
-    >
+    <button type="button" className="chip" aria-pressed={secili} onClick={sec}>
       {children}
     </button>
   )
 }
 
-type AramaOz = { S: Durum; degis: CipOz["degis"]; n: number; filtreAc: () => void }
+function Sekmeler({ S, degis }: { S: Durum; degis: Degis }) {
+  return (
+    <div className="ksek" role="group" aria-label="Kampanyaları grupla">
+      {SEKMELER.map(([v, ad]) => (
+        <button type="button" key={v} aria-pressed={S.sekme === v} onClick={() => degis(() => ({ sekme: v }))}>
+          {ad}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+type AramaOz = { S: Durum; degis: Degis; n: number; filtreAc: () => void }
 
 function Arama({ S, degis, n, filtreAc }: AramaOz) {
   return (
@@ -225,7 +212,7 @@ function Arama({ S, degis, n, filtreAc }: AramaOz) {
         className="search"
         id="q"
         type="search"
-        placeholder="Banka, istasyon, kart…"
+        placeholder="Şarj ağı, banka ya da kart ara"
         autoComplete="off"
         aria-label="Ara"
         value={S.q}
@@ -249,57 +236,26 @@ function Arama({ S, degis, n, filtreAc }: AramaOz) {
   )
 }
 
-function Hizli({ K, S, degis }: { K: Motor; S: Durum; degis: CipOz["degis"] }) {
+/** Sayı ve sağında "Bana uyanlar" (profil boşsa seçmeye götürür). */
+function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n: number; satir: number }) {
   const bana = S.bana ?? !K.profileEmpty()
   return (
-    <div className="quick" id="quick">
+    <div className="bar">
+      <div className="count" id="count" aria-live="polite">
+        {n} kampanya{" "}
+        <span>
+          · {satir} {S.sekme === "banka" ? "banka" : "ağ ve uygulama"}
+        </span>
+      </div>
       {K.profileEmpty() ? (
         <a className="chip setup" id="q-setup" href="/profil/">
           + Kartlarını seç
         </a>
       ) : (
-        <button
-          type="button"
-          className="chip"
-          id="q-mine"
-          aria-pressed={bana}
-          onClick={() => degis(() => ({ bana: !bana }))}
-        >
+        <Cip secili={bana} sec={() => degis(() => ({ bana: !bana }))}>
           Bana uyanlar
-        </button>
+        </Cip>
       )}
-      <Cip alan="tip" v="banka" S={S} degis={degis}>
-        {IC.banka}Banka kartı
-      </Cip>
-      <Cip alan="tip" v="uygulama" S={S} degis={degis}>
-        {IC.uygulama}Uygulama
-      </Cip>
-    </div>
-  )
-}
-
-function Sayac({ n, top, sort, degis }: { n: number; top: number; sort: string; degis: CipOz["degis"] }) {
-  return (
-    <div className="bar">
-      <div className="count" id="count" aria-live="polite">
-        {n === top ? (
-          `${top} kampanya`
-        ) : (
-          <>
-            {n} kampanya <span>/ {top}</span>
-          </>
-        )}
-      </div>
-      <select
-        id="sort"
-        aria-label="Sırala"
-        value={sort}
-        onChange={e => degis(() => ({ sort: e.target.value as Durum["sort"] }))}
-      >
-        <option value="son">Son günü yakın olan</option>
-        <option value="yeni">Yeniden eskiye</option>
-        <option value="kurum">Kuruma göre (A-Z)</option>
-      </select>
     </div>
   )
 }
@@ -309,35 +265,37 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
   const [filtre, setFiltre] = useState(false)
   const kid = useMemo(() => kampIdleri(K.kampanyalar), [K])
   const C = K.kampanyalar
-  const list = C.filter(suzgec(K, S)).toSorted(siralama(S, K.agler()))
+  const l = gruplar(K, S, C.filter(suzgec(K, S)).toSorted(siralama(S, K.agler())))
   const aglar = useMemo(() => [...new Set(C.flatMap(c => c.st.filter(s => s !== ALL)))].toSorted(tr), [C])
   const kapat = useCallback(() => setFiltre(false), [])
   const sifirla = () => degis(() => ({ ...BOS_SECIM, q: "", bana: false }))
-  const cip =
-    (alan: SecimAlani, cls = "") =>
-    (v: string, ad: string) => (
-      <Cip key={v} alan={alan} v={v} S={S} degis={degis} cls={cls}>
-        {ad}
-      </Cip>
-    )
+  const cip = (alan: SecimAlani) => (v: string, ad: string) => (
+    <Cip key={v} secili={S[alan].has(v)} sec={() => degis(s => ({ [alan]: degistir(s[alan], v) }))}>
+      {ad}
+    </Cip>
+  )
   return (
     <>
       <Ust D={D} />
-      <Arama S={S} degis={degis} n={S.banka.size + S.ag.size + S.tip.size} filtreAc={() => setFiltre(true)} />
-      <Hizli K={K} S={S} degis={degis} />
-      <Sayac n={list.length} top={C.length} sort={S.sort} degis={degis} />
+      <Sekmeler S={S} degis={degis} />
+      <Arama S={S} degis={degis} n={S.banka.size + S.ag.size} filtreAc={() => setFiltre(true)} />
+      <Sayac K={K} S={S} degis={degis} n={new Set(l.flatMap(g => g.l)).size} satir={l.length} />
       <div className="list" id="list">
-        <Liste list={list} K={K} S={S} kid={kid} sifirla={sifirla} />
+        <Liste key={S.sekme + S.q} l={l} K={K} kid={kid} sifirla={sifirla} />
       </div>
       <Kampanyasizlar D={D} />
       <Alt />
       <FiltrePenceresi
         acik={filtre}
         kapat={kapat}
-        temizle={() => degis(() => BOS_SECIM)}
+        temizle={() => degis(() => ({ ...BOS_SECIM, sort: "cok" }))}
+        siralar={SIRALAR.map(([v, ad]) => (
+          <Cip key={v} secili={S.sort === v} sec={() => degis(() => ({ sort: v }))}>
+            {ad}
+          </Cip>
+        ))}
         bankalar={K.bankalar.map(b => cip("banka")(b.id, b.name))}
-        aglar={aglar.map(a => cip("ag", "ag")(a, a))}
-        turler={TURLER.map(([v, a]) => cip("tip")(v, a))}
+        aglar={aglar.map(a => cip("ag")(a, a))}
       />
     </>
   )

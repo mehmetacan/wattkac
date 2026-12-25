@@ -108,23 +108,6 @@
       padding: 1px 7px;
     }
 
-    .quick {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin: 12px -14px 0;
-      padding: 0 14px 4px;
-      scrollbar-width: none;
-    }
-
-    .quick::-webkit-scrollbar {
-      display: none;
-    }
-
-    .quick .chip {
-      white-space: nowrap;
-    }
-
     .chip svg {
       display: inline-block;
       width: 16px;
@@ -148,68 +131,6 @@
     .count span {
       color: var(--mut);
       font-weight: 500;
-    }
-
-    select {
-      background: var(--ctl);
-      color: var(--txt);
-      border: 1px solid var(--line2);
-      border-radius: 12px;
-      padding: 9px 10px;
-      font: 600 14px var(--font);
-      min-height: 40px;
-    }
-
-    .bar select {
-      margin-left: auto;
-    }
-
-    .list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-      gap: 12px;
-      padding-bottom: 20px;
-    }
-
-    .list .lh {
-      grid-column: 1/-1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--mut);
-      margin: 6px 0 -2px;
-    }
-
-    .list .lh svg {
-      width: 15px;
-      height: 15px;
-      fill: none;
-      stroke: currentcolor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .list .lh.uy {
-      color: var(--blue-fg);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      padding: 12px 14px;
-      gap: 8px;
-    }
-
-    .ct {
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .ico {
@@ -241,22 +162,6 @@
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
-    }
-
-    .who {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px 6px;
-    }
-
-    .kurum {
-      font-size: 15px;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      font-weight: 600;
     }
 
     /* Marka: haritadaki renginde kare (bankalarda kartın rengi) */
@@ -297,59 +202,6 @@
       height: 17px;
       margin: -14px -14px 0 0;
       color: #e11d2e;
-    }
-
-    .kof {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
-    }
-
-    /* Kampanyanın şartı; başka firma (banka, ağ, abonelik, araç) belirgin */
-    .sart {
-      font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.25;
-      border-radius: 999px;
-      padding: 4px 10px;
-      background: var(--card2);
-      color: var(--txt2);
-    }
-
-    .sart.ortak {
-      background: var(--amber-bg);
-      color: var(--amber-fg);
-    }
-
-    .sart.ortak::before {
-      content: "+ " / "";
-    }
-
-    /* 44 px dokunma alanı; görünürde satırı uzatmaz */
-    .dt {
-      margin: -10px 0 -10px auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      min-height: 44px;
-      padding: 0 2px 0 10px;
-      background: none;
-      border: 0;
-      color: var(--txt2);
-      font: 500 13.5px var(--font);
-      cursor: pointer;
-    }
-
-    .dt svg {
-      width: 16px;
-      height: 16px;
-      transform: rotate(90deg);
-      transition: transform 0.15s;
-    }
-
-    .dt[aria-expanded="true"] svg {
-      transform: rotate(-90deg);
     }
 
     .card .how {
@@ -398,14 +250,6 @@
     .bdg.gun {
       background: var(--blue-bg);
       color: var(--blue-fg);
-    }
-
-    .big {
-      font-size: 22px;
-      color: var(--ink);
-      line-height: 1.15;
-      font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
     .big s,
@@ -504,18 +348,10 @@
     }
 
     /* kartlar ve bölümler */
-    .card,
     .sec {
       border-radius: var(--r-lg);
       border: 1px solid var(--line);
       box-shadow: var(--sh-1);
-    }
-
-    .card.mine {
-      border-color: var(--pri);
-      box-shadow:
-        0 0 0 1px var(--pri),
-        var(--sh-1);
     }
 
     .bdg.new {
@@ -525,13 +361,6 @@
 
     .count {
       font-weight: 600;
-    }
-
-    .foot {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: auto;
     }
   }
 }
@@ -553,24 +382,251 @@
     letter-spacing: -0.02em;
   }
 
-  .quick .chip {
-    font-weight: 500;
-  }
-
-  .bar select {
-    padding-right: 32px;
-    border-radius: 999px;
-    background: var(--ctl)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-      no-repeat right 11px center / 14px;
-    font-weight: 500;
-    appearance: none;
-  }
-
   .how h4 {
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
+  }
+
+  /* Kampanyası olmayan bankaların bilgi düğmesi */
+  #nocamp {
+    display: flex;
+    align-items: center;
+  }
+
+  .rp-ib {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--ico);
+  }
+
+  .rp-ib svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Şarj ağları | Bankalar */
+  .ksek {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--card2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .ksek button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--txt2);
+    font: 500 15px var(--font);
+    cursor: pointer;
+  }
+
+  .ksek button[aria-pressed="true"] {
+    background: var(--fill);
+    color: var(--on-fill);
+    font-weight: 600;
+  }
+
+  .ksek button:focus-visible,
+  .ksatir button:focus-visible {
+    outline: 2px solid var(--pri);
+    outline-offset: -2px;
+  }
+
+  .bar {
+    min-height: 44px;
+    margin: 10px 0;
+  }
+
+  .bar .chip {
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  .count {
+    font-size: 14px;
+  }
+
+  /* Satırlar tek kutuda, ince çizgiyle ayrılır; kapalıyken yalnızca ad, ilk kampanya ve sayı */
+  .list {
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--card);
+    box-shadow: var(--sh-1);
+    overflow: hidden;
+  }
+
+  .list .empty {
+    border: 0;
+  }
+
+  .dgr {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    background: none;
+    color: var(--pri-strong);
+    font: 600 14.5px var(--font);
+    cursor: pointer;
+  }
+
+  .ksatir + .ksatir,
+  .dgr {
+    border-top: 1px solid var(--line);
+  }
+
+  .ksatir h2 {
+    margin: 0;
+    font: inherit;
+  }
+
+  .ksatir h2 button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: var(--txt);
+    text-align: start;
+    font: 500 14px var(--font);
+    cursor: pointer;
+  }
+
+  .ksatir h2 button[aria-expanded="true"] {
+    background: var(--pri-soft);
+  }
+
+  .klg.her {
+    background: var(--fill);
+    color: var(--on-fill);
+  }
+
+  .klg svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .gad {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .gad b,
+  .gad small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gad b {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .gad small {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--mut);
+  }
+
+  .gn {
+    flex: none;
+    font-size: 13px;
+    color: var(--txt2);
+  }
+
+  .ksatir h2 svg:last-child {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--mut);
+    transform: rotate(90deg);
+    transition: transform 0.15s;
+  }
+
+  .ksatir h2 [aria-expanded="true"] svg:last-child {
+    transform: rotate(-90deg);
+  }
+
+  .ksatir ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    margin: 0 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .card:first-child {
+    border-top: 0;
+  }
+
+  .ks {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dt {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+    min-height: 44px;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: var(--txt);
+    text-align: start;
+    font: 400 13.5px var(--font);
+    cursor: pointer;
+  }
+
+  .big {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .sart {
+    color: var(--txt2);
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin-top: 2px;
+  }
+
+  .how {
+    padding-bottom: 14px;
+  }
+
+  @media (width >= 900px) {
+    .kamp-sayfa {
+      max-width: 760px;
+    }
   }
 }

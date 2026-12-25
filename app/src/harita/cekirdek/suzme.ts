@@ -84,7 +84,7 @@ type Suzgec = ReturnType<typeof suzgec>
 
 /** Seçili kampanya ya da "bana uygun" filtresi istasyonu dışarıda bırakıyor mu. */
 const disarida = (x: Suzgec, s: HIst) =>
-  (x.kc && !kampSt(x.kc, s)) || (x.f.bana && !stationMine(s.brand)) || (!!x.f.ek && ekDisi(x.f.ek, s))
+  (x.kc && !kampSt(x.kc, s)) || (x.f.bana && !stationMine(s)) || (!!x.f.ek && ekDisi(x.f.ek, s))
 
 /**
  * Bölüm sayılarına hiç girmeyen istasyonları eler (yol dışı, tanımsız, kampanya ya da "bana uygun" dışı).
@@ -293,7 +293,7 @@ function enYakinlar(ref: { lat: number; lon: number }) {
 
 /** Kampanya, arama ya da uygulama süzgecinin sonuçları haritadaki alanda yoksa (ya da 3'ten azsa) true. */
 function odakGerek(zorla: boolean) {
-  if (!(M.f.kamp || M.f.q || secimVar(M.f)) || !M.filtered.length) return false
+  if (!(M.f.kamp || M.f.q || M.f.bana || secimVar(M.f)) || !M.filtered.length) return false
   return zorla || M.view.length < Math.min(3, M.filtered.length)
 }
 

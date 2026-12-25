@@ -9,10 +9,10 @@ type FiltreOz = {
   temizle: () => void
   bankalar: ReactNode
   aglar: ReactNode
-  turler: ReactNode
+  siralar: ReactNode
 }
 
-export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, turler }: FiltreOz) {
+export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, siralar }: FiltreOz) {
   return (
     <Pencere acik={acik} kapat={kapat} className="fsheet wk-yardim" label="Filtreler" ilkOdak="#fs-ok">
       <div className="fs-h">
@@ -20,6 +20,8 @@ export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, turler 
         <KapatDugme kapat={kapat} />
       </div>
       <div className="fs-b">
+        <h3>Sıralama</h3>
+        <div className="chips">{siralar}</div>
         <h3>Kartım</h3>
         <div className="chips" id="f-banka">
           {bankalar}
@@ -27,10 +29,6 @@ export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, turler 
         <h3>Geçerli olduğu şarj ağı</h3>
         <div className="chips" id="f-ag">
           {aglar}
-        </div>
-        <h3>Kampanya türü</h3>
-        <div className="chips" id="f-tip">
-          {turler}
         </div>
       </div>
       <div className="fs-f">
@@ -45,20 +43,12 @@ export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, turler 
   )
 }
 
-const ikon = (id: string, sinif = "ico") => rehberIkonu(id, sinif)
-
 /** Kampanyalar sayfasının yardım satırları. */
 export const KAMPANYA_REHBERI: RehberSatiri[] = [
-  { i: ikon("c-kart"), b: "Banka kartı kampanyası", t: "Belirtilen kartla ödeyince kazanırsın." },
   {
-    i: ikon("c-uyg", "ico uygulama"),
-    b: "Şarj uygulaması kampanyası",
-    t: "Şarjı o uygulamadan başlatınca kazanırsın: şarj ağının kendi uygulaması (ZES, Trugo…) ya da birçok ağda geçen uygulama (Rotawatt…).",
-  },
-  {
-    i: ikon("c-saat", "ico uygulama"),
-    b: "Saat bazlı",
-    t: "Yalnızca belli saatlerde geçerli indirim (ör. gece tarifesi).",
+    i: rehberIkonu("c-etiket", "ico"),
+    b: "Şarj ağları ve Bankalar",
+    t: "Satıra dokun, kampanyaları açılsın; kampanyaya dokun, nasıl katılacağını gör. Şarj ağının satırında orada geçen banka kampanyaları da var.",
   },
   {
     i: <span className="bdg gun">Her salı</span>,
@@ -72,5 +62,5 @@ export const KAMPANYA_REHBERI: RehberSatiri[] = [
     t: "Resmi sayfa otomatik açılamadı; ayrıntıyı resmi sayfadan teyit et.",
   },
   { i: <span className="bdg me">Kartın</span>, b: "Kartın", t: "Profilinde seçtiğin karta uyan kampanya." },
-  { i: ikon("c-saat", "gline"), b: "Kalan süre", t: "Kampanyanın bitmesine kalan gün." },
+  { i: rehberIkonu("c-saat"), b: "Kalan süre", t: "Kampanyanın bitmesine kalan gün." },
 ]

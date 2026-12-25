@@ -66,7 +66,13 @@ export function campKinds(s: HIst): Turler {
 export const gosterilenFiyat = (s: HIst) => (M.sort === "kamp" && s.deal ? s.deal.v : s.final)
 
 export const istUyg = (s: HIst, id: string) => motor.K.uygIdleri(s).has(id)
-export const stationMine = (marka: string) => motor.K.agler().some(n => motor.K.agEsit(n, marka))
+/** Profildeki çok ağlı uygulamalar (Rotawatt gibi): ağ adı değil, geçtikleri istasyonlar sayılır. */
+const cokluUyg = () => motor.K.uygulamalar.filter(a => a.tur === "coklu" && motor.K.profil.uyg.includes(a.id))
+/** İstasyon profilde seçilen şarj ağlarından ya da uygulamalardan birine mi ait ("Bana özel"). */
+export const stationMine = (s: HIst) =>
+  motor.K.agler().some(n => motor.K.agEsit(n, s.brand)) || cokluUyg().some(a => istUyg(s, a.id))
+/** Profilde seçilen ağ ve uygulama adları. */
+export const benimAdlar = () => [...new Set([...motor.K.agler(), ...cokluUyg().map(a => a.ad)])]
 
 /** İstasyonun aranabilir metni: marka, ad, adres, işletmeci ve tesis. */
 const hay = (s: HIst) =>

@@ -1,21 +1,28 @@
-// Kampanyalar sayfasının durumu (adres çubuğunda: #banka=…&ag=…&tip=…&q=…&sirala=…&bana=…), süzme ve sıralama.
+// Kampanyalar sayfasının durumu (adres çubuğunda: #tip=…&banka=…&ag=…&q=…&sirala=…&bana=…), süzme ve sıralama.
 import { ALL, fold, todayIst } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 
-type Sira = "son" | "yeni" | "kurum"
-const SIRALAR = new Set(["son", "yeni", "kurum"])
+/** Sıralama seçenekleri; ilki varsayılan. */
+export const SIRALAR = [
+  ["cok", "Kampanyası çok olan"],
+  ["son", "Son günü yakın olan"],
+  ["yeni", "Yeniden eskiye"],
+  ["kurum", "Ada göre (A-Z)"],
+] as const
+type Sira = (typeof SIRALAR)[number][0]
 
 export type Durum = {
   banka: Set<string>
   ag: Set<string>
-  tip: Set<string>
+  /** Şarj ağları ya da Bankalar (adreste tip=banka). */
+  sekme: "ag" | "banka"
   q: string
   sort: Sira
   /** "Bana uyanlar": seçilmediyse profil doluysa açık. */
   bana: boolean | null
 }
 
-const SECIMLER = ["banka", "ag", "tip"] as const
+const SECIMLER = ["banka", "ag"] as const
 export type SecimAlani = (typeof SECIMLER)[number]
 
 export const tr = (a: string, b: string) => a.localeCompare(b, "tr")
@@ -29,23 +36,22 @@ function banaOku(v: string | null) {
 
 export function hashOku(): Durum {
   const p = new URLSearchParams(location.hash.slice(1))
-  const sort = p.get("sirala") || ""
   return {
     banka: ayrik(p, "banka"),
     ag: ayrik(p, "ag"),
-    // Eski bağlantılardaki tip=ag, "Şarj uygulaması" türüdür
-    tip: new Set([...ayrik(p, "tip")].map(t => (t === "ag" ? "uygulama" : t))),
+    sekme: p.get("tip") === "banka" ? "banka" : "ag",
     q: p.get("q") || "",
-    sort: SIRALAR.has(sort) ? (sort as Sira) : "son",
+    sort: SIRALAR.find(x => x[0] === p.get("sirala"))?.[0] ?? "cok",
     bana: banaOku(p.get("bana")),
   }
 }
 
 export function hashYaz(S: Durum) {
   const p = new URLSearchParams()
+  if (S.sekme === "banka") p.set("tip", "banka")
   for (const k of SECIMLER) if (S[k].size) p.set(k, [...S[k]].join(","))
   if (S.q) p.set("q", S.q)
-  if (S.sort !== "son") p.set("sirala", S.sort)
+  if (S.sort !== "cok") p.set("sirala", S.sort)
   if (S.bana !== null) p.set("bana", S.bana ? "1" : "0")
   const h = p.toString()
   history.replaceState(null, "", h ? "#" + h : location.pathname + location.search)
@@ -71,17 +77,11 @@ export function yeniMi(c: Kamp) {
   return d >= 0 && d <= 7
 }
 
-/** Kart koşullu uygulama kampanyası (ör. Shell Recharge + Garanti BBVA) banka süzgecinde ve "Banka kartı" türünde de görünür. */
+/** Kart koşullu uygulama kampanyası (ör. Shell Recharge + Garanti BBVA) banka süzgecinde ve bankanın satırında da görünür. */
 export const kartKid = (c: Kamp) => (c.tip === "banka" ? c.kid : c.kart || "")
 
 /** Görülen kampanya anahtarı (alt çubuktaki yeni kampanya sayısı için). */
 export const gorulenAnahtari = (c: Kamp) => `${c.kid}|${c.big}|${c.bas || ""}`
-
-/** "Uygulama" türü şarj ağlarının kendi kampanyalarını da, "Banka kartı" türü kart koşullu uygulama kampanyalarını da kapsar. */
-function turUyar(c: Kamp, tip: Set<string>) {
-  if (!tip.size || tip.has(c.tip)) return true
-  return (!!c.kart && tip.has("banka")) || (c.tip === "ag" && tip.has("uygulama"))
-}
 
 function metinUyar(c: Kamp, kelimeler: string[]) {
   if (!kelimeler.length) return true
@@ -96,7 +96,6 @@ export function suzgec(K: Motor, S: Durum) {
   return (c: Kamp) =>
     (!S.banka.size || S.banka.has(kartKid(c))) &&
     (!S.ag.size || c.st.includes(ALL) || c.st.some(s => S.ag.has(s))) &&
-    turUyar(c, S.tip) &&
     (!bana || K.kampUyar(c)) &&
     metinUyar(c, kelimeler)
 }
@@ -111,12 +110,8 @@ export function siralama(S: Durum, aglar: string[]) {
   if (S.sort === "yeni")
     return (a: Kamp, b: Kamp) =>
       eklenme(b).localeCompare(eklenme(a)) || bitis(a).localeCompare(bitis(b)) || tr(a.kurum, b.kurum)
-  if (S.sort === "kurum") return (a: Kamp, b: Kamp) => ilgisiz(a) - ilgisiz(b) || tr(a.kurum, b.kurum)
   return (a: Kamp, b: Kamp) => ilgisiz(a) - ilgisiz(b) || bitis(a).localeCompare(bitis(b)) || tr(a.kurum, b.kurum)
 }
-
-/** Şarj uygulaması kampanyası mı (ağın kendi uygulaması ya da kart koşulsuz uygulama). */
-export const uygulamaMi = (c: Kamp) => c.tip === "ag" || (c.tip === "uygulama" && !c.kart)
 
 const AY = [
   "Ocak",

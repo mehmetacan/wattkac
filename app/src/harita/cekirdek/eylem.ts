@@ -1,6 +1,7 @@
 // Filtre ve sıralama seçimleri.
 import { an } from "@/lib/olay"
-import { M, PAGE, bosFiltre, listeBasi } from "./depo"
+import { M, PAGE, bosFiltre, konumIletisi, listeBasi } from "./depo"
+import { benimAdlar } from "./hesap"
 import { kampBul, kampId } from "./kampanya"
 import { bastan, odak, refresh } from "./suzme"
 import type { Filtre, Siralama } from "./tipler"
@@ -26,6 +27,14 @@ export function akimSec(v: string) {
 export function indSec(k: "kag" | "kbk" | "kuy") {
   an("filtre", k)
   filtrele({ [k]: !M.f[k] })
+}
+const BANA_ILETI_MS = 8000
+/** "Bana özel": yalnızca profilde seçilen ağlar ve uygulamalar; profilde seçim yoksa oraya yönlendirilir. */
+export function banaSec() {
+  if (!M.f.bana && !benimAdlar().length) return konumIletisi(BANA_ILETI_MS, "bana")
+  an("filtre", "bana özel")
+  filtrele({ bana: !M.f.bana })
+  if (M.f.bana) odak(false)
 }
 export function markaSec(b: string) {
   an("filtre", "marka")

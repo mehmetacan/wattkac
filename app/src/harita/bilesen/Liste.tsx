@@ -10,7 +10,7 @@ import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
 import { korAd, yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
-import { AkimDugmeleri, HizliFiltre } from "./Ustler"
+import { AkimDugmeleri, BanaDugmesi, HizliFiltre } from "./Ustler"
 import { kisaAdlar, seciliAdlar, zincirAdlari } from "./filtreSecenek"
 import { useGorunurken } from "./gorunurken"
 import { useYarimListe } from "./yarimListe"
@@ -76,6 +76,7 @@ const yakinCipi = ([bit, kisa]: [number, string]) => <YakinCipi key={bit} bit={b
 function CevreCipleri() {
   return (
     <div className="sbcevre" role="group" aria-label="Yakınında">
+      <BanaDugmesi cip />
       {YAKIN.map(yakinCipi)}
       {veri.zincirler.length > 0 && <DigerCipi />}
     </div>
@@ -173,7 +174,7 @@ function ListeBos() {
   const { metin, n, sz, temizle } = useHarita(() => ({
     metin: bosMetin(),
     n: M.filtered.length,
-    sz: !!(M.f.kamp || M.f.q || M.f.uyg.size || M.f.brands.size),
+    sz: !!(M.f.kamp || M.f.q || M.f.bana || M.f.uyg.size || M.f.brands.size),
     temizle: mFiltreVar(),
   }))
   return (

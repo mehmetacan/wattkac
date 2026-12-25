@@ -9,7 +9,7 @@ import { kamera } from "./kamera"
 import { acilis, acilistaKonum, gorunumOku, gorunumYaz, gorunurlukDegisti, sonKonumOku, sonKonumuGoster } from "./konum"
 import { hareketBitti, haritaTik } from "./secim"
 import { refresh } from "./suzme"
-import { loadAll } from "./veri"
+import { loadAll, readHash } from "./veri"
 import { takipIptal, yolTik } from "./yol"
 
 const TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -48,6 +48,8 @@ function olaylar(map: L.Map) {
 /** Haritayı kurar, veriyi yükler ve konumu ister (bir kez). */
 export function haritaKur(el: HTMLElement) {
   if (M.map) return
+  // Bölümün kodu önceden inmiş olabilir: bağlantıdaki kampanya ("haritada gör") o sırada adreste yoktu
+  readHash()
   // Sayfalar arasında dönüşte harita kaldığı görünümden açılır (konum gelince oraya atlamaz); yoksa son konumdan
   const gor = gorunumOku()
   const son = gor ?? sonKonumOku()

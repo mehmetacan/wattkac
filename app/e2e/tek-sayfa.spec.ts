@@ -10,7 +10,7 @@ test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
 async function kampanyaAc(page: Page) {
   await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
   await page.goto("/kampanya/")
-  await expect(page.locator(".card").first()).toBeVisible()
+  await expect(page.locator(".ksatir").first()).toBeVisible()
 }
 const bolumler = (page: Page) => page.getByRole("navigation", { name: "Bölümler" })
 /** Sayfa yeniden yüklenirse kaybolan işaret. */
@@ -62,10 +62,14 @@ test("Profilim'de seçilen kart, açık kalan Kampanyalar bölümüne yansır", 
 test("kampanya kartındaki haritada gör bağlantısı açık kalan haritada kampanyayı seçer", async ({ page }) => {
   await haritaAc(page)
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
-  const k = page.locator(".card").first()
-  const kurum = (await k.locator(".kurum").textContent()) ?? ""
+  await page.locator(".ksatir").first().getByRole("button").click()
+  const k = page
+    .locator(".card")
+    .first()
+    .getByRole("link", { name: /haritada gör$/ })
+  const kurum = ((await k.getAttribute("aria-label")) ?? "").replace(" kampanyasını haritada gör", "")
   await isaretle(page)
-  await k.getByRole("link", { name: /haritada gör$/ }).click()
+  await k.click()
   await expect(page).toHaveURL(/\/harita\/#kamp=[\w-]+$/)
   await expect(page.locator(".fchip")).toContainText(kurum)
   expect(await yenilenmedi(page)).toBe(true)
@@ -87,7 +91,7 @@ test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; hari
       expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
     }).toPass({ timeout: 5000 })
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
-  await expect(page.locator(".card").first()).toBeVisible()
+  await expect(page.locator(".ksatir").first()).toBeVisible()
   await kaydir()
   await page.getByRole("link", { name: "Profilim", exact: true }).click()
   await expect(page).toHaveURL(/\/profil\/$/)
@@ -110,7 +114,7 @@ test("istasyonlar başka bölümdeyken yüklenirse dönüşte haritada görünü
   await page.goto("/harita/")
   await expect(page.locator("#handle")).toBeVisible()
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
-  await expect(page.locator(".card").first()).toBeVisible()
+  await expect(page.locator(".ksatir").first()).toBeVisible()
   const geldi = page.waitForResponse(/istasyonlar\.json/)
   izin.resolve()
   await (await geldi).finished()
@@ -129,7 +133,7 @@ test("harita oynatılır oynatılmaz bölüm değişirse dönüşte istasyonlar 
   await bolumler(page)
     .getByRole("link", { name: "Kampanyalar" })
     .evaluate((a: HTMLElement) => a.click())
-  await expect(page.locator(".card").first()).toBeVisible()
+  await expect(page.locator(".ksatir").first()).toBeVisible()
   await page.waitForTimeout(600)
   await bolumler(page).getByRole("link", { name: "Harita" }).click()
   await page.waitForTimeout(600)

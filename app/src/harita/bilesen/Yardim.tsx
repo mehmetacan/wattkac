@@ -133,6 +133,7 @@ const EKRAN: [ReactNode, string, string][] = [
   ],
   [<Dugme key="p" id="s-kart" />, "Kart indirimi", "Banka kartı kampanyası geçerli olan istasyonlar."],
   [<Dugme key="p" id="s-uyg" />, "Uygulama indirimi", "Bugün bir şarj uygulamasıyla indirim olan istasyonlar."],
+  [<Dugme key="p" id="s-bana" />, "Bana özel", "Yalnızca Profilim'de seçtiğin şarj ağları ve uygulamalar."],
   [
     <Dugme key="p" id="s-konum" />,
     "Konumum",

@@ -324,7 +324,7 @@ test("ağın indirimi haritada ve listede % ile değil uygulama simgesiyle; ayr�
   await ac(page)
   await expect(page.locator(".pinb .pc").first()).toBeAttached()
   await expect(page.locator(".pinb .pc").filter({ hasText: "%" })).toHaveCount(0)
-  await expect(page.locator(".qf").getByRole("button")).toHaveCount(2)
+  await expect(page.locator(".qf").getByRole("button")).toHaveCount(3)
   await listeyiAc(page)
   await expect(page.locator(".stn .tag.ag")).toHaveCount(0)
 })
