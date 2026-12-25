@@ -1006,8 +1006,8 @@
         "min": 13.99,
         "max": 13.99
       },
-      "kaynak": "https://www.aydemplus.com.tr/otowatt-tarifelerimiz",
-      "kontrol": "2026-11-24",
+      "kaynak": "https://www.otowatt.com.tr/tarifelerimiz",
+      "kontrol": "2026-12-25",
       "gecerlilik": "2026-04-15",
       "adlar": [
         "otoWATT",

@@ -2061,6 +2061,30 @@
         "sub": "Yılbaşı indirimi · 27 Aralık'ta başlıyor",
         "son": "3 Ocak"
       }
+    },
+    {
+      "id": "otowatt",
+      "name": "otoWATT",
+      "own": [
+        {
+          "big": "DC 10,99 TL/kWh",
+          "kisa": "Tüm DC'lerde",
+          "herkese": true,
+          "det": "Tüm otoWATT DC istasyonlarında, 26 Aralık – 3 Ocak (standart DC tarifesi 13,99)",
+          "son": "3 Ocak",
+          "link": "https://www.otowatt.com.tr/haber/yeni-yila-ozel-tum-dcler-tek-fiyat",
+          "bas": "2026-12-26",
+          "bit": "2027-01-03",
+          "kosul": "26 Aralık 2026 00.00 – 3 Ocak 2027 23.59 arasında otoWATT DC istasyonlarında şarj 10,99 TL/kWh. Standart DC tarifesi 13,99, site lokasyonlarında 11,99 TL/kWh (otowatt.com.tr, 25 Aralık 2026). Duyuru yalnızca DC istasyonlarını kapsıyor; AC fiyatı ve başka indirimlerle birleşme hakkında bilgi yok. Kaynak: otowatt.com.tr haberi (25 Aralık 2026) ve resmi Instagram duyurusu (@otowattcharging).",
+          "eklendi": "2026-12-25"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 10,99 TL/kWh",
+        "sub": "Tüm DC istasyonlarında · yeni yıl tarifesi",
+        "son": "3 Ocak"
+      }
     }
   ]
 }
