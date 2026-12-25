@@ -1824,11 +1824,24 @@
         ]
       ],
       "cover": {
-        "big": "15 Starbucks yıldızı",
-        "sub": "200 kWh şarja · liste fiyatı DC 14,90 TL/kWh",
-        "son": "30 Nisan"
+        "big": "850 kWh 9.990 TL",
+        "sub": "Yeni yıl paketi · kWh başına yaklaşık 11,75 TL",
+        "son": "15 Ocak"
       },
       "own": [
+        {
+          "big": "850 kWh 9.990 TL",
+          "kisa": "Yeni yıl paketi",
+          "herkese": false,
+          "det": "Yeni Yıl Enerjisi paketi · kWh başına yaklaşık 11,75 TL (liste 14,90) · 12.665 TL yerine 9.990 TL",
+          "son": "15 Ocak",
+          "link": "https://www.instagram.com/en_yakit/",
+          "bas": "2026-12-25",
+          "bit": "2027-01-15",
+          "kosul": "25 Aralık 2026 – 15 Ocak 2027 arasında 850 kWh'lik Yeni Yıl Enerjisi paketi 9.990 TL (duyuruda \"850 kW'lık\" yazıyor). Karşılaştırma enyakit.com.tr liste fiyatıyla (14,90 TL/kWh, 25 Aralık 2026) hesaplandı. Paketin kullanım süresi, geçerli istasyonlar ve iade koşulu görülen duyuruda belirtilmiyor; satın almadan önce En Yakıt'tan kontrol edin. Kaynak: En Yakıt resmi Instagram hesabı (@en_yakit, 25 Aralık 2026); resmi sitede henüz yok.",
+          "kontrol": true,
+          "eklendi": "2026-12-25"
+        },
         {
           "big": "200 kWh'ye 15 Starbucks yıldızı",
           "kisa": "Starbucks yıldızı",

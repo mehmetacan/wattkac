@@ -1,0 +1,68 @@
+[
+ {
+  "grup": "2026-12-25-enyakit",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "En Yakıt resmi Instagram (@en_yakit)",
+    "url": "https://www.instagram.com/en_yakit/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "En Yakıt ücretlendirme (liste fiyatı)",
+    "url": "https://www.enyakit.com.tr/ucretlendirme",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "enyakit_yilbasi_post",
+  "tip": "karusel",
+  "zaman": "2026-12-25T18:30:00+03:00",
+  "baslik": "En Yakıt: 850 kWh yeni yıl paketi 9.990 TL",
+  "gorseller": [
+   "media/2026-12-25-enyakit/enyakit/post.jpg"
+  ],
+  "alt": [
+   "En Yakıt logosu ve '850 kWh 9.990 TL' başlığı. Yeni Yıl Enerjisi paketi, 25 Aralık – 15 Ocak. kWh başına yaklaşık 11,75 TL, liste fiyatı 14,90 TL; 2.675 TL kazanç."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "en_yakit",
+    "x": 0.5,
+    "y": 0.23
+   }
+  ],
+  "aciklama": "🎄 En Yakıt'ta yeni yıl paketi: 850 kWh şarj 9.990 TL!\n\n📅 25 Aralık 2026 – 15 Ocak 2027\n\n💰 Hesabı yaptık:\n• Liste fiyatı: 14,90 TL/kWh → 850 kWh = 12.665 TL\n• Paketle: yaklaşık 11,75 TL/kWh → 9.990 TL\n• Kazanç: 2.675 TL (yaklaşık %21)\n\n⚖️ Sana değer mi? Paketin en az 671 kWh'sini kullanırsan liste fiyatından ucuza gelir. Daha az şarj edeceksen paketsiz ödemek daha hesaplı.\n\n❓ Almadan önce sor: Paket ne kadar sürede kullanılmalı, tüm En Yakıt istasyonlarında geçerli mi? Duyuru görselinde yazmıyor; En Yakıt'tan kontrol et.\n\nEn Yakıt istasyonları ve diğer ağların fiyatları haritada: wattkac.com\n\n850 kWh sana kaç ay yeter? Yorumlara yaz 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#enyakıt #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2026-12-25-enyakit",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "En Yakıt resmi Instagram (@en_yakit)",
+    "url": "https://www.instagram.com/en_yakit/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "En Yakıt ücretlendirme (liste fiyatı)",
+    "url": "https://www.enyakit.com.tr/ucretlendirme",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "enyakit_yilbasi_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-26T10:00:00+03:00",
+  "baslik": "En Yakıt: 850 kWh yeni yıl paketi 9.990 TL (hikâye)",
+  "gorseller": [
+   "media/2026-12-25-enyakit/enyakit/hikaye.jpg"
+  ],
+  "aciklama": "🎄 En Yakıt'ta yeni yıl paketi: 850 kWh şarj 9.990 TL!\n\n📅 25 Aralık 2026 – 15 Ocak 2027\n\n💰 Hesabı yaptık:\n• Liste fiyatı: 14,90 TL/kWh → 850 kWh = 12.665 TL\n• Paketle: yaklaşık 11,75 TL/kWh → 9.990 TL\n• Kazanç: 2.675 TL (yaklaşık %21)\n\n⚖️ Sana değer mi? Paketin en az 671 kWh'sini kullanırsan liste fiyatından ucuza gelir. Daha az şarj edeceksen paketsiz ödemek daha hesaplı.\n\n❓ Almadan önce sor: Paket ne kadar sürede kullanılmalı, tüm En Yakıt istasyonlarında geçerli mi? Duyuru görselinde yazmıyor; En Yakıt'tan kontrol et.\n\nEn Yakıt istasyonları ve diğer ağların fiyatları haritada: wattkac.com\n\n850 kWh sana kaç ay yeter? Yorumlara yaz 👇 Kaydet 🔖\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#enyakıt #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]
