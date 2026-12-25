@@ -22,7 +22,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 38627
+   "takipci": 38630
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -67,7 +67,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9425
+   "takipci": 9427
   },
   "astorsarj": {
    "goruldu": [
@@ -86,7 +86,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11025
+   "takipci": 11027
   },
   "ovolt.tr": {
    "goruldu": [
@@ -158,7 +158,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37890
+   "takipci": 37895
   },
   "varrcomtr": {
    "goruldu": [
@@ -211,7 +211,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 3973
+   "takipci": 3974
   },
   "zes_net": {
    "goruldu": [],
@@ -241,7 +241,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12027
+   "takipci": 12029
   },
   "otopriz": {
    "goruldu": [
@@ -291,7 +291,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188548
+   "takipci": 188558
   },
   "aksasarj": {
    "goruldu": [
@@ -364,7 +364,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 31911
+   "takipci": 31910
   },
   "esarj": {
    "goruldu": [
@@ -384,7 +384,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23627
+   "takipci": 23629
   },
   "voltrunnet": {
    "goruldu": [
@@ -420,7 +420,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1892
+   "takipci": 1891
   },
   "5_bessarj": {
    "goruldu": [
@@ -458,7 +458,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4549
+   "takipci": 4550
   },
   "token.flex": {
    "goruldu": [
@@ -475,7 +475,24 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6000
+   "takipci": 6001
+  },
+  "asplussarj": {
+   "goruldu": [
+    "18174593587469660",
+    "18428986669083967",
+    "18135171316988006",
+    "18121199405518574",
+    "18098987015689700",
+    "18498462061128266",
+    "18122910175812099",
+    "18360895792283493"
+   ],
+   "son_kontrol": "2026-12-25",
+   "durum": "ok",
+   "hata": null,
+   "ad": "ASPLUS Şarj İstasyonları",
+   "takipci": 9056
   }
  },
  "guncelleme": "2026-12-25"
