@@ -389,12 +389,6 @@
     text-transform: none;
   }
 
-  /* Kampanyası olmayan bankaların bilgi düğmesi */
-  #nocamp {
-    display: flex;
-    align-items: center;
-  }
-
   .rp-ib {
     display: grid;
     place-items: center;
@@ -410,32 +404,67 @@
     height: 18px;
   }
 
-  /* Şarj ağları | Bankalar */
+  /* Arama seçiliyken siyah odak çerçevesi yok, kenar çizgisi sarıya döner (kullanıcı kararı, 25 Aralık 2026) */
+  .search:focus,
+  .search:focus-visible {
+    outline: none;
+    border-color: var(--fill-d);
+    box-shadow: none;
+  }
+
+  /* Şarj ağları, Bankalar, Diğer: ayrı ayrı kabarık düğmeler */
   .ksek {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    margin-bottom: 10px;
-    padding: 4px;
-    border-radius: 16px;
-    background: var(--card2);
-    box-shadow: inset 0 0 0 1px var(--line);
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
   .ksek button {
-    min-height: 44px;
-    border: 0;
-    border-radius: 12px;
-    background: none;
-    color: var(--txt2);
-    font: 500 15px var(--font);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 6px;
+    border: 1px solid var(--line2);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow:
+      0 2px 0 var(--line2),
+      0 4px 10px rgb(33 30 25 / 8%);
+    color: var(--txt);
+    font: 600 14px var(--font);
+    white-space: nowrap;
     cursor: pointer;
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+
+  .ksek svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .ksek button[aria-pressed="true"] {
+    border-color: var(--fill-d);
     background: var(--fill);
+    box-shadow:
+      0 2px 0 var(--fill-d),
+      0 4px 10px rgb(245 180 0 / 25%);
     color: var(--on-fill);
-    font-weight: 600;
+  }
+
+  .ksek button:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 var(--line2);
   }
 
   .ksek button:focus-visible,
@@ -450,8 +479,22 @@
   }
 
   .bar .chip {
-    margin-left: auto;
     font-weight: 500;
+  }
+
+  .bar .sira {
+    min-width: 0;
+    flex: 0 1 auto;
+    color: var(--txt);
+    font-weight: 500;
+    text-overflow: ellipsis;
+  }
+
+  .kalt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--txt);
   }
 
   .count {

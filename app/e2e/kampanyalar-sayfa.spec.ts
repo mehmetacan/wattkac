@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { ornekKampanya } from "./yardimci"
+import { dursun, ornekKampanya } from "./yardimci"
 
 // Kampanyalar sayfası (/kampanya/): "Şarj ağları" / "Bankalar" sekmeleri, kapanan satırlar, süzgeç ve profil kuralları
 
@@ -131,15 +131,14 @@ test.describe("Kampanyalar sayfası", () => {
     expect(await sayi(page)).toBeGreaterThan(1)
   })
 
-  test("adresteki sekme ve sıralama açılışta uygulanır; sıralama filtre penceresindedir", async ({ page }) => {
+  test("adresteki sekme ve sıralama açılışta uygulanır; sıralama Bana uyanlar satırındadır", async ({ page }) => {
     await ac(page, "/kampanya/#tip=banka&sirala=kurum")
     await expect(sekme(page, "Bankalar")).toHaveAttribute("aria-pressed", "true")
     const adlar = await satirlar(page).locator("b").allTextContents()
     expect(adlar).toEqual(adlar.toSorted((a, b) => a.localeCompare(b, "tr")))
-    await page.getByRole("button", { name: "Filtre" }).click()
-    const d = page.getByRole("dialog", { name: "Filtreler" })
-    await expect(d.getByRole("button", { name: "Ada göre (A-Z)" })).toHaveAttribute("aria-pressed", "true")
-    await d.getByRole("button", { name: "Yeniden eskiye" }).click()
+    const sirala = page.getByRole("combobox", { name: "Sırala" })
+    await expect(sirala).toHaveValue("kurum")
+    await sirala.selectOption("Yeniden eskiye")
     await expect(page).toHaveURL(/#tip=banka&sirala=yeni$/)
   })
 
@@ -229,6 +228,17 @@ test.describe("Kampanyalar sayfası", () => {
       .getByRole("link", { name: /haritada gör$/ })
       .click()
     await expect(page.locator(".fchip")).toContainText("ZES")
+  })
+
+  test("açıklama en alttaki bilgi düğmesindedir", async ({ page }) => {
+    await ac(page)
+    await expect(page.getByText(/^Kampanyalar her sabah/)).toHaveCount(0)
+    const bilgi = page.getByRole("button", { name: "Kampanyalar hakkında" })
+    // Kutu sayfa kayınca kapanır: önce kaydırma biter
+    await bilgi.scrollIntoViewIfNeeded()
+    await dursun(bilgi)
+    await bilgi.click()
+    await expect(page.locator("#tip")).toContainText("Kampanyalar her sabah")
   })
 
   test("yardım penceresi açılır ve kapanır", async ({ page }) => {

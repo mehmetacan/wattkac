@@ -2128,16 +2128,6 @@
     margin-top: 10px;
   }
 
-  .seolinks {
-    margin-top: 10px;
-    font-size: 12.5px;
-    line-height: 1.9;
-  }
-
-  .seolinks a {
-    color: var(--mut);
-  }
-
   .linkbtn {
     background: none;
     border: 0;

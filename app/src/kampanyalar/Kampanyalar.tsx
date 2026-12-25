@@ -16,6 +16,7 @@ import {
   kontrolYazisi,
   SEKMELER,
   siralama,
+  siraOku,
   SIRALAR,
   suzgec,
   tr,
@@ -27,19 +28,8 @@ import { Satir } from "./Kart"
 import { FiltrePenceresi, KAMPANYA_REHBERI } from "./Pencereler"
 import { odaklaVe, SayfaKabugu } from "@/components/SayfaKabugu"
 
+const SEKME_SIMGE = { ag: "c-uyg", banka: "c-kart", diger: "c-etiket" }
 const SATIR_ADI = { ag: "ağ ve uygulama", banka: "banka", diger: "marka" }
-
-const SEO_AGLAR = [
-  ["trugo", "Trugo"],
-  ["zes", "ZES"],
-  ["esarj", "Eşarj"],
-  ["shell-recharge", "Shell Recharge"],
-  ["voltrun", "Voltrun"],
-  ["otopriz", "Otopriz"],
-  ["ovolt", "Ovolt"],
-  ["wat-mobilite", "WAT Mobilite"],
-  ["astor-sarj", "ASTOR"],
-] as const
 
 const BOS_SECIM = { banka: new Set<string>(), ag: new Set<string>() }
 
@@ -140,45 +130,6 @@ function Ust({ D }: { D: KampanyaDosyasi }) {
   )
 }
 
-function Kampanyasizlar({ D }: { D: KampanyaDosyasi }) {
-  const yok = (D.kampanyasiz_bankalar || []).map(x => x.split(" (")[0])
-  if (!yok.length) return null
-  return (
-    <p className="note" id="nocamp">
-      <span>Kampanyası olmayanlar</span>
-      <TipDugme
-        cls="rp-ib"
-        tip={`Bu dönem resmi sayfasında doğrulanmış şarj kampanyası olmayan: ${yok.join(", ")}.`}
-        label="Kampanyası olmayanlar"
-      >
-        {IC.bilgi}
-      </TipDugme>
-    </p>
-  )
-}
-
-function Alt() {
-  return (
-    <footer>
-      Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir;
-      katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir.
-      <br />
-      <a className="linkbtn" href="/geri/">
-        Hata mı gördün? Bildir
-      </a>
-      <nav className="seolinks" aria-label="Şarj ağları">
-        <a href="/kampanyalar/">Tüm kampanyalar</a> · <a href="/sarj-agi/">Şarj ağları ve fiyatlar</a> ·{" "}
-        {SEO_AGLAR.map(([u, a], i) => (
-          <span key={u}>
-            {i > 0 && " · "}
-            <a href={`/sarj-agi/${u}/`}>{a}</a>
-          </span>
-        ))}
-      </nav>
-    </footer>
-  )
-}
-
 type Degis = (f: (s: Durum) => Partial<Durum>) => void
 type CipOz = { secili: boolean; sec: () => void; children: ReactNode }
 
@@ -195,6 +146,7 @@ function Sekmeler({ S, degis }: { S: Durum; degis: Degis }) {
     <div className="ksek" role="group" aria-label="Kampanyaları grupla">
       {SEKMELER.map(([v, ad]) => (
         <button type="button" key={v} aria-pressed={S.sekme === v} onClick={() => degis(() => ({ sekme: v }))}>
+          <U id={SEKME_SIMGE[v]} />
           {ad}
         </button>
       ))}
@@ -235,18 +187,10 @@ function Arama({ S, degis, n, filtreAc }: AramaOz) {
   )
 }
 
-/** Sayı ve sağında "Bana uyanlar" (profil boşsa seçmeye götürür). */
-function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n: number; satir: number }) {
+/** Solda "Bana uyanlar" (profil boşsa seçmeye götürür), sağda sıralama. */
+function UstSatir({ K, S, degis }: { K: Motor; S: Durum; degis: Degis }) {
   return (
     <div className="bar">
-      <div className="count" id="count" aria-live="polite">
-        {n} kampanya{" "}
-        {satir > 0 && (
-          <span>
-            · {satir} {SATIR_ADI[S.sekme]}
-          </span>
-        )}
-      </div>
       {K.profileEmpty() ? (
         <a className="chip setup" id="q-setup" href="/profil/">
           + Kartlarını seç
@@ -256,7 +200,46 @@ function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n:
           Bana uyanlar
         </Cip>
       )}
+      <select
+        className="sira"
+        aria-label="Sırala"
+        value={S.sort}
+        onChange={e => degis(() => ({ sort: siraOku(e.target.value) }))}
+      >
+        {SIRALAR.map(([v, ad]) => (
+          <option key={v} value={v}>
+            {ad}
+          </option>
+        ))}
+      </select>
     </div>
+  )
+}
+
+const ACIKLAMA =
+  "Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir; katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir."
+
+/** Sayfanın sonu: hata bildirme, en altta kampanya sayısı ve açıklama (bilgi düğmesinde). */
+function Alt({ S, n, satir }: { S: Durum; n: number; satir: number }) {
+  return (
+    <footer>
+      <a className="linkbtn" href="/geri/">
+        Hata mı gördün? Bildir
+      </a>
+      <div className="kalt">
+        <div className="count" id="count" aria-live="polite">
+          {n} kampanya{" "}
+          {satir > 0 && (
+            <span>
+              · {satir} {SATIR_ADI[S.sekme]}
+            </span>
+          )}
+        </div>
+        <TipDugme cls="rp-ib" tip={ACIKLAMA} label="Kampanyalar hakkında">
+          {IC.bilgi}
+        </TipDugme>
+      </div>
+    </footer>
   )
 }
 
@@ -281,27 +264,15 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
       <Ust D={D} />
       <Sekmeler S={S} degis={degis} />
       <Arama S={S} degis={degis} n={S.banka.size + S.ag.size} filtreAc={() => setFiltre(true)} />
-      <Sayac
-        K={K}
-        S={S}
-        degis={degis}
-        n={new Set(l.flatMap(g => g.l)).size}
-        satir={l.filter(g => !ortakSatir(g)).length}
-      />
+      <UstSatir K={K} S={S} degis={degis} />
       <div className="list" id="list">
         <Liste key={S.sekme + S.q} l={l} K={K} kid={kid} sifirla={sifirla} />
       </div>
-      <Kampanyasizlar D={D} />
-      <Alt />
+      <Alt S={S} n={new Set(l.flatMap(g => g.l)).size} satir={l.filter(g => !ortakSatir(g)).length} />
       <FiltrePenceresi
         acik={filtre}
         kapat={kapat}
-        temizle={() => degis(() => ({ ...BOS_SECIM, sort: "cok" }))}
-        siralar={SIRALAR.map(([v, ad]) => (
-          <Cip key={v} secili={S.sort === v} sec={() => degis(() => ({ sort: v }))}>
-            {ad}
-          </Cip>
-        ))}
+        temizle={() => degis(() => BOS_SECIM)}
         bankalar={kampanyali.map(b => cip("banka")(b.id, b.name))}
         aglar={aglar.map(a => cip("ag")(a, a))}
       />

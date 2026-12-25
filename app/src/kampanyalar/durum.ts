@@ -10,6 +10,7 @@ export const SIRALAR = [
   ["kurum", "Ada göre (A-Z)"],
 ] as const
 type Sira = (typeof SIRALAR)[number][0]
+export const siraOku = (v: string | null): Sira => SIRALAR.find(x => x[0] === v)?.[0] ?? "cok"
 
 /** Sekmeler; ilki varsayılan. */
 export const SEKMELER = [
@@ -44,7 +45,7 @@ export function hashOku(): Durum {
     ag: ayrik(p, "ag"),
     sekme: SEKMELER.find(x => x[0] === p.get("tip"))?.[0] ?? "ag",
     q: p.get("q") || "",
-    sort: SIRALAR.find(x => x[0] === p.get("sirala"))?.[0] ?? "cok",
+    sort: siraOku(p.get("sirala")),
     bana: p.get("bana") === "1",
   }
 }

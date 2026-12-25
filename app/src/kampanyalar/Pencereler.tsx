@@ -9,10 +9,9 @@ type FiltreOz = {
   temizle: () => void
   bankalar: ReactNode
   aglar: ReactNode
-  siralar: ReactNode
 }
 
-export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, siralar }: FiltreOz) {
+export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar }: FiltreOz) {
   return (
     <Pencere acik={acik} kapat={kapat} className="fsheet wk-yardim" label="Filtreler" ilkOdak="#fs-ok">
       <div className="fs-h">
@@ -20,8 +19,6 @@ export function FiltrePenceresi({ acik, kapat, temizle, bankalar, aglar, siralar
         <KapatDugme kapat={kapat} />
       </div>
       <div className="fs-b">
-        <h3>Sıralama</h3>
-        <div className="chips">{siralar}</div>
         <h3>Kartım</h3>
         <div className="chips" id="f-banka">
           {bankalar}

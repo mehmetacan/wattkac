@@ -571,8 +571,7 @@
       margin-bottom: 6px;
     }
 
-    #p-bil-p,
-    #nocamp {
+    #p-bil-p {
       display: flex;
       align-items: center;
       gap: 2px;
