@@ -18,11 +18,11 @@
     "18135501280863865",
     "18150095191586695"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 38615
+   "takipci": 38625
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -39,11 +39,11 @@
     "18136790683937792",
     "17920222734589656"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 26960
+   "takipci": 26970
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -63,11 +63,11 @@
     "18112808444630307",
     "18474361192140945"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9410
+   "takipci": 9420
   },
   "astorsarj": {
    "goruldu": [
@@ -82,11 +82,11 @@
     "18086084828734016",
     "18145184557641708"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11026
+   "takipci": 11025
   },
   "ovolt.tr": {
    "goruldu": [
@@ -101,11 +101,11 @@
     "18113033834346381",
     "18125075162073353"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
-   "takipci": 5264
+   "takipci": 5265
   },
   "en_yakit": {
    "goruldu": [
@@ -120,11 +120,11 @@
     "18344967043277010",
     "17984361302918600"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 15983
+   "takipci": 15985
   },
   "chargesquare": {
    "goruldu": [
@@ -137,11 +137,11 @@
     "18123738088656751",
     "18079120589221494"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1171
+   "takipci": 1170
   },
   "trugocharging": {
    "goruldu": [
@@ -154,11 +154,11 @@
     "18111835160224539",
     "18144673990610060"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37884
+   "takipci": 37890
   },
   "varrcomtr": {
    "goruldu": [
@@ -171,11 +171,11 @@
     "18090757357868487",
     "18082351256058884"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 401
+   "takipci": 400
   },
   "powersarj.tr": {
    "goruldu": [
@@ -189,7 +189,7 @@
     "18137144815848911",
     "18140568886656460"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
@@ -207,11 +207,11 @@
     "18121360423800535",
     "18208752661378927"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 3964
+   "takipci": 3973
   },
   "zes_net": {
    "goruldu": [],
@@ -237,11 +237,11 @@
     "18084883172412162",
     "17883038112567589"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12014
+   "takipci": 12022
   },
   "otopriz": {
    "goruldu": [
@@ -256,7 +256,7 @@
     "18241724548322321",
     "17917397409486650"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
@@ -287,11 +287,11 @@
     "18103040003239707",
     "18164930377502838"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188483
+   "takipci": 188530
   },
   "aksasarj": {
    "goruldu": [
@@ -307,7 +307,7 @@
     "18097463873214807",
     "18094486205267310"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
@@ -325,7 +325,7 @@
     "18085152176534139",
     "18226376407352113"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
@@ -360,11 +360,11 @@
     "18084117170394295",
     "18117962216634026"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 31895
+   "takipci": 31907
   },
   "esarj": {
    "goruldu": [
@@ -380,11 +380,11 @@
     "18108282062433380",
     "18102676043662544"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23620
+   "takipci": 23625
   },
   "voltrunnet": {
    "goruldu": [
@@ -398,7 +398,7 @@
     "17997084885065108",
     "18671236147004744"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
@@ -416,11 +416,11 @@
     "18138772336669930",
     "18166570081508378"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1889
+   "takipci": 1891
   },
   "5_bessarj": {
    "goruldu": [
@@ -434,7 +434,7 @@
     "18065291294803731",
     "17947880043393839"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
@@ -454,11 +454,11 @@
     "17999711400116794",
     "18428237773154214"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4548
+   "takipci": 4549
   },
   "token.flex": {
    "goruldu": [
@@ -471,12 +471,12 @@
     "17945005266391351",
     "18131085565915339"
    ],
-   "son_kontrol": "2026-12-24",
+   "son_kontrol": "2026-12-25",
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
    "takipci": 6000
   }
  },
- "guncelleme": "2026-12-24"
+ "guncelleme": "2026-12-25"
 }
