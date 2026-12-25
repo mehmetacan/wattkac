@@ -8,6 +8,8 @@ const DENEME = 5
 const SAAT = 3600e3
 /** Saatte adres ve bağlantı başına, günde toplam gönderim (Resend ücretsiz planı günde 100). */
 const SINIR = { adres: 5, baglanti: 15, gun: 95 }
+/** Test davetleri günlük toplam bu sayıya gelene kadar gider; kalanı giriş kodlarına ayrılır. */
+const DAVET_SINIRI = 60
 
 export const KOD_TABLOLARI = [
   "CREATE TABLE IF NOT EXISTS giris_kodu (adres TEXT PRIMARY KEY, ozet TEXT NOT NULL, bitis INTEGER NOT NULL, deneme INTEGER NOT NULL DEFAULT 0)",
@@ -41,6 +43,26 @@ async function sinirda(env, anahtar, sure, enCok) {
   return r.n <= enCok
 }
 
+/** Bugün gönderilebilecek test daveti sayısı. */
+export async function davetPayi(env) {
+  await env.DB.batch(KOD_TABLOLARI.map(t => env.DB.prepare(t)))
+  const r = await env.DB.prepare("SELECT n FROM kod_sinir WHERE anahtar = ?")
+    .bind("g" + gunTR())
+    .first()
+  return Math.max(0, DAVET_SINIRI - (r?.n ?? 0))
+}
+
+/** Davetleri giriş kodlarıyla ortak günlük sayaca ekler; sınır aşılacaksa eklemeden false döner. */
+export async function davetPayiAl(env, adet) {
+  if (adet > (await davetPayi(env))) return false
+  const r = await env.DB.prepare(
+    "INSERT INTO kod_sinir (anahtar, n, bitis) VALUES (?1, ?2, ?3) ON CONFLICT(anahtar) DO UPDATE SET n = n + ?2 WHERE n + ?2 <= ?4 RETURNING n",
+  )
+    .bind("g" + gunTR(), adet, Date.now() + 24 * SAAT, DAVET_SINIRI)
+    .first()
+  return Boolean(r)
+}
+
 async function gonderilebilir(request, env, adres) {
   const ip = request.headers.get("cf-connecting-ip") || ""
   return (
@@ -50,23 +72,24 @@ async function gonderilebilir(request, env, adres) {
   )
 }
 
+const GONDEREN = { from: "WattKaç <giris@wattkac.com>" }
+
 const metin = kod =>
   `WattKaç giriş kodun: ${kod}\n\nKod ${KOD_DK} dakika geçerlidir. Kimseyle paylaşma.\nBu kodu sen istemediysen bu iletiyi yok sayabilirsin.\n\nwattkac.com`
 
-const gonder = (env, adres, kod) =>
-  fetch("https://api.resend.com/emails", {
+/** İletiyi (yol "/batch" ise ileti dizisini) WattKaç adresinden Resend'e verir; kabul edildiyse true. */
+export const resendeYolla = (env, yol, ileti) =>
+  fetch("https://api.resend.com/emails" + yol, {
     method: "POST",
     headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: "WattKaç <giris@wattkac.com>",
-      to: [adres],
-      subject: `${kod} · WattKaç giriş kodun`,
-      text: metin(kod),
-    }),
+    body: JSON.stringify(Array.isArray(ileti) ? ileti.map(i => ({ ...GONDEREN, ...i })) : { ...GONDEREN, ...ileti }),
   }).then(
     r => r.ok,
     () => false,
   )
+
+const gonder = (env, adres, kod) =>
+  resendeYolla(env, "", { to: [adres], subject: `${kod} · WattKaç giriş kodun`, text: metin(kod) })
 
 /** POST /api/hesap/kod {eposta}: kodu gönderir. Yanıt, adresin kayıtlı olup olmadığını belli etmez. */
 export async function kodGonder(request, env) {

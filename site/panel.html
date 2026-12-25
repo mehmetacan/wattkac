@@ -56,6 +56,10 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;c
 .fb a.konum{display:inline-block;margin-top:4px;padding:4px 9px;font-size:12.5px;color:var(--txt,inherit);text-decoration:none}
 .fb .act{display:flex;gap:6px;margin-top:6px}.fb .act .btn{padding:4px 9px;font-size:12.5px}
 .fb .yanit{margin-top:6px}.fb .yanit textarea{width:100%;min-height:64px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit}
+.dvt textarea{width:100%;min-height:84px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;resize:vertical}
+.dvt pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px;background:var(--bg);border-radius:10px;padding:12px;margin-top:8px}
+.dvt .alt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.dvt .bilgi{color:var(--mut);font-size:12.5px}
+.dvt .tamam{color:var(--g);font-weight:600;font-size:13px;margin-top:8px;word-break:break-word}
 .login{max-width:360px;margin:12vh auto 0}
 .login input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;margin:10px 0}
 .err{color:var(--r);font-weight:600;font-size:13px;margin-top:6px}
@@ -101,6 +105,17 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
         <div class="seg" id="fbf"><button type="button" data-f="acik" aria-pressed="true">Açık</button><button type="button" data-f="tum" aria-pressed="false">Tümü</button></div></div>
       <ul class="fb" id="fb"></ul>
     </div>
+
+    <form class="card dvt" id="dvt" style="margin-bottom:12px" hidden>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">Test daveti</h2><span class="sp"></span>
+        <div class="seg" id="dvt-tur" role="group" aria-label="İleti türü"><button type="button" data-t="davet" aria-pressed="true">Davet</button><button type="button" data-t="hatirlatma" aria-pressed="false">Hatırlatma</button></div></div>
+      <p class="bilgi" style="margin-bottom:8px">Adresleri önce Play Console'daki "Kapalı test" listesine ekle. Bağlantı, Google incelemeyi onayladıktan sonra çalışır.</p>
+      <label for="dvt-adres" style="font-weight:600">Gmail adresleri</label>
+      <textarea id="dvt-adres" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Virgülle ya da alt alta yaz" required></textarea>
+      <details class="tvw"><summary>Gidecek iletiyi göster</summary><pre id="dvt-metin"></pre></details>
+      <div class="alt"><button type="submit" class="btn pri" id="dvt-yolla">Davetleri gönder</button><span class="bilgi" id="dvt-kalan"></span></div>
+      <div id="dvt-sonuc" role="status"></div>
+    </form>
 
     <div class="card lim" id="lim"></div>
     <p class="note">Analiz çerezsizdir: kimlik, IP ya da konum kaydedilmez; yalnızca gün başına olay sayaçları tutulur. "Tekil ziyaretçi" her gün o cihazdan ilk açılıştır; dönem toplamı aynı kişiyi her gün yeniden sayar.</p>
@@ -197,7 +212,7 @@ function render(d) {
 }
 
 async function load() {
-  try { const d = await api("ozet?gun=" + ST.gun); showApp(); render(d); loadFb(); } catch (e) { if (e.message !== "giriş") $("kpis").innerHTML = `<div class="card err">Veri alınamadı (${esc(e.message)}).</div>`; }
+  try { const d = await api("ozet?gun=" + ST.gun); showApp(); render(d); loadFb(); davetYukle(); } catch (e) { if (e.message !== "giriş") $("kpis").innerHTML = `<div class="card err">Veri alınamadı (${esc(e.message)}).</div>`; }
 }
 /* Geri bildirimdeki istasyon: "Ağ · Ad · Adres [id] @enlem,boylam". Koordinat yoksa (eski kayıtlar) istasyonlar.json'dan id ile bulunur. */
 let IST = null;
@@ -251,6 +266,35 @@ $("fb").onclick = async e => {
     if (r && PUSH_SONUC[r.push]) alert(PUSH_SONUC[r.push]);
     loadFb(); load();
   } catch { btn.disabled = false; }
+};
+/* Test daveti: metinler sunucudan gelir (worker/test-daveti.js); adresler saklanmaz. */
+const DVT = { tur: "davet", ileti: null };
+function davetCiz() {
+  const i = DVT.ileti[DVT.tur];
+  [...$("dvt-tur").children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === DVT.tur)));
+  $("dvt-metin").textContent = "Konu: " + i.konu + "\n\n" + i.metin;
+  $("dvt-yolla").textContent = DVT.tur === "davet" ? "Davetleri gönder" : "Hatırlatmaları gönder";
+}
+async function davetYukle() {
+  try {
+    const d = await api("test-daveti");
+    DVT.ileti = d.ileti; davetCiz();
+    $("dvt-kalan").textContent = `Bugün ${fmt(d.kalan)} ileti daha gönderilebilir, tek seferde en çok ${fmt(d.enCok)}.`;
+    $("dvt").hidden = false;
+  } catch { $("dvt").hidden = true; }
+}
+$("dvt-tur").onclick = e => { const b = e.target.closest("button"); if (!b) return; DVT.tur = b.dataset.t; davetCiz(); };
+$("dvt").onsubmit = async e => {
+  e.preventDefault();
+  const adresler = $("dvt-adres").value, n = new Set(adresler.toLowerCase().split(/[\s,;]+/).filter(Boolean)).size;
+  if (!confirm(`${n} adrese ${DVT.tur === "davet" ? "davet" : "hatırlatma"} gönderilsin mi?`)) return;
+  const s = $("dvt-sonuc"); s.className = "bilgi"; s.textContent = "Gönderiliyor…"; $("dvt-yolla").disabled = true;
+  try {
+    const r = await api("test-daveti", { method: "POST", body: JSON.stringify({ tur: DVT.tur, adresler }) });
+    s.className = "tamam"; s.textContent = `${fmt(r.gonderilen.length)} kişiye gönderildi: ${r.gonderilen.join(", ")}`;
+    $("dvt-adres").value = ""; davetYukle();
+  } catch (x) { s.className = "err"; s.textContent = x.message; }
+  $("dvt-yolla").disabled = false;
 };
 load();
 </script>
