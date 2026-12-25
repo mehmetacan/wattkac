@@ -560,8 +560,9 @@
    "medya": [
     "media/ig_adaylar/18003808832895619_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Powerşarj DC 10,90 (powersarj), ChargeMate Aralık %20/%25/%30 ve Paraf 75 TL ParafPara (350 TL+) zaten veride; kişisel birleşik hesap örneği, yeni bilgi yok. Derleme hesabı, kaynak gösterilmedi.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "17998974636076629",
@@ -579,8 +580,9 @@
     "media/ig_adaylar/17998974636076629_3.jpg",
     "media/ig_adaylar/17998974636076629_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "En Yakıt EnWin 'Yeni Yıl Enerjisi' (850 kWh 9.990 TL, 25 Aralık–15 Ocak) zaten veride (enyakit own, kontrol: true). Derleme hesabı, kaynak gösterilmedi.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "18110878541566637",
@@ -597,8 +599,9 @@
     "media/ig_adaylar/18110878541566637_2.jpg",
     "media/ig_adaylar/18110878541566637_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "otoWATT 26 Aralık–3 Ocak tüm DC 10,99 TL/kWh zaten veride (otowatt.com.tr haberi); gönderisi queue/2026-12-26-otowatt.json. Derleme hesabı, kaynak gösterilmedi.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "18645413830065102",
@@ -615,8 +618,9 @@
     "media/ig_adaylar/18645413830065102_2.jpg",
     "media/ig_adaylar/18645413830065102_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "En Yakıt EnWin Yeni Yıl Enerjisi zaten veride (kontrol: true). 'Kullanımı süresiz' bilgisi yalnızca derleme hesabında; resmi kaynakta görülmediği için işlenmedi.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "18123403376591991",
@@ -631,8 +635,9 @@
    "medya": [
     "media/ig_adaylar/18123403376591991_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "EnWin Yeni Yıl Enerjisi zaten bu gönderiden veride (kontrol: true). enyakit.com.tr'de 2026 duyurusu bulunamadı (yalnızca 15.12.2025 tarihli eski blog); kontrol korundu.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "17925596613467131",
@@ -647,8 +652,9 @@
    "medya": [
     "media/ig_adaylar/17925596613467131_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "otoWATT yılbaşı DC 10,99 TL/kWh (26 Aralık–3 Ocak) zaten veride, resmi site haberiyle doğrulanmış.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "17921897508510748",
@@ -663,8 +669,9 @@
    "medya": [
     "media/ig_adaylar/17921897508510748_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Shell uygulaması çark/Smart Puan çekilişi; şarja özel kampanya değil.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   },
   {
    "id": "17883779691563488",
@@ -679,8 +686,9 @@
    "medya": [
     "media/ig_adaylar/17883779691563488_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Fiyatlandırma üzerine genel tanıtım reels'i; kampanya yok.",
+   "isleme": "2026-12-25T23:10:51+03:00"
   }
  ]
 }
