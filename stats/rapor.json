@@ -1,5 +1,5 @@
 {
- "zaman": "2026-12-24T23:34:38+00:00",
+ "zaman": "2026-12-25T23:28:00+00:00",
  "hatalar": {
   "medya_metrik": {
    "profile_visits": "(#100) The Media Insights API does not support the profile_visits metric for this media product type.",
@@ -10,17 +10,115 @@
   "id": "17841424717954969",
   "followers_count": 90,
   "follows_count": 63,
-  "media_count": 92,
+  "media_count": 97,
   "username": "wattkac"
  },
  "hesap_7gun": {
-  "reach": 527,
-  "views": 1665,
-  "profile_views": 38,
-  "accounts_engaged": 16,
-  "total_interactions": 64
+  "reach": 638,
+  "views": 1991,
+  "profile_views": 31,
+  "accounts_engaged": 14,
+  "total_interactions": 70
  },
  "medya": [
+  {
+   "tur": "FEED",
+   "tip": "IMAGE",
+   "zaman": "2026-12-25T18:15:15+0000",
+   "begeni": 2,
+   "yorum": 0,
+   "link": "https://www.instagram.com/p/DhYZeoZmt_V/",
+   "baslik": "🎄 otoWATT'ta yeni yıl tarifesi: tüm DC istasyonlarında 10,99 TL/kWh!  ",
+   "istatistik": {
+    "reach": 18,
+    "views": 34,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 2,
+    "profile_visits": 0,
+    "follows": 0
+   },
+   "olmayan": []
+  },
+  {
+   "tur": "REELS",
+   "tip": "VIDEO",
+   "zaman": "2026-12-25T16:00:34+0000",
+   "begeni": 1,
+   "yorum": 0,
+   "link": "https://www.instagram.com/reel/DhYKBvkBUCL/",
+   "baslik": "Pişşt! Cüzdanındaki kart şarjda indirim yapıyor olabilir. 💳⚡ ✅ Bankanı",
+   "istatistik": {
+    "reach": 105,
+    "views": 117,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 2417,
+    "ig_reels_video_view_total_time": 261107
+   },
+   "olmayan": [
+    "follows",
+    "profile_visits"
+   ]
+  },
+  {
+   "tur": "FEED",
+   "tip": "IMAGE",
+   "zaman": "2026-12-25T15:30:16+0000",
+   "begeni": 2,
+   "yorum": 0,
+   "link": "https://www.instagram.com/p/DhYGmIOJCRp/",
+   "baslik": "🎄 En Yakıt'ta yeni yıl paketi: 850 kWh şarj 9.990 TL!  📅 25 Aralık 202",
+   "istatistik": {
+    "reach": 21,
+    "views": 46,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 2,
+    "profile_visits": 0,
+    "follows": 0
+   },
+   "olmayan": []
+  },
+  {
+   "tur": "FEED",
+   "tip": "IMAGE",
+   "zaman": "2026-12-25T09:00:13+0000",
+   "begeni": 2,
+   "yorum": 0,
+   "link": "https://www.instagram.com/p/DhXZ91lCTzN/",
+   "baslik": "🎁 As Plus Şarj'dan yılbaşı indirimi: %15!  📅 27 Aralık 2026 – 3 Ocak 2",
+   "istatistik": {
+    "reach": 17,
+    "views": 43,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 2,
+    "profile_visits": 0,
+    "follows": 0
+   },
+   "olmayan": []
+  },
+  {
+   "tur": "FEED",
+   "tip": "IMAGE",
+   "zaman": "2026-12-25T08:45:10+0000",
+   "begeni": 4,
+   "yorum": 0,
+   "link": "https://www.instagram.com/p/DhXYPy1FP5f/",
+   "baslik": "🎄 GIO EV'den yılbaşı fırsatı: tüm DC istasyonlarında 10,99 TL/kWh!  📅 ",
+   "istatistik": {
+    "reach": 17,
+    "views": 35,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 4,
+    "profile_visits": 1,
+    "follows": 0
+   },
+   "olmayan": []
+  },
   {
    "tur": "REELS",
    "tip": "VIDEO",
@@ -30,13 +128,13 @@
    "link": "https://www.instagram.com/reel/DhVlUXnSAgL/",
    "baslik": "Şarj planı yapmayı sevmiyor musun? Yapma o zaman! 🚗⚡  Antalya'dan İsta",
    "istatistik": {
-    "reach": 201,
-    "views": 233,
+    "reach": 242,
+    "views": 279,
     "saved": 0,
     "shares": 1,
     "total_interactions": 9,
-    "ig_reels_avg_watch_time": 4809,
-    "ig_reels_video_view_total_time": 966687
+    "ig_reels_avg_watch_time": 4572,
+    "ig_reels_video_view_total_time": 1120280
    },
    "olmayan": [
     "follows",
@@ -52,8 +150,8 @@
    "link": "https://www.instagram.com/p/DhU4mq9mnn9/",
    "baslik": "⚡ Oncharge'tan yeni yıl şarj indirimi: Florentia Village'da DC 11,00 T",
    "istatistik": {
-    "reach": 13,
-    "views": 27,
+    "reach": 17,
+    "views": 34,
     "saved": 0,
     "shares": 0,
     "total_interactions": 2,
@@ -71,8 +169,8 @@
    "link": "https://www.instagram.com/p/DhUdPdjjWJr/",
    "baslik": "⚡ Lumicle'da Tak-Başlat ile DC şarjda %10 indirim!  📅 31 Aralık 2026'y",
    "istatistik": {
-    "reach": 16,
-    "views": 47,
+    "reach": 19,
+    "views": 51,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -112,8 +210,8 @@
    "link": "https://www.instagram.com/p/DhTAflLFXJv/",
    "baslik": "⚡ WAT Mobilite'de kampanya koduyla %12'ye varan indirim!  🟡 KoçAilem ü",
    "istatistik": {
-    "reach": 20,
-    "views": 46,
+    "reach": 26,
+    "views": 54,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -131,8 +229,8 @@
    "link": "https://www.instagram.com/p/DhSQX9qDfm4/",
    "baslik": "⚡ Bursa'da yeni Aksa Şarj istasyonu: Biçen Plaza'da açılışa özel DC %1",
    "istatistik": {
-    "reach": 24,
-    "views": 43,
+    "reach": 26,
+    "views": 46,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -150,8 +248,8 @@
    "link": "https://www.instagram.com/p/DhNdGlUmUhi/",
    "baslik": "🌙 Yılın en uzun gecesinde ZES'ten %21 indirim!  ⏰ Bu gece 21:00 – yarı",
    "istatistik": {
-    "reach": 52,
-    "views": 82,
+    "reach": 55,
+    "views": 86,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
@@ -308,8 +406,8 @@
    "link": "https://www.instagram.com/p/Dg0pQ5wjHwv/",
    "baslik": "⚡ Bugün Ovolt'ta Şarj Günü: %12 indirim!  Sadece 12 Aralık'ta tüm Ovol",
    "istatistik": {
-    "reach": 36,
-    "views": 115,
+    "reach": 37,
+    "views": 119,
     "saved": 0,
     "shares": 0,
     "total_interactions": 5,
@@ -366,7 +464,7 @@
    "baslik": "⚡ Aralık'ın tüm şarj kampanyaları tek sayfada!  💳 Banka kartları • Gar",
    "istatistik": {
     "reach": 74,
-    "views": 111,
+    "views": 112,
     "saved": 0,
     "shares": 0,
     "total_interactions": 4,
@@ -733,12 +831,12 @@
    "baslik": "📲 WattKaç artık iPhone'unda bir uygulama gibi!  App Store'a gerek yok,",
    "istatistik": {
     "reach": 161,
-    "views": 219,
+    "views": 220,
     "saved": 3,
     "shares": 0,
     "total_interactions": 10,
-    "ig_reels_avg_watch_time": 4621,
-    "ig_reels_video_view_total_time": 896610
+    "ig_reels_avg_watch_time": 4601,
+    "ig_reels_video_view_total_time": 897227
    },
    "olmayan": [
     "follows",
@@ -755,12 +853,12 @@
    "baslik": "📲 WattKaç artık telefonunda bir uygulama gibi! (Android)  Play Store'a",
    "istatistik": {
     "reach": 73,
-    "views": 119,
+    "views": 120,
     "saved": 0,
     "shares": 0,
     "total_interactions": 6,
-    "ig_reels_avg_watch_time": 6687,
-    "ig_reels_video_view_total_time": 682131
+    "ig_reels_avg_watch_time": 6633,
+    "ig_reels_video_view_total_time": 683225
    },
    "olmayan": [
     "follows",
@@ -908,107 +1006,6 @@
     "shares": 0,
     "total_interactions": 4,
     "profile_visits": 0,
-    "follows": 0
-   },
-   "olmayan": []
-  },
-  {
-   "tur": "FEED",
-   "tip": "IMAGE",
-   "zaman": "2026-11-21T09:00:13+0000",
-   "begeni": 3,
-   "yorum": 0,
-   "link": "https://www.instagram.com/p/Df_27-Kjb_0/",
-   "baslik": "⚡ Şarj ağlarının kendi kampanyaları · Kasım 2026  Kart şartı olmadan, ",
-   "istatistik": {
-    "reach": 183,
-    "views": 180,
-    "saved": 1,
-    "shares": 0,
-    "total_interactions": 5,
-    "profile_visits": 4,
-    "follows": 1
-   },
-   "olmayan": []
-  },
-  {
-   "tur": "FEED",
-   "tip": "CAROUSEL_ALBUM",
-   "zaman": "2026-11-21T06:30:51+0000",
-   "begeni": 7,
-   "yorum": 1,
-   "link": "https://www.instagram.com/p/Df_l16gF3CG/",
-   "baslik": "⚡ En Yakıt'ta DC şarj 10,90 TL/kWh! (20–30 Kasım)  Seçili 27 En Yakıt ",
-   "istatistik": {
-    "reach": 51,
-    "views": 126,
-    "saved": 0,
-    "shares": 2,
-    "total_interactions": 11,
-    "profile_visits": 5,
-    "follows": 0
-   },
-   "olmayan": []
-  },
-  {
-   "tur": "REELS",
-   "tip": "VIDEO",
-   "zaman": "2026-11-20T20:56:25+0000",
-   "begeni": 4,
-   "yorum": 0,
-   "link": "https://www.instagram.com/reel/Df-kAylBuiC/",
-   "baslik": "⚡ En Yakıt'ta 10,90 TL/kWh olan istasyonlar nerede? wattkac.com'da 3 a",
-   "istatistik": {
-    "reach": 162,
-    "views": 212,
-    "saved": 0,
-    "shares": 0,
-    "total_interactions": 6,
-    "ig_reels_avg_watch_time": 4345,
-    "ig_reels_video_view_total_time": 799653
-   },
-   "olmayan": [
-    "follows",
-    "profile_visits"
-   ]
-  },
-  {
-   "tur": "REELS",
-   "tip": "VIDEO",
-   "zaman": "2026-11-19T10:02:10+0000",
-   "begeni": 6,
-   "yorum": 1,
-   "link": "https://www.instagram.com/reel/Df60Uiwops5/",
-   "baslik": "Aynı istasyon, farklı uygulama = daha ucuz şarj ⚡  WattKaç'ta istasyon",
-   "istatistik": {
-    "reach": 157,
-    "views": 215,
-    "saved": 0,
-    "shares": 0,
-    "total_interactions": 8,
-    "ig_reels_avg_watch_time": 4576,
-    "ig_reels_video_view_total_time": 865023
-   },
-   "olmayan": [
-    "follows",
-    "profile_visits"
-   ]
-  },
-  {
-   "tur": "FEED",
-   "tip": "CAROUSEL_ALBUM",
-   "zaman": "2026-11-18T07:25:25+0000",
-   "begeni": 6,
-   "yorum": 1,
-   "link": "https://www.instagram.com/p/Df39s_vFwLT/",
-   "baslik": "⚡ Aksa Şarj: %15 indirim!  ✅ %15 indirim: Karaköprü Belediyesi istasyo",
-   "istatistik": {
-    "reach": 34,
-    "views": 101,
-    "saved": 0,
-    "shares": 0,
-    "total_interactions": 8,
-    "profile_visits": 2,
     "follows": 0
    },
    "olmayan": []
