@@ -7,7 +7,7 @@ import { an } from "@/lib/olay"
 import { ALL, gunOk, gunTxt } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 import { kalanYazi, kartKid, yeniMi } from "./durum"
-import { herYerde, type Grup } from "./gruplar"
+import { ortakSatir, type Grup } from "./gruplar"
 
 const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : "#")
 const fiyat = (v: number) => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -74,7 +74,7 @@ function benimki(K: Motor, c: Kamp) {
   return c.tip === "uygulama" && K.profil.uyg.includes(c.kid || "") ? "Uygulaman" : ""
 }
 
-/** Bankanın satırında kampanyanın geçtiği ağlar: "Ovolt istasyonlarında", "Ovolt ve 2 ağda", "Tüm istasyonlarda". */
+/** Banka kampanyasının geçtiği ağlar: "Ovolt istasyonlarında", "Ovolt ve 2 ağda", "Tüm istasyonlarda". */
 function agSarti([ilk, ...diger]: string[]) {
   if (!ilk || ilk === ALL) return "Tüm istasyonlarda"
   return diger.length ? `${ilk} ve ${diger.length} ağda` : `${ilk} istasyonlarında`
@@ -83,7 +83,7 @@ function agSarti([ilk, ...diger]: string[]) {
 /** Kampanyanın altındaki kısa yazı: satırda zaten yazan ad tekrar edilmez (bankada ağlar, ağda banka ya da koşul). */
 function altYazi(c: Kamp, g: Grup) {
   if (g.kid) return agSarti(c.st)
-  if (c.tip === "banka") return c.kurum
+  if (c.tip === "banka") return ortakSatir(g) ? `${c.kurum} · ${agSarti(c.st)}` : c.kurum
   const kisa = c.alt && c.kart ? c.alt : c.kisa
   const sart = kisa && !c.big?.includes(kisa) ? kisa : ""
   return [c.kurum === g.ad ? "" : c.kurum, sart].filter(Boolean).join(" · ")
@@ -208,15 +208,20 @@ function Kart({ c, K, kid, g }: { c: Kamp; K: Motor; kid: string; g: Grup }) {
   )
 }
 
+/** Kapalı satırın özeti: ilk kampanya; ortak satırda bankaların adları. */
+function ozet(g: Grup) {
+  if (ortakSatir(g)) return [...new Set(g.l.map(c => c.kurum))].join(", ")
+  return [g.l[0].big, altYazi(g.l[0], g)].filter(Boolean).join(" · ")
+}
+
 type SatirOz = { g: Grup; K: Motor; kid: WeakMap<Kamp, string>; acik: boolean; degis: () => void }
 export function Satir({ g, K, kid, acik, degis }: SatirOz) {
-  const ilk = g.l[0]
-  const ad = herYerde(g) ? "Her istasyonda" : g.ad
+  const ortak = ortakSatir(g)
   return (
     <section className="ksatir">
       <h2>
         <button type="button" aria-expanded={acik} onClick={degis}>
-          {herYerde(g) ? (
+          {ortak ? (
             <span className="klg her" aria-hidden="true">
               <U id="c-etiket" />
             </span>
@@ -224,8 +229,8 @@ export function Satir({ g, K, kid, acik, degis }: SatirOz) {
             <Logo ad={g.ad} kid={g.kid} />
           )}
           <span className="gad">
-            <b>{ad}</b>
-            <small>{[ilk.big, altYazi(ilk, g)].filter(Boolean).join(" · ")}</small>
+            <b>{ortak ? "Birçok ağda geçerli" : g.ad}</b>
+            <small>{ozet(g)}</small>
           </span>
           <span className="gn">{g.l.length} kampanya</span>
           <U id="c-ok" />

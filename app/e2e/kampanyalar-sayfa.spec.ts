@@ -41,7 +41,6 @@ test.describe("Kampanyalar sayfası", () => {
     await dugme.click()
     await expect(dugme).toHaveAttribute("aria-expanded", "true")
     await expect(zes.locator(".card")).toHaveCount(n)
-    // Ağın kendi kampanyaları ve orada geçen banka kampanyaları birlikte
     await expect(zes.locator(".card.ag").first()).toBeVisible()
     await dugme.click()
     await expect(kartlar(page)).toHaveCount(0)
@@ -49,6 +48,23 @@ test.describe("Kampanyalar sayfası", () => {
     await expect(page).toHaveURL(/#tip=banka$/)
     await expect(satir(page, "Halkbank")).toBeVisible()
     await expect(satir(page, "ZES")).toHaveCount(0)
+  })
+
+  test("birçok ağda geçen banka kampanyası bir kez, ortak satırda görünür; tek ağa özel olan ağın satırındadır", async ({
+    page,
+  }) => {
+    await ornekKampanya(page)
+    await ac(page)
+    await page.getByRole("button", { name: /^Diğer \d+ ağı göster$/ }).click()
+    for (const b of await satirlar(page).getByRole("heading").getByRole("button").all()) await b.click()
+    // Her kampanya bir kez
+    await expect(kartlar(page)).toHaveCount(await sayi(page))
+    const ortak = satir(page, "Birçok ağda geçerli")
+    await expect(ortak.locator(".card").filter({ hasText: "Örnek Bank · Tüm istasyonlarda" })).toHaveCount(1)
+    await expect(ortak.locator(".card").filter({ hasText: /Ziraat Bankası · .+ ve \d+ ağda/ })).toHaveCount(1)
+    await expect(ortak.locator(".card:not(.banka)")).toHaveCount(0)
+    await expect(satir(page, "Ovolt").locator(".card.banka")).toContainText("Garanti BBVA")
+    await expect(satir(page, "ZES").locator(".card.banka")).toHaveCount(0)
   })
 
   test("az kampanyalı ağlar düğmenin arkasındadır; aynı ağ iki satır olmaz", async ({ page }) => {

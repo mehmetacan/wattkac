@@ -19,13 +19,11 @@ import {
 import { akimSec, banaSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemizle } from "../cekirdek/eylem"
 import type { Filtre } from "../cekirdek/tipler"
 import { ekAd } from "../cekirdek/ek"
-import { benimAdlar } from "../cekirdek/hesap"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
 import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
-import { git } from "@/uygulama/yol"
 import { konumDugme, korAd, yolKaldir, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
@@ -127,21 +125,6 @@ function UygulamaCipi({ n }: { n: number }) {
   )
 }
 
-function BanaCipi({ n }: { n: number }) {
-  const l = benimAdlar()
-  return (
-    <Cip
-      etiket={`Bana özel: ${l.join(", ")}, ${n} istasyon. Seçimi değiştir`}
-      simge={<U id="s-bana" />}
-      ac={() => git("/profil/")}
-      kaldirAd="Bana özel filtresini kaldır"
-      kaldir={sonraFiltre(banaSec)}
-    >
-      Bana özel <b>{kisaAdlar(l, 2)}</b> · {adet(n)} istasyon
-    </Cip>
-  )
-}
-
 function EkCipi({ ad }: { ad: string }) {
   return (
     <Cip
@@ -209,7 +192,6 @@ export function FiltreCipleri() {
       {x.yol && <YolCipi n={x.n} />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
-      {x.f.bana && <BanaCipi n={x.n} />}
       <CevreCipi f={x.f} />
       {x.ek && <EkCipi ad={ekAd(x.ek)} />}
       {x.q && <AramaCipi q={x.q} n={x.n} />}

@@ -16,18 +16,21 @@ function bankaGruplari(K: Motor, list: Kamp[]): Grup[] {
   return K.bankalar.map(b => ({ ad: b.name, kid: b.id, l: list.filter(c => kartKid(c) === b.id) }))
 }
 
-/**
- * Şarj ağının satırında ağın kendi kampanyaları ve orada geçen banka kampanyaları birliktedir; her yerde geçerli olanlar
- * ayrı satırdadır. Çok ağlı uygulama kendi satırında, ayrıca satırı olan ağlarda görünür (yalnızca onun için satır açılmaz).
- */
+/** Kampanyanın satırı: ağın ve uygulamanın kendisi; bankada tek ağa özelse o ağ, birden çok ağda geçerliyse ortak satır. */
+function satirAdi(c: Kamp) {
+  if (c.tip !== "banka") return c.kurum
+  return c.st.length === 1 ? c.st[0] : ALL
+}
+
+/** Her kampanya tek satırdadır: birçok ağda geçen banka kampanyası ağların satırlarında yinelenmez (kullanıcı kararı, 25 Aralık 2026). */
 function agGruplari(K: Motor, list: Kamp[]): Grup[] {
-  const banka = list.filter(c => c.tip === "banka")
-  const kendi = list.filter(c => c.tip !== "banka")
-  // Aynı ağın iki yazılışı ("Enyakıt", "En Yakıt") tek satırdır; ağın kendi kampanyaları önce gelir
-  const adlar = [...kendi.map(c => c.kurum), ...banka.flatMap(c => c.st)]
+  // Ağın kendi kampanyaları banka kampanyalarından önce gelir
+  const sirali = [...list.filter(c => c.tip !== "banka"), ...list.filter(c => c.tip === "banka")]
+  const adlar = sirali.map(satirAdi)
+  // Aynı ağın iki yazılışı ("Enyakıt", "En Yakıt") tek satırdır
   return adlar
     .filter((ad, i) => adlar.findIndex(x => ayni(K, x, ad)) === i)
-    .map(ad => ({ ad, kid: "", l: [...kendi, ...banka].filter(c => [c.kurum, ...c.st].some(x => ayni(K, x, ad))) }))
+    .map(ad => ({ ad, kid: "", l: sirali.filter(c => ayni(K, satirAdi(c), ad)) }))
 }
 
 /** Önce profildeki kart ve ağlar, sonra kampanyası çok olanlar; öteki sıralamalarda ilk kampanyanın yeri belirler. */
@@ -41,5 +44,5 @@ export function gruplar(K: Motor, S: Durum, list: Kamp[]) {
   return l.toSorted((a, b) => sonra(a) - sonra(b) || b.l.length - a.l.length || tr(a.ad, b.ad))
 }
 
-/** Bütün istasyonlarda geçerli kampanyaların satırı mı. */
-export const herYerde = (g: Grup) => g.ad === ALL
+/** Birden çok ağda ya da bütün istasyonlarda geçerli banka kampanyalarının ortak satırı mı. */
+export const ortakSatir = (g: Grup) => g.ad === ALL

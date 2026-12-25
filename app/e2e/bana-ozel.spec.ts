@@ -18,12 +18,13 @@ const profil = (page: Page, p: Record<string, unknown>) =>
 
 test.use({ geolocation: { latitude: 41.03, longitude: 28.98 } })
 
-test("profildeki ağların istasyonları kalır; çipten kaldırılınca hepsi geri gelir", async ({ page }) => {
+test("profildeki ağların istasyonları kalır; seçim kaldırılınca hepsi geri gelir", async ({ page }) => {
   await profil(page, { ag: ["ZES", "Trugo"] })
   await haritaAc(page)
   await dugme(page).click()
   await expect(dugme(page)).toHaveAttribute("aria-pressed", "true")
-  await expect(page.locator(".fchip")).toContainText("ZES")
+  // Haritanın üstünde açıklama çipi çıkmaz (kullanıcı isteği, 25 Aralık 2026)
+  await expect(page.locator(".fchip")).toHaveCount(0)
   await listeyiAc(page)
   const adlar = await page.locator(".stn .r1").allTextContents()
   expect(adlar.length).toBeGreaterThan(3)
@@ -32,7 +33,7 @@ test("profildeki ağların istasyonları kalır; çipten kaldırılınca hepsi g
   const cip = page.locator(".sbcevre").getByRole("button", { name: /^Bana özel/ })
   await expect(cip).toHaveAttribute("aria-pressed", "true")
   await cip.click()
-  await expect(page.locator(".fchip")).toHaveCount(0)
+  await expect(cip).toHaveAttribute("aria-pressed", "false")
   await expect
     .poll(async () => (await page.locator(".stn .r1").allTextContents()).every(a => /zes|trugo/i.test(a)))
     .toBe(false)
@@ -42,7 +43,7 @@ test("profilde yalnızca çok ağlı uygulama varsa geçtiği istasyonlar kalır
   await profil(page, { uyg: ["chargemate"] })
   await haritaAc(page)
   await dugme(page).click()
-  await expect(page.locator(".fchip")).toContainText("ChargeMate")
+  await expect(dugme(page)).toHaveAttribute("aria-pressed", "true")
   await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
 })
 

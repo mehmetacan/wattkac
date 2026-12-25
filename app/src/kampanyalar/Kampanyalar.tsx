@@ -20,7 +20,7 @@ import {
   type Durum,
   type SecimAlani,
 } from "./durum"
-import { gruplar, type Grup } from "./gruplar"
+import { gruplar, ortakSatir, type Grup } from "./gruplar"
 import { Satir } from "./Kart"
 import { FiltrePenceresi, KAMPANYA_REHBERI } from "./Pencereler"
 import { odaklaVe, SayfaKabugu } from "@/components/SayfaKabugu"
@@ -243,9 +243,11 @@ function Sayac({ K, S, degis, n, satir }: { K: Motor; S: Durum; degis: Degis; n:
     <div className="bar">
       <div className="count" id="count" aria-live="polite">
         {n} kampanya{" "}
-        <span>
-          · {satir} {S.sekme === "banka" ? "banka" : "ağ ve uygulama"}
-        </span>
+        {satir > 0 && (
+          <span>
+            · {satir} {S.sekme === "banka" ? "banka" : "ağ ve uygulama"}
+          </span>
+        )}
       </div>
       {K.profileEmpty() ? (
         <a className="chip setup" id="q-setup" href="/profil/">
@@ -279,7 +281,13 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
       <Ust D={D} />
       <Sekmeler S={S} degis={degis} />
       <Arama S={S} degis={degis} n={S.banka.size + S.ag.size} filtreAc={() => setFiltre(true)} />
-      <Sayac K={K} S={S} degis={degis} n={new Set(l.flatMap(g => g.l)).size} satir={l.length} />
+      <Sayac
+        K={K}
+        S={S}
+        degis={degis}
+        n={new Set(l.flatMap(g => g.l)).size}
+        satir={l.filter(g => !ortakSatir(g)).length}
+      />
       <div className="list" id="list">
         <Liste key={S.sekme + S.q} l={l} K={K} kid={kid} sifirla={sifirla} />
       </div>

@@ -48,7 +48,7 @@ export const KAMPANYA_REHBERI: RehberSatiri[] = [
   {
     i: rehberIkonu("c-etiket", "ico"),
     b: "Şarj ağları ve Bankalar",
-    t: "Satıra dokun, kampanyaları açılsın; kampanyaya dokun, nasıl katılacağını gör. Şarj ağının satırında orada geçen banka kampanyaları da var.",
+    t: "Satıra dokun, kampanyaları açılsın; kampanyaya dokun, nasıl katılacağını gör. Birden çok ağda geçen banka kampanyaları “Birçok ağda geçerli” satırındadır.",
   },
   {
     i: <span className="bdg gun">Her salı</span>,
