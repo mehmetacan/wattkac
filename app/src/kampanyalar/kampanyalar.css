@@ -409,7 +409,6 @@
   .search:focus-visible {
     outline: none;
     border-color: var(--fill-d);
-    box-shadow: none;
   }
 
   /* Şarj ağları, Bankalar, Diğer: ayrı ayrı kabarık düğmeler */
@@ -453,15 +452,43 @@
     stroke-linejoin: round;
   }
 
+  /* Arama ve altındaki satır sekmelerle aynı beyaz, kabarık görünümde (kullanıcı kararı, 25 Aralık 2026) */
+  .search,
+  .fbtn,
+  .bar .chip,
+  .bar .sira {
+    border-color: var(--line2);
+    border-radius: 14px;
+    background-color: var(--card);
+  }
+
+  .search {
+    box-shadow: 0 4px 10px rgb(33 30 25 / 8%);
+  }
+
+  .fbtn,
+  .bar .chip,
+  .bar .sira {
+    box-shadow:
+      0 2px 0 var(--line2),
+      0 4px 10px rgb(33 30 25 / 8%);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+
+  .bar .chip[aria-pressed="true"],
   .ksek button[aria-pressed="true"] {
     border-color: var(--fill-d);
-    background: var(--fill);
+    background-color: var(--fill);
     box-shadow:
       0 2px 0 var(--fill-d),
       0 4px 10px rgb(245 180 0 / 25%);
     color: var(--on-fill);
   }
 
+  .fbtn:active,
+  .bar .chip:active,
   .ksek button:active {
     transform: translateY(2px);
     box-shadow: 0 0 0 var(--line2);
@@ -479,14 +506,18 @@
   }
 
   .bar .chip {
-    font-weight: 500;
+    padding-block: 0;
+    border-style: solid;
+    line-height: 42px;
+    font-weight: 600;
   }
 
   .bar .sira {
     min-width: 0;
     flex: 0 1 auto;
     color: var(--txt);
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 600;
     text-overflow: ellipsis;
   }
 
