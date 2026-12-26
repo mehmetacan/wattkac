@@ -52,4 +52,33 @@ test.describe("Açık kalan uygulama", () => {
     await page.waitForTimeout(500)
     await expect(eskiSayfa(page)).toHaveCount(1)
   })
+
+  for (const { ad, dokun, kalan } of [
+    { ad: "yavaş bağlantıda eski kopya açıldıysa kendiliğinden yenilenir", dokun: false, kalan: 0 },
+    { ad: "eski kopya açılınca ekrana dokunulduysa yenilenmez", dokun: true, kalan: 1 },
+  ])
+    test(ad, async ({ page }) => {
+      // İlk açılışta eski sayfa gelir (service worker'ın kopyası gibi); denetim ve yenileme yenisini alır
+      const ESKI = HTML.replace(/<link[^>]*stil-[^>]*>/, "").replace("<html", '<html data-eski="1"')
+      let ilk = true
+      const birak = Promise.withResolvers<undefined>()
+      await page.route(
+        u => u.pathname === "/harita/",
+        async r => {
+          const eskiMi = ilk
+          ilk = false
+          if (!eskiMi && !r.request().isNavigationRequest()) await birak.promise
+          await r.fulfill({ contentType: "text/html", body: eskiMi ? ESKI : HTML })
+        },
+      )
+      await haritaAc(page)
+      await expect(eskiSayfa(page)).toHaveCount(1)
+      if (dokun) await page.locator("#sh-h").dispatchEvent("pointerdown")
+      const d = page.waitForResponse(r => new URL(r.url()).pathname === "/harita/")
+      birak.resolve(undefined)
+      await d
+      if (dokun) await page.waitForTimeout(800)
+      await expect(eskiSayfa(page)).toHaveCount(kalan)
+      await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+    })
 })

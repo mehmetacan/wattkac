@@ -3,6 +3,7 @@
 `app/` klasörü WattKaç'ın React + shadcn/ui ile yeniden yazılan bölümlerini tutar. Sayfalar canlıya tek tek alınır (16 Aralık 2026, kullanıcı kararı): şu an **Rota planla** (`/rota/`), **Harita** (`/harita/`) ve **Kampanyalar** (`/kampanya/`; `/kampanyalar/` ve `/kampanya/<ad>/` SEO sayfalarıdır, `tools/seo_sayfalar.py` üretir) **Profilim** (`/profil/`; hızlı kurulum ilk ziyarette `/harita/`'da açılır) ve **Geri bildirim** (`/geri/`; haritadaki "Hata bildir" istasyonu `#fbs=…&fbc=…&fbl=…` ile taşır). "Geri bildirimin çözüldü" kartı (`components/GeriBildirimKarti.tsx`, `lib/gb.ts`) bütün React sayfalarında açılışta sorulur; çözüldü bildirimi `/harita/#gb=…` açar. Bütün bölümler taşındı: `site/index.html` yalnızca eski bağlantıları (`#g=harita|kamp|profil|rota|geri`, süzgeçler, `#kamp`, `#ist`, `#gb`, `#fbs`) sayfa yüklenmeden React sayfasına yönlendirir; iki yapı arasındaki geçiş bağlantılarla ve ortak `localStorage` kayıtlarıyla (ör. `wattkac.profil.v1`) olur.
 
 ## Temel kılavuz: modern-web-guidance
+
 Arayüz, CSS ve istemci JavaScript'i yazmadan önce Google Chrome ekibinin [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) kılavuzu aranır ve ilgili bölüm okunur:
 
 ```bash
@@ -11,6 +12,7 @@ npx -y modern-web-guidance@latest retrieve "<id>"
 ```
 
 Bu projede uygulanan başlıca kurallar:
+
 - **Pencereler yerli `<dialog>`** (`src/components/yerli.tsx` → `AltPencere`, `AramaPenceresi`): `showModal()`, `closedby="any"`, başlık `h1` + `aria-labelledby`, görünür Kapat düğmesi. Odak tuzağı, `inert`, `role="dialog"`, body'ye `overflow:hidden` yazılmaz; arka plan kaymasını `overscroll-behavior: contain` + `::backdrop { overflow: hidden }` önler. Açılış/kapanış `@starting-style` + `transition-behavior: allow-discrete` (azaltılmış hareket tercihine uyar). (Kullanıcı kararı: shadcn'in Radix Dialog/Sheet/Drawer'ı yerine yerli dialog.)
 - **Form denetimleri yerli**: kaydırıcı `<input type="range">` (`Aralik`), anahtar `<input type="checkbox" switch>` (`Anahtar`), tek seçim `fieldset` + `legend` + radyo (`SecimGrubu`). Radix Slider/Switch/ToggleGroup/Tabs kullanılmaz.
 - **Formlar** `<form onSubmit>`; gönder düğmesi `type="submit"`, diğer düğmeler `type="button"` (shadcn `Button` varsayılanı `button` yapıldı). Hata iletisi `role="alert"`.
@@ -21,21 +23,26 @@ Bu projede uygulanan başlıca kurallar:
 - Dizi işlemleri `toSorted`, `with`, `toSpliced`; zaman aşımı `AbortSignal.timeout`.
 
 ## Kılavuzdan bilinçli sapma
+
 - **Sayfa yakınlaştırması kapalı** (16 Aralık 2026, kullanıcı kararı): kılavuz "zoom'u kapatma" der; kullanıcı ana sitedeki gibi harita dışında kapalı kalmasını istedi. `index.html` viewport `user-scalable=no`, `lib/sayfa.tsx` iOS için iki parmak / ctrl+tekerlek engeli, `html { touch-action: pan-x pan-y }`. Harita (`.leaflet-container`) yakınlaşır.
 
 ## Tek sayfa (18 Aralık 2026, kullanıcı kararı)
+
 - Bütün bölüm adresleri (`/harita/`, `/kampanya/`, `/profil/`, `/rota/`, `/geri/`) aynı girişi açar: `src/uygulama/main.tsx`. Bölümler arası bağlantılar sayfayı yenilemez (`uygulama/yol.ts`); adres çubuğu ve geri tuşu korunur.
 - Alt çubuktaki bölümler (harita, kampanyalar, profil) ilk açılıştan sonra bellekte kalır (`<Activity>`): gizliyken efektleri durur, görününce yeniden çalışır. Bölüm görünür olunca değişmiş olabilecek şeyi (profil, boyut) efektinde denetler; gizliyken iş (konum izleme gibi) yapmaz. Rota ve geri bildirim her girişte adresteki bilgiyle yeniden kurulur.
 - Bütün bölümlerin stilleri aynı belgede birlikte bulunur. Bir bölüme özgü stil dosyası yalnızca o bölümün sarmalayıcısında geçerli olmalı: kurallar `:where(.b-<bölüm>, …) { … }` içine yazılır (bkz. `kampanyalar.css`, `profil.css`). Bölüm çubuğu, yardım kartı ve bilgi kutusu kabukta tek kez çizilir.
 
 ## Kalite kapısı
+
 `node kalite/kapi.mjs` (ya da `app/` içinde `npm run kalite`) web sitesi kodunu (`app/`, `site/`, `worker/`, `kalite/`) sırayla denetler: susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint, stylelint, html-validate, jscpd, knip, legacy-scan (modern-web), vitest. `--derle` ayrıca üretim derlemesini ve paket boyutu bütçesini çalıştırır; `--sadece=<ad>` geliştirirken tek adımı çalıştırır (tam geçiş sayılmaz). Kampanya görselleri, videolar ve `tools/` kapsam dışıdır.
+
 - Eşikler yalnızca `kalite/esikler.json`'dadır (karmaşıklık 10, fonksiyon 60 satır, dosya 400 satır, iç içe derinlik 4, parametre 4, iç içe geri çağırma 3, JSX derinliği 8, kopya kod %0, parça başına 80 kB / toplam 260 kB gzip). Eşik yükseltilemez, silinemez; denetim taban sürümle karşılaştırır.
 - Kural ihlali düzeltilir, susturulmaz: lint/TypeScript susturma yorumları, `any`, `as unknown as`, `prettier-ignore`, `jscpd:ignore`, `test.skip/only` yasaktır. Ortama bağlı test atlama yalnızca `app/e2e/kosul.ts` üzerinden olur.
 - Biçimlendirme: `app/` içinde `npm run bicim -- <dosyalar>`.
 - Koruma katmanları: `.claude/settings.json` (ajan kancası `kalite/koruma/ajan.mjs`: kapı dosyalarına yazmayı, susturmayı, git kancalarını atlamayı, zorla push'u ve `core.hooksPath` değişikliğini reddeder; oturum başında `kalite/koruma/oturum.mjs` git kancalarını `.githooks/`'a bağlar), `.githooks/pre-push` (web kodu değiştiyse `kapi.mjs --derle` geçmeden push olmaz), `.github/workflows/kalite.yml` (her push ve PR'da) ve `.github/CODEOWNERS` (kapı dosyaları depo sahibinin onayıyla değişir). Kapı dosyalarında değişiklik gerekiyorsa ajan gerekçesini kullanıcıya yazar; değişikliği kullanıcı yapar.
 
 ## Testler
+
 Davranış uçtan uca (`e2e/`, Playwright) test edilir. Kampanya/fiyat motoru, rota planlayıcı ve metin yardımcıları gibi saf işlevlerin birim testleri `src/**/*.test.ts` dosyalarındadır (Vitest; `npx vitest run`). Birim testler günlük veriye bağlanmaz; örnek veriyi test kendisi kurar.
 
 ```bash
@@ -50,17 +57,21 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 - GitHub Actions: `.github/workflows/e2e.yml` (Ubuntu'da Chromium/Firefox/WebKit, macOS'ta WebKit). Başarısız olursa rapor ve ekran görüntüleri iş akışı ekinde.
 
 ## Yayın
-`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır. Sayfa (HTML) hep önce ağdan alınır; açık kalan uygulama arka plandan dönünce yeni sürümü `src/lib/surum.ts` ile fark edip bir kez yenilenir (rota planı, yol üstü, açık istasyon ya da pencere, yazılmış metin varken yenilenmez).
+
+`cloudflare-yayin.yml` her yayında `app/` derler ve `dist/`'i `site/`'ye kopyalar (`site/rota/`, `site/harita/`, `site/kampanya/`, `site/profil/`, `site/geri/`, `site/app-assets/` depoya yazılmaz). `site/sw.js` `/app-assets/` dosyalarını ilk açılışta saklar (çevrimdışı açılış); `site/` değişince `SURUM` artırılır. Sayfa (HTML) hep önce ağdan alınır; yavaş bağlantıda eski kopyadan açılan ya da açık kalan uygulama, açılınca ve arka plandan dönünce yeni sürümü `src/lib/surum.ts` ile fark edip bir kez yenilenir (rota planı, yol üstü, açık istasyon ya da pencere, yazılmış metin varken ve açılışta ekrana dokunulduysa yenilenmez).
 
 ## Kampanya ve fiyat motoru
+
 - `src/motor/kampanya/` sitenin tek kampanya ve fiyat motorudur: marka eşleştirme (`eslestirme.ts` → ALIAS, KNOWN_EXTRA), saatli tarife, ağ indirimi, kart / uygulama kampanyası, seçili istasyon, Shell–Trugo, profil.
 - Testte günlük veriye bağlı kalmamak için kart kampanyası `page.route` ile eklenen örnek bir bankayla denenir (`e2e/kampanya.spec.ts`).
 
 ## Safari notu
+
 - macOS/iOS Safari tıklanan düğmeye odak vermez. Pencere açan düğmeler `acan()` ile önce odağı alır, böylece pencere kapanınca odak o düğmeye döner. Bu farkı yalnızca CI'daki macOS işi yakalar; Linux WebKit'te görünmez.
 - iOS 27'de ses tanıma uygulama açıldıktan sonra bir kez duyar (WebKit 321436). `src/harita/cekirdek/sesIos.ts` her dinlemeden önce telefona "Dinliyorum" dedirtir ve dinlemeyi yarıda kesmez; WebKit düzelince kaldırılır. Ana ekrandaki uygulamada mikrofon izninin her açılışta yeniden sorulması da WebKit'tendir (327237), sayfadan düzeltilemez.
 - Kökte `overscroll-behavior-y` yalnızca dokunmatikte yazılır: Safari 26'da fare tekerleğini durduruyor (e2e: `tek-sayfa`).
 
 ## Anlık durum
+
 - `src/motor/durum.ts` anlık soket durumunu okur (DURUM_AG, listeDurumIste, ocpiHarita); harita ve rota sayfaları bunu kullanır.
 - Testte `/api/durum/*` ve electroop `page.route` ile yanıtlanır (`e2e/yolda.spec.ts`); dış hizmete gidilmez.

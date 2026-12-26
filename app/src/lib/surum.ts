@@ -1,4 +1,4 @@
-// Yeni sürüm: uygulama arka plandan dönünce sunucudaki sayfaya bakar; derlenmiş dosyaların adı değiştiyse bir kez yenilenir.
+// Yeni sürüm: uygulama açılınca ve arka plandan dönünce sunucudaki sayfaya bakar; derlenmiş dosyaların adı değiştiyse bir kez yenilenir.
 // Tek sayfalık uygulama günlerce açık kalabildiği için kendiliğinden yenilenmezse eski sürümde kalır.
 
 const YENILEME_ARASI_MS = 60_000
@@ -29,18 +29,24 @@ function mesgul() {
   return [...alanlar].some(e => e.value !== "")
 }
 
-async function denetle(yol: string, eski: Set<string>) {
+async function denetle(yol: string, eski: Set<string>, birak = () => false) {
   const r = await fetch(yol, { cache: "no-store" })
   if (!r.ok) return
   const yeni = [...dosyalar(await r.text())]
-  if (yeni.some(d => !eski.has(d)) && !mesgul()) birKezYenile()
+  if (yeni.some(d => !eski.has(d)) && !mesgul() && !birak()) birKezYenile()
 }
 
-/** Açılıştaki dosyaları saklar; uygulama yeniden öne gelince sunucudakiyle karşılaştırır (bağlantı yoksa sessizce geçer). */
+/**
+ * Açılıştaki dosyaları saklar, sunucudakiyle karşılaştırır (bağlantı yoksa sessizce geçer): açılışta bir kez, çünkü yavaş
+ * bağlantıda service worker eski kopyayı açar; sonra uygulama her öne geldiğinde. Açılışta ekrana dokunulduysa yenilenmez.
+ */
 export function surumIzle() {
   const yol = location.pathname
   const eski = dosyalar(document.documentElement.outerHTML)
   if (!eski.size) return
+  let dokundu = false
+  addEventListener("pointerdown", () => (dokundu = true), { once: true, passive: true })
+  denetle(yol, eski, () => dokundu).catch(() => undefined)
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) denetle(yol, eski).catch(() => undefined)
   })
