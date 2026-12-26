@@ -15,18 +15,27 @@ const KAYIP = 1.06
 const ERIS = 5
 /** Mola yerinin çevresi, m: il merkezi için geniş (dinlenme tesisleri şehrin dışındadır). */
 const cap = (tur?: string) => (tur === "İl" ? 25_000 : 10_000)
-/** Uğranması gereken yerlerin maskesi: mola yeri söylendiyse tek koşul, o yerdeki durak. */
-const gereken = (D: Durum) => (D.mola ? 1 : (D.bir ?? 0))
+/** Uğranması gereken yerlerin maskesi: mola yeri ya da yalnızca saati söylendiyse tek koşul, o yerdeki ya da saatteki durak. */
+const gereken = (D: Durum) => (D.mola ? 1 : D.bir || Number(D.saat !== undefined))
 /** İstasyonun karşıladığı koşullar (gereken ile aynı maske). */
-function karsilar({ mola, bir = 0 }: Durum, s: Aday["s"]) {
-  if (!mola) return s.y & bir
+function karsilar({ mola, saat, bir = 0 }: Durum, s: Aday["s"]) {
+  if (!mola) return bir ? s.y & bir : Number(saat !== undefined)
   return (s.y & bir) === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
 }
 const molada = (v: number) => v >= MOLA[0] && v <= MOLA[1]
 
 /** her: istenen yere MOLA aralığı dışında varılsa da uğranmış sayılır. */
 type Gevseme = { gev?: boolean; dusuk?: boolean; siG?: number; her?: boolean }
-type Hal = { c: number; tl: number; onc: [number, number] | null; var?: number; kwh?: number; sarjDk?: number }
+/** ek: duraklarda geçen süre, dk. */
+type Hal = {
+  c: number
+  tl: number
+  ek: number
+  onc: [number, number] | null
+  var?: number
+  kwh?: number
+  sarjDk?: number
+}
 type Son = { c: number; tl: number; onc: [number, number]; var: number }
 
 type Baglam = {
@@ -68,7 +77,7 @@ function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
     return t
   }
   const S: Map<number, Hal>[] = Array.from({ length: ad.length + 2 }, () => new Map())
-  S[0].set(ay.s0, { c: 0, tl: 0, onc: null })
+  S[0].set(ay.s0, { c: 0, tl: 0, ek: 0, onc: null })
   return {
     D,
     tur,
@@ -114,12 +123,20 @@ function altSinir(C: Baglam, i: number, j: number) {
   return zor(C, j) ? Math.min(C.si, ERIS) : C.si
 }
 
+/** j durağına istenen mola saatinde mi varılıyor; ek: önceki duraklarda geçen süre, dk. */
+function zamaninda({ D, ad }: Baglam, j: number, ek: number) {
+  if (D.saat === undefined) return true
+  const t = D.ay.t0 + (at(D.en.T, ad[j - 1].pos) + ek * 60) * 1000
+  return Math.abs(t - D.saat) <= (D.pay ?? 0) * 60_000
+}
+
 /** j durağında v şarjla uğranmış sayılan istenen yerler; kişinin kendi eklediği durakta aralığa bakılmaz. */
-const ugranan = (C: Baglam, j: number, v: number) => (C.g.her || molada(v) || zor(C, j) ? C.yer[j - 1] : 0)
+const ugranan = (C: Baglam, j: number, v: number, ek: number) =>
+  (C.g.her || molada(v) || zor(C, j)) && zamaninda(C, j, ek) ? C.yer[j - 1] : 0
 
 /** j durağına v şarjla varılabilir mi: tercihlerdeki aralıkta, zorlananda ya da istenen yerde mola aralığında. */
-function varilir(C: Baglam, i: number, j: number, v: number) {
-  if (molada(v) && ugranan(C, j, v)) return true
+function varilir(C: Baglam, [i, , st]: [number, number, Hal], j: number, v: number) {
+  if (molada(v) && ugranan(C, j, v, st.ek)) return true
   const serbest = zor(C, j) || (C.g.her && C.D.mola && C.yer[j - 1])
   return v >= altSinir(C, i, j) && (v <= C.sx || !!serbest)
 }
@@ -128,7 +145,8 @@ function varilir(C: Baglam, i: number, j: number, v: number) {
 function hedefler(C: Baglam, v: number) {
   const ay = C.D.ay
   const olagan = Math.max(ay.sm, Math.ceil(v / 5) * 5)
-  const yukari = ay.es ? Math.max(olagan, 90) : olagan
+  // Aralık zaten gevşetildiyse fazladan kısa bir durak yerine tam doldurulabilir
+  const yukari = ay.es ? Math.max(olagan, C.g.gev ? 100 : 90) : olagan
   const ust = C.g.siG != null ? 100 : yukari
   const alt = Math.min(100, Math.max(C.sa, Math.ceil((v + EN_AZ) / 5) * 5))
   return { olagan, alt, ust: Math.min(100, Math.max(ust, alt)) }
@@ -146,7 +164,7 @@ function durakta(C: Baglam, kaynak: [number, number, Hal], j: number, v: number)
   const x = C.ad[j - 1]
   const T = C.sureT(x.kw)
   const h = hedefler(C, v)
-  const yerler = ugradigi(k) | ugranan(C, j, v)
+  const yerler = ugradigi(k) | ugranan(C, j, v, st.ek)
   for (let t = h.alt; t <= h.ust; t += 5) {
     const sh = tt(T, t) - tt(T, Math.min(99.9, v))
     const kw = ((t - v) / 100) * C.kwh * KAYIP
@@ -154,7 +172,8 @@ function durakta(C: Baglam, kaynak: [number, number, Hal], j: number, v: number)
     const c = st.c + maliyet(C.tur, { x, kw, tl, dk: sh * 60 + x.detDk + HAZ, fazla: Math.max(0, t - h.olagan) })
     const a = halAnahtari(t, yerler)
     const o = C.S[j].get(a)
-    if (!o || c < o.c) C.S[j].set(a, { c, tl: st.tl + tl, onc: [i, k], var: v, kwh: kw, sarjDk: sh * 60 })
+    const ek = st.ek + sh * 60 + x.detDk + HAZ
+    if (!o || c < o.c) C.S[j].set(a, { c, tl: st.tl + tl, ek, onc: [i, k], var: v, kwh: kw, sarjDk: sh * 60 })
   }
 }
 
@@ -171,7 +190,7 @@ function ilerlet(C: Baglam, i: number, k: number, st: Hal) {
     if (pos(C, j) - pos(C, i) > C.menzil) return
     const v = varis(C, i, d, j)
     if (j === C.n + 1) return vardi(C, [i, k, st], v)
-    if (varilir(C, i, j, v)) durakta(C, [i, k, st], j, v)
+    if (varilir(C, [i, k, st], j, v)) durakta(C, [i, k, st], j, v)
     if (zor(C, j)) return
   }
 }
@@ -240,6 +259,19 @@ function gevsekCoz(D: Durum, tur: Tur, ex: Set<string>) {
   return null
 }
 
+/** Mola saatinden kabul edilen farklar, dk: ilkinde plan çıkmazsa sonraki. */
+const SAAT_PAYI = [45, 90]
+/** Mola saati söylendiyse o saate denk gelen durakla; sınırlar düşürülmeden olmuyorsa saate bakılmaz ve bu işaretlenir. */
+function saatliCoz(D: Durum, tur: Tur, ex: Set<string>) {
+  if (D.saat === undefined) return gevsekCoz(D, tur, ex)
+  for (const pay of SAAT_PAYI) {
+    const p = gevsekCoz({ ...D, pay }, tur, ex)
+    if (p && p.siG === undefined) return p
+  }
+  const p = gevsekCoz({ ...D, saat: undefined }, tur, ex)
+  return p && Object.assign(p, { saatsiz: true })
+}
+
 /** İstenen yere mola aralığı dışında varılan ilk durak; o yer başka bir durakta aralıkta karşılanıyorsa yoktur. */
 export function molaDisi(dur: Durak[], bir: number): Durak | undefined {
   const tamam = dur.reduce((m, z) => (molada(z.var) ? m | z.x.s.y : m), 0)
@@ -255,7 +287,7 @@ export function coz(D: Durum, tur: Tur): Plan | null {
   const ex = new Set<string>()
   let pl: Plan | null = null
   for (let k = 0; k < 8; k++) {
-    pl = gevsekCoz(D, tur, ex)
+    pl = saatliCoz(D, tur, ex)
     const kot = pl && kapaliAvm(D, pl)
     if (!kot) break
     ex.add(kot.x.s.id)

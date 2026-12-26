@@ -7,7 +7,7 @@ import type { Arac, Istasyon, Veri } from "@/motor/veri"
 import { KOSULSUZ, rotaIstegiOku, type Kosul } from "@/lib/rotaIstegi"
 
 /** Haritadan eklenen (zorla) ve plandan çıkarılan (haric) istasyonlar. */
-type Secim = { zorla: Set<string>; haric: Set<string> }
+export type Secim = { zorla: Set<string>; haric: Set<string> }
 const BOS: Secim = { zorla: new Set(), haric: new Set() }
 
 /** Asistandan gelen istekteki duraklar ve istenmeyen istasyonlar. */
@@ -23,6 +23,12 @@ function cikar(s: Set<string>, id: string) {
   return n
 }
 const durakEkle = (s: Secim, id: string): Secim => ({ zorla: ekle(s.zorla, id), haric: cikar(s.haric, id) })
+/** "Yoldayım": istenmeyenler ve ileride kalan seçilmiş duraklar korunur. */
+const GECILDI_M = 2000
+const kalanSecim = (s: Secim, y: Yol): Secim => ({
+  haric: s.haric,
+  zorla: new Set([...s.zorla].filter(id => (y.m.get(id)?.[0] ?? 0) > GECILDI_M)),
+})
 const durakCikar = (s: Secim, id: string): Secim => ({ zorla: cikar(s.zorla, id), haric: ekle(s.haric, id) })
 
 /** Gerçek sapma önbelleği (yalnızca eklenir) ve her yeni grupta artan sürümü. */
@@ -85,6 +91,14 @@ function suzgec(ag: ((s: Istasyon) => boolean) | null, her: number) {
   return (s: Istasyon) => (s.y & her) === her && (!ag || ag(s))
 }
 
+const GUN_MS = 86_400_000
+/** Söylenen mola saatinin bu yolculuktaki anı; geçtiyse ertesi gün. */
+function molaAni(dk: number | undefined, t0: number) {
+  if (dk === undefined) return undefined
+  const t = new Date(t0).setHours(0, dk, 0, 0)
+  return t < t0 ? t + GUN_MS : t
+}
+
 function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const agOzet = useMemo(() => (veri ? veri.motor.agOzet() : { bos: true, adlar: [], ek: 0 }), [veri])
   const agSuz = ay.ag && !agOzet.bos
@@ -93,8 +107,9 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
     if (!veri || !yol || !arac) return null
     const { zorla, haric } = secim
     const { bir, her, yer: mola } = kosul
+    const saat = molaAni(kosul.saat, ay.t0)
     const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, her), zor: zorla, bir })
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, mola }
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, mola, saat }
   }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
   return { D, agOzet, agSuz }
 }
@@ -132,10 +147,10 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   }, [plan, alts])
   const eylem = useMemo(
     () => ({
-      yolKoy(y: Yol) {
+      yolKoy(y: Yol, koru = false) {
         sapmaSifirla()
         // İlk yolda asistanın istediği duraklar korunur
-        if (!ilkYol.current) setSecim(BOS)
+        if (!ilkYol.current) setSecim(s => (koru ? kalanSecim(s, y) : BOS))
         ilkYol.current = false
         setAcik(-1)
         setYol(y)
@@ -153,11 +168,18 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
       },
       /** Durağın yerine alternatifi koyar. */
       degistir: (eski: string, yeni: string) => setSecim(s => durakEkle(durakCikar(s, eski), yeni)),
+      /** Söylenen koşula uymayanlar: bu planda durulmaz. */
+      haric: (l: string[]) =>
+        setSecim(s => ({
+          zorla: new Set([...s.zorla].filter(id => !l.includes(id))),
+          haric: new Set([...s.haric, ...l]),
+        })),
+      secimKoy: setSecim,
       sifirla: () => setSecim(BOS),
     }),
     [sapmaSifirla],
   )
   const degisti = secim.zorla.size > 0 || secim.haric.size > 0
   const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar }
-  return { ...hal, sapBek, agOzet, agSuz, degisti, eylem }
+  return { ...hal, secim, sapBek, agOzet, agSuz, degisti, eylem }
 }

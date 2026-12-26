@@ -14,6 +14,7 @@ export const NIYETLER = [
   "SEARCH_ALONG_ROUTE",
   "ADD_STOP",
   "REMOVE_STOP",
+  "REPLACE_STATION",
   "FIND_CAMPAIGN",
   "CALCULATE_COST",
   "CALCULATE_RANGE",
@@ -40,6 +41,8 @@ export const bosKomut = () => ({
   /** Yolda sırayla uğranacak yerler; molaYeri: bunlardan şarj ve mola için durulacak olan. */
   ara: [],
   molaYeri: null,
+  /** Molanın istendiği saat, gece yarısından dakika. */
+  molaSaat: null,
   /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: null,
   hedefSarj: null,
@@ -48,6 +51,8 @@ export const bosKomut = () => ({
   istasyonSarj: null,
   hiz: null,
   menzilKm: null,
+  /** Yalnızca söylenen şarjla varılabilecek istasyonlar. */
+  yeter: false,
   kwh: null,
   /** Süzgeçler; null ya da boş liste: söylenmedi. */
   akim: null,
@@ -56,6 +61,8 @@ export const bosKomut = () => ({
   agHaric: [],
   agTercih: [],
   agEkle: false,
+  /** Uygulamasıyla şarj başlatılacak ağlar; ağın kendi istasyonlarıyla sınırlı değildir. */
+  uygulama: [],
   musait: false,
   yakinKm: null,
   sapmaKm: null,
@@ -82,6 +89,7 @@ const secili = (v, l) => l.filter(x => liste(v).includes(x))
 const ad = v => (typeof v === "string" ? temiz(v, 80) : "") || null
 /** Aralıktaki sayı; değilse null (kırpılmaz: "%300" anlaşılmamış sayılır). */
 const sayi = (v, az, cok) => (Number.isFinite(v) && v >= az && v <= cok ? Math.round(v) : null)
+const kwhSayi = v => (Number.isFinite(v) && v >= 1 && v <= 250 ? Math.round(v * 10) / 10 : null)
 const agAdlari = v => [
   ...new Set(
     liste(v)
@@ -114,6 +122,7 @@ function suzgecTemizle(o) {
     agHaric,
     agTercih: agAdlari(o.agTercih).filter(a => !agHaric.includes(a)),
     agEkle: o.agEkle === true,
+    uygulama: agAdlari(o.uygulama),
     musait: o.musait === true,
     yakinKm: sayi(o.yakinKm, 1, 300),
     sapmaKm: sayi(o.sapmaKm, 1, 50),
@@ -138,13 +147,15 @@ export const komutTemizle = o => ({
   varis: ad(o.varis),
   yer: ad(o.yer),
   ...araTemizle(o),
+  molaSaat: sayi(o.molaSaat, 0, 1439),
   sarj: sayi(o.sarj, 0, 100),
   hedefSarj: sayi(o.hedefSarj, 1, 100),
   varisSarj: sayi(o.varisSarj, 0, 100),
   istasyonSarj: sayi(o.istasyonSarj, 5, 60),
   hiz: sayi(o.hiz, 60, 150),
   menzilKm: sayi(o.menzilKm, 1, 1500),
-  kwh: sayi(o.kwh, 1, 250),
+  yeter: o.yeter === true,
+  kwh: kwhSayi(o.kwh),
   ...suzgecTemizle(o),
   banka: secili(o.banka, BANKALAR),
   kampanya: o.kampanya === true,

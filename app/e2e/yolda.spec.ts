@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { durakAc, durumYanitla, plan, planla, profilliAc } from "./yardimci"
+import { durakAc, durumYanitla, mobil, plan, planla, profilliAc } from "./yardimci"
 
 // Duraklarda anlık durum (ağın sistemi / EPDK, /api/durum/*) ve "Yoldayım: kalan yolu yeniden planla"
 
@@ -69,4 +69,16 @@ test.describe("Yoldayım", () => {
     await page.getByRole("button", { name: "Kalan yolu planla" }).click()
     await expect(page.getByRole("alert").filter({ hasText: "kalan yol için konum izni gerekiyor" })).toBeVisible()
   })
+})
+
+test("Google Haritalar'da başlat: kaydırmadan görünür, telefonda panel küçükken de", async ({ page }) => {
+  await profilliAc(page)
+  await planla(page)
+  const b = plan(page).getByRole("link", { name: "Google Haritalar'da başlat" })
+  await expect(b).toBeInViewport({ ratio: 1 })
+  if (!mobil(page)) return
+  await page.getByRole("button", { name: "Paneli büyüt" }).click()
+  await page.getByRole("button", { name: "Paneli küçült" }).first().click()
+  await expect(page.getByRole("button", { name: "Paneli büyüt" })).toBeVisible()
+  await expect(b).toBeInViewport({ ratio: 1 })
 })

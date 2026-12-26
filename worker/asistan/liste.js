@@ -10,7 +10,7 @@ const PLAN =
 const yolculuk = k => k.niyet === "SEARCH_ALONG_ROUTE" || k.niyet === "PLAN_ROUTE"
 /** Şarj, menzil, hız ya da uğranacak yer söylendiyse durak ona göre seçilir: plan kalır. */
 const planGerek = k =>
-  k.ara.length > 0 || [k.sarj, k.menzilKm, k.hiz, k.istasyonSarj, k.varisSarj].some(v => v !== null)
+  k.ara.length > 0 || [k.sarj, k.molaSaat, k.menzilKm, k.hiz, k.istasyonSarj, k.varisSarj].some(v => v !== null)
 
 /** "Isparta yolunda yemek yiyebileceğim istasyonlar": rota planı değil, Yol üstü listesi; yemek yeri süzgeç olur. */
 export function listeye(k, metin) {

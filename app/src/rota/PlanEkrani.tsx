@@ -15,7 +15,7 @@ const EN_AZ = 100
 export type Pad = { tl: [number, number]; br: [number, number] }
 export const PlanPad = createContext<Pad>({ tl: [24, 120], br: [24, 24] })
 
-const yukseklikler = (H: number): Record<Konum, number> => ({ dar: 150, yari: Math.round(H * 0.48), tam: H - 70 })
+const yukseklikler = (H: number): Record<Konum, number> => ({ dar: 168, yari: Math.round(H * 0.48), tam: H - 70 })
 
 const boyutDinle = (f: () => void) => {
   addEventListener("resize", f)

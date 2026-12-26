@@ -105,16 +105,22 @@ function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc
   )
 }
 
+const Not = ({ children }: { children: ReactNode }) => (
+  <p role="status" className="rounded-xl bg-secondary px-3 py-2 text-[13px] leading-snug text-muted-foreground">
+    {children}
+  </p>
+)
+
 /** Yolda bir kez istenen yere şarjın dolmasına uygun olmayan dolulukla varılıyorsa söylenir. */
-function MolaNotu({ plan, bir, bek }: { plan: Plan | null; bir: number; bek: number }) {
+function MolaNotu({ plan, bir }: { plan: Plan | null; bir: number }) {
   const z = plan && molaDisi(plan.dur, bir)
-  if (!z || bek) return null
+  if (!z) return null
   const yer = cevre(z.x.s.y & bir).map(([, , ad]) => ad)
   return (
-    <p role="status" className="rounded-xl bg-secondary px-3 py-2 text-[13px] leading-snug text-muted-foreground">
+    <Not>
       Bu yolda {yer.join(", ")} durağına %{MOLA[0]}–{MOLA[1]} şarjla denk gelinmiyor; %{Math.round(z.var)} ile
       varıyorsun.
-    </p>
+    </Not>
   )
 }
 
@@ -209,28 +215,19 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
   )
 }
 
-function Aktar({ yol, plan, sifirla }: { yol: Yol; plan: Plan; sifirla: (() => void) | null }) {
-  return (
-    <div className="flex flex-wrap gap-2 pt-1 pb-2">
-      <ButtonLink
-        size="lg"
-        className="h-11 rounded-full font-bold"
-        href={googleUrl(yol, plan)}
-        target="_blank"
-        rel="noopener"
-      >
-        <Navigation />
-        Google Haritalar'da başlat
-      </ButtonLink>
-      {sifirla && (
-        <Button size="lg" variant="outline" className="h-11 rounded-full" onClick={sifirla}>
-          <MapPinned />
-          Önerilen duraklara dön
-        </Button>
-      )}
-    </div>
-  )
-}
+/** Özetin hemen altında: durak listesi kaydırılmadan, panel küçükken de görünür (26 Aralık 2026, kullanıcı isteği). */
+const Baslat = ({ yol, plan }: { yol: Yol; plan: Plan }) => (
+  <ButtonLink
+    size="lg"
+    className="h-11 w-full rounded-full text-[15px] font-bold"
+    href={googleUrl(yol, plan)}
+    target="_blank"
+    rel="noopener"
+  >
+    <Navigation />
+    Google Haritalar'da başlat
+  </ButtonLink>
+)
 
 type Oz = KosulOz & {
   yol: Yol
@@ -253,14 +250,23 @@ type Oz = KosulOz & {
   sapBek: number
 }
 
+/** Gerçek sapmalar gelince: karşılanamayan koşullar. */
+const KosulNotlari = ({ plan, kosul, kosulsuz, tercihAc }: Oz) => (
+  <>
+    {kosulsuz && <KosulUyarisi tercihAc={tercihAc} />}
+    {plan?.saatsiz && <Not>Mola istediğin saate denk getirilemedi.</Not>}
+    <MolaNotu plan={plan} bir={kosul.bir} />
+  </>
+)
+
 export function PlanPanel(p: Oz) {
   const { yol, plan, en, ay } = p
   return (
     <div className="space-y-3">
       {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
+      {plan && <Baslat yol={yol} plan={plan} />}
       <Kosullar kosul={p.kosul} kosulSec={p.kosulSec} />
-      {p.kosulsuz && !p.sapBek && <KosulUyarisi tercihAc={p.tercihAc} />}
-      <MolaNotu plan={plan} bir={p.kosul.bir} bek={p.sapBek} />
+      {!p.sapBek && <KosulNotlari {...p} />}
       <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
       {plan?.siG != null && <SinirUyarisi si={ay.si} siG={plan.siG} tercihAc={p.tercihAc} />}
       {p.sapBek > 0 && (
@@ -278,7 +284,12 @@ export function PlanPanel(p: Oz) {
       ) : (
         <PlanYok s0={ay.s0} ulasmaz={p.ulasmaz} agSuz={p.agSuz} tercihAc={p.tercihAc} sifirla={p.sifirla} />
       )}
-      {plan && <Aktar yol={yol} plan={plan} sifirla={p.sifirla} />}
+      {plan && p.sifirla && (
+        <Button size="lg" variant="outline" className="mb-2 h-11 rounded-full" onClick={p.sifirla}>
+          <MapPinned />
+          Önerilen duraklara dön
+        </Button>
+      )}
     </div>
   )
 }

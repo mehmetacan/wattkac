@@ -4,7 +4,7 @@ import { haritaAc, listeyiAc } from "./yardimci"
 
 // Yeni sürüm (22 Aralık 2026, kullanıcı bildirimi: yayından sonra telefonda eski sürüm kalıyordu).
 const HTML = readFileSync(new URL("../dist/harita/index.html", import.meta.url), "utf8")
-const YENI = HTML.replace(/baslat-[\w-]+\.js/, "baslat-YENI1234.js")
+const YENI = HTML.replace(/ortak-[\w-]+\.js/, "ortak-YENI1234.js")
 
 /** Uygulama arka plana gidip öne gelir; sürüm denetimi yanıt alana dek bekler. */
 async function oneGel(page: Page) {

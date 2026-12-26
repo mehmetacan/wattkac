@@ -11,6 +11,8 @@ export type Kosul = {
   her: number
   /** Molanın verileceği yer: şarj da "bir" yerleri de onun çevresindeki tek durakta olur. */
   yer?: Yer
+  /** Molanın istendiği saat, gece yarısından dakika. */
+  saat?: number
 }
 export const KOSULSUZ: Kosul = { bir: 0, her: 0 }
 

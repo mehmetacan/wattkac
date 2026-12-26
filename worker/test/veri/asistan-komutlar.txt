@@ -435,3 +435,16 @@ Ankara'ya giderken Afyon'da kahve içelim|PLAN_ROUTE|{"varis":"Ankara","molaYeri
 Bolu'yu ara durak ekle|ADD_STOP|{"ara":["Bolu"],"varis":null}
 120 km hızla git, en az 150 kW olsun, varışta %20 kalsın|PLAN_ROUTE|{"hiz":120,"varisSarj":20,"yakinKm":null}|soru
 Şarjım %30, istasyona en az %15 ile varayım, Ankara'ya gidiyorum|PLAN_ROUTE|{"varis":"Ankara","sarj":30,"istasyonSarj":15,"varisSarj":null}
+## yerine başkası, menzil, uygulama ve mola saati
+Burası dolu, başka bul|REPLACE_STATION|{"siraNo":null}
+Bu istasyonu değiştir|REPLACE_STATION|{}
+Şarjımın yeteceği en ucuz yer|SEARCH_NEARBY|{"yeter":true,"sira":"ucuz","tek":true}
+Trugo uygulamamla kullanabildiğim istasyonları göster|FILTER_STATIONS|{"uygulama":["Trugo"],"ag":[]}
+Antalya'dan Ankara'ya giderken saat 13:00 civarı mola verelim|PLAN_ROUTE|{"baslangic":"Antalya","varis":"Ankara","molaSaat":780}
+17,5 kWh şarj ZES'te kaça gelir|CALCULATE_COST|{"kwh":17.5,"ag":["ZES"]}
+Kaydettiğim işyerime giderken yol üstünde şarj bul|SEARCH_ALONG_ROUTE|{"varis":"İşyeri"}
+İkinci durağı değiştir|REPLACE_STATION|{"siraNo":2}|plan
+Bu durağı daha ucuzuyla değiştir|REPLACE_STATION|{"sira":"ucuz"}|plan
+İlk durağı çıkar|REMOVE_STOP|{"siraNo":1}|plan
+Şarjım %34 kaldı|PLAN_ROUTE|{"sarj":34,"varis":null}|plan
+Varışta %30 kalsın|PLAN_ROUTE|{"varisSarj":30}|plan

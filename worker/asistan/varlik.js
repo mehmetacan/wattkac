@@ -52,11 +52,16 @@ const sec = (m, adlar) => [...m[1].matchAll(/@(\d+)/g)].map(x => adlar[x[1]])
 /** Ağlar: istenen, istenmeyen, "mümkünse" ile söylenen ve öncekine eklenen. */
 export function aglar(c) {
   const adlar = isaretle(c)
-  const o = { ag: [], agHaric: [], agTercih: [], agEkle: false }
+  const o = { ag: [], agHaric: [], agTercih: [], agEkle: false, uygulama: [] }
   const topla = (alan, r) => {
     for (let m = al(c, r); m; m = al(c, r)) o[alan].push(...sec(m, adlar))
   }
   topla("agHaric", new RegExp(`${DIZI}${ARA.replace("(?: ", "(?:").replace("))*", ") )*")}${OLMASIN}(?= )`))
+  // "Trugo uygulamamla": ağın kendisi değil, uygulamasıyla şarj başlatılabilen bütün istasyonlar
+  topla(
+    "uygulama",
+    new RegExp(`${DIZI}(?:uygulama\\w*|app\\w*)(?: (?:ile|gecerli\\w*|kullan\\w*|calis\\w*|acil\\w*))*(?= )`),
+  )
   topla("agTercih", new RegExp(`(?:mumkunse|tercihen|oncelikle) ${DIZI}`))
   topla("agTercih", new RegExp(`${DIZI}(?:olursa|tercih\\w*)(?: (?:iyi|guzel|ederim|sebebim))*(?= )`))
   if (/@\d+ (?:da |de )?(?:ekle|dahil|olsun)/.test(c.s)) o.agEkle = /@\d+ (?:da|de) |ekle|dahil/.test(c.s)
@@ -212,7 +217,7 @@ const SAYILI = [
       ` (?:en fazla |en cok |maksimum )?${N} ${KM}(?: (?:ic\\w*|yakin\\w*|cevre\\w*|mesafe\\w*|civar\\w*|cap\\w*|uzak\\w*|den|dan|gecmesin|yaricap\\w*))*(?= )`,
     ),
   ],
-  ["kwh", / (\d{1,3}) kwh\w*(?= )/],
+  ["kwh", / (\d{1,3}(?: virgul \d)?) kwh\w*(?= )/],
 ]
 const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sapmaDk: 120, kwh: 250, hiz: 150 }
 
@@ -220,12 +225,27 @@ const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sap
 export function sayilar(c) {
   const o = {}
   for (const [alan, r] of SAYILI) {
-    const n = Number(r.exec(c.s)?.[1] ?? NaN)
+    const n = Number(r.exec(c.s)?.[1].replace(" virgul ", ".") ?? NaN)
     if (o[alan] !== undefined || !(n >= 0 && n <= (ARALIK[alan] ?? 100))) continue
     al(c, r)
     o[alan] = n
   }
   return o
+}
+
+const SAAT =
+  / (?:saat )(\d{1,2})(?: dakikasi (\d{2}))?(?: (?:civar\w*|gibi|sular\w*|de|da|te|ta|olsun|olmali|olacak))*(?= )/
+const OGLE = / ogle(?:n|yin|de|nde)?(?= )/
+/** Bu saatten önce söylenen mola öğleden sonradır: "saat 1'de yemek" → 13.00. */
+const SABAH = 6
+const MOLADA = / (?:mola\w*|yemek|kahve|dinlen\w*|yiy\w*|namaz)(?= )/
+/** Molanın istendiği saat, gece yarısından dakika; mola sözü yoksa saat varış ya da çıkıştır, alınmaz. */
+export function molaSaati(c, mola) {
+  if (!mola && !MOLADA.test(c.s)) return null
+  const m = al(c, SAAT)
+  if (!m) return al(c, OGLE) ? 12 * 60 + 30 : null
+  const saat = Number(m[1])
+  return (saat < SABAH ? saat + 12 : saat) * 60 + Number(m[2] ?? 0)
 }
 
 const soz = x => new RegExp(` ${x}(?:${x.length < 4 ? "" : "[a-z]{0,6}"})(?= )`)

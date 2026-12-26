@@ -262,7 +262,7 @@ test.describe("Plan sayfası", () => {
     if (mobil(page)) {
       await p.getByRole("button", { name: "Paneli büyüt" }).click()
       await page.getByRole("button", { name: "Paneli küçült" }).first().click()
-      await expect.poll(async () => gorunenPanel(page)).toBe(150)
+      await expect.poll(async () => gorunenPanel(page)).toBe(168)
     }
     const durak = page.locator(".wk-durak").first()
     await durak.dispatchEvent("click")
@@ -277,7 +277,7 @@ test.describe("Plan sayfası", () => {
       await expect(acik).toHaveCount(0, { timeout: 1000 })
     }).toPass()
     if (!mobil(page)) return
-    await expect.poll(async () => gorunenPanel(page)).toBe(150)
+    await expect.poll(async () => gorunenPanel(page)).toBe(168)
     await expect(p.getByText("Mesafe")).toBeInViewport()
   })
 

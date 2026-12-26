@@ -1,4 +1,6 @@
 // Asistanın yanıtı: haritada gösterilemeyenler (maliyet, menzil, karşılaştırma, sonuç yok).
+import { asistanPencere } from "@/lib/asistanAc"
+import { git } from "@/uygulama/yol"
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
 import { M } from "../cekirdek/depo"
@@ -41,6 +43,19 @@ const Planla = ({ rota, kapat }: { rota: NonNullable<Sonuc["rota"]>; kapat: () =
   </a>
 )
 
+const Haritada = ({ metin, kapat }: { metin: string; kapat: () => void }) => (
+  <button
+    type="button"
+    onClick={() => {
+      kapat()
+      git("/harita/")
+      asistanPencere(true, metin)
+    }}
+  >
+    Haritada yap
+  </button>
+)
+
 export function Yanit({ r, soyle, kapat }: Oz) {
   return (
     <div className="as-yanit" role="status">
@@ -49,6 +64,7 @@ export function Yanit({ r, soyle, kapat }: Oz) {
           <p>{r.yazi}</p>
           <Satirlar l={r.l} kapat={kapat} />
           <div className="as-adim">
+            {r.metin && <Haritada metin={r.metin} kapat={kapat} />}
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}
             {r.l?.length === 0 &&
               ["Geri al", "Filtreleri temizle"].map(a => (

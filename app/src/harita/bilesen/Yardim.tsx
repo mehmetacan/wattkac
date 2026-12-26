@@ -147,7 +147,7 @@ const EKRAN: [ReactNode, string, string][] = [
 ]
 const ALT_CUBUK: [string, string, string][] = [
   ["c-harita", "Harita", "Yakınındaki şarj istasyonları ve fiyatları."],
-  ["c-etiket", "Kampanyalar", "Banka kartı, şarj ağı ve uygulama kampanyaları."],
+  ["c-hediye", "Kampanyalar", "Banka kartı, şarj ağı ve uygulama kampanyaları."],
 ]
 
 const Madde = ({ simge, ad, metin }: { simge: ReactNode; ad: string; metin: string }) => (

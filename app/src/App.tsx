@@ -21,6 +21,9 @@ import { PlanHarita } from "@/rota/PlanHarita"
 import { PlanPanel } from "@/rota/PlanPanel"
 import { RotaFormu, type Guzergah } from "@/rota/RotaFormu"
 import { Yoldayim } from "@/rota/Yoldayim"
+import { PlanAsistan } from "@/rota/PlanAsistan"
+import { usePlanHali } from "@/rota/usePlanHali"
+import type { PlanHali } from "@/lib/planHali"
 import { useAraDuraklar } from "@/rota/useAraDuraklar"
 import { usePlan } from "@/rota/usePlan"
 
@@ -54,10 +57,14 @@ function useVeri() {
 function useAyar() {
   const [ay, setAy] = useState(() => ({ ...ayarOku(), ...rotaIstegiOku()?.ayar }))
   // Asistanda yalnızca bu plan için söylenenler kaydedilmez; değiştirilmedikçe kayıtlı tercih kalır
-  const [ilk] = useState(() => ({ kayitli: ayarOku(), plan: rotaIstegiOku()?.ayar }))
+  const [ilk, setIlk] = useState(() => ({ kayitli: ayarOku(), plan: rotaIstegiOku()?.ayar }))
   useEffect(() => ayarYaz(kalici(ay, ilk.kayitli, ilk.plan)), [ay, ilk])
   const set = useCallback((p: Partial<Ayar>) => setAy(o => ({ ...o, ...p })), [])
-  return [ay, set] as const
+  const gecici = useCallback((p: Partial<Ayar>) => {
+    setIlk(o => ({ ...o, plan: { ...o.plan, ...p } }))
+    setAy(o => ({ ...o, ...p }))
+  }, [])
+  return [ay, set, gecici] as const
 }
 
 function useGuzergah(): Guzergah {
@@ -181,7 +188,7 @@ type YoldaOz = {
   veri: Veri | null
   yol: Yol | null
   g: Guzergah
-  yolKoy: (y: Yol) => void
+  yolKoy: (y: Yol, koru?: boolean) => void
   set: (p: Partial<Ayar>) => void
 } & KosulOz
 
@@ -195,12 +202,14 @@ function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec }: YoldaOz) {
     const kalan = yol.nok.slice(1, -1).filter((_, i) => yol.kum[yol.ara[i]] > gecti + 2000)
     const y = await yolHazirla([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]], veri)
     if (typeof y === "string") return y
-    yolKoy(y)
+    yolKoy(y, true)
     g.setA(null)
     g.ara.koy(kalan)
-    // Mola yeri geride kaldıysa mola verilmiş sayılır
-    if (kosul.yer && !kalan.includes(kosul.yer)) kosulSec({ ...KOSULSUZ, her: kosul.her })
-    set({ s0: Math.max(5, Math.round(sarj / 5) * 5), t0: Date.now() })
+    // Mola yeri geride kaldıysa ya da saati geçtiyse mola verilmiş sayılır
+    const simdi = new Date()
+    const saatGecti = (kosul.saat ?? Infinity) < simdi.getHours() * 60 + simdi.getMinutes()
+    if (saatGecti || (kosul.yer && !kalan.includes(kosul.yer))) kosulSec({ ...KOSULSUZ, her: kosul.her })
+    set({ s0: Math.max(5, sarj), t0: Date.now() })
     return ""
   }
 }
@@ -211,12 +220,14 @@ function PlanUst({
   turSec,
   tercihAc,
   yoldayim,
+  hal,
 }: {
   kapat: () => void
   tur: Tur
   turSec: (t: Tur) => void
   tercihAc: () => void
   yoldayim: (sarj: number) => Promise<string>
+  hal: PlanHali | null
 }) {
   return (
     <>
@@ -245,6 +256,7 @@ function PlanUst({
         <SlidersHorizontal aria-hidden="true" />
       </Button>
       <Yoldayim calistir={yoldayim} />
+      {hal && <PlanAsistan hal={hal} />}
     </>
   )
 }
@@ -260,6 +272,7 @@ type PlanOz = KosulOz & {
   kapat: () => void
   tercihAc: () => void
   yoldayim: (sarj: number) => Promise<string>
+  hal: PlanHali | null
   not?: string
 }
 
@@ -271,7 +284,21 @@ const AsistanNotu = ({ not }: { not?: string }) =>
     </p>
   )
 
-function PlanGorunumu({ not, veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim, ...kosul }: PlanOz) {
+function PlanGorunumu({
+  not,
+  veri,
+  yol,
+  D,
+  arac,
+  ay,
+  P,
+  guzergahSec,
+  kapat,
+  tercihAc,
+  yoldayim,
+  hal,
+  ...kosul
+}: PlanOz) {
   const genis = useMedya("(min-width: 768px)")
   const harita = (
     <PlanHarita
@@ -291,7 +318,7 @@ function PlanGorunumu({ not, veri, yol, D, arac, ay, P, guzergahSec, kapat, terc
       genis={genis}
       acik={P.acik}
       harita={harita}
-      ust={<PlanUst kapat={kapat} tur={P.tur} turSec={P.eylem.turSec} tercihAc={tercihAc} yoldayim={yoldayim} />}
+      ust={<PlanUst {...{ kapat, tercihAc, yoldayim, hal }} tur={P.tur} turSec={P.eylem.turSec} />}
     >
       <AsistanNotu not={not} />
       <PlanPanel
@@ -318,24 +345,26 @@ function PlanGorunumu({ not, veri, yol, D, arac, ay, P, guzergahSec, kapat, terc
 
 export default function App() {
   const { veri, hata, arac, benim, aracSec } = useVeri()
-  const [ay, set] = useAyar()
+  const [ay, set, gecici] = useAyar()
   const g = useGuzergah()
   const [ilkTur] = useState(() => rotaIstegiOku()?.tur ?? "ucuz")
   const [kosul, kosulSec] = useState(() => rotaIstegiOku()?.kosul ?? KOSULSUZ)
   const P = usePlan({ veri, arac, ay, kosul, ilkTur })
   const [istek] = useState(rotaIstegiOku)
+  const [not, notYaz] = useState(istek?.not)
   useHaritalaraGec(!!istek?.git, P)
   const ekran = useEkran()
   const [tercih, setTercih] = useState(false)
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
   const { yol, D } = P
   const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set, kosul, kosulSec })
+  const hal = usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not: notYaz })
   const guzergahSec = useGuzergahSec(veri, yol, P.eylem.yolKoy)
   const tercihAc = () => setTercih(true)
   return (
     <div className="flex h-full flex-col bg-background text-foreground">
       <UstCubuk />
-      {!ekran.plan && <AsistanNotu not={istek?.not} />}
+      {!ekran.plan && <AsistanNotu not={not} />}
       <RotaFormu
         {...{ veri, g, arac, benim, aracSec, ay, set, hata, mesaj, yuk, planla, kosul, kosulSec }}
         agOzet={P.agOzet}
@@ -343,9 +372,11 @@ export default function App() {
       />
       {ekran.plan && veri && yol && arac && D && (
         <PlanGorunumu
-          {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, kosul, kosulSec }}
-          not={istek?.not}
-          kapat={ekran.kapat}
+          {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, hal, kosul, kosulSec, not }}
+          kapat={() => {
+            notYaz(istek?.not)
+            ekran.kapat()
+          }}
         />
       )}
       <Tercihler acik={tercih} kapat={() => setTercih(false)} ay={ay} set={set} agOzet={P.agOzet} />

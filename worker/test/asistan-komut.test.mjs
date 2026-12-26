@@ -20,7 +20,7 @@ function oku(dosya) {
 const TEMEL = oku("asistan-komutlar.txt")
 const HEPSI = [...TEMEL, ...oku("asistan-gorulmemis.txt")]
 const s = x => hazirla(x).s.trim()
-const anla = o => yerelAnla(o.cumle, { yol: o.bayrak.includes("yol") })
+const anla = o => yerelAnla(o.cumle, { yol: o.bayrak.includes("yol"), plan: o.bayrak.includes("plan") })
 
 describe("yerel komut motoru", () => {
   test("test kümesi yeterli ve yinelemesiz", () => {

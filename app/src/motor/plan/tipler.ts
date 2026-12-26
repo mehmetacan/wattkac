@@ -112,6 +112,8 @@ export type Plan = {
   siG?: number
   /** Kapalı saatte varıldığı için çıkarılan AVM durağı sayısı. */
   avmCikan: number
+  /** Mola istenen saate denk getirilemedi. */
+  saatsiz?: boolean
 }
 
 /** Durağın yerine gidilebilecek istasyon: varış şarjı, durağa göre yeri (m) ve varış zamanı. */
@@ -134,4 +136,7 @@ export type Durum = {
   bir?: number
   /** Molanın verileceği yer: "bir" yerleri bu çevredeki tek durakta aranır. */
   mola?: Yer
+  /** Molanın istendiği an, ms ve kabul edilen fark, dk. */
+  saat?: number
+  pay?: number
 }

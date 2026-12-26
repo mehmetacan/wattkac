@@ -6,7 +6,7 @@ import { git } from "@/uygulama/yol"
 
 const BOLUM = [
   { id: "harita", ad: "Harita", ikon: "c-harita" },
-  { id: "kampanya", ad: "Kampanyalar", ikon: "c-etiket" },
+  { id: "kampanya", ad: "Kampanyalar", ikon: "c-hediye" },
 ]
 
 /** Marka simgesi: üst çubukta ve (telefonda üst çubuk olmadığı için) haritanın arama kutusunda. */

@@ -1,15 +1,25 @@
 // Komuttaki süzgeçlerin haritaya uygulanması: yeni aramada baştan, takip cümlesinde mevcut süzgeçlerin üstüne.
 import { ZINCIR, cevreBit } from "@/lib/cevre"
-import { durum, durumBekleniyor, durumIste, durumSurumu } from "@/motor/durum"
+import type { PlanHali } from "@/lib/planHali"
+import { durum, durumBekleniyor, durumIste, durumSurumu, type DIst } from "@/motor/durum"
+import type { Istasyon } from "@/motor/veri"
 import { M, bosFiltre, motor } from "../cekirdek/depo"
 import { ekDisi } from "../cekirdek/ek"
 import { HIZLI_KW, akimUyar, bastan } from "../cekirdek/suzme"
-import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
+import type { Ek, Filtre } from "../cekirdek/tipler"
 import type { Komut } from "./istek"
 
+/** İstasyonlar ve kampanya motoru: haritanınki ya da açık planınki. */
+type Kaynak = Pick<PlanHali, "st" | "K">
+const harita = (): Kaynak => ({ st: M.all, K: motor.K })
+
 /** Söylenen ağların istasyonlardaki marka adları. */
-export const markalar = (l: string[]) =>
-  new Set(l.length ? [...new Set(M.all.map(s => s.brand))].filter(b => l.some(a => motor.K.agEsit(a, b))) : [])
+export const markalar = (l: string[], { st, K }: Kaynak = harita()) =>
+  new Set(l.length ? [...new Set(st.map(s => s.brand))].filter(b => l.some(a => K.agEsit(a, b))) : [])
+
+/** "Trugo uygulaması" → uygulama kimlikleri. */
+const uygulamalar = (l: string[], { K }: Kaynak = harita()) =>
+  l.length ? K.uygulamalar.filter(a => a.ag && l.some(x => K.agEsit(x, a.ag))).map(a => a.id) : []
 
 const BOS_EK: Ek = {
   enAz: null,
@@ -50,15 +60,21 @@ export function rotaSinifi(k: Komut) {
 export const SINIF_AD: Record<string, string> = { dc: "DC (120 kW altı)", hpc: "DC+ (120 kW ve üstü)" }
 
 /** Rota planında durulmayacak istasyonlar: söylenen ağ, güç ve akım koşuluna uymayanlar. */
-export function rotaDisi(k: Komut) {
-  const ek = ekKur(bosFiltre(), { ...k, yakinKm: null, sapmaDk: null })
-  const ag = markalar(k.ag)
+export function rotaDisi(k: Komut, x = harita()) {
+  const ek = ekKur(bosFiltre(), { ...k, agHaric: [], yakinKm: null, sapmaDk: null })
+  const ag = markalar(k.ag, x)
+  const yok = markalar(k.agHaric, x)
+  const uyg = uygulamalar(k.uygulama, x)
   const sinif = rotaSinifi(k)
   const akim = sinif && new Set([sinif])
-  if (!ek && !ag.size && !akim) return []
-  return M.all
-    .filter(s => (ag.size && !ag.has(s.brand)) || (ek && ekDisi(ek, s)) || (akim && !akimUyar(akim, s)))
-    .map(s => s.id)
+  const disi: ((s: Istasyon) => unknown)[] = [
+    s => ag.size && !ag.has(s.brand),
+    s => yok.has(s.brand),
+    s => uyg.length && !uyg.some(id => x.K.uygIdleri(s).has(id)),
+    s => ek && ekDisi(ek, s),
+    s => akim && !akimUyar(akim, s),
+  ]
+  return x.st.filter(s => disi.some(f => f(s))).map(s => s.id)
 }
 
 /** Fiyat kişinin kartıyla hesaplanabilir mi: söylenen banka, söylenmediyse herhangi bir kart ya da uygulama profilde. */
@@ -88,21 +104,26 @@ function akimSec(f: Filtre, k: Komut) {
   return s
 }
 
+/** Ağ ya da uygulama: yeni söylenen, öncekinin yerine geçer. */
+function agVeUyg(f: Filtre, k: Komut) {
+  const uyg = uygulamalar(k.uygulama)
+  if (uyg.length) return { brands: new Set<string>(), uyg: new Set(uyg) }
+  return { brands: agSec(f, k), uyg: k.ag.length ? new Set<string>() : f.uyg }
+}
+
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
   const f = yeni ? bosFiltre() : M.f
   // "Kartıma en uygun" sıralamadır; indirimsiz ama daha ucuz istasyonlar gizlenmez
   const indirimli = k.kampanya && !k.banka.length && k.sira !== "kamp"
   const l = [...k.cevre, ...k.herDurakta]
-  const ag = agSec(f, k)
   M.f = {
     ...f,
     akim: akimSec(f, k),
-    brands: ag,
-    uyg: k.ag.length ? new Set() : f.uyg,
+    ...agVeUyg(f, k),
     cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),
     zincir: new Set([...f.zincir, ...l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined)]),
-    ek: ekKur({ ...f, brands: ag }, k),
+    ek: ekKur(f, k),
     kbk: f.kbk || indirimli,
     kuy: f.kuy || indirimli,
   }
@@ -119,7 +140,7 @@ const SESSIZ_MS = 3000
 const YOKLAMA_MS = 100
 const bekle = (ms: number) => new Promise(ok => setTimeout(ok, ms))
 /** Anlık durumlar istenir; hepsi gelince, yanıtlar kesilince ya da süre dolunca döner. */
-export async function durumBekle(l: HIst[]) {
+export async function durumBekle(l: DIst[]) {
   durumIste(l)
   const son = Date.now() + DURUM_BEKLE_MS
   const tur = async (surum: number, sessiz: number): Promise<void> => {

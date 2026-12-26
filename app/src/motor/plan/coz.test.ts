@@ -184,3 +184,14 @@ describe("coz", () => {
     expect(coz(D, "ucuz")?.dur.map(d => d.x.s.id)).toEqual(["pahali"])
   })
 })
+
+describe("mola saati", () => {
+  test("mola saati: o saate denk gelen durak seçilir; denk gelmiyorsa plan yine çıkar ve bildirilir", () => {
+    const l = [aday("erken", 80, 9), aday("gec", 190, 12)]
+    const D = (dk: number) => durum(250, l, { saat: AYAR.t0 + dk * 60_000 })
+    const pl = coz(D(125), "ucuz")
+    expect(pl?.dur.map(d => d.x.s.id)).toContain("gec")
+    expect(pl?.saatsiz).toBeFalsy()
+    expect(coz(D(600), "ucuz")?.saatsiz).toBe(true)
+  })
+})

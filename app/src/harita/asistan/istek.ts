@@ -11,6 +11,8 @@ export type Komut = {
   /** Yolda sırayla uğranacak yerler; molaYeri: bunlardan şarj ve mola için durulacak olan. */
   ara: string[]
   molaYeri: string | null
+  /** Molanın istendiği saat, gece yarısından dakika. */
+  molaSaat: number | null
   /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: number | null
   hedefSarj: number | null
@@ -20,6 +22,8 @@ export type Komut = {
   hiz: number | null
   /** Şarj etmeden gidebileceğini söylediği yol. */
   menzilKm: number | null
+  /** Yalnızca söylenen şarjla varılabilecek istasyonlar. */
+  yeter: boolean
   kwh: number | null
   akim: string[] | null
   guc: { enAz: number | null; enCok: number | null; dahil: boolean } | null
@@ -28,6 +32,8 @@ export type Komut = {
   agHaric: string[]
   agTercih: string[]
   agEkle: boolean
+  /** Uygulamasıyla şarj başlatılacak ağlar. */
+  uygulama: string[]
   musait: boolean
   yakinKm: number | null
   sapmaKm: number | null
@@ -54,12 +60,12 @@ export const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip 
 /** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir); yazi: hazır yanıt; sayfa: açılacak bölüm; olcut: neye göre arandığı. */
 type Cozum = { komut?: Komut; ileti?: string; soru?: string; yazi?: string; sayfa?: string; olcut?: string }
 
-/** Cümlenin komutu ya da neden çalıştırılamayacağı. yol: haritada yol üstü açık ("sadece hızlılar" ona uygulanır). */
-export const asistanSor = (metin: string, yol: boolean): Promise<Cozum> =>
+/** Cümlenin komutu ya da neden çalıştırılamayacağı. acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
+export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean }): Promise<Cozum> =>
   fetch(UC, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ metin, s: 2, yol }),
+    body: JSON.stringify({ metin, s: 2, ...acik }),
     signal: AbortSignal.timeout(SURE_MS),
   })
     .then(r => r.json())

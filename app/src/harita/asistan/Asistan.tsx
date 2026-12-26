@@ -1,24 +1,45 @@
 // Asistan penceresi: cümle yazılır ya da söylenir ve yapılır; sonuç haritada, rota planında ya da Google Haritalar'da açılır.
-import { useId, useRef, useState } from "react"
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react"
 import { ArrowUp, Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
+import { asistanCumlesi } from "@/lib/asistanAc"
 import { an } from "@/lib/olay"
+import type { PlanHali } from "@/lib/planHali"
 import { git } from "@/uygulama/yol"
 import { M } from "../cekirdek/depo"
 import { calistir, type Sonuc } from "./calistir"
-import { ULASILAMADI, asistanSor } from "./istek"
+import { ULASILAMADI, asistanSor, type Komut } from "./istek"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
+import { planKomut } from "./planKomut"
 import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
 
 const EN_COK = 400
 
+const YOKLAMA_MS = 200
+/** Harita yeni açıldıysa istasyonlar yüklenene dek beklenir. */
+async function haritaHazir(): Promise<void> {
+  if (M.yuklendi) return
+  await new Promise(ok => setTimeout(ok, YOKLAMA_MS))
+  return haritaHazir()
+}
+
+/** Açık planda, plan ekranının işi değilse haritada çalıştırılır; plan kapanacağı için önce sorulur. */
+async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }: Soz) {
+  if (plan)
+    return (await planKomut(k, plan, gecerli)) ?? { yazi: "Bunu haritada yapabilirim; açık plan kapanır.", metin }
+  await haritaHazir()
+  return calistir(k, olcut, gecerli)
+}
+
+type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
-async function cevapla(metin: string, gecerli: () => boolean) {
-  const { komut, ileti, soru, yazi, sayfa, olcut } = await asistanSor(metin, !!M.yol)
+async function cevapla(s: Soz) {
+  const { metin, gecerli, plan } = s
+  const { komut, ileti, soru, yazi, sayfa, olcut } = await asistanSor(metin, { yol: !plan && !!M.yol, plan: !!plan })
   if (sayfa && gecerli()) {
     // Pencere kapandıktan sonra; yalnızca sitenin bölümleri açılır
     setTimeout(() => git(sayfa))
@@ -26,10 +47,10 @@ async function cevapla(metin: string, gecerli: () => boolean) {
   }
   if (yazi) return { r: { yazi }, soru: false }
   if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru: !!soru }
-  return { r: await calistir(komut, olcut, gecerli).catch(() => ULASILAMADI), soru: false }
+  return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI), soru: false }
 }
 
-function useAsistan(kapat: () => void) {
+function useAsistan(kapat: () => void, plan?: PlanHali) {
   const [metin, setMetin] = useState("")
   const [hata, setHata] = useState("")
   /** Eksik bir bilgi soruldu mu. */
@@ -55,7 +76,7 @@ function useAsistan(kapat: () => void) {
     setBek(true)
     const t = tur.current
     const gecerli = () => t === tur.current
-    const c = await cevapla(m.trim(), gecerli)
+    const c = await cevapla({ metin: m.trim(), gecerli, plan })
     setBek(false)
     if (!gecerli()) return
     setSoru(c.soru)
@@ -100,7 +121,7 @@ function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boole
   )
 }
 
-function Soru({ h, kapat }: { h: Hal; kapat: () => void }) {
+function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string }) {
   const id = useId()
   const gonder = (e: React.FormEvent) => {
     e.preventDefault()
@@ -121,7 +142,7 @@ function Soru({ h, kapat }: { h: Hal; kapat: () => void }) {
           aria-label="Ne istiyorsun?"
           aria-describedby={`${id}-h`}
           aria-invalid={!!h.hata}
-          placeholder="ör. Kartıma en uygun istasyona git"
+          placeholder={`ör. ${ornek}`}
           value={h.metin}
           onChange={e => h.setMetin(e.target.value)}
           onKeyDown={e => {
@@ -149,15 +170,31 @@ function Soru({ h, kapat }: { h: Hal; kapat: () => void }) {
 const BILGI =
   "Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın."
 
-export default function Asistan({ acik, kapat }: { acik: boolean; kapat: () => void }) {
-  const h = useAsistan(kapat)
+type Oz = { acik: boolean; kapat: () => void; plan?: PlanHali }
+
+export default function Asistan({ acik, kapat, plan }: Oz) {
+  const h = useAsistan(kapat, plan)
+  const bekleyen = useEffectEvent(() => {
+    const m = asistanCumlesi()
+    if (m) h.soyle(m)
+  })
+  // Plan ekranından haritaya bırakılan cümle, pencere haritada açılınca çalışır
+  useEffect(() => {
+    if (!acik || plan) return
+    const t = setTimeout(bekleyen)
+    return () => clearTimeout(t)
+  }, [acik, plan])
   const bitir = () => {
     kapat()
     h.birak()
   }
   return (
     <AltPencere acik={acik} kapat={bitir} baslik="Asistan" bilgi={BILGI}>
-      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} />}
+      {h.taslak ? (
+        <Onay t={h.taslak} bitir={bitir} />
+      ) : (
+        <Soru h={h} kapat={bitir} ornek={plan ? "İkinci durağı değiştir" : "Kartıma en uygun istasyona git"} />
+      )}
     </AltPencere>
   )
 }

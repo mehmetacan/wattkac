@@ -65,13 +65,21 @@ function rakamla(l) {
 /** Fold sonrası karışan sözcükler önceden ayrılır: "aç" (AC değil), "işe" ("ise" değil), "on dijital" (10 değil). */
 const ONCE = [
   [/(^|[\s,.])aç(?=$|[\s,.!?])/gi, "$1detayac"],
-  [/(^|[\s,.])(?:işe|işyerine|iş yerine)(?=$|[\s,.!?])/gi, "$1isyeri'ye"],
-  [/(^|[\s,.])eve(?=$|[\s,.!?])/gi, "$1ev'e"],
+  [/(^|[\s,.])(?:[iİ]şe|[iİ]şime|[iİ]ş ?yerim?e|[iİ]ş ?yerine)(?=$|[\s,.!?])/gi, "$1isyeri'ye"],
+  [/(^|[\s,.])(?:[iİ]şten|[iİ]ş ?yerim?den)(?=$|[\s,.!?])/gi, "$1isyeri'nden"],
+  [/(^|[\s,.])(?:eve|evime)(?=$|[\s,.!?])/gi, "$1ev'e"],
+  [/(^|[\s,.])evimden(?=$|[\s,.!?])/gi, "$1ev'den"],
   [/on dijital/gi, "ondijital"],
   [/sharz\.net/gi, "sharz"],
   [/%\s*(\d)/g, " yuzde $1"],
   [/(\d)\s*%/g, "yuzde $1"],
   [/(\d)[.,](\d{3})(?!\d)/g, "$1$2"],
+  // Küsurat yalnızca kWh'de korunur; "buçuk" da yarımdır
+  [/(\d)[.,](\d)\d*(?=\s*kwh)/gi, "$1 virgul $2 "],
+  [/ buçuk(?=\s*kwh)/gi, " virgul 5"],
+  // Saat: "13.00 civarı", "saat 13:30'da"
+  [/(^|\s)(?:saat\s+)?([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:['’`]|civar|gibi|sular))/gi, "$1saat $2 dakikasi $3 "],
+  [/(^|\s)saat\s+([01]?\d|2[0-3])[.:]([0-5]\d)(?!\d)/gi, "$1saat $2 dakikasi $3 "],
   [/(\d)[.,]\d+/g, "$1"],
   [/(\d\s*(?:kw)?)\s*[-–—]\s*(?=\d+\s*(?:kw|kilo))/gi, "$1 ile "],
   [/dc\s*(?:\+|plus|artı)/gi, " hpc "],

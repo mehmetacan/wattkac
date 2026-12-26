@@ -18,7 +18,7 @@ export const rehberIkonu = (id: string, sinif = "gline") => (
 
 const ALT_CUBUK: RehberSatiri[] = [
   { i: rehberIkonu("c-harita"), b: "Harita", t: "Yakınındaki şarj istasyonları ve fiyatları." },
-  { i: rehberIkonu("c-etiket"), b: "Kampanyalar", t: "Banka kartı, şarj ağı ve uygulama kampanyaları." },
+  { i: rehberIkonu("c-hediye"), b: "Kampanyalar", t: "Banka kartı, şarj ağı ve uygulama kampanyaları." },
 ]
 
 function Rehber({ l }: { l: RehberSatiri[] }) {

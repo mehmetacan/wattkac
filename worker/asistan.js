@@ -1,4 +1,4 @@
-// POST /api/asistan {metin, s: 2, yol?} → {ok, komut, kaynak} ya da {ok, sayfa} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
+// POST /api/asistan {metin, s: 2, yol?, plan?} → {ok, komut, kaynak} ya da {ok, sayfa} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
 // Sürücünün cümlesini ("Ankara'ya gidiyorum, şarjım %10, Trugo olmasın") komuta çevirir. Önce yerel motor (asistan/yerel.js,
 // yapay zekâ harcamaz); emin değilse Cloudflare Workers AI (asistan/yz.js). İkisi de yalnızca cümleyi alanlara ayırır:
 // istasyon, fiyat, kampanya, rota ve menzil hesabı sitededir. Her alan asistan/sema.js'te denetlenir.
@@ -46,12 +46,12 @@ function yedek({ komut, guven, kalan }) {
   return { komut: { ...komut, yapilamayan: [...komut.yapilamayan, ...kalan].slice(0, 4) }, kaynak: "yedek" }
 }
 
-const yerelMotor = (env, metin, yol) =>
-  env.ASISTAN_YEREL === "0" ? { komut: bosKomut(), guven: 0, kalan: [] } : yerelAnla(metin, { yol })
+const yerelMotor = (env, metin, acik) =>
+  env.ASISTAN_YEREL === "0" ? { komut: bosKomut(), guven: 0, kalan: [] } : yerelAnla(metin, acik)
 
 /** Cümlenin komutu: yerel motor eminse o, değilse yapay zekâ, o da yoksa yerel motorun güvenli bölümü. */
-async function anla(request, env, ctx, { metin, yol }) {
-  const y = yerelMotor(env, metin, yol)
+async function anla(request, env, ctx, { metin, acik }) {
+  const y = yerelMotor(env, metin, acik)
   if (y.guven === 1) return { komut: y.komut, kaynak: "yerel" }
   const z = await yzAnla(request, env, ctx, metin)
   if (!z.hata) return { ...z, komut: tamamla(z.komut, y.komut, metin) }
@@ -86,7 +86,10 @@ function sayfaYaniti(metin, env, ctx, bas) {
 }
 
 async function komutYaniti(request, env, ctx, { metin, b, bas }) {
-  const y = await anla(request, env, ctx, { metin, yol: b.yol === true })
+  // Ekranda açık olan: haritada yol üstü ya da rota planı; plan açıkken yol da vardır
+  const plan = b.plan === true
+  const acik = { yol: plan || b.yol === true, plan }
+  const y = await anla(request, env, ctx, { metin, acik })
   say(env, ctx, y, bas)
   if (y.hata) return hataYaz(y.hata, y.durum)
   const komut = listeye(komutTemizle(y.komut), metin)
@@ -94,10 +97,10 @@ async function komutYaniti(request, env, ctx, { metin, b, bas }) {
   if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
   return json({
     ok: true,
-    komut: planSiniri(komut, b.yol === true),
+    komut: planSiniri(komut, acik),
     kaynak: y.kaynak,
     olcut: olcut(komut),
-    ...sozler(komut, b.yol === true),
+    ...sozler(komut, acik),
   })
 }
 

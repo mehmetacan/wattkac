@@ -3,7 +3,8 @@
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
 import { M } from "./depo"
-import type { Ek, HIst } from "./tipler"
+import type { Istasyon } from "@/motor/veri"
+import type { Ek } from "./tipler"
 
 /** "150 kW altı": sınırın kendisi uymaz. */
 const altinda = (e: Ek) => !e.dahil && e.enAz === null
@@ -16,13 +17,13 @@ function gucDisi(e: Ek, kw: number) {
 }
 
 /** Yol üstünde gerçek sapma süresi sınırı aşıyor mu; süresi alınamayan da sayılmaz. */
-function sapmaDisi(dk: number | null, s: HIst) {
+function sapmaDisi(dk: number | null, s: Istasyon) {
   if (dk === null || !M.yol) return false
   const sp = M.yol.sap.get(s.id)
   return !Array.isArray(sp) || sp[1] > dk * 60
 }
 
-export const ekDisi = (e: Ek, s: HIst) =>
+export const ekDisi = (e: Ek, s: Istasyon) =>
   gucDisi(e, s.kw || 0) ||
   e.haric.has(s.brand) ||
   (e.yakin !== null && mesafe(M.yer || M.me || M.center, s) > e.yakin) ||

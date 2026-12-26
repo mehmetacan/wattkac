@@ -46,7 +46,7 @@ function kayitliAyar(): Partial<Ayar> {
 /** Kayıtlı tercihler (çıkış zamanı kaydedilmez, her açılışta şimdi olur). */
 export const ayarOku = (): Ayar => ({ ...VARSAYILAN, ...kayitliAyar(), t0: Date.now() })
 
-const GECICI = ["guc", "sap", "hz", "si", "sx"] as const
+const GECICI = ["guc", "sap", "hz", "sv", "si", "sx"] as const
 /** Tercihler, asistanın yalnızca bu plan için değiştirdikleri kayıtlı hâliyle. */
 export function kalici(ay: Ayar, kayitli: Ayar, plan: Partial<Ayar> = {}): Ayar {
   const o = { ...ay }

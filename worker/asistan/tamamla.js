@@ -8,7 +8,7 @@ const OLUMSUZ =
 
 /** Birlikte değerlendirilen alanlar ve uygulanamadığında kişiye yazılan adı: gruptan biri doluysa grup yanıttaki gibi kalır. */
 const GRUPLAR = [
-  [["ag", "agHaric", "agTercih"], "şarj ağı"],
+  [["ag", "agHaric", "agTercih", "uygulama"], "şarj ağı"],
   [["akim", "guc"], "şarj türü ya da gücü"],
   [["cevre", "birDurakta", "herDurakta"], "yakında istediğin yer"],
   [["banka"], "banka kartın"],
@@ -73,6 +73,15 @@ function araAlanlari(k, { ara, molaYeri, niyet, varis, baslangic, birDurakta, he
   return { ara, molaYeri, niyet, varis: uc(varis, k.varis), baslangic: uc(baslangic, k.baslangic), ...mola }
 }
 
+/** Cümlenin sözlerinden kesin okunanlar; mola saati yalnızca planda anlamlıdır. */
+const kesinler = ({ git, tek, yeter, molaSaat }) => ({
+  git,
+  tek,
+  yeter,
+  molaSaat,
+  ...(molaSaat !== null && { niyet: "PLAN_ROUTE" }),
+})
+
 /** k: yapay zekânın denetlenmiş komutu, yerel: yerel motorun aynı cümledeki komutu. */
 export function tamamla(k, yerel, metin) {
   if (k.niyet === "UNKNOWN") return k
@@ -80,7 +89,7 @@ export function tamamla(k, yerel, metin) {
   const olumsuz = OLUMSUZ.test(s)
   const g = gruplar(k, yerel, olumsuz)
   const n = sayilar(k, yerel, olumsuz)
-  const t = { ...k, ...n.alan, ...g.alan, git: yerel.git, tek: yerel.tek }
+  const t = { ...k, ...n.alan, ...g.alan, ...kesinler(yerel) }
   // Yapılacak iş cümlenin kendisinden okunur: istasyona gidişte model rota planı demiş olabilir
   if (yerel.git && !k.varis) t.niyet = k.yer && yerel.niyet === "SEARCH_NEARBY" ? "SEARCH_LOCATION" : yerel.niyet
   Object.assign(t, araAlanlari(k, yerel), gucVeSinif(t, olumsuz ? {} : yerel))

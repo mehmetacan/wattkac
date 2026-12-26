@@ -11,16 +11,20 @@ const GRUP = [
   ["bir", "Yolda bir kez"],
 ] as const
 
+const saatYaz = (dk: number) => `${Math.floor(dk / 60)}.${String(dk % 60).padStart(2, "0")}`
+
 /** Koşullar: yazısı ve kaldırılınca kalanlar. */
 function satirlar(kosul: Kosul) {
-  const { yer } = kosul
+  const { yer, saat } = kosul
   const l = GRUP.flatMap(([k, on]) =>
     CEVRE.filter(([bit]) => kosul[k] & bit).map(([bit, , ad]) => ({
       ad: `${yer ? "Bu molada" : on}: ${ad}`,
       kalan: { ...kosul, [k]: kosul[k] & ~bit },
     })),
   )
-  return yer ? [{ ad: `Şarj molası: ${yer.ad}`, kalan: { ...kosul, yer: undefined } }, ...l] : l
+  if (yer) l.unshift({ ad: `Şarj molası: ${yer.ad}`, kalan: { ...kosul, yer: undefined } })
+  if (saat !== undefined) l.push({ ad: `Mola: ${saatYaz(saat)} civarı`, kalan: { ...kosul, saat: undefined } })
+  return l
 }
 
 export function Kosullar({ kosul, kosulSec }: KosulOz) {

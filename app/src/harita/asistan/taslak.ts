@@ -33,12 +33,16 @@ export type Taslak = {
   komut: Komut
 }
 
-export const bulunamadi = (ad: string) => `“${ad}” bulunamadı. Yeri il ya da ilçesiyle birlikte yaz.`
+const KAYITLI = new Set(["Ev", "İşyeri"])
+export const bulunamadi = (ad: string) =>
+  KAYITLI.has(ad)
+    ? `${ad} kayıtlı değil. Haritada yerine basılı tutup kaydet ya da adresi söyle.`
+    : `“${ad}” bulunamadı. Yeri il ya da ilçesiyle birlikte yaz.`
 
 /** İstasyona varış şarjının üst sınırı, söylenen alt sınırın en az bu kadar üstündedir, %. */
 const SI_PAYI = 15
 
-const maske = (l: string[]) => l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0)
+export const maske = (l: string[]) => l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0)
 
 export async function aracAl() {
   if (!motor.K.profil.araclar.length) return null
@@ -58,7 +62,7 @@ async function yerleriBul(i: Komut, varis?: Yer) {
 }
 
 /** Söylenen tercihler; söylenmeyen alan yazılmaz. */
-function planAyari(i: Komut, arac: Arac | null, ay: Ayar): RotaIstegi["ayar"] {
+export function planAyari(i: Komut, arac: Arac | null, ay: Ayar): RotaIstegi["ayar"] {
   const guc = planGucu(i, ay)
   const { varisSarj: sv, sapmaKm: sap, istasyonSarj: si, hiz: hz } = i
   return {
@@ -71,6 +75,13 @@ function planAyari(i: Komut, arac: Arac | null, ay: Ayar): RotaIstegi["ayar"] {
   }
 }
 
+const kosulu = (i: Komut, ara: Yer[]): Kosul => ({
+  bir: maske(i.birDurakta),
+  her: maske(i.herDurakta),
+  yer: ara[i.ara.indexOf(i.molaYeri ?? "")],
+  ...(i.molaSaat !== null && { saat: i.molaSaat }),
+})
+
 /** Çalıştırılmaya hazır taslak ya da kullanıcıya gösterilecek hata. */
 export async function taslakKur(i: Komut, varis?: Yer): Promise<Taslak | string> {
   const yer = await yerleriBul(i, varis)
@@ -78,7 +89,7 @@ export async function taslakKur(i: Komut, varis?: Yer): Promise<Taslak | string>
   const arac = await aracAl()
   const ay = ayarOku()
   const m = menzilBul(i, arac, ay)
-  const kosul = { bir: maske(i.birDurakta), her: maske(i.herDurakta), yer: yer.ara[i.ara.indexOf(i.molaYeri ?? "")] }
+  const kosul = kosulu(i, yer.ara)
   const yolustu = i.niyet === "SEARCH_ALONG_ROUTE" && !kosul.bir
   return {
     // Yol üstü durak seçmez: yolda bir mola istendiyse rota planlanır

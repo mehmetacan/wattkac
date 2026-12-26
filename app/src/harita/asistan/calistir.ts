@@ -3,7 +3,6 @@
 import { adet, sayi, tarih, uzaklik } from "@/lib/bicim"
 import { haritalarAc, tarifUrl } from "@/lib/haritalar"
 import { mesafe } from "@/lib/konum"
-import { pretty } from "@/lib/metin"
 import { net } from "@/motor/plan/enerji"
 import { KOSULSUZ, type RotaIstegi } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
@@ -19,6 +18,7 @@ import { akimUyar, bastan, odak, sirali } from "../cekirdek/suzme"
 import type { HIst, Yer } from "../cekirdek/tipler"
 import { rotaLink, yerAc, yerCoz, yerKapat } from "../cekirdek/yer"
 import { yolKaldir, yolSapma } from "../cekirdek/yol"
+import { ad, baskaBul, baskaYazi, kapaliMi, tamAd } from "./baska"
 import type { Komut } from "./istek"
 import { durumBekle, kartVar, markalar, musaitSuz, siraSec, suz } from "./komutSuz"
 import { maliyetYaz } from "./maliyet"
@@ -33,6 +33,8 @@ export type Sonuc = {
   l?: HIst[]
   rota?: { yol: string; istek: RotaIstegi }
   kapat?: boolean
+  /** Plan ekranında yapılamayan cümle: haritada çalıştırma düğmesi. */
+  metin?: string
   kal?: boolean
 }
 const KAPAT: Sonuc = { yazi: "", kapat: true }
@@ -52,10 +54,10 @@ const bag = {
   l: [] as HIst[],
   duraklar: [] as string[],
   yer: null as Yer | null,
+  /** Seçilen istasyonun yanında söylenecek. */
+  not: "",
 }
 
-const ad = (s: HIst) => pretty(s.brand) || s.name
-const tamAd = (s: HIst) => (pretty(s.name).startsWith(ad(s)) ? pretty(s.name) : `${ad(s)} ${pretty(s.name)}`)
 const kaynak = () => (M.yol ? M.filtered : M.view)
 
 function goster(yazi: string, l = kaynak()): Sonuc {
@@ -109,9 +111,18 @@ async function suzgecle(k: Komut, yeni: boolean, odakla = false) {
   return ozet("Şu an müsait olduğu bilinen istasyon yok; durumu bilinmeyenler de listede. ")
 }
 
+/** Karayolu, kuş uçuşundan bu kadar uzun sayılır (yol hesabı beklenmeden). */
+const YOL_KAT = 1.3
+
 async function yakin(k: Komut) {
   await konumTaze()
   if (!M.me) return KONUM_YOK
+  if (k.yeter) {
+    const m = menzilBul(k, await aracAl(), ayarOku())
+    if (!m.km) return m.not
+    k.yakinKm = m.km / YOL_KAT
+    bag.not = `Şarjın yaklaşık ${m.km} km götürür; yalnızca varabileceklerine bakıldı.`
+  }
   yolKaldir(false)
   yerKapat()
   return suzgecle(k, true, true)
@@ -186,7 +197,7 @@ async function maliyet(k: Komut) {
   if (!p) return { yazi: `${ad(s)} fiyatını bilmiyorum, tutarı hesaplayamam.` }
   const c = k.banka.length ? s.camp.find(x => bankanin(k, x)) : s.deal?.c
   const l = maliyetYaz((s.final ?? p.v) * kwh, p.v * kwh, c ?? null)
-  return { yazi: [`${ad(s)}, ${Math.round(kwh)} kWh:`, ...l].join(" "), l: [s] }
+  return { yazi: [`${ad(s)}, ${(Math.round(kwh * 10) / 10).toLocaleString("tr-TR")} kWh:`, ...l].join(" "), l: [s] }
 }
 
 async function menzil(k: Komut) {
@@ -196,8 +207,6 @@ async function menzil(k: Komut) {
     : { yazi: m.not }
 }
 
-/** Karayolu, kuş uçuşundan bu kadar uzun sayılır (acil aramada, yol hesabı beklenmeden). */
-const YOL_KAT = 1.3
 const ACIL_ADAY = 20
 /** Şarj bitmek üzere: en yakın, çalışan ve dolu olmadığı bilinen istasyonlar; menzil biliniyorsa yalnızca varılabilenler. */
 async function acil(k: Komut) {
@@ -303,7 +312,19 @@ async function yolculuk(k: Komut, varis?: Yer): Promise<Cevap> {
   return KAPAT
 }
 
-const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
+/** Açık istasyonun yerine bir başkası. */
+async function baska(k: Komut, gecerli: () => boolean) {
+  const s = hedef(k)
+  if (!s) return ONCE_ARA
+  const y = await baskaBul(k, s)
+  if (!gecerli()) return KAPAT
+  if (!y) return { yazi: "Yakınında süzgeçlerine uyan, dolu olmayan başka istasyon bulunamadı." }
+  uyar(baskaYazi(s, y), false)
+  selectStation(y.id)
+  return KAPAT
+}
+
+const ISLEV: Record<string, (k: Komut, gecerli: () => boolean) => Cevap | Promise<Cevap>> = {
   SEARCH_NEARBY: yakin,
   SEARCH_LOCATION: yerde,
   FILTER_STATIONS: uzerine,
@@ -316,6 +337,7 @@ const ISLEV: Record<string, (k: Komut) => Cevap | Promise<Cevap>> = {
   SEARCH_ALONG_ROUTE: k => (k.varis ? yolculuk(k) : uzerine(k)),
   ADD_STOP: durakEkle,
   REMOVE_STOP: durakSil,
+  REPLACE_STATION: baska,
   CALCULATE_COST: maliyet,
   CALCULATE_RANGE: menzil,
   LOW_BATTERY_ASSISTANCE: acil,
@@ -332,7 +354,6 @@ const DEGISTIRMEZ = new Set(["FOLLOW_UP", "COMPARE_STATIONS", "CALCULATE_COST", 
 /** Yanıtı haritada görünmeyenler pencerede kalır. */
 const PENCEREDE = new Set(["COMPARE_STATIONS", "CALCULATE_COST"])
 const TEK = new Set(["STATION_DETAILS", "LOW_BATTERY_ASSISTANCE"])
-const kapaliMi = (s: HIst) => s.pasif || ["dolu", "ariza"].includes(durum(s) ?? "")
 
 /** Tek istasyon aranan uzaklıklar, metre: ilkinde yoksa sonrakine bakılır. */
 const UFUK = [10_000, 30_000, 100_000]
@@ -351,6 +372,7 @@ function cevredekiler(uygun: (s: HIst) => boolean) {
   return kaynak()
 }
 
+const acik = (x: HIst) => !kapaliMi(x)
 /** Seçimden önce durumu sorulan istasyon sayısı. */
 const SORULAN = 8
 /** Söylenen istasyon olduğu gibi; "en yakın" ise durumu sorulur, dolu ya da arızalı olmayanlardan seçilir ve atlanan yazılır. */
@@ -358,7 +380,6 @@ async function secilen(k: Komut, l: HIst[]) {
   if (TEK.has(k.niyet)) return { s: l[0], not: "" }
   const aday = cevredekiler(x => !x.pasif).slice(0, SORULAN)
   await durumBekle(aday)
-  const acik = (x: HIst) => !kapaliMi(x)
   const s = cevredekiler(acik).find(acik)
   if (!s) return { s: l[0], not: "Uyan istasyonlar şu an dolu ya da arızalı." }
   return { s, not: aday[0] && kapaliMi(aday[0]) ? `${tamAd(aday[0])} şu an dolu ya da arızalı, atlandı.` : "" }
@@ -407,7 +428,7 @@ async function haritada(k: Komut, l: HIst[], yazi: string, gecerli: () => boolea
   const { s, not } = await secilen(k, l)
   // Beklerken pencere kapatıldıysa hiçbir şey açılmaz
   if (!gecerli()) return KAPAT
-  const n = kotu ? "" : [tekYazi(k, s, yazi), not, konumNotu()].filter(Boolean).join(" ")
+  const n = kotu ? "" : [tekYazi(k, s, yazi), not, bag.not, konumNotu()].filter(Boolean).join(" ")
   if (n) uyar(n, false)
   selectStation(s.id)
   // Müsait istasyon istendi ama hiçbiri bilinmiyorsa kimse yola çıkarılmaz: istasyon ve uyarı haritada kalır
@@ -428,7 +449,8 @@ const tamYazi = (k: Komut, r: Sonuc, olcut?: string) =>
 export async function calistir(k: Komut, olcut: string | undefined, gecerli: () => boolean): Promise<Cevap> {
   if (!DEGISTIRMEZ.has(k.niyet)) Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
   if (k.varis) bag.sarj = k.sarj
-  const r = await ISLEV[k.niyet](k)
+  bag.not = ""
+  const r = await ISLEV[k.niyet](k, gecerli)
   if (typeof r === "string" || "tur" in r || r.kapat) return r
   r.yazi = tamYazi(k, r, olcut)
   return r.l?.length && !r.kal && !PENCEREDE.has(k.niyet) ? haritada(k, r.l, r.yazi, gecerli) : r

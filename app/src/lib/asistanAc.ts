@@ -5,6 +5,7 @@ import { oku, yaz } from "./depo"
 export const ASISTAN_UC = "/api/asistan"
 
 let pencere = false
+let cumle = ""
 const dinleyen = new Set<() => void>()
 const abone = (f: () => void) => {
   dinleyen.add(f)
@@ -13,9 +14,16 @@ const abone = (f: () => void) => {
   }
 }
 /** Asistan penceresini açar ya da kapatır; harita bölümü gizliyse pencere bölüm görününce açılır. */
-export function asistanPencere(v: boolean) {
+export function asistanPencere(v: boolean, metin = "") {
   pencere = v
+  cumle = metin
   for (const f of dinleyen) f()
+}
+/** Açılınca çalıştırılacak cümle; bir kez verilir. */
+export function asistanCumlesi() {
+  const m = cumle
+  cumle = ""
+  return m
 }
 export const useAsistanPencere = () => useSyncExternalStore(abone, () => pencere)
 
