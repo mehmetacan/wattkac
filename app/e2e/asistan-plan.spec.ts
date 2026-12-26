@@ -126,3 +126,27 @@ test("uygulama, şarjın yettiği yer ve kesirli kWh", async ({ page }) => {
   await soyle(pencere(page), "ZES DC'de 17,5 kWh kaç TL")
   await expect(pencere(page).locator(".as-yanit p")).toContainText(/^ZES, 17,5 kWh:.* TL/)
 })
+
+for (const { ad, alinan, sure } of [
+  { ad: "konum alındıysa çevre aramasında yenisi en çok 3 sn beklenir", alinan: true, sure: 3000 },
+  { ad: "hiç konum alınmadıysa çevre aramasında 7 sn beklenir", alinan: false, sure: 7000 },
+])
+  test(ad, async ({ page }) => {
+    // İlk istek (açılış) isteğe göre yanıtlanır, sonrakiler süre dolmuş gibi biter
+    await page.addInitScript(ilkGelir => {
+      const sureler: number[] = []
+      Object.assign(globalThis, { konumSureleri: sureler })
+      navigator.geolocation.watchPosition = () => 1
+      navigator.geolocation.getCurrentPosition = (tamam, hata, o) => {
+        sureler.push(o?.timeout ?? 0)
+        const coords = { latitude: 41.0151, longitude: 28.9795, heading: null, speed: null } as GeolocationCoordinates
+        if (ilkGelir && sureler.length === 1) tamam({ coords, timestamp: Date.now() } as GeolocationPosition)
+        else hata?.({ code: 3 } as GeolocationPositionError)
+      }
+    }, alinan)
+    await ac(page)
+    await soyle(pencere(page), "yakınımdaki DC istasyonlar")
+    if (alinan) await expect(page.locator("#mapmsg")).toContainText(/\d+ istasyon var/)
+    const sureler = () => page.evaluate(() => (globalThis as { konumSureleri?: number[] }).konumSureleri?.at(-1))
+    await expect.poll(sureler).toBe(sure)
+  })

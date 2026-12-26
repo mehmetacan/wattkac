@@ -260,8 +260,9 @@ export async function acilistaKonum() {
   locate(true)
 }
 
+const KONUM_BEKLE_MS = 7000
 /** Yol hesaplanmadan önce taze konum (en çok 15 sn eski); alınamazsa eldeki konumla devam edilir. */
-export const konumTaze = () =>
+export const konumTaze = (enCok = KONUM_BEKLE_MS) =>
   new Promise<void>(res => {
     if (!navigator.geolocation) return res()
     navigator.geolocation.getCurrentPosition(
@@ -272,6 +273,10 @@ export const konumTaze = () =>
         res()
       },
       () => res(),
-      { enableHighAccuracy: true, maximumAge: 15_000, timeout: 7000 },
+      { enableHighAccuracy: true, maximumAge: 15_000, timeout: enCok },
     )
   })
+
+const CABUK_MS = 3000
+/** Çevre aramasında kısa beklenir; bu açılışta hiç konum alınmadıysa eldeki eski olabilir, uzun beklenir. */
+export const konumCabuk = () => konumTaze(KZ.canli ? CABUK_MS : KONUM_BEKLE_MS)

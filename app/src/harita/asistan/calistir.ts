@@ -12,7 +12,7 @@ import { M, bosFiltre, motor, sheetDurum } from "../cekirdek/depo"
 import { mTemizle } from "../cekirdek/eylem"
 import { gosterilenFiyat, prep, referans } from "../cekirdek/hesap"
 import { kampAraci, kampId } from "../cekirdek/kampanya"
-import { konumTaze, locate } from "../cekirdek/konum"
+import { konumCabuk, konumTaze, locate } from "../cekirdek/konum"
 import { haritaTik, selectStation } from "../cekirdek/secim"
 import { akimUyar, bastan, odak, sirali } from "../cekirdek/suzme"
 import type { HIst, Yer } from "../cekirdek/tipler"
@@ -115,7 +115,7 @@ async function suzgecle(k: Komut, yeni: boolean, odakla = false) {
 const YOL_KAT = 1.3
 
 async function yakin(k: Komut) {
-  await konumTaze()
+  await konumCabuk()
   if (!M.me) return KONUM_YOK
   if (k.yeter) {
     const m = menzilBul(k, await aracAl(), ayarOku())
@@ -210,7 +210,7 @@ async function menzil(k: Komut) {
 const ACIL_ADAY = 20
 /** Şarj bitmek üzere: en yakın, çalışan ve dolu olmadığı bilinen istasyonlar; menzil biliniyorsa yalnızca varılabilenler. */
 async function acil(k: Komut) {
-  await konumTaze()
+  await konumCabuk()
   const me = M.me
   if (!me) return KONUM_YOK
   const a = await aracAl()
