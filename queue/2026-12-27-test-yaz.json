@@ -1,0 +1,49 @@
+[
+ {
+  "grup": "2026-12-27-test-yaz",
+  "tur": "reels",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç",
+    "url": "https://wattkac.com/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "test_yaz_reels",
+  "tip": "reels",
+  "zaman": "2026-12-27T13:00:00+03:00",
+  "baslik": "Reels · Yoruma TEST yaz: Android için 12 kişi (müzikli, 10 sn)",
+  "gorseller": [
+   "docs/reels/2026-12-27_test_yaz.mp4"
+  ],
+  "kapak_ms": 1000,
+  "aciklama": "Ucuz şarjı bulan uygulama 12 kişi bekliyor. Biri sen misin? 👀\n\n💬 Yoruma TEST yaz, sana özelden yazalım.\n\nWattKaç'ı Google Play'e taşıyoruz. Önce küçük bir ekibin uygulamayı denemesi gerekiyor:\n📱 Android telefonun olsun\n📲 Uygulamayı Google Play'den kur\n🗓️ 14 gün boyunca silme, arada bir aç\n💡 Beğenmediğin ne varsa bize yaz\n\n🔒 E-posta adresini yoruma yazma; gerekeni özelden soracağız.\n\nAndroid'in yok mu? Android kullanan bir elektrikli araç sahibini etiketle 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #android #wattkac"
+ },
+ {
+  "grup": "2026-12-27-test-yaz",
+  "tur": "reels",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç",
+    "url": "https://wattkac.com/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "test_yaz_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-27T20:30:00+03:00",
+  "baslik": "Bu hikâyeye TEST yaz (hikâye)",
+  "gorseller": [
+   "media/2026-12-27-test-yaz/hikaye.jpg"
+  ],
+  "aciklama": "Ucuz şarjı bulan uygulama 12 kişi bekliyor. Biri sen misin? 👀\n\n💬 Yoruma TEST yaz, sana özelden yazalım.\n\nWattKaç'ı Google Play'e taşıyoruz. Önce küçük bir ekibin uygulamayı denemesi gerekiyor:\n📱 Android telefonun olsun\n📲 Uygulamayı Google Play'den kur\n🗓️ 14 gün boyunca silme, arada bir aç\n💡 Beğenmediğin ne varsa bize yaz\n\n🔒 E-posta adresini yoruma yazma; gerekeni özelden soracağız.\n\nAndroid'in yok mu? Android kullanan bir elektrikli araç sahibini etiketle 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #android #wattkac"
+ }
+]
