@@ -1,6 +1,6 @@
 {
   "_not": "Şarj ağlarının kendi resmi sayfalarında doğrulanan liste fiyatları (TL/kWh). Fiyatlar konuma göre aralık olarak yayınlanıyor: min-max. 'kontrol' sayfanın okunduğu tarih, 'gecerlilik' sayfanın kendi belirttiği tarih (yoksa null). Doğrulanamayan ağlarda ac/dc null kalır ve haritada 'Fiyat yok' görünür. Kampanya indirimleri bu fiyatlara dahil değildir.",
-  "guncelleme": "2026-12-25",
+  "guncelleme": "2026-12-26",
   "aglar": {
     "Eşarj": {
       "ac": {
@@ -261,7 +261,7 @@
         "max": 13.99
       },
       "kaynak": "https://beefull.com/tarifeler/elektrikli-arac-tarifesi/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "beefull"
@@ -414,7 +414,7 @@
         "max": 13.4
       },
       "kaynak": "https://www.adze.com/tr/fiyat-tarifesi",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "ADZE"
@@ -754,7 +754,7 @@
         "max": 12.9
       },
       "kaynak": "https://www.biogreen.com.tr/tr/ucretlendirme",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "biogreen",
@@ -1181,7 +1181,7 @@
         "max": 10
       },
       "kaynak": "https://cnssolarsarj.com/tarife.php",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "CNS Solar ŞARJ",
@@ -1231,18 +1231,18 @@
         "max": 9.95
       },
       "dc": {
-        "min": 13.78,
-        "max": 15.36
+        "min": 14.98,
+        "max": 14.98
       },
       "kaynak": "https://qcharge.io/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "Q Charge",
         "QCharge",
         "META Mobilite"
       ],
-      "not": "META Mobilite Enerji. qcharge.io 'Hizmet Tarifesi' (EPDK azami hizmet bedelleri): AC tüm soketler 9,95; DC 150 kW ve altı 13,78, 150 kW üstü 15,36 TL/kWh, KDV dahil (20.11.2026)."
+      "not": "META Mobilite Enerji. qcharge.io 'Hizmet Tarifesi' (EPDK azami hizmet bedelleri): AC tüm soketler 9,95; DC tüm soketler (güç bağımsız) 14,98 TL/kWh, KDV dahil (26.12.2026)."
     },
     "Fix Charge": {
       "ac": {
@@ -1548,7 +1548,7 @@
         "max": 12.49
       },
       "kaynak": "https://verdepuntoenerji.com/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "ar armaksis ar verdepunto",
@@ -1617,7 +1617,7 @@
         "max": 14.98
       },
       "kaynak": "https://pilstop.com/fiyatlandirma/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "PİLSTOP"
@@ -1634,7 +1634,7 @@
         "max": 10.95
       },
       "kaynak": "https://3asarj.com/uyelik-ve-tarifeler/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "3a",
@@ -1669,7 +1669,7 @@
         "max": 13.5
       },
       "kaynak": "https://www.enerturk.com/sarj/uyelik-tarifeler/",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "RHG Enertürk",
@@ -1688,7 +1688,7 @@
         "max": 14.99
       },
       "kaynak": "https://www.arsimaenerji.com/tarifeler.html",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "ARSİMA"
@@ -1759,7 +1759,7 @@
         "max": 12.9
       },
       "kaynak": "https://sarjed.com/tarifeler",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "şarjed Park",
@@ -1847,7 +1847,7 @@
         "max": 9.9
       },
       "kaynak": "https://porty.tech/tr/porty-nedir/elektrikli-arac-sarj-istasyonu",
-      "kontrol": "2026-11-20",
+      "kontrol": "2026-12-26",
       "gecerlilik": null,
       "adlar": [
         "porty",
