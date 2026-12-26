@@ -1,11 +1,13 @@
 // İstasyon detayının üst satırı: listeye dön, marka ve istasyon adı, uzaklık, hata bildir.
 import { IC } from "@/components/simge"
-import { uzaklik } from "@/lib/bicim"
 import { pretty } from "@/lib/metin"
+import { useHarita } from "../cekirdek/depo"
 import type { HIst } from "../cekirdek/tipler"
+import { istUzaklik } from "../cekirdek/yolHesap"
 import { hataLink } from "./detayMetin"
 
 export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
+  const uz = useHarita(() => istUzaklik(s))
   const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
   return (
     <>
@@ -16,7 +18,7 @@ export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
         <h2 className="dn">{pretty(s.brand) || s.name}</h2>
         {alt && <div className="alt">{alt}</div>}
       </div>
-      <span className="dds">{uzaklik(s.d)}</span>
+      <span className="dds">{uz}</span>
       <a className="dhb fbk" href={hataLink(s)} aria-label="Hata bildir" title="Hata bildir">
         {IC.mesaj}
       </a>

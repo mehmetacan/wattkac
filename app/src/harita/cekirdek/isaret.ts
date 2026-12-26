@@ -113,7 +113,8 @@ function ekrandakiler(map: L.Map, el: HTMLElement, z: number) {
   const w = el.clientWidth + EKRAN_PAYI
   const h = el.clientHeight + EKRAN_PAYI
   const out: [HIst, L.Point][] = []
-  for (const s of M.filtered) {
+  const acik = M.byId.get(M.sel ?? "")
+  for (const s of acik && !M.filtered.includes(acik) ? [...M.filtered, acik] : M.filtered) {
     const p = map.latLngToContainerPoint([s.lat, s.lon])
     if (p.x > -EKRAN_PAYI && p.y > -EKRAN_PAYI && p.x < w && p.y < h) out.push([s, map.project([s.lat, s.lon], z)])
   }

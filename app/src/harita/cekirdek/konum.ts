@@ -104,7 +104,7 @@ function konumYaz(pos: GeolocationPosition) {
   const once = M.me
   const c = pos.coords
   KZ.canli = true
-  M.me = { lat: c.latitude, lon: c.longitude }
+  M.me = { lat: c.latitude, lon: c.longitude, dog: c.accuracy }
   sonKonumYaz(M.me)
   // Yön: cihazın verdiği (hareket hâlinde), yoksa son iki konumdan
   if (typeof c.heading === "number" && !Number.isNaN(c.heading) && (c.speed === null || c.speed > 1))
@@ -123,10 +123,11 @@ const yenilemeNoktasi = () => {
 }
 
 const MENZIL_SURUKLE_EN_COK_MS = 4000
-function konumYenile() {
+export function konumYenile() {
   if (YMZ.surukle && Date.now() - YMZ.ts > MENZIL_SURUKLE_EN_COK_MS) YMZ.surukle = false
   if (YMZ.surukle || !M.map) return
-  if (M.sel) {
+  // Yol üstünde liste, açık kartın arkasında da ilerler
+  if (M.sel && !M.yol) {
     const s = M.byId.get(M.sel)
     if (s) {
       prep(s)
@@ -144,6 +145,9 @@ function konumYenile() {
 
 /** Harita bölümü gizli mi (başka bölüm açık): o sırada konum izlenmez. */
 let bolumGizli = false
+/** 200 m'den kısa ilerlemede yenileme aralığı; yol üstünde kalan mesafe daha sık tazelenir. */
+const YENILE_MS = 10_000
+const YOLDA_YENILE_MS = 4000
 function konumIzle() {
   if (KZ.id !== null || !navigator.geolocation || document.hidden || bolumGizli) return
   KZ.id = navigator.geolocation.watchPosition(
@@ -151,7 +155,7 @@ function konumIzle() {
       if (document.hidden || bolumGizli) return
       konumYaz(pos)
       const uz = KZ.son && M.me ? mesafe(KZ.son, M.me) : Infinity
-      if (uz < 30 || (uz < 200 && Date.now() - KZ.t < 10_000)) return
+      if (uz < 30 || (uz < 200 && Date.now() - KZ.t < (M.yol ? YOLDA_YENILE_MS : YENILE_MS))) return
       yenilemeNoktasi()
       konumYenile()
     },
@@ -261,18 +265,18 @@ export async function acilistaKonum() {
 }
 
 const KONUM_BEKLE_MS = 7000
-/** Yol hesaplanmadan önce taze konum (en çok 15 sn eski); alınamazsa eldeki konumla devam edilir. */
+/** Yol hesaplanmadan önce taze konum (en çok 15 sn eski); alınamazsa false döner, eldeki konumla devam edilir. */
 export const konumTaze = (enCok = KONUM_BEKLE_MS) =>
-  new Promise<void>(res => {
-    if (!navigator.geolocation) return res()
+  new Promise<boolean>(res => {
+    if (!navigator.geolocation) return res(false)
     navigator.geolocation.getCurrentPosition(
       pos => {
         konumYaz(pos)
         yenilemeNoktasi()
         konumIzle()
-        res()
+        res(true)
       },
-      () => res(),
+      () => res(false),
       { enableHighAccuracy: true, maximumAge: 15_000, timeout: enCok },
     )
   })

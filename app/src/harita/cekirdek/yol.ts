@@ -2,19 +2,18 @@
 // Liste yol sırasıyla; yoldan 3 km'den fazla bir dakika çıkılırsa yol bulunulan yerden yeniden hesaplanır.
 import L from "leaflet"
 import { oku, yaz } from "@/lib/depo"
-import { uzaklik } from "@/lib/bicim"
-import { mesafe } from "@/lib/konum"
+import { izdusum, mesafe } from "@/lib/konum"
 import { balonYerleri } from "@/lib/balonYeri"
 import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/guzergahBalon"
 import { an } from "@/lib/olay"
 import { E, M, PAGE, degisti, genis, kapatHepsi, listeBasi, setMsg, sheetDurum } from "./depo"
 import { sigdir, takipBirak, takipMerkez } from "./kamera"
-import { konumDinle, konumTaze, locate } from "./konum"
+import { konumDinle, konumTaze, konumYenile, locate } from "./konum"
 import { refresh } from "./suzme"
 import type { Guzergah, Yer, Yol } from "./tipler"
 import { YER, yerKapat, yerYukle, yolSonYaz } from "./yer"
 import { sapmaTumu } from "./sapma"
-import { YOL_KOR, menzilAktar, menzilKoy, yolHazirla, yolIlerle } from "./yolHesap"
+import { YOL_KOR, menzilAktar, menzilKalan, menzilKoy, yolHazirla, yolIlerle, yolOnayla } from "./yolHesap"
 import { menzilOdak, sinir } from "./yolMenzil"
 
 const SAPMA_ANAHTAR = "wk.sapma"
@@ -27,12 +26,14 @@ function kayitliSapma() {
 M.yolKor = kayitliSapma()
 
 export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`)
-export const yolIleriTxt = (m: number) => (m < 150 ? "Yanında" : uzaklik(m))
 const yol = {
   katman: null as L.LayerGroup | null,
   takipT: 0,
   yenT: 0,
-  kuruluyor: false,
+  onayT: 0,
+  /** Son istek: gecikmiş yanıt yeni durumu ezmez. ne: hesaplanan yol (boşsa istek yok). */
+  sira: 0,
+  ne: "",
 }
 
 /** Rotayı izle: harita konumu takip eder. */
@@ -104,8 +105,15 @@ async function rotaAl(a: { lat: number; lon: number }, b: [number, number]): Pro
   return j?.ok && Array.isArray(j.p) && j.p.length > 1 ? j : null
 }
 
-/** bas: bulunulan yer yerine başlangıç; kor: bu yolun sapma sınırı, m. */
-type KurSecenek = { yenile?: boolean; oto?: boolean; menzil?: number | null; bas?: Yer; kor?: number }
+/** bas: bulunulan yer yerine başlangıç; kor: bu yolun sapma sınırı, m; takip: önizlemeden canlı takibe geçiş. */
+type KurSecenek = {
+  yenile?: boolean
+  oto?: boolean
+  takip?: boolean
+  menzil?: number | null
+  bas?: Yer
+  kor?: number
+}
 type Nokta = { lat: number; lon: number }
 
 /** Karayolu alınamadıysa düz hat (km kuş uçuşu, süre bilinmez). */
@@ -134,32 +142,41 @@ function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yo
     lon: y.lon,
   }
   const alt = altGuzergahlar(r)
-  const yeni: Yol = {
+  if (alt) yolAltAd(alt)
+  const yeni = yolHazirla({
     ad: y.ad,
     yer,
     bas: o.bas,
     ...guzergah(r, bas, yer),
     kor: o.kor ?? M.yolKor,
-    menzilSon: null,
     alt,
     ai: alt ? 0 : undefined,
-    m: new Map(),
-    kum: [],
-    sap: new Map(),
-  }
-  if (alt) yolAltAd(alt)
-  yolHazirla(yeni)
+  })
   if (o.yenile && M.yol) menzilAktar(M.yol, yeni)
   else menzilKoy(yeni, o.menzil ?? null)
   return yeni
 }
 
 const OTOMATIK_IZLEME_MS = 3500
+/** Yeni yolda harita: takip sürüyorsa kişide kalır, değilse yola sığar ve izleme biraz sonra başlar. */
+function yolGoster(yeni: Yol, o: KurSecenek) {
+  clearTimeout(yol.takipT)
+  M.takip = !!o.takip || (!!o.yenile && M.takip)
+  yolCiz(!M.takip)
+  if (M.takip) takipMerkez(!!o.takip)
+  // Alternatif güzergâh varsa harita hepsini göstermeye devam eder (seçim yapılabilsin); izleme konum düğmesiyle başlar
+  else if (!yeni.alt && !yeni.bas) yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
+}
+function yolIletisi(yeni: Yol, o: KurSecenek) {
+  if (yeni.duz) return "Yol bilgisi şu an alınamadı; istasyonlar düz hat boyunca gösteriliyor."
+  return o.oto ? "Yoldan çıktığın için yol bulunduğun yerden yeniden hesaplandı." : ""
+}
 function yolUygula(yeni: Yol, o: KurSecenek) {
   yerKapat()
   Object.assign(M, {
     yol: yeni,
-    sort: "yol",
+    // Yenilemede kişinin seçtiği sıralama kalır
+    sort: o.yenile ? M.sort : "yol",
     sel: null,
     group: null,
     shown: PAGE,
@@ -169,20 +186,10 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
   kapatHepsi()
   // Telefonda yalnızca başlık ve menzil çubuğu görünür; yukarı çekince önce süzgeçler, "Listele" ile liste açılır (yenilemede konum korunur)
   if (!o.yenile && !genis()) sheetDurum("peek")
-  if (o.yenile && M.takip) {
-    yolCiz(false)
-    takipMerkez(false)
-  } else {
-    yolCiz(true)
-    M.takip = false
-    clearTimeout(yol.takipT)
-    // Alternatif güzergâh varsa harita hepsini göstermeye devam eder (seçim yapılabilsin); izleme konum düğmesiyle başlar
-    if (!yeni.alt && !yeni.bas) yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
-  }
+  yolGoster(yeni, o)
   refresh()
   if (!o.oto) listeBasi()
-  if (yeni.duz) setMsg("Yol bilgisi şu an alınamadı; istasyonlar düz hat boyunca gösteriliyor.")
-  else if (o.oto) setMsg("Yoldan çıktığın için yol bulunduğun yerden yeniden hesaplandı.")
+  setMsg(yolIletisi(yeni, o))
 }
 
 const COK_YAKIN_M = 3000
@@ -192,33 +199,66 @@ const yolOlayi = (o: KurSecenek) => {
 }
 async function baslangicYeri(o: KurSecenek) {
   if (o.bas) return o.bas
-  yolMsg("Konumun alınıyor…", false, true)
-  await konumTaze()
-  return M.me
-}
-/** Bulunulan (ya da söylenen) yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
-export async function yolKur(y: Yer, o: KurSecenek = {}) {
-  if (!y || yol.kuruluyor || !Number.isFinite(y.lat)) return
-  yol.kuruluyor = true
-  try {
-    const bas = await baslangicYeri(o)
-    if (!bas) return yolMsg("Rota bulunduğun yerden başlar: konumuna izin vermelisin.", true)
-    if (mesafe(bas, y) < COK_YAKIN_M) return yolMsg(`${y.ad} zaten çok yakın (3 km'den az).`, true)
-    yolMsg(o.yenile ? "" : "Yol hesaplanıyor…", false, true)
-    an("filtre", yolOlayi(o))
-    const r = await rotaAl(bas, [y.lat, y.lon])
-    if (o.oto && !r) return
-    yolUygula(yolOlustur(y, bas, r, o), o)
-  } finally {
-    yol.kuruluyor = false
-  }
+  yolMsg("Konumun alınıyor…", false, !o.takip)
+  const canli = await konumTaze()
+  return canli || !o.takip ? M.me : null
 }
 
+/** Önizlemede bulunulan yer yola bu kadar yakınsa yol yeniden istenmez, aynı güzergâh takip edilir. */
+const YOLDA_M = 500
+/** Önizleme canlı takibe döner; süzgeçler, sapmalar, seçilen güzergâh ve kalan menzil kalır. Yoldan uzaksa false. */
+function onizlemedenSur() {
+  const y = M.yol
+  if (!y?.bas || !M.me || izdusum(y.p, y.kum, M.me)[1] > YOLDA_M) return false
+  const km = menzilKalan(y)
+  y.bas = undefined
+  yolIlerle(y)
+  menzilKoy(y, km)
+  setMsg("")
+  takipBasla(false)
+  konumYenile()
+  return true
+}
+
+async function kurVeUygula(y: Yer, o: KurSecenek, gecerli: () => boolean) {
+  const bas = await baslangicYeri(o)
+  if (!gecerli()) return
+  if (!bas) return yolMsg("Rota bulunduğun yerden başlar: konumuna izin vermelisin.", true)
+  if (o.takip && onizlemedenSur()) return
+  if (mesafe(bas, y) < COK_YAKIN_M) return yolMsg(`${y.ad} zaten çok yakın (3 km'den az).`, true)
+  yolMsg(o.yenile ? "" : "Yol hesaplanıyor…", false, true)
+  an("filtre", yolOlayi(o))
+  const r = await rotaAl(bas, [y.lat, y.lon])
+  if (gecerli()) yanitUygula(y, bas, r, o)
+}
+/** Yenilemede yol alınamazsa eski yol kalır. */
+function yanitUygula(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek) {
+  if (r || !o.yenile) yolUygula(yolOlustur(y, bas, r, o), o)
+  else if (!o.oto) setMsg("Yol bilgisi şu an alınamadı; eski yol duruyor.")
+}
+/**
+ * Bulunulan (ya da söylenen) yerden seçilen yere yolu kurar; yenilemede yol alınamazsa eski yol kalır. Süren aynı istek
+ * yinelenmez; başka yere yol istenirse, yol kapatılırsa ya da değişirse eski yanıt yok sayılır.
+ */
+export async function yolKur(y: Yer, o: KurSecenek = {}) {
+  if (!y || !Number.isFinite(y.lat)) return
+  const ne = [y.lat, y.lon, o.bas?.lat, o.bas?.lon].join()
+  if (yol.ne === ne) return
+  yol.ne = ne
+  const sira = ++yol.sira
+  const eski = M.yol
+  try {
+    await kurVeUygula(y, o, () => sira === yol.sira && (!o.yenile || M.yol === eski))
+  } finally {
+    if (sira === yol.sira) yol.ne = ""
+  }
+}
 export function yolYenile(oto = false) {
-  if (!M.yol?.yer) return
+  const y = M.yol
+  if (!y?.yer) return
   kapatHepsi()
   yol.yenT = Date.now()
-  void yolKur(M.yol.yer, { yenile: true, oto, kor: M.yol.kor })
+  void yolKur(y.yer, { yenile: true, oto, takip: !!y.bas, kor: y.kor })
 }
 
 const DISARI_BEKLE_MS = 60_000
@@ -236,11 +276,18 @@ function yolDisariKontrol() {
     y.disariT = simdi
     return
   }
-  if (simdi - y.disariT > DISARI_BEKLE_MS && simdi - yol.yenT > YENILEME_ARASI_MS && !yol.kuruluyor) yolYenile(true)
+  if (simdi - y.disariT > DISARI_BEKLE_MS && simdi - yol.yenT > YENILEME_ARASI_MS && !yol.ne) yolYenile(true)
 }
+const SICRAMA_BEKLE_MS = 2000
 konumDinle(() => {
-  if (!M.yol) return
-  yolIlerle(M.yol)
+  const y = M.yol
+  if (!y) return
+  if (yolIlerle(y) && !yol.onayT)
+    yol.onayT = window.setTimeout(() => {
+      yol.onayT = 0
+      yolOnayla(y)
+      konumYenile()
+    }, SICRAMA_BEKLE_MS)
   yolDisariKontrol()
   if (M.takip && M.map) takipMerkez(false)
 })
@@ -272,23 +319,7 @@ function yolAltSec(i: number) {
   clearTimeout(yol.takipT)
   const a = o.alt[i]
   const { ad, yer, bas, kor, alt } = o
-  const yeni: Yol = {
-    ad,
-    yer,
-    bas,
-    kor,
-    alt,
-    menzilSon: null,
-    duz: false,
-    km: a.km,
-    dk: a.dk,
-    p: a.p,
-    ai: i,
-    m: new Map(),
-    kum: [],
-    sap: new Map(),
-  }
-  yolHazirla(yeni)
+  const yeni = yolHazirla({ ad, yer, bas, kor, alt, duz: false, km: a.km, dk: a.dk, p: a.p, ai: i })
   menzilAktar(o, yeni)
   Object.assign(M, { yol: yeni, sel: null, group: null, shown: PAGE })
   sapmaTumu()
@@ -360,6 +391,8 @@ function yolCiz(sigsin = true) {
 }
 
 export function yolKaldir(yenile = true) {
+  yol.sira++
+  yol.ne = ""
   if (!M.yol) return
   M.yol = null
   if (M.sort === "yol") M.sort = "yakin"
@@ -372,8 +405,8 @@ export function yolKaldir(yenile = true) {
   refresh()
 }
 
-/** Konum düğmesi: yol üstündeyse rotayı izler, değilse konuma gider. */
+/** Konum düğmesi: yol üstündeyse rotayı izler; değilse ve önizlemede yalnızca konuma gider. */
 export function konumDugme() {
-  if (M.yol && M.me) takipBasla(true)
+  if (M.yol && !M.yol.bas && M.me) takipBasla(true)
   else locate(false)
 }

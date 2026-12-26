@@ -32,6 +32,14 @@ Bu projede uygulanan başlıca kurallar:
 - Alt çubuktaki bölümler (harita, kampanyalar, profil) ilk açılıştan sonra bellekte kalır (`<Activity>`): gizliyken efektleri durur, görününce yeniden çalışır. Bölüm görünür olunca değişmiş olabilecek şeyi (profil, boyut) efektinde denetler; gizliyken iş (konum izleme gibi) yapmaz. Rota ve geri bildirim her girişte adresteki bilgiyle yeniden kurulur.
 - Bütün bölümlerin stilleri aynı belgede birlikte bulunur. Bir bölüme özgü stil dosyası yalnızca o bölümün sarmalayıcısında geçerli olmalı: kurallar `:where(.b-<bölüm>, …) { … }` içine yazılır (bkz. `kampanyalar.css`, `profil.css`). Bölüm çubuğu, yardım kartı ve bilgi kutusu kabukta tek kez çizilir.
 
+## Yol üstünde GPS takibi (26 Aralık 2026)
+
+- Yoldaki yer, istasyonlar ve kalan yol aynı ölçekle (yol hizmetinin verdiği km) ölçülür: `cekirdek/yolHesap.ts`. İstasyon 100 m (ve konumun hata payı, en çok 200 m) geride kalınca öneriden çıkar, gerçek geri dönüşte yeniden gelir; kalıcı geçildi listesi tutulmaz.
+- 30 m'den kısa geri kayma ve tek konumluk sıçrama ilerlemeyi değiştirmez; sıçrama 2 saniye içinde yalanlanmazsa kabul edilir. Uzun atlamalı testlerde sonuç bu yüzden yoklanarak okunur.
+- Başlangıcı söylenen yol önizlemedir, araçla değişmez. Takip yalnızca "Konumumdan takip et" (ya da "Yolu buradan yenile") ile başlar; konum düğmesi önizlemede yalnızca haritayı ortalar.
+- Yol üstünde mesafe her yerde (liste, kart, asistan) `istUzaklik` ile yazılır; öndeki istasyon `M.view` sırasından alınır, `M.filtered` veri dosyasının sırasındadır.
+- Testler: `yolHesap.test.ts`, `e2e/yol-gps.spec.ts`.
+
 ## Kalite kapısı
 
 `node kalite/kapi.mjs` (ya da `app/` içinde `npm run kalite`) web sitesi kodunu (`app/`, `site/`, `worker/`, `kalite/`) sırayla denetler: susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint, stylelint, html-validate, jscpd, knip, legacy-scan (modern-web), vitest. `--derle` ayrıca üretim derlemesini ve paket boyutu bütçesini çalıştırır; `--sadece=<ad>` geliştirirken tek adımı çalıştırır (tam geçiş sayılmaz). Kampanya görselleri, videolar ve `tools/` kapsam dışıdır.

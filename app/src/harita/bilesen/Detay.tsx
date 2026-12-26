@@ -12,7 +12,7 @@ import { M, motor, useHarita } from "../cekirdek/depo"
 import { detayHazirla, duygSec } from "../cekirdek/detay"
 import type { HIst } from "../cekirdek/tipler"
 import { sapmaTxt } from "../cekirdek/sapma"
-import { yolIleriTxt } from "../cekirdek/yol"
+import { yolYonTxt } from "../cekirdek/yolHesap"
 import { DetayBilgi } from "./DetayBilgi"
 import { canliCalisiyor, soketOzeti, useDurum, type SoketOzet } from "./DetayDurum"
 import { Kampanyalar } from "./DetayKampanya"
@@ -192,7 +192,7 @@ function Ekler({ s, yol }: { s: HIst; yol: boolean }) {
       )}
       {yk !== null && (
         <EkSatir ad="Yolda" simge="s-yol">
-          <span>{yolIleriTxt(yk)}</span> ileride · <span>{sapmaTxt(s)}</span>
+          <span>{yolYonTxt(yk)}</span> · <span>{sapmaTxt(s)}</span>
         </EkSatir>
       )}
       {web && (

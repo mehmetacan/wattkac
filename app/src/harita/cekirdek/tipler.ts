@@ -79,6 +79,9 @@ export type Yol = {
   sap: Map<string, Sapma>
   /** Bulunulan yerin yol boyunca konumu, metre. */
   ilk?: number
+  /** İlerlemenin son doğrulandığı an ve sıçrama sayıldığı için onay bekleyen ilerleme, metre. */
+  ilkT?: number
+  aday?: number
   disari?: boolean
   disariT?: number
   bek?: number

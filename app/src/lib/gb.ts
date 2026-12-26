@@ -1,31 +1,15 @@
 // Geri bildirim takibi: gönderilenler bu cihazda {id, kod, m (mesajın başı), t}
 // olarak tutulur (en çok 10, 90 gün). Sayfa açılınca sunucuya yalnızca id + kod sorulur; panelde "Çözüldü" yapılmışsa yanıt metniyle
 // teşekkür kartı çıkar ve kayıt silinir.
+import { jsonOku, jsonYaz, oku } from "./depo"
+
 const GB_LS = "wk.gb"
 type Gb = { id: string; kod: string; m: string; t: number }
-const lsGet = (k: string) => {
-  try {
-    return localStorage.getItem(k)
-  } catch {
-    return null
-  }
-}
-const lsSet = (k: string, v: string) => {
-  try {
-    localStorage.setItem(k, v)
-  } catch {
-    /* yok */
-  }
-}
 const gbListe = (): Gb[] => {
-  try {
-    const a = JSON.parse(lsGet(GB_LS) || "[]")
-    return Array.isArray(a) ? a.filter(x => x && x.id && x.kod && Date.now() - x.t < 90 * 864e5) : []
-  } catch {
-    return []
-  }
+  const a = jsonOku(GB_LS)
+  return Array.isArray(a) ? (a as Gb[]).filter(x => x && x.id && x.kod && Date.now() - x.t < 90 * 864e5) : []
 }
-const gbYaz = (a: Gb[]) => lsSet(GB_LS, JSON.stringify(a.slice(-10)))
+const gbYaz = (a: Gb[]) => jsonYaz(GB_LS, a.slice(-10))
 export const gbKaydet = (x: Gb) => gbYaz([...gbListe(), x])
 export function gbKodUret() {
   const b = crypto.getRandomValues(new Uint8Array(24))
@@ -41,7 +25,7 @@ export async function gbKontrol(): Promise<{
 } | null> {
   const a = gbListe()
   if (!a.length) {
-    if (lsGet(GB_LS)) gbYaz([])
+    if (oku(GB_LS)) gbYaz([])
     return null
   }
   try {

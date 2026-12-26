@@ -24,7 +24,7 @@ import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
 import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
-import { konumDugme, korAd, yolKaldir, yuAc } from "../cekirdek/yol"
+import { konumDugme, korAd, yolKaldir, yolYenile, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
 const INDIRIM: ["kbk" | "kuy", string, string][] = [
@@ -90,6 +90,16 @@ function YolCipi({ n }: { n: number }) {
     </Cip>
   )
 }
+
+/** Başka yerden başlayan yol önizlemedir: araç ilerledikçe değişmez. Kişi isterse bulunduğu yerden takip başlar. */
+const Onizleme = () => (
+  <div className="fchip onz">
+    <span>Önizleme</span>
+    <button type="button" className="btn" onClick={() => yolYenile()}>
+      Konumumdan takip et
+    </button>
+  </div>
+)
 
 /** Alt penceredeki süzgeçler (yarım konum yoksa tam açılır). */
 const suzgecleriAc = () => sheetDurum(panelSirasi()[1])
@@ -180,6 +190,7 @@ export function FiltreCipleri() {
     yol: M.yol,
     ai: M.yol?.ai,
     kor: M.yol?.kor,
+    bas: M.yol?.bas,
     kamp: kampSecili(),
     uyg: M.f.uyg,
     ag: M.f.brands,
@@ -190,6 +201,7 @@ export function FiltreCipleri() {
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
       {x.yol && <YolCipi n={x.n} />}
+      {x.bas && <Onizleme />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
       <CevreCipi f={x.f} />

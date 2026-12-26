@@ -11,7 +11,7 @@ import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
 import { listeHazirla } from "./liste"
 import type { Filtre, HIst, Sayim, Siralama } from "./tipler"
-import { yolIcinde } from "./yolHesap"
+import { yolGecti, yolIcinde } from "./yolHesap"
 
 /** Masaüstünde listenin kapladığı sol şerit, piksel. */
 export const YAN_PANEL = 414
@@ -198,23 +198,25 @@ function sayVeSuz(x: Suzgec) {
 }
 
 type Karsilastir = (x: HIst, y: HIst) => number
+/** Yol üstünde yol sırası, değilse uzaklık. */
+const yakinlik: Karsilastir = (x, y) => (M.yol ? (x.yk ?? 0) - (y.yk ?? 0) : x.d - y.d)
 /** Değeri olmayanlar sona; eşitlikte yakın olan önce. */
 const gore =
   (f: (s: HIst) => number | null, yon = 1): Karsilastir =>
   (x, y) => {
     const a = f(x)
     const b = f(y)
-    if (a === null || b === null) return +(a === null) - +(b === null) || x.d - y.d
-    return yon * (a - b) || x.d - y.d
+    if (a === null || b === null) return +(a === null) - +(b === null) || yakinlik(x, y)
+    return yon * (a - b) || yakinlik(x, y)
   }
 const fiyat = (s: HIst) => s.final
 const kartli = (s: HIst) => (s.deal ? s.deal.v : s.final)
 const SIRALAMA: Record<Siralama, Karsilastir> = {
-  yol: (x, y) => (x.yk ?? 0) - (y.yk ?? 0),
-  yakin: (x, y) => x.d - y.d,
+  yol: yakinlik,
+  yakin: yakinlik,
   ucuz: gore(fiyat),
   pahali: gore(fiyat, -1),
-  guc: (x, y) => (y.kw || 0) - (x.kw || 0) || x.d - y.d,
+  guc: (x, y) => (y.kw || 0) - (x.kw || 0) || yakinlik(x, y),
   kamp: gore(kartli),
 }
 
@@ -236,6 +238,13 @@ export function bekleyeniYap() {
   if (odakla) odak(false)
 }
 
+/** Süzgeç dışında kalan istasyonun kartı kapanır; yolda yanından geçilen açık kalır, geride olduğu yazar. */
+function acikKart() {
+  const s = M.byId.get(M.sel ?? "")
+  if (s && (M.filtered.includes(s) || (M.yol && yolGecti(M.yol, s.id)))) prep(s)
+  else M.sel = null
+}
+
 /** Filtreleri, sayıları, listeyi ve işaretleri yeniden hesaplar. */
 export function refresh() {
   if (!M.map || !E.map) return
@@ -251,10 +260,10 @@ export function refresh() {
   M.zincirCnt = t.zc
   M.brands = [...t.bc].toSorted((x, y) => y[1] - x[1] || trSira(x[0], y[0]))
   for (const s of list) prep(s)
-  if (M.sort === "yol" && !M.yol) M.sort = "yakin"
+  if (M.sort === "yol" || M.sort === "yakin") M.sort = M.yol ? "yol" : "yakin"
   M.view = sirali(list)
   M.hesap++
-  if (M.sel && !M.filtered.some(s => s.id === M.sel)) M.sel = null
+  acikKart()
   renderMarkers()
   listeHazirla()
   degisti()

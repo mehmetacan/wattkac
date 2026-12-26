@@ -52,7 +52,8 @@ export const M = {
   sel: null as string | null,
   group: null as string[] | null,
   ucuzId: null as string | null,
-  me: null as { lat: number; lon: number } | null,
+  /** Kişinin konumu; dog: konumun doğruluğu, metre. */
+  me: null as { lat: number; lon: number; dog?: number } | null,
   meYon: null as number | null,
   center: { ...VARSAYILAN_MERKEZ },
   yer: null as Yer | null,

@@ -33,6 +33,17 @@ const kucukTablo: Plugin = {
   resolveId: (id, kim) => (id === "./tables.js" && kim && /[\\/]cn[\\/]dist[\\/]index/.test(kim) ? TABLO : null),
 }
 
+/** Küçültme sonrası parçalarda kalan "empty css" ve "@__PURE__" açıklamaları silinir (tarayıcı için anlamsız). */
+const aciklamasiz: Plugin = {
+  name: "wk-aciklamasiz",
+  apply: "build",
+  enforce: "post",
+  generateBundle(_, paket) {
+    for (const d of Object.values(paket))
+      if (d.type === "chunk") d.code = d.code.replaceAll(/\/\* (?:empty css|@__PURE__) *\*\//g, "")
+  },
+}
+
 export default defineConfig({
   // Çok sayfalı: her taşınan bölüm kendi adresinde (rota/index.html → /rota/, harita/index.html → /harita/).
   // Yayın iş akışı dist/ içeriğini site/'a kopyalar; ortak dosyalar /app-assets/ altında (site/ ile çakışmaz).
@@ -66,7 +77,8 @@ export default defineConfig({
       },
     },
   },
-  plugins: [cnTablo({ content: ["src/**/*.{ts,tsx}"], out: TABLO }), kucukTablo, react(), tailwindcss()],
+  plugins: [cnTablo({ content: ["src/**/*.{ts,tsx}"], out: TABLO }), kucukTablo, react(), tailwindcss(), aciklamasiz],
+  worker: { plugins: () => [aciklamasiz] },
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "./src") } },
   server: {
     port: 5173,

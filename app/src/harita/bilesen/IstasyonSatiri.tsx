@@ -2,7 +2,7 @@
 // değişiklik `hesap` sayacından anlaşılır.
 import { memo } from "react"
 import { IC } from "@/components/simge"
-import { sayi, uzaklik } from "@/lib/bicim"
+import { sayi } from "@/lib/bicim"
 import { cevre, logoMu } from "@/lib/cevre"
 import { pretty, siniflar } from "@/lib/metin"
 import type { Kamp } from "@/motor/kampanya"
@@ -12,7 +12,7 @@ import { kampAraci } from "../cekirdek/kampanya"
 import { selectStation } from "../cekirdek/secim"
 import type { HIst } from "../cekirdek/tipler"
 import { sapmaTxt } from "../cekirdek/sapma"
-import { yolIleriTxt } from "../cekirdek/yol"
+import { istUzaklik } from "../cekirdek/yolHesap"
 
 const DURUM_AD: Record<string, string> = {
   bos: "Müsait",
@@ -105,16 +105,6 @@ function Fiyat({ s, kartli }: { s: HIst; kartli: boolean }) {
   )
 }
 
-function Uzaklik({ s, yol }: { s: HIst; yol: boolean }) {
-  if (yol && s.yk !== null)
-    return (
-      <span className="ds" title={`Yol boyunca ${yolIleriTxt(s.yk)} ileride`}>
-        {yolIleriTxt(s.yk)}
-      </span>
-    )
-  return <span className="ds">{uzaklik(s.d)}</span>
-}
-
 type Oz = {
   s: HIst
   /** Fiyat ya da filtre hesabı sayacı (yeniden çizim için). */
@@ -177,7 +167,7 @@ function Satir({ s, secili, ucuz, kartli, yol, durum, sec = selectStation }: Oz)
         <AltSatir s={s} sapma={yol && s.ys !== null} />
       </div>
       <div className="sr">
-        <Uzaklik s={s} yol={yol} />
+        <span className="ds">{istUzaklik(s)}</span>
         <Fiyat s={s} kartli={kartli} />
       </div>
     </button>

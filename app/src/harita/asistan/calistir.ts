@@ -18,6 +18,7 @@ import { akimUyar, bastan, odak, sirali } from "../cekirdek/suzme"
 import type { HIst, Yer } from "../cekirdek/tipler"
 import { rotaLink, yerAc, yerCoz, yerKapat } from "../cekirdek/yer"
 import { yolKaldir, yolSapma } from "../cekirdek/yol"
+import { istUzaklik } from "../cekirdek/yolHesap"
 import { ad, baskaBul, baskaYazi, kapaliMi, tamAd } from "./baska"
 import type { Komut } from "./istek"
 import { durumBekle, kartVar, markalar, musaitSuz, siraSec, suz } from "./komutSuz"
@@ -58,7 +59,8 @@ const bag = {
   not: "",
 }
 
-const kaynak = () => (M.yol ? M.filtered : M.view)
+/** Yol üstünde liste bütün yolu kapsar ve sırası yol sırasıdır (ya da seçilen sıralama). */
+const kaynak = () => M.view
 
 function goster(yazi: string, l = kaynak()): Sonuc {
   bag.l = l.slice(0, KART).map(prep)
@@ -250,7 +252,10 @@ function karsilastir() {
     return v ? ad(v) : "bilinmiyor"
   }
   const guclu = enAz(s => (s.kw ? -s.kw : null))
-  return goster(`En yakın: ${enAz(s => s.d)}. En ucuz: ${enAz(gosterilenFiyat)}. En güçlü: ${guclu}.`, l)
+  return goster(
+    `En yakın: ${enAz(s => (M.yol ? s.yk : s.d))}. En ucuz: ${enAz(gosterilenFiyat)}. En güçlü: ${guclu}.`,
+    l,
+  )
 }
 
 /** Eklenen duraklarla rota planı; plan onları duraklara zorlar. */
@@ -266,7 +271,9 @@ function durakEkle(k: Komut) {
   const s = hedef(k)
   if (!yer) return { yazi: "Durak eklemek için önce yola çık, ör. “Ankara'ya gidiyorum”." }
   if (!s) return ONCE_ARA
-  if (bag.yer !== yer) Object.assign(bag, { yer, duraklar: [] })
+  // Yol yeniden hesaplanınca yer nesnesi yenilenir; varış aynıysa eklenen duraklar kalır
+  if (bag.yer?.lat !== yer.lat || bag.yer.lon !== yer.lon) bag.duraklar = []
+  bag.yer = yer
   bag.duraklar = [...new Set([...bag.duraklar, s.id])]
   return rotaYaniti(yer, `${ad(s)} durak olarak eklendi (${bag.duraklar.length} durak). Rotayı planlayınca yer alır.`)
 }
@@ -363,7 +370,7 @@ const yolluFiyat = (s: HIst) => (gosterilenFiyat(s) ?? Infinity) + (s.d / 1000) 
 
 /** Haritada görünmese de çevredeki istasyonlar; fiyat aranıyorsa uzaklık da hesaba katılır. */
 function cevredekiler(uygun: (s: HIst) => boolean) {
-  if (M.yol) return M.filtered
+  if (M.yol) return M.view.filter(uygun)
   const o = referans()
   for (const r of UFUK) {
     const l = M.filtered.filter(s => uygun(s) && mesafe(o, s) <= r).map(prep)
@@ -389,7 +396,7 @@ async function secilen(k: Komut, l: HIst[]) {
 function neden(k: Komut, s: HIst) {
   const v = gosterilenFiyat(s)
   if (!fiyatli() || v === null) return ""
-  const yer = `${tamAd(s)}, ${uzaklik(s.d)}: `
+  const yer = `${tamAd(s)}, ${istUzaklik(s)}: `
   const c = M.sort === "kamp" && s.deal?.c
   if (c)
     return `${yer}kartınla ${sayi(v)} TL/kWh (liste fiyatı ${sayi(s.price?.v ?? v)}). ${kampAraci(c)}, ${c.big}: ${c.det}.`
@@ -408,7 +415,7 @@ const uyariMi = (k: Komut) => musaitsiz(k) || k.yapilamayan.length > 0 || k.niye
 function tekYazi(k: Komut, s: HIst, yazi: string) {
   if (TEK.has(k.niyet)) return ""
   if (k.banka.length && !kartVar(k))
-    return `${tamAd(s)}, ${uzaklik(s.d)}. ${yazi} Bu banka profilinde seçili değil; seçersen kartlı fiyatı da görürsün.`
+    return `${tamAd(s)}, ${istUzaklik(s)}. ${yazi} Bu banka profilinde seçili değil; seçersen kartlı fiyatı da görürsün.`
   return neden(k, s) || (k.niyet === "FIND_CAMPAIGN" ? yazi : "")
 }
 

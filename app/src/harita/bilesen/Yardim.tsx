@@ -21,12 +21,6 @@ const Cizgi = ({ children }: { children: ReactNode }) => (
     {children}
   </span>
 )
-const KartSimge = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
-    <path d="M2.5 10h19" />
-  </svg>
-)
 
 const EKRAN: [ReactNode, string, string][] = [
   [
@@ -61,7 +55,9 @@ const EKRAN: [ReactNode, string, string][] = [
   ],
   [
     <Pin key="p">
-      <i className="pc bk">{KartSimge}</i>
+      <i className="pc bk">
+        <U id="c-kart" />
+      </i>
     </Pin>,
     "Banka kartı kampanyası",
     "Sarı kart rozeti: bu ağda geçerli kart kampanyası var.",

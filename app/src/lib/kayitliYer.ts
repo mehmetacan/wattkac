@@ -1,6 +1,7 @@
 // Kayıtlı yerler (Ev, İşyeri, Okul, adı verilen diğer yerler). Ev adresi kişisel bilgidir: yalnızca bu cihazda
 // (localStorage) tutulur; hesaba, profil koduna ya da sunucuya gitmez.
 import { useEffect, useState } from "react"
+import { jsonOku, jsonYaz } from "./depo"
 
 export type KTur = "ev" | "is" | "okul" | "diger"
 export type KYer = {
@@ -31,26 +32,16 @@ const gecerli = (x: Ham): x is KYer =>
   typeof x.lat === "number" &&
   typeof x.lon === "number" &&
   Math.abs(x.lat) <= 90 &&
-  Math.abs(x.lon) <= 180 &&
-  Number.isFinite(x.lat) &&
-  Number.isFinite(x.lon)
+  Math.abs(x.lon) <= 180
 export function kayitliOku(): KYer[] {
-  try {
-    const l: unknown = JSON.parse(localStorage.getItem(ANAH) || "[]")
-    if (!Array.isArray(l)) return []
-    return (l as Ham[]).filter(gecerli).map(x => Object.assign(x, { alt: typeof x.alt === "string" ? x.alt : "" }))
-  } catch {
-    return []
-  }
+  const l = jsonOku(ANAH)
+  if (!Array.isArray(l)) return []
+  return (l as Ham[]).filter(gecerli).map(x => Object.assign(x, { alt: typeof x.alt === "string" ? x.alt : "" }))
 }
 function yaz(l: KYer[]) {
   // Ev, İşyeri, Okul önce (bu sırayla), sonra diğerleri
   const s = (y: KYer) => KTUR.findIndex(t => t.tur === y.tur)
-  try {
-    localStorage.setItem(ANAH, JSON.stringify(l.toSorted((a, b) => s(a) - s(b)).slice(0, EN_COK)))
-  } catch {
-    /* yok */
-  }
+  jsonYaz(ANAH, l.toSorted((a, b) => s(a) - s(b)).slice(0, EN_COK))
   window.dispatchEvent(new Event(OLAY))
 }
 const turAdi = (tur: KTur) => KTUR.find(t => t.tur === tur)?.ad ?? ""

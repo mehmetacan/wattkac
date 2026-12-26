@@ -1,5 +1,6 @@
 // Yol üstü hesapları: istasyonların yola uzaklığı, bulunulan yerin yoldaki konumu, sapma sınırı.
-import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, izdusum, mesafe } from "@/lib/konum"
+import { uzaklik } from "@/lib/bicim"
+import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, izdusum, mesafe, type Nokta } from "@/lib/konum"
 import { M } from "./depo"
 import type { HIst, Yol } from "./tipler"
 
@@ -14,21 +15,98 @@ const DISARI_M = 3000
 /** Sapması hesaplanmaya aday: yola dik uzaklığı sınırın içinde. */
 export const yolAday = (r: [number, number], kor: number) => r[1] <= yanUzaklik(kor)
 
-/** Bulunulan yerin yol üzerindeki karşılığı: ilk = baştan kaç metre ilerlendi, disari = yoldan uzakta. */
-export function yolIlerle(yol: Yol) {
-  if (!M.me || yol.bas) return
-  const [boy, uzak] = izdusum(yol.p, yol.kum, M.me)
-  yol.disari = uzak > DISARI_M
-  if (!yol.disari) yol.ilk = boy
-  else yol.ilk ??= 0
+/** İlerleme önce bilinen yerin bu kadar çevresinde aranır: yol kendi yakınından ikinci kez geçiyorsa öbür parçaya atlanmaz. */
+const CEVRE_M = 2000
+/** Çevredeki parça en yakından bu kadar uzak olsa da seçilir (çizgi 40 m'ye sadeleştirilmiş; paralel yön ayrı çizilir). */
+const PARALEL_M = 50
+function yoldakiYer({ p, kum, ilk }: Yol, me: Nokta) {
+  const tum = izdusum(p, kum, me)
+  if (ilk === undefined || Math.abs(tum[0] - ilk) <= CEVRE_M) return tum
+  const parca = [...p.keys()].filter(i => kum[i] <= ilk + CEVRE_M && (kum[i + 1] ?? 0) >= ilk - CEVRE_M)
+  const yakin = izdusum(p, kum, me, parca)
+  return yakin[1] <= tum[1] + PARALEL_M ? yakin : tum
 }
 
-/** Yolun bütün istasyonlara uzaklığı (yol kurulunca bir kez). */
-export function yolHazirla(yol: Yol) {
-  yol.kum = birikimliUzunluk(yol.p)
-  yol.m = cizgiyeYakinlar(yol.p, yol.kum, M.all, YOL_EN_COK)
-  yol.sap = new Map()
+/** Bundan kısa geri kayma GPS oynamasıdır: ilerleme yerinde kalır, liste gidip gelmez. */
+const OYNAMA_M = 30
+/** Doğruluğu bundan kötü konum (baz istasyonu, Wi-Fi) kendi hatası kadar ilerletmez. */
+const KABA_M = 200
+/** Bundan hızlı ilerleme (252 km/sa) ve pay kadar fazlası sıçrama sayılır. */
+const EN_HIZLI_MS = 70
+const SICRAMA_PAYI_M = 200
+
+/** Ani sıçrama ilerletmez, onay bekler (aday); arada eski yerin yakınından konum gelirse unutulur. */
+function ilerlet(yol: Yol, boy: number, t: number, dog: number) {
+  const { ilk = boy, ilkT = 0 } = yol
+  const fark = Math.abs(boy - ilk)
+  const sicradi = fark > SICRAMA_PAYI_M + 2 * dog + (EN_HIZLI_MS * (t - ilkT)) / 1000
+  yol.aday = sicradi ? boy : undefined
+  if (sicradi) return
+  yol.ilkT = t
+  const oynama = boy < ilk || dog > KABA_M ? Math.max(OYNAMA_M, dog) : 0
+  yol.ilk = fark < oynama ? ilk : boy
+}
+
+/**
+ * Bulunulan yerin yol üzerindeki karşılığı: ilk = baştan kaç metre ilerlendi, disari = yoldan uzakta. Gerçek geri
+ * dönüşte ilk azalır, geçilen istasyonlar yeniden öne düşer. İlerleme onay bekliyorsa true döner.
+ */
+export function yolIlerle(yol: Yol, simdi = Date.now()) {
+  if (!M.me || yol.bas) return false
+  const [boy, uzak] = yoldakiYer(yol, M.me)
+  yol.disari = uzak > DISARI_M
+  if (yol.disari) {
+    yol.ilk ??= 0
+    yol.aday = undefined
+  } else ilerlet(yol, boy, simdi, M.me.dog ?? 0)
+  return yol.aday !== undefined
+}
+/** Bekleyen ilerleme, onu yalanlayan konum gelmediyse kabul edilir. */
+export function yolOnayla(yol: Yol, simdi = Date.now()) {
+  yol.ilk = yol.aday ?? yol.ilk
+  yol.ilkT = simdi
+  yol.aday = undefined
+}
+
+/**
+ * İstasyonun yoldaki karşılığı bu kadar geride kalınca geçilmiş sayılır: çizgi 40 m'ye sadeleştirilmiş, istasyon noktası
+ * da tesisin girişinden ayrı olabilir. Konumun kendi hatası (en çok 200 m) eklenir.
+ */
+const GECTI_M = 100
+const gecilen = (m: number) => m < -GECTI_M - Math.min(M.me?.dog ?? 0, KABA_M)
+/** Aracın önündeki istasyona kalan (geçildiyse eksi) yol, metre. */
+const kalan = (y: Yol, boy: number) => boy - (y.ilk ?? 0)
+/** Yoldaki istasyon geçildi mi. */
+export function yolGecti(y: Yol, id: string) {
+  const r = y.m.get(id)
+  return !!r && gecilen(kalan(y, r[0]))
+}
+
+const YANINDA_M = 150
+/** İstasyona yol boyunca mesafe (geçildiyse eksi, metre). Önizlemede baştan ölçülür. */
+export function yolMesafeTxt(m: number) {
+  if (Math.abs(m) < YANINDA_M) return M.yol?.bas ? "Başlangıçta" : "Yanında"
+  return m < 0 ? `${uzaklik(-m)} geride` : uzaklik(m)
+}
+/** Aynı mesafe, yönüyle. */
+export function yolYonTxt(m: number) {
+  const t = yolMesafeTxt(m)
+  if (m < YANINDA_M) return t
+  return M.yol?.bas ? "Başlangıçtan " + t : t + " ileride"
+}
+/** İstasyonun gösterilen uzaklığı: yol üstünde yol boyunca, değilse kuş uçuşu. Liste, kart ve asistan bunu yazar. */
+export const istUzaklik = (s: HIst) => (M.yol && s.yk !== null ? yolMesafeTxt(s.yk) : uzaklik(s.d))
+
+type YeniYol = Omit<Yol, "m" | "kum" | "sap" | "menzilSon"> & { menzilSon?: number | null }
+/** Yolun uzunluk ölçüsü ve bütün istasyonların yola uzaklığı (yol kurulunca ve istasyonlar yüklenince). */
+export function yolHazirla(y: YeniYol): Yol {
+  // Çizgi sadeleştirildiği için yoldan kısadır: istasyonlar, araç ve kalan yol hizmetin verdiği uzunlukla ölçülür
+  const cizgi = birikimliUzunluk(y.p)
+  const kum = cizgi.map(x => (x * y.km * 1000) / cizgi[cizgi.length - 1])
+  const m = cizgiyeYakinlar(y.p, kum, M.all, YOL_EN_COK)
+  const yol: Yol = Object.assign(y, { menzilSon: y.menzilSon ?? null, kum, m, sap: new Map() })
   yolIlerle(yol)
+  return yol
 }
 
 /** Yol boyunca `m` metredeki nokta: [enlem, boylam, yön]. */
@@ -64,8 +142,7 @@ export function menzilAktar(eski: Yol, yeni: Yol) {
 export function yolIcinde(y: Yol, s: HIst) {
   const r = y.m.get(s.id)
   if (!r || !yolAday(r, y.kor)) return false
-  const ileri = r[0] - (y.ilk || 0)
-  if (ileri < -1000 || (y.menzilSon !== null && r[0] > y.menzilSon)) return false
+  if (gecilen(kalan(y, r[0])) || (y.menzilSon !== null && r[0] > y.menzilSon)) return false
   const sp = y.duz ? false : y.sap.get(s.id)
   if (Array.isArray(sp)) return sp[0] <= y.kor
   return sp === false && r[1] * 2 <= y.kor

@@ -3,14 +3,13 @@
 import { useState, type ReactNode } from "react"
 import { IC, U } from "@/components/simge"
 import { markaStili } from "@/lib/marka"
+import { sayi } from "@/lib/bicim"
+import { safeUrl } from "@/lib/metin"
 import { an } from "@/lib/olay"
 import { ALL, gunOk, gunTxt } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 import { kalanYazi, kartKid, yeniMi } from "./durum"
 import { ortakSatir, type Grup } from "./gruplar"
-
-const safeUrl = (u?: string) => (u && /^https?:\/\//i.test(u) ? u : "#")
-const fiyat = (v: number) => v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 /** Bankaların rengi (logo yerine, kısa adla). Şarj ağları ve uygulamalar haritadaki marka renginden gelir. */
 const BANKA: Record<string, string> = {
@@ -53,7 +52,7 @@ function listeCizgi(K: Motor, c: Kamp, h?: string): ReactNode {
     out.push(
       h.slice(son, m.index),
       <span key={m.index}>
-        {m[1]} <s>{fiyat(l)}</s> {m[2]} TL/kWh
+        {m[1]} <s>{sayi(l)}</s> {m[2]} TL/kWh
       </span>,
     )
     son = m.index + m[0].length

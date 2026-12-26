@@ -71,6 +71,12 @@ function ListeBaslik() {
   )
 }
 
+/** Kaydırıcı bırakıldı. Güncel değer okunur: arada başka tuşa basıldıysa eskisine dönülmesin. */
+const bitti = () =>
+  setTimeout(() => {
+    if (YMZ.surukle && M.yol) menzilSec(menzilIndeks(M.yol), true)
+  }, 50)
+
 /** Yol üstü menzil çubuğu (listenin kaydırılan bölümünün dışında). */
 function Menzil() {
   const x = useHarita(() => {
@@ -79,10 +85,6 @@ function Menzil() {
     return { n: menzilAdim(y).length, i: menzilIndeks(y), yazi: menzilYazi(y) }
   })
   if (!x) return null
-  const bitti = () =>
-    setTimeout(() => {
-      if (YMZ.surukle) menzilSec(x.i, true)
-    }, 50)
   return (
     <div className="ymz" id="sh-mz">
       <label htmlFor="mz">
