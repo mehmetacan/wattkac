@@ -1,17 +1,17 @@
 {
-"guncelleme": "2026-12-25",
+"guncelleme": "2026-12-26",
 "ozet": {
 "denetlenen": {
-"e": 13339,
+"e": 13337,
 "r": 6901,
 "o": 805,
-"c": 2228
+"c": 2226
 },
 "isaretlenen": {
 "e": {
-"ilce_uyumsuz": 130,
+"ilce_uyumsuz": 128,
 "il_uyumsuz": 14,
-"il_uzak": 34,
+"il_uzak": 32,
 "turkiye_disi": 1,
 "bozuk": 1
 },
@@ -28,17 +28,17 @@
 }
 },
 "duzeltme": {
-"yer_degistirme": 24,
+"yer_degistirme": 23,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 26,
+"kaynak": 25,
 "adres": 1,
 "ilce_merkezi": 5,
-"cikarildi": 11,
+"cikarildi": 10,
 "birakildi": 6
 },
 "korunan": {
-"ilce_uyumsuz": 111,
+"ilce_uyumsuz": 110,
 "il_uyumsuz": 5,
 "ad_yeri": 1,
 "diger_kaynak_il": 78
@@ -340,19 +340,6 @@
 "neden": "il_uzak"
 },
 {
-"id": "ŞRJ/22366",
-"kaynak": "e",
-"ad": "AFŞİN GO PETROL",
-"il": "Kahramanmaraş",
-"eski": [
-39.915422,
-38.24733
-],
-"yeni": null,
-"kural": "cikarildi",
-"neden": "il_uzak"
-},
-{
 "id": "ŞRJ/6610",
 "kaynak": "e",
 "ad": "LADİK GÖKKUŞAĞI RESTORANT",
@@ -426,8 +413,8 @@
 28.101666
 ],
 "yeni": [
-41.0005,
-28.6575
+41.001,
+28.657
 ],
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
@@ -703,24 +690,6 @@
 "km": 27.4
 },
 {
-"id": "ŞRJ/22399",
-"kaynak": "e",
-"ad": "ÇORLU PİR SULTAN PARKI",
-"il": "Tekirdağ",
-"eski": [
-41.092919,
-27.511268
-],
-"yeni": [
-41.1581,
-27.8536
-],
-"kural": "kaynak",
-"neden": "ilce_uyumsuz",
-"dayanak": "ocm517455",
-"km": 29.6
-},
-{
 "id": "ŞRJ/22463",
 "kaynak": "e",
 "ad": "ÇORLU MASAL PARK",
@@ -935,23 +904,6 @@
 "neden": null,
 "dayanak": "astorc96fb59f-77de-434b-99c6-8b695d4d6a64",
 "km": 3.2
-},
-{
-"id": "ŞRJ/17168",
-"kaynak": "e",
-"ad": "FOLEYA TATİL KÖYÜ",
-"il": "Trabzon",
-"eski": [
-39.757842,
-40.98513
-],
-"yeni": [
-40.98513,
-39.757842
-],
-"kural": "yer_degistirme",
-"neden": "il_uzak",
-"km": 171.6
 },
 {
 "id": "ŞRJ/20235",
