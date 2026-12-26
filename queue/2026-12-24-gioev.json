@@ -9,10 +9,10 @@
     "tur": "resmi"
    }
   ],
-  "durum": "hata",
+  "durum": "iptal",
   "deneme": 3,
   "ig_media_id": null,
-  "hata": "HTTP 400: Only photo or video can be accepted as media type.",
+  "hata": "24 Aralık'ta paylaşılamadı (görsel, çalışmanın başladığı sürümde yoktu: Only photo or video can be accepted as media type); yerine queue/2026-12-25-gioev-tekrar.json 25 Aralık'ta paylaşıldı",
   "id": "gioev_yilbasi_post",
   "tip": "karusel",
   "zaman": "2026-12-24T12:00:00+03:00",
@@ -42,10 +42,10 @@
     "tur": "resmi"
    }
   ],
-  "durum": "hata",
+  "durum": "iptal",
   "deneme": 3,
   "ig_media_id": null,
-  "hata": "HTTP 400: Only photo or video can be accepted as media type.",
+  "hata": "24 Aralık'ta paylaşılamadı (görsel, çalışmanın başladığı sürümde yoktu: Only photo or video can be accepted as media type); yerine queue/2026-12-25-gioev-tekrar.json 25 Aralık'ta paylaşıldı",
   "id": "gioev_yilbasi_hikaye",
   "tip": "hikaye",
   "zaman": "2026-12-24T14:00:00+03:00",
