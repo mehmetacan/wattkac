@@ -9,9 +9,13 @@ const BOS = {
   baslangic: null,
   varis: "İstanbul",
   yer: null,
+  ara: [],
+  molaYeri: null,
   sarj: null,
   hedefSarj: null,
   varisSarj: null,
+  istasyonSarj: null,
+  hiz: null,
   menzilKm: null,
   kwh: null,
   akim: null,
@@ -93,6 +97,14 @@ test("rota: araç kayıtlı değilse form açılır ve araç istenir", async ({ 
   // Asistan yer seçtirmeden plan ekranını açtı; harita sayfasına geri dönülebilir
   await page.goBack()
   await expect(page.getByRole("button", { name: DUGME })).toBeVisible()
+})
+
+test("rota: profildeki araç değişince eski seçim kullanılmaz", async ({ page }) => {
+  // Önceki sürümün kaydı: yalnızca aracın kimliği
+  await page.addInitScript(() => localStorage.setItem("wk.rota.arac", '"togg-t10f-v1-rwd-standart-menzil-52-4"'))
+  await asistanKur(page, { niyet: "PLAN_ROUTE" })
+  await page.goto("/rota/")
+  await expect(page.getByRole("button", { name: /^Araç: .*T10X/ })).toBeVisible()
 })
 
 test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10–40 şarjla varılır", async ({ page }) => {

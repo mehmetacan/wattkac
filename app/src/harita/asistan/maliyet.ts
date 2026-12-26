@@ -2,21 +2,23 @@
 import { tl } from "@/lib/bicim"
 import { campRate, type Kamp } from "@/motor/kampanya"
 
-const tutarOku = (r: RegExp, t = "") => {
-  const m = r.exec(t)
-  return m ? parseFloat(m[1].replace(/\./g, "")) : null
-}
+const tutarlar = (r: RegExp, t = "") => [...t.matchAll(r)].map(m => parseFloat(m[1].replaceAll(".", "")))
+const EN_AZ = /(\d[\d.]*)\s*TL(?:\s*\+| ve üzeri|\s*[–-]\s*\d[\d.]*\s*TL)/gi
+const ALTI = /(\d[\d.]*)\s*TL altı/gi
+const EN_COK = /(?:en fazla|toplam|ayda|başına)\s*(\d[\d.]*)\s*TL/gi
 
 /**
- * Kampanyanın bu tutarda bir kez kazandırdığı, TL; en az tutar tutmuyorsa o tutar. Yüzdede yazılı üst sınır uygulanır.
+ * Kampanyanın bu tutarda bir kez kazandırdığı, TL; tutar kampanyanın aralığında değilse nedeni. Yüzdede yazılı üst sınırların en küçüğü uygulanır.
  * Tutarı kesin çıkarılamayan kampanyada (mil, sabit fiyat duyurusu) 0.
  */
 function kazanc(c: Kamp, tutar: number) {
   const oran = campRate(c) ?? 0
-  const esik = tutarOku(/(\d[\d.]*)\s*TL\s*\+/i, c.det)
-  if (esik !== null && tutar < esik) return { esik }
-  if (!c.big?.includes("%")) return { v: oran * (esik ?? 0) }
-  return { v: Math.min(tutar * oran, tutarOku(/(?:en fazla|toplam|ayda)\s*(\d[\d.]*)\s*TL/i, c.det) ?? Infinity) }
+  const [esik = 0] = tutarlar(EN_AZ, c.det)
+  const [ust = Infinity] = tutarlar(ALTI, c.det)
+  if (tutar < esik) return { yok: `en az ${tl(esik)} harcama gerekir` }
+  if (tutar >= ust) return { yok: `${tl(ust)} altındaki harcamada geçerli` }
+  if (!c.big?.includes("%")) return { v: oran * esik }
+  return { v: Math.min(tutar * oran, ...tutarlar(EN_COK, c.det)) }
 }
 
 /** Kasada ödenecek tutar ve kampanyanın buna etkisi; cümle cümle. */
@@ -25,7 +27,7 @@ export function maliyetYaz(kasada: number, liste: number, c: Kamp | null) {
   if (!c) return l
   const k = kazanc(c, kasada)
   const ad = `${c.kurum}, ${c.big}`
-  if (k.esik) return [...l, `${ad}: en az ${tl(k.esik)} harcama gerekir, bu tutarda kazanılmaz.`]
+  if (k.yok) return [...l, `${ad}: ${k.yok}, bu tutarda kazanılmaz.`]
   if (!k.v) return l
   const net = tl(kasada - k.v)
   if (/indirim/i.test(c.big ?? "")) l.push(`${ad}: indirim uygulanırsa ${net}.`)

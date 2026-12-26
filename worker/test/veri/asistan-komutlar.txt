@@ -194,6 +194,8 @@ kampanyayla en ucuz istasyon|SORT_STATIONS|{"sira":"kamp"}
 yakınımda indirimli istasyon|FIND_CAMPAIGN|{"kampanya":true}
 Ankara'da kampanyalı istasyonlar|SEARCH_LOCATION|{"yer":"Ankara","kampanya":true}
 40 kWh şarj ne kadar tutar|CALCULATE_COST|{"kwh":40}
+ZES DC'de 40 kWh kaç TL|CALCULATE_COST|{"ag":["ZES"],"akim":["dc","hpc"],"kwh":40}
+ZES AC'de 15 kWh kaç TL|CALCULATE_COST|{"ag":["ZES"],"akim":["ac"],"kwh":15}
 yüzde 20'den yüzde 80'e kadar kaça dolar|CALCULATE_COST|{"sarj":20,"hedefSarj":80}
 ilkinde 30 kWh kaç TL tutar|CALCULATE_COST|{"kwh":30,"siraNo":1}
 burada şarj ne kadar tutar|CALCULATE_COST|{}
@@ -350,7 +352,7 @@ Bursa'da Tesla hariç hızlı şarj istasyonlarını en ucuzdan sırala|SEARCH_L
 İstanbul'a rota planla şarjım yüzde 70 varışta yüzde 20 kalsın|PLAN_ROUTE|{"varis":"İstanbul","sarj":70,"varisSarj":20}
 yol üstünde en fazla 5 dakika sapma ile 120 kW üzeri istasyonlar|SEARCH_ALONG_ROUTE|{"sapmaDk":5,"guc":{"enAz":120,"enCok":null,"dahil":false}}|yol
 yakınımda Garanti kampanyası olan DC istasyonlar|FIND_CAMPAIGN|{"banka":["garanti"],"akim":["dc","hpc"]}
-Ankara'ya rota planla ama önce Bolu'da mola verelim|PLAN_ROUTE|{"varis":"Ankara"}|yz
+Ankara'ya rota planla ama önce Bolu'da mola verelim|PLAN_ROUTE|{"varis":"Ankara","ara":["Bolu"],"molaYeri":"Bolu"}
 İzmir'e gidiyorum yanında kafe olan hızlı şarj göster|SEARCH_ALONG_ROUTE|{"varis":"İzmir","akim":["dc","hpc"],"cevre":["kafe"]}
 en ucuz ama en hızlısından 20 dakikadan fazla uzun olmasın|UNKNOWN|{}|yz
 10 km içinde yanında market olan müsait istasyon|FILTER_STATIONS|{"yakinKm":10,"cevre":["market"],"musait":true}
@@ -419,3 +421,17 @@ en yakın istasyonları göster|SEARCH_NEARBY|{"tek":false}
 en yakın Trugo istasyonlarını listele|SEARCH_NEARBY|{"ag":["Trugo"],"tek":false}
 Bursa'daki en güçlü istasyonu göster|SEARCH_LOCATION|{"yer":"Bursa","sira":"guc","tek":true}
 en yakın istasyonu haritada göster|SEARCH_NEARBY|{"tek":true,"git":false}
+## uğranacak yerler ve plan tercihleri
+Antalya’dan Ankara’ya %65 şarjla gideceğim. Afyon’da yemek yiyebileceğim bir şarj molası planla.|PLAN_ROUTE|{"baslangic":"Antalya","varis":"Ankara","sarj":65,"ara":["Afyonkarahisar"],"molaYeri":"Afyonkarahisar","birDurakta":["restoran"]}
+Antalya’dan Ankara’ya giderken Afyonkarahisar’ı ara durak ekle. Şarjım %80, varışta en az %25 kalsın.|PLAN_ROUTE|{"baslangic":"Antalya","varis":"Ankara","ara":["Afyonkarahisar"],"molaYeri":null,"sarj":80,"varisSarj":25}
+Antalya’dan Ankara’ya yol üstü istasyonları göster, yoldan en fazla 3 km sapayım, sadece kafesi olan 150 kW ve üstü DC olsun.|SEARCH_ALONG_ROUTE|{"baslangic":"Antalya","varis":"Ankara","sapmaKm":3,"herDurakta":["kafe"],"birDurakta":[],"akim":["hpc"],"guc":{"enAz":150,"enCok":null,"dahil":true}}
+Kartlarıma ve şarj uygulamalarıma göre bana en uygun istasyonu bul.|SORT_STATIONS|{"sira":"kamp","tek":true,"kampanya":false}
+Antalya’dan Ankara’ya en hızlı rotayı planla, şarjım %55, sadece Trugo olsun.|PLAN_ROUTE|{"baslangic":"Antalya","varis":"Ankara","tercih":"hizli","sarj":55,"ag":["Trugo"]}
+Önce Burdur, sonra Afyon üzerinden Ankara’ya git|PLAN_ROUTE|{"varis":"Ankara","baslangic":null,"ara":["Burdur","Afyonkarahisar"]}
+Bolu'ya uğrayarak Ankara'ya gidiyorum|PLAN_ROUTE|{"varis":"Ankara","ara":["Bolu"]}
+Afyon'dan geçerek Ankara'ya gidiyorum şarjım %50|PLAN_ROUTE|{"varis":"Ankara","baslangic":null,"ara":["Afyonkarahisar"],"sarj":50}
+Ankara'ya giderken Bolu'da mola verelim|PLAN_ROUTE|{"varis":"Ankara","ara":["Bolu"],"molaYeri":"Bolu"}
+Ankara'ya giderken Afyon'da kahve içelim|PLAN_ROUTE|{"varis":"Ankara","molaYeri":"Afyonkarahisar","birDurakta":["kafe"]}
+Bolu'yu ara durak ekle|ADD_STOP|{"ara":["Bolu"],"varis":null}
+120 km hızla git, en az 150 kW olsun, varışta %20 kalsın|PLAN_ROUTE|{"hiz":120,"varisSarj":20,"yakinKm":null}|soru
+Şarjım %30, istasyona en az %15 ile varayım, Ankara'ya gidiyorum|PLAN_ROUTE|{"varis":"Ankara","sarj":30,"istasyonSarj":15,"varisSarj":null}

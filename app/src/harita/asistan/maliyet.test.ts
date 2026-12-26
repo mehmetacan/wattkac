@@ -39,6 +39,18 @@ describe("asistanın maliyet hesabı", () => {
     expect(yaz(5000, kamp("%20 indirim", "ayda en fazla 300 TL"))).toContain("uygulanırsa 4.700 TL")
   })
 
+  test("aralık ve işlem başına sınır: İş Bankası", () => {
+    const c = kamp(
+      "%20 MaxiPuan",
+      "TROY logolu kartla 400 TL–3.000 TL altı her şarjda · işlem başına 100 TL, toplam 500 TL",
+    )
+    expect(yaz(660, c)).toContain("100 TL sonradan geri gelir; kasada ödenen değişmez, tahmini etkin maliyet 560 TL")
+    expect(yaz(450, c)).toContain("90 TL sonradan")
+    expect(yaz(165, c)).toContain("en az 400 TL harcama gerekir, bu tutarda kazanılmaz")
+    expect(yaz(3000, c)).toContain("3.000 TL altındaki harcamada geçerli, bu tutarda kazanılmaz")
+    expect(yaz(200, kamp("%20 indirim", "250 TL ve üzeri şarjlarda"))).toContain("en az 250 TL harcama gerekir")
+  })
+
   test("birden çok harcamaya bölünen ödülün yalnızca bir payı sayılır", () => {
     expect(yaz(400, kamp("400 TL puan", "Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 100 TL"))).toContain(
       "100 TL sonradan",

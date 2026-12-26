@@ -16,7 +16,7 @@ export const yolAday = (r: [number, number], kor: number) => r[1] <= yanUzaklik(
 
 /** Bulunulan yerin yol üzerindeki karşılığı: ilk = baştan kaç metre ilerlendi, disari = yoldan uzakta. */
 export function yolIlerle(yol: Yol) {
-  if (!M.me) return
+  if (!M.me || yol.bas) return
   const [boy, uzak] = izdusum(yol.p, yol.kum, M.me)
   yol.disari = uzak > DISARI_M
   if (!yol.disari) yol.ilk = boy

@@ -12,14 +12,16 @@ import { yolUstuGoster } from "./yolUstu"
 export function yolaCik(t: Taslak, y: Yer) {
   const l = t.yapilamayan.join(", ")
   const not = l && `Bunu yapamıyorum, hesaba katılmadı: ${l}.`
-  if (t.tur === "yolustu") return void yolUstuGoster(y, t.menzil, t.komut, `${t.menzilNotu} ${not}`.trim())
+  if (t.tur === "yolustu") return void yolUstuGoster(t, y, `${t.menzilNotu} ${not}`.trim())
   // Plan ekranında düğmesi olmayan koşullar (istenmeyen ağ, güç) yazıyla gösterilir
   const ek = ekKur(bosFiltre(), t.komut)
   const durak = [SINIF_AD[rotaSinifi(t.komut) ?? ""], ek && ekAd(ek)].filter(Boolean).join(" · ")
-  const guc = t.guc !== undefined && `En düşük istasyon gücü bu plan için ${t.guc ? `${t.guc} kW` : "sınırsız"}.`
+  const { guc: kw } = t.ayar
+  const guc = kw !== undefined && `En düşük istasyon gücü bu plan için ${kw ? `${kw} kW` : "sınırsız"}.`
   rotaIstegiKoy({
     a: t.a,
-    ayar: { s0: t.s0, ...(t.sv === null ? {} : { sv: t.sv }), ...(t.guc === undefined ? {} : { guc: t.guc }) },
+    ara: t.ara,
+    ayar: t.ayar,
     tur: t.plan,
     kosul: t.kosul,
     haric: t.haric,

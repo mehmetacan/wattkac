@@ -1,7 +1,7 @@
 // Planın durumu: yol, aday istasyonlar, gerçek sapmalar, kullanıcının durak değişiklikleri ve en iyi plan.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { durumIste } from "@/motor/durum"
-import { adaylar, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
+import { adaylar, genisYerler, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
 import { KOSULSUZ, rotaIstegiOku, type Kosul } from "@/lib/rotaIstegi"
@@ -92,9 +92,9 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
     const { zorla, haric } = secim
-    const { bir, her } = kosul
+    const { bir, her, yer: mola } = kosul
     const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, her), zor: zorla, bir })
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir }
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, mola }
   }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
   return { D, agOzet, agSuz }
 }
@@ -103,7 +103,7 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
 function useEnIyi(g: Girdi, tur: Tur) {
   const kosullu = useDurum(g)
   const p1 = useMemo<Plan | null>(() => (kosullu.D ? coz(kosullu.D, tur) : null), [kosullu.D, tur])
-  const kosulsuz = !p1 && !!kosullu.D && !!(g.kosul.bir || g.kosul.her)
+  const kosulsuz = !p1 && !!kosullu.D && !!(g.kosul.bir || g.kosul.her || g.kosul.yer)
   const yedek = useDurum({ ...g, veri: kosulsuz ? g.veri : null, kosul: KOSULSUZ })
   const p2 = useMemo<Plan | null>(() => (yedek.D ? coz(yedek.D, tur) : null), [yedek.D, tur])
   return kosulsuz ? { ...kosullu, D: yedek.D, plan: p2, kosulsuz } : { ...kosullu, plan: p1, kosulsuz }
@@ -118,7 +118,7 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   const [acik, setAcik] = useState(-1)
   const [secim, setSecim] = useState(ilkSecim)
   const ilkYol = useRef(true)
-  const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap, kosul.bir)
+  const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap, genisYerler(ay, kosul.bir))
   const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
   const alts = useMemo(

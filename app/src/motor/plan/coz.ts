@@ -1,5 +1,6 @@
 // Durak seçimi: yol üzerindeki adaylar ve varış şarjları (%5 adımlı) üzerinde en düşük maliyetli yol (dinamik programlama).
 // "ucuz" planda maliyet TL ağırlıklı, "hızlı" planda dakika ağırlıklı.
+import { mesafe } from "@/lib/konum"
 import { avmAcik, avmMi } from "./avm"
 import { at, net, sure, tepe, tt } from "./enerji"
 import { MOLA, type Aday, type Alt, type Durak, type Durum, type Plan, type Tur } from "./tipler"
@@ -12,6 +13,15 @@ const EN_AZ = 10
 const KAYIP = 1.06
 /** Zorlanan ya da alternatif istasyona en az bu şarjla varılmalı, %. */
 const ERIS = 5
+/** Mola yerinin çevresi, m: il merkezi için geniş (dinlenme tesisleri şehrin dışındadır). */
+const cap = (tur?: string) => (tur === "İl" ? 25_000 : 10_000)
+/** Uğranması gereken yerlerin maskesi: mola yeri söylendiyse tek koşul, o yerdeki durak. */
+const gereken = (D: Durum) => (D.mola ? 1 : (D.bir ?? 0))
+/** İstasyonun karşıladığı koşullar (gereken ile aynı maske). */
+function karsilar({ mola, bir = 0 }: Durum, s: Aday["s"]) {
+  if (!mola) return s.y & bir
+  return (s.y & bir) === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
+}
 const molada = (v: number) => v >= MOLA[0] && v <= MOLA[1]
 
 /** her: istenen yere MOLA aralığı dışında varılsa da uğranmış sayılır. */
@@ -30,6 +40,8 @@ type Baglam = {
   sx: number
   sa: number
   Ep: number[]
+  /** Adayların karşıladığı koşullar. */
+  yer: number[]
   menzil: number
   /** Şarj gücüne göre doluluk-süre tablosu. */
   sureT: (kw: number) => number[]
@@ -68,6 +80,7 @@ function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
     sx: g.gev ? 100 : ay.sx,
     sa: Math.min(ay.sa, ay.sm),
     Ep: ad.map(x => at(en.E, x.pos)),
+    yer: ad.map(x => karsilar(D, x.s)),
     menzil: (kwh / (en.taban * 0.7)) * 1000 * 1.3,
     sureT,
     S,
@@ -102,13 +115,13 @@ function altSinir(C: Baglam, i: number, j: number) {
 }
 
 /** j durağında v şarjla uğranmış sayılan istenen yerler; kişinin kendi eklediği durakta aralığa bakılmaz. */
-const ugranan = (C: Baglam, j: number, v: number) =>
-  C.g.her || molada(v) || zor(C, j) ? C.ad[j - 1].s.y & (C.D.bir ?? 0) : 0
+const ugranan = (C: Baglam, j: number, v: number) => (C.g.her || molada(v) || zor(C, j) ? C.yer[j - 1] : 0)
 
 /** j durağına v şarjla varılabilir mi: tercihlerdeki aralıkta, zorlananda ya da istenen yerde mola aralığında. */
 function varilir(C: Baglam, i: number, j: number, v: number) {
   if (molada(v) && ugranan(C, j, v)) return true
-  return v >= altSinir(C, i, j) && (v <= C.sx || zor(C, j))
+  const serbest = zor(C, j) || (C.g.her && C.D.mola && C.yer[j - 1])
+  return v >= altSinir(C, i, j) && (v <= C.sx || !!serbest)
 }
 
 /** Durakta şarj edilecek hedefler: alt sınırdan üst sınıra %5 adımla; "olağan"ın üstü cezalıdır. */
@@ -147,7 +160,7 @@ function durakta(C: Baglam, kaynak: [number, number, Hal], j: number, v: number)
 
 /** Varışa v şarjla ulaşan yol, sınırı karşılıyorsa, istenen yerlere uğradıysa ve öncekinden ucuzsa en iyi varış olur. */
 function vardi(C: Baglam, [i, k, st]: [number, number, Hal], v: number) {
-  if (ugradigi(k) !== (C.D.bir ?? 0) || v < C.D.ay.sv) return
+  if (ugradigi(k) !== gereken(C.D) || v < C.D.ay.sv) return
   if (!C.son || st.c < C.son.c) C.son = { c: st.c, tl: st.tl, onc: [i, k], var: v }
 }
 
@@ -215,7 +228,7 @@ function coz1(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme = {}): Plan | null
 function gevsekCoz(D: Durum, tur: Tur, ex: Set<string>) {
   const dusuk = D.ay.s0 < D.ay.si + 10
   const olagan: Gevseme[] = [{}, { gev: true }, ...(dusuk ? [{ gev: true, dusuk }] : [])]
-  const her = !!D.bir
+  const her = !!gereken(D)
   for (const g of her ? [...olagan, ...olagan.map(o => ({ ...o, her }))] : olagan) {
     const p = coz1(D, tur, ex, g)
     if (p) return p

@@ -159,6 +159,20 @@ describe("coz", () => {
     expect(molaDisi(pl?.dur ?? [], 256)).toBeUndefined()
   })
 
+  test("mola söylenen yerde olur: daha ucuz ve aynı koşula uyan başka durak onun yerine geçmez", () => {
+    const yerinde = (id: string, km: number, tl: number, y: number) => {
+      const x = yerli(id, km, tl, y)
+      return { ...x, s: { ...x.s, lat: 38.75, lon: 30.54 } }
+    }
+    const l = [yerli("baska", 120, 5, 4), yerinde("yemeksiz", 180, 6, 0), yerinde("yemekli", 190, 15, 4)]
+    const mola = { ad: "Afyonkarahisar", tur: "İl", lat: 38.757, lon: 30.539 }
+    const kimler = (bir: number) => coz(durum(300, l, { bir, mola }), "ucuz")?.dur.map(d => d.x.s.id)
+    expect(kimler(4)).toContain("yemekli")
+    expect(kimler(0)).toContain("yemeksiz")
+    // O yerde böyle bir istasyon yoksa plan çıkmaz (koşulsuz plan uyarıyla gösterilir)
+    expect(kimler(8)).toBeUndefined()
+  })
+
   test("aralıkta denk gelinmiyorsa yine uğranır ve bildirilir", () => {
     const pl = coz(durum(100, [yerli("yakin", 40, 9, 256)], { bir: 256 }), "ucuz")
     expect(pl?.dur.map(d => d.x.s.id)).toEqual(["yakin"])

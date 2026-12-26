@@ -17,6 +17,8 @@ const PARK_DK = 2
 const VARSAYILAN_FIYAT = 12
 /** Yolda bir kez istenen yer için sapma sınırı en az bu kadardır, km: o yerler çoğu kez yolun hemen üstünde değildir. */
 const MOLA_SAPMA = 3
+/** Sapma sınırını genişleten yerler. */
+export const genisYerler = (ay: Ayar, bir = 0) => (ay.kesin ? 0 : bir)
 /** İstasyonun sapma sınırı, m. */
 const sapmaSiniri = (s: Istasyon, sap: number, bir: number) => (s.y & bir ? Math.max(sap, MOLA_SAPMA) : sap) * 1000
 
@@ -40,7 +42,7 @@ type Secim = {
 
 /** Sapma (gerçek ya da yaklaşık), güç ve ağ süzgeci. */
 function uygun(s: Istasyon, off: number, o: Secim) {
-  const sapM = sapmaSiniri(s, o.ay.sap, o.bir ?? 0)
+  const sapM = sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o.bir))
   const g = o.sapC.get(s.id)
   if (Array.isArray(g) ? g[0] > sapM : off * YAKLASIK_KAT > sapM) return false
   if ((s.kw || 50) < o.ay.guc) return false
@@ -52,7 +54,7 @@ type Ham = { s: Istasyon; pos: number; off: number }
 /** İstasyonun yol üstü yeri; zorlanan her durumda, diğeri süzgeçlerden geçerse. */
 function yolYeri(y: Yol, s: Istasyon, o: Secim) {
   if (o.zor?.has(s.id)) return y.m.get(s.id)
-  const r = ilkSuz(y, s, sapmaSiniri(s, o.ay.sap, o.bir ?? 0))
+  const r = ilkSuz(y, s, sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o.bir)))
   return r && uygun(s, r[1], o) ? r : null
 }
 

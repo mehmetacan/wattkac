@@ -1,6 +1,6 @@
 // Asistandan rota sayfasına geçen istek. Bellekte taşınır (adrese yazılmaz): dışarıdan gelen bir bağlantı kimsenin
 // tercihlerini değiştiremez, plan başlatamaz. Sayfa yeniden yüklenirse yalnızca adresteki varış noktası kalır.
-import type { Tur } from "@/motor/plan/tipler"
+import type { Ayar, Tur } from "@/motor/plan/tipler"
 import type { Yer } from "@/motor/veri"
 
 /** Durakların yakınında istenen yerler (cevre bit maskesi). */
@@ -9,14 +9,18 @@ export type Kosul = {
   bir: number
   /** Her durakta. */
   her: number
+  /** Molanın verileceği yer: şarj da "bir" yerleri de onun çevresindeki tek durakta olur. */
+  yer?: Yer
 }
 export const KOSULSUZ: Kosul = { bir: 0, her: 0 }
 
 export type RotaIstegi = {
   /** Başlangıç; null ise bulunulan yer. */
   a: Yer | null
-  /** Söylenen şarj yüzdeleri (başlangıç, varış) ve yalnızca bu plan için istasyonun en düşük gücü. */
-  ayar: { s0?: number; sv?: number; guc?: number }
+  /** Sırayla uğranacak yerler. */
+  ara?: Yer[]
+  /** Söylenen tercihler; başlangıç ve varış şarjı dışındakiler yalnızca bu plan içindir. */
+  ayar: Partial<Ayar>
   tur: Tur
   kosul: Kosul
   /** Durulacak ve durulmayacak istasyonlar (kimlik). */

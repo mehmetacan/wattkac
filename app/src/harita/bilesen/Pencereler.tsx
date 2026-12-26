@@ -27,7 +27,7 @@ export function YolMenusu() {
   const { acik, ad, kor } = useHarita(() => ({
     acik: M.yumAcik && !!M.yol,
     ad: M.yol?.ad,
-    kor: M.yolKor,
+    kor: M.yol?.kor,
   }))
   return (
     <Pencere acik={acik} kapat={yumKapat} className="yol yum wk-yol" labelledby="yum-t">

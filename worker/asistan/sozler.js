@@ -10,6 +10,7 @@ const bos = (...l) => l.every(v => v === null)
 const SORU = {
   PLAN_ROUTE: k => bos(k.varis) && NEREYE,
   SEARCH_ALONG_ROUTE: (k, yol) => bos(k.varis) && !yol && NEREYE,
+  ADD_STOP: (k, yol) => k.ara.length > 0 && !yol && NEREYE,
   CALCULATE_COST: k => bos(k.kwh, k.sarj) && MIKTAR,
   CALCULATE_RANGE: k => bos(k.sarj, k.menzilKm) && SARJ,
 }
@@ -25,16 +26,30 @@ export const ILETI = {
 
 /** Rota planının bilmediği koşullar: hesaba katılmadığı kullanıcıya yazılır. */
 const PLANA_GIRMEZ = [
-  ["sapma sınırı (Tercihler'den seçilir)", k => k.sapmaKm || k.sapmaDk],
+  ["dakikayla sapma sınırı", k => k.sapmaDk],
   ["müsaitlik", k => k.musait],
   ["kampanya", k => k.kampanya || k.banka.length],
   ["ağ tercihi", k => k.agTercih.length],
 ]
-/** Yol üstü bulunulan yerden başlar ve durak seçmez; öbür yolculuklar rota planıdır (app: taslakKur ile aynı kural). */
-const rotaMi = k =>
-  k.niyet === "PLAN_ROUTE" || (k.niyet === "SEARCH_ALONG_ROUTE" && k.varis && (k.baslangic || k.birDurakta.length > 0))
-export const planSiniri = k =>
-  rotaMi(k) ? { ...k, yapilamayan: [...k.yapilamayan, ...PLANA_GIRMEZ.filter(([, f]) => f(k)).map(([ad]) => ad)] } : k
+/** Yol üstü durak seçmez; öbür yolculuklar rota planıdır (app: taslakKur ile aynı kural). */
+const rotaMi = k => k.niyet === "PLAN_ROUTE" || (k.niyet === "SEARCH_ALONG_ROUTE" && k.varis && k.birDurakta.length > 0)
+const plandaYok = k => (rotaMi(k) ? PLANA_GIRMEZ.filter(([, f]) => f(k)).map(([ad]) => ad) : [])
+
+/** Sitenin hesapladığı en büyük sapma, km. */
+const SAPMA_EN_COK = 10
+const yolculukMu = k => k.niyet === "PLAN_ROUTE" || k.niyet === "SEARCH_ALONG_ROUTE"
+/** Sapma yalnızca yol varken ölçülür. */
+function sapmaSiniri(k, yol) {
+  if (!k.sapmaKm) return []
+  if (!yol && !yolculukMu(k)) return ["sapma sınırı (önce gideceğin yeri söyle)"]
+  return k.sapmaKm > SAPMA_EN_COK ? [`${SAPMA_EN_COK} km'den uzun sapma`] : []
+}
+/** Sitenin uygulayamadığı koşullar komuta yazılır. yol: haritada yol üstü açık. */
+export const planSiniri = (k, yol) => ({
+  ...k,
+  sapmaKm: k.sapmaKm && Math.min(k.sapmaKm, SAPMA_EN_COK),
+  yapilamayan: [...k.yapilamayan, ...plandaYok(k), ...sapmaSiniri(k, yol)],
+})
 
 /** Komuta eşlik eden söz: soru ya da doğrudan gösterilecek yazı. */
 export const sozler = (k, yol) => ({

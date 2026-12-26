@@ -37,10 +37,16 @@ export const bosKomut = () => ({
   varis: null,
   /** Çevresinde istasyon aranan yer. */
   yer: null,
+  /** Yolda sırayla uğranacak yerler; molaYeri: bunlardan şarj ve mola için durulacak olan. */
+  ara: [],
+  molaYeri: null,
   /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: null,
   hedefSarj: null,
   varisSarj: null,
+  /** İstasyona varırken en az şarj, % ve otoyol hızı, km/s. */
+  istasyonSarj: null,
+  hiz: null,
   menzilKm: null,
   kwh: null,
   /** Süzgeçler; null ya da boş liste: söylenmedi. */
@@ -118,15 +124,25 @@ function suzgecTemizle(o) {
   }
 }
 
+/** Rota sayfasının aldığı en çok ara durak. */
+const ARA_EN_COK = 3
+function araTemizle(o) {
+  const ara = [...new Set(liste(o.ara).map(ad).filter(Boolean))].slice(0, ARA_EN_COK)
+  return { ara, molaYeri: biri(ad(o.molaYeri), ara) }
+}
+
 /** Yalnızca bilinen alanlar, izin verilen değerlerle. */
 export const komutTemizle = o => ({
   niyet: biri(o.niyet, NIYETLER) ?? "UNKNOWN",
   baslangic: ad(o.baslangic),
   varis: ad(o.varis),
   yer: ad(o.yer),
+  ...araTemizle(o),
   sarj: sayi(o.sarj, 0, 100),
   hedefSarj: sayi(o.hedefSarj, 1, 100),
   varisSarj: sayi(o.varisSarj, 0, 100),
+  istasyonSarj: sayi(o.istasyonSarj, 5, 60),
+  hiz: sayi(o.hiz, 60, 150),
   menzilKm: sayi(o.menzilKm, 1, 1500),
   kwh: sayi(o.kwh, 1, 250),
   ...suzgecTemizle(o),

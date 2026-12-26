@@ -65,7 +65,12 @@ function birlestir(l) {
       continue
     }
     const [ilce, il] = o.il ? [y, o] : [o, y]
-    out[out.length - 1] = { ...y, ad: `${ilce.ad.split(",")[0]}, ${il.ad}`, g: o.g === "yalin" ? y.g : o.g }
+    out[out.length - 1] = {
+      ...y,
+      once: o.once,
+      ad: `${ilce.ad.split(",")[0]}, ${il.ad}`,
+      g: o.g === "yalin" ? y.g : o.g,
+    }
   }
   return out
 }
@@ -75,7 +80,7 @@ export function yerleriAl(s, ozgun) {
   const l = s.split(" ").filter(Boolean)
   const bulunan = l.flatMap((w, i) => {
     const y = cozum(w) ?? ozgunYer(w, ozgun)
-    return y ? [{ ...y, i }] : []
+    return y ? [{ ...y, i, once: l[i - 1] ?? "", sonra: l[i + 1] ?? "" }] : []
   })
   const yerde = new Set(bulunan.map(y => y.i))
   return { yerler: birlestir(bulunan), kalan: ` ${l.filter((_, i) => !yerde.has(i)).join(" ")} ` }

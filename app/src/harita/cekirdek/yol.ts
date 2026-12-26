@@ -69,13 +69,16 @@ export function korSec(m: number, yerden: boolean) {
     if (M.yer) void yolKur(M.yer)
     return
   }
-  if (M.yol) {
-    M.yol.kor = m
-    M.shown = PAGE
-    sapmaTumu()
-    refresh()
-  }
+  yolSapma(m)
   kapatHepsi()
+}
+/** Yalnızca açık yolun sapma sınırı; tercih olarak kaydedilmez. */
+export function yolSapma(m: number) {
+  if (!M.yol) return
+  M.yol.kor = m
+  M.shown = PAGE
+  sapmaTumu()
+  refresh()
 }
 
 function yolMsg(t: string, bad = false, sessiz = false) {
@@ -101,7 +104,8 @@ async function rotaAl(a: { lat: number; lon: number }, b: [number, number]): Pro
   return j?.ok && Array.isArray(j.p) && j.p.length > 1 ? j : null
 }
 
-type KurSecenek = { yenile?: boolean; oto?: boolean; menzil?: number | null }
+/** bas: bulunulan yer yerine başlangıç; kor: bu yolun sapma sınırı, m. */
+type KurSecenek = { yenile?: boolean; oto?: boolean; menzil?: number | null; bas?: Yer; kor?: number }
 type Nokta = { lat: number; lon: number }
 
 /** Karayolu alınamadıysa düz hat (km kuş uçuşu, süre bilinmez). */
@@ -133,8 +137,9 @@ function yolOlustur(y: Yer, bas: Nokta, r: RotaYaniti | null, o: KurSecenek): Yo
   const yeni: Yol = {
     ad: y.ad,
     yer,
+    bas: o.bas,
     ...guzergah(r, bas, yer),
-    kor: M.yolKor,
+    kor: o.kor ?? M.yolKor,
     menzilSon: null,
     alt,
     ai: alt ? 0 : undefined,
@@ -172,7 +177,7 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
     M.takip = false
     clearTimeout(yol.takipT)
     // Alternatif güzergâh varsa harita hepsini göstermeye devam eder (seçim yapılabilsin); izleme konum düğmesiyle başlar
-    if (!yeni.alt) yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
+    if (!yeni.alt && !yeni.bas) yol.takipT = window.setTimeout(() => takipBasla(false), OTOMATIK_IZLEME_MS)
   }
   refresh()
   if (!o.oto) listeBasi()
@@ -185,14 +190,18 @@ const yolOlayi = (o: KurSecenek) => {
   if (o.oto) return "yol ustu oto yenile"
   return o.yenile ? "yol ustu yenile" : "yol ustu"
 }
-/** Bulunulan yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
+async function baslangicYeri(o: KurSecenek) {
+  if (o.bas) return o.bas
+  yolMsg("Konumun alınıyor…", false, true)
+  await konumTaze()
+  return M.me
+}
+/** Bulunulan (ya da söylenen) yerden seçilen yere yolu kurar; otomatik yenilemede yol alınamazsa eski yol kalır. */
 export async function yolKur(y: Yer, o: KurSecenek = {}) {
   if (!y || yol.kuruluyor || !Number.isFinite(y.lat)) return
   yol.kuruluyor = true
   try {
-    yolMsg("Konumun alınıyor…", false, true)
-    await konumTaze()
-    const bas = M.me
+    const bas = await baslangicYeri(o)
     if (!bas) return yolMsg("Rota bulunduğun yerden başlar: konumuna izin vermelisin.", true)
     if (mesafe(bas, y) < COK_YAKIN_M) return yolMsg(`${y.ad} zaten çok yakın (3 km'den az).`, true)
     yolMsg(o.yenile ? "" : "Yol hesaplanıyor…", false, true)
@@ -209,7 +218,7 @@ export function yolYenile(oto = false) {
   if (!M.yol?.yer) return
   kapatHepsi()
   yol.yenT = Date.now()
-  void yolKur(M.yol.yer, { yenile: true, oto })
+  void yolKur(M.yol.yer, { yenile: true, oto, kor: M.yol.kor })
 }
 
 const DISARI_BEKLE_MS = 60_000
@@ -262,10 +271,11 @@ function yolAltSec(i: number) {
   an("filtre", "yol ustu alternatif")
   clearTimeout(yol.takipT)
   const a = o.alt[i]
-  const { ad, yer, kor, alt } = o
+  const { ad, yer, bas, kor, alt } = o
   const yeni: Yol = {
     ad,
     yer,
+    bas,
     kor,
     alt,
     menzilSon: null,

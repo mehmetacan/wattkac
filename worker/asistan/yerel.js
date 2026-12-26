@@ -5,6 +5,7 @@ import { birHata, hazirla, kokler } from "./metin.js"
 import { aglar, akim, al, bankalar, cevre, guc, hepsi, sayilar, gucAraligi, sinifla } from "./varlik.js"
 import { HARITALAR, eylemEkle } from "./eylem.js"
 import { bosKomut } from "./sema.js"
+import { araYerler } from "./ara.js"
 import { yerleriAl } from "./yer-adi.js"
 
 /** Yazım hatası düzeltilen sözcükler; öteki sözcükler düzeltilmez (yanlış komut yerine yapay zekâya bırakılır). */
@@ -16,7 +17,7 @@ const DUZELT =
   )
 const DOGRU = new Set([
   ...DUZELT,
-  ..."yakit yaninda yanindaki kaldi kaldim yakti gosterme sarjin sarjla sarji ucuza ucuzlar gizli sirada uzere rotam rotada".split(
+  ..."yakit yaninda yanindaki kaldi kaldim yakti hizla hizda hizim gosterme sarjin sarjla sarji ucuza ucuzlar gizli sirada uzere rotam rotada".split(
     " ",
   ),
 ])
@@ -83,7 +84,7 @@ const R = {
 
 /** Kişinin kendi kartına göre istiyor; "bana en uygun", "öner" ve "en avantajlı" da profile bakar. */
 const KARTLI =
-  / (?:kart(?!al)\w*|banka\w*|profil\w*|bana (?:en )?uygun\w*|oner\w*|tavsiye\w*|en (?:karli|avantajli|indirimli|cok indirim|cok kazan)\w*)(?= )/
+  / (?:kart(?!al)\w*|uygulamalarim\w*|banka\w*|profil\w*|bana (?:en )?uygun\w*|oner\w*|tavsiye\w*|en (?:karli|avantajli|indirimli|cok indirim|cok kazan)\w*)(?= )/
 
 const SIRALAMA = [
   ["yakin", / en yakin\w* (?:(?:dan )?sirala\w*|hangisi|once)(?= )/],
@@ -161,6 +162,8 @@ const NIYETLER = [
   ["ADD_STOP", ({ b, k }) => b.durakEkle || (k.siraNo !== null && b.ekle)],
   ["REMOVE_STOP", ({ b }) => b.durakSil],
   ["RESET_FILTERS", ({ b, k }) => b.temizle && !suzgecVar(k)],
+  // Hız ve istasyona varış şarjı yalnızca planda anlamlıdır; varış söylenmediyse sorulur
+  ["PLAN_ROUTE", ({ b, k }) => (k.hiz !== null || k.istasyonSarj !== null) && !b.menzil && !b.maliyet],
   ["CALCULATE_COST", ({ b, k }) => (b.maliyet || k.kwh !== null) && !k.varis],
   ["CALCULATE_RANGE", ({ b, k }) => b.menzil && !k.varis],
   ["SEARCH_ALONG_ROUTE", ({ b, k }) => (b.gidis || b.yolUstu) && !b.plan && (k.varis || b.yolUstu)],
@@ -201,6 +204,7 @@ function gucSinif(akimlar, g) {
   return { guc: { enAz, enCok, dahil }, akim: sinifla(akimlar, g, yalin) }
 }
 
+const SAYI_ALANLARI = ["sarj", "hedefSarj", "varisSarj", "istasyonSarj", "hiz", "menzilKm", "sapmaKm", "sapmaDk", "kwh"]
 function doldur(c, b) {
   const k = bosKomut()
   k.siraNo = siraNo(c)
@@ -209,16 +213,8 @@ function doldur(c, b) {
   const aralik = gucAraligi(c)
   const s = sayilar(c)
   Object.assign(k, gucSinif(k.akim, aralik ?? guc(c)))
-  Object.assign(k, {
-    sarj: s.sarj ?? null,
-    hedefSarj: s.hedef ?? null,
-    varisSarj: s.varisSarj ?? null,
-    menzilKm: s.menzilKm ?? null,
-    yakinKm: uzaklik(s),
-    sapmaKm: s.sapmaKm ?? null,
-    sapmaDk: s.sapmaDk ?? null,
-    kwh: s.kwh ?? null,
-  })
+  for (const a of SAYI_ALANLARI) k[a] = s[a] ?? null
+  k.yakinKm = uzaklik(s)
   k.banka = bankalar(c)
   k.sira = sirala(c)
   Object.assign(k, cevre(c))
@@ -234,6 +230,15 @@ function planaUyarla(k, b) {
   k.tercih = k.sira === "ucuz" ? "ucuz" : akimHiz({ plan: true }, k.sira)
   k.sira = null
   if (b.acele) k.tercih = "hizli"
+}
+
+/** Uğranacak yer söylendiyse yolculuk planlanır; varış söylenmediyse açık yola eklenir. */
+function araUygula(k) {
+  if (!k.ara.length) return
+  k.niyet = k.varis ? "PLAN_ROUTE" : "ADD_STOP"
+  if (!k.molaYeri) return
+  k.birDurakta = [...new Set([...k.birDurakta, ...k.herDurakta])]
+  k.herDurakta = []
 }
 
 const EKSIK = {
@@ -253,14 +258,16 @@ export function yerelAnla(metin, bag = {}) {
   const acele = hepsi(c, / (?:acelem|acele|bir an once|cabucak|en kisa surede)(?= )/)
   const dis = hepsi(c, HARITALAR)
   const { yerler, kalan } = yerleriAl(c.s, ozgun)
-  c.s = kalan
+  const { ara, mola, diger, s: arasiz } = araYerler(yerler, kalan)
+  c.s = arasiz
   const b = belirtiler(c)
   Object.assign(b, { acele, yolAcik: bag.yol === true })
   let k = doldur(c, b)
-  const { fazla, ...yer } = yerGorevi(yerler, b)
-  Object.assign(k, yer)
+  const { fazla, ...yer } = yerGorevi(diger, b)
+  Object.assign(k, yer, { ara, molaYeri: mola })
   k.niyet = NIYETLER.find(([, f]) => f({ k, b, bag, c }))?.[0] ?? "UNKNOWN"
   k = eylemEkle(k, b, s, dis)
+  araUygula(k)
   planaUyarla(k, b)
   k.eksik = EKSIK[k.niyet]?.(k, bag) ?? []
   if (b.yapamaz) k.yapilamayan.push(b.yapamaz)

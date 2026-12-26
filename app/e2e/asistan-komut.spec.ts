@@ -102,7 +102,9 @@ test("karta göre en uygun: tek istasyon açılır, fiyatı ve nedeni yazılır;
   await soyle(d, "profilimdeki karta göre bana en uygun istasyonu bul")
   await expect(d).toBeHidden()
   await expect(page.locator(".dhead")).toBeVisible()
-  await expect(page.locator("#mapmsg")).toContainText(/ km: [\d,]+ TL\/kWh.*Profilinde kart seçili değil/)
+  await expect(page.locator("#mapmsg")).toContainText(
+    / km: [\d,]+ TL\/kWh.*Profilinde kart ya da uygulama seçili değil/,
+  )
 })
 
 test("açıklama bilgi düğmesinin arkasında; düğme arama kutusu ile profil arasında", async ({ page }) => {
@@ -300,6 +302,111 @@ test("maliyet, menzil ve karşılaştırma; eksik bilgi sorulur", async ({ page 
   await expect(d.getByText(/En yakın: .*En ucuz: .*En güçlü:/)).toBeVisible()
   await soyle(d, "kaç km giderim")
   await expect(d.getByRole("alert")).toContainText("yüzde kaç")
+})
+
+for (const [cumle, ag] of [
+  ["ZES DC'de 40 kWh kaç TL", "ZES"],
+  ["Trugo 40 kWh kaç TL", "Trugo"],
+] as const)
+  test(`maliyet söylenen ağdan hesaplanır: ${cumle}`, async ({ page }) => {
+    const d = await ac(page)
+    await soyle(d, cumle)
+    await expect(d.locator(".as-yanit p")).toContainText(new RegExp(`^${ag}, 40 kWh:.* TL`))
+    await expect(d.locator(".stn")).toContainText(ag)
+  })
+
+for (const [cumle, adres] of [
+  ["Kampanyaları aç", /\/kampanya\/$/],
+  ["Profilime git", /\/profil\/$/],
+] as const)
+  test(`sayfa açılır: ${cumle}`, async ({ page }) => {
+    const acilan = await haritalariYakala(page)
+    const d = await ac(page)
+    await soyle(d, cumle)
+    await expect(page).toHaveURL(adres)
+    await expect(d).toBeHidden()
+    expect(await acilan()).toEqual([])
+  })
+
+test("en yakın dolu ise atlanır ve yazılır", async ({ page }) => {
+  await durumYanitla(page, "sarj")
+  const d = await ac(page, false)
+  await soyle(d, "en yakın istasyonu göster")
+  await expect(d).toBeHidden()
+  await expect(page.locator("#mapmsg")).toContainText(/dolu ya da arızalı, atlandı/)
+  await expect(page.locator(".dhead")).toBeVisible()
+})
+
+/** Cümlenin rota planı; araç kayıtlı olduğundan kendiliğinden kurulur. */
+async function planlat(page: Page, cumle: string) {
+  const d = await ac(page)
+  await soyle(d, cumle)
+  await expect(plan(page).locator("[data-durak]").first()).toBeVisible({ timeout: 20_000 })
+}
+
+test("Afyon'da yemek molası: ara durak formda, yolda ve durakta", async ({ page }) => {
+  const yollar: string[] = []
+  page.on("request", r => {
+    if (r.url().includes("/api/rota")) yollar.push(decodeURIComponent(r.url()))
+  })
+  await planlat(
+    page,
+    "Antalya'dan Ankara'ya %65 şarjla gideceğim. Afyon'da yemek yiyebileceğim bir şarj molası planla.",
+  )
+  await expect(plan(page).getByRole("button", { name: /^Şarj molası: Afyonkarahisar/ })).toBeVisible()
+  await expect(plan(page).getByRole("button", { name: /^Bu molada: Restoran/ })).toBeVisible()
+  await expect(plan(page)).not.toContainText("Bunu yapamıyorum")
+  expect(yollar.some(u => /38\.7\d*,30\.5/.test(u))).toBe(true)
+  await page.getByRole("button", { name: "Düzenle" }).click()
+  await expect(page.getByRole("button", { name: /^Ara durak Afyonkarahisar/ })).toBeVisible()
+})
+
+test("ara durak eklenir; söylenen iki yüzde doğru yere gider", async ({ page }) => {
+  await planlat(
+    page,
+    "Antalya'dan Ankara'ya giderken Afyonkarahisar'ı ara durak ekle. Şarjım %80, varışta en az %25 kalsın.",
+  )
+  await expect(plan(page).getByText(/^Çıkış .* · %80 şarj/)).toBeVisible()
+  await page.getByRole("button", { name: "Düzenle" }).click()
+  await expect(page.getByRole("button", { name: /^Nereden\? Antalya/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Ara durak Afyonkarahisar/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Nereye\? Ankara/ })).toBeVisible()
+})
+
+test("hız ve sapma yalnızca bu plana uygulanır, kayıtlı tercih değişmez", async ({ page }) => {
+  await planlat(page, "Antalya'dan Ankara'ya 120 km hızla git, en fazla 5 km sapayım, istasyona en az %20 ile varayım")
+  await page.getByRole("button", { name: "Tercihler" }).first().click()
+  const t = page.getByRole("dialog", { name: "Tercihler" })
+  await expect(t.getByRole("group", { name: /Otoyolda hızım/ }).getByText("120", { exact: true })).toBeVisible()
+  await expect(t.getByRole("radio", { name: "120", exact: true })).toBeChecked()
+  await expect(t.getByRole("radio", { name: "5 km", exact: true })).toBeChecked()
+  const kayit = await page.evaluate(() => localStorage.getItem("wk.rota.ayar") ?? "")
+  expect(JSON.parse(kayit)).toMatchObject({ hz: 130, sap: 1, si: 15, sx: 30 })
+})
+
+test("söylenen başlangıçtan yol üstü listesi: 3 km sınırı yuvarlanmaz, tercih olarak kaydedilmez", async ({ page }) => {
+  const d = await ac(page)
+  await soyle(
+    d,
+    "Antalya'dan Ankara'ya yol üstü istasyonları göster, yoldan en fazla 3 km sapayım, sadece kafesi olan 150 kW ve üstü DC olsun.",
+  )
+  await expect(d).toBeHidden()
+  await expect(page).toHaveURL(/\/harita\/$/)
+  await expect(page.getByText(/Antalya – Ankara yolu/)).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText(/sapma en fazla 3 km/)).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Yakınında: Kafe/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /150 kW/ }).first()).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem("wk.sapma"))).toBeNull()
+})
+
+test("kart ve uygulama seçili değilken: indirim süzgeci açılmaz, eksik söylenir", async ({ page }) => {
+  await durumYanitla(page, "bos")
+  const d = await ac(page)
+  await soyle(d, "Kartlarıma ve şarj uygulamalarıma göre bana en uygun istasyonu bul.")
+  await expect(d).toBeHidden()
+  await expect(page.locator("#mapmsg")).toContainText("Profilinde kart ya da uygulama seçili değil")
+  await expect(page.locator(".dhead")).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Kampanya filtresi/ })).toHaveCount(0)
 })
 
 test("istasyon satırı detayı açar; anlaşılmayan cümle silinmez", async ({ page }) => {

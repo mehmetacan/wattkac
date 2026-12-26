@@ -22,6 +22,8 @@ export type Ayar = {
   guc: number
   /** Yoldan en fazla sapma (gidiş-dönüş), km. */
   sap: number
+  /** Sapma sınırı açıkça söylendi: istenen yer için de aşılmaz. */
+  kesin?: boolean
   /** Otoyol hızı, km/s. */
   hz: number
   /** Elle girilen tüketim, kWh/100 km; yoksa aracın WLTP değeri. */
@@ -130,4 +132,6 @@ export type Durum = {
   haric: Set<string>
   /** Duraklardan en az birinin yakınında olması istenen yerler (cevre bit maskesi; her bit ayrı durakta olabilir). */
   bir?: number
+  /** Molanın verileceği yer: "bir" yerleri bu çevredeki tek durakta aranır. */
+  mola?: Yer
 }

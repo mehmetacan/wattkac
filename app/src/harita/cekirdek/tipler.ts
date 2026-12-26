@@ -60,6 +60,8 @@ type Sapma = [number, number] | null | false
 export type Yol = {
   ad: string
   yer: Yer
+  /** Bulunulan yerden başka bir başlangıç (asistanda söylendiyse): konum yolu ilerletmez ve yenilemez. */
+  bas?: Yer
   /** Yol bilgisi alınamadı: düz hat. */
   duz: boolean
   km: number

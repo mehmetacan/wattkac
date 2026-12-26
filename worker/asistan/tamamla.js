@@ -14,7 +14,18 @@ const GRUPLAR = [
   [["banka"], "banka kartın"],
   [["musait"], "müsaitlik"],
 ]
-const SAYILAR = ["sarj", "hedefSarj", "varisSarj", "menzilKm", "kwh", "yakinKm", "sapmaKm", "sapmaDk"]
+const SAYILAR = [
+  "sarj",
+  "hedefSarj",
+  "varisSarj",
+  "istasyonSarj",
+  "hiz",
+  "menzilKm",
+  "kwh",
+  "yakinKm",
+  "sapmaKm",
+  "sapmaDk",
+]
 /** Yakınlığı bilinmeyen yerler: istasyon verisinde bu bilgi yok. */
 const VERISI_YOK = [
   [/ otel/, "otele yakınlık"],
@@ -54,6 +65,14 @@ function gucVeSinif(t, yerel) {
   return { akim: sinifla(t.akim, t.guc) }
 }
 
+/** Uğranacak yerler yerel motorda cümledeki eklerden okunur; model onları atlayabilir ya da varış sanabilir. */
+function araAlanlari(k, { ara, molaYeri, niyet, varis, baslangic, birDurakta, herDurakta }) {
+  if (!ara.length) return {}
+  const uc = (y, z) => y ?? (ara.includes(z) ? null : z)
+  const mola = molaYeri ? { birDurakta, herDurakta } : {}
+  return { ara, molaYeri, niyet, varis: uc(varis, k.varis), baslangic: uc(baslangic, k.baslangic), ...mola }
+}
+
 /** k: yapay zekânın denetlenmiş komutu, yerel: yerel motorun aynı cümledeki komutu. */
 export function tamamla(k, yerel, metin) {
   if (k.niyet === "UNKNOWN") return k
@@ -64,7 +83,7 @@ export function tamamla(k, yerel, metin) {
   const t = { ...k, ...n.alan, ...g.alan, git: yerel.git, tek: yerel.tek }
   // Yapılacak iş cümlenin kendisinden okunur: istasyona gidişte model rota planı demiş olabilir
   if (yerel.git && !k.varis) t.niyet = k.yer && yerel.niyet === "SEARCH_NEARBY" ? "SEARCH_LOCATION" : yerel.niyet
-  Object.assign(t, gucVeSinif(t, olumsuz ? {} : yerel))
+  Object.assign(t, araAlanlari(k, yerel), gucVeSinif(t, olumsuz ? {} : yerel))
   if (yerel.sira === "kamp") t.sira = "kamp"
   t.yapilamayan = [...yapilamayan(k, yerel, s), ...g.not, ...n.not].slice(0, 4)
   // "En çok kazandıran yer": banka söylenmediyse bütün kampanyalar

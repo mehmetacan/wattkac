@@ -1,6 +1,6 @@
 // Komuttaki süzgeçlerin haritaya uygulanması: yeni aramada baştan, takip cümlesinde mevcut süzgeçlerin üstüne.
 import { ZINCIR, cevreBit } from "@/lib/cevre"
-import { durum, durumIste, durumSurumu } from "@/motor/durum"
+import { durum, durumBekleniyor, durumIste, durumSurumu } from "@/motor/durum"
 import { M, bosFiltre, motor } from "../cekirdek/depo"
 import { ekDisi } from "../cekirdek/ek"
 import { HIZLI_KW, akimUyar, bastan } from "../cekirdek/suzme"
@@ -8,7 +8,7 @@ import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
 import type { Komut } from "./istek"
 
 /** Söylenen ağların istasyonlardaki marka adları. */
-const markalar = (l: string[]) =>
+export const markalar = (l: string[]) =>
   new Set(l.length ? [...new Set(M.all.map(s => s.brand))].filter(b => l.some(a => motor.K.agEsit(a, b))) : [])
 
 const BOS_EK: Ek = {
@@ -91,6 +91,8 @@ function akimSec(f: Filtre, k: Komut) {
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
   const f = yeni ? bosFiltre() : M.f
+  // "Kartıma en uygun" sıralamadır; indirimsiz ama daha ucuz istasyonlar gizlenmez
+  const indirimli = k.kampanya && !k.banka.length && k.sira !== "kamp"
   const l = [...k.cevre, ...k.herDurakta]
   const ag = agSec(f, k)
   M.f = {
@@ -101,8 +103,8 @@ export function suz(k: Komut, yeni: boolean) {
     cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),
     zincir: new Set([...f.zincir, ...l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined)]),
     ek: ekKur({ ...f, brands: ag }, k),
-    kbk: f.kbk || (k.kampanya && !k.banka.length),
-    kuy: f.kuy || (k.kampanya && !k.banka.length),
+    kbk: f.kbk || indirimli,
+    kuy: f.kuy || indirimli,
   }
   // "Mümkünse Trugo": hiç yoksa ağ koşulu bırakılır
   bastan()
@@ -113,17 +115,20 @@ export function suz(k: Komut, yeni: boolean) {
 }
 
 const DURUM_BEKLE_MS = 6000
-const SESSIZ_MS = 1500
+const SESSIZ_MS = 3000
+const YOKLAMA_MS = 100
 const bekle = (ms: number) => new Promise(ok => setTimeout(ok, ms))
-/** Anlık durumlar istenir; yanıtlar kesilince ya da süre dolunca döner. */
+/** Anlık durumlar istenir; hepsi gelince, yanıtlar kesilince ya da süre dolunca döner. */
 export async function durumBekle(l: HIst[]) {
   durumIste(l)
   const son = Date.now() + DURUM_BEKLE_MS
-  const tur = async (surum: number): Promise<void> => {
-    await bekle(SESSIZ_MS)
-    if (Date.now() < son && durumSurumu() !== surum) return tur(durumSurumu())
+  const tur = async (surum: number, sessiz: number): Promise<void> => {
+    await bekle(YOKLAMA_MS)
+    const v = durumSurumu()
+    const kalan = v === surum ? sessiz : Date.now() + SESSIZ_MS
+    if (durumBekleniyor(l) && Date.now() < Math.min(son, kalan)) return tur(v, kalan)
   }
-  await tur(-1)
+  await tur(-1, 0)
 }
 
 const SORULAN = 40

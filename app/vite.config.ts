@@ -9,9 +9,9 @@ const canli = { target: "https://wattkac.com", changeOrigin: true, secure: true 
 const ORTAK =
   /src[\\/](lib[\\/](olay|bicim|metin|depo|surum|sayfa|gb)\.|components[\\/](Kabuk|yerli|simge|GeriBildirimKarti|ipucu)|harita[\\/]semboller|uygulama[\\/](yol|Uygulama)|motor[\\/]kampanya[\\/]profil\.)/
 
-/** Birkaç sayfanın birden yüklediği küçük modüller (profil resmi, giriş ve araç seçimi, sayfa kabuğu, kurulum, bildirim) tek parçada. */
+/** Birkaç sayfanın birden yüklediği küçük modüller (profil resmi, giriş, araç ve yer seçimi, sayfa kabuğu, kurulum, bildirim) tek parçada. */
 const KUCUK =
-  /src[\\/](lib[\\/](bildirim|kurulum|karsilama|veri|marka|medya|sheet)\.|components[\\/]SayfaKabugu|profil[\\/](ProfilResmi|secenek|degisim|Giris|AracSecici))/
+  /src[\\/](lib[\\/](kayitliYer|yerAra|bildirim|kurulum|karsilama|veri|marka|medya|sheet)\.|components[\\/](SayfaKabugu|YerSec|AramaListesi)|profil[\\/](ProfilResmi|secenek|degisim|Giris|AracSecici))/
 
 export default defineConfig({
   // Çok sayfalı: her taşınan bölüm kendi adresinde (rota/index.html → /rota/, harita/index.html → /harita/).

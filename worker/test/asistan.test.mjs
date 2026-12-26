@@ -57,6 +57,25 @@ describe("asistan", () => {
     expect(a.cagri).toEqual([])
   })
 
+  test.each([
+    ["Kampanyaları aç", "/kampanya/"],
+    ["Kampanyalar sayfasına git", "/kampanya/"],
+    ["Profilime git", "/profil/"],
+    ["Rota sayfasını aç", "/rota/"],
+    ["Geri bildirim sayfasını aç", "/geri/"],
+  ])("sayfa açılır, istasyon aranmaz: %s", async (metin, sayfa) => {
+    const a = ai()
+    const r = await sor(a, {}, { metin, s: 2 })
+    expect(r.j).toMatchObject({ ok: true, sayfa })
+    expect(r.j.komut).toBeUndefined()
+    expect(a.cagri).toEqual([])
+  })
+
+  test.each(["Profilimdeki karta göre istasyona git", "Trugo kampanyalarını aç", "Kampanyalı istasyonları göster"])(
+    "sayfa istenmiyor: %s",
+    async metin => expect((await sor(ai(), {}, { metin, s: 2 })).j.sayfa).toBeUndefined(),
+  )
+
   test("önceki sürüm istemci aynı biçimi alır", async () => {
     const r = await sor(ai(), {}, { metin: "Ankara'ya gidiyorum, şarjım %10" })
     expect(r.j).toEqual({

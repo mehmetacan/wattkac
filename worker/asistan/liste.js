@@ -8,8 +8,9 @@ const PLAN =
   / (?:planla\w*|olustur\w*|hesapla\w*|ciz\w*|(?:yemek|kahve|icmek|durmak) isti?yo\w*|mola\w*|bir (?:kez|kere|yerde)|dur\w*lim|durayim|yiyelim|yiyeyim|icelim)(?= )/
 
 const yolculuk = k => k.niyet === "SEARCH_ALONG_ROUTE" || k.niyet === "PLAN_ROUTE"
-/** Şarj ya da menzil söylendiyse durak ona göre seçilir: plan kalır. */
-const planGerek = k => k.baslangic || k.sarj !== null || k.menzilKm !== null
+/** Şarj, menzil, hız ya da uğranacak yer söylendiyse durak ona göre seçilir: plan kalır. */
+const planGerek = k =>
+  k.ara.length > 0 || [k.sarj, k.menzilKm, k.hiz, k.istasyonSarj, k.varisSarj].some(v => v !== null)
 
 /** "Isparta yolunda yemek yiyebileceğim istasyonlar": rota planı değil, Yol üstü listesi; yemek yeri süzgeç olur. */
 export function listeye(k, metin) {

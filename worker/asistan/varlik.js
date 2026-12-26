@@ -68,11 +68,11 @@ export function aglar(c) {
 const AKIM = [
   [/ (?:ultra|super|cok|asiri) hizli(?: (?:sarj\w*|istasyon\w*|dc))?(?= )| hpc(?= )/, ["hpc"]],
   [
-    / hizli (?:sarj\w*|istasyon\w*|olan\w*|unite\w*|cihaz\w*|soket\w*)(?= )| dc(?:ler\w*|yi|ye|den|li|lik)?(?= )| dogru akim(?= )/,
+    / hizli (?:sarj\w*|istasyon\w*|olan\w*|unite\w*|cihaz\w*|soket\w*)(?= )| dc(?:ler\w*|yi|ye|de|deki|den|li|lik)?(?= )| dogru akim(?= )/,
     ["dc", "hpc"],
   ],
   [
-    / (?:yavas|normal) (?:sarj\w*|istasyon\w*|olan\w*)(?= )| ac(?:ler\w*|yi|ye|den|li|lik)?(?= )| alternatif akim(?= )/,
+    / (?:yavas|normal) (?:sarj\w*|istasyon\w*|olan\w*)(?= )| ac(?:ler\w*|yi|ye|de|deki|den|li|lik)?(?= )| alternatif akim(?= )/,
     ["ac"],
   ],
 ]
@@ -156,7 +156,22 @@ const KM = "(?:km|kilometre)\\w*"
 const DK = "(?:dk|dakika)\\w*"
 /** Sayılı koşullar: [alan, kalıp]; ilk uyan geçerlidir. */
 const SAYILI = [
-  ["hedef", / yuzde (\d{1,3}) (?:e |a )?(?:kadar|doldur\w*|cikar\w*|sarj et\w*|cikmak)(?= )/],
+  [
+    "hiz",
+    new RegExp(
+      ` (?:en fazla |en cok |saatte |ortalama )?${N} ${KM}(?: (?:s|sa|saat))? (?:hiz\\w*|sabit\\w*)(?: (?:gid\\w*|git|sur\\w*))?(?= )`,
+    ),
+  ],
+  ["hiz", new RegExp(` hizim\\w*(?: (?:en fazla|ortalama))? ${N}(?: ${KM})?(?: (?:s|sa|saat))?(?= )`)],
+  [
+    "istasyonSarj",
+    / (?:istasyon(?:a|lara)?|dura(?:ga|klara))(?: (?:var\w*|gel\w*|ulas\w*))? en az(?: (?:sarj\w*|batarya\w*))? yuzde (\d{1,3})(?: (?:sarj\w*|ile|var\w*|gel\w*|ulas\w*|kalsin|olsun))*(?= )/,
+  ],
+  [
+    "istasyonSarj",
+    / (?:istasyon(?:a|lara)?|dura(?:ga|klara)) yuzde (\d{1,3})(?: (?:sarj\w*|ile))* (?:var\w+|gel\w*|ulas\w*)(?= )/,
+  ],
+  ["hedefSarj", / yuzde (\d{1,3}) (?:e |a )?(?:kadar|doldur\w*|cikar\w*|sarj et\w*|cikmak)(?= )/],
   [
     "varisSarj",
     / (?:vardigim\w*|varinca|varis\w*)(?: (?:sarj\w*|batarya\w*|en az))* yuzde (\d{1,3})(?: (?:kalsin|olsun|ile|sarj\w*))*(?= )/,
@@ -199,7 +214,7 @@ const SAYILI = [
   ],
   ["kwh", / (\d{1,3}) kwh\w*(?= )/],
 ]
-const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sapmaDk: 120, kwh: 250 }
+const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sapmaDk: 120, kwh: 250, hiz: 150 }
 
 /** Söylenen sayılar: şarj yüzdeleri, menzil, uzaklık, sapma ve enerji; aralık dışındakiler alınmaz. */
 export function sayilar(c) {
@@ -232,9 +247,15 @@ const YEMEK = new Set(["restoran", "kafe"])
 const GENEL = new Set([...YEMEK, "market", "avm", "akaryakit", "mescit"])
 const HER =
   / (?:her durak\w*|durakta|duraklarda|durdugum\w*(?: yer\w*)?|sarj durag\w*|duraginda|sarj ederken|sarj olurken|muhakkak|mutlaka)(?= )/
+/** "Sadece kafesi olan": her durakta. */
+const SADECE = / (?:sadece|yalniz|yalnizca) (?:yaninda |yakininda )?(\w+) (?:olan\w*|olsun)(?= )/
+function herMi(s) {
+  const ad = SADECE.exec(s)?.[1]
+  return HER.test(s) || (!!ad && YER_R.some(([r]) => r.test(` ${ad} `)))
+}
 /** Yakındaki yerler: her durakta ya da bir kez istenen; planın tanımadığı zincirler yalnızca haritada süzülür. */
 export function cevre(c) {
-  const her = HER.test(c.s)
+  const her = herMi(c.s)
   const bulunan = kimlikAl(c, YER_R)
   // "Köfteci Yusuf'ta yemek", "Starbucks'ta kahve": yer adı söylendiyse genel sözcük ayrı bir koşul değildir
   const l = bulunan.some(x => !GENEL.has(x)) ? bulunan.filter(x => !YEMEK.has(x)) : bulunan

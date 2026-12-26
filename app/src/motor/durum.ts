@@ -129,6 +129,9 @@ export function durum(s: DIst): DurumDeger {
 const OCPI = new Map<string, { t: number; h: Map<string, Ham[]> }>()
 const OCPI_DURUM: Record<string, Ham> = { AVAILABLE: "bos", CHARGING: "sarj", BLOCKED: "sarj" }
 
+/** Sorulup yanıtı henüz gelmeyen var mı. */
+export const durumBekleniyor = (l: DIst[]) => l.some(s => BEK.has(s.id))
+
 type OcpiYer = { id?: unknown; evses?: { status?: string }[] }
 
 /** Lokasyonun kaldırılmamış EVSE durumları. */

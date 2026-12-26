@@ -1,8 +1,8 @@
 // Anlaşılan isteğin sitedeki karşılığı: yerler aranır, şarj kilometreye çevrilir. Çalıştırılması: yolculuk.ts.
 import { cevreBit } from "@/lib/cevre"
 import { jsonAl } from "@/lib/veri"
-import type { Kosul } from "@/lib/rotaIstegi"
-import type { Tur } from "@/motor/plan/tipler"
+import type { Kosul, RotaIstegi } from "@/lib/rotaIstegi"
+import type { Ayar, Tur } from "@/motor/plan/tipler"
 import type { Arac } from "@/motor/veri"
 import { ayarOku, kayitliArac } from "@/rota/ayar"
 import { motor } from "../cekirdek/depo"
@@ -18,9 +18,9 @@ export type Taslak = {
   varislar: Yer[]
   /** Başlangıç; null ise bulunulan yer. */
   a: Yer | null
-  /** Rota: başlangıç şarjı, %. */
-  s0: number
-  sv: number | null
+  /** Rota: sırayla uğranacak yerler ve bu plan için söylenen tercihler. */
+  ara: Yer[]
+  ayar: RotaIstegi["ayar"]
   /** Yol üstü: gösterilecek en uzak istasyon, km; null varışa kadar. */
   menzil: number | null
   /** Menzilin nereden geldiği. */
@@ -30,12 +30,13 @@ export type Taslak = {
   yapilamayan: string[]
   /** Rotada durulmayacak istasyonlar (istenmeyen ağ, yetersiz güç). */
   haric: string[]
-  /** Bu plan için istasyonun en düşük gücü, kW; tercih yetiyorsa yok. */
-  guc?: number
   komut: Komut
 }
 
 export const bulunamadi = (ad: string) => `“${ad}” bulunamadı. Yeri il ya da ilçesiyle birlikte yaz.`
+
+/** İstasyona varış şarjının üst sınırı, söylenen alt sınırın en az bu kadar üstündedir, %. */
+const SI_PAYI = 15
 
 const maske = (l: string[]) => l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0)
 
@@ -45,30 +46,45 @@ export async function aracAl() {
   return kayitliArac({ motor: motor.K, araclar: j?.araclar ?? [] })
 }
 
-/** Yerler: varış zorunlu, başlangıç söylendiyse. Bulunamazsa gösterilecek hata. */
-async function yerleriBul(i: Komut) {
-  if (!i.varis) return bulunamadi("")
-  const [varislar, bas] = await Promise.all([yerCoz(i.varis), i.baslangic ? yerCoz(i.baslangic) : null])
-  if (!varislar.length) return bulunamadi(i.varis)
-  if (bas && !bas.length) return bulunamadi(i.baslangic ?? "")
-  return { varislar, a: bas?.[0] ?? null }
+/** Yerler: varış zorunlu, başlangıç ve uğranacaklar söylendiyse. Bulunamazsa gösterilecek hata. */
+async function yerleriBul(i: Komut, varis?: Yer) {
+  const adlar = [i.varis ?? "", i.baslangic, ...i.ara]
+  const l = await Promise.all(adlar.map(ad => (ad === null ? null : yerCoz(ad))))
+  if (varis) l[0] = [varis]
+  const yok = l.findIndex(x => x?.length === 0)
+  if (yok >= 0) return bulunamadi(adlar[yok] ?? "")
+  const [varislar, bas, ...ara] = l
+  return { varislar: varislar ?? [], a: bas?.[0] ?? null, ara: ara.flatMap(x => x?.[0] ?? []) }
+}
+
+/** Söylenen tercihler; söylenmeyen alan yazılmaz. */
+function planAyari(i: Komut, arac: Arac | null, ay: Ayar): RotaIstegi["ayar"] {
+  const guc = planGucu(i, ay)
+  const { varisSarj: sv, sapmaKm: sap, istasyonSarj: si, hiz: hz } = i
+  return {
+    s0: sarjBul(i, arac, ay),
+    ...(sv !== null && { sv }),
+    ...(guc !== undefined && { guc }),
+    ...(sap !== null && { sap, kesin: true }),
+    ...(si !== null && { si, sx: Math.max(ay.sx, si + SI_PAYI) }),
+    ...(hz !== null && { hz }),
+  }
 }
 
 /** Çalıştırılmaya hazır taslak ya da kullanıcıya gösterilecek hata. */
-export async function taslakKur(i: Komut): Promise<Taslak | string> {
-  const yer = await yerleriBul(i)
+export async function taslakKur(i: Komut, varis?: Yer): Promise<Taslak | string> {
+  const yer = await yerleriBul(i, varis)
   if (typeof yer === "string") return yer
   const arac = await aracAl()
   const ay = ayarOku()
   const m = menzilBul(i, arac, ay)
-  const kosul = { bir: maske(i.birDurakta), her: maske(i.herDurakta) }
-  const yolustu = i.niyet === "SEARCH_ALONG_ROUTE" && !yer.a && !kosul.bir
+  const kosul = { bir: maske(i.birDurakta), her: maske(i.herDurakta), yer: yer.ara[i.ara.indexOf(i.molaYeri ?? "")] }
+  const yolustu = i.niyet === "SEARCH_ALONG_ROUTE" && !kosul.bir
   return {
-    // Yol üstü hep bulunulan yerden başlar ve durak seçmez: başka başlangıç ya da yolda bir mola istendiyse rota planlanır
+    // Yol üstü durak seçmez: yolda bir mola istendiyse rota planlanır
     tur: yolustu ? "yolustu" : "rota",
     ...yer,
-    s0: sarjBul(i, arac, ay),
-    sv: i.varisSarj,
+    ayar: planAyari(i, arac, ay),
     menzil: m.km,
     menzilNotu: m.not,
     kosul,
@@ -76,7 +92,6 @@ export async function taslakKur(i: Komut): Promise<Taslak | string> {
     yapilamayan:
       !yolustu && i.akim?.join() === "ac" ? [...i.yapilamayan, "yalnızca AC istasyonlarda durmak"] : i.yapilamayan,
     haric: yolustu ? [] : rotaDisi(i),
-    guc: planGucu(i, ay),
     komut: i,
   }
 }

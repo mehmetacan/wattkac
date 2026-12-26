@@ -1,4 +1,4 @@
-// POST /api/asistan {metin, s: 2, yol?} → {ok, komut, kaynak} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
+// POST /api/asistan {metin, s: 2, yol?} → {ok, komut, kaynak} ya da {ok, sayfa} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
 // Sürücünün cümlesini ("Ankara'ya gidiyorum, şarjım %10, Trugo olmasın") komuta çevirir. Önce yerel motor (asistan/yerel.js,
 // yapay zekâ harcamaz); emin değilse Cloudflare Workers AI (asistan/yz.js). İkisi de yalnızca cümleyi alanlara ayırır:
 // istasyon, fiyat, kampanya, rota ve menzil hesabı sitededir. Her alan asistan/sema.js'te denetlenir.
@@ -10,6 +10,7 @@ import { butceDoldu, devreAcik, devreYaz, noronYaz, sakla, saklanan } from "./as
 import { hazirla } from "./asistan/metin.js"
 import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, planSiniri, sozler } from "./asistan/sozler.js"
+import { sayfaBul } from "./asistan/sayfa.js"
 import { listeye, olcut } from "./asistan/liste.js"
 import { tamamla } from "./asistan/tamamla.js"
 import { yerelAnla } from "./asistan/yerel.js"
@@ -75,6 +76,31 @@ function say(env, ctx, y, bas) {
 
 const hataYaz = (kod, durum) => json({ ok: false, hata: kod, ileti: ILETI[kod] }, durum)
 
+/** Yalnızca sayfa açılması istendiyse yanıtı. */
+function sayfaYaniti(metin, env, ctx, bas) {
+  const sayfa = sayfaBul(metin)
+  if (!sayfa) return null
+  say(env, ctx, { kaynak: "yerel", komut: { niyet: "OPEN_PAGE" } }, bas)
+  // Sayfa açmayı bilmeyen önceki sürüm iletiyi gösterir
+  return json({ ok: true, sayfa: sayfa.yol, ileti: `${sayfa.ad} sayfasını menüden açabilirsin.` })
+}
+
+async function komutYaniti(request, env, ctx, { metin, b, bas }) {
+  const y = await anla(request, env, ctx, { metin, yol: b.yol === true })
+  say(env, ctx, y, bas)
+  if (y.hata) return hataYaz(y.hata, y.durum)
+  const komut = listeye(komutTemizle(y.komut), metin)
+  if (b.s !== 2) return json({ ok: true, istek: eskiBicim(komut) })
+  if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
+  return json({
+    ok: true,
+    komut: planSiniri(komut, b.yol === true),
+    kaynak: y.kaynak,
+    olcut: olcut(komut),
+    ...sozler(komut, b.yol === true),
+  })
+}
+
 /** /api/asistan */
 export async function asistanIstek(request, _url, env, ctx) {
   if (request.method === "GET") return json({ ok: true, acik: Boolean(env.AI) })
@@ -85,17 +111,5 @@ export async function asistanIstek(request, _url, env, ctx) {
   const metin = temiz(b?.metin, METIN_EN_COK)
   if (metin.length < 3) return json({ ok: false, hata: "metin" }, 400)
   if (await kisiSiniriAsildi(env.OLAY_KISI, request, "asistan-yerel")) return hataYaz("sinir", 429)
-  const y = await anla(request, env, ctx, { metin, yol: b.yol === true })
-  say(env, ctx, y, bas)
-  if (y.hata) return hataYaz(y.hata, y.durum)
-  const komut = listeye(komutTemizle(y.komut), metin)
-  if (b.s !== 2) return json({ ok: true, istek: eskiBicim(komut) })
-  if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
-  return json({
-    ok: true,
-    komut: planSiniri(komut),
-    kaynak: y.kaynak,
-    olcut: olcut(komut),
-    ...sozler(komut, b.yol === true),
-  })
+  return (b.s === 2 && sayfaYaniti(metin, env, ctx, bas)) || komutYaniti(request, env, ctx, { metin, b, bas })
 }

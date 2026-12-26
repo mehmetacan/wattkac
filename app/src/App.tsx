@@ -13,7 +13,7 @@ import { guzergahYol, ilerle, profil, yolAl } from "@/motor/plan"
 import type { Ayar, Durum, Tur, Yol } from "@/motor/plan"
 import { veriYukle } from "@/motor/veri"
 import type { Arac, Veri, Yer } from "@/motor/veri"
-import { aracBul, aracYaz, ayarOku, ayarYaz, kayitliArac } from "@/rota/ayar"
+import { aracBul, aracYaz, ayarOku, ayarYaz, kalici, kayitliArac } from "@/rota/ayar"
 import { baglantidakiVaris, izinliKonum, konumAl } from "@/rota/konum"
 import type { KosulOz } from "@/rota/Kosullar"
 import { PlanEkrani } from "@/rota/PlanEkrani"
@@ -40,19 +40,22 @@ function useVeri() {
       .catch(() => setHata("Veri yüklenemedi. Bağlantını kontrol edip sayfayı yenile."))
   }, [])
   const benim = useMemo(() => (veri ? veri.motor.profil.araclar.flatMap(p => aracBul(veri, p.id) ?? []) : []), [veri])
-  const aracSec = useCallback((x: Arac) => {
-    setArac(x)
-    aracYaz(x)
-  }, [])
+  const aracSec = useCallback(
+    (x: Arac) => {
+      setArac(x)
+      if (veri) aracYaz(veri, x)
+    },
+    [veri],
+  )
   return { veri, hata, arac, benim, aracSec }
 }
 
 /** Tercihler (asistanda şarj söylendiyse onunla); her değişiklik kaydedilir. */
 function useAyar() {
   const [ay, setAy] = useState(() => ({ ...ayarOku(), ...rotaIstegiOku()?.ayar }))
-  // Asistanın bu plan için indirdiği en düşük güç kaydedilmez; kayıtlı tercih kalır
-  const [guc] = useState(() => ({ kayitli: ayarOku().guc, plan: rotaIstegiOku()?.ayar.guc }))
-  useEffect(() => ayarYaz(ay.guc === guc.plan ? { ...ay, guc: guc.kayitli } : ay), [ay, guc])
+  // Asistanda yalnızca bu plan için söylenenler kaydedilmez; değiştirilmedikçe kayıtlı tercih kalır
+  const [ilk] = useState(() => ({ kayitli: ayarOku(), plan: rotaIstegiOku()?.ayar }))
+  useEffect(() => ayarYaz(kalici(ay, ilk.kayitli, ilk.plan)), [ay, ilk])
   const set = useCallback((p: Partial<Ayar>) => setAy(o => ({ ...o, ...p })), [])
   return [ay, set] as const
 }
@@ -180,10 +183,10 @@ type YoldaOz = {
   g: Guzergah
   yolKoy: (y: Yol) => void
   set: (p: Partial<Ayar>) => void
-}
+} & KosulOz
 
 /** "Yoldayım": bulunduğun yerden, girilen şarjla aynı varışa; geçilen ara duraklar çıkar, çıkış şimdi olur. */
-function useYoldayim({ veri, yol, g, yolKoy, set }: YoldaOz) {
+function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec }: YoldaOz) {
   return async (sarj: number) => {
     if (!veri || !yol) return ""
     const me = await konumAl(true)
@@ -195,6 +198,8 @@ function useYoldayim({ veri, yol, g, yolKoy, set }: YoldaOz) {
     yolKoy(y)
     g.setA(null)
     g.ara.koy(kalan)
+    // Mola yeri geride kaldıysa mola verilmiş sayılır
+    if (kosul.yer && !kalan.includes(kosul.yer)) kosulSec({ ...KOSULSUZ, her: kosul.her })
     set({ s0: Math.max(5, Math.round(sarj / 5) * 5), t0: Date.now() })
     return ""
   }
@@ -324,7 +329,7 @@ export default function App() {
   const [tercih, setTercih] = useState(false)
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
   const { yol, D } = P
-  const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set })
+  const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set, kosul, kosulSec })
   const guzergahSec = useGuzergahSec(veri, yol, P.eylem.yolKoy)
   const tercihAc = () => setTercih(true)
   return (

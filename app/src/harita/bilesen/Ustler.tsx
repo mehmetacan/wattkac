@@ -83,7 +83,7 @@ function YolCipi({ n }: { n: number }) {
         yolKaldir()
       })}
     >
-      <b>{y.ad}</b> yolu · {adet(n)} istasyon
+      <b>{y.bas ? `${y.bas.ad} – ${y.ad}` : y.ad}</b> yolu · {adet(n)} istasyon
       <span>
         {bilgi} · sapma en fazla {korAd(y.kor)}
       </span>

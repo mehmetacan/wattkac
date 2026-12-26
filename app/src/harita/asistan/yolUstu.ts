@@ -3,7 +3,7 @@ import { M, degisti, setMsg, sheetDurum } from "../cekirdek/depo"
 import { bastan } from "../cekirdek/suzme"
 import type { Yer, Yol } from "../cekirdek/tipler"
 import { yerAc } from "../cekirdek/yer"
-import type { Komut } from "./istek"
+import type { Taslak } from "./taslak"
 import { musaitSuz, siraSec, suz } from "./komutSuz"
 import { yolKur } from "../cekirdek/yol"
 
@@ -52,12 +52,12 @@ function bosKaldiysa(menzil: number | null) {
 }
 
 /** Yol üstü kurulur; komuttaki öbür koşullar da (ağ, güç, sapma, kampanya) uygulanır. */
-export async function yolUstuGoster(y: Yer, menzil: number | null, k: Komut, not: string) {
+export async function yolUstuGoster({ a, menzil, komut: k }: Taslak, y: Yer, not: string) {
   yerAc(y)
   M.f = { ...M.f, cevre: 0, zincir: new Set(), ek: null }
   degisti()
   const onceki = M.yol
-  await yolKur(y, { menzil })
+  await yolKur(y, { menzil, bas: a ?? undefined, kor: k.sapmaKm ? k.sapmaKm * 1000 : undefined })
   // Konum izni yoksa ya da varış çok yakınsa yol kurulmaz: nedeni yer kartında yazar
   if (M.yol === onceki) return
   M.sort = siraSec(k) ?? M.sort

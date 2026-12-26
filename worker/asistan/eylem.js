@@ -46,6 +46,8 @@ function gidilen(k, b, s) {
 
 /** Varış söylenmemiş gidiş: hangi istasyona. İstasyona gidiş değilse null. */
 function varissiz(k, b, s, gidis) {
+  // "120 km hızla git": istasyona gidiş değil, plan
+  if (k.hiz !== null || k.istasyonSarj !== null) return null
   const g = gidis ? gidilen(k, b, s) : null
   if (g || k.niyet !== "PLAN_ROUTE") return g
   return istasyonHedefli(k, b, s, gidis) ? { niyet: aramaNiyeti(k) } : null

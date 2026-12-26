@@ -46,8 +46,16 @@ function kayitliAyar(): Partial<Ayar> {
 /** Kayıtlı tercihler (çıkış zamanı kaydedilmez, her açılışta şimdi olur). */
 export const ayarOku = (): Ayar => ({ ...VARSAYILAN, ...kayitliAyar(), t0: Date.now() })
 
+const GECICI = ["guc", "sap", "hz", "si", "sx"] as const
+/** Tercihler, asistanın yalnızca bu plan için değiştirdikleri kayıtlı hâliyle. */
+export function kalici(ay: Ayar, kayitli: Ayar, plan: Partial<Ayar> = {}): Ayar {
+  const o = { ...ay }
+  for (const k of GECICI) if (o[k] === plan[k]) o[k] = kayitli[k]
+  return o
+}
+
 export function ayarYaz(a: Ayar) {
-  const { t0: _, ...kayit } = a
+  const { t0: _, kesin: __, ...kayit } = a
   jsonYaz(AYAR, kayit)
 }
 
@@ -61,14 +69,19 @@ export function aracBul(v: AracVerisi, id: string): Arac | null {
   return p?.wh ? { ...p, wh: p.wh } : null
 }
 
-/** Son seçilen araç, yoksa profildeki ilk araç. */
+const varsayilanArac = (v: AracVerisi) => v.motor.profil.araclar[0]?.id ?? ""
+
+/** Rota sayfasında seçilen araç; profildeki varsayılan araç o seçimden sonra değiştiyse profildeki. */
 export function kayitliArac(v: AracVerisi) {
-  const id = jsonOku(ARAC)
-  const sec = typeof id === "string" ? id : v.motor.profil.araclar[0]?.id
+  const k = jsonOku(ARAC)
+  const p = varsayilanArac(v)
+  // Önceki sürüm yalnızca kimliği yazardı: profilde araç varsa o geçerlidir
+  const { id, profil } = nesneMi(k) ? k : { id: k, profil: "" }
+  const sec = typeof id === "string" && profil === p ? id : p
   return sec ? aracBul(v, sec) : null
 }
 
-export const aracYaz = (a: Arac) => jsonYaz(ARAC, a.id)
+export const aracYaz = (v: AracVerisi, a: Arac) => jsonYaz(ARAC, { id: a.id, profil: varsayilanArac(v) })
 
 /** datetime-local alanının yerel saatli değeri. */
 export const yerelZaman = (ms: number) =>
