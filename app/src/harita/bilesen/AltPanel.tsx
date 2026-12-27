@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { useMedya } from "@/lib/medya"
+import { surukleme } from "@/lib/surukle"
 import { E, M, YMZ, degisti, panelSirasi, sheetDurum, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
@@ -11,7 +12,7 @@ import { Detay } from "./Detay"
 import { DetayBaslik } from "./DetayBaslik"
 import { Liste } from "./Liste"
 import { YerKart } from "./YerKart"
-import { surukleme, useSurukle, useTutamak } from "./surukle"
+import { useSurukle, useTutamak } from "./surukle"
 
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")

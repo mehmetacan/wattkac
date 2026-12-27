@@ -97,8 +97,18 @@ test("telefonun alt tuşları açıkken Google Haritalar düğmesi üstlerinde k
   await expect.poll(alt).toBeLessThanOrEqual(sinir)
   // Yarım → tam → küçük panel (tutamak)
   const tutamak = plan(page).getByRole("button", { name: /^Paneli/ })
+  // Tuşların altında hiçbir konumda yazı ya da düğme görünmez
+  const altta = () =>
+    page.evaluate(
+      tus =>
+        [40, 120, 200, 300, 380].map(x => document.elementFromPoint(x, innerHeight - tus / 2)?.textContent).join(""),
+      TUS,
+    )
+  await expect.poll(altta).toBe("")
   await tutamak.click()
+  await expect.poll(altta).toBe("")
   await tutamak.click()
+  await expect.poll(altta).toBe("")
   const ust = async () => (await kutu(plan(page))).y
   await expect.poll(ust).toBeGreaterThan(sinir * 0.7)
   await expect.poll(alt).toBeLessThanOrEqual(sinir)

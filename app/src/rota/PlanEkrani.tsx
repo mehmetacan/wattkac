@@ -1,15 +1,22 @@
 // Tam ekran plan: harita, üst çubuk ve plan paneli. Telefonda panel üç konumlu, sürüklenen bir alt penceredir; masaüstünde solda sabit.
-import { createContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react"
+import {
+  createContext,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from "react"
 import { IC } from "@/components/simge"
 import { Button } from "@/components/ui/button"
-import { hedefKonum, surBasla, surIlerle, type Surukleme } from "@/lib/sheet"
+import { surukleBagla, surukleme } from "@/lib/surukle"
 import { cn } from "@/lib/utils"
 
 type Konum = "dar" | "yari" | "tam"
 const SIRA: readonly Konum[] = ["dar", "yari", "tam"]
 const SONRAKI: Record<Konum, Konum> = { dar: "yari", yari: "tam", tam: "dar" }
-/** Sürüklerken panelin en az yüksekliği, px. */
-const EN_AZ = 100
 
 /** Haritanın panel ve üst çubukla örtülen kenar boşlukları (sığdırma ve açılır pencere kaydırması için). */
 export type Pad = { tl: [number, number]; br: [number, number] }
@@ -49,69 +56,18 @@ function haritaBoslugu(genis: boolean, h: number, yari: number): Pad {
   return { tl: [24, 120], br: [24, Math.min(h, yari) + 16] }
 }
 
-type Hal = Surukleme & { kare: number; tam: number }
-
-/**
- * Tutamak: sürüklenir; dokunma ve klavye (Enter, Space) sıradaki konuma geçer.
- * Sürüklerken yalnızca alt pencereye transform yazılır (kare başına bir kez, React çizimi yok); bırakınca en yakın konuma
- * (hızlı fırlatmada hareket yönündekine) geçilir ve CSS geçişi oradan devam eder.
- */
-function Tutamak({
-  k,
-  sec,
-  yuk,
-  sheet,
-}: {
-  k: Konum
-  sec: (k: Konum) => void
-  yuk: Record<Konum, number>
-  sheet: RefObject<HTMLElement | null>
-}) {
-  const sur = useRef<Hal | null>(null)
-  const surdu = useRef(false)
-  const bas = (e: React.PointerEvent) => {
-    sur.current = { ...surBasla(e, yuk[k]), kare: 0, tam: sheet.current?.offsetHeight ?? 0 }
-    e.currentTarget.setPointerCapture(e.pointerId)
-  }
-  const git = (e: React.PointerEvent) => {
-    const x = sur.current
-    if (!x) return
-    if (surIlerle(x, e, EN_AZ, yuk.tam)) sheet.current?.classList.add("surukle")
-    if (!x.oynadi) return
-    x.kare ||= requestAnimationFrame(() => {
-      x.kare = 0
-      sheet.current?.style.setProperty("transform", `translate3d(0, ${x.tam - x.h}px, 0)`)
-    })
-  }
-  const bit = () => {
-    const x = sur.current
-    sur.current = null
-    if (!x) return
-    cancelAnimationFrame(x.kare)
-    sheet.current?.classList.remove("surukle")
-    sheet.current?.style.removeProperty("transform")
-    surdu.current = x.oynadi
-    if (x.oynadi) sec(hedefKonum(SIRA, yuk, x))
-  }
-  const tik = () => {
-    if (surdu.current) surdu.current = false
-    else sec(SONRAKI[k])
-  }
-  return (
-    <button
-      type="button"
-      className="grid h-8 shrink-0 cursor-grab touch-none place-items-center"
-      aria-label={k === "tam" ? "Paneli küçült" : "Paneli büyüt"}
-      onPointerDown={bas}
-      onPointerMove={git}
-      onPointerUp={bit}
-      onPointerCancel={bit}
-      onClick={tik}
-    >
-      <span aria-hidden="true" className="h-1.5 w-11 rounded-full bg-border" />
-    </button>
-  )
-}
+/** Tutamak: dokunma ve klavye (Enter, Space) sıradaki konuma geçer; sürüklemeyi AltPencere yürütür. */
+const Tutamak = ({ k, sec }: { k: Konum; sec: (k: Konum) => void }) => (
+  <button
+    type="button"
+    data-tutamak
+    className="grid h-8 shrink-0 cursor-grab touch-none place-items-center"
+    aria-label={k === "tam" ? "Paneli küçült" : "Paneli büyüt"}
+    onClick={() => surukleme.yeni || sec(SONRAKI[k])}
+  >
+    <span aria-hidden="true" className="h-1.5 w-11 rounded-full bg-border" />
+  </button>
+)
 
 /** Haritada durağa dokununca dar panel yarıya açılır, seçim kalkınca (elle değiştirilmediyse) yeniden daralır. */
 function useKonum(acik: number, genis: boolean) {
@@ -183,6 +139,18 @@ function AltPencere({
   children: React.ReactNode
 }) {
   const sheet = useRef<HTMLElement>(null)
+  const olcu = useEffectEvent(() => ({ k, st: yuk, sira: SIRA }))
+  const birak = useEffectEvent(setK)
+  useEffect(() => {
+    if (!sheet.current) return
+    return surukleBagla({
+      sheet: sheet.current,
+      govde: () => govde.current,
+      tutulan: t => t.closest<HTMLElement>("[data-tutamak]"),
+      olcu: () => olcu(),
+      birak: y => birak(y),
+    })
+  }, [govde])
   const stil = { "--h": `${yuk[k]}px`, "--gizli": `${H - yuk[k]}px` } as React.CSSProperties
   return (
     <section
@@ -191,7 +159,7 @@ function AltPencere({
       style={stil}
       className="wk-plan-sheet absolute inset-x-0 bottom-0 z-[500] flex flex-col rounded-t-3xl bg-card shadow-[0_-6px_24px_rgba(33,30,25,.18)]"
     >
-      <Tutamak k={k} sec={setK} yuk={yuk} sheet={sheet} />
+      <Tutamak k={k} sec={setK} />
       <div
         ref={govde}
         className={cn(
@@ -228,9 +196,13 @@ export function PlanEkrani({ genis, harita, ust, acik, children }: Ozellik) {
           {children}
         </aside>
       ) : (
-        <AltPencere k={k} setK={setK} yuk={yuk} H={H} govde={govde}>
-          {children}
-        </AltPencere>
+        <>
+          <AltPencere k={k} setK={setK} yuk={yuk} H={H} govde={govde}>
+            {children}
+          </AltPencere>
+          {/* Telefonun saydam alt tuşlarının altında yazı görünmez */}
+          <div className="absolute inset-x-0 bottom-0 z-[500] h-(--alt-bosluk) bg-card" />
+        </>
       )}
       {!genis && k === "tam" && (
         <Button
