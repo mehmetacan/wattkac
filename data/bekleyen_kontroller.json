@@ -5795,9 +5795,9 @@
    "aranan": "'Her pazar %25 indirim' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı; kurumun resmi sitesinde de aynı kampanya yazıyor mu (kontrol: true kaldırılabilir mi)",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Profil açıldı (son gönderi 18 Aralık), kampanya değişikliği duyurusu yok; chargesquare.com ana sayfasında kampanya yayımlanmamış (\"kampanyaları keşfedin\" dışında metin yok) — kontrol: true kaldı, veriye dokunulmadı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-esarj",
@@ -5821,9 +5821,9 @@
    "aranan": "'DC 10,90 TL/kWh' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Profil açıldı; son gönderi (25 Aralık) \"Akışını bozma, enerjine ara verme ⚡\" — kampanya değişikliği yok; kayıt kullanıcı istisnasıyla doğrulanmış (31 Aralık), veriye dokunulmadı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-trugo",
@@ -5834,9 +5834,9 @@
    "aranan": "'%20 indirim' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Profil açıldı; son gönderi (17 Aralık) #GörmedenGeçmeyin tanıtımı — kampanya değişikliği yok; kayıt kullanıcı istisnasıyla doğrulanmış (1–31 Aralık), veriye dokunulmadı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-zes",
@@ -6081,9 +6081,9 @@
    "aranan": "'850 kWh 9.990 TL' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı; kurumun resmi sitesinde de aynı kampanya yazıyor mu (kontrol: true kaldırılabilir mi)",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Profil açıldı (son gönderiler 23–25 Aralık); enyakit.com.tr/ucretlendirme ve /avantajlar'da 850 kWh paketi yok (yalnızca \"14,90 TL/kWh\" liste fiyatı) — resmi sitede doğrulanamadı, kontrol: true kaldı, veriye dokunulmadı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-enyakit-2",
@@ -6107,9 +6107,9 @@
    "aranan": "'10,99 TL/kWh' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı; kurumun resmi sitesinde de aynı kampanya yazıyor mu (kontrol: true kaldırılabilir mi)",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Gönderi: \"Metsan Grup ve Kent Meydanı AVM şarj istasyonlarımızda 6 Kasım – 31 Aralık 2026 arasında özel fiyat\" (10,99 TL/kWh) — veriyle aynı; ağın kendi sitesi bilinmiyor, kontrol: true kaldı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-powersarj",
@@ -6133,9 +6133,9 @@
    "aranan": "'DC 11,90 TL/kWh' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı; kurumun resmi sitesinde de aynı kampanya yazıyor mu (kontrol: true kaldırılabilir mi)",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Gönderi: \"15–31 Aralık tarihleri arasında; AC Şarj: 9,50 TL/kWh, DC Şarj: 11,90 TL/kWh\" — veriyle aynı. aostechnology.com.tr/kampanyalar'da bu kampanya yok (orada yalnızca \"Ihlamur Evleri AC Şarj Kampanyası\", %10, 31.12.2026'ya kadar) — kontrol: true kaldı. Ihlamur Evleri kampanyası il/istasyon belirsiz olduğu için eklenmedi, raporda",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-oncharge",
@@ -6159,9 +6159,9 @@
    "aranan": "'DC'de %10 indirim' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: lumicle.com.tr (tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:11:55+03:00"
+   "durum": "tamam",
+   "sonuc": "\"31 Aralık 2026'ya kadar Lumicle DC şarj istasyonlarında Tak-Başlat özelliğiyle ... %10 indirim\" — veriyle aynı, değişiklik yok",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-gioev",
@@ -6185,9 +6185,9 @@
    "aranan": "'%15 indirim' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı; kurumun resmi sitesinde de aynı kampanya yazıyor mu (kontrol: true kaldırılabilir mi)",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: instagram.com (ilk açılıştan sonra tarayıcı izin istedi); veriye dokunulmadı",
-   "isleme": "2026-12-27T09:19:47+03:00"
+   "durum": "tamam",
+   "sonuc": "Gönderi: \"27 Aralık – 3 Ocak tarihleri arasında tüm AC ve DC istasyonlarımızda şarj işlemlerinizde %15 indirim\" — veriyle aynı; asplussarj.com/fiyatlar'da kampanya yok (AC 9.49 / DC 13.90 ₺/kWh), kontrol: true kaldı",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-otowatt",
@@ -6367,9 +6367,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: Lumicle",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "acilamadi",
-   "sonuc": "site izni yok: lumicle.com.tr (tarayıcı izin istedi); fiyata dokunulmadı",
-   "isleme": "2026-12-27T09:11:55+03:00"
+   "durum": "tamam",
+   "sonuc": "/istasyonlar artık /istasyonlarimiz'e yönleniyor ve fiyat yok; fiyat /tarifelerimiz'de: \"AC Şarj Tarifesi 9.99 ₺/kWh KDV Dahil\", \"DC Şarj Tarifesi 13.49 ₺/kWh KDV Dahil\" — fiyat aynı; kaynak ve not güncellendi",
+   "isleme": "2026-12-27T07:40:00+00:00"
   },
   {
    "id": "2026-12-27-mks-sarj-fiyat",
