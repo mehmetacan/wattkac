@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-25",
+  "guncelleme": "2026-12-28",
   "son_kontrol": "2026-12-27",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -2084,6 +2084,31 @@
         "big": "DC 10,99 TL/kWh",
         "sub": "Tüm DC istasyonlarında · yeni yıl tarifesi",
         "son": "3 Ocak"
+      }
+    },
+    {
+      "id": "ksarj",
+      "name": "K-Şarj",
+      "own": [
+        {
+          "big": "DC 9,90 · AC 8,15 TL/kWh",
+          "kisa": "Yılbaşı",
+          "herkese": true,
+          "det": "DC 9,90 TL/kWh (liste 11,65) · AC 8,15 TL/kWh (liste 9,15) · 28–31 Aralık",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/ksarj.tr/",
+          "bas": "2026-12-28",
+          "bit": "2026-12-31",
+          "kosul": "28 Aralık 00.00 – 31 Aralık 2026 arasında K-Şarj'da DC 9,90, AC 8,15 TL/kWh. Liste fiyatı DC 11,65, AC 9,15 TL/kWh (ksarj.com/fiyatlandirma, 27 Aralık 2026). Duyuruda istasyon sınırı ya da başka koşul belirtilmiyor. Kaynak: K-Şarj resmi Instagram hikâyesi (@ksarj.tr, 27 Aralık 2026).",
+          "kontrol": true,
+          "eklendi": "2026-12-28"
+        }
+      ],
+      "banks": [],
+      "cover": {
+        "big": "DC 9,90 · AC 8,15 TL/kWh",
+        "sub": "Yılbaşına özel fiyat",
+        "son": "31 Aralık"
       }
     }
   ]

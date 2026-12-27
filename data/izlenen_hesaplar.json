@@ -165,6 +165,12 @@
    "kurum": "As Plus Şarj",
    "tur": "resmi",
    "aktif": true
+  },
+  {
+   "kullanici": "ksarj.tr",
+   "kurum": "K-Şarj",
+   "tur": "resmi",
+   "aktif": true
   }
  ]
 }
