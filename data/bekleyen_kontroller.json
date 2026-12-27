@@ -5535,9 +5535,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-27T07:06:21+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Güncel Kampanyalarımız sekmesinde tek kampanya: “Bursa’da Yol Üstündeki Yeni Şarj Durağınız Biçen Plaza! … ilk ay boyunca %15 indirim” → veride. Diğerleri geçmiş kampanyalar. Değişiklik yok.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-liste-beefull",
@@ -5548,9 +5548,9 @@
    "aranan": "Kampanya listesinde elektrikli araç şarjıyla ilgili, data/kampanyalar.json'da OLMAYAN güncel kampanya var mı? Varsa her biri için başlık, bağlantı, tarih ve oran (birebir alıntı); veride olanlar için yalnızca 'veride' yaz.",
    "eklendi": "2026-12-27T07:06:21+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Listede yeni şarj kampanyası yok. En üstteki Sigortam.net sigorta kampanyası şarjla ilgili değil; “500 TL’ye Varan İndirim” (DenizBank) “Kampanya 31 Temmuz 2026 tarihine kadar geçerlidir.” → eski. Diğerleri geçmiş dönem (2025 bayramları vb.).",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-kesif-denizbank",
@@ -5561,9 +5561,9 @@
    "aranan": "Deniz Bonus kampanyası şarjla ilgili mi, güncel mi, tarih ve oran (bulunduğu yer: WebSearch: DenizBank elektrikli araç şarj kampanya)",
    "eklendi": "2026-12-27T07:12:21+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Bağlantı genel DenizBank Kampanyaları listesine yönleniyor; listede şarj/elektrikli araç kampanyası yok. Aynı kampanya (500 TL üzeri şarjda %10, toplam 500 TL, “SARJ” 3280) Beefull sayfasında “31 Temmuz 2026 tarihine kadar geçerlidir” diye yazıyor → eski. Eklenmedi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-garanti-bbva",
@@ -5782,9 +5782,9 @@
    "aranan": "'%20 → %25 → %30' kampanyası hâlâ yayında mı; başlangıç–bitiş tarihi ve oran/tutar (birebir alıntı); uzatma ya da koşul değişikliği var mı",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "App Store sayfasında (sürüm 3.6.1, 16 Kasım) Aralık kademeli kampanyası yazmıyor; yalnızca “ChargeMate Club … Level Discount” anlatılıyor. Kampanya uygulama içi kaynaklı ve 31 Aralık'ta bitiyor; veri değiştirilmedi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-chargesquare",
@@ -6224,9 +6224,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: CV Charging",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“22kW 9,99 TL / kWh … 240kW DC 13,49 TL / kWh … Belirtilen fiyatlara K.D.V dahildir.” Fiyat aynı; kontrol tarihi güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-d-charge-fiyat",
@@ -6237,9 +6237,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: D-Charge",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“Tüm AC Soketler 10,90 TL/KWh … Tüm DC Soketler 14,90 TL/KWh … Tüm fiyatlarımıza KDV dahildir.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-e4-sarj-fiyat",
@@ -6250,9 +6250,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: E4 Şarj",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Şarj En düşük: 9,99TL En yüksek: 10,99TL … DC Şarj En düşük: 13,99TL En yüksek: 15,99TL … KDV dahildir.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-epsis-fiyat",
@@ -6263,9 +6263,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: EPSIS",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC 9,90|DC 12,50 ₺/kWh Vergiler dahil … 04.03.2026 tarihinden beri geçerli.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-evc-charge-fiyat",
@@ -6276,9 +6276,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: EVC Charge",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“FİYAT TARİFESİ AC 11-22 ŞARJ Ücret 9,79 ₺ DC Tüm Soketler ŞARJ Ücret 13,79 ₺.” Aynı (KDV belirtilmemiş); kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-efish-fiyat",
@@ -6289,9 +6289,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: Efish",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC 10,99 TL/kWh DC 15,99 TL/kWh … 21 Ekim 2026 tarihli güncel fiyatlamadır.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-ekosarj-fiyat",
@@ -6302,9 +6302,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: Ekoşarj",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Soketli Cihazlar 10,49 ₺/kWh … DC Soketli Cihazlar 14,49 ₺/kWh … 24.05.2026 Tarihinden İtibaren Geçerli … KDV dahildir.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-green-science-fiyat",
@@ -6315,9 +6315,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: GREEN SCIENCE",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC 8,90 ₺ … DC 11,90 ₺ … Tüm fiyatlarımıza KDV dahildir.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-gezcar-fiyat",
@@ -6328,9 +6328,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: GezCar",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Tip 2 Soketler 11,00 TL/kWh … DC CCS Soketler 13,00 TL/kWh … Tüm fiyatlarımıza KDV dahildir.” FİYAT DEĞİŞTİ: AC 9,99→11,00, DC 11,50→13,00; tarifeler.json güncellendi (sayfada geçerlilik tarihi yok).",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-greendrive-fiyat",
@@ -6341,9 +6341,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: Greendrive",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Cihazlar İçin Uygulanan Tarife 8,70 TL/kWh … DC … 12,70 TL/kWh … KDV dahil.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-k-sarj-fiyat",
@@ -6354,9 +6354,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: K-Şarj",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Soket Tarifesi ₺ 9,15 kWh … DC Soket Tarifesi ₺ 11,65 kWh.” Aynı (KDV belirtilmemiş); kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-lumicle-fiyat",
@@ -6380,9 +6380,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: MKS Şarj",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“AC Tip 2 Soketler 9,49 TL/kWh … 50 kW ve üstü DC CCS 13,99 TL/kWh … 11.04.2026 tarihi itibariyle geçerli.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-miggo-fiyat",
@@ -6393,9 +6393,9 @@
    "aranan": "AC ve DC TL/kWh liste fiyatı (min–max), KDV dahil mi, sayfadaki geçerlilik tarihi (birebir alıntı). Ağlar: Miggo",
    "eklendi": "2026-12-27T07:12:43+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "“19.02.2026 tarihinden itibaren geçerli … AC Tarife 9,50 ₺ kWh … DC Tarife 12,50 ₺ kWh.” Aynı; kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   },
   {
    "id": "2026-12-27-kesif-tripy",
@@ -6406,9 +6406,9 @@
    "aranan": "Tripy'de 31 Aralık'a kadar ilk şarja %30 indirim kampanyası var mı (derleme hesabında görüldü); varsa tarih, oran, koşul (birebir alıntı); ayrıca AC/DC liste fiyatı (bulunduğu yer: IG aday 18175200166474865 (sarj.kampanyasi, keşif) + WebSearch: Tripy ilk şarj %30 indirim)",
    "eklendi": "2026-12-27T07:13:21+03:00",
    "ekleyen": "gunluk",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Resmi fiyat sayfasında kampanya yok: yalnızca “AC Type 2 sockets 9.5 ₺/kWh … DC CCS 12.99 ₺/kWh”. İlk şarja %30 indirim resmi sayfada doğrulanamadı → eklenmedi. Fiyat veridekiyle aynı; Tripy'nin kaynağı bu resmi sayfa yapıldı, kontrol güncellendi.",
+   "isleme": "2026-12-27T10:40:00+03:00"
   }
  ]
 }
