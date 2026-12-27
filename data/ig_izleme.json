@@ -26,7 +26,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39447
+   "takipci": 39462
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -50,7 +50,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27098
+   "takipci": 27113
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -75,7 +75,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9508
+   "takipci": 9514
   },
   "astorsarj": {
    "goruldu": [
@@ -134,7 +134,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16023
+   "takipci": 16025
   },
   "chargesquare": {
    "goruldu": [
@@ -151,7 +151,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1201
+   "takipci": 1204
   },
   "trugocharging": {
    "goruldu": [
@@ -168,7 +168,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37951
+   "takipci": 37954
   },
   "varrcomtr": {
    "goruldu": [
@@ -221,7 +221,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4037
+   "takipci": 4044
   },
   "zes_net": {
    "goruldu": [],
@@ -251,7 +251,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12104
+   "takipci": 12111
   },
   "otopriz": {
    "goruldu": [
@@ -304,7 +304,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188882
+   "takipci": 188900
   },
   "aksasarj": {
    "goruldu": [
@@ -378,7 +378,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32027
+   "takipci": 32030
   },
   "esarj": {
    "goruldu": [
@@ -398,7 +398,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23646
+   "takipci": 23647
   },
   "voltrunnet": {
    "goruldu": [
@@ -416,7 +416,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10259
+   "takipci": 10258
   },
   "otowattcharging": {
    "goruldu": [
@@ -490,7 +490,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6001
+   "takipci": 6000
   },
   "asplussarj": {
    "goruldu": [
