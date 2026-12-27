@@ -430,13 +430,13 @@
         "min": 13.49,
         "max": 13.49
       },
-      "kaynak": "https://lumicle.com.tr/istasyonlar/",
-      "kontrol": "2026-11-24",
+      "kaynak": "https://lumicle.com.tr/tarifelerimiz/",
+      "kontrol": "2026-12-27",
       "gecerlilik": null,
       "adlar": [
         "LUMİCLE"
       ],
-      "not": "Fiyat lumicle.com.tr/istasyonlar sayfasından; sayfada KDV ve geçerlilik tarihi belirtilmiyor."
+      "not": "AC 9,99, DC 13,49 TL/kWh, KDV dahil (lumicle.com.tr/tarifelerimiz, 27 Aralık 2026); sayfada geçerlilik tarihi belirtilmiyor."
     },
     "Tora": {
       "ac": {
