@@ -26,7 +26,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39529
+   "takipci": 39597
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -50,7 +50,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27174
+   "takipci": 27238
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -75,7 +75,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9518
+   "takipci": 9529
   },
   "astorsarj": {
    "goruldu": [
@@ -95,7 +95,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11038
+   "takipci": 11048
   },
   "ovolt.tr": {
    "goruldu": [
@@ -114,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
-   "takipci": 5262
+   "takipci": 5261
   },
   "en_yakit": {
    "goruldu": [
@@ -134,7 +134,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16031
+   "takipci": 16032
   },
   "chargesquare": {
    "goruldu": [
@@ -151,7 +151,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1213
+   "takipci": 1222
   },
   "trugocharging": {
    "goruldu": [
@@ -168,7 +168,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 37961
+   "takipci": 37979
   },
   "varrcomtr": {
    "goruldu": [
@@ -203,7 +203,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3613
+   "takipci": 3615
   },
   "aostechnologytr": {
    "goruldu": [
@@ -221,7 +221,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4053
+   "takipci": 4075
   },
   "zes_net": {
    "goruldu": [],
@@ -251,7 +251,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12118
+   "takipci": 12131
   },
   "otopriz": {
    "goruldu": [
@@ -264,13 +264,14 @@
     "18100979954403862",
     "18136091914843809",
     "18241724548322321",
-    "17917397409486650"
+    "17917397409486650",
+    "18128118788319641"
    ],
    "son_kontrol": "2026-12-27",
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7071
+   "takipci": 7073
   },
   "voltrun": {
    "goruldu": [],
@@ -299,13 +300,14 @@
     "17921897508510748",
     "18651311362004294",
     "18120527486012778",
-    "18118949288025378"
+    "18118949288025378",
+    "18140125471798483"
    ],
    "son_kontrol": "2026-12-27",
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 188926
+   "takipci": 188965
   },
   "aksasarj": {
    "goruldu": [
@@ -325,7 +327,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2182
+   "takipci": 2180
   },
   "zeplinenerji": {
    "goruldu": [
@@ -338,13 +340,14 @@
     "18135092135486862",
     "18085152176534139",
     "18226376407352113",
-    "17883779691563488"
+    "17883779691563488",
+    "18125349400969174"
    ],
    "son_kontrol": "2026-12-27",
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
-   "takipci": 2114
+   "takipci": 2115
   },
   "5sarj": {
    "goruldu": [],
@@ -379,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32037
+   "takipci": 32077
   },
   "esarj": {
    "goruldu": [
@@ -399,7 +402,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23647
+   "takipci": 23649
   },
   "voltrunnet": {
    "goruldu": [
@@ -417,7 +420,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10258
+   "takipci": 10256
   },
   "otowattcharging": {
    "goruldu": [
@@ -436,7 +439,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1903
+   "takipci": 1905
   },
   "5_bessarj": {
    "goruldu": [
@@ -454,7 +457,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6910
+   "takipci": 6909
   },
   "gioevcharger": {
    "goruldu": [
@@ -474,7 +477,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4546
+   "takipci": 4544
   },
   "token.flex": {
    "goruldu": [
@@ -509,7 +512,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9054
+   "takipci": 9059
   }
  },
  "guncelleme": "2026-12-27"
