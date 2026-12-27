@@ -722,8 +722,9 @@
    "medya": [
     "media/ig_adaylar/17895035820469112_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Ev elektriği sabit fiyat sözleşmesi uyarısı; şarj kampanyası değil.",
+   "isleme": "2026-12-27T07:13:29+03:00"
   },
   {
    "id": "18175200166474865",
@@ -740,8 +741,9 @@
     "media/ig_adaylar/18175200166474865_2.jpg",
     "media/ig_adaylar/18175200166474865_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Derleme (keşif) özeti, kaynak değil. Kalemlerin çoğu veride (ChargeSquare, Otopriz, Astor, Powerşarj, Shell gece, GIO EV, otoWATT, En Yakıt, AOS, Trugo Togg, Lumicle, WAT salı, ZES Metro, Rotawatt salı, Varr; bankaların hepsi). Eşarj DC 9,90, WAT DC 11,99, Trugo seçili DC 12,00 ve MyPower gece tarifesi kampanya değil, tarifeler.json'da. Veride olmayan tek kalem Tripy 'ilk şarj %30, 31 Aralık': resmi sayfası (tripy.mobi pricing) bilgisayardan kontrole bırakıldı; doğrulanmadan eklenmedi.",
+   "isleme": "2026-12-27T07:13:29+03:00"
   }
  ]
 }
