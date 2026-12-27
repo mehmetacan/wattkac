@@ -131,8 +131,9 @@ const tutamakTiklandi = (e: React.MouseEvent) => {
   tutamakTik()
 }
 
-const Tutamak = ({ children }: { children: ReactNode }) => (
-  <button type="button" className="handle" id="handle" aria-label="Listeyi aç veya kapat" onClick={tutamakTiklandi}>
+/** Adı içindeki yazıdır (sayaç ve "Listele"); yazı yokken (istasyon açık) ayrıca söylenir. */
+const Tutamak = ({ ad, acik, children }: { ad?: string; acik: boolean; children: ReactNode }) => (
+  <button type="button" className="handle" id="handle" aria-label={ad} aria-expanded={acik} onClick={tutamakTiklandi}>
     <span className="bar" />
     {children}
   </button>
@@ -198,7 +199,7 @@ export function AltPanel({ ust }: { ust: RefObject<HTMLDivElement | null> }) {
         E.sheet = el
       }}
     >
-      <Tutamak>
+      <Tutamak ad={s && "Listeyi aç veya kapat"} acik={!peek}>
         {!yerUst && (
           <span className="sh-h" id="sh-h">
             {!s && <ListeBaslik />}

@@ -38,7 +38,9 @@ const kampSimge = (c: Kamp) => {
 }
 
 type CipOz = {
-  etiket: string
+  /** Görünen yazıdan önce ve sonra yalnızca ekran okuyucuya söylenenler. */
+  tur?: string
+  is: string
   simge: ReactNode
   ac: () => void
   kaldirAd: string
@@ -46,12 +48,14 @@ type CipOz = {
   children: ReactNode
 }
 /** Etkin filtre çipi: dokununca filtreyi açar, ✕ kaldırır. */
-function Cip({ etiket, simge, ac, kaldirAd, kaldir, children }: CipOz) {
+function Cip({ tur, is, simge, ac, kaldirAd, kaldir, children }: CipOz) {
   return (
     <div className="fchip">
-      <button type="button" className="fl" aria-label={etiket} onClick={ac}>
+      <button type="button" className="fl" onClick={ac}>
         {simge}
+        {tur && <span className="sr-only">{tur}: </span>}
         <span className="ft">{children}</span>
+        <span className="sr-only">. {is}</span>
       </button>
       <button type="button" className="fx" aria-label={kaldirAd} title="Kaldır" onClick={kaldir}>
         {IC.x}
@@ -71,7 +75,8 @@ function YolCipi({ n }: { n: number }) {
   const bilgi = y.duz ? "Düz hat (yol bilgisi alınamadı)" : `${alt}${adet(y.km)} km`
   return (
     <Cip
-      etiket={`Yol üstü: ${y.ad}, ${n} istasyon. Yolu değiştir`}
+      tur="Yol üstü"
+      is="Yolu değiştir"
       simge={
         <span aria-hidden="true" className="fyi">
           <U id="s-yol" />
@@ -109,7 +114,8 @@ function KampanyaCipi({ c, n }: { c: Kamp; n: number }) {
   const nt = kampNot(c).slice(0, 2).join(" · ")
   return (
     <Cip
-      etiket={`Kampanya filtresi: ${kampAd(c)}, ${n} istasyon${nt ? ". " + nt : ""}. Filtreleri aç`}
+      tur="Kampanya filtresi"
+      is="Filtreleri aç"
       simge={kampSimge(c)}
       ac={suzgecleriAc}
       kaldirAd="Kampanya filtresini kaldır"
@@ -125,7 +131,8 @@ function UygulamaCipi({ n }: { n: number }) {
   if (!l.length) return null
   return (
     <Cip
-      etiket={`Uygulama filtresi: ${l.join(", ")}, ${n} istasyon. Seçimi değiştir`}
+      tur="Uygulama filtresi"
+      is="Seçimi değiştir"
       simge={IC.uygulama}
       ac={filtreAc}
       kaldirAd="Uygulama filtresini kaldır"
@@ -139,7 +146,8 @@ function UygulamaCipi({ n }: { n: number }) {
 function EkCipi({ ad }: { ad: string }) {
   return (
     <Cip
-      etiket={`Asistan koşulları: ${ad}. Filtreleri aç`}
+      tur="Asistan koşulları"
+      is="Filtreleri aç"
       simge={<U id="s-asistan" />}
       ac={suzgecleriAc}
       kaldirAd="Asistan koşullarını kaldır"
@@ -156,7 +164,7 @@ function CevreCipi({ f }: { f: Filtre }) {
   if (!ad) return null
   return (
     <Cip
-      etiket={`Yakınında: ${ad}. Filtreleri aç`}
+      is="Filtreleri aç"
       simge={<U id="s-asistan" />}
       ac={suzgecleriAc}
       kaldirAd="Yakınında filtresini kaldır"
@@ -171,7 +179,8 @@ const aramaya = () => E.mq?.focus()
 function AramaCipi({ q, n }: { q: string; n: number }) {
   return (
     <Cip
-      etiket={`Arama: ${q}, ${n} istasyon. Aramayı düzenle`}
+      tur="Arama"
+      is="Aramayı düzenle"
       simge={<U id="s-ara" />}
       ac={aramaya}
       kaldirAd="Aramayı kaldır"

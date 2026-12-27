@@ -5,7 +5,8 @@ import { durum, durumBekleniyor, durumIste, durumSurumu, type DIst } from "@/mot
 import type { Istasyon } from "@/motor/veri"
 import { M, bosFiltre, motor } from "../cekirdek/depo"
 import { ekDisi } from "../cekirdek/ek"
-import { HIZLI_KW, akimUyar, bastan } from "../cekirdek/suzme"
+import { HIZLI_KW, akimUyar } from "../cekirdek/hesap"
+import { bastan } from "../cekirdek/suzme"
 import type { Ek, Filtre } from "../cekirdek/tipler"
 import type { Komut } from "./istek"
 

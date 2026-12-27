@@ -99,8 +99,14 @@ function konumIsaret() {
   if (ok && typeof M.meYon === "number") ok.style.transform = `rotate(${Math.round(M.meYon)}deg)`
 }
 
+/** Tarayıcı saklanan konumu yenisinden sonra da verebilir. Daha büyük geri fark cihazın saati değişti demektir. */
+const ESKI_MS = 120_000
+const eskiKonum = (t: number) => t < KZ.olcum && KZ.olcum - t < ESKI_MS
+
 const YON_EN_AZ_M = 15
 function konumYaz(pos: GeolocationPosition) {
+  if (eskiKonum(pos.timestamp)) return
+  KZ.olcum = pos.timestamp
   const once = M.me
   const c = pos.coords
   KZ.canli = true
@@ -115,8 +121,8 @@ function konumYaz(pos: GeolocationPosition) {
 }
 
 /** Son yenilemedeki konum: küçük kıpırdanmalarda liste yeniden hesaplanmaz. */
-/** canli: bu açılışta tarayıcıdan konum alındı (yalnızca kayıtlı son konum değil); izleme ancak o zaman başlatılır. */
-const KZ = { id: null as number | null, son: null as Nokta | null, t: 0, canli: false }
+/** canli: bu açılışta tarayıcıdan konum alındı (yalnızca kayıtlı son konum değil); izleme ancak o zaman başlatılır. olcum: son konumun ölçüldüğü an. */
+const KZ = { id: null as number | null, son: null as Nokta | null, t: 0, canli: false, olcum: 0 }
 const yenilemeNoktasi = () => {
   KZ.son = M.me && { ...M.me }
   KZ.t = Date.now()

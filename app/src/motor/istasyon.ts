@@ -48,6 +48,8 @@ type HamKayit = {
 
 /** istasyonlar.json dosyasının kendisi. */
 export type IstasyonDosyasi = {
+  /** Verinin son derlendiği gün. */
+  guncelleme?: string
   istasyonlar: HamKayit[]
   isletmeciler?: string[]
   secili_aglar?: string[]

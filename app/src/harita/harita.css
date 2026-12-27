@@ -4373,6 +4373,14 @@ dialog.ob .chip svg {
   display: none;
 }
 
+/* Kısa ekranda (yatay telefon, %200 büyütme) süzgeçler listeyle birlikte kayar: üstte kalsa istasyonları örter */
+@media (height < 520px) {
+  .sortbar {
+    position: relative;
+    top: 0;
+  }
+}
+
 /* Sıralama satırı: süzgeçlerin altında, ilk istasyonun üstünde */
 .srsat {
   display: flex;

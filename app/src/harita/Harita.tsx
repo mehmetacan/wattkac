@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { TIP } from "@/components/ipucu"
 import { UstCubuk } from "@/components/Kabuk"
+import { tarih } from "@/lib/bicim"
 import { karsilamaGerekli } from "@/lib/karsilama"
 import { Karsilama } from "@/profil/Karsilama"
 import { Kurulum, kurulumGerekli } from "@/profil/Kurulum"
 import { ProfilBaglantisi } from "@/profil/ProfilResmi"
-import { E, M, degisti, kapatHepsi, motor, useHarita } from "./cekirdek/depo"
+import { E, M, degisti, kapatHepsi, motor, useHarita, veri } from "./cekirdek/depo"
 import { kampUygula } from "./cekirdek/eylem"
 import { kampBul, kampSecili } from "./cekirdek/kampanya"
 import { bolumGorunur } from "./cekirdek/konum"
@@ -101,13 +102,17 @@ function YardimDugmesi() {
 }
 
 /** Haritanın görünen bölümü: harita, üstteki denetimler ve alt pencere. */
-/** Harita ve istasyon verisinin kaynakları: köşede küçük atıf (OSM'nin ODbL'i ve Open Charge Map'in CC BY'ı adla atıf ister). */
-const Atif = () => (
-  <p className="atif">
-    © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·{" "}
-    <a href="https://openchargemap.org">Open Charge Map</a> · EPDK
-  </p>
-)
+/** Harita ve istasyon verisinin kaynakları ve istasyon verisinin günü: köşede küçük atıf (OSM'nin ODbL'i ve Open Charge Map'in CC BY'ı adla atıf ister). */
+function Atif() {
+  const guncelleme = useHarita(() => veri.statik?.guncelleme)
+  const gun = useMemo(() => tarih(guncelleme), [guncelleme])
+  return (
+    <p className="atif">
+      © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·{" "}
+      <a href="https://openchargemap.org">Open Charge Map</a> · EPDK{gun && ` · ${gun}`}
+    </p>
+  )
+}
 
 function HaritaAlani() {
   const harita = useRef<HTMLDivElement>(null)

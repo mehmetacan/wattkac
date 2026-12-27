@@ -63,6 +63,19 @@ test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
   await context.setOffline(false)
 })
 
+// 27 Aralık 2026, test paketi: ilk ziyaretin dosyaları service worker kurulmadan iner, ayrıca saklanmaları gerekir
+test("harita ilk ziyaretten hemen sonra, arada yenilenmeden de çevrimdışı açılır", async ({ page, context }) => {
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await page.goto("/harita/")
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  await context.setOffline(false)
+})
+
 test("kampanyalar sayfası çevrimdışı açılır", async ({ page, context }) => {
   await page.goto("/kampanya/")
   await page.evaluate(() => navigator.serviceWorker.ready)

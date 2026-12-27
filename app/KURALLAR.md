@@ -91,3 +91,11 @@ PW_PROJELER=masaustu-chrome,android-chrome npx playwright test   # yalnızca Chr
 
 - `src/motor/durum.ts` anlık soket durumunu okur (DURUM_AG, listeDurumIste, ocpiHarita); harita ve rota sayfaları bunu kullanır.
 - Testte `/api/durum/*` ve electroop `page.route` ile yanıtlanır (`e2e/yolda.spec.ts`); dış hizmete gidilmez.
+
+## Yol, ağ ve erişilebilirlik sağlamlığı
+
+- `konumYaz` son ölçümden eski zaman damgalı konumu almaz (2 dakikadan büyük fark saat değişikliği sayılır). E2E'de konum `e2e/sahteGps.ts` ile verilir; ölçümün yaşı da seçilir.
+- `site/sw.js` harita sayfasının parçalarını ve istasyon verisini kurulurken saklar: ilk ziyaretten hemen sonra internet kesilirse sayfa açılır (e2e: `pwa`). Yeni bir ilk açılış dosyası eklenirse buraya da eklenir.
+- Düğmede görünen yazı erişilebilir adında aynen geçer (WCAG 2.5.3). Ek bilgi `aria-label` yerine `sr-only` metinle verilir (e2e: `veri-yok`).
+- Kısa ekranda (yan çevrilmiş telefon, %200 yakınlaştırma) süzgeç satırı listenin üstünü örtmez.
+- Rastgele örnekli testler (`yolOzellik.test.ts`, fast-check): `fc.assert` bir söz döndürür, `await` edilmezse test boşuna geçer. Sayı üretirken `fc.double` kullanılmaz; değerlerin çoğu sıfıra yapışır. Hata çıkarsa yazdığı `seed` ile yinelenir.

@@ -1,12 +1,11 @@
 // Bağlantılı (faceted) filtreler: bölüm içinde VEYA, bölümler arasında VE. Her bölümün sayıları öteki bölümlerin
 // seçimleri uygulanmış kümeden, haritadaki alanda hesaplanır. Liste, haritanın görünen alanındaki istasyonlardır.
-import type { Istasyon } from "@/motor/veri"
 import { cevreSay, cevreUygun, tesisUygun } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { trSira } from "@/lib/metin"
 import { E, M, PAGE, altPanel, degisti, genis, motor, tutamak } from "./depo"
 import { ekDisi } from "./ek"
-import { campKinds, istUyg, prep, qOk, qWords, stationMine, type Turler } from "./hesap"
+import { akimUyar, campKinds, hizli, istUyg, prep, qOk, qWords, stationMine, type Turler } from "./hesap"
 import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
 import { listeHazirla } from "./liste"
@@ -16,14 +15,6 @@ import { yolGecti, yolIcinde } from "./yolHesap"
 
 /** Masaüstünde listenin kapladığı sol şerit, piksel. */
 export const YAN_PANEL = 414
-export const HIZLI_KW = 120
-
-const hizli = (s: Istasyon) => s.hasDc && (s.kw || 0) >= HIZLI_KW
-
-/** İstasyon seçili akım sınıflarından birinde mi: ac, dc (120 kW altı), hpc (DC+). */
-export const akimUyar = (akim: ReadonlySet<string>, s: Istasyon) =>
-  (akim.has("ac") && s.hasAc) || (akim.has("dc") && s.hasDc && !hizli(s)) || (akim.has("hpc") && hizli(s))
-
 /** Haritanın listeyle örtülmeyen alanı içinde mi sınayan işlev. */
 function alanSinayici() {
   const map = M.map

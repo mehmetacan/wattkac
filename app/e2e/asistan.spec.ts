@@ -125,7 +125,7 @@ test("yol üstü: söylenen menzil paylı uygulanır", async ({ page }) => {
   const d = await sor(page, "İstanbul'a gidiyorum, en fazla 200 km gidebilirim")
   await expect(d).toBeHidden()
   await expect(page.locator("#mz-v")).toHaveText("180 km'ye kadar")
-  await expect(page.getByRole("button", { name: /^Yol üstü: İstanbul, [1-9]\d* istasyon/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Yol üstü: İstanbul yolu · [1-9]\d* istasyon/ })).toBeVisible()
 })
 
 test("yol üstü: menzil yolda ilerledikçe azalır, geçilen bölüm yeniden eklenmez", async ({ page, context }) => {

@@ -65,7 +65,7 @@ function YakinCipi({ bit, kisa }: { bit: number; kisa: string }) {
       type="button"
       className="chip"
       aria-pressed={secili}
-      aria-label={`Yakınında ${ad}`}
+      aria-label={`Yakınında ${bit === 16 ? kisa : ad}`}
       onClick={() => cevreSec(bit)}
     >
       {logoMu(simge) ? <span className={"zlg " + simge} aria-hidden="true" /> : simge} {kisa}

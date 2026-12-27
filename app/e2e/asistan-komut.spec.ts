@@ -150,7 +150,7 @@ test("takip: geri alınca önceki süzgeçler, temizleyince hiçbiri kalmaz", as
 test("yol üstü: süzgeç eklenir, durak eklenip çıkarılır ve plana geçer", async ({ page }) => {
   const d = await ac(page)
   await soyle(d, "İstanbul'a gidiyorum, şarjım %60, Trugo olmasın")
-  await expect(page.getByRole("button", { name: /^Yol üstü: İstanbul, [1-9]/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Yol üstü: İstanbul yolu · [1-9]/ })).toBeVisible()
   await expect(cip(page)).toContainText("Trugo hariç")
   await soyle(d, "yol üstündeki hızlı şarjlar")
   await expect(page.locator("#mapmsg")).toContainText(/Yol üstünde [1-9]\d* istasyon var/)
@@ -169,10 +169,10 @@ test("yol üstü: süzgeç eklenir, durak eklenip çıkarılır ve plana geçer"
 test("yol üstü listesi: söylenen yolda açılır, yemek yeri gerçek süzgeçtir", async ({ page }) => {
   const d = await ac(page, false)
   await soyle(d, "İstanbul yolu üzerindeki istasyonları göster")
-  const yol = page.getByRole("button", { name: /^Yol üstü: İstanbul, [1-9]/ })
+  const yol = page.getByRole("button", { name: /^Yol üstü: İstanbul yolu · [1-9]/ })
   await expect(yol).toBeVisible()
   await expect(d).toBeHidden()
-  const say = async () => Number(/(\d+) istasyon/.exec((await yol.getAttribute("aria-label")) ?? "")?.[1])
+  const say = async () => Number(/(\d+) istasyon/.exec(await yol.innerText())?.[1])
   // Sapmalar hesaplandıkça sayı artar: durulan sayı okunur
   const durulan = async () => {
     let n = 0
@@ -186,7 +186,7 @@ test("yol üstü listesi: söylenen yolda açılır, yemek yeri gerçek süzgeç
   const hepsi = await durulan()
   await soyle(d, "İstanbul yolunda yemek yiyebileceğim istasyonlar")
   await expect(d).toBeHidden()
-  const yemek = page.getByRole("button", { name: /^Yakınında: Restoran/ })
+  const yemek = page.getByRole("button", { name: /^Yakınında Restoran.*Filtreleri aç/ })
   await expect(yemek).toBeVisible()
   const yemekli = await durulan()
   expect(yemekli).toBeGreaterThan(0)
@@ -371,7 +371,7 @@ test("söylenen başlangıçtan yol üstü listesi: 3 km sınırı yuvarlanmaz, 
   await expect(page).toHaveURL(/\/harita\/$/)
   await expect(page.getByText(/Antalya – Ankara yolu/)).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText(/sapma en fazla 3 km/)).toBeVisible()
-  await expect(page.getByRole("button", { name: /^Yakınında: Kafe/ })).toBeVisible()
+  await expect(page.getByRole("button", { name: /^Yakınında Kafe.*Filtreleri aç/ })).toBeVisible()
   await expect(page.getByRole("button", { name: /150 kW/ }).first()).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem("wk.sapma"))).toBeNull()
 })

@@ -2,8 +2,17 @@
 import { mesafe } from "@/lib/konum"
 import { fold, pretty } from "@/lib/metin"
 import { akimOk, type Akim, type Kamp } from "@/motor/kampanya"
+import type { Istasyon } from "@/motor/veri"
 import { M, motor } from "./depo"
 import type { HIst } from "./tipler"
+
+export const HIZLI_KW = 120
+
+export const hizli = (s: Istasyon) => s.hasDc && (s.kw || 0) >= HIZLI_KW
+
+/** İstasyon seçili akım sınıflarından birinde mi: ac, dc (120 kW altı), hpc (DC+). */
+export const akimUyar = (akim: ReadonlySet<string>, s: Istasyon) =>
+  (akim.has("ac") && s.hasAc) || (akim.has("dc") && s.hasDc && !hizli(s)) || (akim.has("hpc") && hizli(s))
 
 /**
  * Gösterilecek akım türü: yalnızca AC seçiliyse AC, yalnızca DC türleri seçiliyse DC; filtre yoksa
