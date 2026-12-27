@@ -11,7 +11,7 @@ import { hazirla } from "./asistan/metin.js"
 import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, planSiniri, sozler } from "./asistan/sozler.js"
 import { sayfaBul } from "./asistan/sayfa.js"
-import { listeye, olcut } from "./asistan/liste.js"
+import { acikYola, listeye, olcut } from "./asistan/liste.js"
 import { tamamla } from "./asistan/tamamla.js"
 import { yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
@@ -92,7 +92,7 @@ async function komutYaniti(request, env, ctx, { metin, b, bas }) {
   const y = await anla(request, env, ctx, { metin, acik })
   say(env, ctx, y, bas)
   if (y.hata) return hataYaz(y.hata, y.durum)
-  const komut = listeye(komutTemizle(y.komut), metin)
+  const komut = acikYola(listeye(komutTemizle(y.komut), metin), acik, metin)
   if (b.s !== 2) return json({ ok: true, istek: eskiBicim(komut) })
   if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
   return json({

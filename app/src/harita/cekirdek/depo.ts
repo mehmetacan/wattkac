@@ -6,7 +6,7 @@ import { useRef, useSyncExternalStore } from "react"
 import { oku, yaz } from "@/lib/depo"
 import { motorKur, type Motor } from "@/motor/kampanya"
 import type { IstasyonBilgisi } from "@/motor/istasyonAl"
-import type { Durum, Filtre, HIst, Mesaj, Sayim, Siralama, Yer, Yol } from "./tipler"
+import type { Durum, Filtre, HIst, Mesaj, Oneri, Sayim, Siralama, Yer, Yol } from "./tipler"
 
 /** Listede bir seferde gösterilen istasyon sayısı. */
 export const PAGE = 40
@@ -46,6 +46,8 @@ export const M = {
   zincirCnt: new Map<string, number>(),
   brands: [] as [string, number][],
   f: bosFiltre(),
+  /** Yol üstünde uyan istasyon yoksa nedeni ve önerisi. */
+  oneri: null as Oneri | null,
   sort: "yakin" as Siralama,
   shown: PAGE,
   /** Seçili istasyon ve açılan işaret grubu. */

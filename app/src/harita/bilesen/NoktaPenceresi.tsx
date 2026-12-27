@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Bookmark, Navigation, Route } from "lucide-react"
 import { Pencere, useAcilis } from "@/components/Pencere"
 import { IC, U } from "@/components/simge"
-import { KAY_IKON } from "@/components/YerSec"
+import { KayIkon } from "@/components/YerSec"
 import { uzaklik } from "@/lib/bicim"
 import { KTUR, kayitliAdres, kayitliKaydet, type KTur } from "@/lib/kayitliYer"
 import { mesafe, type Nokta } from "@/lib/konum"
@@ -146,7 +146,6 @@ function Kaydetme({ kaydet, geri }: { kaydet: (t: KTur, ad?: string) => void; ge
     <>
       <div className="nk-t" role="group" aria-label="Nasıl kaydedelim?">
         {KTUR.map(t => {
-          const Ik = KAY_IKON[t.tur]
           const sec = t.tur === "diger" ? () => setDiger(true) : () => kaydet(t.tur)
           return (
             <button
@@ -156,7 +155,7 @@ function Kaydetme({ kaydet, geri }: { kaydet: (t: KTur, ad?: string) => void; ge
               aria-pressed={t.tur === "diger" ? diger : undefined}
               onClick={sec}
             >
-              <Ik aria-hidden="true" />
+              <KayIkon tur={t.tur} />
               {t.ad}
             </button>
           )

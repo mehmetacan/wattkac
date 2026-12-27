@@ -34,6 +34,8 @@ export type Komut = {
   agEkle: boolean
   /** Uygulamasıyla şarj başlatılacak ağlar. */
   uygulama: string[]
+  /** Yalnızca profilde seçilen ağlar ve uygulamalar. */
+  profil: boolean
   musait: boolean
   yakinKm: number | null
   sapmaKm: number | null

@@ -53,11 +53,6 @@ export function uygSatirlari(): UygSatiri[] {
     .toSorted((a, b) => +(b.renk === null) - +(a.renk === null) || b.n - a.n || trSira(a.ad, b.ad))
 }
 
-/** Seçili uygulama ve ağların adları. */
-export const seciliAdlar = () => [
-  ...[...M.f.uyg].map(id => motor.K.uygBul(id)?.ad || id),
-  ...[...M.f.brands].map(b => pretty(b)),
-]
 /** "ZES", ikiden çok seçimde "ZES +2"; `ilk` kadar ad yazılır. */
 export function kisaAdlar(l: string[], ilk: number) {
   const ek = l.length - ilk

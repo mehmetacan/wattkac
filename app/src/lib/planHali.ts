@@ -16,7 +16,8 @@ export type PlanHali = {
   acik: number
   degistir: (eski: string, yeni: string) => void
   cikar: (id: string) => void
-  haric: (l: string[]) => void
+  /** birak: önceki koşuldan kalan, artık istenmeyen dışlamalar. */
+  haric: (l: string[], birak: string[]) => void
   turSec: (t: Tur) => void
   /** Yalnızca bu plan için; kayıtlı tercih değişmez. */
   ayar: (p: Partial<Ayar>) => void

@@ -1,7 +1,7 @@
 // Profilim → Kayıtlı yerlerim: Ev, İşyeri, Okul ve adı verilen diğer yerler. Rota ve harita aramasında en üstte çıkar.
 // Yalnızca bu cihazda saklanır (lib/kayitliYer).
 import { useState } from "react"
-import { YerSec, KAY_IKON } from "@/components/YerSec"
+import { YerSec, KayIkon } from "@/components/YerSec"
 import { KTUR, kayitliAdres, kayitliKaydet, kayitliSil, useKayitli, type KTur } from "@/lib/kayitliYer"
 import { adresBul } from "@/lib/yerAra"
 import type { Yer } from "@/motor/veri"
@@ -11,8 +11,7 @@ import { Bilgi, type Mesaj } from "./ortak"
 const altYaz = (y: Yer) => [y.ad, y.alt].filter(Boolean).join(", ")
 
 function ikon(tur: KTur) {
-  const Ik = KAY_IKON[tur]
-  return <Ik className="size-5 shrink-0 text-gold" aria-hidden="true" />
+  return <KayIkon tur={tur} className="size-5 shrink-0 text-gold" />
 }
 
 /** Yer seçilince kaydeder; "Konumum" seçildiyse (y null) o anki konum kaydedilir, adresi sonradan bulunur. */

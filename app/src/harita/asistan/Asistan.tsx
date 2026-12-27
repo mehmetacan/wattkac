@@ -13,9 +13,10 @@ import { ULASILAMADI, asistanSor, type Komut } from "./istek"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
-import { planKomut } from "./planKomut"
+import { haritaya, planKomut } from "./planKomut"
 import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
+import { devirVar, devral } from "./yolUstu"
 
 const EN_COK = 400
 
@@ -29,16 +30,20 @@ async function haritaHazir(): Promise<void> {
 
 /** Açık planda, plan ekranının işi değilse haritada çalıştırılır; plan kapanacağı için önce sorulur. */
 async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }: Soz) {
-  if (plan)
-    return (await planKomut(k, plan, gecerli)) ?? { yazi: "Bunu haritada yapabilirim; açık plan kapanır.", metin }
+  if (plan) return (await planKomut(k, plan, gecerli, olcut)) ?? haritaya(k, plan, metin)
   await haritaHazir()
   return calistir(k, olcut, gecerli)
 }
 
 type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
+/** Planın haritaya taşıdığı yolculuk, cümle sorulmadan önce kurulur. */
+const hazirlan = async (plan?: PlanHali) => {
+  if (!plan && devirVar()) await haritaHazir().then(devral)
+}
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
 async function cevapla(s: Soz) {
   const { metin, gecerli, plan } = s
+  await hazirlan(plan)
   const { komut, ileti, soru, yazi, sayfa, olcut } = await asistanSor(metin, { yol: !plan && !!M.yol, plan: !!plan })
   if (sayfa && gecerli()) {
     // Pencere kapandıktan sonra; yalnızca sitenin bölümleri açılır

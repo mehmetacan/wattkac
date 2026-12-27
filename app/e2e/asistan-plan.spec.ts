@@ -31,6 +31,8 @@ test("durak değiştirilir ve geri alınır; ne yapıldığı planda yazar", asy
 })
 
 test("durak değişirken dolu istasyon önerilmez; bilinmeyen müsaitlik yazılır", async ({ page }) => {
+  // Tarife ve seçenekler saate göre değişir: gündüz denenir
+  await page.clock.setFixedTime(new Date("2026-12-26T12:00:00+03:00"))
   await planAc(page)
   await page.unroute("**/api/durum/**")
   await durumYanitla(page, "sarj")

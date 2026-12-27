@@ -63,6 +63,8 @@ export const bosKomut = () => ({
   agEkle: false,
   /** Uygulamasıyla şarj başlatılacak ağlar; ağın kendi istasyonlarıyla sınırlı değildir. */
   uygulama: [],
+  /** Yalnızca kişinin profilinde seçtiği ağlar ve uygulamalar (hangileri olduğu sunucuya gelmez). */
+  profil: false,
   musait: false,
   yakinKm: null,
   sapmaKm: null,
@@ -123,6 +125,7 @@ function suzgecTemizle(o) {
     agTercih: agAdlari(o.agTercih).filter(a => !agHaric.includes(a)),
     agEkle: o.agEkle === true,
     uygulama: agAdlari(o.uygulama),
+    profil: o.profil === true,
     musait: o.musait === true,
     yakinKm: sayi(o.yakinKm, 1, 300),
     sapmaKm: sayi(o.sapmaKm, 1, 50),
@@ -164,7 +167,7 @@ export const komutTemizle = o => ({
   siraNo: sayi(o.siraNo, 1, 40),
   git: o.git === true,
   tek: o.tek === true,
-  eksik: secili(o.eksik, ["varis"]),
+  eksik: secili(o.eksik, ["varis", "anlasma"]),
   yapilamayan: liste(o.yapilamayan).slice(0, 4).map(ad).filter(Boolean),
 })
 

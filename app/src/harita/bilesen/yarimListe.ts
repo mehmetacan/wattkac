@@ -24,6 +24,9 @@ export function useYarimListe(ref: RefObject<HTMLElement | null>) {
     }
     const g = new ResizeObserver(olc)
     g.observe(el)
+    // Boş sonuçta düğmenin yerini öneri alır: yüksekliği değişir
+    const alt = el.querySelector(".ltum")
+    if (alt) g.observe(alt)
     return () => {
       olc = null
       g.disconnect()

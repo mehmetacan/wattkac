@@ -23,7 +23,8 @@ import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
-import { kisaAdlar, seciliAdlar } from "./filtreSecenek"
+import { seciliAdlar } from "../cekirdek/oneri"
+import { kisaAdlar } from "./filtreSecenek"
 import { konumDugme, korAd, yolKaldir, yolYenile, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
@@ -120,7 +121,7 @@ function KampanyaCipi({ c, n }: { c: Kamp; n: number }) {
 }
 
 function UygulamaCipi({ n }: { n: number }) {
-  const l = seciliAdlar()
+  const l = seciliAdlar(M.f)
   if (!l.length) return null
   return (
     <Cip

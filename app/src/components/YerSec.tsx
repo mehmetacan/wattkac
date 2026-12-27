@@ -1,6 +1,6 @@
 // Yer seçici: il/ilçe listesi anında (şehir merkezi); adres, işyeri, havalimanı vb. tarayıcıdan Photon'a (lib/yerAra).
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { Briefcase, House, LocateFixed, MapPin, School, Search, Star } from "lucide-react"
+import { LocateFixed, MapPin, Search } from "lucide-react"
 import { IC } from "@/components/simge"
 import { AramaListesi, Bulunamadi, Grup, Oge } from "@/components/AramaListesi"
 import { AramaPenceresi, acan } from "@/components/yerli"
@@ -9,12 +9,23 @@ import { cn } from "@/lib/utils"
 import { cizgiyeUzaklik, photonAra, seyrelt } from "@/lib/yerAra"
 import { useKayitli, type KTur, type KYer } from "@/lib/kayitliYer"
 
-export const KAY_IKON: Record<KTur, typeof House> = {
-  ev: House,
-  is: Briefcase,
-  okul: School,
-  diger: Star,
-}
+/** Kayıtlı yerin türünün simgesi; haritadaki işaretiyle aynı. */
+export const KayIkon = ({ tur, className }: { tur: KTur; className?: string }) => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <use href={`#k-${tur}`} />
+  </svg>
+)
 
 type Nokta = "bas" | "son" | "ara"
 type Koridor = [number, number][] | null | undefined
@@ -90,10 +101,9 @@ const NoktaSimgesi = ({ nokta }: { nokta: Nokta }) => (
 const basliklaAd = (baslik: string, ad: string, ayrac = " ") => (ad.startsWith(baslik + " ") ? ad : baslik + ayrac + ad)
 
 function KayitliOge({ k, sec }: { k: KYer; sec: (k: KYer) => void }) {
-  const Ik = KAY_IKON[k.tur]
   return (
     <Oge sec={() => sec(k)}>
-      <Ik className="text-gold" aria-hidden="true" />
+      <KayIkon tur={k.tur} className="text-gold" />
       <span className="truncate">{k.ad}</span>
       {k.alt && <span className="ml-auto min-w-0 truncate text-xs text-muted-foreground">{k.alt}</span>}
     </Oge>

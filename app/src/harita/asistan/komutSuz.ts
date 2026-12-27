@@ -67,10 +67,12 @@ export function rotaDisi(k: Komut, x = harita()) {
   const uyg = uygulamalar(k.uygulama, x)
   const sinif = rotaSinifi(k)
   const akim = sinif && new Set([sinif])
+  const benim = k.profil && x.K.kullandigim()
   const disi: ((s: Istasyon) => unknown)[] = [
     s => ag.size && !ag.has(s.brand),
     s => yok.has(s.brand),
     s => uyg.length && !uyg.some(id => x.K.uygIdleri(s).has(id)),
+    s => benim && !benim(s),
     s => ek && ekDisi(ek, s),
     s => akim && !akimUyar(akim, s),
   ]
@@ -121,6 +123,7 @@ export function suz(k: Komut, yeni: boolean) {
     ...f,
     akim: akimSec(f, k),
     ...agVeUyg(f, k),
+    bana: f.bana || k.profil,
     cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),
     zincir: new Set([...f.zincir, ...l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined)]),
     ek: ekKur(f, k),

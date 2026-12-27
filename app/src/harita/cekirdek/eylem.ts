@@ -6,8 +6,8 @@ import { kampBul, kampId } from "./kampanya"
 import { bastan, odak, refresh } from "./suzme"
 import type { Filtre, Siralama } from "./tipler"
 import { writeHash } from "./veri"
+import { konumCabuk } from "./konum"
 import { aramaKapat } from "./yer"
-import { yolKaldir } from "./yol"
 
 /** Filtreyi günceller ve listeyi baştan hesaplar. */
 function filtrele(degisim: Partial<Filtre>) {
@@ -80,12 +80,23 @@ export function siralamaSec(v: Siralama) {
   listeBasi()
 }
 
-/** Bütün filtreler, yol üstü ve arama kaldırılır. */
+/** Bütün filtreler ve arama kaldırılır; açık yol, menzili ve sapma sınırıyla kalır. */
 export function mTemizle() {
   M.f = bosFiltre()
-  yolKaldir(false)
   M.mq = ""
   aramaKapat()
+  bastan()
+  writeHash()
+}
+
+/** Boş sonuçtaki öneri: konum tazelenip yeniden hesaplanır, hâlâ geçerliyse süzgeç değişir; değilse yalnızca liste yenilenir. */
+export async function oneriUygula() {
+  const { yol, oneri } = M
+  if (yol && !yol.bas) await konumCabuk()
+  refresh()
+  const o = M.oneri
+  if (M.yol !== yol || !o?.f || o.dugme !== oneri?.dugme) return
+  M.f = o.f
   bastan()
   writeHash()
 }

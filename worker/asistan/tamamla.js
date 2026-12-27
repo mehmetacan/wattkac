@@ -74,7 +74,9 @@ function araAlanlari(k, { ara, molaYeri, niyet, varis, baslangic, birDurakta, he
 }
 
 /** Cümlenin sözlerinden kesin okunanlar; mola saati yalnızca planda anlamlıdır. */
-const kesinler = ({ git, tek, yeter, molaSaat }) => ({
+const kesinler = ({ git, tek, yeter, molaSaat, profil, eksik }) => ({
+  profil,
+  ...(eksik.includes("anlasma") && { eksik }),
   git,
   tek,
   yeter,

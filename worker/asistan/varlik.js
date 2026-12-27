@@ -62,12 +62,30 @@ export function aglar(c) {
     "uygulama",
     new RegExp(`${DIZI}(?:uygulama\\w*|app\\w*)(?: (?:ile|gecerli\\w*|kullan\\w*|calis\\w*|acil\\w*))*(?= )`),
   )
+  // "Trugo ile şarj" da uygulamayla erişimdir; "Trugo istasyonları" ve "Trugo'nun işlettiği" ağın kendisidir
+  topla("uygulama", new RegExp(`${DIZI}(?:ile|uzerinden) sarj\\w*(?= )`))
   topla("agTercih", new RegExp(`(?:mumkunse|tercihen|oncelikle) ${DIZI}`))
   topla("agTercih", new RegExp(`${DIZI}(?:olursa|tercih\\w*)(?: (?:iyi|guzel|ederim|sebebim))*(?= )`))
   if (/@\d+ (?:da |de )?(?:ekle|dahil|olsun)/.test(c.s)) o.agEkle = /@\d+ (?:da|de) |ekle|dahil/.test(c.s)
   topla("ag", new RegExp(DIZI))
   if (o.agEkle) hepsi(c, / (?:ekle|dahil)(?= )/)
   return o
+}
+
+const ANLASMA = / (?:anlasmali|uyesi|uye|abonesi|abone) (?:oldugum|bulundugum)\w*(?= )/
+const PROFIL_AG = / profil\w* (?:(?:secili|kayitli|sectigim|olan) )*ag\w*(?= )/
+const AGLARIM = / (?:sarj )?ag(?:lar\w*|im\w*|a|i)?(?= )/
+const BANKALI = / (?:banka\w*|kampanya\w*|kart\w*|indirim\w*)(?= )/
+/**
+ * "Anlaşmalı olduğum istasyonlar": profilde seçilen ağlar. Yalnız "anlaşmalı" bankanın kampanyası da olabilir: cümlede ağ ya da
+ * banka geçmiyorsa sorulur (belirsiz). Banka söylendiyse profil değil kampanya aranır.
+ */
+export function anlasma(c) {
+  const benim = al(c, ANLASMA) || al(c, PROFIL_AG)
+  if (!benim && !al(c, / anlasmali\w*(?= )/)) return { profil: false, belirsiz: false }
+  if (BANKALI.test(c.s)) return { profil: false, belirsiz: false, banka: hepsi(c, / banka\w*(?= )/) }
+  const ag = hepsi(c, AGLARIM)
+  return { profil: Boolean(benim || ag), belirsiz: !benim && !ag }
 }
 
 const AKIM = [

@@ -4,14 +4,15 @@ import { adet } from "@/lib/bicim"
 import { CEVRE, logoMu } from "@/lib/cevre"
 import { durum, durumDinle, durumSurumu, durumYenile } from "@/motor/durum"
 import { M, filtreAc, genis, motor, sheetDurum, useHarita, veri, zincirAc } from "../cekirdek/depo"
-import { cevreSec, mTemizle, siralamaSec, tumSec } from "../cekirdek/eylem"
+import { cevreSec, mTemizle, oneriUygula, siralamaSec, tumSec } from "../cekirdek/eylem"
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
-import { korAd, yolYenile } from "../cekirdek/yol"
+import { yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
 import { AkimDugmeleri, BanaDugmesi, HizliFiltre } from "./Ustler"
-import { kisaAdlar, seciliAdlar, zincirAdlari } from "./filtreSecenek"
+import { seciliAdlar } from "../cekirdek/oneri"
+import { kisaAdlar, zincirAdlari } from "./filtreSecenek"
 import { useGorunurken } from "./gorunurken"
 import { useYarimListe } from "./yarimListe"
 
@@ -102,7 +103,7 @@ function Siralamalar() {
 
 /** Uygulama seçicisi: seçim yoksa "Uygulama", varsa ilk seçilenin adı ("ZES +1"). */
 function UygulamaDugmesi() {
-  const ad = useHarita(() => seciliAdlar().join("|"))
+  const ad = useHarita(() => seciliAdlar(M.f).join("|"))
   const l = ad ? ad.split("|") : []
   return (
     <button
@@ -118,7 +119,13 @@ function UygulamaDugmesi() {
 }
 
 function ListeleDugmesi() {
-  const n = useHarita(() => M.view.length)
+  const { n, yol } = useHarita(() => ({ n: M.view.length, yol: !!M.yol }))
+  if (!n && yol)
+    return (
+      <div className="ltum">
+        <ListeBos />
+      </div>
+    )
   return (
     <div className="ltum">
       <button type="button" className="btn primary" onClick={() => sheetDurum("full")}>
@@ -165,17 +172,18 @@ function bosMetin() {
   // Yer kartı açıkken başlık ("0 istasyon · Ev çevresinde") yeterli; açıklama kalabalık etmesin
   if (!y && M.yer) return ""
   if (!y) return "Haritadaki alanda bu filtrelerle istasyon yok. Haritayı kaydır ya da uzaklaş."
-  if ((y.bek || 0) > 0) return "Sapmalar hesaplanıyor…"
-  return `Bu yolda sapması en fazla ${korAd(y.kor)} olan, bu filtrelere uyan istasyon yok. Sapma sınırını artırmayı ya da filtreleri azaltmayı dene.`
+  return M.oneri?.metin ?? "Sapmalar hesaplanıyor…"
 }
 
 /** Liste boşsa açıklama ve çıkış yolları. */
 function ListeBos() {
-  const { metin, n, sz, temizle } = useHarita(() => ({
+  const { metin, n, sz, temizle, dugme } = useHarita(() => ({
     metin: bosMetin(),
     n: M.filtered.length,
     sz: !!(M.f.kamp || M.f.q || M.f.bana || M.f.uyg.size || M.f.brands.size),
-    temizle: mFiltreVar(),
+    // Yolda yalnızca sonuç verecek olan önerilir
+    temizle: !M.yol && mFiltreVar(),
+    dugme: M.oneri?.dugme,
   }))
   return (
     <>
@@ -183,6 +191,11 @@ function ListeBos() {
       {sz && n > 0 && (
         <button type="button" className="btn more" onClick={() => odak(true)}>
           En yakın {n === 1 ? "istasyona" : "istasyonlara"} git
+        </button>
+      )}
+      {dugme && (
+        <button type="button" className="btn more" onClick={() => void oneriUygula()}>
+          {dugme}
         </button>
       )}
       {temizle && (

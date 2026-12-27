@@ -26,10 +26,27 @@ export function listeye(k, metin) {
   }
 }
 
+const CEVREMDE = / (?:yakinim|cevrem|etraf|civar|bulundugum|konumum)\w*(?= )/
+const KOSUL = ["ag", "agHaric", "uygulama", "cevre"]
+const kosullu = k => KOSUL.some(a => k[a].length > 0) || Boolean(k.akim || k.guc || k.profil)
+/** "en yakın Trugo'yu göster": yol kapanmaz, öndeki ilki aranır; "yakınımdaki" ise çevre aramasıdır. */
+const ondeki = (k, metin) => k.niyet === "SEARCH_NEARBY" && !k.yeter && !CEVREMDE.test(hazirla(metin).s)
+/**
+ * Haritada yol üstü açıkken "sadece Tesla'da şarj olacak şekilde planla": varış açık yolunkidir, koşul o yola uygulanır.
+ * Şarj ya da hız söylendiyse plan gerekir ve varış sorulur.
+ */
+export function acikYola(k, { yol, plan }, metin) {
+  if (!yol || plan) return k
+  if (ondeki(k, metin)) return { ...k, niyet: "SEARCH_ALONG_ROUTE" }
+  if (k.niyet !== "PLAN_ROUTE" || k.varis || planGerek(k) || !kosullu(k)) return k
+  return { ...k, niyet: "SEARCH_ALONG_ROUTE", eksik: k.eksik.filter(e => e !== "varis"), git: false }
+}
+
 const NEREDE = {
   SEARCH_NEARBY: () => "Yakınında",
   SEARCH_LOCATION: k => `${k.yer} çevresinde`,
   FILTER_STATIONS: () => "",
+  PLAN_ROUTE: () => "",
   SORT_STATIONS: () => "",
   FIND_NEARBY_POI: () => "",
   SEARCH_ALONG_ROUTE: () => "",
@@ -68,6 +85,8 @@ export function olcut(k) {
     AKIM_AD(k.akim),
     ...gucAd(k.guc),
     k.ag.join(", "),
+    k.uygulama.length ? `${k.uygulama.join(", ")} ile şarj` : "",
+    k.profil ? "profilindeki ağlar" : "",
     k.agHaric.length ? `${k.agHaric.join(", ")} hariç` : "",
     yerAd([...k.cevre, ...k.herDurakta]),
     k.yakinKm ? `${k.yakinKm} km içinde` : "",

@@ -131,7 +131,7 @@ ilkini rotama ekle|ADD_STOP|{"siraNo":1}
 üçüncüyü rotaya ekle|ADD_STOP|{"siraNo":3}
 bunu rotama ekle|ADD_STOP|{}
 Gaziantep'ten Mersin'e nasıl giderim rota yap|PLAN_ROUTE|{"baslangic":"Gaziantep","varis":"Mersin"}
-Denizli'ye en ucuz şekilde gitmek istiyorum|PLAN_ROUTE|{"varis":"Denizli","tercih":"ucuz"}|yz
+Denizli'ye en ucuz şekilde gitmek istiyorum|PLAN_ROUTE|{"varis":"Denizli","tercih":"ucuz"}
 
 ## yolustu
 yol üstündeki hızlı şarjları göster|SEARCH_ALONG_ROUTE|{"akim":["dc","hpc"]}|yol
@@ -448,3 +448,10 @@ Bu durağı daha ucuzuyla değiştir|REPLACE_STATION|{"sira":"ucuz"}|plan
 İlk durağı çıkar|REMOVE_STOP|{"siraNo":1}|plan
 Şarjım %34 kaldı|PLAN_ROUTE|{"sarj":34,"varis":null}|plan
 Varışta %30 kalsın|PLAN_ROUTE|{"varisSarj":30}|plan
+
+## anlasmali ve ag kosulu
+Sadece Tesla istasyonlarında şarj olacak şekilde planla|PLAN_ROUTE|{"ag":["Tesla"]}|plan
+rotayı Tesla istasyonlarına göre planla|PLAN_ROUTE|{"ag":["Tesla"]}|plan
+Hakkâri'ye giderken sadece anlaşmalı olduğum şarj istasyonlarını göster|SEARCH_ALONG_ROUTE|{"varis":"Hakkari","profil":true}
+Trugo ile şarj edebileceğim istasyonları göster|FILTER_STATIONS|{"uygulama":["Trugo"],"ag":[]}|yol
+yalnızca Trugo'nun işlettiği istasyonlar|FILTER_STATIONS|{"ag":["Trugo"],"uygulama":[]}|yol

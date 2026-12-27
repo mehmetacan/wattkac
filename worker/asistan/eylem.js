@@ -10,7 +10,8 @@ const GIT =
   / (?:git|sur|nasil (?:gid|ulas|var)\w*|gidelim|gidecegim|gitmek|gitmem|gitmeli\w*|gidebil\w*|gotur\w*|surelim|yonlendir\w*|yol tarifi\w*|yol (?:goster|ciz)\w*|tarif et\w*)(?= )/
 /** "gitme", "Google Haritalar'ı açma": kimse siteden çıkarılmaz. */
 const VAZGEC = / (?:gitmek istemi\w*|(?:gitme|acma|gonderme|goturme|baslatma)(?: |$))/
-const ISTASYONA = / (?:istasyon|sarj|unite|cihaz)\w*[ae](?= )/
+/** Yönelme eki ("istasyona", "istasyonlarına"); "istasyonlarında şarj" gidilecek yer değil, durakların koşuludur. */
+const ISTASYONA = / (?:istasyon|sarj|unite|cihaz)\w*(?<!d)[ae](?= (?!gore))/
 const EN =
   / en (?:yakin|ucuz|guclu|hizli|uygun|hesapli|ekonomik|yuksek|karli|avantajli|indirimli|cok indirim|cok kazan)\w*(?= )| (?:bana uygun|oner|onerir|onerin)\w*(?= )/
 const COGUL =

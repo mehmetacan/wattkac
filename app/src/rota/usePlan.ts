@@ -169,10 +169,10 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
       /** Durağın yerine alternatifi koyar. */
       degistir: (eski: string, yeni: string) => setSecim(s => durakEkle(durakCikar(s, eski), yeni)),
       /** Söylenen koşula uymayanlar: bu planda durulmaz. */
-      haric: (l: string[]) =>
+      haric: (l: string[], birak: string[]) =>
         setSecim(s => ({
           zorla: new Set([...s.zorla].filter(id => !l.includes(id))),
-          haric: new Set([...s.haric, ...l]),
+          haric: new Set([...[...s.haric].filter(id => !birak.includes(id)), ...l]),
         })),
       secimKoy: setSecim,
       sifirla: () => setSecim(BOS),

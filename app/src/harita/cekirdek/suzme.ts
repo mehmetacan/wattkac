@@ -10,6 +10,7 @@ import { campKinds, istUyg, prep, qOk, qWords, stationMine, type Turler } from "
 import { renderMarkers } from "./isaret"
 import { kampSecili, kampSt } from "./kampanya"
 import { listeHazirla } from "./liste"
+import { oneriBul } from "./oneri"
 import type { Filtre, HIst, Sayim, Siralama } from "./tipler"
 import { yolGecti, yolIcinde } from "./yolHesap"
 
@@ -245,6 +246,18 @@ function acikKart() {
   else M.sel = null
 }
 
+/** Süzgeç başka olsaydı uyacak istasyonlar; açık süzgeç değişmez. */
+function dene(f: Filtre) {
+  const eski = M.f
+  M.f = f
+  const { fil } = sayVeSuz(suzgec())
+  M.f = eski
+  return fil
+}
+
+/** Yolda sonuç kalmadıysa öneri; sapmalar hesaplanırken henüz belli değildir. */
+const oneriHesap = ({ yol }: typeof M) => (yol && !yol.bek && !M.filtered.length ? oneriBul(yol, M.f, dene) : null)
+
 /** Filtreleri, sayıları, listeyi ve işaretleri yeniden hesaplar. */
 export function refresh() {
   if (!M.map || !E.map) return
@@ -255,6 +268,7 @@ export function refresh() {
   const { t, pre, fil, list } = sayVeSuz(suzgec())
   M.pre = pre
   M.filtered = fil
+  M.oneri = oneriHesap(M)
   M.cnt = t.say
   M.uygCnt = t.uc
   M.zincirCnt = t.zc
@@ -282,8 +296,7 @@ const mFiltreSay = () =>
   +!!M.f.kamp +
   cevreSay(M.f.cevre) +
   M.f.zincir.size +
-  +!!M.f.ek +
-  +!!M.yol
+  +!!M.f.ek
 export const mFiltreVar = () => !!(mFiltreSay() || M.f.q)
 
 type Kutu = [number, number, number, number]

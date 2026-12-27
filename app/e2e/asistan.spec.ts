@@ -164,7 +164,9 @@ test("yol üstü: şarj yüzdesi kayıtlı araçla kilometreye çevrilir", async
 test("menzilde istasyon yoksa nedeni yazılır", async ({ page }) => {
   await asistanKur(page, { niyet: "SEARCH_ALONG_ROUTE", menzilKm: 1, herDurakta: ["restoran"] })
   await sor(page, "İstanbul'a gidiyorum, 1 km gidebilirim")
-  await expect(page.locator("#mapmsg")).toContainText("süzgeçlerine uyan istasyon yok")
+  // Neden alt pencerede; 1 km'de hiçbir koşulla istasyon olmadığı için düğme çıkmaz
+  await expect(page.locator("#v-harita")).toContainText("Bu yolda 1 km içinde uygun istasyon bulunamadı.")
+  await expect(page.getByRole("button", { name: "Filtreleri temizle" })).toHaveCount(0)
 })
 
 test("eksik ya da anlaşılmayan cümlede ne yapılacağı yazılır, cümle silinmez", async ({ page }) => {

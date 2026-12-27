@@ -2,7 +2,7 @@
 import { useSyncExternalStore, type KeyboardEvent } from "react"
 import { IC, U } from "@/components/simge"
 import { Simsek } from "@/components/Kabuk"
-import { KAY_IKON } from "@/components/YerSec"
+import { KayIkon } from "@/components/YerSec"
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
 import { fold } from "@/lib/metin"
@@ -29,8 +29,7 @@ function Vurgulu({ metin, w }: { metin: string; w: string[] }) {
 
 function YerSimgesi({ y, simge }: { y: Yer; simge: string }) {
   if (!y.kay) return <U id={simge} />
-  const Ik = KAY_IKON[y.kay]
-  return <Ik />
+  return <KayIkon tur={y.kay} />
 }
 
 function YerSatir({

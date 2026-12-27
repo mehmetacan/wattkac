@@ -3,10 +3,12 @@ import { asistanPencere } from "@/lib/asistanAc"
 import { git } from "@/uygulama/yol"
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
-import { M } from "../cekirdek/depo"
+import { M, sheetDurum } from "../cekirdek/depo"
+import { oneriUygula } from "../cekirdek/eylem"
 import { selectStation } from "../cekirdek/secim"
 import { IstasyonSatiri } from "../bilesen/IstasyonSatiri"
 import type { Sonuc } from "./calistir"
+import { devret } from "./yolUstu"
 
 type Oz = { r: Sonuc | null; soyle: (m: string) => void; kapat: () => void }
 
@@ -43,17 +45,41 @@ const Planla = ({ rota, kapat }: { rota: NonNullable<Sonuc["rota"]>; kapat: () =
   </a>
 )
 
-const Haritada = ({ metin, kapat }: { metin: string; kapat: () => void }) => (
+const Haritada = ({ r, metin, kapat }: { r: Sonuc; metin: string; kapat: () => void }) => (
   <button
     type="button"
     onClick={() => {
       kapat()
+      devret(r.devir)
       git("/harita/")
       asistanPencere(true, metin)
     }}
   >
     Haritada yap
   </button>
+)
+
+/** Sonuç çıkmadı: yoldaki tek öneri ve geri dönüş. */
+const Bos = ({ soyle, kapat }: Omit<Oz, "r">) => (
+  <>
+    {M.oneri?.f && (
+      <button
+        type="button"
+        onClick={() => {
+          kapat()
+          sheetDurum("half")
+          void oneriUygula()
+        }}
+      >
+        {M.oneri.dugme}
+      </button>
+    )}
+    {["Geri al", ...(M.yol ? [] : ["Filtreleri temizle"])].map(a => (
+      <button key={a} type="button" onClick={() => soyle(a)}>
+        {a}
+      </button>
+    ))}
+  </>
 )
 
 export function Yanit({ r, soyle, kapat }: Oz) {
@@ -64,14 +90,14 @@ export function Yanit({ r, soyle, kapat }: Oz) {
           <p>{r.yazi}</p>
           <Satirlar l={r.l} kapat={kapat} />
           <div className="as-adim">
-            {r.metin && <Haritada metin={r.metin} kapat={kapat} />}
+            {r.metin && <Haritada r={r} metin={r.metin} kapat={kapat} />}
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}
-            {r.l?.length === 0 &&
-              ["Geri al", "Filtreleri temizle"].map(a => (
-                <button key={a} type="button" onClick={() => soyle(a)}>
-                  {a}
-                </button>
-              ))}
+            {r.profil && (
+              <a href="/profil/" onClick={kapat}>
+                Ağlarımı seç
+              </a>
+            )}
+            {r.l?.length === 0 && <Bos soyle={soyle} kapat={kapat} />}
           </div>
         </>
       )}

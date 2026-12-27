@@ -161,6 +161,7 @@ export const DOLGU = new Set(
   icin gibi ama fakat o bu bunu bunlar onlar sonuc sonuclar sonuclari sonuclardan cihaz cihazlar cihazi unite priz
   selam merhaba tamam peki evet simdilik mevcut yap yapar yapalim yapsana misin musun miyim olabilir kalsin
   uygula ayarla sec secer hic veren verenler bunlari sarjim sarjimi sarjima batarya bataryam bataryami pil pilim doldur doldurmak kalan kac giderim gideyim hepsi hepsini tum tumu butun butunu liklerden gelsin cikar olmak icinde icinden arasinda arasindan bakar bakalim bak soyle
+  sekil sekilde islettigi isletmesi isletmesindeki ait
   soyler hey wattkac asistan arac aracim araba arabam arabami elektrikli almak alayim alabilirim alacagim olayim
   fiyat fiyati fiyata fiyatli gore guc gucu gucunde siralasana kadar daha cok en bul onume onumde onumdeki kart karti
   kartim kartimla kartla kartlarim kartlari kartli ederim ettir durak duragi duraklar yolda yolum yolumu yolumun

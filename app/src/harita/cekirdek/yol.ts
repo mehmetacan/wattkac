@@ -312,7 +312,7 @@ function yolAltAd(alt: Guzergah[]) {
     a.ad = ayri.length ? ayri.slice(0, 2).join(" · ") + " üzerinden" : `${k + 1}. güzergâh`
   })
 }
-function yolAltSec(i: number) {
+export function yolAltSec(i: number) {
   const o = M.yol
   if (!o?.alt?.[i] || o.ai === i) return
   an("filtre", "yol ustu alternatif")

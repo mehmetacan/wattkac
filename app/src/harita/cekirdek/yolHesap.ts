@@ -142,8 +142,10 @@ export function menzilAktar(eski: Yol, yeni: Yol) {
 export function yolIcinde(y: Yol, s: HIst) {
   const r = y.m.get(s.id)
   if (!r || !yolAday(r, y.kor)) return false
-  if (gecilen(kalan(y, r[0])) || (y.menzilSon !== null && r[0] > y.menzilSon)) return false
+  if (gecilen(kalan(y, r[0]))) return false
   const sp = y.duz ? false : y.sap.get(s.id)
-  if (Array.isArray(sp)) return sp[0] <= y.kor
-  return sp === false && r[1] * 2 <= y.kor
+  if (sp === null || sp === undefined) return false
+  const ek = sp ? sp[0] : r[1] * 2
+  // Menzil istasyonun kapısına kadar yetmeli: sapmanın gidiş yarısı da sayılır (planlayıcıyla aynı)
+  return ek <= y.kor && (y.menzilSon === null || r[0] + ek / 2 <= y.menzilSon)
 }

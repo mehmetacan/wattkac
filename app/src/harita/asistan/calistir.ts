@@ -10,7 +10,7 @@ import { campRate, gunOk, type Kamp } from "@/motor/kampanya"
 import { ayarOku } from "@/rota/ayar"
 import { M, bosFiltre, motor, sheetDurum } from "../cekirdek/depo"
 import { mTemizle } from "../cekirdek/eylem"
-import { gosterilenFiyat, prep, referans } from "../cekirdek/hesap"
+import { benimAdlar, gosterilenFiyat, prep, referans } from "../cekirdek/hesap"
 import { kampAraci, kampId } from "../cekirdek/kampanya"
 import { konumCabuk, konumTaze, locate } from "../cekirdek/konum"
 import { haritaTik, selectStation } from "../cekirdek/secim"
@@ -18,14 +18,15 @@ import { akimUyar, bastan, odak, sirali } from "../cekirdek/suzme"
 import type { HIst, Yer } from "../cekirdek/tipler"
 import { rotaLink, yerAc, yerCoz, yerKapat } from "../cekirdek/yer"
 import { yolKaldir, yolSapma } from "../cekirdek/yol"
-import { istUzaklik } from "../cekirdek/yolHesap"
+import { istUzaklik, menzilKoy } from "../cekirdek/yolHesap"
+import { menzilOdak } from "../cekirdek/yolMenzil"
 import { ad, baskaBul, baskaYazi, kapaliMi, tamAd } from "./baska"
 import type { Komut } from "./istek"
 import { durumBekle, kartVar, markalar, musaitSuz, siraSec, suz } from "./komutSuz"
 import { maliyetYaz } from "./maliyet"
 import { menzilBul } from "./menzil"
 import { yolaCik } from "./yolculuk"
-import { uyar } from "./yolUstu"
+import { sapmaBitti, uyar, type Devir } from "./yolUstu"
 import { aracAl, bulunamadi, taslakKur, type Taslak } from "./taslak"
 
 /** Yanıt: yazı, gösterilecek istasyonlar ve varsa rota planının bağlantısı. kapat: sonuç haritada, pencere kapanır; kal: uyarı okunsun diye açık kalır. */
@@ -36,8 +37,12 @@ export type Sonuc = {
   kapat?: boolean
   /** Plan ekranında yapılamayan cümle: haritada çalıştırma düğmesi. */
   metin?: string
+  devir?: Devir
   kal?: boolean
+  /** Profilde ağ seçilmemiş: seçim sayfasına bağlantı. */
+  profil?: boolean
 }
+export const PROFIL_BOS: Sonuc = { yazi: "Profilinde seçili şarj ağı yok.", profil: true }
 const KAPAT: Sonuc = { yazi: "", kapat: true }
 type Cevap = Sonuc | Taslak | string
 
@@ -69,7 +74,7 @@ function goster(yazi: string, l = kaynak()): Sonuc {
 
 function ozet(on = "") {
   const n = kaynak().length
-  if (!n) return goster(`${on}Bu koşullara uyan istasyon yok.`)
+  if (!n) return goster(on + (M.oneri?.metin ?? "Bu koşullara uyan istasyon yok."))
   return goster(`${on}${M.yol ? "Yol üstünde" : "Haritada"} ${adet(n)} istasyon var.`)
 }
 
@@ -96,7 +101,17 @@ function genislet() {
 }
 
 async function hazirlan(k: Komut) {
-  if (k.sapmaKm) yolSapma(k.sapmaKm * 1000)
+  // Yolda "50 km içinde" kuş uçuşu değil, menzil çubuğundaki yol sınırıdır; ilerledikçe azalır
+  const km = k.yakinKm ?? k.menzilKm
+  if (M.yol && km) {
+    menzilKoy(M.yol, km)
+    menzilOdak(false)
+    k.yakinKm = null
+  }
+  if (k.sapmaKm) {
+    yolSapma(k.sapmaKm * 1000)
+    await sapmaBitti(M.yol)
+  }
   // Tek istasyon seçilirken harita ortası değil, kişinin yeri gerekir
   if (k.tek && konumsuz()) await konumTaze()
 }
@@ -348,7 +363,7 @@ const ISLEV: Record<string, (k: Komut, gecerli: () => boolean) => Cevap | Promis
   CALCULATE_COST: maliyet,
   CALCULATE_RANGE: menzil,
   LOW_BATTERY_ASSISTANCE: acil,
-  RESET_FILTERS: yap(mTemizle, "Bütün filtreler kaldırıldı."),
+  RESET_FILTERS: () => yap(mTemizle, M.yol ? "Filtreler kaldırıldı, yolun açık." : "Bütün filtreler kaldırıldı.")(),
   CLEAR_ROUTE: yap(yolKaldir, "Yol üstü kapatıldı."),
   SHOW_LOCATION: () => {
     locate(false)
@@ -443,22 +458,29 @@ async function haritada(k: Komut, l: HIst[], yazi: string, gecerli: () => boolea
   return KAPAT
 }
 
-/** Neye göre arandığı ve hesaba katılmayanlar yanıta eklenir. */
+/** Neye göre arandığı ve hesaba katılmayanlar yanıta eklenir; sonuç yoksa öneri koşulu zaten söyler. */
 const tamYazi = (k: Komut, r: Sonuc, olcut?: string) =>
   [
-    olcut && r.l ? `${olcut}: ${r.yazi}` : r.yazi,
+    olcut && r.l && (r.l.length || !M.oneri) ? `${olcut}: ${r.yazi}` : r.yazi,
     k.yapilamayan.length ? `Bunu yapamıyorum, hesaba katılmadı: ${k.yapilamayan.join(", ")}.` : "",
   ]
     .filter(Boolean)
     .join(" ")
 
-/** Komutu çalıştırır; sonuç, seçilecek yerler ya da gösterilecek uyarı. */
-export async function calistir(k: Komut, olcut: string | undefined, gecerli: () => boolean): Promise<Cevap> {
+/** Yeni aramanın hafızası: geri alınacak hal ve cümledeki şarj. */
+function hatirla(k: Komut) {
   if (!DEGISTIRMEZ.has(k.niyet)) Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
   if (k.varis) bag.sarj = k.sarj
+}
+const haritadaMi = (k: Komut, r: Sonuc) => !r.kal && !PENCEREDE.has(k.niyet)
+
+/** Komutu çalıştırır; sonuç, seçilecek yerler ya da gösterilecek uyarı. */
+export async function calistir(k: Komut, olcut: string | undefined, gecerli: () => boolean): Promise<Cevap> {
+  hatirla(k)
+  if (k.profil && !benimAdlar().length) return PROFIL_BOS
   bag.not = ""
   const r = await ISLEV[k.niyet](k, gecerli)
   if (typeof r === "string" || "tur" in r || r.kapat) return r
   r.yazi = tamYazi(k, r, olcut)
-  return r.l?.length && !r.kal && !PENCEREDE.has(k.niyet) ? haritada(k, r.l, r.yazi, gecerli) : r
+  return r.l?.length && haritadaMi(k, r) ? haritada(k, r.l, r.yazi, gecerli) : r
 }

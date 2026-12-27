@@ -2,7 +2,20 @@
 // Emin değilse (anlaşılmayan sözcük, belirsiz niyet) cümle yapay zekâya bırakılır; hiçbir komut tahminle çalıştırılmaz.
 import { DOLGU } from "./sozluk.js"
 import { birHata, hazirla, kokler } from "./metin.js"
-import { aglar, akim, al, bankalar, cevre, guc, hepsi, molaSaati, sayilar, gucAraligi, sinifla } from "./varlik.js"
+import {
+  aglar,
+  akim,
+  al,
+  anlasma,
+  bankalar,
+  cevre,
+  guc,
+  hepsi,
+  molaSaati,
+  sayilar,
+  gucAraligi,
+  sinifla,
+} from "./varlik.js"
 import { HARITALAR, eylemEkle } from "./eylem.js"
 import { bosKomut } from "./sema.js"
 import { araYerler } from "./ara.js"
@@ -141,7 +154,7 @@ function yerGorevi(yerler, b) {
 }
 
 const SUZGEC_LISTE = ["ag", "agHaric", "agTercih", "uygulama", "cevre"]
-const SUZGEC_DEGER = ["akim", "guc", "musait", "yakinKm", "sapmaDk", "sapmaKm"]
+const SUZGEC_DEGER = ["profil", "akim", "guc", "musait", "yakinKm", "sapmaDk", "sapmaKm"]
 const suzgecVar = k => SUZGEC_LISTE.some(a => k[a].length > 0) || SUZGEC_DEGER.some(a => k[a])
 
 /** Niyet kuralları sırayla; ilk uyan geçerlidir. x: {k komut, b belirtiler, bag bağlam}. */
@@ -207,6 +220,9 @@ const SAYI_ALANLARI = ["sarj", "hedefSarj", "varisSarj", "istasyonSarj", "hiz", 
 function doldur(c, b) {
   const k = bosKomut()
   k.siraNo = siraNo(c)
+  const { profil, belirsiz, banka } = anlasma(c)
+  b.anlasma = belirsiz
+  k.profil = profil
   Object.assign(k, aglar(c))
   k.akim = akim(c)
   const aralik = gucAraligi(c)
@@ -215,12 +231,12 @@ function doldur(c, b) {
   for (const a of SAYI_ALANLARI) k[a] = s[a] ?? null
   k.yakinKm = uzaklik(s)
   k.banka = bankalar(c)
-  k.sira = sirala(c)
+  k.sira = sirala(c) ?? (banka ? "kamp" : null)
   Object.assign(k, cevre(c))
   digerBelirtiler(c, b)
   k.musait = b.musait
   k.yeter = Boolean(b.yeter)
-  k.kampanya = b.kampanya
+  k.kampanya = b.kampanya || Boolean(banka)
   return k
 }
 
@@ -242,10 +258,13 @@ function araUygula(k) {
   k.herDurakta = []
 }
 
-const EKSIK = {
+const EKSIKLER = {
   PLAN_ROUTE: (k, bag) => (k.varis || bag.plan ? [] : ["varis"]),
   SEARCH_ALONG_ROUTE: (k, bag) => (k.varis || bag.yol ? [] : ["varis"]),
 }
+
+/** Sorulacak bilgi: "anlaşmalı" sözünün neyi anlattığı, sonra varış. */
+const eksikler = (k, bag, b) => (b.anlasma ? ["anlasma"] : (EKSIKLER[k.niyet]?.(k, bag) ?? []))
 
 /**
  * Cümle → {komut, guven, kalan}. guven: 1 bütün sözcükler anlaşıldı ve niyet belli; her anlaşılmayan sözcük 0,25,
@@ -271,7 +290,7 @@ export function yerelAnla(metin, bag = {}) {
   k = eylemEkle(k, b, s, dis)
   araUygula(k)
   planaUyarla(k, b)
-  k.eksik = EKSIK[k.niyet]?.(k, bag) ?? []
+  k.eksik = eksikler(k, bag, b)
   if (b.yapamaz) k.yapilamayan.push(b.yapamaz)
   const art = [...anlasilmayan(c), ...fazla.map(y => y.ad)]
   const celiski = k.ag.some(a => k.agHaric.includes(a)) || (b.temizle && k.niyet !== "RESET_FILTERS")

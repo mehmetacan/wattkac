@@ -40,6 +40,14 @@ Bu projede uygulanan başlıca kurallar:
 - Yol üstünde mesafe her yerde (liste, kart, asistan) `istUzaklik` ile yazılır; öndeki istasyon `M.view` sırasından alınır, `M.filtered` veri dosyasının sırasındadır.
 - Testler: `yolHesap.test.ts`, `e2e/yol-gps.spec.ts`.
 
+## Filtre, yol ve plan ayrımı (27 Aralık 2026)
+
+- "Filtreleri temizle" (`mTemizle`) yalnızca `M.f`'yi boşaltır; `M.yol` (hedef, ilerleme, menzil, sapma) ancak yol etiketindeki ✕ ya da "rotayı kaldır" ile kapanır. Profil hiçbir temizlikle değişmez.
+- `uyg` şarjın başlatıldığı uygulama, `brands` istasyonu işleten ağ, `bana` profildeki ağlardır; biri öbürünün yerine kullanılmaz.
+- Yolda sonuç kalmayınca `cekirdek/oneri.ts` aynı yol, menzil ve sapmayla **tek** koşulu bırakıp dener (ağ → yer → güç → hepsi). Filtre yalnızca düğmeyle değişir; menzilin dışındaki istasyon önerilmez. Koşul hiçbir yerde kendiliğinden bırakılmaz.
+- Açık plana eklenen istasyon koşulu önce `denenen` ile çözülür; plan çıkmazsa eskisi, koşulu karşılamadığı yazılarak kalır. Haritaya geçiş hedefi taşır (`devret`), taşınamayan koşul varsa geçilmez.
+- Testler: `e2e/dogu-rota.spec.ts` (sabit veri: `e2e/veri/dogu.json`, 26 Aralık 2026 istasyonları ve sapmaları).
+
 ## Kalite kapısı
 
 `node kalite/kapi.mjs` (ya da `app/` içinde `npm run kalite`) web sitesi kodunu (`app/`, `site/`, `worker/`, `kalite/`) sırayla denetler: susturma yasağı, eşik gevşetme, prettier, tsc strict, oxlint, stylelint, html-validate, jscpd, knip, legacy-scan (modern-web), vitest. `--derle` ayrıca üretim derlemesini ve paket boyutu bütçesini çalıştırır; `--sadece=<ad>` geliştirirken tek adımı çalıştırır (tam geçiş sayılmaz). Kampanya görselleri, videolar ve `tools/` kapsam dışıdır.

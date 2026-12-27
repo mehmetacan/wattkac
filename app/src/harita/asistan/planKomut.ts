@@ -4,10 +4,11 @@ import { durum } from "@/motor/durum"
 import { alternatif, coz, type Alt, type Durak } from "@/motor/plan"
 import { farkYazisi } from "@/rota/metin"
 import { tamAd } from "./baska"
-import type { Sonuc } from "./calistir"
+import { PROFIL_BOS, type Sonuc } from "./calistir"
 import type { Komut } from "./istek"
 import { durumBekle, rotaDisi } from "./komutSuz"
 import { maske, planAyari } from "./taslak"
+import type { Devir } from "./yolUstu"
 
 const KAPAT: Sonuc = { yazi: "", kapat: true }
 const HANGI = "Hangi durak? Önce durağa dokun ya da “ikinci durağı değiştir” de."
@@ -77,36 +78,91 @@ function degisen(k: Komut, p: PlanHali) {
   return var_ ? o : null
 }
 
+/** "Sadece Tesla" için dışarıda bırakılanlar: sonra "sadece Trugo" denirse yerine geçilir. */
+let agDisi: string[] = []
+
+/** Koşul önce aynı yolculukta denenir: plan çıkmıyorsa eskisi, koşulu karşılamadığı söylenerek kalır. */
+function denenen(p: PlanHali, haric: string[], birak: string[], olcut: string) {
+  const { D } = p
+  const yeni = new Set([...[...D.haric].filter(id => !birak.includes(id)), ...haric])
+  const y = coz({ ...D, haric: yeni, zorla: new Set([...D.zorla].filter(id => !yeni.has(id))) }, p.tur)
+  if (y)
+    return y.dur.length ? "" : `${olcut} koşuluyla şarj durağı gerekmiyor: %${Math.round(y.varis)} şarjla varırsın.`
+  const var_ = D.ad.some(x => !yeni.has(x.s.id))
+  const neden = var_ ? "uyan istasyonlarla varışa güvenle ulaşılamıyor" : "sapma sınırın içinde uyan istasyon yok"
+  return { yazi: `${olcut} koşuluyla plan çıkmadı: ${neden}. Önceki planın duruyor; bu koşulu karşılamıyor.` }
+}
+
+type Degisen = NonNullable<ReturnType<typeof degisen>>
+const agli = (k: Komut) => k.ag.length + k.uygulama.length > 0 || k.profil
+
+/** Yalnızca istasyon koşulu değişiyorsa önce denenir; başka tercih ya da şarj da değişiyorsa sonuç ancak yeni planda belli olur. */
+const once = (k: Komut, p: PlanHali, d: Degisen | null, olcut: string) =>
+  d?.haric.length && k.sarj === null && !Object.keys(d.ayar).length
+    ? denenen(p, d.haric, agli(k) ? agDisi : [], olcut)
+    : ""
+
+function isle(k: Komut, p: PlanHali, d: Degisen) {
+  p.ayar(d.ayar)
+  if (d.haric.length) p.haric(d.haric, agli(k) ? agDisi : [])
+  if (agli(k)) agDisi = d.haric
+  if (d.tur) p.turSec(d.tur)
+  p.kosulSec(o => ({ ...o, bir: o.bir | d.bir, her: o.her | d.her, saat: k.molaSaat ?? o.saat }))
+}
+
+function ayarNotu({ sarj, yapilamayan: l }: Komut, deneme: string) {
+  const yazi = sarj === null ? deneme || "Plan güncellendi." : `Kalan yol %${sarj} şarjla yeniden planlandı.`
+  return l.length ? `${yazi} Hesaba katılmadı: ${l.join(", ")}.` : yazi
+}
+
 /** Tercih, koşul ve şarj değişikliği. */
-async function ayarla(k: Komut, p: PlanHali): Promise<Cevap> {
+async function ayarla(k: Komut, p: PlanHali, _: () => boolean, olcut = "Bu"): Promise<Cevap> {
+  if (k.profil && p.K.agOzet().bos) return PROFIL_BOS
   const d = degisen(k, p)
   if (!d && k.sarj === null) return null
+  const deneme = once(k, p, d, olcut)
+  if (typeof deneme !== "string") return deneme
   p.sakla()
   const hata = k.sarj === null ? "" : await p.yoldayim(k.sarj)
   if (hata) return hata
-  if (d) {
-    p.ayar(d.ayar)
-    if (d.haric.length) p.haric(d.haric)
-    if (d.tur) p.turSec(d.tur)
-    p.kosulSec(o => ({ ...o, bir: o.bir | d.bir, her: o.her | d.her, saat: k.molaSaat ?? o.saat }))
-  }
-  const l = k.yapilamayan.join(", ")
-  const yazi = k.sarj === null ? "Plan güncellendi." : `Kalan yol %${k.sarj} şarjla yeniden planlandı.`
-  p.not(l ? `${yazi} Hesaba katılmadı: ${l}.` : yazi)
+  if (d) isle(k, p, d)
+  p.not(ayarNotu(k, deneme))
   return KAPAT
 }
 
-const ISLEV: Record<string, (k: Komut, p: PlanHali, gecerli: () => boolean) => Cevap | Promise<Cevap>> = {
-  REPLACE_STATION: degistir,
-  REMOVE_STOP: cikar,
-  FOLLOW_UP: geri,
-  PLAN_ROUTE: ayarla,
-  SEARCH_ALONG_ROUTE: ayarla,
-  FILTER_STATIONS: ayarla,
-  SORT_STATIONS: ayarla,
-  FIND_NEARBY_POI: ayarla,
-}
+const ISLEV: Record<string, (k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) => Cevap | Promise<Cevap>> =
+  {
+    REPLACE_STATION: degistir,
+    REMOVE_STOP: cikar,
+    FOLLOW_UP: geri,
+    PLAN_ROUTE: ayarla,
+    SEARCH_ALONG_ROUTE: ayarla,
+    FILTER_STATIONS: ayarla,
+    SORT_STATIONS: ayarla,
+    FIND_NEARBY_POI: ayarla,
+  }
 
 /** Komutu açık planda çalıştırır; plan ekranının işi değilse (başka yolculuk, fiyat sorusu) null. */
-export const planKomut = (k: Komut, p: PlanHali, gecerli: () => boolean) =>
-  k.varis || k.yer || k.ara.length ? null : (ISLEV[k.niyet]?.(k, p, gecerli) ?? null)
+export const planKomut = (k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) =>
+  k.varis || k.yer || k.ara.length ? null : (ISLEV[k.niyet]?.(k, p, gecerli, olcut) ?? null)
+
+const YOLDA = new Set(["SEARCH_ALONG_ROUTE", "RESET_FILTERS"])
+/** Haritadaki yolun gösteremediği plan koşulu var mı: ara durak, çıkarılan ya da eklenen istasyon, durak koşulu. */
+const tasinmaz = ({ D, kosul }: PlanHali) =>
+  !!D.y.nok[2] || D.haric.size + D.zorla.size > 0 || [kosul.bir, kosul.her, kosul.yer].some(Boolean)
+function devirYap({ D, ay }: PlanHali): Devir {
+  const { nok, ai } = D.y
+  return { yer: nok[nok.length - 1], bas: nok[0].ad === "Konumum" ? undefined : nok[0], kor: ay.sap * 1000, ai }
+}
+
+/** Planın yapamadığı cümle haritada yapılabilir: yola dair olanda yolculuk da taşınır, haritanın gösteremediği koşul varsa plan kalır. */
+export function haritaya(k: Komut, p: PlanHali, metin: string): Sonuc {
+  const devir = k.varis || !YOLDA.has(k.niyet) ? undefined : devirYap(p)
+  if (devir && tasinmaz(p))
+    return { yazi: "Haritadaki yol, plandaki ara durakları ve durak koşullarını taşıyamaz. Planın açık kaldı." }
+  return {
+    yazi: `Bunu haritada yapabilirim; açık plan kapanır${devir ? ", yolun haritada açılır" : ""}.`,
+    metin,
+    devir,
+  }
+}

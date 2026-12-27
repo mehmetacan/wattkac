@@ -1,6 +1,7 @@
 // Yerel komut motoru: 380'den fazla Türkçe cümle (veri/*.txt). Dış hizmete ve yapay zekâya gidilmez.
 import { readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
+import { acikYola } from "../asistan/liste.js"
 import { hazirla } from "../asistan/metin.js"
 import { komutTemizle } from "../asistan/sema.js"
 import { yerelAnla } from "../asistan/yerel.js"
@@ -21,6 +22,8 @@ const TEMEL = oku("asistan-komutlar.txt")
 const HEPSI = [...TEMEL, ...oku("asistan-gorulmemis.txt")]
 const s = x => hazirla(x).s.trim()
 const anla = o => yerelAnla(o.cumle, { yol: o.bayrak.includes("yol"), plan: o.bayrak.includes("plan") })
+
+const niyet = (m, bag) => acikYola(yerelAnla(m, bag).komut, bag, m).niyet
 
 describe("yerel komut motoru", () => {
   test("test kümesi yeterli ve yinelemesiz", () => {
@@ -51,6 +54,18 @@ describe("yerel komut motoru", () => {
       return performance.now() - t
     }).toSorted((a, b) => a - b)
     expect(sure[Math.floor(sure.length * 0.95)]).toBeLessThan(100)
+  })
+
+  test("“anlaşmalı” neyi anlattığı belli değilse sorulur", () => {
+    expect(yerelAnla("anlaşmalı istasyonları göster").komut).toMatchObject({ profil: false, eksik: ["anlasma"] })
+  })
+
+  test("açık yolda koşullu “planla” ve “en yakın” o yolda aranır; plan açıkken plan kalır", () => {
+    const tesla = "Sadece Tesla istasyonlarında şarj olacak şekilde planla"
+    expect(niyet(tesla, { yol: true })).toBe("SEARCH_ALONG_ROUTE")
+    expect(niyet(tesla, { plan: true })).toBe("PLAN_ROUTE")
+    expect(niyet("en yakın Trugo'yu göster", { yol: true })).toBe("SEARCH_ALONG_ROUTE")
+    expect(niyet("yakınımdaki istasyonlar", { yol: true })).toBe("SEARCH_NEARBY")
   })
 
   test("yazıyla sayı, yüzde ve ekler", () => {

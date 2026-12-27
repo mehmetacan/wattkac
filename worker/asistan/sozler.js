@@ -8,6 +8,8 @@ const SARJ = "Şarjının yüzde kaç olduğunu söyle, ör. “şarjım yüzde 
 const YETER = "Şarjın yüzde kaç? Söyle ya da yaz, ör. “yüzde 30”."
 
 const bos = (...l) => l.every(v => v === null)
+const ANLASMA =
+  "“Anlaşmalı” derken profilindeki şarj ağlarını mı, bankanın kampanyasını mı kastediyorsun? “Ağlarım” ya da “bankam” de."
 /** Komutu çalıştırmak için eksik olan bilginin sorusu; eksik yoksa undefined. Yanıt, önceki cümleye eklenip yeniden sorulur. */
 const SORU = {
   PLAN_ROUTE: (k, { plan }) => bos(k.varis) && !plan && NEREYE,
@@ -56,6 +58,6 @@ export const planSiniri = (k, { yol, plan }) => ({
 
 /** Komuta eşlik eden söz: soru ya da doğrudan gösterilecek yazı. */
 export const sozler = (k, acik) => ({
-  soru: SORU[k.niyet]?.(k, acik) || undefined,
+  soru: (k.eksik.includes("anlasma") && ANLASMA) || SORU[k.niyet]?.(k, acik) || undefined,
   yazi: k.niyet === "HELP" ? YARDIM : undefined,
 })

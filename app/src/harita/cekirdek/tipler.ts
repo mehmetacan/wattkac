@@ -35,6 +35,9 @@ export type Yer = {
   kay?: KTur
 }
 
+/** Yol üstünde sonuç yokken yazılan; f: düğmeye basılınca geçilecek süzgeç (yoksa öneri yok). */
+export type Oneri = { metin: string; dugme?: string; f?: Filtre }
+
 /** yerler.json'daki il / ilçe kaydı, arama için hazırlanmış. */
 export type YerKayit = {
   ad: string
