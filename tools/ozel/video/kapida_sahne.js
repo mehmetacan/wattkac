@@ -84,7 +84,7 @@ const pop = (e, p, ek = "") => { e.style.opacity = kis(p * 5); e.style.transform
 function yazilar(t) {
   const k = KON.find(c => t >= c[0] && t < c[1]), a = el("alt"); a.style.display = k ? "" : "none"; if (k) { if (a.dataset.k !== k[3]) { a.dataset.k = k[3]; a.innerHTML = `<span>${k[3]}</span>`; } a.className = k[2]; a.style.transform = `scale(${.8 + .2 * yay(t, k[0] - .02, 1.5)})`; }
   pop(el("bas"), t < 2.5 ? 1 : 1 - ara(t, 2.5, 2.7)); const sy = EKIP.filter(p => t > p.t + .18).length, goster = (t > 6 && t < 10.45) || (t > 14.45 && t < 18.7), sayac = el("sayac"); pop(sayac, goster ? yay(t, t < 12 ? 6 : 14.45, 1.4) : 0); el("sayi").textContent = sy + " / 12"; sayac.classList.toggle("tam", sy === 12); sayac.style.top = t > 12 ? "480px" : ""; el("alt").style.top = t > 15 ? "1440px" : "";
-  const c = (t > 10.55 && t < 14.4); pop(el("cagri"), c ? yay(t, 10.55, 1.2) : 0); const h = "TEST".slice(0, Math.floor(kis((t - 12) / .5) * 4)); el("yorum").textContent = h + (t % .5 < .28 && t < 12.9 ? "|" : ""); pop(el("alan"), c ? yay(t, 11.3, 1.3) : 0);
+  const c = (t > 10.55 && t < 14.4); pop(el("cagri"), c ? yay(t, 10.55, 1.2) : 0); const h = "TEST".slice(0, Math.floor(kis((t - 12) / .5) * 4)); el("yorum").textContent = h + (t % .5 < .28 && t < 12.9 ? "|" : ""); pop(el("alan"), c && t < 13.05 ? yay(t, 11.3, 1.3) : 0);
   pop(el("son"), t > 18.7 ? yay(t, 18.7, 1.2) : 0);
 }
 
