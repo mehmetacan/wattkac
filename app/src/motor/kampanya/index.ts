@@ -16,6 +16,7 @@ import {
 } from "./profil"
 import {
   appPrice,
+  appDeal,
   bestDeal,
   cardPrice,
   conditional,
@@ -82,7 +83,8 @@ const fiyatApi = (b: Baglam) => ({
   generalOffers: () => generalOffers(b),
   conditional: (c: Kamp) => conditional(b, c),
   netDiscount: (s: Hesap) => netDiscount(b, s),
-  bestDeal: (s: Hesap) => bestDeal(b, s),
+  bestDeal: (s: Hesap, acik?: ReadonlySet<string>) => bestDeal(b, s, acik),
+  appDeal: (s: Hesap, acik: ReadonlySet<string>) => appDeal(b, s, acik),
   cardPrice,
   appPrice: (s: Hesap, c: Kamp, r: number) => appPrice(b, s, c, r),
   listeDisi: (c: Kamp, s: { tz?: string[] | null }) => listeDisi(b, c, s),

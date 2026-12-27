@@ -1,7 +1,7 @@
 // Simge setinden (harita/semboller.ts, sayfada bir kez çizilir) <use> ile simge.
 
-export const U = ({ id }: { id: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
+export const U = ({ id, className }: { id: string; className?: string }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
     <use href={"#" + id} />
   </svg>
 )

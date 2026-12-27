@@ -20,6 +20,7 @@ import { akimSec, banaSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemiz
 import type { Filtre } from "../cekirdek/tipler"
 import { ekAd } from "../cekirdek/ek"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
+import { selectStation } from "../cekirdek/secim"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
@@ -365,6 +366,22 @@ function KonumMetni({ tur }: { tur: "konum" | "izin" | "bana" }) {
   return "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."
 }
 
+const OneriAc = ({ id }: { id: string }) => (
+  <>
+    <br />
+    <button
+      type="button"
+      className="btn"
+      onClick={() => {
+        iletiKapat()
+        selectStation(id)
+      }}
+    >
+      Öneriyi göster
+    </button>
+  </>
+)
+
 export function Ileti() {
   const m = useHarita(() => M.msg)
   if (!m) return <div className="mapmsg" id="mapmsg" hidden />
@@ -390,6 +407,7 @@ export function Ileti() {
           </button>
         </>
       )}
+      {m.oneri && <OneriAc id={m.oneri} />}
     </div>
   )
 }

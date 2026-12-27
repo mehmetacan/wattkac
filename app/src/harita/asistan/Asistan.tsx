@@ -1,6 +1,5 @@
 // Asistan penceresi: cümle yazılır ya da söylenir ve yapılır; sonuç haritada, rota planında ya da Google Haritalar'da açılır.
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react"
-import { ArrowUp, Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
 import { asistanCumlesi } from "@/lib/asistanAc"
@@ -179,7 +178,7 @@ function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string })
           aria-label={h.bek ? "Anlamaya çalışıyorum…" : "Gönder"}
           disabled={h.bek}
         >
-          {h.bek ? <Loader2 className="animate-spin" aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
+          {h.bek ? <U id="c-bekle" className="animate-spin" /> : <U id="c-gonder" />}
         </button>
       </div>
       {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}

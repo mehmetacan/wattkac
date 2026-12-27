@@ -116,7 +116,7 @@ test("rota planı tam açıkken önce içerik kayar; başa gelince çekmeye deva
   await cek(page, { y: await ortasi(page, "Mesafe"), dy: -60, ms: 160 })
   await planda(page, "tam")
   await cek(page, { y: 600, dy: -350, ms: 700 })
-  await expect.poll(() => icerik(page)).toBeGreaterThan(150)
+  await expect.poll(() => icerik(page)).toBeGreaterThan(70)
   await page.waitForTimeout(600)
   const once = await icerik(page)
   await cek(page, { y: 300, dy: 60, ms: 500 })

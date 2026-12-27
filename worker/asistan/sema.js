@@ -93,6 +93,8 @@ const secili = (v, l) => l.filter(x => liste(v).includes(x))
 const ad = v => (typeof v === "string" ? temiz(v, 80) : "") || null
 /** Aralıktaki sayı; değilse null (kırpılmaz: "%300" anlaşılmamış sayılır). */
 const sayi = (v, az, cok) => (Number.isFinite(v) && v >= az && v <= cok ? Math.round(v) : null)
+/** "500 metre" ve "1,5 km" yuvarlanmaz. */
+const kmSayi = v => (Number.isFinite(v) && v >= 0.05 && v <= 300 ? Math.round(v * 100) / 100 : null)
 const kwhSayi = v => (Number.isFinite(v) && v >= 1 && v <= 250 ? Math.round(v * 10) / 10 : null)
 const agAdlari = v => [
   ...new Set(
@@ -129,7 +131,7 @@ function suzgecTemizle(o) {
     uygulama: agAdlari(o.uygulama),
     profil: o.profil === true,
     musait: o.musait === true,
-    yakinKm: sayi(o.yakinKm, 1, 300),
+    yakinKm: kmSayi(o.yakinKm),
     sapmaKm: sayi(o.sapmaKm, 1, 50),
     sapmaDk: sayi(o.sapmaDk, 1, 120),
     cevre: secili(o.cevre, CEVRE),

@@ -1,6 +1,5 @@
 // "Yoldayım": bulunduğun yerden, girilen şarjla aynı varışa yeniden planlama. Plan ekranının üstünde yazısız simge.
 import { useState } from "react"
-import { Loader2 } from "lucide-react"
 import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { AltPencere, Aralik, acan } from "@/components/yerli"
@@ -45,7 +44,7 @@ export function Yoldayim({ calistir }: { calistir: (sarj: number) => Promise<str
         aciklama="Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur."
         alt={
           <Button size="lg" className="h-12 w-full rounded-full text-[15px] font-bold" disabled={yuk} onClick={planla}>
-            {yuk && <Loader2 className="animate-spin" aria-hidden="true" />}
+            {yuk && <U id="c-bekle" className="animate-spin" />}
             {yuk ? "Hesaplanıyor…" : "Kalan yolu planla"}
           </Button>
         }

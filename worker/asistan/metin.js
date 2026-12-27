@@ -75,8 +75,8 @@ const ONCE = [
   [/(\d)\s*%/g, "yuzde $1"],
   [/(\d)[.,](\d{3})(?!\d)/g, "$1$2"],
   // Küsurat yalnızca kWh'de korunur; "buçuk" da yarımdır
-  [/(\d)[.,](\d)\d*(?=\s*kwh)/gi, "$1 virgul $2 "],
-  [/ buçuk(?=\s*kwh)/gi, " virgul 5"],
+  [/(\d)[.,](\d)\d*(?=\s*(?:kwh|km|kilometre))/gi, "$1 virgul $2 "],
+  [/ buçuk(?=\s*(?:kwh|km|kilometre))/gi, " virgul 5"],
   // Saat: "13.00 civarı", "saat 13:30'da"
   [/(^|\s)(?:saat\s+)?([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:['’`]|civar|gibi|sular))/gi, "$1saat $2 dakikasi $3 "],
   [/(^|\s)saat\s+([01]?\d|2[0-3])[.:]([0-5]\d)(?!\d)/gi, "$1saat $2 dakikasi $3 "],
@@ -88,7 +88,7 @@ const ONCE = [
 ]
 /** Rakama bitişik birim ayrılır: "150kw", "20ye". */
 const BITISIK = [
-  [/(\d+)(kwh|kw|km|dk|tl|inci|dakika|metre|lik|luk|li|lu)/g, "$1 $2 "],
+  [/(\d+)(kwh|kw|km|dk|tl|inci|dakika|metre|m\b|lik|luk|li|lu)/g, "$1 $2 "],
   [/(\d+)(?:y?l[ae]|nin|nun|in|un|ye|ya|e|a|de|da|den|dan|te|ta|ten|tan|i|u|yi|yu|si)(?= |$)/g, "$1"],
 ]
 

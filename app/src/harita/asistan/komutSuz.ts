@@ -114,9 +114,13 @@ function agVeUyg(f: Filtre, k: Komut) {
   return { brands: agSec(f, k), uyg: k.ag.length ? new Set<string>() : f.uyg }
 }
 
+/** Yeni aramada öncekiler bırakılır; "bana uygun" denince haritada seçili uygulamalar ve "Bana özel" kalır. */
+const yeniFiltre = (k: Komut): Filtre =>
+  k.sira === "kamp" ? { ...bosFiltre(), uyg: M.f.uyg, bana: M.f.bana } : bosFiltre()
+
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
-  const f = yeni ? bosFiltre() : M.f
+  const f = yeni ? yeniFiltre(k) : M.f
   // "Kartıma en uygun" sıralamadır; indirimsiz ama daha ucuz istasyonlar gizlenmez
   const indirimli = k.kampanya && !k.banka.length && k.sira !== "kamp"
   const l = [...k.cevre, ...k.herDurakta]

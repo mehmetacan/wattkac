@@ -18,6 +18,7 @@ import {
   seciliKamp,
   todayIst,
 } from "./kural"
+import { uygVar } from "./uygulama"
 import type { Hesap, Indirim, KIst, Kamp } from "./tipler"
 
 const kosulMetni = (c: Kamp) => [c.det, c.kosul].join(" ")
@@ -107,11 +108,11 @@ function teklifFiyati(b: Baglam, s: Hesap, c: Kamp, r: number) {
   return c.tip === "uygulama" ? appPrice(b, s, c, r) : cardPrice(s, c, r)
 }
 
-/** Profildeki kart ya da uygulama kampanyasıyla en düşük fiyat. */
-export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
+/** Verilen kart ve uygulama kampanyalarından en düşük fiyatı vereni. */
+function enIyi(b: Baglam, s: Hesap, l: Kamp[]): Indirim | null {
   if (!s.price) return null
   let best: Indirim | null = null
-  for (const c of stationOffers(b, s)) {
+  for (const c of l) {
     if (c.tip === "ag") continue
     const r = campRate(c)
     if (!r || bankCond(b, c)) continue
@@ -121,6 +122,33 @@ export function bestDeal(b: Baglam, s: Hesap): Indirim | null {
   }
   return best
 }
+
+type Acik = ReadonlySet<string>
+const uygulamasiVar = (b: Baglam, c: Kamp, acik: Acik) => acik.has(c.kid) || uygVar(b, c.kid)
+
+/**
+ * Profildeki kart ya da uygulama kampanyasıyla en düşük fiyat. acik (haritada seçili uygulamalar) verilirse uygulama
+ * kampanyası yalnızca o uygulama seçiliyse sayılır: kartı olması yetmez.
+ */
+export function bestDeal(b: Baglam, s: Hesap, acik?: Acik) {
+  const l = stationOffers(b, s)
+  if (!acik || profileEmpty(b)) return enIyi(b, s, l)
+  return enIyi(
+    b,
+    s,
+    l.filter(c => c.tip !== "uygulama" || uygulamasiVar(b, c, acik)),
+  )
+}
+
+/** Kullanıcıda olmayan bir uygulamayı yüklerse, elindeki kartla geçerli en düşük fiyat. */
+export const appDeal = (b: Baglam, s: Hesap, acik: Acik) =>
+  enIyi(
+    b,
+    s,
+    s.camp.filter(
+      c => c.tip === "uygulama" && !uygulamasiVar(b, c, acik) && (!c.kart || b.profil.banka.includes(c.kart)),
+    ),
+  )
 
 const saatliListe = (p: unknown) => (p && typeof p === "object" && "saatli_liste" in p ? p.saatli_liste : null)
 

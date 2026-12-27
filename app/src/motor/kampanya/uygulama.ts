@@ -88,6 +88,10 @@ export function benimUyg(b: Baglam) {
   return m
 }
 
+/** Uygulama kullanıcıda var mı: profilde seçili ya da seçtiği ağın kendi uygulaması. */
+export const uygVar = (b: Baglam, id: string) =>
+  b.profil.uyg.includes(id) || agler(b).some(n => agEsit(b, n, uygBul(b, id)?.ag))
+
 /** Kullanıcının uygulamalarıyla profilde seçmediği hangi ağlarda şarj edebildiği: [uygulama adı, ağlar]. */
 export function dolasimAglar(b: Baglam) {
   const ag = agler(b)

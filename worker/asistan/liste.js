@@ -76,6 +76,8 @@ const yerAd = l => {
 }
 const AKIM_AD = l => (l ? l.map(x => (x === "hpc" ? "DC+" : x.toUpperCase())).join("/") : "")
 
+const kmAd = km => (km < 1 ? `${Math.round(km * 1000)} m` : `${String(km).replace(".", ",")} km`)
+
 /** Yanıtın başına yazılan arama ölçütü: "Isparta çevresinde · DC/DC+ · yanında restoran olan". */
 export function olcut(k) {
   const nerede = NEREDE[k.niyet]
@@ -89,7 +91,7 @@ export function olcut(k) {
     k.profil ? "profilindeki ağlar" : "",
     k.agHaric.length ? `${k.agHaric.join(", ")} hariç` : "",
     yerAd([...k.cevre, ...k.herDurakta]),
-    k.yakinKm ? `${k.yakinKm} km içinde` : "",
+    k.yakinKm ? `${kmAd(k.yakinKm)} içinde` : "",
     k.musait ? "müsait" : "",
     SIRA_AD[k.sira],
   ].filter(Boolean)

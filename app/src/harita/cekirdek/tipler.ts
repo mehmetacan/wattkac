@@ -96,6 +96,8 @@ export type Mesaj = {
   bad?: boolean
   retry?: boolean
   tur?: "konum" | "izin" | "bana"
+  /** Asistanın ayrıca önerdiği istasyon. */
+  oneri?: string
 }
 /** Alt pencerenin konumu: tutamak, yarım, tam. */
 export type Durum = "peek" | "half" | "full"

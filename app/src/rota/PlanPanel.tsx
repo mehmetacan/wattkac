@@ -1,6 +1,5 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
 import { useId, useState, type ReactNode } from "react"
-import { Loader2, TriangleAlert } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { IC, U } from "@/components/simge"
@@ -86,7 +85,7 @@ function Ozet({ yol, plan, t0 }: { yol: Yol; plan: Plan; t0: number }) {
 function Uyari({ children, tercihAc }: { children: ReactNode; tercihAc: () => void }) {
   return (
     <div className="flex gap-2 rounded-xl bg-warn-soft p-3 text-[13px] leading-snug text-warn">
-      <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+      <U id="c-uyari" className="mt-0.5 size-4 shrink-0" />
       <span>
         {children}{" "}
         <button type="button" className="font-bold underline" onClick={acan(tercihAc)}>
@@ -279,7 +278,7 @@ export function PlanPanel(p: Oz) {
           role="status"
           className="flex items-center gap-2 rounded-xl bg-secondary px-3 py-2 text-[13px] text-muted-foreground"
         >
-          <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+          <U id="c-bekle" className="size-4 shrink-0 animate-spin" />
           Gerçek sapmalar hesaplanıyor…
         </p>
       )}

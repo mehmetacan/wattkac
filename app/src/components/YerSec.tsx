@@ -1,7 +1,6 @@
 // Yer seçici: il/ilçe listesi anında (şehir merkezi); adres, işyeri, havalimanı vb. tarayıcıdan Photon'a (lib/yerAra).
 import { useEffect, useEffectEvent, useMemo, useState, type ReactNode } from "react"
-import { LocateFixed, MapPin, Search } from "lucide-react"
-import { IC } from "@/components/simge"
+import { IC, U } from "@/components/simge"
 import { AramaListesi, Bulunamadi, Grup, Oge } from "@/components/AramaListesi"
 import { AramaPenceresi, acan } from "@/components/yerli"
 import { fold, type Yer } from "@/motor/veri"
@@ -114,7 +113,7 @@ function KonumumOgesi({ sec }: { sec: () => void }) {
   return (
     <Grup>
       <Oge sec={sec}>
-        <LocateFixed className="text-gold" aria-hidden="true" />
+        <U id="c-konumum" className="text-gold" />
         Konumum
         <span className="ml-auto text-xs text-muted-foreground">Şu an bulunduğun yer</span>
       </Oge>
@@ -128,7 +127,7 @@ function Sonuclar({ liste, sec }: { liste: Yer[]; sec: (y: Yer) => void }) {
     <Grup>
       {liste.map(y => (
         <Oge key={`${y.ad}|${y.lat}|${y.lon}`} sec={() => sec(y)}>
-          <MapPin className="text-muted-foreground" aria-hidden="true" />
+          <U id="c-yer" className="text-muted-foreground" />
           <span className="truncate">{y.ad}</span>
           <span className="ml-auto shrink-0 text-xs text-muted-foreground">
             {[y.tur, y.alt].filter(Boolean).join(" · ")}
@@ -164,7 +163,7 @@ function KayitliYerler({ q, kay, sec }: { q: string; kay: KYer[]; sec: (y: Yer) 
 
 const BirYerYaz = () => (
   <p className="flex items-center gap-2 px-3 py-6 text-sm text-muted-foreground">
-    <Search className="size-4" aria-hidden="true" />
+    <U id="c-ara" className="size-4" />
     Bir yer yaz
   </p>
 )

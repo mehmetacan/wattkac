@@ -112,7 +112,7 @@ export function akim(c) {
   return secili
 }
 
-const N = "(\\d{1,4})"
+const N = "(\\d{1,4}(?: virgul \\d)?)"
 const KW = "(?: (?:kw|kilovat|kilowatt|kilovatt)\\w*)"
 const ALT = "(?:alti\\w*|asagi\\w*|dusuk\\w*|az\\w*)"
 const UST = "(?:uzeri\\w*|ustu\\w*|ust|yukari\\w*|fazla\\w*|yuksek\\w*|buyuk\\w*|guclu\\w*)"
@@ -244,9 +244,22 @@ const SAYILI = [
       ` (?:en fazla |en cok |maksimum )?${N} ${KM}(?: (?:ic\\w*|yakin\\w*|cevre\\w*|mesafe\\w*|civar\\w*|cap\\w*|uzak\\w*|den|dan|gecmesin|yaricap\\w*))*(?= )`,
     ),
   ],
+  [
+    "yakinM",
+    / (?:en fazla |en cok |maksimum )?(\d{2,4}) (?:m|metre\w*)(?: (?:ic\w*|yakin\w*|cevre\w*|mesafe\w*|civar\w*|cap\w*|uzak\w*|den|dan|gecmesin|yaricap\w*))*(?= (?!sap|uza))/,
+  ],
   ["kwh", / (\d{1,3}(?: virgul \d)?) kwh\w*(?= )/],
 ]
-const ARALIK = { menzilKm: 1500, yakinKm: 300, yaklasikKm: 300, sapmaKm: 50, sapmaDk: 120, kwh: 250, hiz: 150 }
+const ARALIK = {
+  menzilKm: 1500,
+  yakinKm: 300,
+  yakinM: 9999,
+  yaklasikKm: 300,
+  sapmaKm: 50,
+  sapmaDk: 120,
+  kwh: 250,
+  hiz: 150,
+}
 
 /** Söylenen sayılar: şarj yüzdeleri, menzil, uzaklık, sapma ve enerji; aralık dışındakiler alınmaz. */
 export function sayilar(c) {

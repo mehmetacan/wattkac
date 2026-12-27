@@ -68,6 +68,19 @@ describe("yerel komut motoru", () => {
     expect(niyet("yakınımdaki istasyonlar", { yol: true })).toBe("SEARCH_NEARBY")
   })
 
+  test.each([
+    ["1 km içinde bana uygun en ucuz DC istasyon göster", 1],
+    ["500 metre içindeki istasyonlar", 0.5],
+    ["300 m içindeki istasyonlar", 0.3],
+    ["1,5 km içindeki istasyonlar", 1.5],
+    ["2 buçuk km içindeki istasyonlar", 2.5],
+  ])("uzaklık yuvarlanmaz: %s", (cumle, km) => {
+    const { komut, guven } = yerelAnla(cumle)
+    expect(guven).toBe(1)
+    expect(komut.yakinKm).toBe(km)
+    expect(komutTemizle(komut).yakinKm).toBe(km)
+  })
+
   test("yazıyla sayı, yüzde ve ekler", () => {
     expect(s("yüz elli kW")).toBe("150 kw")
     expect(s("iki yüz elli")).toBe("250")

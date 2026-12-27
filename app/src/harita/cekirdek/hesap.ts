@@ -45,7 +45,7 @@ export function prep(s: HIst) {
   s.price = K.stationPrice(s, s.mode)
   s.net = K.netDiscount(s)
   s.final = s.net ? s.net.v : (s.price?.v ?? null)
-  s.deal = K.bestDeal(s)
+  s.deal = K.bestDeal(s, M.f.uyg)
   if (s.deal && s.final !== null && s.deal.v >= s.final) s.deal = null
   return s
 }

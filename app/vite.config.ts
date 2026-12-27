@@ -22,7 +22,7 @@ const PLAN = /src[\\/](motor[\\/]plan|rota[\\/](ayar|metin)\.|lib[\\/]rotaIstegi
 
 /** Haritanın ve rota planının ortak parçası: anlık durum, konum, Leaflet. */
 const MOTOR =
-  /src[\\/](motor[\\/]durum|lib[\\/](haritalar|guzergahBalon|balonYeri|cevre|konumIzni)\.)|lucide-react[\\/].*[\\/](navigation|route|loader-circle)\.|node_modules[\\/](react-)?leaflet/
+  /src[\\/](motor[\\/]durum|lib[\\/](haritalar|guzergahBalon|balonYeri|cevre|konumIzni)\.)|node_modules[\\/](react-)?leaflet/
 
 /** Sınıf birleştirme tabloları yalnızca sitede geçen sınıflarla kurulur (cn build); içe aktarmalar değişmez. */
 const TABLO = path.resolve(import.meta.dirname, "node_modules/.cache/cn-tablo.js")

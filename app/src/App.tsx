@@ -1,6 +1,5 @@
 // Rota planla sayfası (/rota/): form ve tam ekran plan (harita ve panel).
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
-import { ArrowLeft } from "lucide-react"
 import { U } from "@/components/simge"
 import { UstCubuk } from "@/components/Kabuk"
 import { Tercihler } from "@/components/Tercihler"
@@ -233,7 +232,7 @@ function PlanUst({
   return (
     <>
       <Button variant="secondary" className="h-10 rounded-full bg-card shadow-md" onClick={kapat}>
-        <ArrowLeft aria-hidden="true" />
+        <U id="c-duzenle" />
         Düzenle
       </Button>
       <SecimGrubu

@@ -1,6 +1,6 @@
 // Komutların çalıştırılması. Yalnızca buradaki işlevler çağrılabilir; hepsi sitenin var olan işlevlerini kullanır.
 // Yanıttaki her sayı haritadaki durumdan okunur: metin ile ekran birbirini tutar.
-import { adet, sayi, tarih, uzaklik } from "@/lib/bicim"
+import { adet, tarih, uzaklik } from "@/lib/bicim"
 import { haritalarAc, tarifUrl } from "@/lib/haritalar"
 import { mesafe } from "@/lib/konum"
 import { net } from "@/motor/plan/enerji"
@@ -11,7 +11,7 @@ import { ayarOku } from "@/rota/ayar"
 import { M, bosFiltre, motor, sheetDurum } from "../cekirdek/depo"
 import { mTemizle } from "../cekirdek/eylem"
 import { akimUyar, benimAdlar, gosterilenFiyat, prep, referans } from "../cekirdek/hesap"
-import { kampAraci, kampId } from "../cekirdek/kampanya"
+import { kampId } from "../cekirdek/kampanya"
 import { konumCabuk, konumTaze, locate } from "../cekirdek/konum"
 import { haritaTik, selectStation } from "../cekirdek/secim"
 import { bastan, odak, sirali } from "../cekirdek/suzme"
@@ -26,6 +26,7 @@ import { durumBekle, kartVar, markalar, musaitSuz, siraSec, suz } from "./komutS
 import { maliyetYaz } from "./maliyet"
 import { menzilBul } from "./menzil"
 import { yolaCik } from "./yolculuk"
+import { acikSecim, firsatBul, firsatYazi, fiyatli, gevset, neden, sinirBirak, yollu } from "./uygun"
 import { sapmaBitti, uyar, type Devir } from "./yolUstu"
 import { aracAl, bulunamadi, taslakKur, type Taslak } from "./taslak"
 
@@ -74,7 +75,7 @@ function goster(yazi: string, l = kaynak()): Sonuc {
 
 function ozet(on = "") {
   const n = kaynak().length
-  if (!n) return goster(on + (M.oneri?.metin ?? "Bu koşullara uyan istasyon yok."))
+  if (!n) return goster(on + (M.oneri?.metin ?? `Bu koşullara uyan istasyon yok.${acikSecim()}`))
   return goster(`${on}${M.yol ? "Yol üstünde" : "Haritada"} ${adet(n)} istasyon var.`)
 }
 
@@ -88,8 +89,6 @@ function uzaktaysa() {
 /** Uzaklıklar harita ortasından mı ölçülüyor. */
 const konumsuz = () => !M.yol && !M.yer && !M.me
 
-/** Fiyata göre mi sıralanıyor. */
-const fiyatli = () => M.sort === "ucuz" || M.sort === "kamp"
 /** Şehir ölçeği: yaklaşık 25 km genişliğinde alan. */
 const SEHIR = 11
 /** En ucuzu ararken harita yalnızca birkaç sokağı gösteriyorsa çevre de görünecek kadar uzaklaşılır. */
@@ -121,6 +120,7 @@ async function suzgecle(k: Komut, yeni: boolean, odakla = false) {
   await hazirlan(k)
   M.sort = siraSec(k) ?? (yeni ? "yakin" : M.sort)
   suz(k, yeni)
+  bag.not = [bag.not, gevset(k)].filter(Boolean).join(" ")
   if (odakla) odak(true, true)
   if (fiyatli()) genislet()
   const not = uzaktaysa()
@@ -325,6 +325,8 @@ const yap = (f: () => void, yazi: string) => () => {
 
 /** Var olan süzgeçlerin üstüne. */
 const uzerine = (k: Komut) => suzgecle(k, false)
+/** "1 km içinde bana uygun istasyon" yeni aramadır; "1 km içinde olsun" önceki sonucun üstüne uygulanır. */
+const filtrele = (k: Komut) => (k.tek && k.yakinKm && !M.yol && !M.yer ? yakin(k) : uzerine(k))
 
 /** Rota planı ya da Yol üstü hemen açılır; söylenen ada birden çok yer uyuyorsa önce hangisi olduğu sorulur. */
 async function yolculuk(k: Komut, varis?: Yer): Promise<Cevap> {
@@ -349,7 +351,7 @@ async function baska(k: Komut, gecerli: () => boolean) {
 const ISLEV: Record<string, (k: Komut, gecerli: () => boolean) => Cevap | Promise<Cevap>> = {
   SEARCH_NEARBY: yakin,
   SEARCH_LOCATION: yerde,
-  FILTER_STATIONS: uzerine,
+  FILTER_STATIONS: filtrele,
   SORT_STATIONS: uzerine,
   FIND_NEARBY_POI: k => suzgecle(k, false, true),
   FIND_CAMPAIGN: kampanya,
@@ -379,9 +381,6 @@ const TEK = new Set(["STATION_DETAILS", "LOW_BATTERY_ASSISTANCE"])
 
 /** Tek istasyon aranan uzaklıklar, metre: ilkinde yoksa sonrakine bakılır. */
 const UFUK = [10_000, 30_000, 100_000]
-/** Gidiş dönüş yolunun yaklaşık bedeli: 1 km uzaklık, 30 kWh'lik şarjın kWh'ine 0,15 TL ekler. */
-const KM_BEDELI = 0.15
-const yolluFiyat = (s: HIst) => (gosterilenFiyat(s) ?? Infinity) + (s.d / 1000) * KM_BEDELI
 
 /** Haritada görünmese de çevredeki istasyonlar; fiyat aranıyorsa uzaklık da hesaba katılır. */
 function cevredekiler(uygun: (s: HIst) => boolean) {
@@ -389,7 +388,7 @@ function cevredekiler(uygun: (s: HIst) => boolean) {
   const o = referans()
   for (const r of UFUK) {
     const l = M.filtered.filter(s => uygun(s) && mesafe(o, s) <= r).map(prep)
-    if (l.length) return fiyatli() ? l.toSorted((x, y) => yolluFiyat(x) - yolluFiyat(y)) : sirali(l)
+    if (l.length) return fiyatli() ? l.toSorted((x, y) => yollu(x) - yollu(y)) : sirali(l)
   }
   return kaynak()
 }
@@ -405,19 +404,6 @@ async function secilen(k: Komut, l: HIst[]) {
   const s = cevredekiler(acik).find(acik)
   if (!s) return { s: l[0], not: "Uyan istasyonlar şu an dolu ya da arızalı." }
   return { s, not: aday[0] && kapaliMi(aday[0]) ? `${tamAd(aday[0])} şu an dolu ya da arızalı, atlandı.` : "" }
-}
-
-/** Fiyata göre seçilen istasyonun neden seçildiği: fiyat, uzaklık ve kartlıysa koşulu. */
-function neden(k: Komut, s: HIst) {
-  const v = gosterilenFiyat(s)
-  if (!fiyatli() || v === null) return ""
-  const yer = `${tamAd(s)}, ${istUzaklik(s)}: `
-  const c = M.sort === "kamp" && s.deal?.c
-  if (c)
-    return `${yer}kartınla ${sayi(v)} TL/kWh (liste fiyatı ${sayi(s.price?.v ?? v)}). ${kampAraci(c)}, ${c.big}: ${c.det}.`
-  const yok =
-    k.sira === "kamp" && !kartVar(k) ? " Profilinde kart ya da uygulama seçili değil, indirimsiz fiyata bakıldı." : ""
-  return `${yer}${sayi(v)} TL/kWh.${yok}`
 }
 
 /** Müsait istasyon istendi ama hiçbirinin müsait olduğu bilinmiyor. */
@@ -436,6 +422,13 @@ function tekYazi(k: Komut, s: HIst, yazi: string) {
 
 const konumNotu = () => (konumsuz() ? "Konumun alınamadı; haritadaki alana göre seçildi." : "")
 
+/** Seçilen istasyonun açıklaması; olmayan bir uygulamayla daha ucuzu varsa ayrıca önerilir. */
+function tekUyar(k: Komut, s: HIst, l: string[]) {
+  const f = TEK.has(k.niyet) || k.git ? null : firsatBul(s, cevredekiler(acik))
+  const n = [...l, f && firsatYazi(f, s)].filter(Boolean).join(" ")
+  if (n) uyar(n, false, f && f.s !== s ? f.s.id : undefined)
+}
+
 /** Sonuç haritada açılır: "en yakın" tek istasyonu, öbürleri listeyi; "git" ayrıca Google Haritalar'ı açar. */
 async function haritada(k: Komut, l: HIst[], yazi: string, gecerli: () => boolean) {
   const kotu = uyariMi(k)
@@ -450,8 +443,7 @@ async function haritada(k: Komut, l: HIst[], yazi: string, gecerli: () => boolea
   const { s, not } = await secilen(k, l)
   // Beklerken pencere kapatıldıysa hiçbir şey açılmaz
   if (!gecerli()) return KAPAT
-  const n = kotu ? "" : [tekYazi(k, s, yazi), not, bag.not, konumNotu()].filter(Boolean).join(" ")
-  if (n) uyar(n, false)
+  if (!kotu) tekUyar(k, s, [bag.not, tekYazi(k, s, yazi), not, konumNotu()])
   selectStation(s.id)
   // Müsait istasyon istendi ama hiçbiri bilinmiyorsa kimse yola çıkarılmaz: istasyon ve uyarı haritada kalır
   if (k.git && !musaitsiz(k)) haritalarAc(tarifUrl(s))
@@ -469,7 +461,10 @@ const tamYazi = (k: Komut, r: Sonuc, olcut?: string) =>
 
 /** Yeni aramanın hafızası: geri alınacak hal ve cümledeki şarj. */
 function hatirla(k: Komut) {
-  if (!DEGISTIRMEZ.has(k.niyet)) Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
+  if (!DEGISTIRMEZ.has(k.niyet)) {
+    sinirBirak()
+    Object.assign(bag, { f: M.f, sort: M.sort, k: gorunum() })
+  }
   if (k.varis) bag.sarj = k.sarj
 }
 const haritadaMi = (k: Komut, r: Sonuc) => !r.kal && !PENCEREDE.has(k.niyet)

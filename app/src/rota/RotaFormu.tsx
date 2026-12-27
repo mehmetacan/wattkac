@@ -1,6 +1,6 @@
 // Rota formu: başlangıç, ara duraklar, varış, çıkış zamanı, araç ve şarj tercihleri.
 import { useId } from "react"
-import { Loader2, Plus } from "lucide-react"
+import { U } from "@/components/simge"
 import { AgSecimi, type AgOzet } from "@/components/AgSecimi"
 import { AracSec } from "@/components/AracSec"
 import { YerSec } from "@/components/YerSec"
@@ -94,7 +94,7 @@ function FormKarti({ veri, g, arac, benim, aracSec, ay, set, agOzet, ...kosul }:
       <Noktalar g={g} yerler={veri?.yerler ?? []} />
       {g.ara.l.length < ARA_EN_COK && (
         <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={g.ara.ekle}>
-          <Plus aria-hidden="true" />
+          <U id="c-arti" />
           Ara durak ekle
         </Button>
       )}
@@ -159,7 +159,7 @@ export function RotaFormu({ hata, mesaj, yuk, gizli, planla, ...kart }: Oz) {
           className="h-13 shrink-0 rounded-full text-base font-extrabold shadow-sm"
           disabled={!kart.veri || yuk}
         >
-          {(yuk || yukleniyor) && <Loader2 className="animate-spin" aria-hidden="true" />}
+          {(yuk || yukleniyor) && <U id="c-bekle" className="animate-spin" />}
           {dugmeYazisi(yukleniyor, yuk)}
         </Button>
       </form>

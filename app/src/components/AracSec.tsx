@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Car, ChevronsUpDown } from "lucide-react"
 import { AramaListesi, Bulunamadi, Grup, Oge } from "@/components/AramaListesi"
 import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
@@ -65,10 +64,10 @@ export function AracSec({
         onClick={acan(() => setAcik(true))}
       >
         <span className="flex min-w-0 flex-1 items-center gap-2">
-          <Car className="size-4 text-gold" aria-hidden="true" />
+          <U id="c-arac" className="size-4 text-gold" />
           <span className="truncate">{ad}</span>
         </span>
-        <ChevronsUpDown className="size-4 opacity-50" aria-hidden="true" />
+        <U id="c-ac" className="size-4 opacity-50" />
       </Button>
       <AracListesi
         acik={acik}

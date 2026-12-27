@@ -202,7 +202,10 @@ const anlasilmayan = c =>
     .split(" ")
     .filter(w => w && !kokler(w).some(k => DOLGU.has(k)))
 
-const uzaklik = s => (s.yaklasikKm ? Math.round(s.yaklasikKm * 1.2) : (s.yakinKm ?? null))
+function uzaklik(s) {
+  if (s.yaklasikKm) return Math.round(s.yaklasikKm * 1.2)
+  return s.yakinKm ?? (s.yakinM ? s.yakinM / 1000 : null)
+}
 
 /** Sıralama; kişinin kartı söz konusuysa en ucuz, onun ödeyeceği fiyata göredir. */
 function sirala(c) {
