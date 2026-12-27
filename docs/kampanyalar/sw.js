@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v113"
+const SURUM = "wk-v114"
 const KABUK = [
   "./",
   "./harita/",
@@ -21,9 +21,34 @@ const VERI = /\/(kampanyalar|istasyonlar|tarifeler|uygulamalar|yerler|araclar)\.
 /** Kabuk dosyasını önbelleğe alır; alınamayan dosya kurulumu durdurmaz (ilk istekte ağdan gelir). */
 const kabugaEkle = (c, u) => c.add(u).catch(() => {})
 
+/* İlk ziyarette sayfanın dosyaları service worker'dan önce iner, buradan geçmediği için saklanmaz: kurulurken alınırlar.
+   Az önce indikleri için tarayıcının kendi önbelleğinden gelirler (parçalar değişmez, veriler ETag ile sorulur). */
+const VERILER = ["istasyonlar", "kampanyalar", "tarifeler", "uygulamalar"].map(ad => `/${ad}.json`)
+/** Derlenmiş dosyanın adı: "harita-DtNwagTF.js". */
+const PARCA = /[\w-]+-[\w-]{8}\.(?:js|css)/g
+
+/** Metinde adı geçen derlenmiş dosyaları ve onların içinde adı geçenleri saklar. */
+async function parcalariEkle(c, metin, alinan = new Set()) {
+  const yeni = [...new Set(metin.match(PARCA))].filter(ad => !alinan.has(ad))
+  for (const ad of yeni) alinan.add(ad)
+  const icindekiler = async ad => {
+    await kabugaEkle(c, "/app-assets/" + ad)
+    const r = ad.endsWith(".js") && (await c.match("/app-assets/" + ad))
+    if (r) await parcalariEkle(c, await r.text(), alinan)
+  }
+  await Promise.all(yeni.map(icindekiler))
+}
+async function veriEkle(c, u) {
+  const r = await fetch(u).catch(() => null)
+  if (r?.ok) await sakla(c, u, r)
+}
+
 async function kur() {
   const c = await caches.open(SURUM)
   await Promise.all(KABUK.map(u => kabugaEkle(c, u)))
+  const sayfa = await c.match("./harita/")
+  if (sayfa) await parcalariEkle(c, await sayfa.text())
+  await Promise.all(VERILER.map(u => veriEkle(c, u)))
   await self.skipWaiting()
 }
 self.addEventListener("install", e => e.waitUntil(kur()))
