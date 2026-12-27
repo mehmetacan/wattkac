@@ -744,6 +744,22 @@
    "durum": "mevcut",
    "sonuc": "Derleme (keşif) özeti, kaynak değil. Kalemlerin çoğu veride (ChargeSquare, Otopriz, Astor, Powerşarj, Shell gece, GIO EV, otoWATT, En Yakıt, AOS, Trugo Togg, Lumicle, WAT salı, ZES Metro, Rotawatt salı, Varr; bankaların hepsi). Eşarj DC 9,90, WAT DC 11,99, Trugo seçili DC 12,00 ve MyPower gece tarifesi kampanya değil, tarifeler.json'da. Veride olmayan tek kalem Tripy 'ilk şarj %30, 31 Aralık': resmi sayfası (tripy.mobi pricing) bilgisayardan kontrole bırakıldı; doğrulanmadan eklenmedi. 27.12.2026 bilgisayardan kontrol: tripy.mobi fiyat sayfasında kampanya yok (yalnızca AC 9,5 / DC 12,99); %30 kalemi doğrulanamadı, eklenmedi.",
    "isleme": "2026-12-27T10:40:00+03:00"
+  },
+  {
+   "id": "17917799232667932",
+   "kullanici": "asplussarj",
+   "kurum": "As Plus Şarj",
+   "tur": "resmi",
+   "zaman": "2026-12-27T07:49:05+00:00",
+   "eklendi": "2026-12-27T08:42:21+00:00",
+   "permalink": "https://www.instagram.com/p/DhcbPUrgfHB/",
+   "medya_turu": "IMAGE",
+   "metin": "📌Yılı yüksek enerjiyle ve avantajlı fiyatlarla kapatın! ⚡\n\nEnerjini yükselten yıl sonu kampanyası Asplus Şarj’da başladı. Yeni yıla girerken yolculuklarınız hem hızlı hem de ekonomik olsun: \n\nDC Hızlı Şarj: 11,82 TL\nAC Şarj: 8,07 TL\n\nKampanya Tarihleri: 27 Aralık – 3 Ocak \n\n📞 +90 (850) 308 00 21\n📧 info@asplussarj.com \n\n#ASPlusŞarj #ElektrikliAraç #Şarjİstasyonu #YılSonuKampanyası #Şarjİstasyonuİşletmecisi",
+   "medya": [
+    "media/ig_adaylar/17917799232667932_1.jpg"
+   ],
+   "durum": "yeni",
+   "sonuc": null
   }
  ]
 }
