@@ -32,6 +32,11 @@
     "ad": "As Plus Şarj (@asplussarj)",
     "url": "https://www.instagram.com/reel/DhVdy9KgYGE/",
     "tur": "resmi"
+   },
+   {
+    "ad": "WattKaç kampanya listesi (her kampanyanın resmi bağlantısıyla)",
+    "url": "https://wattkac.com/kampanya/",
+    "tur": "resmi"
    }
   ],
   "durum": "bekliyor",
@@ -41,41 +46,41 @@
   "id": "yilbasi_tablo_post",
   "tip": "karusel",
   "zaman": "2026-12-28T14:00:00+03:00",
-  "baslik": "Yılbaşı şarj kampanyaları tablosu (6 kampanya)",
+  "baslik": "Güncel şarj kampanyaları + yılbaşına özel 6 kampanya",
   "gorseller": [
    "media/2026-12-28-yilbasi-tablo/tablo/post.jpg"
   ],
   "alt": [
-   "Yılbaşı şarj kampanyaları tablosu: K-Şarj DC 9,90 AC 8,15 (31 Aralık); GIO EV DC 10,99 (31 Aralık); otoWATT DC 10,99 (3 Ocak); Oncharge Florentia Village DC 11,00 AC 8,00 (2 Ocak); En Yakıt 850 kWh paket yaklaşık 11,75 (15 Ocak); As Plus DC 11,82 AC 8,07 (3 Ocak)."
+   "Güncel şarj kampanyaları listesi. Çam ağacıyla işaretli yılbaşı kampanyaları: K-Şarj DC 9,90; GIO EV ve otoWATT DC 10,99; Oncharge Florentia Village DC 11; En Yakıt 850 kWh 9.990 TL; As Plus %15. Altında 18 şarj ağı ve uygulama, 9 banka kampanyası."
   ],
   "etiketler": [
    {
     "kullanici": "ksarj.tr",
-    "x": 0.17,
-    "y": 0.301
+    "x": 0.08,
+    "y": 0.16
    },
    {
     "kullanici": "gioevcharger",
-    "x": 0.17,
-    "y": 0.399
+    "x": 0.397,
+    "y": 0.16
    },
    {
     "kullanici": "otowattcharging",
-    "x": 0.17,
-    "y": 0.497
+    "x": 0.714,
+    "y": 0.16
    },
    {
     "kullanici": "en_yakit",
-    "x": 0.17,
-    "y": 0.693
+    "x": 0.397,
+    "y": 0.258
    },
    {
     "kullanici": "asplussarj",
-    "x": 0.17,
-    "y": 0.79
+    "x": 0.714,
+    "y": 0.258
    }
   ],
-  "aciklama": "🎄 Yılbaşı şarj kampanyaları tek tabloda! Ucuzdan pahalıya, kWh başına:\n\n1️⃣ K-Şarj (Kayseri): DC 9,90 · AC 8,15 TL → 31 Aralık\n2️⃣ GIO EV: tüm DC'lerde 10,99 TL → 31 Aralık\n3️⃣ otoWATT: tüm DC'lerde 10,99 TL → 3 Ocak\n4️⃣ Oncharge: DC 11,00 · AC 8,00 TL, yalnızca Florentia Village (İstanbul) → 2 Ocak\n5️⃣ En Yakıt: 850 kWh paket 9.990 TL, kWh'si yaklaşık 11,75 TL → 15 Ocak\n6️⃣ As Plus Şarj: %15 indirimle DC 11,82 · AC 8,07 TL → 3 Ocak\n\n⏳ K-Şarj ve GIO EV 31 Aralık'ta bitiyor.\n\nŞarja başlamadan önce fiyatı ağın uygulamasından kontrol et. Sana en yakın istasyonlar haritada: wattkac.com\n\nYılbaşı yolculuğundan önce kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #wattkac"
+  "aciklama": "⚡ Şu an geçerli şarj kampanyaları tek görselde! Çam ağaçlı olanlar yılbaşına özel 🎄\n\n🎄 Yılbaşı kampanyaları (kWh başına)\n• K-Şarj (Kayseri): DC 9,90 · AC 8,15 TL → 31 Aralık\n• GIO EV: tüm DC'lerde 10,99 TL → 31 Aralık\n• otoWATT: tüm DC'lerde 10,99 TL → 3 Ocak\n• Oncharge Florentia Village (İstanbul): DC 11,00 · AC 8,00 TL → 2 Ocak\n• En Yakıt: 850 kWh paket 9.990 TL → 15 Ocak\n• As Plus Şarj: %15 indirim → 3 Ocak\n\n⏳ Listedeki çoğu Aralık kampanyası 31 Aralık'ta bitiyor. WAT'ın salı indirimi için son gün 29 Aralık.\n\nBazı kampanyalar seçili istasyonlarda, belli kartlarla ya da kodla geçerli. Şarja başlamadan önce koşulları ve fiyatı resmi uygulamadan kontrol et. Tüm ayrıntılar: wattkac.com\n\nYola çıkmadan kaydet 🔖 Elektrikli araç kullanan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #wattkac"
  },
  {
   "grup": "2026-12-28-yilbasi-tablo",
@@ -110,6 +115,11 @@
     "ad": "As Plus Şarj (@asplussarj)",
     "url": "https://www.instagram.com/reel/DhVdy9KgYGE/",
     "tur": "resmi"
+   },
+   {
+    "ad": "WattKaç kampanya listesi (her kampanyanın resmi bağlantısıyla)",
+    "url": "https://wattkac.com/kampanya/",
+    "tur": "resmi"
    }
   ],
   "durum": "bekliyor",
@@ -119,10 +129,10 @@
   "id": "yilbasi_tablo_hikaye",
   "tip": "hikaye",
   "zaman": "2026-12-28T16:00:00+03:00",
-  "baslik": "Yılbaşı şarj kampanyaları tablosu (hikâye)",
+  "baslik": "Güncel şarj kampanyaları + yılbaşına özel 6 kampanya (hikâye)",
   "gorseller": [
    "media/2026-12-28-yilbasi-tablo/tablo/hikaye.jpg"
   ],
-  "aciklama": "🎄 Yılbaşı şarj kampanyaları tek tabloda! Ucuzdan pahalıya, kWh başına:\n\n1️⃣ K-Şarj (Kayseri): DC 9,90 · AC 8,15 TL → 31 Aralık\n2️⃣ GIO EV: tüm DC'lerde 10,99 TL → 31 Aralık\n3️⃣ otoWATT: tüm DC'lerde 10,99 TL → 3 Ocak\n4️⃣ Oncharge: DC 11,00 · AC 8,00 TL, yalnızca Florentia Village (İstanbul) → 2 Ocak\n5️⃣ En Yakıt: 850 kWh paket 9.990 TL, kWh'si yaklaşık 11,75 TL → 15 Ocak\n6️⃣ As Plus Şarj: %15 indirimle DC 11,82 · AC 8,07 TL → 3 Ocak\n\n⏳ K-Şarj ve GIO EV 31 Aralık'ta bitiyor.\n\nŞarja başlamadan önce fiyatı ağın uygulamasından kontrol et. Sana en yakın istasyonlar haritada: wattkac.com\n\nYılbaşı yolculuğundan önce kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #wattkac"
+  "aciklama": "⚡ Şu an geçerli şarj kampanyaları tek görselde! Çam ağaçlı olanlar yılbaşına özel 🎄\n\n🎄 Yılbaşı kampanyaları (kWh başına)\n• K-Şarj (Kayseri): DC 9,90 · AC 8,15 TL → 31 Aralık\n• GIO EV: tüm DC'lerde 10,99 TL → 31 Aralık\n• otoWATT: tüm DC'lerde 10,99 TL → 3 Ocak\n• Oncharge Florentia Village (İstanbul): DC 11,00 · AC 8,00 TL → 2 Ocak\n• En Yakıt: 850 kWh paket 9.990 TL → 15 Ocak\n• As Plus Şarj: %15 indirim → 3 Ocak\n\n⏳ Listedeki çoğu Aralık kampanyası 31 Aralık'ta bitiyor. WAT'ın salı indirimi için son gün 29 Aralık.\n\nBazı kampanyalar seçili istasyonlarda, belli kartlarla ya da kodla geçerli. Şarja başlamadan önce koşulları ve fiyatı resmi uygulamadan kontrol et. Tüm ayrıntılar: wattkac.com\n\nYola çıkmadan kaydet 🔖 Elektrikli araç kullanan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #togg #elektrikliotomobil #wattkac"
  }
 ]
