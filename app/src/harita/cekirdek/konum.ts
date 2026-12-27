@@ -129,9 +129,17 @@ const yenilemeNoktasi = () => {
 }
 
 const MENZIL_SURUKLE_EN_COK_MS = 4000
-export function konumYenile() {
+const ERTELE_MS = 500
+let ertele = 0
+/** Menzil çubuğu oynatılırken yenileme bekler; istek unutulmaz, sonra yapılır (konum bir daha değişmeyebilir). */
+function ertelendi() {
+  clearTimeout(ertele)
   if (YMZ.surukle && Date.now() - YMZ.ts > MENZIL_SURUKLE_EN_COK_MS) YMZ.surukle = false
-  if (YMZ.surukle || !M.map) return
+  if (YMZ.surukle) ertele = window.setTimeout(konumYenile, ERTELE_MS)
+  return YMZ.surukle
+}
+export function konumYenile() {
+  if (ertelendi() || !M.map) return
   // Yol üstünde liste, açık kartın arkasında da ilerler
   if (M.sel && !M.yol) {
     const s = M.byId.get(M.sel)
