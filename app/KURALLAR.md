@@ -37,6 +37,8 @@ Bu projede uygulanan başlıca kurallar:
 - Yoldaki yer, istasyonlar ve kalan yol aynı ölçekle (yol hizmetinin verdiği km) ölçülür: `cekirdek/yolHesap.ts`. İstasyon 100 m (ve konumun hata payı, en çok 200 m) geride kalınca öneriden çıkar, gerçek geri dönüşte yeniden gelir; kalıcı geçildi listesi tutulmaz.
 - 30 m'den kısa geri kayma ve tek konumluk sıçrama ilerlemeyi değiştirmez; sıçrama 2 saniye içinde yalanlanmazsa kabul edilir. Uzun atlamalı testlerde sonuç bu yüzden yoklanarak okunur.
 - Başlangıcı söylenen yol önizlemedir, araçla değişmez. Takip yalnızca "Konumumdan takip et" (ya da "Yolu buradan yenile") ile başlar; konum düğmesi önizlemede yalnızca haritayı ortalar.
+- Asistan çıkış şarjını tahmin etmez: yolculukta söylenmediyse sorulur (`worker/asistan/sozler.js`), yanıt önceki cümleye eklenir, son yolculuk hatırlanır. Asistan testleri ilk cümlede bitmez; soru, yanıt ve planın değişmesi sonuna kadar izlenir (`e2e/asistan-sarj.spec.ts`).
+- Ekranın altına oturan her denetim telefonun alt tuşları açıkken (48 px güvenli alan, `Emulation.setSafeAreaInsetsOverride`) sınanır.
 - Yol üstünde mesafe her yerde (liste, kart, asistan) `istUzaklik` ile yazılır; öndeki istasyon `M.view` sırasından alınır, `M.filtered` veri dosyasının sırasındadır.
 - Testler: `yolHesap.test.ts`, `e2e/yol-gps.spec.ts`.
 

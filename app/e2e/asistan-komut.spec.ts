@@ -351,7 +351,10 @@ test("ara durak eklenir; söylenen iki yüzde doğru yere gider", async ({ page 
 })
 
 test("hız ve sapma yalnızca bu plana uygulanır, kayıtlı tercih değişmez", async ({ page }) => {
-  await planlat(page, "Antalya'dan Ankara'ya 120 km hızla git, en fazla 5 km sapayım, istasyona en az %20 ile varayım")
+  await planlat(
+    page,
+    "Antalya'dan Ankara'ya 120 km hızla git, en fazla 5 km sapayım, istasyona en az %20 ile varayım, şarjım %80",
+  )
   await page.getByRole("button", { name: "Tercihler" }).first().click()
   const t = page.getByRole("dialog", { name: "Tercihler" })
   await expect(t.getByRole("group", { name: /Otoyolda hızım/ }).getByText("120", { exact: true })).toBeVisible()

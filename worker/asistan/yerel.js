@@ -9,6 +9,7 @@ import {
   anlasma,
   bankalar,
   cevre,
+  cikisMi,
   guc,
   hepsi,
   molaSaati,
@@ -159,6 +160,7 @@ const suzgecVar = k => SUZGEC_LISTE.some(a => k[a].length > 0) || SUZGEC_DEGER.s
 
 /** Niyet kuralları sırayla; ilk uyan geçerlidir. x: {k komut, b belirtiler, bag bağlam}. */
 const NIYETLER = [
+  ["PLAN_ROUTE", ({ b, k }) => k.cikis && !b.menzil && !b.maliyet],
   // Plan açıkken "şarjım %34 oldu": kalan yol o şarjla yeniden planlanır
   ["PLAN_ROUTE", ({ b, k, bag }) => bag.plan && k.sarj !== null && !b.menzil && !b.maliyet && !b.baska],
   ["SEARCH_NEARBY", ({ k }) => k.yeter && !k.varis && !k.yer],
@@ -227,6 +229,7 @@ function doldur(c, b) {
   k.akim = akim(c)
   const aralik = gucAraligi(c)
   const s = sayilar(c)
+  k.cikis = cikisMi(c, s)
   Object.assign(k, gucSinif(k.akim, aralik ?? guc(c)))
   for (const a of SAYI_ALANLARI) k[a] = s[a] ?? null
   k.yakinKm = uzaklik(s)
@@ -264,7 +267,10 @@ const EKSIKLER = {
 }
 
 /** Sorulacak bilgi: "anlaşmalı" sözünün neyi anlattığı, sonra varış. */
-const eksikler = (k, bag, b) => (b.anlasma ? ["anlasma"] : (EKSIKLER[k.niyet]?.(k, bag) ?? []))
+const eksikler = (k, bag, b) => {
+  if (b.anlasma) return ["anlasma"]
+  return [...(k.cikis && k.sarj === null ? ["cikis"] : []), ...(EKSIKLER[k.niyet]?.(k, bag) ?? [])]
+}
 
 /**
  * Cümle → {komut, guven, kalan}. guven: 1 bütün sözcükler anlaşıldı ve niyet belli; her anlaşılmayan sözcük 0,25,
@@ -296,6 +302,28 @@ export function yerelAnla(metin, bag = {}) {
   const celiski = k.ag.some(a => k.agHaric.includes(a)) || (b.temizle && k.niyet !== "RESET_FILTERS")
   const guven = k.niyet === "UNKNOWN" ? 0 : Math.max(0, 1 - 0.25 * art.length - 0.5 * celiski)
   return { komut: k, guven, kalan: art }
+}
+
+const AYRAC = " · "
+const YUZDE =
+  /^ (?:sarj\w* )?(?:yaklasik )?(?:yuzde )?(\d{1,3})(?: (?:falan|filan|civar\w*|gibi|kadar|ol\w*|ile|var|sarj\w*|cik\w*|dolu|kaldi))* $/
+const DOLU = /^ (?:sarj\w* )?(?:tam|tamamen|ful\w*)?(?: ?dolu\w*)? $/
+const yuzdesi = s => YUZDE.exec(s)?.[1] ?? (s.trim() && DOLU.test(s) ? 100 : null)
+
+/**
+ * Sorulan sorunun yanıtı önceki cümleden " · " ile ayrılmış gelir (Asistan.tsx).
+ * Yolculuğun ardından söylenen yüzde yola çıkış şarjıdır; yanıt yerine yeni bir istek söylendiyse önceki bırakılır.
+ */
+export function yanitiBirlestir(metin, bag) {
+  const i = metin.lastIndexOf(AYRAC)
+  const once = metin.slice(0, Math.max(i, 0)).replaceAll(AYRAC, ". ")
+  if (!once) return metin
+  const yanit = metin.slice(i + AYRAC.length)
+  const n = yuzdesi(hazirla(yanit).s)
+  if (n !== null) return `${once}. Çıkış şarjım yüzde ${n}`
+  const { komut, guven } = yerelAnla(yanit, bag)
+  const yeni = guven === 1 && (komut.varis || komut.sarj === null)
+  return yeni && yerelAnla(once, bag).komut.varis ? yanit : `${once}. ${yanit}`
 }
 
 /**

@@ -15,6 +15,8 @@ export type Komut = {
   molaSaat: number | null
   /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: number | null
+  /** Söylenen şarj yola çıkış şarjı mı. */
+  cikis: boolean
   hedefSarj: number | null
   varisSarj: number | null
   /** İstasyona varırken en az şarj, % ve otoyol hızı, km/s. */
@@ -59,8 +61,16 @@ export type Komut = {
 const SURE_MS = 15_000
 export const ULASILAMADI = "Asistana ulaşılamadı. Bağlantını kontrol edip tekrar dene."
 
-/** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir); yazi: hazır yanıt; sayfa: açılacak bölüm; olcut: neye göre arandığı. */
-type Cozum = { komut?: Komut; ileti?: string; soru?: string; yazi?: string; sayfa?: string; olcut?: string }
+/** ileti: gösterilecek ileti; soru: eksik bilgi sorusu (yanıtı aynı cümleye eklenir), secenek: dokunulabilir yanıtları; yazi: hazır yanıt; sayfa: açılacak bölüm; olcut: neye göre arandığı. */
+type Cozum = {
+  komut?: Komut
+  ileti?: string
+  soru?: string
+  secenek?: string[]
+  yazi?: string
+  sayfa?: string
+  olcut?: string
+}
 
 /** Cümlenin komutu ya da neden çalıştırılamayacağı. acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
 export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean }): Promise<Cozum> =>

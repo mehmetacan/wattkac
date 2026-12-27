@@ -70,7 +70,8 @@ function geri(_: Komut, p: PlanHali): Cevap {
 
 /** Komutta bu plana uygulanabilecekler; hiçbiri yoksa null. */
 function degisen(k: Komut, p: PlanHali) {
-  const { s0: _, ...ayar } = planAyari(k, null, p.ay)
+  const { s0, ...ayar } = planAyari(k, null, p.ay)
+  if (k.cikis) Object.assign(ayar, { s0 })
   const bir = maske(k.birDurakta)
   const her = maske(k.herDurakta)
   const o = { ayar, bir, her, haric: rotaDisi(k, p), tur: turu(k) }
@@ -110,10 +111,16 @@ function isle(k: Komut, p: PlanHali, d: Degisen) {
   p.kosulSec(o => ({ ...o, bir: o.bir | d.bir, her: o.her | d.her, saat: k.molaSaat ?? o.saat }))
 }
 
-function ayarNotu({ sarj, yapilamayan: l }: Komut, deneme: string) {
-  const yazi = sarj === null ? deneme || "Plan güncellendi." : `Kalan yol %${sarj} şarjla yeniden planlandı.`
+function ayarNotu({ sarj, cikis, yapilamayan: l }: Komut, deneme: string) {
+  const yazi =
+    sarj === null
+      ? deneme || "Plan güncellendi."
+      : `${cikis ? "Plan" : "Kalan yol"} %${sarj} ${cikis ? "çıkış şarjıyla" : "şarjla"} yeniden planlandı.`
   return l.length ? `${yazi} Hesaba katılmadı: ${l.join(", ")}.` : yazi
 }
+
+/** Yoldaki şarj söylendiyse bulunulan yerden yeniden planlanır; çıkış şarjında başlangıç değişmez. */
+const kalanYol = async ({ sarj, cikis }: Komut, p: PlanHali) => (sarj === null || cikis ? "" : p.yoldayim(sarj))
 
 /** Tercih, koşul ve şarj değişikliği. */
 async function ayarla(k: Komut, p: PlanHali, _: () => boolean, olcut = "Bu"): Promise<Cevap> {
@@ -123,7 +130,7 @@ async function ayarla(k: Komut, p: PlanHali, _: () => boolean, olcut = "Bu"): Pr
   const deneme = once(k, p, d, olcut)
   if (typeof deneme !== "string") return deneme
   p.sakla()
-  const hata = k.sarj === null ? "" : await p.yoldayim(k.sarj)
+  const hata = await kalanYol(k, p)
   if (hata) return hata
   if (d) isle(k, p, d)
   p.not(ayarNotu(k, deneme))

@@ -7,13 +7,22 @@ const SARJ = "Şarjının yüzde kaç olduğunu söyle, ör. “şarjım yüzde 
 
 const YETER = "Şarjın yüzde kaç? Söyle ya da yaz, ör. “yüzde 30”."
 
+const CIKIS = "Yola çıkarken şarjın yüzde kaç olacak?"
+/** Çıkış şarjı sorusunun dokunulabilir yanıtları; "Bilmiyorum": kayıtlı tercihle planlanır. */
+const CIKIS_SECENEK = ["%100", "%80", "%60", "%40", "%20", "Bilmiyorum"]
+const BILMEZ = /[.,]? *(?:bilmiyorum|bilmem|fark ?etmez|emin değilim|sen seç|önemli değil)[.!]?$/i
+/** Şarjını söylemek istemeyen yanıt cümleden ayrılır. */
+export const bilmez = metin => ({ metin: metin.replace(BILMEZ, "") || metin, sorma: BILMEZ.test(metin) })
+
 const bos = (...l) => l.every(v => v === null)
 const ANLASMA =
   "“Anlaşmalı” derken profilindeki şarj ağlarını mı, bankanın kampanyasını mı kastediyorsun? “Ağlarım” ya da “bankam” de."
+/** Rota planı çıkış şarjına göre kurulur: söylenmediyse tahmin edilmez, sorulur. */
+const cikisSor = (k, sorma) => !sorma && rotaMi(k) && !bos(k.varis) && bos(k.sarj, k.menzilKm) && CIKIS
 /** Komutu çalıştırmak için eksik olan bilginin sorusu; eksik yoksa undefined. Yanıt, önceki cümleye eklenip yeniden sorulur. */
 const SORU = {
-  PLAN_ROUTE: (k, { plan }) => bos(k.varis) && !plan && NEREYE,
-  SEARCH_ALONG_ROUTE: (k, { yol }) => bos(k.varis) && !yol && NEREYE,
+  PLAN_ROUTE: (k, { plan, sorma }) => (bos(k.varis) && !plan && NEREYE) || cikisSor(k, sorma),
+  SEARCH_ALONG_ROUTE: (k, { yol, sorma }) => (bos(k.varis) && !yol && NEREYE) || cikisSor(k, sorma),
   ADD_STOP: (k, { yol }) => k.ara.length > 0 && !yol && NEREYE,
   SEARCH_NEARBY: k => k.yeter && bos(k.sarj, k.menzilKm) && YETER,
   CALCULATE_COST: k => bos(k.kwh, k.sarj) && MIKTAR,
@@ -56,8 +65,16 @@ export const planSiniri = (k, { yol, plan }) => ({
   yapilamayan: [...k.yapilamayan, ...plandaYok(k, plan), ...sapmaSiniri(k, yol)],
 })
 
-/** Komuta eşlik eden söz: soru ya da doğrudan gösterilecek yazı. */
-export const sozler = (k, acik) => ({
-  soru: (k.eksik.includes("anlasma") && ANLASMA) || SORU[k.niyet]?.(k, acik) || undefined,
-  yazi: k.niyet === "HELP" ? YARDIM : undefined,
-})
+function soruBul(k, acik) {
+  if (k.eksik.includes("anlasma")) return ANLASMA
+  return (k.eksik.includes("cikis") && CIKIS) || SORU[k.niyet]?.(k, acik) || undefined
+}
+/** Komuta eşlik eden söz: soru (varsa dokunulabilir yanıtlarıyla) ya da doğrudan gösterilecek yazı. */
+export function sozler(k, acik) {
+  const soru = soruBul(k, acik)
+  return {
+    soru,
+    secenek: soru === CIKIS ? CIKIS_SECENEK : undefined,
+    yazi: k.niyet === "HELP" ? YARDIM : undefined,
+  }
+}

@@ -1,6 +1,6 @@
 // Plandaki şarj durağının kartı: görünen kısımda ad, varış ve çıkış şarjı, yakındaki olanaklar; dokununca ayrıntısı açılır.
 import { useState, useSyncExternalStore } from "react"
-import { Repeat2, Trash2 } from "lucide-react"
+import { U } from "@/components/simge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -152,11 +152,11 @@ function Eylemler({ id, alts, t0, eylem }: { id: string; alts: Alt[]; t0: number
           aria-expanded={deg}
           onClick={() => setDeg(!deg)}
         >
-          <Repeat2 />
+          <U id="c-degis" />
           Değiştir
         </Button>
         <Button size="sm" variant="outline" className="rounded-full" onClick={() => eylem.durakCikar(id)}>
-          <Trash2 />
+          <U id="c-sil" />
           Durağı çıkar
         </Button>
       </div>

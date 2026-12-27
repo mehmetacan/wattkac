@@ -20,7 +20,7 @@ const SAYI = {
   doksan: 90,
   yuz: 100,
 }
-const SAYI_EKI = /(?:[iu]|a|e|ye|ya|de|da|den|dan|te|ta|ten|tan|nin|un|in)$/
+const SAYI_EKI = /(?:y?l[ae]|[iu]|a|e|ye|ya|de|da|den|dan|te|ta|ten|tan|nin|un|in)$/
 
 /** Sözcüğün sayı değeri; ekli de olabilir ("yirmide"). "yuzde" sayı değil, yüzde işaretidir. */
 function sayiDegeri(w) {
@@ -89,7 +89,7 @@ const ONCE = [
 /** Rakama bitişik birim ayrılır: "150kw", "20ye". */
 const BITISIK = [
   [/(\d+)(kwh|kw|km|dk|tl|inci|dakika|metre|lik|luk|li|lu)/g, "$1 $2 "],
-  [/(\d+)(?:nin|nun|in|un|ye|ya|e|a|de|da|den|dan|te|ta|ten|tan|i|u|yi|yu|si)(?= |$)/g, "$1"],
+  [/(\d+)(?:y?l[ae]|nin|nun|in|un|ye|ya|e|a|de|da|den|dan|te|ta|ten|tan|i|u|yi|yu|si)(?= |$)/g, "$1"],
 ]
 
 /** Kesme işaretiyle ayrılmış özgün sözcükler: sade biçimi → yazıldığı gibi (sözlükte olmayan yer adları için). */

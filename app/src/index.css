@@ -143,6 +143,9 @@
 
   html {
     font-family: var(--font-sans);
+
+    /* Alt çubuğun yüksekliği betikten de okunur (rota/PlanEkrani.tsx) */
+    scroll-padding-block-end: var(--alt-bosluk);
   }
 }
 

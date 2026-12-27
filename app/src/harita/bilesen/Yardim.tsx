@@ -1,5 +1,4 @@
 // Yardım penceresi: bu ekrandaki simgelerin ve alt çubuğun açıklaması.
-import { Route } from "lucide-react"
 import type { ReactNode } from "react"
 import { U } from "@/components/simge"
 import { M, degisti, useHarita } from "../cekirdek/depo"
@@ -87,7 +86,7 @@ const EKRAN: [ReactNode, string, string][] = [
   ],
   [
     <Cizgi key="p">
-      <Route />
+      <U id="c-rota" />
     </Cizgi>,
     "Rota planla",
     "Üstteki kutuda gideceğin yeri ara, “Rota planla”ya dokun: aracını ve şarjını gir, şarj durakları planlansın. Ara durak ekleyebilir, plan haritasındaki küçük yeşil noktalardan istediğin istasyonu durak yapabilirsin.",

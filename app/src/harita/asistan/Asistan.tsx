@@ -40,26 +40,38 @@ type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
 const hazirlan = async (plan?: PlanHali) => {
   if (!plan && devirVar()) await haritaHazir().then(devral)
 }
+/** Son yolculuk: plan kapandıktan sonra söylenen çıkış şarjı ona uygulanır. */
+let son: Komut | undefined
+type Cevap = Awaited<ReturnType<typeof asistanSor>>
+const sonaUygula = (c: Cevap): Cevap => {
+  const k = c.komut
+  return son && k?.cikis && !k.varis && k.sarj !== null ? { komut: { ...son, sarj: k.sarj, git: k.git } } : c
+}
+const anla = async (metin: string, plan?: PlanHali) =>
+  plan
+    ? asistanSor(metin, { yol: false, plan: true })
+    : sonaUygula(await asistanSor(metin, { yol: !!M.yol, plan: false }))
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
 async function cevapla(s: Soz) {
   const { metin, gecerli, plan } = s
   await hazirlan(plan)
-  const { komut, ileti, soru, yazi, sayfa, olcut } = await asistanSor(metin, { yol: !plan && !!M.yol, plan: !!plan })
+  const { komut, ileti, soru, secenek, yazi, sayfa, olcut } = await anla(metin, plan)
   if (sayfa && gecerli()) {
     // Pencere kapandıktan sonra; yalnızca sitenin bölümleri açılır
     setTimeout(() => git(sayfa))
-    return { r: { yazi: "", kapat: true }, soru: false }
+    return { r: { yazi: "", kapat: true } }
   }
-  if (yazi) return { r: { yazi }, soru: false }
-  if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru: !!soru }
-  return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI), soru: false }
+  if (yazi) return { r: { yazi } }
+  if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru, secenek }
+  if (komut.varis) son = komut
+  return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI) }
 }
 
 function useAsistan(kapat: () => void, plan?: PlanHali) {
   const [metin, setMetin] = useState("")
   const [hata, setHata] = useState("")
-  /** Eksik bir bilgi soruldu mu. */
-  const [soru, setSoru] = useState(false)
+  /** Eksik bilgi sorulduysa önceki cümle ve sorunun dokunulabilir yanıtları. */
+  const [once, setOnce] = useState<{ m: string; l?: string[] } | null>(null)
   const [bek, setBek] = useState(false)
   const [taslak, setTaslak] = useState<Taslak | null>(null)
   const [sonuc, setSonuc] = useState<Sonuc | null>(null)
@@ -74,32 +86,37 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
   }
   const gonder = async (m: string) => {
     if (bek) return
-    if (m.trim().length < 3) return setHata("Ne istediğini yaz ya da mikrofona basıp söyle.")
+    const tam = [once?.m, m.trim()].filter(Boolean).join(" · ").slice(0, EN_COK)
+    if (!m.trim() || tam.length < 3) return setHata("Ne istediğini yaz ya da mikrofona basıp söyle.")
     an("filtre", "asistan")
     setHata("")
     setSonuc(null)
     setBek(true)
     const t = tur.current
     const gecerli = () => t === tur.current
-    const c = await cevapla({ metin: m.trim(), gecerli, plan })
+    const c = await cevapla({ metin: tam, gecerli, plan })
     setBek(false)
     if (!gecerli()) return
-    setSoru(c.soru)
+    if (c.soru) {
+      setMetin("")
+      setOnce({ m: tam, l: c.secenek })
+    } else if (typeof c.r !== "string") setOnce(null)
     isle(c.r)
   }
-  /** Söylenen cümle hemen gönderilir; eksik bir bilgi sorulduysa öncekinin sonuna eklenir. */
+  /** Söylenen cümle hemen gönderilir. */
   const soyle = (m: string) => {
     if (!m) return
-    const yeni = (soru && metin ? `${metin}. ${m}` : m).slice(0, EN_COK)
-    setMetin(yeni)
-    void gonder(yeni)
+    setMetin(m)
+    void gonder(m)
   }
   const birak = () => {
     tur.current++
     setTaslak(null)
     setSonuc(null)
+    setOnce(null)
+    setHata("")
   }
-  return { metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
+  return { once, metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
 }
 type Hal = ReturnType<typeof useAsistan>
 
@@ -165,9 +182,17 @@ function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string })
           {h.bek ? <Loader2 className="animate-spin" aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
         </button>
       </div>
+      {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}
       <p id={`${id}-h`} role="alert" className="text-sm font-semibold text-warn empty:hidden">
         {h.hata}
       </p>
+      <div className="as-adim">
+        {h.once?.l?.map(y => (
+          <button key={y} type="button" disabled={h.bek} onClick={() => h.soyle(y)}>
+            {y}
+          </button>
+        ))}
+      </div>
     </form>
   )
 }

@@ -174,7 +174,10 @@ test("eksik ya da anlaşılmayan cümlede ne yapılacağı yazılır, cümle sil
   await page.route("**/api/asistan", r => (r.request().method() === "GET" ? r.fallback() : r.continue()))
   const d = await sor(page, "rota planla")
   await expect(d.getByRole("alert")).toContainText("Nereye gideceğini anlayamadım")
-  await expect(d.getByRole("textbox")).toHaveValue("rota planla")
+  // Önceki cümle görünür kalır, kutu yanıt için boşalır
+  await expect(d).toContainText("rota planla")
+  await expect(d.getByRole("textbox")).toHaveValue("")
+  await d.getByRole("textbox").fill("Ankara")
   await page.route("**/api/asistan", r =>
     r.fulfill({ status: 429, json: { ok: false, hata: "sinir", ileti: "Bir dakika sonra tekrar dene." } }),
   )

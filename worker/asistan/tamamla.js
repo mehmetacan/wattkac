@@ -74,13 +74,15 @@ function araAlanlari(k, { ara, molaYeri, niyet, varis, baslangic, birDurakta, he
 }
 
 /** Cümlenin sözlerinden kesin okunanlar; mola saati yalnızca planda anlamlıdır. */
-const kesinler = ({ git, tek, yeter, molaSaat, profil, eksik }) => ({
+const kesinler = ({ sarj, cikis, varisSarj, git, tek, yeter, molaSaat, profil, eksik }) => ({
   profil,
   ...(eksik.includes("anlasma") && { eksik }),
   git,
   tek,
   yeter,
   molaSaat,
+  // Model çıkış şarjını varış şarjı sanabilir
+  ...(cikis && { cikis, sarj, varisSarj, eksik, niyet: "PLAN_ROUTE" }),
   ...(molaSaat !== null && { niyet: "PLAN_ROUTE" }),
 })
 

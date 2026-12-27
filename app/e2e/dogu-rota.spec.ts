@@ -46,7 +46,7 @@ const planli = async (page: Page, ek: Record<string, unknown> = {}) => {
   // Durak sayısı saatli tarifeye bağlı: gece denenir
   await page.clock.setFixedTime(new Date("2026-12-27T01:30:00+03:00"))
   const d = await basla(page, VAN, { araclar: [profilAraci(T10X)], ...ek })
-  await soyle(d, "Hakkari'ye rota planla")
+  await soyle(d, "Hakkari'ye rota planla, şarjım %80")
   await expect(plan(page).locator("[data-durak]")).toHaveCount(2, { timeout: 20_000 })
   await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
   return d
@@ -314,7 +314,7 @@ test("geç gelen yol yanıtı, sonradan istenen yolu ve filtrelerini değiştirm
 
 test("ara duraklı plan haritaya taşınamaz: durulur, plan kalır", async ({ page }) => {
   const d = await basla(page, VAN, { araclar: [profilAraci(TOGG)] })
-  await soyle(d, "Hakkari'ye giderken Başkale'yi ara durak ekle, rota planla")
+  await soyle(d, "Hakkari'ye giderken Başkale'yi ara durak ekle, rota planla, şarjım %80")
   await expect(plan(page).getByText(/^Çıkış .* · %\d+ şarj/)).toBeVisible({ timeout: 20_000 })
   await soyle(d, "Yol üstünde en yakın istasyonu göster")
   await expect(d).toContainText("plandaki ara durakları")

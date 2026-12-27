@@ -194,6 +194,15 @@ const SAYILI = [
     "istasyonSarj",
     / (?:istasyon(?:a|lara)?|dura(?:ga|klara)) yuzde (\d{1,3})(?: (?:sarj\w*|ile))* (?:var\w+|gel\w*|ulas\w*)(?= )/,
   ],
+  // "çıkış şarj yüzdesi 80", "yola çıkarken yüzde 90", "yüzde 90 ile çıkıyorum"
+  [
+    "cikisSarj",
+    / (?:(?:yola )?cikis\w*|cikar\w*ken|yola cik(?!ti)\w*|baslangic\w*|kalkis\w*)(?: (?:sarj\w*|batarya\w*|yuzdesi\w*|yuzdem\w*|yuzdeyi|seviye\w*|en az))* (?:yuzde )?(\d{1,3})(?: (?:yap\w*|olsun|olarak|olacak|ayarla\w*|ile|sarj\w*))*(?= (?!kw|km|dk|dakika|tl|inci|dakikasi))/,
+  ],
+  [
+    "cikisSarj",
+    / (?:yola )?yuzde (\d{1,3})(?: (?:sarj\w*|batarya\w*|ile|dolu\w*))* (?:yola cik(?!ti)\w*|cik(?:iyor|acag|ayim|is)\w*)(?: (?:sarj\w*|yap\w*|olsun))*(?= )/,
+  ],
   ["hedefSarj", / yuzde (\d{1,3}) (?:e |a )?(?:kadar|doldur\w*|cikar\w*|sarj et\w*|cikmak)(?= )/],
   [
     "varisSarj",
@@ -249,6 +258,16 @@ export function sayilar(c) {
     o[alan] = n
   }
   return o
+}
+
+const CIKIS =
+  / (?:(?:yola )?cikis\w*|yola cikar\w*|baslangic\w*|kalkis\w*)(?: (?:sarj\w*|batarya\w*|yuzde\w*|seviye\w*))+(?: (?:degistir\w*|duzelt\w*|guncelle\w*|gir\w*|yap\w*|ayarla\w*|sor\w*|ne\w*|kac\w*))*(?= )/
+/** Şarj yola çıkış için mi söylendi; yüzdesi söylenmediyse sorulur. o: sayilar() sonucu. */
+export function cikisMi(c, o) {
+  const soz = al(c, CIKIS)
+  if (o.cikisSarj === undefined) return Boolean(soz)
+  o.sarj = o.cikisSarj
+  return true
 }
 
 const SAAT =

@@ -1,9 +1,9 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
 import { useId, useState, type ReactNode } from "react"
-import { Loader2, MapPinned, Navigation, RotateCcw, TriangleAlert } from "lucide-react"
+import { Loader2, TriangleAlert } from "lucide-react"
 import { Button, ButtonLink } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { IC } from "@/components/simge"
+import { IC, U } from "@/components/simge"
 import { acan } from "@/components/yerli"
 import { aracAd } from "@/lib/aracAra"
 import { adet, saat, sure, tl, vg } from "@/lib/bicim"
@@ -153,7 +153,7 @@ function PlanYok({ s0, ulasmaz, agSuz, tercihAc, sifirla }: YokOz) {
         </Button>
         {sifirla && (
           <Button variant="ghost" onClick={sifirla}>
-            <RotateCcw />
+            <U id="c-sifir" />
             Durakları sıfırla
           </Button>
         )}
@@ -224,12 +224,14 @@ const Baslat = ({ yol, plan }: { yol: Yol; plan: Plan }) => (
     target="_blank"
     rel="noopener"
   >
-    <Navigation />
+    <U id="c-git" />
     Google Haritalar'da başlat
   </ButtonLink>
 )
 
 type Oz = KosulOz & {
+  /** Asistanın notu. */
+  not: ReactNode
   yol: Yol
   plan: Plan | null
   en: Enerji
@@ -263,8 +265,11 @@ export function PlanPanel(p: Oz) {
   const { yol, plan, en, ay } = p
   return (
     <div className="space-y-3">
-      {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
-      {plan && <Baslat yol={yol} plan={plan} />}
+      <div data-bas className="space-y-3">
+        {p.not}
+        {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
+        {plan && <Baslat yol={yol} plan={plan} />}
+      </div>
       <Kosullar kosul={p.kosul} kosulSec={p.kosulSec} />
       {!p.sapBek && <KosulNotlari {...p} />}
       <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
@@ -286,7 +291,7 @@ export function PlanPanel(p: Oz) {
       )}
       {plan && p.sifirla && (
         <Button size="lg" variant="outline" className="mb-2 h-11 rounded-full" onClick={p.sifirla}>
-          <MapPinned />
+          <U id="c-onerilen" />
           Önerilen duraklara dön
         </Button>
       )}

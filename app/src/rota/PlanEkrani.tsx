@@ -15,7 +15,27 @@ const EN_AZ = 100
 export type Pad = { tl: [number, number]; br: [number, number] }
 export const PlanPad = createContext<Pad>({ tl: [24, 120], br: [24, 24] })
 
-const yukseklikler = (H: number): Record<Konum, number> => ({ dar: 168, yari: Math.round(H * 0.48), tam: H - 70 })
+/** Telefonun alt tuş ya da hareket çubuğunun yüksekliği, px (index.css: html). */
+const altBosluk = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
+/** Dar panelde not, özet ve Google Haritalar düğmesi alt çubuğun üstünde kalır; bas: bunların yüksekliği (tutamak 44, altta pay 6 px). */
+const yukseklikler = (H: number, bas: number): Record<Konum, number> => ({
+  dar: Math.max(168, bas + 50) + altBosluk(),
+  yari: Math.round(H * 0.48),
+  tam: H - 70,
+})
+
+/** Panelin başının (PlanPanel: data-bas) yüksekliği; not eklenince ya da yazı büyüyünce değişir. */
+function useBas(govde: RefObject<HTMLElement | null>, genis: boolean) {
+  const [bas, setBas] = useState(0)
+  useEffect(() => {
+    if (genis) return
+    const o = new ResizeObserver(([e]) => setBas(e.contentRect.height))
+    const b = govde.current?.querySelector("[data-bas]")
+    if (b) o.observe(b)
+    return () => o.disconnect()
+  }, [govde, genis])
+  return bas
+}
 
 const boyutDinle = (f: () => void) => {
   addEventListener("resize", f)
@@ -134,7 +154,8 @@ function useDurakGoster(acik: number, dar: boolean, govde: RefObject<HTMLElement
     return () => clearTimeout(t)
   }, [acik, govde])
   useEffect(() => {
-    if (dar) govde.current?.scrollTo(0, 0)
+    // Dar panel kaydırma kutusu değildir (overflow-clip): süren yumuşak kaydırma da başı gizleyemez; açılınca baştan başlar
+    if (!dar) govde.current?.scrollTo(0, 0)
   }, [dar, govde])
 }
 
@@ -175,7 +196,7 @@ function AltPencere({
         ref={govde}
         className={cn(
           "min-h-0 flex-1 overscroll-contain px-4 pb-[calc(max(16px,var(--alt-bosluk))+var(--gizli))]",
-          k === "dar" ? "overflow-hidden" : "overflow-y-auto",
+          k === "dar" ? "overflow-clip" : "overflow-y-auto",
         )}
       >
         {children}
@@ -189,7 +210,7 @@ export function PlanEkrani({ genis, harita, ust, acik, children }: Ozellik) {
   const [k, setK] = useKonum(acik, genis)
   const govde = useRef<HTMLDivElement>(null)
   useDurakGoster(acik, !genis && k === "dar", govde)
-  const yuk = yukseklikler(H)
+  const yuk = yukseklikler(H, useBas(govde, genis))
   const h = yuk[k]
   const pad = useMemo(() => haritaBoslugu(genis, h, yuk.yari), [genis, h, yuk.yari])
   return (

@@ -1,6 +1,7 @@
 // "Yoldayım": bulunduğun yerden, girilen şarjla aynı varışa yeniden planlama. Plan ekranının üstünde yazısız simge.
 import { useState } from "react"
-import { Loader2, Route } from "lucide-react"
+import { Loader2 } from "lucide-react"
+import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { AltPencere, Aralik, acan } from "@/components/yerli"
 
@@ -35,7 +36,7 @@ export function Yoldayim({ calistir }: { calistir: (sarj: number) => Promise<str
         aria-haspopup="dialog"
         onClick={acan(() => setAcik(true))}
       >
-        <Route aria-hidden="true" />
+        <U id="c-rota" />
       </Button>
       <AltPencere
         acik={acik}

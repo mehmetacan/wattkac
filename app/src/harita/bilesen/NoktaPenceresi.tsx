@@ -1,7 +1,6 @@
 // "Seçilen nokta" penceresi: haritada basılı tutulan noktaya iğne düşer, buradan önce "Buraya git" ya da "Kaydet" seçilir.
 // Gitmede rota planlama, yol üstü istasyonlar ve navigasyon uygulamaları; kaydetmede Ev, İşyeri, Okul ya da Diğer (adıyla).
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Bookmark, Navigation, Route } from "lucide-react"
 import { Pencere, useAcilis } from "@/components/Pencere"
 import { IC, U } from "@/components/simge"
 import { KayIkon } from "@/components/YerSec"
@@ -85,7 +84,7 @@ function Gitme({ y, geri }: { y: Yer; geri: () => void }) {
       <div className="nk-l">
         <a className="dir" href={rotaLink(y)} onClick={() => an("nokta_git", "rota")}>
           <i aria-hidden="true">
-            <Route />
+            <U id="c-rota" />
           </i>
           <span>
             Rota planla<small>Aracına göre şarj duraklarıyla</small>
@@ -183,11 +182,11 @@ function Icerik({ p }: { p: Nokta }) {
       {adim === "ana" && (
         <div className="nk-s" id="nk-s">
           <button type="button" className="btn primary nk-b" onClick={() => setAdim("git")}>
-            <Navigation aria-hidden="true" />
+            <U id="c-git" />
             Buraya git
           </button>
           <button type="button" className="btn nk-b" onClick={() => setAdim("kaydet")}>
-            <Bookmark aria-hidden="true" />
+            <U id="c-kaydet" />
             Kaydet
           </button>
         </div>

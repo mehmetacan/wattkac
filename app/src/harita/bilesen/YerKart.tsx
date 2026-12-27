@@ -1,5 +1,4 @@
 // Aranan yer kartı (alt pencerenin başında, listenin dışında): Rota planla, Yol üstü istasyonlar ve sapma seçimi.
-import { Route } from "lucide-react"
 import { IC, U } from "@/components/simge"
 import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
@@ -55,7 +54,7 @@ export function YerKart() {
       ) : (
         <div className="yerk-d">
           <a className="btn primary yerk-r" href={rotaLink(y)}>
-            <Route aria-hidden="true" />
+            <U id="c-rota" />
             Rota planla
           </a>
           <button type="button" className="btn yerk-r" onClick={rotaAc}>

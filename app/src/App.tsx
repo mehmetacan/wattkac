@@ -1,6 +1,7 @@
 // Rota planla sayfası (/rota/): form ve tam ekran plan (harita ve panel).
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react"
-import { ArrowLeft, SlidersHorizontal } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
+import { U } from "@/components/simge"
 import { UstCubuk } from "@/components/Kabuk"
 import { Tercihler } from "@/components/Tercihler"
 import { Button } from "@/components/ui/button"
@@ -253,7 +254,7 @@ function PlanUst({
         aria-haspopup="dialog"
         onClick={acan(tercihAc)}
       >
-        <SlidersHorizontal aria-hidden="true" />
+        <U id="c-ayar" />
       </Button>
       <Yoldayim calistir={yoldayim} />
       {hal && <PlanAsistan hal={hal} />}
@@ -320,8 +321,8 @@ function PlanGorunumu({
       harita={harita}
       ust={<PlanUst {...{ kapat, tercihAc, yoldayim, hal }} tur={P.tur} turSec={P.eylem.turSec} />}
     >
-      <AsistanNotu not={not} />
       <PlanPanel
+        not={<AsistanNotu not={not} />}
         yol={yol}
         plan={P.plan}
         en={D.en}

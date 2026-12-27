@@ -9,11 +9,11 @@ import { sayacYaz } from "./analiz.js"
 import { butceDoldu, devreAcik, devreYaz, noronYaz, sakla, saklanan } from "./asistan/kota.js"
 import { hazirla } from "./asistan/metin.js"
 import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
-import { ILETI, planSiniri, sozler } from "./asistan/sozler.js"
+import { ILETI, bilmez, planSiniri, sozler } from "./asistan/sozler.js"
 import { sayfaBul } from "./asistan/sayfa.js"
 import { acikYola, listeye, olcut } from "./asistan/liste.js"
 import { tamamla } from "./asistan/tamamla.js"
-import { yerelAnla } from "./asistan/yerel.js"
+import { yanitiBirlestir, yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
 import { govdeYaDa, json, kisiSiniriAsildi, temiz } from "./ortak.js"
 
@@ -85,10 +85,12 @@ function sayfaYaniti(metin, env, ctx, bas) {
   return json({ ok: true, sayfa: sayfa.yol, ileti: `${sayfa.ad} sayfasını menüden açabilirsin.` })
 }
 
-async function komutYaniti(request, env, ctx, { metin, b, bas }) {
+async function komutYaniti(request, env, ctx, { metin: soz, b, bas }) {
   // Ekranda açık olan: haritada yol üstü ya da rota planı; plan açıkken yol da vardır
   const plan = b.plan === true
   const acik = { yol: plan || b.yol === true, plan }
+  const { metin: cumle, sorma } = bilmez(soz)
+  const metin = yanitiBirlestir(cumle, acik)
   const y = await anla(request, env, ctx, { metin, acik })
   say(env, ctx, y, bas)
   if (y.hata) return hataYaz(y.hata, y.durum)
@@ -100,7 +102,7 @@ async function komutYaniti(request, env, ctx, { metin, b, bas }) {
     komut: planSiniri(komut, acik),
     kaynak: y.kaynak,
     olcut: olcut(komut),
-    ...sozler(komut, acik),
+    ...sozler(komut, { ...acik, sorma }),
   })
 }
 

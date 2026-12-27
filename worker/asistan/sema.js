@@ -45,6 +45,8 @@ export const bosKomut = () => ({
   molaSaat: null,
   /** Şu anki, doldurulacak ve varışta istenen şarj, %. */
   sarj: null,
+  /** Söylenen şarj yola çıkış şarjı mı ("çıkış şarj yüzdesi 80"). */
+  cikis: false,
   hedefSarj: null,
   varisSarj: null,
   /** İstasyona varırken en az şarj, % ve otoyol hızı, km/s. */
@@ -152,6 +154,7 @@ export const komutTemizle = o => ({
   ...araTemizle(o),
   molaSaat: sayi(o.molaSaat, 0, 1439),
   sarj: sayi(o.sarj, 0, 100),
+  cikis: o.cikis === true,
   hedefSarj: sayi(o.hedefSarj, 1, 100),
   varisSarj: sayi(o.varisSarj, 0, 100),
   istasyonSarj: sayi(o.istasyonSarj, 5, 60),
@@ -167,7 +170,7 @@ export const komutTemizle = o => ({
   siraNo: sayi(o.siraNo, 1, 40),
   git: o.git === true,
   tek: o.tek === true,
-  eksik: secili(o.eksik, ["varis", "anlasma"]),
+  eksik: secili(o.eksik, ["varis", "anlasma", "cikis"]),
   yapilamayan: liste(o.yapilamayan).slice(0, 4).map(ad).filter(Boolean),
 })
 
