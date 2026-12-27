@@ -24,11 +24,11 @@
     "18022975895970435",
     "17984901678170913"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39680
+   "takipci": 39705
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -46,13 +46,14 @@
     "17920222734589656",
     "18110878541566637",
     "18645413830065102",
-    "18175200166474865"
+    "18175200166474865",
+    "17917583346605073"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27278
+   "takipci": 27285
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -73,7 +74,7 @@
     "18474361192140945",
     "18429247633155485"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
@@ -93,11 +94,11 @@
     "18145184557641708",
     "18353953471249494"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11054
+   "takipci": 11055
   },
   "ovolt.tr": {
    "goruldu": [
@@ -112,7 +113,7 @@
     "18113033834346381",
     "18125075162073353"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
@@ -132,11 +133,11 @@
     "17984361302918600",
     "18123403376591991"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16049
+   "takipci": 16050
   },
   "chargesquare": {
    "goruldu": [
@@ -149,11 +150,11 @@
     "18123738088656751",
     "18079120589221494"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1217
+   "takipci": 1216
   },
   "trugocharging": {
    "goruldu": [
@@ -166,7 +167,7 @@
     "18111835160224539",
     "18144673990610060"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
@@ -183,7 +184,7 @@
     "18090757357868487",
     "18082351256058884"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": null,
@@ -201,11 +202,11 @@
     "18137144815848911",
     "18140568886656460"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3616
+   "takipci": 3615
   },
   "aostechnologytr": {
    "goruldu": [
@@ -219,11 +220,11 @@
     "18121360423800535",
     "18208752661378927"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4088
+   "takipci": 4091
   },
   "zes_net": {
    "goruldu": [],
@@ -249,11 +250,11 @@
     "18084883172412162",
     "17883038112567589"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12140
+   "takipci": 12145
   },
   "otopriz": {
    "goruldu": [
@@ -269,7 +270,7 @@
     "17917397409486650",
     "18128118788319641"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
@@ -305,11 +306,11 @@
     "18118949288025378",
     "18140125471798483"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189033
+   "takipci": 189050
   },
   "aksasarj": {
    "goruldu": [
@@ -325,7 +326,7 @@
     "18097463873214807",
     "18094486205267310"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
@@ -345,7 +346,7 @@
     "17883779691563488",
     "18125349400969174"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
@@ -380,7 +381,7 @@
     "18084117170394295",
     "18117962216634026"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
@@ -400,7 +401,7 @@
     "18108282062433380",
     "18102676043662544"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
@@ -418,7 +419,7 @@
     "17997084885065108",
     "18671236147004744"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
@@ -437,7 +438,7 @@
     "18166570081508378",
     "17925596613467131"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
@@ -455,11 +456,11 @@
     "18065291294803731",
     "17947880043393839"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6910
+   "takipci": 6909
   },
   "gioevcharger": {
    "goruldu": [
@@ -475,7 +476,7 @@
     "17999711400116794",
     "18428237773154214"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
@@ -492,7 +493,7 @@
     "17945005266391351",
     "18131085565915339"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
@@ -510,12 +511,29 @@
     "18360895792283493",
     "17917799232667932"
    ],
-   "son_kontrol": "2026-12-27",
+   "son_kontrol": "2026-12-28",
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9062
+   "takipci": 9063
+  },
+  "ksarj.tr": {
+   "goruldu": [
+    "17967624297257427",
+    "18240847168323458",
+    "17913491487665273",
+    "17929746780424050",
+    "18011967590994991",
+    "17932985967145629",
+    "18227355652314301",
+    "18097771667002607"
+   ],
+   "son_kontrol": "2026-12-28",
+   "durum": "ok",
+   "hata": null,
+   "ad": "K-ŞARJ Şarj İstasyonu",
+   "takipci": 1473
   }
  },
- "guncelleme": "2026-12-27"
+ "guncelleme": "2026-12-28"
 }
