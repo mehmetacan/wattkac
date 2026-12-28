@@ -65,13 +65,21 @@ Her işin ilk komutu: `git pull --rebase`. Depoya başka otomatik görevler de y
 4. **İki görseli de aç ve bak:** logo doğru mu, fiyat/tarih/oran kaynakla aynı mı, yazı düzgün mü? `tools/gonderi/referans/` ile karşılaştır. Sorun varsa yalnızca girdideki metni kısalt.
 5. Kuyruğa koy: aynı komut `--taslak` olmadan. `DURDU` yazarsa söylediğini düzelt; denetimi atlatmaya çalışma.
 
-Reels, toplu liste, tablo ya da başka düzende bir gönderi istenirse kendin tasarlama; bunun Claude ile yapılacağını kullanıcıya söyle.
+### 3.1 Reels videosu ve özel düzenler (28 Aralık 2026, kullanıcı kararı)
+
+Claude üyeliği sona erdiği için **Reels videoları, toplu listeler ve tablolar da burada üretilir**:
+
+1. **Reels videosu:** `tools/gonderi/reels_ornek.json` dosyasını `tools/gonderi/girdi/<YYYY-AA-GG>-<konu>-reels.json` olarak kopyala ve sahneleri doldur.
+2. `ffmpeg` kurulu değilse `sudo apt-get update && sudo apt-get install -y ffmpeg` ile kur (Playwright + Chromium da kurulu olmalı).
+3. Taslak: `node tools/gonderi/reels_uret.mjs tools/gonderi/girdi/<dosya>.json --taslak`
+4. `media/<grup>/sahne_*.jpg` kontrol karelerini açıp metin taşması, logo, fiyat ve tarihleri denetle; sorun yoksa `--taslak` olmadan çalıştır (`docs/reels/<dosya>.mp4` ve `queue/<grup>.json` üretilir).
+5. **Toplu liste / tablo gönderisi:** `tools/ozel/` altındaki güncel açık tema betiklerini (ör. `aralik_2026_12_yilbasi_tablo.mjs`, `aralik_2026_12_sali_22.mjs`) şablon alarak aynı açık tema kurallarıyla üret.
 
 ## 4. Kaydet ve bildir
 
 ```bash
 python3 tools/veri_kontrol.py      # çıktıda ::error varsa düzelt, düzelmeden push etme
-git add data queue media tools/gonderi/girdi tools/ozel/logolar site/tarifeler.json
+git add data queue media docs/reels tools/gonderi/girdi tools/ozel/logolar site/tarifeler.json
 git status                          # onaylar/, app/, .github/ listede olmamalı
 git commit -m "<Kurum>: <kampanya> (<tarihler>); gönderi <gün saat> onay kuyruğunda"
 git pull --rebase && git push
