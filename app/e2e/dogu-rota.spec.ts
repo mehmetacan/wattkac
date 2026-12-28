@@ -304,7 +304,7 @@ test("geç gelen yol yanıtı, sonradan istenen yolu ve filtrelerini değiştirm
   await expect.poll(() => istek).toBe(1)
   await page.keyboard.press("Escape")
   await soyle(d, "Başkale'ye yol üstü istasyonları göster")
-  await expect(baslik(page)).toHaveText(/istasyon · Başkale yolunda(Listele ↑)?$/)
+  await expect(baslik(page)).toHaveText(/istasyon · Başkale yolunda(Filtrele ↑)?$/)
   const once = await baslik(page).innerText()
   birak()
   await page.waitForTimeout(1500)

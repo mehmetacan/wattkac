@@ -137,7 +137,7 @@ const EKRAN: [ReactNode, string, string][] = [
   [
     <span key="p" className="gbar" />,
     "İstasyon listesi",
-    "“Listele”ye dokun: haritada gördüğün alandaki istasyonlar. Sıralama sağ üstte. Haritayı kaydır ya da yakınlaş, liste değişir.",
+    "“Filtrele”ye dokun, istersen süz, sonra altındaki düğmeyle listele: haritada gördüğün alandaki istasyonlar. Sıralama sağ üstte. Haritayı kaydır ya da yakınlaş, liste değişir.",
   ],
 ]
 const ALT_CUBUK: [string, string, string][] = [

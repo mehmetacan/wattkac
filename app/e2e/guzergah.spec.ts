@@ -139,7 +139,9 @@ test("yol üstü: yalnızca menzil çubuğu; alternatif güzergâh haritadaki ba
   await yolaDokun(page)
   await expect(balon).toContainText("9 sa 47 dk")
   if (!dar(page)) return
-  await page.locator("#sh-h").getByText("Listele").click()
+  await page.locator("#sh-h").getByText("Filtrele").click()
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "half")
+  await page.getByRole("button", { name: /istasyonu listele$/ }).click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await expect(page.getByRole("combobox", { name: "Sırala" })).toHaveValue("yol")
   await expect(page.getByRole("combobox", { name: "Sırala" })).toBeInViewport()

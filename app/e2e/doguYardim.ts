@@ -47,11 +47,13 @@ export const uygCipi = (page: Page) => page.getByRole("button", { name: /^Uygula
 /** Boş sonuçtaki düğme: telefonda yarım pencerede, açık listede ve masaüstünde listenin içinde. */
 export const oneri = (page: Page, ad: string) =>
   page.locator("#v-harita").getByRole("button", { name: ad, exact: true }).filter({ visible: true }).first()
-/** Telefonda kapalı duran alt pencere açılır. */
+/** Telefonda kapalı duran alt pencere tam açılır: önce süzgeçler, sonra liste. */
 export async function listeAc(page: Page) {
-  const b = baslik(page).getByText("Listele")
+  const b = baslik(page).getByText("Filtrele")
   if (!(await b.isVisible())) return
   await b.click()
+  await expect(page.locator('.mapview[data-s="half"]')).toBeVisible()
+  await page.locator("#handle .sh-y").click()
   await expect(page.locator('.mapview[data-s="full"]')).toBeVisible()
 }
 

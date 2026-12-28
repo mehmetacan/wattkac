@@ -4,7 +4,7 @@ import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
 import { useMedya } from "@/lib/medya"
 import { surukleme } from "@/lib/surukle"
-import { E, M, YMZ, degisti, panelSirasi, sheetDurum, useHarita } from "../cekirdek/depo"
+import { E, M, YMZ, degisti, panelSirasi, useHarita } from "../cekirdek/depo"
 import { listeOgeleri } from "../cekirdek/liste"
 import { detayKapat, tutamakTik } from "../cekirdek/secim"
 import { menzilAdim, menzilIndeks, menzilSec, menzilYazi } from "../cekirdek/yolMenzil"
@@ -17,12 +17,16 @@ import { useSurukle, useTutamak } from "./surukle"
 /** Dar ekran mı (alt pencere yerleşimi). */
 const useDar = () => useMedya("(max-width: 899px)")
 
-/** Başlığın sağı: kapalıyken "Listele"; iki konumlu pencerede (aranan yer) açıkken "Haritaya dön". */
+/**
+ * Başlığın sağı: kapalıyken "Filtrele" (önce süzgeçler açılır, liste onların altındaki düğmeyle); iki konumlu pencerede
+ * (aranan yer) liste doğrudan açıldığı için "Listele", açıkken "Haritaya dön".
+ */
 function Ok({ acik, iki }: { acik: boolean; iki: boolean }) {
   if (acik && !iki) return null
+  const kapali = iki ? "Listele" : "Filtrele"
   return (
-    <span className={"tg" + (acik ? "" : " lst-ac")}>
-      {acik ? "Haritaya dön" : "Listele"} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
+    <span className="tg">
+      {acik ? "Haritaya dön" : kapali} <span aria-hidden="true">{acik ? "↓" : "↑"}</span>
     </span>
   )
 }
@@ -121,18 +125,14 @@ const yolTarifiAc = () => {
   degisti()
 }
 
-/** Dokunulan yer "Listele" yazısı mı. Tutamak işaretçiyi yakaladığı için tıklamanın hedefi hep tutamaktır: konuma bakılır. */
-const listeleMi = (e: React.MouseEvent) => !!document.elementFromPoint(e.clientX, e.clientY)?.closest(".lst-ac")
-
-/** Tutamağa dokunma; sürüklemenin bıraktığı tıklama yok sayılır. "Listele" yazısı listeyi doğrudan tam açar. */
+/** Tutamağa dokunma; sürüklemenin bıraktığı tıklama yok sayılır. */
 const tutamakTiklandi = (e: React.MouseEvent) => {
   e.stopPropagation()
   if (surukleme.yeni) return
-  if (M.s === "peek" && listeleMi(e)) return sheetDurum("full")
   tutamakTik()
 }
 
-/** Adı içindeki yazıdır (sayaç ve "Listele"); yazı yokken (istasyon açık) ayrıca söylenir. */
+/** Adı içindeki yazıdır (sayaç ve "Filtrele"); yazı yokken (istasyon açık) ayrıca söylenir. */
 const Tutamak = ({ ad, acik, children }: { ad?: string; acik: boolean; children: ReactNode }) => (
   <button type="button" className="handle" id="handle" aria-label={ad} aria-expanded={acik} onClick={tutamakTiklandi}>
     <span className="bar" />

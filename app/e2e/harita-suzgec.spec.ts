@@ -69,10 +69,15 @@ test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listel
   await expect(page.locator(".sortbar .seg").getByRole("button", { name: /^DC: hızlı/ })).toBeInViewport()
 })
 
-test("telefonda kapalıyken Listele yazısı listeyi doğrudan tam açar", async ({ page }) => {
+test("telefonda kapalıyken Filtrele yazısı süzgeçleri açar, liste altındaki düğmeyle açılır", async ({ page }) => {
   yalnizcaBurada(!mobil(page), "yalnizcaTelefon")
   await ac(page)
-  await page.locator("#sh-h").getByText("Listele").click()
+  await expect(page.locator("#sh-h")).not.toContainText("Listele")
+  await page.locator("#sh-h").getByText("Filtrele").click()
+  await expect(gorunum(page)).toHaveAttribute("data-s", "half")
+  await expect(uygulama(page)).toBeInViewport()
+  await expect(page.locator("#sh-h")).not.toContainText("Filtrele")
+  await page.getByRole("button", { name: /istasyonu listele$/ }).click()
   await expect(gorunum(page)).toHaveAttribute("data-s", "full")
 })
 

@@ -184,7 +184,7 @@ function yolUygula(yeni: Yol, o: KurSecenek) {
   yolSonYaz(yeni.yer)
   sapmaTumu()
   kapatHepsi()
-  // Telefonda yalnızca başlık ve menzil çubuğu görünür; yukarı çekince önce süzgeçler, "Listele" ile liste açılır (yenilemede konum korunur)
+  // Telefonda yalnızca başlık ve menzil çubuğu görünür; yukarı çekince önce süzgeçler, "… istasyonu listele" ile liste açılır (yenilemede konum korunur)
   if (!o.yenile && !genis()) sheetDurum("peek")
   yolGoster(yeni, o)
   refresh()
