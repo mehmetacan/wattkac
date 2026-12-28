@@ -1855,6 +1855,20 @@
           "kosul": "Aynı plakaya ait her 200 kWh şarja 1 Starbucks Stars Code (15 yıldız, 30 gün geçerli); plaka başına ayda en fazla 10 kod; hesap dönemi takvim ayı. En Yakıt ve Starbucks üyeliği gerekir; katılımdan önceki ve ödemesi tamamlanmayan şarjlar sayılmaz. Tüm En Yakıt istasyonlarında. Resmi sayfada bitiş tarihi yok; 30 Nisan 2027 En Yakıt'ın duyuru görselinden.",
           "eklendi": "2026-11-20",
           "join": "Şarjdan önce En Yakıt uygulamasında Starbucks sekmesinden 'Kampanyaya Katıl'"
+        },
+        {
+          "big": "%5 nakit iade",
+          "kisa": "TKPAY kartla",
+          "marka": "TKPAY",
+          "herkese": false,
+          "det": "TKPAY ön ödemeli kartla ödenen şarjlarda · iade ertesi ayın en geç 15. iş gününde karta",
+          "son": "Süreli değil",
+          "link": "https://www.enyakit.com.tr/tkpay",
+          "bas": "",
+          "bit": "",
+          "join": "En Yakıt uygulamasında TKPAY ön ödemeli kartını “Tanımlı Kartlarım”a ekle",
+          "kosul": "En Yakıt ve Miles&Smiles üyesi olmak gerekir. En Yakıt uygulamasında TKPAY ön ödemeli kart “Tanımlı Kartlarım”a eklenir; uygulamanın en güncel sürümü kullanılmalı. TKPAY kartından tahsil edilen şarj bedelinin %5'i, işlemin yapıldığı ayı izleyen ayın en geç 15. iş günü TKPAY kartına nakit iade olarak yüklenir. Yalnızca TKPAY ön ödemeli kartlar ve Türkiye'deki En Yakıt şarj istasyonları. Türk Hava Yolları ve En Yakıt koşulları değiştirme hakkını saklı tutar. Resmi sayfada bitiş tarihi ve iade üst sınırı yok (28 Aralık 2026).",
+          "eklendi": "2026-12-28"
         }
       ]
     },

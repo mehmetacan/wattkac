@@ -195,7 +195,7 @@
         "max": 15.49
       },
       "kaynak": "https://www.oto-jet.com.tr/fiyatlarimiz",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-28",
       "gecerlilik": null,
       "adlar": [
         "Otojet"
@@ -245,7 +245,7 @@
         "max": 15.49
       },
       "kaynak": "https://tuncmatikcharge.com/fiyatlar/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-28",
       "gecerlilik": null,
       "adlar": [
         "tunçmatik"
@@ -329,7 +329,7 @@
         "max": 13.9
       },
       "kaynak": "https://nevasarj.com/sayfalar/istasyonlarimiz/arac-sarj-ac-dc-kwh-fiyat-tarifeleri.html",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-28",
       "gecerlilik": "2026-02-17",
       "adlar": [
         "NEVA ŞARJ"
@@ -363,7 +363,7 @@
         "max": 13.49
       },
       "kaynak": "https://www.isarj.com/tarifeler/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-28",
       "gecerlilik": null,
       "adlar": [
         "i-şarj"
@@ -448,7 +448,7 @@
         "max": 13.49
       },
       "kaynak": "https://torasarj.com/fiyatlar/",
-      "kontrol": "2026-11-24",
+      "kontrol": "2026-12-28",
       "gecerlilik": null,
       "adlar": [
         "TORA",
