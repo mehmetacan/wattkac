@@ -814,8 +814,9 @@
    "medya": [
     "media/ig_adaylar/17984901678170913_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın (tur: kesif) '2026'da ücretsiz şarj veren 13 şirket' özet videosu; belli bir kampanya/tarih/oran yok, kaynak olarak kullanılmaz.",
+   "isleme": "2026-12-28T07:13:28+03:00"
   },
   {
    "id": "17917583346605073",
@@ -832,8 +833,9 @@
     "media/ig_adaylar/17917583346605073_2.jpg",
     "media/ig_adaylar/17917583346605073_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "K-Şarj yılbaşı fiyatı (DC 9,90 / AC 8,15, 28–31 Aralık) zaten veride. Derleme hesap (tur: kesif) kaynak değil; 'sadece pazar günü' ifadesi resmi duyuruda yok, işlenmedi.",
+   "isleme": "2026-12-28T07:13:28+03:00"
   },
   {
    "id": "17967624297257427",
@@ -848,8 +850,9 @@
    "medya": [
     "media/ig_adaylar/17967624297257427_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Resmi @ksarj.tr gönderisi: \"28–31 Aralık\" · \"DC Şarj: 9,90 TL/kWh\" · \"AC Şarj: 8,15 TL/kWh\" — veriyle aynı. Kayıttaki bağlantı bu gönderiye çevrildi; kontrol: true sürüyor (resmi sitede doğrulanmadı).",
+   "isleme": "2026-12-28T07:13:28+03:00"
   }
  ]
 }
