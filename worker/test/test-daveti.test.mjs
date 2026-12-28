@@ -78,9 +78,10 @@ describe("test daveti", () => {
     expect((await istek(w, env, "/api/hesap/kod", { govde: { eposta: "e@gmail.com" } })).j).toEqual({ ok: true })
   })
 
-  test("servis kabul etmezse gönderildi denmez", async () => {
-    const { yolla } = await girisli({ RESEND_API_KEY: "test" }, 500)
+  test("servis kabul etmezse gönderildi denmez ve günlük hak düşülmez", async () => {
+    const { oku, yolla } = await girisli({ RESEND_API_KEY: "test" }, 500)
     const r = await yolla({ tur: "davet", adresler: "a@gmail.com" })
     expect(r).toMatchObject({ durum: 502, j: { ok: false } })
+    expect((await oku()).j.kalan).toBe(60)
   })
 })

@@ -58,12 +58,13 @@ function uyar(c, p) {
   return p.ag.includes(c.kurum) || aracli
 }
 
-/** Bugün bildirim almamış ve bugün bakılmamış abonelerden ilk TUR_BASI tanesi. */
+/** Bugün bildirim almamış ve bugün bakılmamış abonelerden ilk TUR_BASI tanesi (15 dk'da bir sıra kayar). */
 async function siradakiAboneler(env, gun) {
+  const kayma = Math.floor(Date.now() / (15 * 60_000)) % 97
   const { results } = await env.DB.prepare(
-    "SELECT id, endpoint, profil, kayit FROM abone WHERE (son_gun IS NULL OR son_gun < ?1) AND (bakildi IS NULL OR bakildi < ?1) ORDER BY id LIMIT ?2",
+    "SELECT id, endpoint, profil, kayit FROM abone WHERE (son_gun IS NULL OR son_gun < ?1) AND (bakildi IS NULL OR bakildi < ?1) ORDER BY (id % 97 + ?2) % 97, id LIMIT ?3",
   )
-    .bind(gun, TUR_BASI)
+    .bind(gun, kayma, TUR_BASI)
     .all()
   return results
 }
@@ -105,7 +106,10 @@ function aboneIslemleri(env, { a, c, durum }, gun) {
       db.prepare("DELETE FROM gonderim WHERE abone_id = ?").bind(a.id),
       db.prepare("DELETE FROM abone WHERE id = ?").bind(a.id),
     ]
-  if (!kabulEdildi(durum)) return []
+  if (!kabulEdildi(durum))
+    return durum >= 400 && durum < 500 && durum !== 429
+      ? [db.prepare("UPDATE abone SET bakildi = ? WHERE id = ?").bind(gun, a.id)]
+      : []
   const icerik = JSON.stringify({
     baslik: temiz(`${c.kurum}: ${c.big}`, 80),
     metin: temiz(c.det, 140),

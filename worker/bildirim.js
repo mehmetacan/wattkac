@@ -42,6 +42,8 @@ async function abone(env, endpoint, { profil: p }) {
     arac: temiz(p?.arac, 30),
     il: temiz(p?.il, 30),
   })
+  const g = await env.DB.prepare("UPDATE abone SET profil = ? WHERE endpoint = ?").bind(profil, endpoint).run()
+  if (g.meta?.changes) return json({ ok: true })
   const say = await env.DB.prepare("SELECT COUNT(*) AS n FROM abone").first()
   if (say && say.n >= ABONE_SINIRI) return json({ ok: false, hata: "dolu" }, 503)
   await env.DB.prepare(

@@ -3,7 +3,7 @@
 // hizmet eklenirse aynı biçimi döndürmesi yeter; model çıktısı her durumda sema.js'ten ve cümleye dayanma denetiminden geçer.
 import { hazirla } from "./metin.js"
 import { NIYETLER, komutTemizle } from "./sema.js"
-import { BANKALAR, CEVRE, YERLER, sade } from "./sozluk.js"
+import { AGLAR, BANKALAR, CEVRE, YERLER, sade } from "./sozluk.js"
 
 /**
  * İlki yanıt vermezse ya da yanıtı okunamazsa ikincisi denenir. sure: en çok ms (toplamı sitenin beklediğinden kısa);
@@ -50,6 +50,14 @@ const SAYILAR = [
 const YER_ALANLARI = ["baslangic", "varis", "yer", "molaYeri"]
 const KAYITLI_YER = new Set(["Ev", "İşyeri"])
 
+const KISA_YER = { sanliurfa: "urfa", gaziantep: "antep", kahramanmaras: "maras" }
+const AG_ADLARI = new Map()
+for (const [anahtar, ad] of AGLAR) {
+  const l = AG_ADLARI.get(ad) || []
+  l.push(anahtar)
+  AG_ADLARI.set(ad, l)
+}
+
 /** Adın ilk üç harfi, işaretsiz. */
 const ilkUc = ad =>
   sade(ad)
@@ -60,12 +68,22 @@ const ilkUc = ad =>
 function cumleyeDayandir(k, metin) {
   const s = hazirla(metin).s
   const bitisik = s.replaceAll(" ", "")
-  const sayiGecer = n => n === null || s.includes(` ${n} `) || (n === 50 && s.includes(" yari"))
-  const yerGecer = y => !y || KAYITLI_YER.has(y) || s.includes(` ${sade(y).slice(0, 3)}`)
+  const sayiGecer = n =>
+    n === null ||
+    s.includes(` ${n} `) ||
+    s.includes(` ${String(n).replace(".", " virgul ")} `) ||
+    (n > 0 && n < 10 && s.includes(` ${Math.round(n * 1000)} `)) ||
+    (n === 50 && s.includes(" yari"))
+  const yerGecer = y => {
+    if (!y || KAYITLI_YER.has(y)) return true
+    const u = sade(y)
+    return s.includes(` ${u.slice(0, 3)}`) || Boolean(KISA_YER[u] && s.includes(` ${KISA_YER[u]}`))
+  }
+  const agGecer = ad => bitisik.includes(ilkUc(ad)) || (AG_ADLARI.get(ad)?.some(a => bitisik.includes(a)) ?? false)
   for (const a of SAYILAR) k[a] = sayiGecer(k[a]) ? k[a] : null
   for (const a of YER_ALANLARI) k[a] = yerGecer(k[a]) ? k[a] : null
   k.ara = k.ara.filter(yerGecer)
-  for (const a of ["ag", "agHaric", "agTercih", "uygulama"]) k[a] = k[a].filter(ad => bitisik.includes(ilkUc(ad)))
+  for (const a of ["ag", "agHaric", "agTercih", "uygulama"]) k[a] = k[a].filter(agGecer)
   if (k.guc && ![k.guc.enAz, k.guc.enCok].every(sayiGecer)) k.guc = null
   if (k.niyet === "PLAN_ROUTE" && !k.varis) k.eksik = ["varis"]
   return k
@@ -90,7 +108,6 @@ function noron(m, r, metin) {
 }
 
 const HAK_DOLDU = /3036|daily free allocation/
-const sureDolunca = ms => new Promise((_, ret) => setTimeout(() => ret(new Error("süre doldu")), ms))
 
 async function modeleSor(ai, m, metin) {
   const is = ai.run(m.ad, {
@@ -102,8 +119,13 @@ async function modeleSor(ai, m, metin) {
     temperature: 0,
     chat_template_kwargs: { enable_thinking: false },
   })
+  is.catch(() => undefined)
+  let t
+  const sure = new Promise((_, ret) => {
+    t = setTimeout(() => ret(new Error("süre doldu")), m.sure)
+  })
   try {
-    const r = await Promise.race([is, sureDolunca(m.sure)])
+    const r = await Promise.race([is, sure])
     const komut = yanitKomutu(r, metin)
     if (!komut) console.error("asistan: yanıt okunamadı", m.ad)
     return { komut, noron: noron(m, r, metin) }
@@ -114,6 +136,8 @@ async function modeleSor(ai, m, metin) {
     const doldu = HAK_DOLDU.test(ileti)
     // Süresi dolan istek hizmette tamamlanmış olabilir: harcanmış sayılır
     return { komut: null, doldu, noron: /süre doldu/.test(ileti) ? noron(m, null, metin) : 0 }
+  } finally {
+    clearTimeout(t)
   }
 }
 

@@ -5,12 +5,16 @@ const ISS = new Set(["accounts.google.com", "https://accounts.google.com"])
 const CERTS = "https://www.googleapis.com/oauth2/v3/certs"
 let JWKS = null
 
-/** Google'ın imza anahtarı; bir saat önbellekte tutulur, tanınmayan kid gelirse yenilenir. */
+const YENILE_ARASI_MS = 60_000
+
+/** Google'ın imza anahtarı; bir saat önbellekte tutulur, tanınmayan kid gelirse en çok dakikada bir yenilenir. */
 async function googleAnahtar(kid) {
-  if (!JWKS || Date.now() - JWKS.t > 3600e3 || !JWKS.keys.some(k => k.kid === kid)) {
+  const simdi = Date.now()
+  const eksik = JWKS && !JWKS.keys.some(k => k.kid === kid) && simdi - JWKS.t > YENILE_ARASI_MS
+  if (!JWKS || simdi - JWKS.t > 3600e3 || eksik) {
     const r = await fetch(CERTS)
     if (!r.ok) throw new Error("jwks")
-    JWKS = { t: Date.now(), keys: (await r.json()).keys || [] }
+    JWKS = { t: simdi, keys: (await r.json()).keys || [] }
   }
   return JWKS.keys.find(k => k.kid === kid) || null
 }

@@ -121,6 +121,20 @@ describe("zamanlanmış gönderim", () => {
     ])
   })
 
+  test("kalıcı 403 hatasında abone bugün bakıldı işaretlenir, kuyruğu tıkamaz", async () => {
+    const { w, env } = await kur()
+    sahteAg([
+      [UC, () => new Response(null, { status: 403 })],
+      [UC2, () => new Response(null, { status: 201 })],
+    ])
+    await calistir(w, env)
+    expect(env.DB.db.prepare("SELECT endpoint, bakildi FROM abone ORDER BY id").all()).toEqual([
+      { endpoint: UC, bakildi: bugun() },
+      { endpoint: UC2, bakildi: bugun() },
+      { endpoint: UC3, bakildi: bugun() },
+    ])
+  })
+
   test("abone yoksa ve veritabanı yoksa bir şey yapmaz", async () => {
     const w = await worker()
     const ag = sahteAg([])

@@ -74,4 +74,15 @@ describe("çıkış şarjı", () => {
       cikis: true,
     })
   })
+
+  test("şarjımın yeteceği istasyonlar sorusuna yüzde yanıtı rota planına dönmez", () => {
+    expect(sor("şarjımın yeteceği istasyonlar · %30")).toMatchObject({
+      niyet: "SEARCH_NEARBY",
+      yeter: true,
+      sarj: 30,
+      cikis: false,
+      varis: null,
+      soru: undefined,
+    })
+  })
 })

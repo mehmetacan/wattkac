@@ -2,7 +2,7 @@
 //   GET  /api/panel/test-daveti                  → ileti metinleri ve bugün gönderilebilecek davet sayısı
 //   POST /api/panel/test-daveti {tur, adresler}  → iletiyi adreslere tek tek yollar (kimse başkasının adresini görmez)
 // Metinler burada sabittir: panel şifresi sızsa bile wattkac.com adına başka ileti yazılamaz. Adresler saklanmaz.
-import { adresOku, davetPayi, davetPayiAl, resendeYolla } from "./eposta-kod.js"
+import { adresOku, davetPayi, davetPayiAl, davetPayiIade, resendeYolla } from "./eposta-kod.js"
 import { govdeYaDa, json } from "./ortak.js"
 
 const EN_COK = 25
@@ -83,6 +83,7 @@ async function yolla(request, env) {
     "/batch",
     adresler.map(a => ({ to: [a], subject: konu, text: metin })),
   )
+  if (!tamam) await davetPayiIade(env, adresler.length)
   return tamam
     ? json({ ok: true, gonderilen: adresler })
     : json({ ok: false, hata: "E-posta servisi iletileri kabul etmedi, kimseye gönderilmedi." }, 502)
