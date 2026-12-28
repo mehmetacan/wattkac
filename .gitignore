@@ -12,3 +12,4 @@ site/harita/
 site/app-assets/
 site/profil/
 site/geri/
+/node_modules/
