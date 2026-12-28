@@ -53,9 +53,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18230549344341273",
   "hata": null,
   "id": "ksarj_yilbasi_hikaye",
   "tip": "hikaye",
@@ -64,6 +64,7 @@
   "gorseller": [
    "media/2026-12-28-ksarj/ksarj/hikaye.jpg"
   ],
-  "aciklama": "🎄 K-Şarj'da yılbaşına özel fiyat: DC 9,90 TL/kWh!\n\n📅 28–31 Aralık 2026\n⚡ DC: 11,65 yerine 9,90 TL/kWh\n🔌 AC: 9,15 yerine 8,15 TL/kWh\n\n💰 Örnek: 50 kWh DC şarj 582,50 TL yerine 495 TL, yani 87,50 TL cebinde.\n\n📍 K-Şarj istasyonları Kayseri'de. Haritada gör: wattkac.com\n\nDuyuruda istasyon sınırı ya da başka koşul belirtilmiyor; şarja başlamadan önce fiyatı K-Şarj uygulamasından kontrol et.\n\nSon gün 31 Aralık ⏳ Kaydet 🔖 Kayseri'de elektrikli araç kullanan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#kşarj #kayseri #yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #wattkac"
+  "aciklama": "🎄 K-Şarj'da yılbaşına özel fiyat: DC 9,90 TL/kWh!\n\n📅 28–31 Aralık 2026\n⚡ DC: 11,65 yerine 9,90 TL/kWh\n🔌 AC: 9,15 yerine 8,15 TL/kWh\n\n💰 Örnek: 50 kWh DC şarj 582,50 TL yerine 495 TL, yani 87,50 TL cebinde.\n\n📍 K-Şarj istasyonları Kayseri'de. Haritada gör: wattkac.com\n\nDuyuruda istasyon sınırı ya da başka koşul belirtilmiyor; şarja başlamadan önce fiyatı K-Şarj uygulamasından kontrol et.\n\nSon gün 31 Aralık ⏳ Kaydet 🔖 Kayseri'de elektrikli araç kullanan arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#kşarj #kayseri #yılbaşı #şarjkampanyası #elektrikliaraç #şarjistasyonu #wattkac",
+  "paylasim_zamani": "2026-12-28T07:00:05+00:00"
  }
 ]
