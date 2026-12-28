@@ -106,14 +106,23 @@ function sapmaSatiri(y: Yol, s: Istasyon) {
 }
 
 async function grupSapmasi(y: Yol, g: Istasyon[], sinyal: AbortSignal) {
+  const ac = new AbortController()
+  const t = setTimeout(() => ac.abort(), SAPMA_SURE_MS)
+  const iptal = () => ac.abort()
+  if (sinyal.aborted) ac.abort()
+  else sinyal.addEventListener("abort", iptal, { once: true })
   const j = (await fetch("/api/sapma", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ l: g.map(s => sapmaSatiri(y, s)) }),
-    signal: AbortSignal.any([sinyal, AbortSignal.timeout(SAPMA_SURE_MS)]),
+    signal: ac.signal,
   })
     .then(r => (r.ok ? r.json() : null))
-    .catch(() => null)) as { ok?: boolean; l?: unknown[] } | null
+    .catch(() => null)
+    .finally(() => {
+      clearTimeout(t)
+      sinyal.removeEventListener("abort", iptal)
+    })) as { ok?: boolean; l?: unknown[] } | null
   return j?.ok && Array.isArray(j.l) ? j.l : null
 }
 

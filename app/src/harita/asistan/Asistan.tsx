@@ -20,24 +20,26 @@ import { devirVar, devral } from "./yolUstu"
 const EN_COK = 400
 
 const YOKLAMA_MS = 200
-/** Harita yeni açıldıysa istasyonlar yüklenene dek beklenir. */
-async function haritaHazir(): Promise<void> {
-  if (M.yuklendi) return
+const HARITA_BEKLE_MS = 15_000
+/** Harita yeni açıldıysa istasyonlar yüklenene dek beklenir (en çok 15 sn; pencere kapanırsa durur). */
+async function haritaHazir(gecerli: () => boolean, sinir = Date.now() + HARITA_BEKLE_MS): Promise<boolean> {
+  if (M.yuklendi) return true
+  if (!gecerli() || Date.now() >= sinir) return false
   await new Promise(ok => setTimeout(ok, YOKLAMA_MS))
-  return haritaHazir()
+  return haritaHazir(gecerli, sinir)
 }
 
 /** Açık planda, plan ekranının işi değilse haritada çalıştırılır; plan kapanacağı için önce sorulur. */
 async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }: Soz) {
   if (plan) return (await planKomut(k, plan, gecerli, olcut)) ?? haritaya(k, plan, metin)
-  await haritaHazir()
+  if (!(await haritaHazir(gecerli))) return ULASILAMADI
   return calistir(k, olcut, gecerli)
 }
 
 type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
 /** Planın haritaya taşıdığı yolculuk, cümle sorulmadan önce kurulur. */
-const hazirlan = async (plan?: PlanHali) => {
-  if (!plan && devirVar()) await haritaHazir().then(devral)
+const hazirlan = async (gecerli: () => boolean, plan?: PlanHali) => {
+  if (!plan && devirVar() && (await haritaHazir(gecerli))) devral()
 }
 /** Son yolculuk: plan kapandıktan sonra söylenen çıkış şarjı ona uygulanır. */
 let son: Komut | undefined
@@ -53,7 +55,7 @@ const anla = async (metin: string, plan?: PlanHali) =>
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
 async function cevapla(s: Soz) {
   const { metin, gecerli, plan } = s
-  await hazirlan(plan)
+  await hazirlan(gecerli, plan)
   const { komut, ileti, soru, secenek, yazi, sayfa, olcut } = await anla(metin, plan)
   if (sayfa && gecerli()) {
     // Pencere kapandıktan sonra; yalnızca sitenin bölümleri açılır

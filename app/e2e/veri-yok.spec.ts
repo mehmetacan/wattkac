@@ -24,6 +24,19 @@ test("istasyon dosyası alınamazsa hata yazar, “istasyon yok” demez; yenide
   await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
 })
 
+test("açılışta kampanya ve istasyon alınamazsa yeniden deneyince kampanyalar da yüklenir", async ({ page }) => {
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.route("**/kampanyalar.json*", r => r.fulfill({ status: 503, body: "" }))
+  await karosuz(page)
+  await expect(page.locator("#mapmsg")).toContainText("İstasyon verisi alınamadı", { timeout: 25_000 })
+  await page.unroute("**/kampanyalar.json*")
+  await page.unroute("**/istasyonlar.json*")
+  await page.getByRole("button", { name: "Tekrar dene" }).click()
+  await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
+  await listeyiAc(page)
+  await expect(page.locator('.stn [aria-label*="kampanyası"]').first()).toBeVisible()
+})
+
 test("harita altlığı gelmezse liste ve istasyon ayrıntısı çalışır, verinin tarihi görünür", async ({ page }) => {
   await haritaAc(page)
   await page.unroute(/tile\.openstreetmap\.org/)

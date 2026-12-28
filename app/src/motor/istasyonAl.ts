@@ -14,21 +14,34 @@ let isci: Worker | null = null
  * sonucu saklar: ikinci çağrıda dosya yeniden indirilip okunmaz. yenile: tarayıcı önbelleği atlanır (yeniden deneme).
  */
 export function istasyonlariAl(yenile = false): Promise<{ st: Istasyon[]; bilgi: IstasyonBilgisi }> {
-  isci ??= new Worker(new URL("./istasyonIsci.ts", import.meta.url), {
+  const w = (isci ??= new Worker(new URL("./istasyonIsci.ts", import.meta.url), {
     type: "module",
-  })
+  }))
   const { port1, port2 } = new MessageChannel()
-  isci.postMessage({ yenile } satisfies IsciIstegi, [port2])
   const st: Istasyon[] = []
   return new Promise((tamam, hata) => {
+    const bitir = () => {
+      port1.close()
+      w.removeEventListener("error", onErr)
+    }
+    const onErr = (e: ErrorEvent) => {
+      bitir()
+      if (isci === w) {
+        w.terminate()
+        isci = null
+      }
+      hata(new Error(e.message || "isci"))
+    }
+    w.addEventListener("error", onErr)
     port1.addEventListener("message", ({ data }: MessageEvent<IsciYaniti>) => {
       if (data.tur === "parca") st.push(...data.st)
       else {
-        port1.close()
+        bitir()
         if (data.tur === "bitti") tamam({ st, bilgi: data.bilgi })
         else hata(new Error(data.neden))
       }
     })
     port1.start()
+    w.postMessage({ yenile } satisfies IsciIstegi, [port2])
   })
 }

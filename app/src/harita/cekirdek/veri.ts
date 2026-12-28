@@ -59,6 +59,7 @@ let motorP: Promise<void> | null = null
 /** Kampanya, tarife ve uygulama verisi (istasyonlardan önce: marka eşleştirmesi ve fiyatlar bunlarla). */
 export function motorYukle() {
   motorP ??= motorDosyalari().then(d => {
+    if (!d.kamp) motorP = null
     motoruKur(d)
     // Bağlantıdaki kampanya bulunamazsa süresi dolmuş sayılır
     if (HASH.kamp) {
@@ -93,8 +94,9 @@ function statikYenidenDene(n = 0) {
   clearTimeout(statikZaman)
   if (n >= YENIDEN_EN_COK) return
   statikZaman = window.setTimeout(async () => {
-    if (!(await loadStatic())) return statikYenidenDene(n + 1)
-    void loadAll()
+    const st = await loadStatic()
+    if (!st) return statikYenidenDene(n + 1)
+    void loadAll(st)
     an("istasyon_verisi_duzeldi", String(n + 1))
   }, YENIDEN_DENE_MS)
 }
@@ -119,10 +121,10 @@ async function zenginlestir(st: Istasyon[], i = 0): Promise<HIst[]> {
   return i + PARCA < st.length ? zenginlestir(st, i + PARCA) : (st as HIst[])
 }
 
-export async function loadAll() {
+export async function loadAll(hazir?: Istasyon[]) {
   setMsg("İstasyonlar yükleniyor…")
   // İki dosya paralel istenir; marka eşleştirmesi motoru beklediği için okuma ikisi de gelince başlar
-  const [st] = await Promise.all([loadStatic(), motorYukle()])
+  const [st] = await Promise.all([hazir ?? loadStatic(), motorYukle()])
   if (!st) {
     an("istasyon_verisi_hata", M.statikHata || "")
     setMsg("İstasyon verisi alınamadı. Bağlantını kontrol edip tekrar dene.", true, true)
