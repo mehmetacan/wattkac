@@ -75,6 +75,14 @@ test("plan kapandıktan sonra söylenen çıkış şarjı son yolculuğa uygulan
   await planda(page, 85)
 })
 
+test("şarjımın yeteceği istasyonlar sorusuna yüzde yanıtı haritada menzili süzer", async ({ page }) => {
+  const d = await ac(page)
+  await soyle(d, "şarjımın yeteceği istasyonlar")
+  await expect(d.getByRole("alert")).toContainText("Şarjın yüzde kaç")
+  await soyle(d, "%30")
+  await expect(page.locator(".fchip")).toContainText(/km içinde/)
+})
+
 test("telefonun alt tuşları açıkken Google Haritalar düğmesi üstlerinde kalır", async ({
   page,
   browserName,

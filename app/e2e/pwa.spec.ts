@@ -73,6 +73,8 @@ test("harita ilk ziyaretten hemen sonra, arada yenilenmeden de çevrimdışı a�
   await context.setOffline(true)
   await page.reload()
   await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  await page.goto("/harita/?kaynak=uygulama")
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
   await context.setOffline(false)
 })
 
