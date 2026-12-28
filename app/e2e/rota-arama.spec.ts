@@ -17,7 +17,7 @@ const havalimani = (ad: string, lat: number, lon: number, il: string) => ({
 
 /** Tuvaldeki yeşil (istasyon) noktalardan üstünde başka öğe olmayan birinin ekran konumu; tarayıcıda çalışır. */
 function yesilNokta() {
-  const c = document.querySelector<HTMLCanvasElement>(".leaflet-noktalar-pane canvas")
+  const c = document.querySelector<HTMLCanvasElement>(".maplibregl-canvas")
   const g = c?.getContext("2d")
   if (!c || !g) return null
   const r = c.getBoundingClientRect()
@@ -99,7 +99,7 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
   test("plan haritasında yol yakınındaki istasyonlar küçük nokta; dokununca durak olarak eklenir", async ({ page }) => {
     await profilliAc(page)
     await planla(page)
-    const tuval = page.locator(".leaflet-noktalar-pane canvas")
+    const tuval = page.locator(".maplibregl-canvas")
     await expect(tuval).toHaveCount(1)
     // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun (harita sığdırma kaydırması bitmeden tıklama boşa gidebilir: yeniden dene)
     const pop = page.locator(".wk-nokta")

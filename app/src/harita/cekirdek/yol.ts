@@ -1,8 +1,8 @@
 // Yol üstü: aranan yere giden karayolu (/api/rota) boyunca, sapması en fazla seçilen sınır kadar olan istasyonlar.
 // Liste yol sırasıyla; yoldan 3 km'den fazla bir dakika çıkılırsa yol bulunulan yerden yeniden hesaplanır.
-import L from "leaflet"
 import { oku, yaz } from "@/lib/depo"
 import { izdusum, mesafe } from "@/lib/konum"
+import { KatmanGrubu, type EnBoy, type VektorHarita } from "@/lib/vektorHarita"
 import { balonYerleri } from "@/lib/balonYeri"
 import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/guzergahBalon"
 import { an } from "@/lib/olay"
@@ -27,7 +27,7 @@ M.yolKor = kayitliSapma()
 
 export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`)
 const yol = {
-  katman: null as L.LayerGroup | null,
+  katman: null as KatmanGrubu | null,
   takipT: 0,
   yenT: 0,
   onayT: 0,
@@ -329,27 +329,29 @@ export function yolAltSec(i: number) {
 }
 
 /** Haritaya dokunuş: seçili olmayan bir güzergâhın üstünde ya da yakınındaysa o güzergâh seçilir. */
-export function yolTik(yer: L.LatLng) {
+export function yolTik(yer: EnBoy) {
   const i = M.yol && M.map ? yakinGuzergah(M.map, M.yol.alt, M.yol.ai, yer) : -1
   if (i >= 0) yolAltSec(i)
   return i >= 0
 }
 
 /** Seçili olmayan güzergâhlar: beyaz kenarlı gri çizgi (dokunuş: yolTik). */
-const altCizgiler = (y: Yol) =>
-  (y.alt || []).flatMap((a, i) => (i === y.ai ? [] : [L.polyline(a.p, GUZ_KENAR), L.polyline(a.p, GUZ_ALT)]))
+const altCizgiler = (map: VektorHarita, y: Yol) =>
+  (y.alt || []).flatMap((a, i) => (i === y.ai ? [] : [map.cizgiEkle(a.p, GUZ_KENAR), map.cizgiEkle(a.p, GUZ_ALT)]))
 
 /** Seçili olmayan güzergâhların süresini ve uzunluğunu yazan balon; dokununca o güzergâh seçilir. */
-function balonlar(y: Yol) {
+function balonlar(map: VektorHarita, y: Yol) {
   const alt = y.alt || []
   const yerler = balonYerleri(alt)
   return alt.flatMap((a, i) =>
     i === y.ai
       ? []
       : [
-          L.marker(yerler[i], { icon: balonIkon(a), title: balonAdi(a), zIndexOffset: 2500 }).on("click", e => {
-            L.DomEvent.stop(e)
-            yolAltSec(i)
+          map.isaretEkle(yerler[i], {
+            icon: balonIkon(a),
+            title: balonAdi(a),
+            zIndexOffset: 2500,
+            onClick: () => yolAltSec(i),
           }),
         ],
   )
@@ -359,23 +361,14 @@ function yolCiz(sigsin = true) {
   yol.katman?.remove()
   yol.katman = null
   const y = M.yol
-  if (!y || !M.map) return
-  yol.katman = L.layerGroup([
-    ...altCizgiler(y),
-    L.polyline(y.p, {
-      color: "#fff",
-      weight: 9,
-      opacity: 0.9,
-      interactive: false,
-    }),
-    L.polyline(y.p, {
-      color: "#2563EB",
-      weight: 5,
-      opacity: 0.85,
-      dashArray: y.duz ? "8 10" : undefined,
-      interactive: false,
-    }),
-    L.circleMarker(y.p[y.p.length - 1], {
+  const map = M.map
+  if (!y || !map) return
+  const g = (yol.katman = new KatmanGrubu())
+  for (const o of altCizgiler(map, y)) g.add(o)
+  g.add(map.cizgiEkle(y.p, { color: "#fff", weight: 9, opacity: 0.9 }))
+  g.add(map.cizgiEkle(y.p, { color: "#2563EB", weight: 5, opacity: 0.85, dashArray: y.duz ? "8 10" : undefined }))
+  g.add(
+    map.daireEkle(y.p[y.p.length - 1], {
       radius: 7,
       color: "#fff",
       weight: 3,
@@ -383,8 +376,8 @@ function yolCiz(sigsin = true) {
       fillOpacity: 1,
       interactive: false,
     }),
-    ...balonlar(y),
-  ]).addTo(M.map)
+  )
+  for (const o of balonlar(map, y)) g.add(o)
   menzilOdak(false)
   // Alternatif güzergâhlar da görünsün diye hepsine birden sığdırılır
   if (sigsin) sigdir(sinir([...y.p, ...(y.alt || []).flatMap(a => a.p)]), 110)

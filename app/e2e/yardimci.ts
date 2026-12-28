@@ -90,6 +90,7 @@ export const mobil = (page: Page) => (page.viewportSize()?.width ?? 1000) < 768
 /** Haritayı döşemesiz açar ve istasyonlar yüklenene dek bekler; kurulum false ise ilk ziyaret (hızlı kurulum açılır). */
 export async function haritaAc(page: Page, yol = "/harita/", kurulum = true) {
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await page.route(/tiles\.openfreemap\.org/, r => r.fulfill({ json: { version: 8, sources: {}, layers: [] } }))
   if (kurulum)
     await page.addInitScript(() => {
       try {

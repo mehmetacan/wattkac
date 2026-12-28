@@ -1,7 +1,7 @@
 // Kişinin konumu: ilk konum, izleme, haritadaki konum noktası ve son bilinen konum.
-import L from "leaflet"
 import { jsonOku, jsonYaz, type Alan } from "@/lib/depo"
 import { mesafe, yon, type Nokta } from "@/lib/konum"
+import type { HaritaIsareti, VektorHarita } from "@/lib/vektorHarita"
 import { IOS } from "@/lib/kurulum"
 import { izinDurumu, izinKalici } from "@/lib/konumIzni"
 import { INAPP, an } from "@/lib/olay"
@@ -43,7 +43,7 @@ export function sonKonumuGoster() {
  * Oturum deposunda tutulur: uygulama kapatılıp yeniden açılınca görünüm yoktur, harita konuma ortalanır.
  */
 const GORUNUM = "wk.haritaGorunum"
-export function gorunumYaz(map: L.Map) {
+export function gorunumYaz(map: VektorHarita) {
   const c = map.getCenter()
   jsonYaz(GORUNUM, { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() }, "session")
 }
@@ -69,23 +69,18 @@ const dinleyenler: (() => void)[] = []
 /** Her yeni konumda çağrılır (yol üstü: yoldaki ilerleme, izleme). */
 export const konumDinle = (f: () => void) => dinleyenler.push(f)
 
-let meMark: L.Marker | null = null
-function konumIsaretiKur(map: L.Map, me: Nokta) {
-  if (!map.getPane("konum")) {
-    const p = map.createPane("konum")
-    p.style.zIndex = "650"
-    p.style.pointerEvents = "none"
-  }
-  const icon = L.divIcon({
-    className: "mek",
-    html: `<i class="mok"></i><i class="mnok"></i>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
+let meMark: HaritaIsareti | null = null
+function konumIsaretiKur(map: VektorHarita, me: Nokta) {
+  return map.isaretEkle([me.lat, me.lon], {
+    interactive: false,
+    zIndexOffset: 650,
+    icon: {
+      className: "mek",
+      html: `<i class="mok"></i><i class="mnok"></i>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+    },
   })
-  // Dokunulmaz: altındaki istasyon iğnesine dokunuş geçer (yer kaydetmek için haritaya basılı tutulur)
-  const mk = L.marker([me.lat, me.lon], { pane: "konum", interactive: false, keyboard: false, alt: "Konumum", icon })
-  mk.addTo(map)
-  return mk
 }
 /** Konum noktası (rota çizgisinin ve işaretlerin üstünde); yön biliniyorsa ok. */
 function konumIsaret() {

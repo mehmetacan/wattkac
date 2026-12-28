@@ -21,18 +21,19 @@ async function istanbulAra(page: Page) {
   await expect(page.locator(".yerk")).toContainText("İstanbul")
 }
 
-/** Seçili olmayan (gri) çizginin 12 px yanında, üstünde işaret ya da pencere olmayan bir yer; tarayıcıda çalışır. */
+/** Seçili olmayan (gri) çizginin hemen yanında, üstünde işaret ya da pencere olmayan bir yer; tarayıcıda çalışır. */
 function yolYani() {
-  const c = document.querySelector<SVGPathElement>('path[stroke="#8B95A7"]')
-  const m = c?.getScreenCTM()
-  if (!c || !m) return null
-  const boy = c.getTotalLength()
-  // Ortadan uçlara: uçlarda iki yol aynı yerden geçer
-  for (let i = 0; i < 30; i++) {
-    const p = c.getPointAtLength(boy * (0.5 + (i % 2 ? i : -i) / 80)).matrixTransform(m)
-    const n = { x: p.x + 12, y: p.y }
+  const b = document.querySelector(".gb")?.getBoundingClientRect()
+  if (!b) return null
+  for (const [dx, dy] of [
+    [0, b.height / 2 + 12],
+    [b.width / 2 + 12, 12],
+    [-b.width / 2 - 12, 12],
+    [0, -b.height / 2 - 12],
+  ]) {
+    const n = { x: b.left + b.width / 2 + dx, y: b.top + b.height / 2 + dy }
     const el = document.elementFromPoint(n.x, n.y)
-    if (el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon")) return n
+    if (el?.closest(".maplibregl-map") && !el.closest(".maplibregl-marker")) return n
   }
   return null
 }

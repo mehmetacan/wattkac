@@ -5,7 +5,7 @@ import { olayBasla } from "./olay"
 import { birKezYenile, surumIzle } from "./surum"
 
 /** Harita dışında mı (haritada iki parmakla yakınlaştırma açık kalır). */
-const haritaDisi = (e: Event) => !(e.target instanceof Element && e.target.closest(".leaflet-container"))
+const haritaDisi = (e: Event) => !(e.target instanceof Element && e.target.closest(".maplibregl-map"))
 
 /**
  * Kullanıcı kararı (app/KURALLAR.md): harita dışında sayfa yakınlaştırması kapalı.

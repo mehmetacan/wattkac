@@ -12,7 +12,7 @@ function bosNokta() {
   for (let y = 130; y < innerHeight * 0.45; y += 20)
     for (const x of [innerWidth - 50, sol]) {
       const l = [-30, 0, 30].flatMap(d => [-30, 0, 30].map(e => document.elementFromPoint(x + d, y + e)))
-      if (l.every(el => el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon, .leaflet-popup")))
+      if (l.every(el => el?.closest(".maplibregl-map") && !el.closest(".maplibregl-marker, .maplibregl-popup")))
         return { x, y }
     }
   return null
@@ -81,7 +81,7 @@ test.describe("Rota formu", () => {
     const igne = page.locator(".wk-ara > span")
     await expect(igne).toHaveCount(1)
     await expect(igne).toContainText("Burdur")
-    await expect(page.locator(".leaflet-marker-icon[title^='Ara durak: Burdur']")).toHaveCount(1)
+    await expect(page.locator(".maplibregl-marker[title^='Ara durak: Burdur']")).toHaveCount(1)
     // Küçük nokta değil: en az 24 px yüksek, koyu zeminli
     await expect(async () => {
       const k = await igne.evaluate(el => ({

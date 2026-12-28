@@ -1,8 +1,8 @@
 // Yer arama: il ve ilçeler anında (yerler.json), adres ve işyerleri tarayıcıdan Photon'a (lib/yerAra);
 // kutu boşken kayıtlı yerler ve son gidilenler. Seçilen yer haritada iğneyle, listenin üstünde kartla gösterilir.
-import L from "leaflet"
 import { jsonOku, jsonYaz } from "@/lib/depo"
 import { kayitliOku } from "@/lib/kayitliYer"
+import type { HaritaIsareti, IsaretAyar } from "@/lib/vektorHarita"
 import { mesafe } from "@/lib/konum"
 import { fold } from "@/lib/metin"
 import { an } from "@/lib/olay"
@@ -150,17 +150,16 @@ function yerBul(w: string[]) {
     .map(x => x[2])
 }
 
-let yerIgnesi: L.Marker | null = null
-const YER_IGNE: L.MarkerOptions = {
+let yerIgnesi: HaritaIsareti | null = null
+const YER_IGNE: IsaretAyar = {
   interactive: false,
-  keyboard: false,
   zIndexOffset: 2000,
-  icon: L.divIcon({
+  icon: {
     className: "yerpin",
     html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pin"/></svg>`,
     iconSize: [40, 40],
     iconAnchor: [20, 38],
-  }),
+  },
 }
 /** Sınırı bilinmeyen yerde gösterilen alan: ± derece (enlem, boylam). */
 const YER_PAYI = [0.012, 0.016]
@@ -185,7 +184,7 @@ export function yerAc(y: Yer, kayarak = true) {
   aramaKapat()
   yerIgnesi?.remove()
   // Kayıtlı yerin kendi işareti haritada zaten var: üstüne ikinci iğne konmaz
-  yerIgnesi = y.kay ? null : L.marker([y.lat, y.lon], YER_IGNE).addTo(map)
+  yerIgnesi = y.kay ? null : map.isaretEkle([y.lat, y.lon], YER_IGNE)
   takipBirak()
   // Telefonda alt pencere kapalı kalır: yer kartı ve "Listele" görünür, liste istenince tam açılır
   if (M.s !== "peek" && !genis()) sheetDurum("peek")

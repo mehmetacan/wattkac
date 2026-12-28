@@ -7,7 +7,7 @@ test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
 
 test("harita açılır: istasyonlar haritada ve listede", async ({ page }) => {
   await ac(page)
-  await expect(page.locator(".leaflet-marker-icon")).not.toHaveCount(0)
+  await expect(page.locator(".maplibregl-marker")).not.toHaveCount(0)
   await expect(
     page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Harita" }),
   ).toHaveAttribute("aria-current", "page")
@@ -394,7 +394,7 @@ test("uygulama yeniden açılınca harita önceki görünümde kalmaz, konuma or
   // Önceki açılışta harita konumdan uzağa kaydırılıp başka sayfaya geçildi (görünüm kaydedildi)
   await ac(page)
   await expect(page.locator(".mek")).toBeInViewport()
-  const k = await kutu(page.locator(".leaflet-container"))
+  const k = await kutu(page.locator(".maplibregl-map"))
   for (let i = 0; i < 3; i++) {
     await page.mouse.move(k.x + k.width - 20, k.y + 60)
     await page.mouse.down()

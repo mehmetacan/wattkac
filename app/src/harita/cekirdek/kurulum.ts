@@ -1,7 +1,7 @@
-// Leaflet haritasının kurulması ve harita olayları.
-import L from "leaflet"
+// Vektör haritanın kurulması ve harita olayları.
 import { karsilamaBitince, karsilamaGerekli } from "@/lib/karsilama"
 import { kayitliAbone } from "@/lib/kayitliYer"
+import { KatmanGrubu, VektorHarita } from "@/lib/vektorHarita"
 import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
@@ -12,7 +12,6 @@ import { refresh } from "./suzme"
 import { loadAll, readHash } from "./veri"
 import { takipIptal, yolTik } from "./yol"
 
-const TILE = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 const HAREKET_BEKLE_MS = 120
 
 /** Yol üstündeyken harita hareketinde liste kaydırması korunur. */
@@ -24,7 +23,7 @@ function yolHareketi() {
   })
 }
 
-function olaylar(map: L.Map) {
+function olaylar(map: VektorHarita) {
   map.on("dragstart zoomstart", () => {
     if (acilis.k && !kamera.oto) acilis.oynadi = true
   })
@@ -56,24 +55,16 @@ export function haritaKur(el: HTMLElement) {
   acilis.k = son
   acilis.oynadi = !!gor
   const merkez = son ?? VARSAYILAN_MERKEZ
-  const map = L.map(el, {
-    zoomControl: genis(),
-    // Atıf haritanın kendi köşesinde değil, alt pencerenin üstünde (Harita.tsx → Atif): telefonda harita pencerenin altına uzanıyor
-    attributionControl: false,
+  const map = new VektorHarita(el, {
+    merkez: [merkez.lat, merkez.lon],
+    zoom: gor?.z || (son ? 13 : 11),
     minZoom: 6,
-    zoomSnap: 1,
-    wheelPxPerZoomLevel: 90,
-  })
-  map.setView([merkez.lat, merkez.lon], gor?.z || (son ? 13 : 11))
-  M.map = map
-  L.tileLayer(TILE, {
     maxZoom: 19,
-    updateWhenIdle: false,
-    updateWhenZooming: false,
-    updateInterval: 120,
-    keepBuffer: 4,
-  }).addTo(map)
-  M.layer = L.layerGroup().addTo(map)
+    zoomDugmesi: genis(),
+    atif: false,
+  })
+  M.map = map
+  M.layer = new KatmanGrubu()
   M.center = { ...merkez }
   olaylar(map)
   document.addEventListener("visibilitychange", gorunurlukDegisti)

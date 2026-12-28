@@ -1,14 +1,14 @@
 // Yol üstü menzil: yalnızca şarjın yettiği kadar ilerideki istasyonlar; menzilin bittiği nokta haritada işaretlenir.
-import L from "leaflet"
 import { adet } from "@/lib/bicim"
 import { an } from "@/lib/olay"
+import type { HaritaIsareti, SinirGirdi } from "@/lib/vektorHarita"
 import { M, PAGE, YMZ, degisti } from "./depo"
 import { sigdir, takipBirak } from "./kamera"
 import { refresh } from "./suzme"
 import type { Yol } from "./tipler"
 import { menzilKalan, menzilKoy, yolKalan, yolNokta } from "./yolHesap"
 
-const mz = { isaret: null as L.CircleMarker | null }
+const mz = { isaret: null as HaritaIsareti | null }
 
 const MENZIL_KM = [25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 700, 800, 1000, 1200, 1500]
 export const menzilAdim = (y: Yol) => MENZIL_KM.filter(k => k < yolKalan(y) - 10)
@@ -62,19 +62,19 @@ export function menzilOdak(sigsin = true) {
   const u = yolNokta(y, son)
   const p: number[][] = [yolNokta(y, bas), ...y.p.filter((_, i) => y.kum[i] > bas && y.kum[i] < son), u]
   if (menzilKalan(y) !== null)
-    mz.isaret = L.circleMarker([u[0], u[1]], {
+    mz.isaret = M.map.daireEkle([u[0], u[1]], {
       radius: 7,
       color: "#fff",
       weight: 3,
       fillColor: "#F59E0B",
       fillOpacity: 1,
       interactive: false,
-    }).addTo(M.map)
+    })
   if (!sigsin) return
   takipBirak()
   sigdir(sinir(p), 175, { maxZoom: 14 })
 }
-export const sinir = (p: number[][]): L.LatLngBoundsExpression => {
+export const sinir = (p: number[][]): SinirGirdi => {
   const la = p.map(x => x[0])
   const lo = p.map(x => x[1])
   return [

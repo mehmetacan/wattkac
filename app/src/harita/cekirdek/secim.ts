@@ -1,5 +1,5 @@
 // İstasyon seçimi, işaret grubu ve listeye dönüş.
-import type L from "leaflet"
+import type { EnBoy } from "@/lib/vektorHarita"
 import { an } from "@/lib/olay"
 import { mesafe } from "@/lib/konum"
 import { pretty } from "@/lib/metin"
@@ -14,7 +14,7 @@ import type { Durum, HIst } from "./tipler"
  * Listeye dönüş için istasyon açılmadan önceki harita görünümü, alt pencere konumu, liste kaydırması ve satır sayısı.
  * Geri dönünce harita oraya döner, böylece aynı liste gelir.
  */
-type Onceki = { c: L.LatLng; z: number; s: Durum; y: number; shown: number }
+type Onceki = { c: EnBoy; z: number; s: Durum; y: number; shown: number }
 let ONCEKI: Onceki | null = null
 /** Harita eski görünüme dönerken (hareket bitince) geri yüklenecek liste konumu. */
 let GERI: { y: number; shown: number } | null = null

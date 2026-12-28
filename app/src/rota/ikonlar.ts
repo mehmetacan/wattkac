@@ -1,13 +1,13 @@
-// Plan haritasının işaretleri. Aynı görünümlü ikon bir kez kurulur: her çizimde yeni ikon, işaretin DOM'unu yeniden kurdurur.
-import L from "leaflet"
+// Plan haritasının işaretleri. Aynı görünümlü ikon bir kez kurulur.
 import { markaStili, shortName } from "@/lib/marka"
+import type { IkonAyar } from "@/lib/vektorHarita"
 import type { Alt } from "@/motor/plan"
 
 const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ESC[c] ?? c)
 
-function onbellekli(kur: (k: string) => L.DivIcon) {
-  const m = new Map<string, L.DivIcon>()
+function onbellekli(kur: (k: string) => IkonAyar) {
+  const m = new Map<string, IkonAyar>()
   return (k: string) => {
     const i = m.get(k) ?? kur(k)
     m.set(k, i)
@@ -16,26 +16,25 @@ function onbellekli(kur: (k: string) => L.DivIcon) {
 }
 
 /** Yalnızca HTML'den oluşan, boyutu içeriğe göre olan ikon. */
-const html = (h: string) => L.divIcon({ className: "", iconSize: [0, 0], html: h })
+const html = (h: string): IkonAyar => ({ className: "", iconSize: [0, 0], html: h })
 
 const durak = onbellekli(k => {
   const [n, on] = k.split("|")
-  return L.divIcon({
+  return {
     className: "",
     html: `<div class="wk-durak${on === "1" ? " on" : ""}">${n}</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
-  })
+  }
 })
 export const durakIkon = (n: number, on: boolean) => durak(`${n}|${on ? 1 : 0}`)
 
-const uc = (son: boolean) =>
-  L.divIcon({
-    className: "",
-    html: `<div class="wk-uc${son ? " son" : ""}"></div>`,
-    iconSize: [20, 20],
-    iconAnchor: [10, 10],
-  })
+const uc = (son: boolean): IkonAyar => ({
+  className: "",
+  html: `<div class="wk-uc${son ? " son" : ""}"></div>`,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
 export const BAS_IKON = uc(false)
 export const SON_IKON = uc(true)
 
