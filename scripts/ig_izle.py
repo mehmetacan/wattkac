@@ -17,10 +17,15 @@ ADAY = os.path.join(ROOT, "data/ig_adaylar.json")
 MEDYA = os.path.join(ROOT, "media/ig_adaylar")
 ANAHTAR = re.compile(
     r"indirim|kampanya|f[ıi]rsat|bonus|puan|iade|hediye|[üu]cretsiz|kupon|\bkod\b|tl\s*/\s*kwh|kwh|%\s?\d|\d\s?%|"
-    r"tarife|fiyat|bedava|avantaj",
+    r"tarife|fiyat|bedava|avantaj|y[ıi]lba[şs][ıi]|yeni\s*y[ıi]l|paket|nakit|\bmil\b|cashback|sabit|[öo]zel|\btl\b|₺",
     re.I,
 )
-ILK_GORUS_SAAT = 48  # hesap ilk kez okunduğunda yalnızca son 48 saatin gönderileri aday olur
+SARJ_ANAHTAR = re.compile(
+    r"[şs]arj|kwh|elektrikli|\bac\b|\bdc\b|zes|trugo|e[şs]arj|voltrun|ovolt|otopriz|\bwat\b|astor|en\s*yak[ıi]t|"
+    r"rotawatt|shell\s*recharge|ultra[şs]arj",
+    re.I,
+)
+ILK_GORUS_SAAT = 168  # hesap ilk kez okunduğunda son 7 günün gönderileri aday olur
 SAKLA_GUN = 30  # işlenmiş aday ve görselleri bu kadar gün tutulur
 
 
@@ -45,7 +50,7 @@ def yaz(p, veri):
 def kesif(kullanici):
     alan = (
         f"business_discovery.username({kullanici})"
-        "{username,name,followers_count,media.limit(8)"
+        "{username,name,followers_count,media.limit(12)"
         "{id,caption,timestamp,permalink,media_type,media_url,thumbnail_url,children{media_type,media_url,thumbnail_url}}}"
     )
     q = urllib.parse.urlencode({"fields": alan, "access_token": TOKEN})
@@ -75,7 +80,7 @@ def gorseller(m, mid):
     os.makedirs(MEDYA, exist_ok=True)
     kaynak = []
     if m.get("media_type") == "CAROUSEL_ALBUM":
-        for c in (m.get("children") or {}).get("data", [])[:4]:
+        for c in (m.get("children") or {}).get("data", [])[:6]:
             kaynak.append(c.get("media_url") if c.get("media_type") == "IMAGE" else c.get("thumbnail_url"))
     else:
         kaynak.append(m.get("media_url") if m.get("media_type") == "IMAGE" else m.get("thumbnail_url"))
@@ -132,7 +137,10 @@ def main():
             if ilk and simdi() - zaman > dt.timedelta(hours=ILK_GORUS_SAAT):
                 continue
             metin = m.get("caption") or ""
-            if not ANAHTAR.search(metin):
+            filtre = h.get("filtre")
+            if filtre == "sarj" and not SARJ_ANAHTAR.search(metin):
+                continue
+            if filtre == "anahtar" and not ANAHTAR.search(metin):
                 continue
             aday["adaylar"].append(
                 {

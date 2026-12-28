@@ -114,6 +114,7 @@
    "kullanici": "shellturkiye",
    "kurum": "Shell Türkiye",
    "tur": "resmi",
+   "filtre": "sarj",
    "aktif": true
   },
   {
@@ -135,16 +136,16 @@
    "aktif": true
   },
   {
-   "kullanici": "beefull_energy",
+   "kullanici": "beefullcom",
    "kurum": "Beefull",
    "tur": "resmi",
-   "aktif": false,
-   "not": "Kullanıcı adı bulunamadı; doğrusunu panelden yazıp Takipte'yi açın"
+   "aktif": true
   },
   {
    "kullanici": "opet",
    "kurum": "Opet",
    "tur": "resmi",
+   "filtre": "sarj",
    "aktif": false,
    "not": "Kullanıcı adı bulunamadı; doğrusunu panelden yazıp Takipte'yi açın"
   },
@@ -158,6 +159,7 @@
    "kullanici": "token.flex",
    "kurum": "TokenFlex",
    "tur": "resmi",
+   "filtre": "sarj",
    "aktif": true
   },
   {
@@ -170,6 +172,20 @@
    "kullanici": "ksarj.tr",
    "kurum": "K-Şarj",
    "tur": "resmi",
+   "aktif": true
+  },
+  {
+   "kullanici": "garantibbva",
+   "kurum": "Garanti BBVA",
+   "tur": "resmi",
+   "filtre": "sarj",
+   "aktif": true
+  },
+  {
+   "kullanici": "qnb",
+   "kurum": "QNB",
+   "tur": "resmi",
+   "filtre": "sarj",
    "aktif": true
   }
  ]
