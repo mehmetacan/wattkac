@@ -1,0 +1,75 @@
+{
+  "grup": "2027-01-09-asistan-espri",
+  "dosya": "2027-01-09_asistan_espri.mp4",
+  "kapak_ms": 900,
+  "zaman": "2027-01-09T19:00:00+03:00",
+  "kuyruk_basligi": "Reels · Hem açım hem şarj %18 mi? WattKaç Asistan (13 sn)",
+  "kaynaklar": [
+    {
+      "ad": "WattKaç Harita ve Asistan",
+      "url": "https://wattkac.com/harita/",
+      "tur": "resmi"
+    }
+  ],
+  "sahneler": [
+    {
+      "tip": "acilis",
+      "sure": 2.8,
+      "chip": "Uzun yolda klasik an",
+      "baslik": "Hem açım hem",
+      "vurgu": "şarj %18 mi?",
+      "alt": "5 uygulama açıp panikleme. Tek cümle yeter."
+    },
+    {
+      "tip": "kart",
+      "sure": 3.6,
+      "renk": "#0E7490",
+      "logo": null,
+      "ad": "✨ WattKaç Asistan",
+      "chip": "Yaz ya da mikrofona söyle",
+      "buyuk": "Tek cümle!",
+      "alt_baslik": "Sen derdini anlat, o planlasın",
+      "aciklama": "\"Ankara'ya gidiyorum, şarjım %25,\nyolda kahve içip ucuza şarj edeyim.\"",
+      "satirlar": [
+        ["🎙️ Sesli veya yazılı", "", "Tek dokunuş"],
+        ["🧠 Eksik bilgi mi var?", "", "Kendi sorar"]
+      ],
+      "dipnot": "Direksiyonda bakma; yan koltuk baksın ya da park et."
+    },
+    {
+      "tip": "kart",
+      "sure": 3.8,
+      "renk": "#F07C22",
+      "logo": null,
+      "ad": "Saniyeler içinde",
+      "chip": "Sürpriz yok · panik yok",
+      "buyuk": "Rota hazır",
+      "alt_baslik": "Durak, süre ve maliyet tek ekranda",
+      "satirlar": [
+        ["⚡ En uygun duraklar", "", "Fiyatıyla"],
+        ["⏱️ Süre + maliyet", "", "Anında hesap"],
+        ["🗺️ Tek tıkla aç", "", "Google Haritalar"]
+      ],
+      "dipnot": "Yan koltuk artık 'şarj biter mi?' diye sormaz 😄"
+    },
+    {
+      "tip": "kapanis",
+      "sure": 2.8,
+      "baslik": "Asistanı dene,",
+      "vurgu": "yola rahat çık!",
+      "chip": "Harita → ✨ Asistan",
+      "alt": "wattkac.com",
+      "kaynak": "wattkac.com/harita"
+    }
+  ],
+  "aciklama": "😅 \"Hem karnımız aç hem şarj %18, nerede duracağız?\"\nUzun yolda 5 farklı uygulama arasında kaybolma devri bitti!\n\n✨ WattKaç Asistan'a sadece ne istediğini yaz ya da mikrofona basıp söyle:\n🎙️ \"Ankara'ya gidiyorum, şarjım %25, yolda kahve içip ucuza şarj edeyim.\"\n\nSaniyeler içinde:\n⚡ En uygun şarj duraklarını fiyatıyla çıkarır\n⏱️ Süre ve yaklaşık maliyeti hesaplar\n🗺️ İstersen haritada, rota planında ya da tek tıkla Google Haritalar'da açar\n\n👉 Dene: wattkac.com → Harita → ✨ Asistan\n🅿️ Direksiyondayken telefona bakma; yan koltuk baksın ya da park et.\n\n💬 Sen Asistan'a ilk ne sorardın? Yorumda yaz 👇 Yolda sürekli 'şarj biter mi?' diyen arkadaşına gönder 🔖",
+  "hashtagler": [
+    "elektrikliaraç",
+    "şarjistasyonu",
+    "uzunyol",
+    "rotaplanlama",
+    "yapayzeka",
+    "togg",
+    "wattkac"
+  ]
+}
