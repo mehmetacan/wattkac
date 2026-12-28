@@ -18,6 +18,8 @@ export function noronButcesi(env) {
 const ARTIR =
   "INSERT INTO analiz (gun, olay, deger, sayi) VALUES (?, ?, '', ?) ON CONFLICT (gun, olay, deger) DO UPDATE SET sayi = sayi + excluded.sayi RETURNING sayi"
 
+const ilkSayi = r => r.results[0]?.sayi ?? 0
+
 /**
  * İsteği sayar; günlük istek ya da nöron bütçesi dolduysa true. Sayılamıyorsa da true: bütçe bilinmeden harcanmaz.
  * Veritabanı hiç bağlı değilse (deneme sunucusu) sayılmaz.
@@ -25,11 +27,13 @@ const ARTIR =
 export async function butceDoldu(env) {
   if (!env.DB) return false
   try {
-    const [n, y] = await env.DB.batch([
-      env.DB.prepare(ARTIR).bind(gunTR(), "asistan", 1),
+    const [a, y] = await env.DB.batch([
+      env.DB.prepare("SELECT sayi FROM analiz WHERE gun = ? AND olay = 'asistan' AND deger = ''").bind(gunTR()),
       env.DB.prepare("SELECT sayi FROM analiz WHERE gun = ? AND olay = 'asistan_noron' AND deger = ''").bind(gunUTC()),
     ])
-    return (n.results[0]?.sayi ?? 0) > GUNLUK || (y.results[0]?.sayi ?? 0) >= noronButcesi(env)
+    if (ilkSayi(a) >= GUNLUK || ilkSayi(y) >= noronButcesi(env)) return true
+    const r = await env.DB.prepare(ARTIR).bind(gunTR(), "asistan", 1).first()
+    return (r?.sayi ?? 0) > GUNLUK
   } catch {
     return true
   }

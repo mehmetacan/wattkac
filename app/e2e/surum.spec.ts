@@ -53,6 +53,19 @@ test.describe("Açık kalan uygulama", () => {
     await expect(eskiSayfa(page)).toHaveCount(1)
   })
 
+  test("gizli bölümde açık istasyon varken yeni sürüm yenilenir", async ({ page }) => {
+    await haritaAc(page)
+    await listeyiAc(page)
+    await page.locator(".stn").first().click()
+    await expect(page.locator(".dhead")).toBeVisible()
+    await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
+    await expect(page.locator(".ksatir").first()).toBeVisible()
+    await isaretle(page)
+    await sunucuda(page, YENI)
+    await oneGel(page)
+    await expect(eskiSayfa(page)).toHaveCount(0)
+  })
+
   for (const { ad, dokun, kalan } of [
     { ad: "yavaş bağlantıda eski kopya açıldıysa kendiliğinden yenilenir", dokun: false, kalan: 0 },
     { ad: "eski kopya açılınca ekrana dokunulduysa yenilenmez", dokun: true, kalan: 1 },

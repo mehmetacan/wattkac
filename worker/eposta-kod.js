@@ -63,6 +63,13 @@ export async function davetPayiAl(env, adet) {
   return Boolean(r)
 }
 
+/** Toplu gönderim servis tarafından tümden reddedildiyse ayrılan günlük davet payı geri verilir. */
+export async function davetPayiIade(env, adet) {
+  await env.DB.prepare("UPDATE kod_sinir SET n = MAX(0, n - ?1) WHERE anahtar = ?2")
+    .bind(adet, "g" + gunTR())
+    .run()
+}
+
 async function gonderilebilir(request, env, adres) {
   const ip = request.headers.get("cf-connecting-ip") || ""
   return (

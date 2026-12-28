@@ -323,7 +323,10 @@ export function yanitiBirlestir(metin, bag) {
   if (!once) return metin
   const yanit = metin.slice(i + AYRAC.length)
   const n = yuzdesi(hazirla(yanit).s)
-  if (n !== null) return `${once}. Çıkış şarjım yüzde ${n}`
+  if (n !== null) {
+    const o = yerelAnla(once, bag).komut
+    return o.yeter && !o.varis ? `${once}. Şarjım yüzde ${n}` : `${once}. Çıkış şarjım yüzde ${n}`
+  }
   const { komut, guven } = yerelAnla(yanit, bag)
   const yeni = guven === 1 && (komut.varis || komut.sarj === null)
   return yeni && yerelAnla(once, bag).komut.varis ? yanit : `${once}. ${yanit}`

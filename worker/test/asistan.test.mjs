@@ -248,6 +248,18 @@ describe("asistan: yapay zekânın atladıkları", () => {
     const k = await coz("bana bugün en kârlı yer neresiymiş söylesene", { niyet: "FIND_CAMPAIGN" })
     expect(k.komut).toMatchObject({ banka: [], kampanya: true })
   })
+
+  test("doğrulama ondalıklı sayıyı, kısa il adını ve marka takma adını korur", async () => {
+    const a = await coz("Urfa çevresinde 1,5 km içinde Supercharger harici yer bakıyorum", {
+      niyet: "SEARCH_LOCATION",
+      yer: "Şanlıurfa",
+      yakinKm: 1.5,
+      agHaric: ["Tesla"],
+    })
+    expect(a.komut).toMatchObject({ yer: "Şanlıurfa", yakinKm: 1.5, agHaric: ["Tesla"] })
+    const b = await coz("500 metre yakınımdaki yerlere bir baksana", { niyet: "SEARCH_NEARBY", yakinKm: 0.5 })
+    expect(b.komut).toMatchObject({ yakinKm: 0.5 })
+  })
 })
 
 const sorYol = async metin => (await sor(ai(new Error("yok")), {}, { metin, s: 2 })).j

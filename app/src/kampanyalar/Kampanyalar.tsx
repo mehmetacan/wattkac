@@ -1,5 +1,5 @@
 // Kampanyalar sayfası (/kampanya/): "Şarj ağları", "Bankalar" ve "Diğer" sekmeleri, arama, süzgeçler ve kapanan satırlar.
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import { TipDugme } from "@/components/ipucu"
 import { IC, U } from "@/components/simge"
@@ -36,15 +36,21 @@ const BOS_SECIM = { banka: new Set<string>(), ag: new Set<string>() }
 /** Sayfa durumu adres çubuğuyla eşit tutulur (geri/ileri ve paylaşılan bağlantı aynı görünümü açar). */
 function useDurum(yaz: boolean) {
   const [S, setS] = useState<Durum>(hashOku)
+  const yazilacak = useRef(false)
   useEffect(() => {
-    if (yaz) hashYaz(S)
+    if (yaz && yazilacak.current) hashYaz(S)
+    yazilacak.current = false
   }, [S, yaz])
   useEffect(() => {
     const f = () => setS(hashOku())
+    f()
     addEventListener("hashchange", f)
     return () => removeEventListener("hashchange", f)
   }, [])
-  const degis = useCallback((f: (s: Durum) => Partial<Durum>) => setS(s => ({ ...s, ...f(s) })), [])
+  const degis = useCallback((f: (s: Durum) => Partial<Durum>) => {
+    yazilacak.current = true
+    setS(s => ({ ...s, ...f(s) }))
+  }, [])
   return [S, degis] as const
 }
 

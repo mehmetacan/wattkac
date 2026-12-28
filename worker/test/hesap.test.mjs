@@ -137,7 +137,7 @@ describe("hesap", () => {
   test("geçersiz kimlik jetonları reddedilir", async () => {
     const w = await worker()
     const env = ortam({ GOOGLE_CLIENT_ID: ISTEMCI })
-    googleAnahtarlari()
+    const ag = googleAnahtarlari()
     const dene = async kimlik => (await istek(w, env, "/api/hesap/giris", { govde: { kimlik } })).durum
     expect(await dene("a.b")).toBe(401)
     expect(await dene("!.!.!")).toBe(401)
@@ -147,6 +147,9 @@ describe("hesap", () => {
     expect(await dene(await jeton({ iss: "kotu" }))).toBe(401)
     expect(await dene(await jeton({}, { alg: "none", kid: "k1" }))).toBe(401)
     expect(await dene(await jeton({}, { alg: "RS256", kid: "yok" }))).toBe(401)
+    const once = ag.length
+    expect(await dene(await jeton({}, { alg: "RS256", kid: "yok2" }))).toBe(401)
+    expect(ag.length).toBe(once)
     const bozuk = (await jeton()).slice(0, -4) + "AAAA"
     expect(await dene(bozuk)).toBe(401)
   })

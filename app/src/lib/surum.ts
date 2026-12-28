@@ -19,14 +19,16 @@ export function birKezYenile() {
 /** Sayfadaki derlenmiş dosyalar (adlarında içerik özeti var). */
 const dosyalar = (html: string) => new Set(html.match(/\/app-assets\/[\w.-]+/g))
 
+const gorunur = (e: Element) => (typeof e.checkVisibility === "function" ? e.checkVisibility() : true)
+
 /** Yenilenince kaybolacak bir iş sürüyor mu: rota planı, yol üstü, açık istasyon ya da yer, pencere, yazılmış metin. */
 function mesgul() {
   if (location.pathname.startsWith("/rota/")) return true
-  if (document.querySelector("dialog[open], #sh-mz, .sheet.det, .yerk")) return true
+  if ([...document.querySelectorAll("dialog[open], #sh-mz, .sheet.det, .yerk")].some(gorunur)) return true
   const alanlar = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
     "textarea, input:not([type=range], [type=checkbox], [type=radio])",
   )
-  return [...alanlar].some(e => e.value !== "")
+  return [...alanlar].some(e => e.value !== "" && gorunur(e))
 }
 
 async function denetle(yol: string, eski: Set<string>, birak = () => false) {

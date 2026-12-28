@@ -47,14 +47,18 @@ test("geri tuşu önceki bölüme döner, sayfa yenilenmez", async ({ page }) =>
   expect(await yenilenmedi(page)).toBe(true)
 })
 
-test("Profilim'de seçilen kart, açık kalan Kampanyalar bölümüne yansır", async ({ page }) => {
-  await kampanyaAc(page)
-  await expect(page.locator("#q-setup")).toBeVisible()
+async function kartSec(page: Page, ad: string) {
   await page.getByRole("link", { name: "Profilim", exact: true }).click()
   await page.getByRole("button", { name: "Kartlarım", exact: true }).click()
   const d = page.getByRole("dialog", { name: "Kartlarım" })
-  await d.getByRole("checkbox", { name: "Garanti BBVA" }).click()
+  await d.getByRole("checkbox", { name: ad }).click()
   await d.getByRole("button", { name: "Tamam" }).click()
+}
+
+test("Profilim'de seçilen kart, açık kalan Kampanyalar bölümüne yansır", async ({ page }) => {
+  await kampanyaAc(page)
+  await expect(page.locator("#q-setup")).toBeVisible()
+  await kartSec(page, "Garanti BBVA")
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
   await expect(page.locator("#q-setup")).toHaveCount(0)
 })
@@ -138,4 +142,22 @@ test("harita oynatılır oynatılmaz bölüm değişirse dönüşte istasyonlar 
   await bolumler(page).getByRole("link", { name: "Harita" }).click()
   await page.waitForTimeout(600)
   expect(await isaretler(page).count()).toBeGreaterThan(5)
+})
+
+test("Profilim'den #bana=1 bağlantısı açık kalan Kampanyalar'da süzgeci korur", async ({ page }) => {
+  await kampanyaAc(page)
+  await kartSec(page, "Garanti BBVA")
+  await page.locator("#p-go").click()
+  await expect(page).toHaveURL(/\/kampanya\/#bana=1$/)
+  await expect(page.getByRole("button", { name: /Bana uyan/ })).toHaveAttribute("aria-pressed", "true")
+})
+
+test("açık pencere başka bölüme geçince kapanır", async ({ page }) => {
+  await haritaAc(page)
+  await page.getByRole("link", { name: "Profilim", exact: true }).click()
+  await page.getByRole("button", { name: "Kartlarım", exact: true }).click()
+  await expect(page.getByRole("dialog", { name: "Kartlarım" })).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(/\/harita\/$/)
+  expect(await page.evaluate(() => document.querySelectorAll("dialog[open]").length)).toBe(0)
 })

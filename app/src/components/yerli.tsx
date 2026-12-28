@@ -32,6 +32,9 @@ export function usePencere(acik: boolean, kapat: () => void, o: { ilkOdak?: stri
       d.showModal()
       if (ilkOdak) d.querySelector<HTMLElement>(ilkOdak)?.focus()
     } else if (!acik && d.open) d.close()
+    return () => {
+      if (d.open) d.close()
+    }
   }, [acik, ilkOdak])
   const kapandi = useEffectEvent(kapat)
   useEffect(() => {

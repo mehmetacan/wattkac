@@ -1,5 +1,6 @@
-import { describe, expect, test } from "vitest"
+import { describe, expect, test, vi } from "vitest"
 import type { Arac, Istasyon } from "../veri"
+import { sapmaAl } from "./aday"
 import { coz, molaDisi } from "./coz"
 import { enerji } from "./enerji"
 import { ADIM } from "./profil"
@@ -193,5 +194,48 @@ describe("mola saati", () => {
     expect(pl?.dur.map(d => d.x.s.id)).toContain("gec")
     expect(pl?.saatsiz).toBeFalsy()
     expect(coz(D(600), "ucuz")?.saatsiz).toBe(true)
+  })
+})
+
+describe("sapmaAl", () => {
+  test("AbortSignal.any olmayan eski tarayıcıda da sapmayı hesaplar", async () => {
+    const eskiAny = AbortSignal.any
+    Object.defineProperty(AbortSignal, "any", { value: undefined, configurable: true })
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ ok: true, l: [[1.2, 2]] }),
+      }),
+    )
+    const yol: Yol = {
+      p: [
+        [39, 32],
+        [39.1, 32.1],
+      ],
+      km: 14,
+      dk: 10,
+      t: null,
+      nok: [],
+      ara: [],
+      kum: [0, 14_000],
+      m: new Map([["s1", [1000, 200]]]),
+      L: 14_000,
+      pr: { pos: [0, 14_000], h: [0, 0], ts: [0, 600], yk: false },
+    }
+    const sapC = new Map<string, [number, number] | false>()
+    try {
+      await sapmaAl(yol, [istasyon("s1")], {
+        sap: 5,
+        bir: 0,
+        sapC,
+        haber: () => {},
+        sinyal: new AbortController().signal,
+      })
+    } finally {
+      Object.defineProperty(AbortSignal, "any", { value: eskiAny, configurable: true })
+      vi.unstubAllGlobals()
+    }
+    expect(sapC.get("s1")).toEqual([1.2, 2])
   })
 })

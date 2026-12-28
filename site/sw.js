@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v114"
+const SURUM = "wk-v115"
 const KABUK = [
   "./",
   "./harita/",
@@ -90,7 +90,7 @@ async function sayfaAl(e) {
     .catch(() => null)
   // Kopya açıldıktan sonra gelen yanıt da saklansın diye işçi açık tutulur
   e.waitUntil(ag)
-  const h = yenile(req) ? null : await caches.match(req)
+  const h = yenile(req) ? null : await caches.match(req, { ignoreSearch: true })
   const r = await (h ? Promise.race([ag, bekle(SAYFA_BEKLE_MS)]) : ag)
   return r || h || (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./")) || Response.error()
 }
