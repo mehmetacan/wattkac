@@ -2,27 +2,27 @@
 // oraya gidilebilir ya da kaydedilebilir. İstasyon iğnesinde, açılır pencerede ve düğmelerde başlamaz; parmak kayarsa
 // ya da harita oynarsa iptal olur. Android'in uzun basışta ve Leaflet'in iOS'ta ürettiği contextmenu, pencere zaten
 // açıksa yok sayılır.
-import L from "leaflet"
+import type { EnBoy, HaritaIsareti, IkonAyar, VektorHarita } from "@/lib/vektorHarita"
 import { M, degisti } from "./depo"
 
 const SURE_MS = 550
 const OYNAMA_PX = 10
-const HARIC = ".leaflet-marker-icon, .leaflet-popup, .leaflet-control"
+const HARIC = ".maplibregl-marker, .maplibregl-popup, .maplibregl-ctrl"
 
 const haric = (t: EventTarget | null) => t instanceof Element && !!t.closest(HARIC)
 
-let igne: L.Marker | null = null
-const IKON = L.divIcon({
+let igne: HaritaIsareti | null = null
+const IKON: IkonAyar = {
   className: "yerpin",
   html: `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-pin"/></svg>`,
   iconSize: [40, 40],
   iconAnchor: [20, 38],
-})
+}
 
-function noktaAc(ll: L.LatLng) {
+function noktaAc(ll: EnBoy) {
   if (M.nokta || !M.map) return
   M.nokta = { lat: +ll.lat.toFixed(6), lon: +ll.lng.toFixed(6) }
-  igne = L.marker(ll, { interactive: false, keyboard: false, zIndexOffset: 2000, icon: IKON }).addTo(M.map)
+  igne = M.map.isaretEkle(ll, { interactive: false, zIndexOffset: 2000, icon: IKON })
   navigator.vibrate?.(15)
   degisti()
 }
@@ -36,7 +36,7 @@ export function noktaKapat() {
 }
 
 /** Dokunmatik ekranda basılı tutma. */
-function dokunma(map: L.Map) {
+function dokunma(map: VektorHarita) {
   const el = map.getContainer()
   let zaman = 0
   let bas: { x: number; y: number } | null = null
@@ -64,7 +64,7 @@ function dokunma(map: L.Map) {
 }
 
 /** Basılı tutma ve sağ tık dinleyicilerini haritaya bağlar (bir kez). */
-export function basiliTut(map: L.Map) {
+export function basiliTut(map: VektorHarita) {
   dokunma(map)
   map.on("contextmenu", e => {
     if (!haric(e.originalEvent.target)) noktaAc(e.latlng)

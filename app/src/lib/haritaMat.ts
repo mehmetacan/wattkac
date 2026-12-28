@@ -1,0 +1,170 @@
+// Harita matematiği ve ortak türler: Web Mercator izdüşümü, piksel, sınır kutusu ve katman grubu.
+
+export type EnBoy = { lat: number; lng: number }
+export type KonumGirdi = [number, number] | EnBoy
+export type SinirGirdi = [[number, number], [number, number]] | Sinir
+
+/** İki boyutlu piksel noktası (kümeleme, kamera kaydırması ve çizgi mesafesi). */
+export class Piksel {
+  x: number
+  y: number
+  constructor(x: number, y: number) {
+    this.x = x
+    this.y = y
+  }
+  add([dx, dy]: [number, number]) {
+    return new Piksel(this.x + dx, this.y + dy)
+  }
+}
+
+/** İki nokta arasındaki doğru parçasına olan en kısa piksel uzaklığı. */
+export function parcaMesafesi(p: Piksel, a: Piksel, b: Piksel) {
+  let dx = b.x - a.x
+  let dy = b.y - a.y
+  const kare = dx * dx + dy * dy
+  let t = kare ? ((p.x - a.x) * dx + (p.y - a.y) * dy) / kare : 0
+  t = Math.max(0, Math.min(1, t))
+  dx = p.x - (a.x + t * dx)
+  dy = p.y - (a.y + t * dy)
+  return Math.hypot(dx, dy)
+}
+
+/** Coğrafi sınır kutusu (güney, batı, kuzey, doğu). */
+export class Sinir {
+  s: number
+  w: number
+  n: number
+  e: number
+  constructor(s: number, w: number, n: number, e: number) {
+    this.s = s
+    this.w = w
+    this.n = n
+    this.e = e
+  }
+  contains(k: KonumGirdi) {
+    const { lat, lng } = konum(k)
+    return lat >= this.s && lat <= this.n && lng >= this.w && lng <= this.e
+  }
+  pad(oran: number) {
+    const dLa = (this.n - this.s) * oran
+    const dLo = (this.e - this.w) * oran
+    return new Sinir(this.s - dLa, this.w - dLo, this.n + dLa, this.e + dLo)
+  }
+  equals(b: Sinir) {
+    return (
+      Math.abs(this.s - b.s) < 1e-6 &&
+      Math.abs(this.w - b.w) < 1e-6 &&
+      Math.abs(this.n - b.n) < 1e-6 &&
+      Math.abs(this.e - b.e) < 1e-6
+    )
+  }
+}
+
+/** Nokta listesinden sınır kutusu. */
+export function sinirKutusu(noktalar: [number, number][]): Sinir {
+  let s = Infinity
+  let w = Infinity
+  let n = -Infinity
+  let e = -Infinity
+  for (const [la, lo] of noktalar) {
+    if (la < s) s = la
+    if (la > n) n = la
+    if (lo < w) w = lo
+    if (lo > e) e = lo
+  }
+  return new Sinir(s, w, n, e)
+}
+
+export function konum(k: KonumGirdi): EnBoy {
+  return Array.isArray(k) ? { lat: k[0], lng: k[1] } : k
+}
+
+const ENLEM_SINIR = 85.05112878
+/** Web Mercator (EPSG:3857) dünya pikseli: 256 * 2^z ölçeği (kümeleme ve kamera hesabı). */
+export function merProj(k: KonumGirdi, z: number) {
+  const { lat, lng } = konum(k)
+  const olcek = 256 * 2 ** z
+  const x = ((lng + 180) / 360) * olcek
+  const rad = (Math.max(-ENLEM_SINIR, Math.min(ENLEM_SINIR, lat)) * Math.PI) / 180
+  const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * olcek
+  return new Piksel(x, y)
+}
+
+export function merUnproj(p: Piksel, z: number): EnBoy {
+  const olcek = 256 * 2 ** z
+  const lng = (p.x / olcek) * 360 - 180
+  const n = Math.PI - (2 * Math.PI * p.y) / olcek
+  const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)))
+  return { lat, lng }
+}
+
+export type IkonAyar = {
+  className?: string
+  html: string
+  iconSize?: [number, number]
+  iconAnchor?: [number, number]
+}
+
+export type IsaretAyar = {
+  icon: IkonAyar
+  title?: string
+  zIndexOffset?: number
+  interactive?: boolean
+  onClick?: (e: MouseEvent) => void
+}
+
+export type CizgiAyar = {
+  color: string
+  weight: number
+  opacity?: number
+  dashArray?: string
+}
+
+export type DaireAyar = {
+  radius: number
+  color: string
+  weight: number
+  fillColor: string
+  fillOpacity?: number
+  interactive?: boolean
+  onClick?: (e: MouseEvent) => void
+}
+
+export type HaritaOge = { remove: () => void }
+
+/** Bir grup harita öğesini (işaret, çizgi, daire) tek seferde temizlemek için. */
+export class KatmanGrubu implements HaritaOge {
+  private ogeler = new Set<HaritaOge>()
+  add<T extends HaritaOge>(o: T) {
+    this.ogeler.add(o)
+    return o
+  }
+  removeItem(o: HaritaOge) {
+    o.remove()
+    this.ogeler.delete(o)
+  }
+  clear() {
+    for (const o of this.ogeler) o.remove()
+    this.ogeler.clear()
+  }
+  remove() {
+    this.clear()
+  }
+}
+
+export type SigdirAyar = {
+  padding?: [number, number]
+  paddingTopLeft?: [number, number]
+  paddingBottomRight?: [number, number]
+  maxZoom?: number
+  animate?: boolean
+}
+
+export type HaritaAyar = {
+  merkez: [number, number]
+  zoom: number
+  minZoom?: number
+  maxZoom?: number
+  zoomDugmesi?: boolean
+  atif?: boolean
+}

@@ -1,7 +1,7 @@
 // Haritadaki istasyon işaretleri: ekrandaki istasyonlar yakınlık düzeyine göre gruplanır, değişmeyen işaretlere dokunulmaz.
-import L from "leaflet"
 import { brandStyle, shortName } from "@/lib/marka"
 import { esc, pretty, siniflar } from "@/lib/metin"
+import type { HaritaIsareti, KatmanGrubu, Piksel, VektorHarita } from "@/lib/vektorHarita"
 import { saatli } from "@/motor/kampanya"
 import { E, M } from "./depo"
 import { campKinds } from "./hesap"
@@ -34,11 +34,11 @@ function merkez(g: Grup) {
 }
 
 /** İzdüşüm pikselinde (kaydırmayla değişmez) birbirine yakın istasyonlar tek grup olur. */
-function gruplar(liste: [HIst, L.Point][], z: number) {
+function gruplar(liste: [HIst, Piksel][], z: number) {
   const R = yaricap(z)
   const izgara = new Map<string, Grup[]>()
   const out: Grup[] = []
-  const bul = (p: L.Point, cx: number, cy: number) => {
+  const bul = (p: Piksel, cx: number, cy: number) => {
     for (let i = -1; i <= 1; i++)
       for (let j = -1; j <= 1; j++)
         for (const g of izgara.get(`${cx + i}:${cy + j}`) || [])
@@ -97,7 +97,7 @@ function grupHtml(g: Grup, sec: boolean) {
   return `<div class="mkw"><div class="mk grp ${sec ? "sel" : ""} ${g.items.length > 99 ? "big" : ""}" title="${g.items.length} istasyon">${n}<span class="sw">${sw}</span></div></div>`
 }
 
-type Isaret = { mk: L.Marker; g: Grup }
+type Isaret = { mk: HaritaIsareti; g: Grup }
 /** Çizili işaretler: anahtar = gruptaki istasyonlar ve seçili olup olmadığı. */
 const cizili = new Map<string, Isaret>()
 export const isaretGruplari = () => [...cizili.values()].map(x => x.g)
@@ -109,10 +109,10 @@ export const isaretTiklamasi = (f: (g: Grup) => void) => {
 }
 
 /** Ekranda (kenar payıyla) görünen istasyonlar ve izdüşüm pikselleri. */
-function ekrandakiler(map: L.Map, el: HTMLElement, z: number) {
+function ekrandakiler(map: VektorHarita, el: HTMLElement, z: number) {
   const w = el.clientWidth + EKRAN_PAYI
   const h = el.clientHeight + EKRAN_PAYI
-  const out: [HIst, L.Point][] = []
+  const out: [HIst, Piksel][] = []
   const acik = M.byId.get(M.sel ?? "")
   for (const s of acik && !M.filtered.includes(acik) ? [...M.filtered, acik] : M.filtered) {
     const p = map.latLngToContainerPoint([s.lat, s.lon])
@@ -126,7 +126,7 @@ export function renderMarkers() {
   const map = M.map
   const layer = M.layer
   if (!map || !layer || !E.map) return
-  const z = map.getZoom()
+  const z = Math.round(map.getZoom())
   const yeni = new Map<string, Grup>()
   for (const g of gruplar(ekrandakiler(map, E.map, z), z)) {
     const sec = g.items.some(s => s.id === M.sel)
@@ -134,29 +134,29 @@ export function renderMarkers() {
   }
   for (const [k, x] of cizili)
     if (!yeni.has(k)) {
-      layer.removeLayer(x.mk)
+      layer.removeItem(x.mk)
       cizili.delete(k)
     }
-  ekle(layer, yeni)
+  ekle(map, layer, yeni)
 }
 
-function ekle(layer: L.LayerGroup, yeni: Map<string, Grup>) {
+function ekle(map: VektorHarita, layer: KatmanGrubu, yeni: Map<string, Grup>) {
   for (const [k, g] of yeni) {
     if (cizili.has(k)) continue
     const sec = k.split("|")[1] === "1"
     const html = g.items.length === 1 ? tekHtml(g.items[0], sec) : grupHtml(g, sec)
-    const mk = L.marker([g.lat, g.lon], {
-      icon: L.divIcon({ html, className: "", iconSize: [0, 0] }),
-      keyboard: false,
-    })
-    mk.on("click", () => tikla(g))
-    mk.addTo(layer)
+    const mk = layer.add(
+      map.isaretEkle([g.lat, g.lon], {
+        icon: { html, className: "", iconSize: [0, 0] },
+        onClick: () => tikla(g),
+      }),
+    )
     cizili.set(k, { mk, g })
   }
 }
 
 /** Kampanya ya da profil değişince işaretler baştan çizilir (rozetler değişmiş olabilir). */
 export function isaretleriSil() {
-  M.layer?.clearLayers()
+  M.layer?.clear()
   cizili.clear()
 }

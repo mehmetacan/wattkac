@@ -91,7 +91,7 @@ async function bosYer(page: Page, n: { x: number; y: number }) {
           [-d, -d],
         ]) {
           const el = document.elementFromPoint(x0 + dx, y0 + dy)
-          if (el?.closest(".leaflet-container") && !el.closest(".leaflet-marker-icon, .leaflet-control"))
+          if (el?.closest(".maplibregl-map") && !el.closest(".maplibregl-marker, .maplibregl-ctrl"))
             return { x: x0 + dx, y: y0 + dy }
         }
       return null
@@ -182,11 +182,11 @@ test.describe("Harita", () => {
     await expect.poll(async () => (await kayitli(page)).map((x: { ad: string }) => x.ad)).toEqual(["Ev", "Annem"])
     // İstasyon iğnesinde basılı tutmak pencereyi açmaz
     const igne = await page.evaluate(() => {
-      for (const el of document.querySelectorAll(".leaflet-marker-pane .leaflet-marker-icon *")) {
+      for (const el of document.querySelectorAll(".maplibregl-marker *")) {
         const r = el.getBoundingClientRect()
         const x = r.x + r.width / 2
         const y = r.y + r.height / 2
-        if (r.width && document.elementFromPoint(x, y)?.closest(".leaflet-marker-icon")) return { x, y }
+        if (r.width && document.elementFromPoint(x, y)?.closest(".maplibregl-marker")) return { x, y }
       }
       return null
     })

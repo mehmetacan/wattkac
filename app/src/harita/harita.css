@@ -374,15 +374,39 @@
 
   /* Harita */
 
-  #map {
+  #map,
+  #map.maplibregl-map {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     background: var(--map-bg);
   }
 
-  .leaflet-container {
+  .maplibregl-map {
     font-family: inherit;
     background: var(--map-bg);
+  }
+
+  .wk-harita-yukleniyor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(110deg, #e9ecf0 25%, #f5f7fa 45%, #e9ecf0 65%);
+    background-size: 200% 100%;
+    animation: wk-harita-parla 1.3s ease-in-out infinite;
+  }
+
+  @keyframes wk-harita-parla {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: -100% 0;
+    }
   }
 
   .ov {
@@ -2562,8 +2586,8 @@
     }
   }
 
-  /* Leaflet denetimleri temaya uyar (döşemelere dokunulmaz): atıf ve yakınlaştırma da harita denetimleriyle aynı cam */
-  .leaflet-container .leaflet-control-attribution {
+  /* MapLibre denetimleri temaya uyar: atıf ve yakınlaştırma harita denetimleriyle aynı cam */
+  .maplibregl-map .maplibregl-ctrl-attrib {
     background: var(--glass);
     color: var(--txt2);
     border-radius: 6px 0 0;
@@ -2572,12 +2596,11 @@
     line-height: 1.5;
   }
 
-  .leaflet-container .leaflet-control-attribution a {
+  .maplibregl-map .maplibregl-ctrl-attrib a {
     color: var(--pri);
   }
 
-  .leaflet-touch .leaflet-bar,
-  .leaflet-bar {
+  .maplibregl-ctrl-group {
     border: 0;
     box-shadow:
       inset 0 0 0 1px var(--glass-line),
@@ -2586,22 +2609,16 @@
     overflow: hidden;
   }
 
-  .leaflet-bar a,
-  .leaflet-touch .leaflet-bar a {
+  .maplibregl-ctrl-group button {
     background: var(--glass);
     color: var(--on-glass);
     border-bottom: 1px solid var(--glass-line);
   }
 
-  .leaflet-bar a:hover,
-  .leaflet-bar a:focus {
+  .maplibregl-ctrl-group button:hover,
+  .maplibregl-ctrl-group button:focus {
     background: var(--glass-h);
     color: var(--on-glass);
-  }
-
-  .leaflet-bar a.leaflet-disabled {
-    background: var(--glass);
-    color: var(--mut);
   }
 
   /* Harita araması: üst sıradaki cam denetimlerle aynı biçimde alan. Odaklanınca telefonda akım düğmelerinin yerini alır;

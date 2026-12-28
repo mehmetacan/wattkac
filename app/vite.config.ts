@@ -20,9 +20,11 @@ const HARITA = /src[\\/]harita[\\/](?!asistan|semboller)/
 /** Planlayıcı: rota planı ve asistan yükler, harita açılırken indirilmez. */
 const PLAN = /src[\\/](motor[\\/]plan|rota[\\/](ayar|metin)\.|lib[\\/]rotaIstegi\.)/
 
-/** Haritanın ve rota planının ortak parçası: anlık durum, konum, Leaflet. */
-const MOTOR =
-  /src[\\/](motor[\\/]durum|lib[\\/](haritalar|guzergahBalon|balonYeri|cevre|konumIzni)\.)|node_modules[\\/](react-)?leaflet/
+/** Haritanın ve rota planının ortak parçası: anlık durum, konum. */
+const MOTOR = /src[\\/](motor[\\/]durum|lib[\\/](haritalar|guzergahBalon|balonYeri|cevre|konumIzni|vektorHarita)\.)/
+
+/** Vektör harita motoru (MapLibre GL): yalnızca harita ve rota planında yüklenir, önbellekte kalır. */
+const MAPLIBRE = /node_modules[\\/]maplibre-gl/
 
 /** Sınıf birleştirme tabloları yalnızca sitede geçen sınıflarla kurulur (cn build); içe aktarmalar değişmez. */
 const TABLO = path.resolve(import.meta.dirname, "node_modules/.cache/cn-tablo.js")
@@ -71,6 +73,7 @@ export default defineConfig({
             { name: "stil", test: /harita[\\/]harita\.css$/ },
             { name: "plan", minShareCount: 2, test: PLAN },
             { name: "motor", minShareCount: 2, test: MOTOR },
+            { name: "harita-motor", test: MAPLIBRE },
             { name: "harita", test: HARITA },
           ],
         },

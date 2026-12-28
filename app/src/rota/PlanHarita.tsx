@@ -1,56 +1,38 @@
-// Plan haritası: yol, uç noktalar, ara duraklar, şarj durakları, açık durağın alternatifleri ve yol yakınındaki istasyonlar.
-import { memo, use, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import L from "leaflet"
-import "leaflet/dist/leaflet.css"
-import {
-  CircleMarker,
-  MapContainer,
-  Marker,
-  Pane,
-  Polyline,
-  Popup,
-  TileLayer,
-  useMap,
-  useMapEvents,
-} from "react-leaflet"
+// Plan haritası (MapLibre GL + OpenFreeMap Liberty): yol, duraklar, alternatifler ve yol yakınındaki istasyonlar.
+import { memo, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { createPortal } from "react-dom"
+import "maplibre-gl/dist/maplibre-gl.css"
 import { Button } from "@/components/ui/button"
 import { saat, sayi } from "@/lib/bicim"
 import { yakinGuzergah } from "@/lib/guzergahBalon"
 import { pretty } from "@/lib/metin"
+import { KatmanGrubu, VektorHarita, sinirKutusu, type Piksel, type Sinir } from "@/lib/vektorHarita"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
-import { Balonlar, GriGuzergahlar } from "./Guzergahlar"
+import { useBalonlar, useGriGuzergahlar } from "./Guzergahlar"
 import { BAS_IKON, SON_IKON, adIkon, altIkon, araIkon, durakIkon } from "./ikonlar"
 import { farkYazisi, gucYazisi } from "./metin"
 import { PlanPad, type Pad } from "./PlanEkrani"
 
-/** Haritadaki eylemler (usePlan'dan; kimliği sabit). */
 type HaritaEylem = {
   durakAc: (i: number) => void
   degistir: (eski: string, yeni: string) => void
   durakEkle: (id: string) => void
 }
 
-/** Bu yakınlıktan itibaren yol üstü istasyonların adı yazılır (uzakta üst üste biner). */
 const AD_ZOOM = 12
 const AD_EN_COK = 60
 const YOL_ALT = { color: "#fff", weight: 8, opacity: 0.9 }
 const YOL_UST = { color: "#2563EB", weight: 5, opacity: 0.85 }
-const NOKTA = {
-  color: "#fff",
-  weight: 1.2,
-  fillColor: "#16A34A",
-  fillOpacity: 1,
-}
-const OSM = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 
-type Gorunum = { z: number; b: L.LatLngBounds }
+type Gorunum = { z: number; b: Sinir }
+const ayniPad = (a: Pad, b: Pad) => a.tl.join() === b.tl.join() && a.br.join() === b.br.join()
 
 /** Ekrandaki noktalardan adı yazılacaklar: birbirine binenlerden ilki kalır. */
-function gorunenAdlar(map: L.Map, g: Gorunum, noktalar: Istasyon[], haric: Set<string>) {
+function gorunenAdlar(map: VektorHarita, g: Gorunum, noktalar: Istasyon[], haric: Set<string>) {
   if (g.z < AD_ZOOM) return []
   const b = g.b.pad(0.1)
-  const kutu: L.Point[] = []
+  const kutu: Piksel[] = []
   const out: Istasyon[] = []
   for (const s of noktalar) {
     if (out.length >= AD_EN_COK) break
@@ -63,243 +45,204 @@ function gorunenAdlar(map: L.Map, g: Gorunum, noktalar: Istasyon[], haric: Set<s
   return out
 }
 
-function NoktaAdlari({
-  noktalar,
-  haric,
-  sec,
+/** React içeriğini MapLibre açılır penceresine (Popup) bağlar. */
+function HaritaAcilir({
+  map,
+  konum,
+  kapat,
+  children,
 }: {
-  noktalar: Istasyon[]
-  haric: Set<string>
-  sec: (s: Istasyon) => void
+  map: VektorHarita
+  konum: [number, number]
+  kapat: () => void
+  children: ReactNode
 }) {
-  const map = useMap()
-  const [g, setG] = useState<Gorunum>(() => ({
-    z: map.getZoom(),
-    b: map.getBounds(),
-  }))
-  useMapEvents({
-    moveend: () => setG({ z: map.getZoom(), b: map.getBounds() }),
-  })
-  const l = useMemo(() => gorunenAdlar(map, g, noktalar, haric), [map, g, noktalar, haric])
-  return l.map(s => (
-    <Marker
-      key={s.id}
-      position={[s.lat, s.lon]}
-      icon={adIkon(s.brand)}
-      keyboard={false}
-      title={`${pretty(s.brand)} · ${s.name}`}
-      eventHandlers={{ click: () => sec(s) }}
-    />
-  ))
-}
-
-const ayniPad = (a: Pad, b: Pad) => a.tl.join() === b.tl.join() && a.br.join() === b.br.join()
-
-/**
- * Haritayı plana ya da açık durağın alternatiflerine sığdırır; üst çubuk ve panel boşluk sayılır.
- * Gerçek sapmalar geldikçe plan yeniden hesaplanır ve sınır yeni nesne olur; sınır ya da boşluk gerçekten
- * değişmediyse yeniden sığdırılmaz (kullanıcının yakınlaştırması geri alınmasın).
- */
-function Sigdir({ sinir }: { sinir: L.LatLngBounds }) {
-  const map = useMap()
-  const pad = use(PlanPad)
-  const son = useRef<{ sinir: L.LatLngBounds; pad: Pad } | null>(null)
+  const [kap] = useState(() => document.createElement("div"))
   useEffect(() => {
-    const o = son.current
-    if (o && o.sinir.equals(sinir) && ayniPad(o.pad, pad)) return
-    const t = setTimeout(() => {
-      son.current = { sinir, pad }
-      map.invalidateSize()
-      map.fitBounds(sinir, {
-        paddingTopLeft: pad.tl,
-        paddingBottomRight: pad.br,
-      })
-    }, 60)
-    return () => clearTimeout(t)
-  }, [map, sinir, pad])
-  return null
+    const p = map.acilirAc(konum, kap, kapat)
+    return () => p.remove()
+  }, [map, konum, kap, kapat])
+  return createPortal(children, kap)
 }
 
-function NoktaPenceresi(p: {
+function NoktaIcerik(p: {
   s: Istasyon
   durakNo: number
   fiyat: Fiyat | null
   kapat: () => void
   ekle: (id: string) => void
 }) {
-  const pad = use(PlanPad)
   const { s } = p
   return (
-    <Popup
-      position={[s.lat, s.lon]}
-      autoPanPaddingTopLeft={pad.tl}
-      autoPanPaddingBottomRight={pad.br}
-      closeOnClick={false}
-      eventHandlers={{ remove: p.kapat }}
-    >
-      <div className="wk-nokta w-56 space-y-1 font-sans">
-        <div className="text-[13.5px] leading-tight font-bold">
-          {pretty(s.brand)} · {s.name}
-        </div>
-        <div className="text-xs text-muted-foreground">
-          {s.kw ? `DC ${Math.round(s.kw)} kW` : "gücü bilinmiyor"} · {p.fiyat ? `${sayi(p.fiyat.v)} TL/kWh` : "fiyat ?"}
-        </div>
-        {p.durakNo >= 0 ? (
-          <div className="text-xs font-semibold text-foreground">Planda {p.durakNo + 1}. durak</div>
-        ) : (
-          <Button
-            size="sm"
-            className="mt-1.5 w-full rounded-full font-bold"
-            onClick={() => {
-              p.ekle(s.id)
-              p.kapat()
-            }}
-          >
-            Durak olarak ekle
-          </Button>
-        )}
+    <div className="wk-nokta w-56 space-y-1 font-sans">
+      <div className="text-[13.5px] leading-tight font-bold">
+        {pretty(s.brand)} · {s.name}
       </div>
-    </Popup>
+      <div className="text-xs text-muted-foreground">
+        {s.kw ? `DC ${Math.round(s.kw)} kW` : "gücü bilinmiyor"} · {p.fiyat ? `${sayi(p.fiyat.v)} TL/kWh` : "fiyat ?"}
+      </div>
+      {p.durakNo >= 0 ? (
+        <div className="text-xs font-semibold text-foreground">Planda {p.durakNo + 1}. durak</div>
+      ) : (
+        <Button
+          size="sm"
+          className="mt-1.5 w-full rounded-full font-bold"
+          onClick={() => {
+            p.ekle(s.id)
+            p.kapat()
+          }}
+        >
+          Durak olarak ekle
+        </Button>
+      )}
+    </div>
   )
 }
 
-/** Tek nokta; dinleyicisi yalnızca istasyon değişince yeniden bağlanır. */
-const Nokta = memo(function Nokta({ s, tuval, sec }: { s: Istasyon; tuval: L.Canvas; sec: (s: Istasyon) => void }) {
-  const olay = useMemo(() => ({ click: () => sec(s) }), [s, sec])
+function AltIcerik(p: { o: Alt; eski: string; acik: number; t0: number; sec: (eski: string, yeni: string) => void }) {
+  const { o, eski, acik, t0, sec } = p
   return (
-    <CircleMarker
-      center={[s.lat, s.lon]}
-      radius={3.5}
-      renderer={tuval}
-      pathOptions={NOKTA}
-      bubblingMouseEvents={false}
-      eventHandlers={olay}
-    />
+    <div className="w-56 space-y-1 font-sans">
+      <div className="text-[13.5px] leading-tight font-bold">
+        {pretty(o.x.s.brand)} · {o.x.s.name}
+      </div>
+      <div className="text-xs text-muted-foreground">
+        {gucYazisi(o.x)} · {o.x.f ? `${sayi(o.x.f.v)} TL/kWh` : "fiyat ?"}
+      </div>
+      <div className="text-xs text-muted-foreground">
+        Varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b> şarjla · {farkYazisi(o.fark)}
+      </div>
+      <Button size="sm" className="mt-1.5 w-full rounded-full font-bold" onClick={() => sec(eski, o.x.s.id)}>
+        {acik + 1}. durak yerine bunu seç
+      </Button>
+    </div>
   )
-})
-
-type NoktaOz = {
-  noktalar: Istasyon[]
-  plan: Plan | null
-  fiyat: (s: Istasyon) => Fiyat | null
-  ekle: (id: string) => void
-}
-
-/** Yol yakınındaki istasyonlar: tuvalde küçük yeşil nokta (dokunma payı geniş); dokununca durak olarak eklenebilir. */
-const Noktalar = memo(function Noktalar({ noktalar, plan, fiyat, ekle }: NoktaOz) {
-  const tuval = useMemo(() => L.canvas({ padding: 0.5, tolerance: 10, pane: "noktalar" }), [])
-  const [sec, setSec] = useState<Istasyon | null>(null)
-  // Aynı noktaya ya da haritanın boş yerine dokununca pencere kapanır
-  const tik = useCallback((s: Istasyon) => setSec(o => (o?.id === s.id ? null : s)), [])
-  useMapEvents({ click: () => setSec(null) })
-  const duraklar = useMemo(() => new Set((plan?.dur ?? []).map(z => z.x.s.id)), [plan])
-  const durakNo = sec && plan ? plan.dur.findIndex(z => z.x.s.id === sec.id) : -1
-  return (
-    <>
-      {/* Noktalar rota çizgisinin üstünde, durak ve alternatif işaretlerinin altında */}
-      <Pane name="noktalar" style={{ zIndex: 450 }}>
-        {noktalar.map(s => (
-          <Nokta key={s.id} s={s} tuval={tuval} sec={tik} />
-        ))}
-      </Pane>
-      {/* Adlar tuvalin üstünde ayrı katmanda (tuval dokunmayı yutmasın) */}
-      <Pane name="noktaadlari" style={{ zIndex: 460 }}>
-        <NoktaAdlari noktalar={noktalar} haric={duraklar} sec={tik} />
-      </Pane>
-      {sec && <NoktaPenceresi s={sec} durakNo={durakNo} fiyat={fiyat(sec)} kapat={() => setSec(null)} ekle={ekle} />}
-    </>
-  )
-})
-
-type AltOz = {
-  o: Alt
-  eski: string
-  acik: number
-  t0: number
-  sec: (eski: string, yeni: string) => void
-}
-
-function Alternatif({ o, eski, acik, t0, sec }: AltOz) {
-  const pad = use(PlanPad)
-  return (
-    <Marker
-      position={[o.x.s.lat, o.x.s.lon]}
-      icon={altIkon(o)}
-      title={`${pretty(o.x.s.brand)} · varışta ≈ %${Math.round(o.v)}`}
-    >
-      <Popup autoPanPaddingTopLeft={pad.tl} autoPanPaddingBottomRight={pad.br}>
-        <div className="w-56 space-y-1 font-sans">
-          <div className="text-[13.5px] leading-tight font-bold">
-            {pretty(o.x.s.brand)} · {o.x.s.name}
-          </div>
-          <div className="text-xs text-muted-foreground">
-            {gucYazisi(o.x)} · {o.x.f ? `${sayi(o.x.f.v)} TL/kWh` : "fiyat ?"}
-          </div>
-          <div className="text-xs text-muted-foreground">
-            Varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b> şarjla · {farkYazisi(o.fark)}
-          </div>
-          <Button size="sm" className="mt-1.5 w-full rounded-full font-bold" onClick={() => sec(eski, o.x.s.id)}>
-            {acik + 1}. durak yerine bunu seç
-          </Button>
-        </div>
-      </Popup>
-    </Marker>
-  )
-}
-
-/** Yol, başlangıç, varış ve ara duraklar (yalnızca yol değişince çizilir). */
-const YolKatmani = memo(function YolKatmani({ yol }: { yol: Yol }) {
-  return (
-    <>
-      <GriGuzergahlar yol={yol} />
-      <Polyline positions={yol.p} pathOptions={YOL_ALT} />
-      <Polyline positions={yol.p} pathOptions={YOL_UST} />
-      <Marker position={yol.p[0]} icon={BAS_IKON} keyboard={false} />
-      <Marker position={yol.p[yol.p.length - 1]} icon={SON_IKON} keyboard={false} />
-      {yol.nok.slice(1, -1).map((y, i) => (
-        <Marker
-          key={yol.ara[i]}
-          position={[y.lat, y.lon]}
-          icon={araIkon(y.ad)}
-          zIndexOffset={900}
-          keyboard={false}
-          title={`Ara durak: ${y.ad}`}
-        />
-      ))}
-    </>
-  )
-})
-
-/**
- * Haritaya dokunuş: başka güzergâhın üstünde ya da yakınındaysa onu seçer (istasyon noktalarının tuvali çizgilerin
- * üstünde olduğu için çizgiler kendileri dokunuş almaz); boş yerdeyse durak seçimini kaldırır.
- */
-function BosTik({ yol, sec, birak }: { yol: Yol; sec: (i: number) => void; birak: () => void }) {
-  const kapandi = useRef(0)
-  const map = useMapEvents({
-    popupclose: () => {
-      kapandi.current = Date.now()
-    },
-    click: e => {
-      const i = yakinGuzergah(map, yol.alt, yol.ai, e.latlng)
-      if (i >= 0) sec(i)
-      // Yalnızca açık pencereyi kapatan dokunuş seçimi kaldırmaz
-      else if (Date.now() - kapandi.current > 50) birak()
-    },
-  })
-  return null
 }
 
 /** Açık durak varsa önceki noktası, kendisi ve alternatifleri; yoksa bütün yol. */
 function sinirlar(yol: Yol, plan: Plan | null, acik: number, alts: Alt[]) {
   const z = plan && acik >= 0 ? plan.dur[acik] : undefined
-  if (!plan || !z) return L.latLngBounds([...yol.p, ...(yol.alt ?? []).flatMap(a => a.p)])
+  if (!plan || !z) return sinirKutusu([...yol.p, ...(yol.alt ?? []).flatMap(a => a.p)])
   const on = acik ? plan.dur[acik - 1].x.s : null
-  return L.latLngBounds([
+  return sinirKutusu([
     on ? [on.lat, on.lon] : yol.p[0],
     [z.x.s.lat, z.x.s.lon],
     ...alts.map(o => [o.x.s.lat, o.x.s.lon] as [number, number]),
   ])
+}
+
+function useYolKatmani(map: VektorHarita | null, yol: Yol) {
+  useGriGuzergahlar(map, yol)
+  useEffect(() => {
+    if (!map) return
+    const g = new KatmanGrubu()
+    g.add(map.cizgiEkle(yol.p, YOL_ALT))
+    g.add(map.cizgiEkle(yol.p, YOL_UST))
+    g.add(map.isaretEkle(yol.p[0], { icon: BAS_IKON }))
+    g.add(map.isaretEkle(yol.p[yol.p.length - 1], { icon: SON_IKON }))
+    yol.nok.slice(1, -1).forEach(y => {
+      g.add(map.isaretEkle([y.lat, y.lon], { icon: araIkon(y.ad), zIndexOffset: 900, title: `Ara durak: ${y.ad}` }))
+    })
+    return () => g.remove()
+  }, [map, yol])
+}
+
+function useNoktaKatmani(
+  map: VektorHarita | null,
+  noktalar: Istasyon[],
+  duraklar: Set<string>,
+  sec: (s: Istasyon) => void,
+) {
+  const [g, setG] = useState<Gorunum | null>(null)
+  useEffect(() => {
+    if (!map) return
+    const guncelle = () => setG({ z: map.getZoom(), b: map.getBounds() })
+    guncelle()
+    return map.on("moveend", guncelle)
+  }, [map])
+  useEffect(() => {
+    if (!map) return
+    const harita = new Map(noktalar.map(s => [s.id, s]))
+    const katman = map.noktalarEkle(noktalar, id => {
+      const s = harita.get(id)
+      if (s) sec(s)
+    })
+    return () => katman.remove()
+  }, [map, noktalar, sec])
+  useEffect(() => {
+    if (!map || !g) return
+    const grup = new KatmanGrubu()
+    for (const s of gorunenAdlar(map, g, noktalar, duraklar))
+      grup.add(
+        map.isaretEkle([s.lat, s.lon], {
+          icon: adIkon(s.brand),
+          title: `${pretty(s.brand)} · ${s.name}`,
+          onClick: () => sec(s),
+        }),
+      )
+    return () => grup.remove()
+  }, [map, g, noktalar, duraklar, sec])
+}
+
+function useSigdir(map: VektorHarita | null, sinir: Sinir, pad: Pad) {
+  const son = useRef<{ sinir: Sinir; pad: Pad } | null>(null)
+  useEffect(() => {
+    if (!map) return
+    const o = son.current
+    if (o && o.sinir.equals(sinir) && ayniPad(o.pad, pad)) return
+    const t = setTimeout(() => {
+      son.current = { sinir, pad }
+      map.invalidateSize()
+      map.fitBounds(sinir, { paddingTopLeft: pad.tl, paddingBottomRight: pad.br })
+    }, 60)
+    return () => clearTimeout(t)
+  }, [map, sinir, pad])
+}
+
+function useDurakVeAltlar(
+  map: VektorHarita | null,
+  o: { plan: Plan | null; acik: number; eski?: string; alts: Alt[] },
+  durakAc: (i: number) => void,
+  altSec: (a: Alt) => void,
+) {
+  const { plan, acik, eski, alts } = o
+  useEffect(() => {
+    if (!map) return
+    const g = new KatmanGrubu()
+    plan?.dur.forEach((z, i) => {
+      g.add(
+        map.isaretEkle([z.x.s.lat, z.x.s.lon], {
+          icon: durakIkon(i + 1, acik === i),
+          zIndexOffset: 1000,
+          title: `${i + 1}. ${pretty(z.x.s.brand)}`,
+          onClick: () => durakAc(i),
+        }),
+      )
+    })
+    if (eski)
+      alts.forEach(a => {
+        g.add(
+          map.isaretEkle([a.x.s.lat, a.x.s.lon], {
+            icon: altIkon(a),
+            zIndexOffset: 1100,
+            title: `${pretty(a.x.s.brand)} · varışta ≈ %${Math.round(a.v)}`,
+            onClick: () => altSec(a),
+          }),
+        )
+      })
+    return () => g.remove()
+  }, [map, plan, acik, eski, alts, durakAc, altSec])
+}
+
+function useHaritaTik(map: VektorHarita | null, yol: Yol, guzergahSec: (i: number) => void, bos: () => void) {
+  useEffect(() => {
+    if (!map) return
+    return map.on("click", e => {
+      const i = yakinGuzergah(map, yol.alt, yol.ai, e.latlng)
+      if (i >= 0) guzergahSec(i)
+      else bos()
+    })
+  }, [map, yol, guzergahSec, bos])
 }
 
 type Oz = {
@@ -314,45 +257,100 @@ type Oz = {
   guzergahSec: (i: number) => void
 }
 
-export const PlanHarita = memo(function PlanHarita({
-  yol,
-  plan,
-  acik,
-  alts,
-  t0,
-  noktalar,
-  fiyat,
-  eylem,
-  guzergahSec,
-}: Oz) {
-  const sinir = useMemo(() => sinirlar(yol, plan, acik, alts), [yol, plan, acik, alts])
-  const ilk = useMemo(() => L.latLngBounds([...yol.p, ...(yol.alt ?? []).flatMap(a => a.p)]), [yol])
-  const eski = plan && acik >= 0 ? plan.dur[acik]?.x.s.id : undefined
+function PlanAcilirlar(p: {
+  map: VektorHarita
+  secNokta: Istasyon | null
+  secAlt: Alt | null
+  plan: Plan | null
+  eski?: string
+  acik: number
+  t0: number
+  fiyat: (s: Istasyon) => Fiyat | null
+  eylem: HaritaEylem
+  noktaKapat: () => void
+  altKapat: () => void
+}) {
+  const durakNo = p.secNokta && p.plan ? p.plan.dur.findIndex(z => z.x.s.id === p.secNokta?.id) : -1
   return (
-    <MapContainer
-      className="absolute inset-0 z-0 bg-[#E3E6E9]"
-      bounds={ilk}
-      zoomControl={false}
-      zoomSnap={0.25}
-      attributionControl
-    >
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} attribution={OSM} />
-      <YolKatmani yol={yol} />
-      <Balonlar yol={yol} plan={plan} alts={alts} noktalar={noktalar} sec={guzergahSec} />
-      <Noktalar noktalar={noktalar} plan={plan} fiyat={fiyat} ekle={eylem.durakEkle} />
-      {eski && alts.map(o => <Alternatif key={o.x.s.id} o={o} eski={eski} acik={acik} t0={t0} sec={eylem.degistir} />)}
-      {plan?.dur.map((z, i) => (
-        <Marker
-          key={z.x.s.id}
-          position={[z.x.s.lat, z.x.s.lon]}
-          icon={durakIkon(i + 1, acik === i)}
-          zIndexOffset={1000}
-          eventHandlers={{ click: () => eylem.durakAc(i) }}
-          title={`${i + 1}. ${pretty(z.x.s.brand)}`}
-        />
-      ))}
-      <BosTik yol={yol} sec={guzergahSec} birak={() => eylem.durakAc(-1)} />
-      <Sigdir sinir={sinir} />
-    </MapContainer>
+    <>
+      {p.secNokta && (
+        <HaritaAcilir map={p.map} konum={[p.secNokta.lat, p.secNokta.lon]} kapat={p.noktaKapat}>
+          <NoktaIcerik
+            s={p.secNokta}
+            durakNo={durakNo}
+            fiyat={p.fiyat(p.secNokta)}
+            kapat={p.noktaKapat}
+            ekle={p.eylem.durakEkle}
+          />
+        </HaritaAcilir>
+      )}
+      {p.secAlt && p.eski && (
+        <HaritaAcilir map={p.map} konum={[p.secAlt.x.s.lat, p.secAlt.x.s.lon]} kapat={p.altKapat}>
+          <AltIcerik
+            o={p.secAlt}
+            eski={p.eski}
+            acik={p.acik}
+            t0={p.t0}
+            sec={(eId, yId) => {
+              p.eylem.degistir(eId, yId)
+              p.altKapat()
+            }}
+          />
+        </HaritaAcilir>
+      )}
+    </>
+  )
+}
+
+export const PlanHarita = memo(function PlanHarita(p: Oz) {
+  const { yol, plan, acik, alts, t0, noktalar, fiyat, eylem, guzergahSec } = p
+  const kap = useRef<HTMLDivElement>(null)
+  const [map, setMap] = useState<VektorHarita | null>(null)
+  const [secNokta, setSecNokta] = useState<Istasyon | null>(null)
+  const [secAlt, setSecAlt] = useState<Alt | null>(null)
+  const pad = use(PlanPad)
+  const sinir = useMemo(() => sinirlar(yol, plan, acik, alts), [yol, plan, acik, alts])
+  const eski = plan && acik >= 0 ? plan.dur[acik]?.x.s.id : undefined
+  const duraklar = useMemo(() => new Set((plan?.dur ?? []).map(z => z.x.s.id)), [plan])
+
+  const ilkMerkez = useRef(yol.p[0])
+  useEffect(() => {
+    const el = kap.current
+    if (!el) return
+    const [la, lo] = ilkMerkez.current
+    const h = new VektorHarita(el, { merkez: [la, lo], zoom: 8, atif: true })
+    setMap(h)
+    return () => {
+      h.remove()
+      setMap(null)
+    }
+  }, [])
+
+  useYolKatmani(map, yol)
+  useBalonlar(map, { yol, plan, alts, noktalar }, pad, guzergahSec)
+  const noktaTik = useCallback((s: Istasyon) => {
+    setSecAlt(null)
+    setSecNokta(o => (o?.id === s.id ? null : s))
+  }, [])
+  const altTik = useCallback((a: Alt) => {
+    setSecNokta(null)
+    setSecAlt(a)
+  }, [])
+  const bosTik = useCallback(() => {
+    setSecNokta(null)
+    setSecAlt(null)
+    eylem.durakAc(-1)
+  }, [eylem])
+  useNoktaKatmani(map, noktalar, duraklar, noktaTik)
+  useSigdir(map, sinir, pad)
+  useDurakVeAltlar(map, { plan, acik, eski, alts }, eylem.durakAc, altTik)
+  useHaritaTik(map, yol, guzergahSec, bosTik)
+  const noktaKapat = useCallback(() => setSecNokta(null), [])
+  const altKapat = useCallback(() => setSecAlt(null), [])
+  const acilir = { map, secNokta, secAlt, plan, eski, acik, t0, fiyat, eylem, noktaKapat, altKapat }
+  return (
+    <div ref={kap} className="absolute inset-0 z-0 bg-[#E3E6E9]">
+      {map && <PlanAcilirlar {...acilir} map={map} />}
+    </div>
   )
 })

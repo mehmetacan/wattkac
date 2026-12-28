@@ -1,5 +1,5 @@
 // Haritayı programla hareket ettirme: kişinin kaydırmasından ayırt edilir; rotayı izleme.
-import type L from "leaflet"
+import type { SigdirAyar, SinirGirdi } from "@/lib/vektorHarita"
 import { M, altPanel, degisti, genis } from "./depo"
 import { YAN_PANEL } from "./suzme"
 
@@ -14,24 +14,18 @@ function otomatik(f: () => void, sure = 0) {
   else kamera.oto = false
 }
 
-/** Yakınlaşma animasyonu sürüyor mu (Leaflet animasyon bitince kendi hedefine döner, araya giren görünüm kaybolur). */
-const yakinlasiyor = (m: L.Map) => !!(m as L.Map & { _animatingZoom?: boolean })._animatingZoom
-
-/** Sınır kutusuna sığdırır; sol panel (masaüstü) ve alt pencere (telefon) payı eklenir. Yakınlaşma sürüyorsa bitince. */
-export function sigdir(b: L.LatLngBoundsExpression, ust: number, o: L.FitBoundsOptions = {}) {
+/** Sınır kutusuna sığdırır; sol panel (masaüstü) ve alt pencere (telefon) payı eklenir. */
+export function sigdir(b: SinirGirdi, ust: number, o: SigdirAyar = {}) {
   const map = M.map
   if (!map) return
-  const yap = () =>
-    otomatik(() =>
-      map.fitBounds(b, {
-        paddingTopLeft: [genis() ? YAN_PANEL + 20 : 24, ust],
-        paddingBottomRight: [40, altPanel() + 24],
-        animate: false,
-        ...o,
-      }),
-    )
-  if (yakinlasiyor(map)) map.once("zoomend", yap)
-  else yap()
+  otomatik(() =>
+    map.fitBounds(b, {
+      paddingTopLeft: [genis() ? YAN_PANEL + 20 : 24, ust],
+      paddingBottomRight: [40, altPanel() + 24],
+      animate: false,
+      ...o,
+    }),
+  )
 }
 
 const IZLEME_ANIMASYON_MS = 400

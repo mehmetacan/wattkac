@@ -1,9 +1,9 @@
 // Harita sayfasının tek durum nesnesi (M) ve React'e haber verme düzeni.
 // Binlerce istasyon ve Leaflet katmanları React ağacının dışında tutulur; bileşenler useHarita ile
 // yalnızca okudukları değer değişince yeniden çizilir.
-import type L from "leaflet"
 import { useRef, useSyncExternalStore } from "react"
 import { oku, yaz } from "@/lib/depo"
+import type { KatmanGrubu, VektorHarita } from "@/lib/vektorHarita"
 import { motorKur, type Motor } from "@/motor/kampanya"
 import type { IstasyonBilgisi } from "@/motor/istasyonAl"
 import type { Durum, Filtre, HIst, Mesaj, Oneri, Sayim, Siralama, Yer, Yol } from "./tipler"
@@ -29,8 +29,8 @@ export const bosFiltre = (): Filtre => ({
 })
 
 export const M = {
-  map: null as L.Map | null,
-  layer: null as L.LayerGroup | null,
+  map: null as VektorHarita | null,
+  layer: null as KatmanGrubu | null,
   /** Bütün istasyonlar ve kimliğe göre dizini. */
   all: [] as HIst[],
   byId: new Map<string, HIst>(),
