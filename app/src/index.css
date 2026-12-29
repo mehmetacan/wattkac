@@ -304,6 +304,10 @@
   position: absolute;
 }
 
+.maplibregl-popup {
+  z-index: 5000;
+}
+
 .maplibregl-popup-content {
   border-radius: 16px;
   padding: 12px;

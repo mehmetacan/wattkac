@@ -39,7 +39,7 @@ async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }
 type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
 /** Planın haritaya taşıdığı yolculuk, cümle sorulmadan önce kurulur. */
 const hazirlan = async (gecerli: () => boolean, plan?: PlanHali) => {
-  if (!plan && devirVar() && (await haritaHazir(gecerli))) devral()
+  if (!plan && devirVar() && (await haritaHazir(gecerli))) await devral()
 }
 /** Son yolculuk: plan kapandıktan sonra söylenen çıkış şarjı ona uygulanır. */
 let son: Komut | undefined

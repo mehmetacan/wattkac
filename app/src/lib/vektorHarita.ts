@@ -84,6 +84,7 @@ export class VektorHarita {
       minZoom: (a.minZoom ?? 6) - 1,
       maxZoom: (a.maxZoom ?? 19) - 1,
       attributionControl: a.atif ? { compact: true } : false,
+      ...(a.atif ? { canvasContextAttributes: { preserveDrawingBuffer: true } } : {}),
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,

@@ -18,16 +18,17 @@ const havalimani = (ad: string, lat: number, lon: number, il: string) => ({
 /** Tuvaldeki yeşil (istasyon) noktalardan üstünde başka öğe olmayan birinin ekran konumu; tarayıcıda çalışır. */
 function yesilNokta() {
   const c = document.querySelector<HTMLCanvasElement>(".maplibregl-canvas")
-  const g = c?.getContext("2d")
-  if (!c || !g) return null
+  const gl = c?.getContext("webgl2") ?? c?.getContext("webgl")
+  if (!c || !gl) return null
   const r = c.getBoundingClientRect()
-  const d = g.getImageData(0, 0, c.width, c.height).data
-  const yesil = (i: number) => d[i] === 22 && d[i + 1] === 163 && d[i + 2] === 74
+  const d = new Uint8Array(c.width * c.height * 4)
+  gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, d)
+  const yesil = (i: number) => Math.abs(d[i] - 22) < 12 && Math.abs(d[i + 1] - 163) < 12 && Math.abs(d[i + 2] - 74) < 12
   const bos = (x: number, y: number) => document.elementFromPoint(x, y) === c && y > 140 && y < innerHeight * 0.45
   for (let y = 0; y < c.height; y += 2)
     for (let x = 0; x < c.width; x += 2) {
       const px = r.left + (x * r.width) / c.width
-      const py = r.top + (y * r.height) / c.height
+      const py = r.bottom - (y * r.height) / c.height
       if (yesil((y * c.width + x) * 4) && bos(px, py)) return { x: px, y: py }
     }
   return null
