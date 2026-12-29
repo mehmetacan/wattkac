@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39965
+   "takipci": 39967
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27459
+   "takipci": 27461
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -89,7 +89,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9643
+   "takipci": 9641
   },
   "astorsarj": {
    "goruldu": [
@@ -176,7 +176,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1237
+   "takipci": 1236
   },
   "trugocharging": {
    "goruldu": [
@@ -197,7 +197,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38056
+   "takipci": 38055
   },
   "varrcomtr": {
    "goruldu": [
@@ -240,7 +240,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3619
+   "takipci": 3618
   },
   "aostechnologytr": {
    "goruldu": [
@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4154
+   "takipci": 4156
   },
   "zes_net": {
    "goruldu": [],
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189456
+   "takipci": 189470
   },
   "aksasarj": {
    "goruldu": [
@@ -380,7 +380,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2187
+   "takipci": 2188
   },
   "zeplinenerji": {
    "goruldu": [
@@ -461,7 +461,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23694
+   "takipci": 23695
   },
   "voltrunnet": {
    "goruldu": [
@@ -503,7 +503,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1917
+   "takipci": 1918
   },
   "5_bessarj": {
    "goruldu": [
@@ -525,7 +525,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6914
+   "takipci": 6913
   },
   "gioevcharger": {
    "goruldu": [
@@ -590,7 +590,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9076
+   "takipci": 9077
   },
   "ksarj.tr": {
    "goruldu": [
@@ -611,7 +611,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1509
+   "takipci": 1511
   },
   "beefullcom": {
    "goruldu": [
