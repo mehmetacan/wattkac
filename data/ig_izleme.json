@@ -31,7 +31,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39915
+   "takipci": 39916
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -57,7 +57,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27409
+   "takipci": 27410
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -150,7 +150,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16077
+   "takipci": 16078
   },
   "chargesquare": {
    "goruldu": [
@@ -255,7 +255,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4139
+   "takipci": 4141
   },
   "zes_net": {
    "goruldu": [],
@@ -348,7 +348,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189303
+   "takipci": 189302
   },
   "aksasarj": {
    "goruldu": [
@@ -431,7 +431,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32172
+   "takipci": 32173
   },
   "esarj": {
    "goruldu": [
@@ -452,7 +452,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23675
+   "takipci": 23676
   },
   "voltrunnet": {
    "goruldu": [
@@ -473,7 +473,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10261
+   "takipci": 10260
   },
   "otowattcharging": {
    "goruldu": [
@@ -639,13 +639,14 @@
     "18348076579258719",
     "18004313376042634",
     "18226306381348740",
-    "18662872543050339"
+    "18662872543050339",
+    "18133148866808120"
    ],
    "son_kontrol": "2026-12-29",
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232153
+   "takipci": 232154
   },
   "qnb": {
    "goruldu": [],
