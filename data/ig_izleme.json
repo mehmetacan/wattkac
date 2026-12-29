@@ -31,7 +31,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39912
+   "takipci": 39915
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -57,7 +57,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27406
+   "takipci": 27409
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -192,7 +192,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38037
+   "takipci": 38038
   },
   "varrcomtr": {
    "goruldu": [
@@ -255,7 +255,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4137
+   "takipci": 4138
   },
   "zes_net": {
    "goruldu": [],
@@ -347,7 +347,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189300
+   "takipci": 189303
   },
   "aksasarj": {
    "goruldu": [
@@ -430,7 +430,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32170
+   "takipci": 32172
   },
   "esarj": {
    "goruldu": [
@@ -493,7 +493,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1912
+   "takipci": 1913
   },
   "5_bessarj": {
    "goruldu": [
@@ -557,7 +557,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6001
+   "takipci": 6000
   },
   "asplussarj": {
    "goruldu": [
@@ -644,7 +644,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232150
+   "takipci": 232151
   },
   "qnb": {
    "goruldu": [],
