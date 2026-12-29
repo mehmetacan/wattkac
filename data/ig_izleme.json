@@ -150,7 +150,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16076
+   "takipci": 16077
   },
   "chargesquare": {
    "goruldu": [
@@ -255,7 +255,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4138
+   "takipci": 4139
   },
   "zes_net": {
    "goruldu": [],
@@ -341,7 +341,8 @@
     "18118949288025378",
     "18140125471798483",
     "18090209294528026",
-    "18114252143623539"
+    "18114252143623539",
+    "18128721055796862"
    ],
    "son_kontrol": "2026-12-29",
    "durum": "ok",
@@ -644,7 +645,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232151
+   "takipci": 232153
   },
   "qnb": {
    "goruldu": [],
