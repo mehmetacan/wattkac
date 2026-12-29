@@ -2037,8 +2037,9 @@
         "media/ig_adaylar/18454364026178006_3.jpg",
         "media/ig_adaylar/18454364026178006_4.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "dogrulanamadi",
+      "sonuc": "Keşif paylaşımı (Eşarj seçilmiş üyelere 29–31 Aralık %20, ilk 3.000 kullanıcı); esarj.com veya resmi Eşarj hesabında doğrulanamadığı için eklenmedi.",
+      "isleme": "2026-12-29T20:22:00+03:00"
     },
     {
       "id": "18126089504065286",
@@ -2053,8 +2054,9 @@
       "medya": [
         "media/ig_adaylar/18126089504065286_1.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "ilgisiz",
+      "sonuc": "En Yakıt 2027 Yeni Yıl Kararları etkileşim paylaşımı; kampanya değil.",
+      "isleme": "2026-12-29T20:22:00+03:00"
     },
     {
       "id": "18008511842807756",
