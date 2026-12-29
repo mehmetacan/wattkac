@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39969
+   "takipci": 39976
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27467
+   "takipci": 27473
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11102
+   "takipci": 11103
   },
   "ovolt.tr": {
    "goruldu": [
@@ -155,7 +155,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16094
+   "takipci": 16097
   },
   "chargesquare": {
    "goruldu": [
@@ -197,7 +197,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38055
+   "takipci": 38054
   },
   "varrcomtr": {
    "goruldu": [
@@ -240,7 +240,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3618
+   "takipci": 3619
   },
   "aostechnologytr": {
    "goruldu": [
@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4156
+   "takipci": 4160
   },
   "zes_net": {
    "goruldu": [],
@@ -315,7 +315,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7083
+   "takipci": 7084
   },
   "voltrun": {
    "goruldu": [],
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189487
+   "takipci": 189497
   },
   "aksasarj": {
    "goruldu": [
@@ -380,7 +380,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2188
+   "takipci": 2189
   },
   "zeplinenerji": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32232
+   "takipci": 32234
   },
   "esarj": {
    "goruldu": [
@@ -461,7 +461,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23695
+   "takipci": 23694
   },
   "voltrunnet": {
    "goruldu": [
@@ -482,7 +482,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10259
+   "takipci": 10260
   },
   "otowattcharging": {
    "goruldu": [
@@ -525,7 +525,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6913
+   "takipci": 6914
   },
   "gioevcharger": {
    "goruldu": [
@@ -546,7 +546,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4542
+   "takipci": 4543
   },
   "token.flex": {
    "goruldu": [
@@ -590,7 +590,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9078
+   "takipci": 9080
   },
   "ksarj.tr": {
    "goruldu": [
@@ -611,7 +611,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1511
+   "takipci": 1512
   },
   "beefullcom": {
    "goruldu": [
@@ -632,7 +632,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Beefull",
-   "takipci": 6911
+   "takipci": 6912
   },
   "garantibbva": {
    "goruldu": [
