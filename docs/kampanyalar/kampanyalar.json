@@ -1735,6 +1735,19 @@
       "own": [
         {
           "big": "DC 9,90 TL/kWh",
+          "kisa": "Tüm istasyonlarda",
+          "herkese": true,
+          "det": "Tüm Varr istasyonlarında AC fiyatına DC şarj · 31 Aralık – 1 Ocak 23.59 (standart DC 14,90)",
+          "son": "1 Ocak",
+          "link": "https://www.instagram.com/p/Dhizw6HofR-/",
+          "bas": "2026-12-31",
+          "bit": "2027-01-01",
+          "kosul": "Tüm Varr istasyonlarında 31.12.2026 – 01.01.2027 23.59 arasında AC fiyatına DC şarj (9,90 TL/kWh; standart DC tarifesi 14,90 TL/kWh). Kaynak: @varrcomtr resmi Instagram duyurusu (29 Aralık 2026); varr.com.tr sitesinde henüz doğrulanmadı.",
+          "eklendi": "2026-12-29",
+          "kontrol": true
+        },
+        {
+          "big": "DC 9,90 TL/kWh",
           "kisa": "Seçili istasyonlarda",
           "herkese": true,
           "det": "Seçili 19 istasyonda DC şarj AC fiyatına · yıl sonuna kadar (liste DC 14,90)",
@@ -1749,8 +1762,8 @@
       "banks": [],
       "cover": {
         "big": "DC 9,90 TL/kWh",
-        "sub": "Seçili 19 istasyonda DC, AC fiyatına",
-        "son": "31 Aralık"
+        "sub": "31 Aralık – 1 Ocak · tüm DC istasyonlarında",
+        "son": "1 Ocak"
       }
     },
     {
