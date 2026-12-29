@@ -1,0 +1,68 @@
+[
+ {
+  "grup": "2026-12-31-varr",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Varr resmi Instagram duyurusu (AC fiyatına DC)",
+    "url": "https://www.instagram.com/p/Dhizw6HofR-/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Varr tarifeleri",
+    "url": "https://www.varr.com.tr",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "varr_1231_post",
+  "tip": "karusel",
+  "zaman": "2026-12-31T09:30:00+03:00",
+  "baslik": "Varr: tüm DC'lerde 9,90 TL/kWh (31 Ara – 1 Oca)",
+  "gorseller": [
+   "media/2026-12-31-varr/varr/post.jpg"
+  ],
+  "alt": [
+   "Varr logosu ve 'DC 9,90 TL/kWh' başlığı. 31 Aralık – 1 Ocak 23.59 arasında tüm Varr istasyonlarında AC fiyatına DC şarj. Standart DC tarife 14,90 TL/kWh; 50 kWh şarj 745 yerine 495 TL."
+  ],
+  "etiketler": [
+   {
+    "kullanici": "varrcomtr",
+    "x": 0.5,
+    "y": 0.23
+   }
+  ],
+  "aciklama": "🎄 Varr'dan yılbaşı sürprizi: tüm istasyonlarda AC fiyatına DC şarj, 9,90 TL/kWh!\n\n📅 31 Aralık 2026 – 1 Ocak 2027 23.59\n⚡ DC şarj: 14,90 yerine 9,90 TL/kWh (standart DC tarifesine göre yaklaşık %34 daha ucuz)\n📍 Tüm Varr istasyonlarında\n\n💰 Örnek: 50 kWh DC şarj 745 TL yerine 495 TL — tam 250 TL cebinde.\n\n⚠️ Şarjdan önce fiyatı uygulamadan kontrol et.\n\nVarr istasyonlarını haritada gör: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2026-12-31-varr",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Varr resmi Instagram duyurusu (AC fiyatına DC)",
+    "url": "https://www.instagram.com/p/Dhizw6HofR-/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Varr tarifeleri",
+    "url": "https://www.varr.com.tr",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null,
+  "id": "varr_1231_hikaye",
+  "tip": "hikaye",
+  "zaman": "2026-12-31T11:30:00+03:00",
+  "baslik": "Varr: tüm DC'lerde 9,90 TL/kWh (31 Ara – 1 Oca) (hikâye)",
+  "gorseller": [
+   "media/2026-12-31-varr/varr/hikaye.jpg"
+  ],
+  "aciklama": "🎄 Varr'dan yılbaşı sürprizi: tüm istasyonlarda AC fiyatına DC şarj, 9,90 TL/kWh!\n\n📅 31 Aralık 2026 – 1 Ocak 2027 23.59\n⚡ DC şarj: 14,90 yerine 9,90 TL/kWh (standart DC tarifesine göre yaklaşık %34 daha ucuz)\n📍 Tüm Varr istasyonlarında\n\n💰 Örnek: 50 kWh DC şarj 745 TL yerine 495 TL — tam 250 TL cebinde.\n\n⚠️ Şarjdan önce fiyatı uygulamadan kontrol et.\n\nVarr istasyonlarını haritada gör: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Yola çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#varr #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]

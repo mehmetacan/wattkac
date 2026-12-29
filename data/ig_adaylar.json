@@ -2093,8 +2093,9 @@
       "medya": [
         "media/ig_adaylar/17894152569479179_1.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "islendi",
+      "sonuc": "Varr resmi Instagram duyurusu (31 Aralık 2026 – 1 Ocak 2027 23.59, tüm istasyonlarda AC fiyatına DC 9,90 TL/kWh) → kampanyalar.json varr own (kontrol: true), gönderi queue/2026-12-31-varr.json.",
+      "isleme": "2026-12-29T23:25:00+03:00"
     }
   ]
 }
