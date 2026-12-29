@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
+import { uygulamaBildirimi } from "./sahteBildirim"
 import { ornekKampanya } from "./yardimci"
 
 // Profilim sayfası (/profil/): ana sitedeki Profilim ile aynı seçimler, aynı kayıt (localStorage "wattkac.profil.v1")
@@ -28,40 +29,6 @@ const satirDeger = (page: Page, ad: string) =>
     .locator(".pr")
     .filter({ has: page.getByRole("button", { name: ad, exact: true }) })
     .locator(".pv")
-
-/** Android uygulamasının sayfaya eklediği bildirim arayüzünün (wattkac-android → res/raw/bildirim.js) sahtesi. */
-const uygulamaBildirimi = (page: Page, sonuc = "granted") =>
-  page.addInitScript(yanit => {
-    const depo = localStorage
-    const kayitli = () => depo.getItem("deneme.abone") === "1"
-    const unsubscribe = async () => {
-      depo.setItem("deneme.abone", "0")
-      return true
-    }
-    const abonelik = () => {
-      const endpoint = "https://fcm.googleapis.com/wattkac-android/" + (depo.getItem("deneme.adres") ?? "bir")
-      return { endpoint, unsubscribe, toJSON: () => ({ endpoint }) }
-    }
-    const pushManager = {
-      getSubscription: async () => (kayitli() ? abonelik() : null),
-      subscribe: async () => {
-        depo.setItem("deneme.abone", "1")
-        return abonelik()
-      },
-    }
-    const izin = {
-      permission: kayitli() ? "granted" : "default",
-      requestPermission: async () => (izin.permission = yanit),
-    }
-    const hizmet = Object.assign(new EventTarget(), {
-      ready: Promise.resolve({ pushManager }),
-      register: async () => new EventTarget(),
-      controller: null,
-    })
-    Object.defineProperty(window, "Notification", { value: izin, configurable: true })
-    Object.defineProperty(window, "PushManager", { value: pushManager, configurable: true })
-    Object.defineProperty(navigator, "serviceWorker", { value: hizmet, configurable: true })
-  }, sonuc)
 
 test.describe("Profilim", () => {
   test("boş profil: seçilmedi, uyan kampanya sayısı yok, hesap kapalı", async ({ page }) => {

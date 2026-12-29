@@ -1,18 +1,22 @@
 // Vektör haritanın kurulması ve harita olayları.
+import { ilkAbonelik, ilkIzin } from "@/lib/bildirim"
 import { karsilamaBitince, karsilamaGerekli } from "@/lib/karsilama"
 import { kayitliAbone } from "@/lib/kayitliYer"
 import { KatmanGrubu, VektorHarita } from "@/lib/vektorHarita"
 import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
-import { E, M, VARSAYILAN_MERKEZ, degisti, genis } from "./depo"
+import { E, M, VARSAYILAN_MERKEZ, degisti, genis, motor } from "./depo"
 import { kamera } from "./kamera"
 import { acilis, acilistaKonum, gorunumOku, gorunumYaz, gorunurlukDegisti, sonKonumOku, sonKonumuGoster } from "./konum"
 import { hareketBitti, haritaTik } from "./secim"
 import { refresh } from "./suzme"
-import { loadAll, readHash } from "./veri"
+import { loadAll, motorYukle, readHash } from "./veri"
 import { takipIptal, yolTik } from "./yol"
 
 const HAREKET_BEKLE_MS = 120
+
+/** İzin pencereleri üst üste binmesin: konum, bildirim sorusu (yalnızca uygulamanın ilk açılışında) yanıtlanınca istenir. */
+const konumSor = () => void ilkIzin().then(acilistaKonum)
 
 /** Yol üstündeyken harita hareketinde liste kaydırması korunur. */
 function yolHareketi() {
@@ -78,8 +82,9 @@ export function haritaKur(el: HTMLElement) {
   // Konum veriyi beklemez: son konum hemen çizilir, taze konum istenirken istasyonlar paralel yüklenir
   sonKonumuGoster()
   // Karşılama ekranı açıkken telefonun konum izni penceresi üstüne binmesin
-  if (karsilamaGerekli()) karsilamaBitince(() => void acilistaKonum())
-  else void acilistaKonum()
+  if (karsilamaGerekli()) karsilamaBitince(konumSor)
+  else konumSor()
+  void motorYukle().then(() => ilkAbonelik(motor.K))
   void loadAll()
   setTimeout(() => map.invalidateSize(), 50)
 }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { uygulamaBildirimi, uygulamaKimligi } from "./sahteBildirim"
 import { sahteGoogle } from "./sahteHesap"
 import { haritaAc } from "./yardimci"
 
@@ -71,4 +72,68 @@ test("tarayıcıdan gelen ziyaretçiye karşılama gösterilmez", async ({ page 
   await haritaAc(page, "/harita/", false)
   await expect(kurulum(page)).toBeVisible()
   await expect(karsilama(page)).toHaveCount(0)
+})
+
+/** Android uygulaması gibi açar; sunucuya giden bildirim kayıtlarını toplar. */
+async function androidAc(page: Page, sonuc: string) {
+  const kayitlar: string[] = []
+  await page.route("**/api/bildirim/**", r => {
+    if (r.request().url().endsWith("/abone")) kayitlar.push(r.request().postData() ?? "")
+    return r.fulfill({ json: { ok: true, anahtar: "AAAA" } })
+  })
+  await uygulamaKimligi(page)
+  await uygulamaBildirimi(page, sonuc)
+  await uygulamaAc(page)
+  return kayitlar
+}
+const kayit = (page: Page, ad: string) => page.evaluate(a => localStorage.getItem(a), ad)
+
+test("Android uygulaması ilk açılışta bildirim izni ister; verilince kendiliğinden açılır, seçilen kart kayda eklenir", async ({
+  page,
+}) => {
+  const kayitlar = await androidAc(page, "granted")
+  await expect.poll(() => kayitlar.length).toBe(1)
+  await expect.poll(() => kayit(page, "wk.bildirim")).toBe("1")
+  await karsilama(page).getByRole("button", { name: "Misafir olarak devam et" }).click()
+  await expect.poll(() => konumSoruldu(page)).toBe(true)
+  await kurulum(page).getByRole("button", { name: "Garanti BBVA" }).click()
+  await expect.poll(() => kayitlar.at(-1)).toContain('"banka":["garanti"]')
+  await page.reload()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  // Açık kalır, yeniden sorulmaz
+  expect(await page.evaluate(() => Notification.permission)).toBe("granted")
+  expect(await kayit(page, "wk.bildirim")).toBe("1")
+})
+
+test("Android uygulamasında bildirim izni verilmezse kapalı kalır, sonraki açılışta sorulmaz, uygulama çalışır", async ({
+  page,
+}) => {
+  const kayitlar = await androidAc(page, "denied")
+  await expect.poll(() => kayit(page, "wk.bildirim.soruldu")).toBe("0")
+  await karsilama(page).getByRole("button", { name: "Misafir olarak devam et" }).click()
+  await expect.poll(() => konumSoruldu(page)).toBe(true)
+  await page.reload()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  expect(await kayit(page, "deneme.sorulan")).toBe("1")
+  expect(await kayit(page, "wk.bildirim")).toBeNull()
+  expect(kayitlar).toEqual([])
+})
+
+test("Android 12 ve öncesi: telefon sormadığı için onayı uygulama ister", async ({ page }) => {
+  const sorular: string[] = []
+  page.on("dialog", d => {
+    sorular.push(d.message())
+    void d.accept()
+  })
+  await page.addInitScript(() => localStorage.setItem("deneme.izin", "granted"))
+  const kayitlar = await androidAc(page, "granted")
+  await expect.poll(() => kayitlar.length).toBe(1)
+  expect(sorular).toEqual([expect.stringContaining("bildirsin mi?")])
+})
+
+test("tarayıcıda ilk açılışta bildirim izni sorulmaz", async ({ page }) => {
+  await uygulamaBildirimi(page)
+  await uygulamaAc(page)
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)
+  expect(await kayit(page, "deneme.sorulan")).toBeNull()
 })

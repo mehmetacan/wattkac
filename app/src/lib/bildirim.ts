@@ -20,6 +20,24 @@ export const pushOn = () => oku(ANAHTAR) === "1"
 /** Bildirimler açık ve izin verilmiş mi. */
 export const pushAcik = () => PUSH_OK && pushOn() && Notification.permission === "granted"
 
+/** Uygulamanın ilk açılıştaki sorusunun yanıtı: "1" kabul, "0" ret. */
+const SORULDU = "wk.bildirim.soruldu"
+const SORU = "WattKaç, kartına ve aracına uyan yeni kampanyaları bildirsin mi? Günde en fazla bir bildirim."
+
+async function ilkSoru() {
+  if (!UYGULAMA || !PUSH_OK || oku(ANAHTAR) !== null) return false
+  const yanit = oku(SORULDU)
+  if (yanit !== null) return yanit === "1" && Notification.permission === "granted"
+  // Android 12 ve öncesinde telefon izin penceresi göstermez; onay yine de alınır
+  const kabul =
+    Notification.permission === "granted" ? confirm(SORU) : (await Notification.requestPermission()) === "granted"
+  yaz(SORULDU, kabul ? "1" : "0")
+  return kabul
+}
+let soru: Promise<boolean> | undefined
+/** Android uygulamasının ilk açılışında bir kez bildirim izni ister. Başka izin penceresi bunun yanıtını beklemelidir. */
+export const ilkIzin = () => (soru ??= ilkSoru().catch(() => false))
+
 const pushBody = (sub: PushSubscription, K: Motor) =>
   JSON.stringify({
     abonelik: sub.toJSON(),
@@ -56,7 +74,7 @@ export async function pushSub() {
 
 /** Bildirimler açıksa sunucudaki abonelik kaydını güncel profille yeniler. */
 export async function pushSync(K: Motor) {
-  if (!PUSH_OK || !pushOn() || location.protocol !== "https:") return
+  if (!PUSH_OK || !pushOn()) return
   const s = await pushSub()
   if (s) aboneYaz(pushBody(s, K)).catch(() => {})
 }
@@ -104,6 +122,20 @@ async function ac(K: Motor) {
   yaz(ANAHTAR, "1")
   an("filtre", "bildirim aç")
   return ""
+}
+
+/** İlk açılışta izin verildiyse bildirimleri kendiliğinden açar; olmazsa sonraki açılışta yeniden dener. */
+export async function ilkAbonelik(K: Motor) {
+  if (!(await ilkIzin())) return
+  try {
+    const s = await pushAbonelik()
+    if (!s) return
+    await aboneYaz(pushBody(s, K))
+    yaz(ANAHTAR, "1")
+    an("filtre", "bildirim ilk açılış")
+  } catch {
+    /* Bağlantı yok ya da bildirim hizmeti yanıt vermedi. */
+  }
 }
 
 /** Bildirimleri açar ya da kapatır; kullanıcıya gösterilecek iletiyi (sorun yoksa boş) döndürür. */

@@ -17,6 +17,14 @@ function bildirimBilgisi(acik: boolean) {
     : "Sana uyan yeni kampanya çıkınca bildirim gelsin. Günde en fazla bir bildirim."
 }
 
+/** Uygulamada bildirimler ilk açılışta, seçim yapılmadan açılabilir; seçim yoksa bildirilecek kampanya da yoktur. */
+function baslik(acik: boolean, K: Motor) {
+  if (!acik) return "Kampanya bildirimleri"
+  return K.profileEmpty() && !K.profil.arac
+    ? "Bildirimler açık. Gelmesi için yukarıdan kartını ya da aracını seç."
+    : "Bildirimler açık"
+}
+
 export function Bildirimler({ K }: { K: Motor }) {
   const [ileti, setIleti] = useState("")
   const [mesgul, setMesgul] = useState(false)
@@ -32,7 +40,7 @@ export function Bildirimler({ K }: { K: Motor }) {
         <use href="#c-zil" />
       </svg>
       <p id="p-bil-p">
-        <span id="p-bil-t">{ileti || (acik ? "Bildirimler açık" : "Kampanya bildirimleri")}</span>
+        <span id="p-bil-t">{ileti || baslik(acik, K)}</span>
         <Bilgi tip={bildirimBilgisi(acik)} label="Bildirimler hakkında" />
       </p>
       {PUSH_OK && (
