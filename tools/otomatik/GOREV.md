@@ -56,7 +56,7 @@ WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin
 3. **Kaynağı doğrula.**
    - `tur: "resmi"` (kurumun kendi hesabı):
      - Kurumun sitesinde aynı kampanya aranır. Bulunursa site bağlantısıyla, `kontrol` olmadan eklenir.
-     - Bulunamazsa `CLAUDE.md` kuralıyla `"kontrol": true` eklenir; `link` gönderinin `permalink`'i olur.
+     - Bulunamazsa duyurunun kendisi yeterlidir (30 Aralık 2026, kullanıcı kararı): duyuruda tarih ve oran/fiyat açıkça yazıyorsa `kontrol` olmadan eklenir; eksik ya da belirsizse `"kontrol": true` eklenir. İki durumda da `link` gönderinin `permalink`'i olur.
    - `tur: "kesif"` (derleme hesabı): bu gönderi asla kaynak değildir.
      - Kampanyanın sahibinin (banka/ağ/uygulama) resmi sitesinde ya da resmi Instagram hesabında aynısı aranır.
      - Bulunamazsa veriye yazılmaz, `durum: "dogrulanamadi"` yapılır ve neden yazılır.

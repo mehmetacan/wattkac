@@ -25,12 +25,12 @@ Günlük kampanya takibini yap. GEMINI.md, CLAUDE.md ve tools/otomatik/GOREV.md 
 1. git pull --rebase
 2. data/kampanyalar.json içinde süresi dolan kampanyaları çıkar.
 3. Bugün ve önümüzdeki 3 günde bitecek kampanyaların resmi sayfasını aç: uzatılmış mı bak.
-4. "kontrol": true olanları resmi sitede yeniden ara.
+4. "kontrol": true olanları resmi sitede ve kurumun resmi Instagram hesabında yeniden ara.
 5. data/kesif.json'daki listeler ve aramalar ile yeni kampanya ara. data/ig_adaylar.json'da durumu "yeni" olanları incele.
 6. Yeni ve doğrulanmış her kampanyayı veriye ekle, gönderisini GEMINI.md 3. bölüme göre hazırla ve kuyruğa koy.
 7. son_kontrol tarihini bugün yap, veri_kontrol.py çalıştır, commit ve push et.
 
-Yalnızca resmi sayfada gözünle gördüğünü yaz. Açamadığın sayfayı tahminle geçme, raporda listele.
+Yalnızca resmi sayfada ya da kurumun resmi Instagram duyurusunda gözünle gördüğünü yaz. Açamadığın sayfayı tahminle geçme, raporda listele.
 Rapor: eklenenler, çıkarılanlar, uzatılanlar, onay bekleyen gönderiler ve saatleri, doğrulayamadıkların.
 ```
 

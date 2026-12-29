@@ -37,7 +37,8 @@ Her işin ilk komutu: `git pull --rebase`. Depoya başka otomatik görevler de y
 |---|---|---|
 | Kurumun sitesinde tarih ve oran/fiyat yazıyor | `kontrol` yazılmaz | `true` |
 | Kullanıcı ağın kendi uygulamasında gördüğünü söyledi | `kontrol` yazılmaz, `kosul`'da belirtilir | `true` |
-| Yalnızca kurumun resmi Instagram hesabında var | `"kontrol": true` | `false` |
+| Kurumun resmi Instagram duyurusunda tarih ve oran/fiyat yazıyor (30 Aralık 2026, kullanıcı kararı) | `kontrol` yazılmaz, `link` gönderiye gider, `kosul`'da hesap ve tarih belirtilir | `true` |
+| Resmi Instagram duyurusunda tarih ya da oran/fiyat eksik veya belirsiz | `"kontrol": true` | `false` |
 | Yalnızca derleme/haber hesabında var | **eklenmez**, raporda yazılır | – |
 
 3. **Liste fiyatı** `site/tarifeler.json`'dan alınır. İndirimli fiyat bundan hesaplanır, sonucu bir kez daha hesaplayarak denetle.
