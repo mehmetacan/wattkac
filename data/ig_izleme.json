@@ -31,7 +31,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39919
+   "takipci": 39923
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -57,7 +57,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27410
+   "takipci": 27412
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -85,7 +85,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9617
+   "takipci": 9618
   },
   "astorsarj": {
    "goruldu": [
@@ -192,7 +192,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38039
+   "takipci": 38041
   },
   "varrcomtr": {
    "goruldu": [
@@ -348,7 +348,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189301
+   "takipci": 189304
   },
   "aksasarj": {
    "goruldu": [
@@ -431,7 +431,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32174
+   "takipci": 32176
   },
   "esarj": {
    "goruldu": [
@@ -452,7 +452,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23676
+   "takipci": 23677
   },
   "voltrunnet": {
    "goruldu": [
@@ -473,7 +473,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10260
+   "takipci": 10259
   },
   "otowattcharging": {
    "goruldu": [
@@ -601,7 +601,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1505
+   "takipci": 1506
   },
   "beefullcom": {
    "goruldu": [
