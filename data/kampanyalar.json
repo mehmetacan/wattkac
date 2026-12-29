@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-28",
+  "guncelleme": "2026-12-29",
   "son_kontrol": "2026-12-28",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1662,6 +1662,20 @@
       "own": [
         {
           "big": "50 TL VoltPuan",
+          "kisa": "Ovolt27 koduyla",
+          "herkese": false,
+          "det": "Kampanyaya dahil Ovolt istasyonlarında tek seferde 400 TL+ şarja 50 TL VoltPuan · Ovolt27 koduyla (29 Aralık – 3 Ocak)",
+          "son": "3 Ocak",
+          "link": "https://www.instagram.com/p/DhhmZFWHpwX/",
+          "bas": "2026-12-29",
+          "bit": "2027-01-03",
+          "join": "Şarjdan hemen önce Ovolt uygulamasında “Kupon ve İndirimler” alanına Ovolt27 kodunu gir",
+          "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kaynak: @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026); ovolt.com.tr sitesinde henüz doğrulanmadı.",
+          "eklendi": "2026-12-29",
+          "kontrol": true
+        },
+        {
+          "big": "50 TL VoltPuan",
           "kisa": "Yeni üyeye",
           "det": "Ovolt uygulamasına ilk kez üye olanlara · tek şarjda kullanılır",
           "son": "31 Aralık",
@@ -1682,8 +1696,8 @@
       ],
       "cover": {
         "big": "50 TL VoltPuan",
-        "sub": "Ovolt uygulamasına ilk kez üye olanlara",
-        "son": "31 Aralık"
+        "sub": "Her 400 TL+ şarja · Ovolt27 koduyla",
+        "son": "3 Ocak"
       }
     },
     {
@@ -1954,6 +1968,20 @@
       "name": "Aksa Şarj",
       "own": [
         {
+          "big": "%25 indirim",
+          "kisa": "31 Aralık'ta",
+          "herkese": true,
+          "det": "Halka açık Aksa Şarj istasyonlarında (AC 9,90–10,90 → 7,43–8,18 · DC 11,99–13,99 → 8,99–10,49) · uygulamada “Kampanya Seç”ten seçilerek",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/p/Dhhcixfx108/",
+          "bas": "2026-12-31",
+          "bit": "2026-12-31",
+          "join": "Aksa Şarj uygulamasında “Şarj Başlatma” > “Kampanya Seç” bölümünden kampanyayı seç",
+          "kosul": "31 Aralık 2026 günü halka açık Aksa Şarj istasyonlarında %25 indirim. Yararlanmak için Aksa Şarj mobil uygulamasında “Şarj Başlatma” ekranındaki “Kampanya Seç” bölümünden kampanya seçilerek şarj başlatılmalıdır. Liste tarifesi (aksasarj.com.tr): AC 9,90–10,90 TL/kWh, DC 11,99–13,99 TL/kWh. Kaynak: @aksasarj resmi Instagram duyurusu (29 Aralık 2026); aksasarj.com.tr sitesinde henüz doğrulanmadı.",
+          "eklendi": "2026-12-29",
+          "kontrol": true
+        },
+        {
           "big": "%15 indirim",
           "kisa": "Biçen Plaza'da",
           "herkese": false,
@@ -1971,9 +1999,9 @@
       ],
       "banks": [],
       "cover": {
-        "big": "%15 indirim",
-        "sub": "Bursa Biçen Plaza DC · 21 Aralık – 21 Ocak",
-        "son": "21 Ocak"
+        "big": "%25 indirim",
+        "sub": "31 Aralık · halka açık Aksa Şarj istasyonlarında",
+        "son": "31 Aralık"
       }
     },
     {

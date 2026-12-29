@@ -1,0 +1,55 @@
+{
+  "grup": "2026-12-29-ovolt",
+  "tur": "istasyon",
+  "kurum": "ovolt",
+  "ad": "Ovolt",
+  "logo": "ovolt.svg",
+  "logo_genislik": 560,
+  "chip": "Yeni yıla özel · Ovolt27 koduyla",
+  "baslik": "50 TL VoltPuan",
+  "vurgu": "29 Aralık – 3 Ocak",
+  "kutular": [
+    [
+      "Her 400 TL şarja",
+      "tek seferde 400 TL ve üzeri"
+    ],
+    [
+      "Kod: Ovolt27",
+      "şarjdan hemen önce uygulamaya gir"
+    ],
+    [
+      "3 Ocak'a kadar",
+      "kazanılan puan kampanya süresince"
+    ]
+  ],
+  "metin": "<b>400 TL</b> şarja anında <b>50 TL VoltPuan</b> (efektif <b>%12,5</b> avantaj). Kampanya dahil Ovolt istasyonlarında geçerli; <b>Ovolt27</b> kodunu şarjdan önce “Kupon ve İndirimler”e gir.",
+  "kaynak_notu": "@ovolt.tr resmi Instagram duyurusu (29 Aralık 2026) ve ovolt.com.tr tarifeleri (AC 9,99 · DC 10,49–14,49 TL/kWh). Web sitesinde ayrıca doğrulama bekliyor.",
+  "dogrulandi": false,
+  "kaynaklar": [
+    {
+      "ad": "Ovolt resmi Instagram duyurusu (Ovolt27)",
+      "url": "https://www.instagram.com/p/DhhmZFWHpwX/",
+      "tur": "resmi"
+    },
+    {
+      "ad": "Ovolt tarifeleri",
+      "url": "https://ovolt.com.tr/tarifeler",
+      "tur": "resmi"
+    }
+  ],
+  "instagram": "ovolt.tr",
+  "gonderi_zamani": "2026-12-29T17:30:00+03:00",
+  "hikaye_zamani": "2026-12-29T20:30:00+03:00",
+  "kuyruk_basligi": "Ovolt: her 400 TL şarja 50 TL VoltPuan (Ovolt27)",
+  "alt": "Ovolt logosu ve '50 TL VoltPuan' başlığı. 29 Aralık – 3 Ocak arasında kampanyaya dahil Ovolt istasyonlarında tek seferde 400 TL ve üzeri şarja 50 TL VoltPuan. Şarjdan önce Ovolt uygulamasında Kupon ve İndirimler alanına Ovolt27 kodu girilmeli.",
+  "aciklama": "🎄 Ovolt'ta yeni yıl kampanyası: her 400 TL'lik şarja 50 TL VoltPuan anında hediye!\n\n📅 29 Aralık 2026 – 3 Ocak 2027\n🎁 Tek seferde 400 TL ve üzeri şarja 50 TL VoltPuan (400 TL'de efektif %12,5 avantaj)\n📍 Kampanyaya dahil Ovolt şarj noktalarında\n\n🔑 Nasıl yararlanılır?\nŞarjı başlatmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kodunu gir.\n\n⚠️ Kazanılan VoltPuanlar yalnızca kampanya süresince (3 Ocak'a kadar) kullanılabilir. Standart tarife: AC 9,99 TL/kWh, DC 10,49–14,49 TL/kWh. Şarjdan önce fiyatı uygulamadan kontrol et.\n\nOvolt istasyonlarını haritada gör: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Ovolt kullanan arkadaşına gönder 👇",
+  "hashtagler": [
+    "ovolt",
+    "voltpuan",
+    "yılbaşı",
+    "şarjkampanyası",
+    "elektrikliaraç",
+    "şarj",
+    "wattkac"
+  ]
+}
