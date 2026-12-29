@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39959
+   "takipci": 39965
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27451
+   "takipci": 27459
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -89,7 +89,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9642
+   "takipci": 9643
   },
   "astorsarj": {
    "goruldu": [
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11099
+   "takipci": 11100
   },
   "ovolt.tr": {
    "goruldu": [
@@ -155,7 +155,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16088
+   "takipci": 16090
   },
   "chargesquare": {
    "goruldu": [
@@ -176,7 +176,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1236
+   "takipci": 1237
   },
   "trugocharging": {
    "goruldu": [
@@ -197,7 +197,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38054
+   "takipci": 38056
   },
   "varrcomtr": {
    "goruldu": [
@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4153
+   "takipci": 4154
   },
   "zes_net": {
    "goruldu": [],
@@ -294,7 +294,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12209
+   "takipci": 12212
   },
   "otopriz": {
    "goruldu": [
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189445
+   "takipci": 189456
   },
   "aksasarj": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32227
+   "takipci": 32230
   },
   "esarj": {
    "goruldu": [
@@ -590,7 +590,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9075
+   "takipci": 9076
   },
   "ksarj.tr": {
    "goruldu": [
@@ -656,7 +656,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232149
+   "takipci": 232145
   },
   "qnb": {
    "goruldu": [],
