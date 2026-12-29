@@ -8,6 +8,8 @@ import { cevreSec, mTemizle, oneriUygula, siralamaSec, tumSec } from "../cekirde
 import { dahaFazla, listeOgeleri } from "../cekirdek/liste"
 import { mFiltreVar, odak } from "../cekirdek/suzme"
 import type { Siralama } from "../cekirdek/tipler"
+import { locate } from "../cekirdek/konum"
+import { mesafeKaynagi } from "../cekirdek/hesap"
 import { yolYenile } from "../cekirdek/yol"
 import { IstasyonSatiri } from "./IstasyonSatiri"
 import { AkimDugmeleri, BanaDugmesi, HizliFiltre } from "./Ustler"
@@ -84,20 +86,40 @@ function CevreCipleri() {
   )
 }
 
-/** Listenin başında, süzgeçlerin altında sıralama satırı. */
+/** Listenin başında, süzgeçlerin altında sıralama satırı ve konum kapalıysa referans bilgisi. */
 function Siralamalar() {
-  const { sort, yol } = useHarita(() => ({ sort: M.sort, yol: !!M.yol, p: motor.surum }))
+  const { sort, yol, kaynak } = useHarita(() => ({
+    sort: M.sort,
+    yol: !!M.yol,
+    kaynak: mesafeKaynagi(),
+    p: motor.surum,
+  }))
   return (
-    <label className="srsat">
-      <span>Sıralama</span>
-      <select className="sira" aria-label="Sırala" value={sort} onChange={e => siralamaSec(e.target.value as Siralama)}>
-        {siralamalar(yol).map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </select>
-    </label>
+    <>
+      <label className="srsat">
+        <span>Sıralama</span>
+        <select
+          className="sira"
+          aria-label="Sırala"
+          value={sort}
+          onChange={e => siralamaSec(e.target.value as Siralama)}
+        >
+          {siralamalar(yol).map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </label>
+      {kaynak === "merkez" && (
+        <p className="note" role="status">
+          Konum kapalı: mesafeler haritanın ortasına göre hesaplanıyor.{" "}
+          <button type="button" className="underline font-semibold" onClick={() => locate()}>
+            Konumumu aç
+          </button>
+        </p>
+      )}
+    </>
   )
 }
 

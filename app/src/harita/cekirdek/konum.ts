@@ -45,7 +45,16 @@ export function sonKonumuGoster() {
 const GORUNUM = "wk.haritaGorunum"
 export function gorunumYaz(map: VektorHarita) {
   const c = map.getCenter()
-  jsonYaz(GORUNUM, { lat: +c.lat.toFixed(5), lon: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() }, "session")
+  jsonYaz(
+    GORUNUM,
+    {
+      lat: +c.lat.toFixed(5),
+      lon: +c.lng.toFixed(5),
+      z: map.getZoom(),
+      t: Date.now(),
+    },
+    "session",
+  )
 }
 /** Bu oturumda yeni (30 dk) görünüm varsa o; yoksa null. */
 export function gorunumOku() {
@@ -99,11 +108,12 @@ const ESKI_MS = 120_000
 const eskiKonum = (t: number) => t < KZ.olcum && KZ.olcum - t < ESKI_MS
 
 const YON_EN_AZ_M = 15
+const gecerliKoord = (c: GeolocationCoordinates) => Number.isFinite(c.latitude) && Number.isFinite(c.longitude)
 function konumYaz(pos: GeolocationPosition) {
-  if (eskiKonum(pos.timestamp)) return
+  const c = pos.coords
+  if (!gecerliKoord(c) || eskiKonum(pos.timestamp)) return
   KZ.olcum = pos.timestamp
   const once = M.me
-  const c = pos.coords
   KZ.canli = true
   M.me = { lat: c.latitude, lon: c.longitude, dog: c.accuracy }
   sonKonumYaz(M.me)
@@ -117,7 +127,13 @@ function konumYaz(pos: GeolocationPosition) {
 
 /** Son yenilemedeki konum: küçük kıpırdanmalarda liste yeniden hesaplanmaz. */
 /** canli: bu açılışta tarayıcıdan konum alındı (yalnızca kayıtlı son konum değil); izleme ancak o zaman başlatılır. olcum: son konumun ölçüldüğü an. */
-const KZ = { id: null as number | null, son: null as Nokta | null, t: 0, canli: false, olcum: 0 }
+const KZ = {
+  id: null as number | null,
+  son: null as Nokta | null,
+  t: 0,
+  canli: false,
+  olcum: 0,
+}
 const yenilemeNoktasi = () => {
   KZ.son = M.me && { ...M.me }
   KZ.t = Date.now()

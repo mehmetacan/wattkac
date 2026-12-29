@@ -68,11 +68,6 @@ test.describe("Son konum ve bölüm çubuğu", () => {
     page,
     context,
   }) => {
-    const z13: string[] = []
-    page.on("request", r => {
-      const m = r.url().match(/tile\.openstreetmap\.org\/(\d+)\/(\d+)\//)
-      if (m) z13.push(m[1] + "/" + m[2])
-    })
     await context.clearPermissions() // konum izni yok: harita yalnızca kayıtlı son konumdan açılabilir
     await page.addInitScript(() => {
       try {
@@ -82,9 +77,12 @@ test.describe("Son konum ve bölüm çubuğu", () => {
       }
     })
     await ac(page)
-    // Antalya döşemesi (z13, x≈4794) istenir; İstanbul (x≈4755) istenmez
-    await expect(() => expect(z13.some(t => /^13\/479[2-7]$/.test(t))).toBe(true)).toPass()
-    expect(z13.some(t => /^1[1-3]\/(475\d|118\d|237\d)$/.test(t))).toBe(false)
+    // Antalya görünümünde açılır (İstanbul 41.01, 28.97 değil)
+    await expect(async () => {
+      const g = await page.evaluate(() => JSON.parse(sessionStorage.getItem("wk.haritaGorunum") || "null"))
+      expect(g?.lat).toBeCloseTo(36.8866, 1)
+      expect(g?.lon).toBeCloseTo(30.703, 1)
+    }).toPass()
   })
 
   test("konum alınınca son konum olarak saklanır", async ({ page }) => {

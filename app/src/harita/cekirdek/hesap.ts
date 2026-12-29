@@ -29,6 +29,13 @@ function akimSec(s: HIst): Akim | null {
 /** Uzaklığın ölçüldüğü nokta: aranan yer (yol yokken), konum ya da harita merkezi. */
 export const referans = () => (!M.yol && M.yer) || M.me || M.center
 
+/** Mesafenin hangi referans noktasından hesaplandığı: gerçek GPS ile harita merkezini ayırır. */
+export function mesafeKaynagi(): "yol" | "yer" | "gps" | "merkez" {
+  if (M.yol) return "yol"
+  if (M.yer) return "yer"
+  return M.me ? "gps" : "merkez"
+}
+
 /** Yol üstündeki konum: başlangıçtan uzaklık (yk) ve yoldan sapma (ys), metre. */
 function yolKonumu(s: HIst) {
   const yr = M.yol?.m.get(s.id)

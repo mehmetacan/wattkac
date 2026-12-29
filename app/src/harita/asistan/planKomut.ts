@@ -25,16 +25,18 @@ function durakBul(k: Komut, { plan, acik }: PlanHali) {
 const TUR = { ucuz: "ucuz", kamp: "ucuz", guc: "hizli" } as const
 const turu = (k: Komut) => k.tercih ?? TUR[k.sira as keyof typeof TUR]
 
-/** Durağın yerine geçince planı bozmayan ilk istasyon; dolu ya da arızalı olduğu bilinen atlanır. */
+/** Durağın yerine geçince planı bozmayan ilk istasyon ve kesinleşen yeni plan durağı; dolu ya da arızalı olan atlanır. */
 function uygunu(p: PlanHali, z: Durak, l: Alt[]) {
-  const olur = ({ x: { s } }: Alt) => {
-    if (["dolu", "ariza"].includes(durum(s) ?? "")) return false
+  for (const alt of l) {
+    const s = alt.x.s
+    if (["dolu", "ariza"].includes(durum(s) ?? "")) continue
     const zorla = new Set(p.D.zorla).add(s.id)
     zorla.delete(z.x.s.id)
-    const y = coz({ ...p.D, zorla, haric: new Set(p.D.haric).add(z.x.s.id) }, p.tur)
-    return !!y && y.siG === undefined
+    const plan = coz({ ...p.D, zorla, haric: new Set(p.D.haric).add(z.x.s.id) }, p.tur)
+    const durak = plan && plan.siG === undefined ? plan.dur.find(d => d.x.s.id === s.id) : undefined
+    if (durak) return { alt, durak }
   }
-  return l.find(olur)
+  return undefined
 }
 
 async function degistir(k: Komut, p: PlanHali, gecerli: () => boolean): Promise<Cevap> {
@@ -47,9 +49,11 @@ async function degistir(k: Komut, p: PlanHali, gecerli: () => boolean): Promise<
   const y = uygunu(p, b.z, l)
   if (!y) return "Bu durağın yakınında plana uyan başka istasyon bulunamadı."
   p.sakla()
-  p.degistir(b.z.x.s.id, y.x.s.id)
-  const bos = durum(y.x.s) === "bos" ? "Şu an müsait." : "Müsait olduğu bilinmiyor."
-  p.not(`${tamAd(b.z.x.s)} yerine ${tamAd(y.x.s)} (${farkYazisi(y.fark)}), %${Math.round(y.v)} şarjla varırsın. ${bos}`)
+  p.degistir(b.z.x.s.id, y.alt.x.s.id)
+  const bos = durum(y.alt.x.s) === "bos" ? "Şu an müsait." : "Müsait olduğu bilinmiyor."
+  p.not(
+    `${tamAd(b.z.x.s)} yerine ${tamAd(y.alt.x.s)} (${farkYazisi(y.alt.fark)}), %${Math.round(y.durak.var)} şarjla varırsın. ${bos}`,
+  )
   return KAPAT
 }
 
@@ -86,12 +90,21 @@ let agDisi: string[] = []
 function denenen(p: PlanHali, haric: string[], birak: string[], olcut: string) {
   const { D } = p
   const yeni = new Set([...[...D.haric].filter(id => !birak.includes(id)), ...haric])
-  const y = coz({ ...D, haric: yeni, zorla: new Set([...D.zorla].filter(id => !yeni.has(id))) }, p.tur)
+  const y = coz(
+    {
+      ...D,
+      haric: yeni,
+      zorla: new Set([...D.zorla].filter(id => !yeni.has(id))),
+    },
+    p.tur,
+  )
   if (y)
     return y.dur.length ? "" : `${olcut} koşuluyla şarj durağı gerekmiyor: %${Math.round(y.varis)} şarjla varırsın.`
   const var_ = D.ad.some(x => !yeni.has(x.s.id))
   const neden = var_ ? "uyan istasyonlarla varışa güvenle ulaşılamıyor" : "sapma sınırın içinde uyan istasyon yok"
-  return { yazi: `${olcut} koşuluyla plan çıkmadı: ${neden}. Önceki planın duruyor; bu koşulu karşılamıyor.` }
+  return {
+    yazi: `${olcut} koşuluyla plan çıkmadı: ${neden}. Önceki planın duruyor; bu koşulu karşılamıyor.`,
+  }
 }
 
 type Degisen = NonNullable<ReturnType<typeof degisen>>
@@ -108,7 +121,12 @@ function isle(k: Komut, p: PlanHali, d: Degisen) {
   if (d.haric.length) p.haric(d.haric, agli(k) ? agDisi : [])
   if (agli(k)) agDisi = d.haric
   if (d.tur) p.turSec(d.tur)
-  p.kosulSec(o => ({ ...o, bir: o.bir | d.bir, her: o.her | d.her, saat: k.molaSaat ?? o.saat }))
+  p.kosulSec(o => ({
+    ...o,
+    bir: o.bir | d.bir,
+    her: o.her | d.her,
+    saat: k.molaSaat ?? o.saat,
+  }))
 }
 
 function ayarNotu({ sarj, cikis, yapilamayan: l }: Komut, deneme: string) {
@@ -159,14 +177,21 @@ const tasinmaz = ({ D, kosul }: PlanHali) =>
   !!D.y.nok[2] || D.haric.size + D.zorla.size > 0 || [kosul.bir, kosul.her, kosul.yer].some(Boolean)
 function devirYap({ D, ay }: PlanHali): Devir {
   const { nok, ai } = D.y
-  return { yer: nok[nok.length - 1], bas: nok[0].ad === "Konumum" ? undefined : nok[0], kor: ay.sap * 1000, ai }
+  return {
+    yer: nok[nok.length - 1],
+    bas: nok[0].ad === "Konumum" ? undefined : nok[0],
+    kor: ay.sap * 1000,
+    ai,
+  }
 }
 
 /** Planın yapamadığı cümle haritada yapılabilir: yola dair olanda yolculuk da taşınır, haritanın gösteremediği koşul varsa plan kalır. */
 export function haritaya(k: Komut, p: PlanHali, metin: string): Sonuc {
   const devir = k.varis || !YOLDA.has(k.niyet) ? undefined : devirYap(p)
   if (devir && tasinmaz(p))
-    return { yazi: "Haritadaki yol, plandaki ara durakları ve durak koşullarını taşıyamaz. Planın açık kaldı." }
+    return {
+      yazi: "Haritadaki yol, plandaki ara durakları ve durak koşullarını taşıyamaz. Planın açık kaldı.",
+    }
   return {
     yazi: `Bunu haritada yapabilirim; açık plan kapanır${devir ? ", yolun haritada açılır" : ""}.`,
     metin,

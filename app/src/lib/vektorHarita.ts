@@ -4,6 +4,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"
 import {
   Piksel,
   Sinir,
+  guvenliBosluk,
   konum,
   merProj,
   merUnproj,
@@ -56,23 +57,18 @@ function isaretKayma(i: IkonAyar): [number, number] | undefined {
   return [i.iconSize[0] / 2 - i.iconAnchor[0], i.iconSize[1] / 2 - i.iconAnchor[1]]
 }
 
-function padHesap(o: SigdirAyar) {
-  const [px, py] = o.padding ?? [20, 20]
-  const [left = px, top = py] = o.paddingTopLeft ?? []
-  const [right = px, bottom = py] = o.paddingBottomRight ?? []
-  return { top, left, bottom, right }
-}
-
 function sinirOku(b: SinirGirdi) {
   return b instanceof Sinir ? b : new Sinir(b[0][0], b[0][1], b[1][0], b[1][1])
 }
 
-/** MapLibre GL harita örneği: ilk açılış animasyonu, vektör çizgiler, HTML işaretler ve temiz koordinat dönüşümleri. */
+/** MapLibre GL harita örneği: ilk açılış animasyonu, vektör çizgiler, HTML işaretler, kesinti yönetimi ve temiz koordinat dönüşümleri. */
 export class VektorHarita {
   readonly map: maplibregl.Map
-  private bekleyen: (() => void)[] = []
+  private katmanlar = new Set<() => void>()
   private stilHazir = false
   private klavye: (e: KeyboardEvent) => void
+  private hataKutu: HTMLDivElement | null = null
+  private temizle: (() => void)[] = []
 
   constructor(el: HTMLElement, a: HaritaAyar) {
     el.classList.add("wk-harita-yukleniyor")
@@ -81,9 +77,10 @@ export class VektorHarita {
       style: LIBERTY_STIL,
       center: [a.merkez[1], a.merkez[0]],
       zoom: a.zoom - 1,
-      minZoom: (a.minZoom ?? 6) - 1,
+      minZoom: (a.minZoom ?? 3) - 1,
       maxZoom: (a.maxZoom ?? 19) - 1,
       attributionControl: a.atif ? { compact: true } : false,
+      ...(a.atif ? { canvasContextAttributes: { preserveDrawingBuffer: true } } : {}),
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
@@ -91,20 +88,7 @@ export class VektorHarita {
     this.map.touchZoomRotate.disableRotation()
     this.map.scrollZoom.setWheelZoomRate(1 / 120)
     if (a.zoomDugmesi) this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left")
-    const yuklemeBitir = () => el.classList.remove("wk-harita-yukleniyor")
-    const sure = window.setTimeout(yuklemeBitir, YUKLEME_EN_COK_MS)
-    this.map.once("load", () => {
-      clearTimeout(sure)
-      yuklemeBitir()
-    })
-    this.map.on("error", () => {
-      clearTimeout(sure)
-      yuklemeBitir()
-    })
-    this.map.on("style.load", () => {
-      this.stilHazir = true
-      for (const f of this.bekleyen.splice(0)) f()
-    })
+    this.olaylariKur(el)
     this.klavye = (e: KeyboardEvent) => {
       const yon: Record<string, [number, number]> = {
         ArrowRight: [80, 0],
@@ -119,6 +103,80 @@ export class VektorHarita {
     }
     el.tabIndex = 0
     el.addEventListener("keydown", this.klavye)
+  }
+
+  private olaylariKur(el: HTMLElement) {
+    const bitir = () => el.classList.remove("wk-harita-yukleniyor")
+    const sure = window.setTimeout(bitir, YUKLEME_EN_COK_MS)
+    const tekrarDene = () => {
+      this.hataGizle()
+      el.classList.add("wk-harita-yukleniyor")
+      this.stilHazir = false
+      this.map.setStyle(LIBERTY_STIL)
+    }
+    const hataGoster = (yazi: string) => this.hataYaz(el, yazi, tekrarDene)
+    this.map.on("load", () => {
+      clearTimeout(sure)
+      bitir()
+      this.hataGizle()
+    })
+    this.map.on("error", e => {
+      clearTimeout(sure)
+      bitir()
+      const kod = "status" in (e.error ?? {}) ? Number((e.error as { status?: number }).status) : undefined
+      if (!navigator.onLine)
+        hataGoster("İnternet bağlantısı yok. Harita altlığı yüklenemedi; istasyon listesi çalışmaya devam ediyor.")
+      else if (!this.stilHazir || kod === 429 || (typeof kod === "number" && kod >= 500))
+        hataGoster("Harita altlığı şu an yüklenemiyor. İstasyon listesi ve filtreler çalışmaya devam ediyor.")
+    })
+    this.map.on("style.load", () => {
+      this.stilHazir = true
+      this.hataGizle()
+      for (const f of this.katmanlar) f()
+    })
+    const tuval = this.map.getCanvas()
+    const koptu = (ev: Event) => {
+      ev.preventDefault()
+      hataGoster("Harita grafiği geçici olarak kesildi. Yeniden bağlanmayı deneyebilirsin.")
+    }
+    const dondu = () => {
+      this.hataGizle()
+      this.map.resize()
+    }
+    const baglandi = () => {
+      if (this.hataKutu && !this.hataKutu.hidden) tekrarDene()
+    }
+    tuval.addEventListener("webglcontextlost", koptu)
+    tuval.addEventListener("webglcontextrestored", dondu)
+    window.addEventListener("online", baglandi)
+    this.temizle.push(
+      () => tuval.removeEventListener("webglcontextlost", koptu),
+      () => tuval.removeEventListener("webglcontextrestored", dondu),
+      () => window.removeEventListener("online", baglandi),
+    )
+  }
+
+  private hataYaz(el: HTMLElement, yazi: string, tekrarDene: () => void) {
+    if (!this.hataKutu) {
+      const d = document.createElement("div")
+      d.className = "wk-harita-hata"
+      d.setAttribute("role", "status")
+      const p = document.createElement("span")
+      const b = document.createElement("button")
+      b.type = "button"
+      b.textContent = "Tekrar dene"
+      b.addEventListener("click", tekrarDene)
+      d.append(p, b)
+      el.appendChild(d)
+      this.hataKutu = d
+    }
+    const p = this.hataKutu.querySelector("span")
+    if (p) p.textContent = yazi
+    this.hataKutu.hidden = false
+  }
+
+  private hataGizle() {
+    if (this.hataKutu) this.hataKutu.hidden = true
   }
 
   getCenter(): EnBoy {
@@ -167,12 +225,17 @@ export class VektorHarita {
   }
   fitBounds(b: SinirGirdi, o: SigdirAyar = {}) {
     const s = sinirOku(b)
+    const el = this.map.getContainer()
     this.map.fitBounds(
       [
         [s.w, s.s],
         [s.e, s.n],
       ],
-      { padding: padHesap(o), maxZoom: (o.maxZoom ?? 16) - 1, duration: o.animate ? 350 : 0 },
+      {
+        padding: guvenliBosluk(o, el.clientWidth, el.clientHeight),
+        maxZoom: (o.maxZoom ?? 16) - 1,
+        duration: o.animate ? 350 : 0,
+      },
     )
   }
   on(olaylar: string, f: Dinleyici) {
@@ -192,7 +255,12 @@ export class VektorHarita {
   isaretEkle(k: KonumGirdi, a: IsaretAyar) {
     const { lat, lng } = konum(k)
     const el = isaretElemani(a)
-    const mk = new maplibregl.Marker({ element: el, offset: isaretKayma(a.icon) }).setLngLat([lng, lat]).addTo(this.map)
+    const mk = new maplibregl.Marker({
+      element: el,
+      offset: isaretKayma(a.icon),
+    })
+      .setLngLat([lng, lat])
+      .addTo(this.map)
     return {
       el,
       setLatLng: (y: KonumGirdi) => {
@@ -226,7 +294,10 @@ export class VektorHarita {
         data: {
           type: "Feature",
           properties: {},
-          geometry: { type: "LineString", coordinates: pts.map(([la, lo]) => [lo, la]) },
+          geometry: {
+            type: "LineString",
+            coordinates: pts.map(([la, lo]) => [lo, la]),
+          },
         },
       })
       const dash = a.dashArray ? a.dashArray.split(/\s+/).map(Number) : undefined
@@ -243,11 +314,12 @@ export class VektorHarita {
         },
       })
     }
+    this.katmanlar.add(kur)
     if (this.stilHazir || this.map.isStyleLoaded()) kur()
-    else this.bekleyen.push(kur)
     return {
       remove: () => {
         kaldirildi = true
+        this.katmanlar.delete(kur)
         if (this.map.getLayer(id)) this.map.removeLayer(id)
         if (this.map.getSource(id)) this.map.removeSource(id)
       },
@@ -289,11 +361,12 @@ export class VektorHarita {
       })
       this.map.on("click", id, tik)
     }
+    this.katmanlar.add(kur)
     if (this.stilHazir || this.map.isStyleLoaded()) kur()
-    else this.bekleyen.push(kur)
     return {
       remove: () => {
         kaldirildi = true
+        this.katmanlar.delete(kur)
         this.map.off("click", id, tik)
         if (this.map.getLayer(id)) this.map.removeLayer(id)
         if (this.map.getSource(id)) this.map.removeSource(id)
@@ -310,6 +383,10 @@ export class VektorHarita {
     return { remove: () => p.remove() }
   }
   remove() {
+    for (const f of this.temizle.splice(0)) f()
+    this.katmanlar.clear()
+    this.hataKutu?.remove()
+    this.hataKutu = null
     this.map.getContainer().removeEventListener("keydown", this.klavye)
     this.map.remove()
   }

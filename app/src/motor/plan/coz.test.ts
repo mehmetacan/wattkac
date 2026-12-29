@@ -1,12 +1,20 @@
 import { describe, expect, test, vi } from "vitest"
-import type { Arac, Istasyon } from "../veri"
+import type { Arac } from "../veri"
 import { sapmaAl } from "./aday"
 import { coz, molaDisi } from "./coz"
 import { enerji } from "./enerji"
-import { ADIM } from "./profil"
+import { testIstasyon, testYol } from "./testYardimci"
 import type { Aday, Ayar, Durum, Yol } from "./tipler"
 
-const ARAC: Arac = { id: "test", marka: "Test", model: "EV", surum: "60", kwh: 60, wh: 160, dc: 100 }
+const ARAC: Arac = {
+  id: "test",
+  marka: "Test",
+  model: "EV",
+  surum: "60",
+  kwh: 60,
+  wh: 160,
+  dc: 100,
+}
 const AYAR: Ayar = {
   s0: 90,
   sv: 10,
@@ -25,59 +33,9 @@ const AYAR: Ayar = {
 }
 
 /** Düz, otoyol hızında (saatte 100 km) km uzunluğunda yol. */
-function duzYol(km: number): Yol {
-  const pos = Array.from({ length: km + 1 }, (_, i) => i * ADIM)
-  return {
-    p: [
-      [39, 32],
-      [39, 32 + km / 85],
-    ],
-    km,
-    dk: km * 0.6,
-    t: null,
-    nok: [],
-    ara: [],
-    kum: [0, km * 1000],
-    m: new Map(),
-    L: km * 1000,
-    pr: { pos, h: pos.map(() => 0), ts: pos.map(m => m * 0.036), yk: true },
-  }
-}
+const duzYol = (km: number) => testYol(km)
 
-const istasyon = (id: string): Istasyon => ({
-  id,
-  lat: 39,
-  lon: 32,
-  brand: "Test Ağı",
-  known: true,
-  epdk: false,
-  named: true,
-  name: `İstasyon ${id}`,
-  kw: 150,
-  types: ["CCS"],
-  hasAc: false,
-  hasDc: true,
-  tags: {},
-  addr: "",
-  approx: false,
-  official: true,
-  rl: false,
-  rk: false,
-  pr: null,
-  tesis: "",
-  pasif: false,
-  ariza: 0,
-  prn: "",
-  cih: null,
-  sk: [],
-  tz: [],
-  ts: null,
-  camp: [],
-  count: null,
-  eid: null,
-  y: 0,
-  z: null,
-})
+const istasyon = (id: string) => testIstasyon(id, { lat: 39, lon: 32, brand: "Test Ağı", kw: 150 })
 
 /** km. kilometrede, verilen kWh fiyatıyla aday istasyon. */
 const aday = (id: string, km: number, tl: number, kw = 150): Aday => ({
@@ -101,7 +59,16 @@ const yerli = (id: string, km: number, tl: number, y: number): Aday => {
 
 function durum(km: number, ad: Aday[], ek: Partial<Durum> = {}): Durum {
   const y = duzYol(km)
-  return { a: ARAC, y, en: enerji(ARAC, y, AYAR), ad, ay: AYAR, zorla: new Set(), haric: new Set(), ...ek }
+  return {
+    a: ARAC,
+    y,
+    en: enerji(ARAC, y, AYAR),
+    ad,
+    ay: AYAR,
+    zorla: new Set(),
+    haric: new Set(),
+    ...ek,
+  }
 }
 
 describe("enerji", () => {
@@ -200,7 +167,10 @@ describe("mola saati", () => {
 describe("sapmaAl", () => {
   test("AbortSignal.any olmayan eski tarayıcıda da sapmayı hesaplar", async () => {
     const eskiAny = AbortSignal.any
-    Object.defineProperty(AbortSignal, "any", { value: undefined, configurable: true })
+    Object.defineProperty(AbortSignal, "any", {
+      value: undefined,
+      configurable: true,
+    })
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -233,7 +203,10 @@ describe("sapmaAl", () => {
         sinyal: new AbortController().signal,
       })
     } finally {
-      Object.defineProperty(AbortSignal, "any", { value: eskiAny, configurable: true })
+      Object.defineProperty(AbortSignal, "any", {
+        value: eskiAny,
+        configurable: true,
+      })
       vi.unstubAllGlobals()
     }
     expect(sapC.get("s1")).toEqual([1.2, 2])

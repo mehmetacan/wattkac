@@ -168,3 +168,39 @@ export type HaritaAyar = {
   zoomDugmesi?: boolean
   atif?: boolean
 }
+
+export type KenarBosluk = {
+  top: number
+  left: number
+  bottom: number
+  right: number
+}
+
+const kirp = (a: number, b: number, boy: number): [number, number] => {
+  if (boy <= 0 || a + b <= boy * 0.8) return [a, b]
+  const k = (boy * 0.8) / (a + b)
+  return [Math.floor(a * k), Math.floor(b * k)]
+}
+
+/** Sığdırma boşluklarını kapsayıcı boyutuna göre güvenli aralıkta tutar (küçük/yatay ekranlarda taşmayı önler). */
+export function guvenliBosluk(o: SigdirAyar, w: number, h: number): KenarBosluk {
+  const [px, py] = o.padding ?? [20, 20]
+  const [l0 = px, t0 = py] = o.paddingTopLeft ?? []
+  const [r0 = px, b0 = py] = o.paddingBottomRight ?? []
+  const [left, right] = kirp(l0, r0, w)
+  const [top, bottom] = kirp(t0, b0, h)
+  return { top, left, bottom, right }
+}
+
+/** Sınır kutusunu verilen ekran ve kenar boşluklarına sığdıran en büyük 256-px Web Mercator zoom düzeyi. */
+export function sinirZoom(s: Sinir, [w, h]: [number, number], pad: KenarBosluk, maxZoom = 16): number {
+  const gw = Math.max(1, w - pad.left - pad.right)
+  const gh = Math.max(1, h - pad.top - pad.bottom)
+  const sw = merProj([s.s, s.w], 0)
+  const ne = merProj([s.n, s.e], 0)
+  const dx = Math.abs(ne.x - sw.x)
+  const dy = Math.abs(sw.y - ne.y)
+  const zx = dx > 0 ? Math.log2(gw / dx) : maxZoom
+  const zy = dy > 0 ? Math.log2(gh / dy) : maxZoom
+  return Math.min(maxZoom, zx, zy)
+}

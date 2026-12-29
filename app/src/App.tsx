@@ -55,9 +55,15 @@ function useVeri() {
 
 /** Tercihler (asistanda şarj söylendiyse onunla); her değişiklik kaydedilir. */
 function useAyar() {
-  const [ay, setAy] = useState(() => ({ ...ayarOku(), ...rotaIstegiOku()?.ayar }))
+  const [ay, setAy] = useState(() => ({
+    ...ayarOku(),
+    ...rotaIstegiOku()?.ayar,
+  }))
   // Asistanda yalnızca bu plan için söylenenler kaydedilmez; değiştirilmedikçe kayıtlı tercih kalır
-  const [ilk, setIlk] = useState(() => ({ kayitli: ayarOku(), plan: rotaIstegiOku()?.ayar }))
+  const [ilk, setIlk] = useState(() => ({
+    kayitli: ayarOku(),
+    plan: rotaIstegiOku()?.ayar,
+  }))
   useEffect(() => ayarYaz(kalici(ay, ilk.kayitli, ilk.plan)), [ay, ilk])
   const set = useCallback((p: Partial<Ayar>) => setAy(o => ({ ...o, ...p })), [])
   const gecici = useCallback((p: Partial<Ayar>) => {
@@ -111,7 +117,13 @@ const eksikYazisi = (b: Yer | null, arac: Arac | null) => {
   return arac ? "" : "Aracını seç."
 }
 
-type Kurucu = { veri: Veri | null; arac: Arac | null; g: Guzergah; yolKoy: (y: Yol) => void; ac: () => void }
+type Kurucu = {
+  veri: Veri | null
+  arac: Arac | null
+  g: Guzergah
+  yolKoy: (y: Yol) => void
+  ac: () => void
+}
 
 /** "Planla": başlangıç boşsa konum alınır, yol kurulur ve plan ekranı açılır. */
 function usePlanla({ veri, arac, g, yolKoy, ac }: Kurucu) {
@@ -190,10 +202,11 @@ type YoldaOz = {
   g: Guzergah
   yolKoy: (y: Yol, koru?: boolean) => void
   set: (p: Partial<Ayar>) => void
+  notTemizle: () => void
 } & KosulOz
 
 /** "Yoldayım": bulunduğun yerden, girilen şarjla aynı varışa; geçilen ara duraklar çıkar, çıkış şimdi olur. */
-function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec }: YoldaOz) {
+function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec, notTemizle }: YoldaOz) {
   return async (sarj: number) => {
     if (!veri || !yol) return ""
     const me = await konumAl(true)
@@ -203,6 +216,7 @@ function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec }: YoldaOz) {
     const y = await yolHazirla([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]], veri)
     if (typeof y === "string") return y
     yolKoy(y, true)
+    notTemizle()
     g.setA(null)
     g.ara.koy(kalan)
     // Mola yeri geride kaldıysa ya da saati geçtiyse mola verilmiş sayılır
@@ -274,6 +288,7 @@ type PlanOz = KosulOz & {
   yoldayim: (sarj: number) => Promise<string>
   hal: PlanHali | null
   not?: string
+  notTemizle: () => void
 }
 
 /** Asistanla söylenen koşullar ve katılamayanlar; plan açıkken planın başında, değilse formun üstünde. */
@@ -284,22 +299,19 @@ const AsistanNotu = ({ not }: { not?: string }) =>
     </p>
   )
 
-function PlanGorunumu({
-  not,
-  veri,
-  yol,
-  D,
-  arac,
-  ay,
-  P,
-  guzergahSec,
-  kapat,
-  tercihAc,
-  yoldayim,
-  hal,
-  ...kosul
-}: PlanOz) {
+const temizle =
+  <A extends unknown[]>(f: (...a: A) => void, sil: () => void) =>
+  (...a: A) => {
+    f(...a)
+    sil()
+  }
+
+function PlanGorunumu(o: PlanOz) {
+  const { not, notTemizle, veri, yol, D, arac, ay, P, guzergahSec, kapat, tercihAc, yoldayim, hal, ...kosul } = o
   const genis = useMedya("(min-width: 768px)")
+  const turSec = temizle(P.eylem.turSec, notTemizle)
+  const sifirla = temizle(P.eylem.sifirla, notTemizle)
+  const guzergah = temizle(guzergahSec, notTemizle)
   const harita = (
     <PlanHarita
       yol={yol}
@@ -310,7 +322,7 @@ function PlanGorunumu({
       noktalar={P.noktalar}
       fiyat={veri.fiyat}
       eylem={P.eylem}
-      guzergahSec={guzergahSec}
+      guzergahSec={guzergah}
     />
   )
   return (
@@ -318,7 +330,7 @@ function PlanGorunumu({
       genis={genis}
       acik={P.acik}
       harita={harita}
-      ust={<PlanUst {...{ kapat, tercihAc, yoldayim, hal }} tur={P.tur} turSec={P.eylem.turSec} />}
+      ust={<PlanUst {...{ kapat, tercihAc, yoldayim, hal }} tur={P.tur} turSec={turSec} />}
     >
       <PlanPanel
         not={<AsistanNotu not={not} />}
@@ -330,7 +342,7 @@ function PlanGorunumu({
         acik={P.acik}
         alts={P.alts}
         eylem={P.eylem}
-        sifirla={P.degisti ? P.eylem.sifirla : null}
+        sifirla={P.degisti ? sifirla : null}
         tercihAc={tercihAc}
         profilBos={veri.motor.profileEmpty()}
         agSuz={P.agSuz}
@@ -357,7 +369,8 @@ export default function App() {
   const [tercih, setTercih] = useState(false)
   const { mesaj, yuk, planla } = usePlanla({ veri, arac, g, yolKoy: P.eylem.yolKoy, ac: ekran.ac })
   const { yol, D } = P
-  const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set, kosul, kosulSec })
+  const notTemizle = () => notYaz(undefined)
+  const yoldayim = useYoldayim({ veri, yol, g, yolKoy: P.eylem.yolKoy, set, kosul, kosulSec, notTemizle })
   const hal = usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not: notYaz })
   const guzergahSec = useGuzergahSec(veri, yol, P.eylem.yolKoy)
   const tercihAc = () => setTercih(true)
@@ -372,7 +385,7 @@ export default function App() {
       />
       {ekran.plan && veri && yol && arac && D && (
         <PlanGorunumu
-          {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, hal, kosul, kosulSec, not }}
+          {...{ veri, yol, D, arac, ay, P, guzergahSec, tercihAc, yoldayim, hal, kosul, kosulSec, not, notTemizle }}
           kapat={() => {
             notYaz(istek?.not)
             ekran.kapat()

@@ -39,7 +39,7 @@ async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }
 type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
 /** Planın haritaya taşıdığı yolculuk, cümle sorulmadan önce kurulur. */
 const hazirlan = async (gecerli: () => boolean, plan?: PlanHali) => {
-  if (!plan && devirVar() && (await haritaHazir(gecerli))) devral()
+  if (!plan && devirVar() && (await haritaHazir(gecerli))) await devral()
 }
 /** Son yolculuk: plan kapandıktan sonra söylenen çıkış şarjı ona uygulanır. */
 let son: Komut | undefined
@@ -78,6 +78,11 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
   const [sonuc, setSonuc] = useState<Sonuc | null>(null)
   /** Pencere kapanınca artar: geç gelen yanıt haritayı değiştirmez. */
   const tur = useRef(0)
+  /** Güncel plan örneği: asenkron sorgu sürerken rota/plan değişirse geç gelen yanıt eski plana yazılmaz. */
+  const planRef = useRef(plan)
+  useEffect(() => {
+    planRef.current = plan
+  }, [plan])
   const isle = (r: Awaited<ReturnType<typeof calistir>>) => {
     if (typeof r === "string") return setHata(r)
     if ("tur" in r) return setTaslak(r)
@@ -94,7 +99,10 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
     setSonuc(null)
     setBek(true)
     const t = tur.current
-    const gecerli = () => t === tur.current
+    const basPlan = plan?.plan
+    const basYol = plan?.D.y
+    const gecerli = () =>
+      t === tur.current && (!plan || (planRef.current?.D.y === basYol && planRef.current?.plan === basPlan))
     const c = await cevapla({ metin: tam, gecerli, plan })
     setBek(false)
     if (!gecerli()) return
