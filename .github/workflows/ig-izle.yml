@@ -5,7 +5,7 @@ name: Instagram izle
 on:
   workflow_dispatch:
   schedule:
-    - cron: "7 * * * *"   # saatte bir (:07)
+    - cron: "7 * * * *"   # yedek; GitHub bunu saatlerce geciktirebiliyor. Asıl tetikleyici: worker/ig-tetik.js (30 dakikada bir)
   push:
     branches: [main]
     paths:

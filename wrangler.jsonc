@@ -34,7 +34,8 @@
   // bütçesi; varsayılan 9000, en çok 10000). Ayrıntı: belgeler/asistan/AI_CONFIGURATION.md
   ,"ai": { "binding": "AI" }
   // Bildirim gönderimi: her gün 09:00–21:45 (Türkiye saati) arası 15 dakikada bir; her çalışmada en çok 35 bildirim (worker/index.js → bildirimGonder)
-  ,"triggers": { "crons": ["*/15 6-18 * * *"] }
+  // Instagram izleme: gece gündüz 30 dakikada bir ig-izle.yml başlatılır (worker/ig-tetik.js; gizli anahtar GH_IG_TETIK_TOKEN)
+  ,"triggers": { "crons": ["*/15 6-18 * * *", "7,37 * * * *"] }
   ,"routes": [
     { "pattern": "wattkac.com", "custom_domain": true },
     { "pattern": "www.wattkac.com", "custom_domain": true }

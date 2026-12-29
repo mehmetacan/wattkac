@@ -2,7 +2,7 @@
 // şey doğrudan statik dosyadır (site/) ve worker isteği sayılmaz.
 //   /api/geri-bildirim, /api/geri-bildirim/durum → geri-bildirim.js
 //   /api/olay → analiz.js · /api/panel/* → panel.js · /api/hesap* → hesap.js
-//   /api/bildirim/* → bildirim.js; zamanlanmış görev (wrangler.jsonc → triggers.crons) → bildirim-gonder.js
+//   /api/bildirim/* → bildirim.js; zamanlanmış görev (wrangler.jsonc → triggers.crons) → bildirim-gonder.js, ig-tetik.js
 //   /api/durum/<ağ>, /api/durum/epdk → durum/ · /api/rota → rota.js · /api/sapma → sapma.js · /api/yer → yer.js
 //   /api/asistan → asistan.js (cümleden rota isteği)
 import { olay } from "./analiz.js"
@@ -12,6 +12,7 @@ import { bildirim } from "./bildirim.js"
 import { DURUM_AGLAR, durumIstek, epdkIstek } from "./durum/index.js"
 import { gbDurum, geriBildirim } from "./geri-bildirim.js"
 import { hesap } from "./hesap.js"
+import { IG_CRON, igTetikle } from "./ig-tetik.js"
 import { ANA, json } from "./ortak.js"
 import { panel } from "./panel.js"
 import { rotaIstek } from "./rota.js"
@@ -60,7 +61,8 @@ async function api(request, url, env, ctx) {
 
 export default {
   async scheduled(olayi, env, ctx) {
-    if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}))
+    if (olayi.cron === IG_CRON) ctx.waitUntil(igTetikle(env).catch(() => {}))
+    else if (env.DB) ctx.waitUntil(bildirimGonder(env).catch(() => {}))
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url)
