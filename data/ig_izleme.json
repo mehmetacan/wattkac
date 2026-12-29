@@ -25,13 +25,14 @@
     "17984901678170913",
     "18128385475949860",
     "17964060300134725",
-    "18106537952428626"
+    "18106537952428626",
+    "18454364026178006"
    ],
    "son_kontrol": "2026-12-29",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39940
+   "takipci": 39941
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -58,7 +59,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27421
+   "takipci": 27424
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -87,7 +88,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9629
+   "takipci": 9630
   },
   "astorsarj": {
    "goruldu": [
@@ -109,7 +110,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11096
+   "takipci": 11098
   },
   "ovolt.tr": {
    "goruldu": [
@@ -146,7 +147,8 @@
     "18344967043277010",
     "17984361302918600",
     "18123403376591991",
-    "17965222952998664"
+    "17965222952998664",
+    "18126089504065286"
    ],
    "son_kontrol": "2026-12-29",
    "durum": "ok",
@@ -173,7 +175,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1237
+   "takipci": 1236
   },
   "trugocharging": {
    "goruldu": [
@@ -194,7 +196,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38047
+   "takipci": 38048
   },
   "varrcomtr": {
    "goruldu": [
@@ -351,7 +353,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189363
+   "takipci": 189376
   },
   "aksasarj": {
    "goruldu": [
@@ -376,7 +378,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2185
+   "takipci": 2186
   },
   "zeplinenerji": {
    "goruldu": [
@@ -457,7 +459,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23687
+   "takipci": 23689
   },
   "voltrunnet": {
    "goruldu": [
@@ -652,7 +654,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232160
+   "takipci": 232159
   },
   "qnb": {
    "goruldu": [],
