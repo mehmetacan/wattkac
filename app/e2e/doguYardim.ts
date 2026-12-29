@@ -2,6 +2,7 @@ import { expect, type Page } from "@playwright/test"
 import { readFileSync } from "node:fs"
 import { birikimliUzunluk, cizgiNoktasi, type Cizgi } from "../src/lib/konum"
 import { ac, soyle, type Pencere } from "./asistanYardim"
+import { mobil } from "./yardimci"
 
 // Doğu rotalarının sabit verisi ve ortak adımları (dogu-rota.spec.ts, yol-saglamlik.spec.ts).
 
@@ -49,12 +50,15 @@ export const oneri = (page: Page, ad: string) =>
   page.locator("#v-harita").getByRole("button", { name: ad, exact: true }).filter({ visible: true }).first()
 /** Telefonda kapalı duran alt pencere tam açılır: önce süzgeçler, sonra liste. */
 export async function listeAc(page: Page) {
+  if (!mobil(page)) return
   const b = baslik(page).getByText("Filtrele")
-  if (!(await b.isVisible())) return
-  await b.click()
-  await expect(page.locator('.mapview[data-s="half"]')).toBeVisible()
-  await page.locator("#handle .sh-y").click()
-  await expect(page.locator('.mapview[data-s="full"]')).toBeVisible()
+  // Komutun ardından başlık geç değişebilir: liste gerçekten açılana kadar denenir
+  await expect(async () => {
+    if (await b.isVisible()) await b.click({ timeout: 1000 })
+    if (await page.locator('.mapview[data-s="half"]').isVisible())
+      await page.locator("#handle .sh-y").click({ timeout: 1000 })
+    await expect(page.locator('.mapview[data-s="full"]')).toBeVisible({ timeout: 1000 })
+  }).toPass({ timeout: 15000 })
 }
 
 export async function yolda(page: Page, d: Pencere, varis: string, n: number) {

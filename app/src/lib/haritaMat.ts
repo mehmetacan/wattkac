@@ -176,6 +176,17 @@ export type KenarBosluk = {
   right: number
 }
 
+/** Kesikli çizgi: ekran pikseliyle verilen desen, MapLibre'nin beklediği çizgi kalınlığı birimine çevrilir. */
+export const kesikli = (desen: string, kalinlik: number) => desen.split(/\s+/).map(n => Number(n) / kalinlik)
+
+type Katman = { id: string; layout?: object }
+/** Hazır stil yer adlarını önce İngilizce yazar: Türkçe adı, yoksa Latin harfli ve yerel adı yazılır. Yol numaraları değişmez. */
+export function turkceAd<T extends Katman>(k: T): T {
+  if (!k.layout || !("text-field" in k.layout) || !JSON.stringify(k.layout["text-field"]).includes("name")) return k
+  const ad = ["coalesce", ["get", "name:tr"], ["get", "name:latin"], ["get", "name"]]
+  return { ...k, layout: { ...k.layout, "text-field": ad } }
+}
+
 const kirp = (a: number, b: number, boy: number): [number, number] => {
   if (boy <= 0 || a + b <= boy * 0.8) return [a, b]
   const k = (boy * 0.8) / (a + b)

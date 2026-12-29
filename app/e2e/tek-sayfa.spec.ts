@@ -92,7 +92,7 @@ test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; hari
     expect(async () => {
       await page.mouse.move(200, 300)
       await page.mouse.wheel(0, 600)
-      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+      expect(await page.locator(".wk-govde:visible").evaluate(e => e.scrollTop)).toBeGreaterThan(0)
     }).toPass({ timeout: 5000 })
   await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
   await expect(page.locator(".ksatir").first()).toBeVisible()
@@ -102,6 +102,42 @@ test("haritadan geçilen Kampanyalar ve Profilim bölümleri kaydırılır; hari
   await kaydir()
   await bolumler(page).getByRole("link", { name: "Harita" }).click()
   await expect(page.locator("body")).toHaveCSS("overflow", "hidden")
+})
+
+// 29 Aralık 2026, kullanıcı bildirimi: sayfanın sonunda kaydırmaya devam edince alttaki simgeler yamuluyordu.
+for (const [adres, ad] of [
+  ["/kampanya/", "Kampanyalar"],
+  ["/profil/", "Profilim"],
+]) {
+  test(`${ad}: üst ve alt çubuk yerinde durur, yalnızca içerik kayar`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+    await page.goto(adres)
+    await expect(page.locator(".sec, .ksatir").first()).toBeVisible()
+    const ust = page.locator("header:visible")
+    const yer = async () => [await ust.boundingBox(), await bolumler(page).boundingBox()]
+    const once = await yer()
+    const govde = page.locator(".wk-govde:visible")
+    await govde.evaluate(e => e.scrollTo(0, e.scrollHeight))
+    expect(await govde.evaluate(e => e.scrollTop)).toBeGreaterThan(0)
+    expect(await yer()).toEqual(once)
+    // Sayfanın kendisi kaymaz: Android'in esnetmesi çubuklara ulaşamaz
+    await page.evaluate(() => scrollTo(0, 500))
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    await expect(govde).toHaveCSS("overscroll-behavior-y", "none")
+  })
+}
+
+test("bölüme dönünce içerik bırakıldığı yerde açılır", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await page.goto("/kampanya/")
+  await expect(page.locator(".ksatir").first()).toBeVisible()
+  const govde = page.locator(".b-kampanya .wk-govde")
+  await govde.evaluate(e => e.scrollTo(0, 150))
+  await page.getByRole("link", { name: "Profilim", exact: true }).click()
+  await expect(page.locator(".b-profil .sec").first()).toBeVisible()
+  await bolumler(page).getByRole("link", { name: "Kampanyalar" }).click()
+  await expect(govde).toBeVisible()
+  await expect.poll(() => govde.evaluate(e => e.scrollTop)).toBe(150)
 })
 
 // 22 Aralık 2026, kullanıcı bildirimi: başka bölümden dönünce haritada bazen "0 istasyon" kalıyordu.

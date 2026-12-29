@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react"
 import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
-import { asistanCumlesi } from "@/lib/asistanAc"
+import { ASISTAN_AD, asistanCumlesi } from "@/lib/asistanAc"
 import { an } from "@/lib/olay"
 import type { PlanHali } from "@/lib/planHali"
 import { git } from "@/uygulama/yol"
@@ -13,6 +13,7 @@ import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
 import { haritaya, planKomut } from "./planKomut"
+import { Karsilama, FazYuz } from "./Faz"
 import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
 import { devirVar, devral } from "./yolUstu"
@@ -125,7 +126,9 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
     setOnce(null)
     setHata("")
   }
-  return { once, metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
+  /** Henüz bir şey sorulmadı: karşılama görünür. */
+  const bos = !sonuc && !once && !hata
+  return { bos, once, metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
 }
 type Hal = ReturnType<typeof useAsistan>
 
@@ -152,7 +155,17 @@ function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boole
   )
 }
 
-function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string }) {
+/** Soru ya da hata: Faz'ın yüzüyle. */
+const Ileti = ({ id, hata }: { id: string; hata: string }) => (
+  <div className="as-soz">
+    {hata && <FazYuz />}
+    <p id={id} role="alert" className="text-sm font-semibold text-warn empty:hidden">
+      {hata}
+    </p>
+  </div>
+)
+
+function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) {
   const id = useId()
   const gonder = (e: React.FormEvent) => {
     e.preventDefault()
@@ -160,6 +173,7 @@ function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string })
   }
   return (
     <form className="as-form" onSubmit={gonder} noValidate>
+      {h.bos && <Karsilama plan={plan} bek={h.bek} soyle={h.soyle} />}
       <Yanit r={h.sonuc} soyle={h.soyle} kapat={kapat} />
       <Mikrofon soyle={h.soyle} kapali={h.bek} />
       <div className="as-kutu">
@@ -173,7 +187,7 @@ function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string })
           aria-label="Ne istiyorsun?"
           aria-describedby={`${id}-h`}
           aria-invalid={!!h.hata}
-          placeholder={`ör. ${ornek}`}
+          placeholder={`ör. ${plan ? "İkinci durağı değiştir" : "Kartıma en uygun istasyona git"}`}
           value={h.metin}
           onChange={e => h.setMetin(e.target.value)}
           onKeyDown={e => {
@@ -192,9 +206,7 @@ function Soru({ h, kapat, ornek }: { h: Hal; kapat: () => void; ornek: string })
         </button>
       </div>
       {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}
-      <p id={`${id}-h`} role="alert" className="text-sm font-semibold text-warn empty:hidden">
-        {h.hata}
-      </p>
+      <Ileti id={`${id}-h`} hata={h.hata} />
       <div className="as-adim">
         {h.once?.l?.map(y => (
           <button key={y} type="button" disabled={h.bek} onClick={() => h.soyle(y)}>
@@ -228,12 +240,8 @@ export default function Asistan({ acik, kapat, plan }: Oz) {
     h.birak()
   }
   return (
-    <AltPencere acik={acik} kapat={bitir} baslik="Asistan" bilgi={BILGI}>
-      {h.taslak ? (
-        <Onay t={h.taslak} bitir={bitir} />
-      ) : (
-        <Soru h={h} kapat={bitir} ornek={plan ? "İkinci durağı değiştir" : "Kartıma en uygun istasyona git"} />
-      )}
+    <AltPencere acik={acik} kapat={bitir} baslik={`${ASISTAN_AD}, şarj asistanın`} bilgi={BILGI}>
+      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} plan={!!plan} />}
     </AltPencere>
   )
 }

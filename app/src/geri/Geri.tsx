@@ -187,7 +187,7 @@ function Form() {
 
 export function Geri() {
   return (
-    <SayfaKabugu ad="Geri bildirim" sinif="profil-sayfa" rehber={REHBER}>
+    <SayfaKabugu ad="Geri bildirim" sinif="profil-sayfa" rehber={REHBER} geri={false}>
       <div className="hero">
         <h1>Geri bildirim</h1>
       </div>

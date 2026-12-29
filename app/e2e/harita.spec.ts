@@ -414,6 +414,7 @@ test("veri kaynakları listenin sonunda değil haritanın köşesinde küçük a
   await ac(page)
   const atif = page.locator("#v-harita .atif")
   await expect(atif).toContainText("OpenStreetMap")
+  await expect(atif).toContainText("OpenMapTiles")
   await expect(atif).toContainText("Open Charge Map")
   await expect(atif).toContainText("EPDK")
   await expect(atif).toBeVisible()

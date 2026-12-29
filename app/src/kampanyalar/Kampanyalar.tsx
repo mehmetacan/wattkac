@@ -151,7 +151,13 @@ function Sekmeler({ S, degis }: { S: Durum; degis: Degis }) {
   return (
     <div className="ksek" role="group" aria-label="Kampanyaları grupla">
       {SEKMELER.map(([v, ad]) => (
-        <button type="button" key={v} aria-pressed={S.sekme === v} onClick={() => degis(() => ({ sekme: v }))}>
+        <button
+          type="button"
+          className="wk-dg"
+          key={v}
+          aria-pressed={S.sekme === v}
+          onClick={() => degis(() => ({ sekme: v }))}
+        >
           <U id={SEKME_SIMGE[v]} />
           {ad}
         </button>
@@ -225,13 +231,10 @@ function UstSatir({ K, S, degis }: { K: Motor; S: Durum; degis: Degis }) {
 const ACIKLAMA =
   "Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir; katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir."
 
-/** Sayfanın sonu: hata bildirme, en altta kampanya sayısı ve açıklama (bilgi düğmesinde). */
+/** Sayfanın sonu: kampanya sayısı ve açıklama (bilgi düğmesinde). */
 function Alt({ S, n, satir }: { S: Durum; n: number; satir: number }) {
   return (
     <footer>
-      <a className="linkbtn" href="/geri/">
-        Hata mı gördün? Bildir
-      </a>
       <div className="kalt">
         <div className="count" id="count" aria-live="polite">
           {n} kampanya{" "}

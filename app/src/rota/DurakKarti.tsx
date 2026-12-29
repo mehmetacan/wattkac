@@ -106,7 +106,7 @@ function Alternatifler({
         onClick={() => sec(eski, o.x.s.id)}
       >
         <span className="min-w-0">
-          <span className="block text-[13.5px] leading-snug font-semibold">
+          <span className="block text-sm leading-snug font-semibold">
             {pretty(o.x.s.brand)} · {o.x.s.name}
           </span>
           <span className="block text-xs text-muted-foreground">
@@ -145,17 +145,11 @@ function Eylemler({ id, alts, t0, eylem }: { id: string; alts: Alt[]; t0: number
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant={deg ? "default" : "outline"}
-          className="rounded-full"
-          aria-expanded={deg}
-          onClick={() => setDeg(!deg)}
-        >
+        <Button size="sm" variant={deg ? "default" : "outline"} aria-expanded={deg} onClick={() => setDeg(!deg)}>
           <U id="c-degis" />
           Değiştir
         </Button>
-        <Button size="sm" variant="outline" className="rounded-full" onClick={() => eylem.durakCikar(id)}>
+        <Button size="sm" variant="outline" onClick={() => eylem.durakCikar(id)}>
           <U id="c-sil" />
           Durağı çıkar
         </Button>

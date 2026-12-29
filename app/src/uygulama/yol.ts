@@ -40,15 +40,19 @@ export function bolumIsaretle(b: Bolum) {
   document.documentElement.dataset.bolum = b
 }
 
+/** Bölümün kayan içeriği (SayfaKabugu); haritada ve rotada yoktur. */
+const govde = (b: Bolum) => document.querySelector(`.b-${b} .wk-govde`)
+const kaydirmaSakla = (b: Bolum) => kaydirma.set(b, govde(b)?.scrollTop ?? 0)
+
 /** Bölümden ayrılırken son adresi ve kaydırma konumu saklanır. */
 function ayril() {
   const b = simdikiBolum()
   sonAdres.set(b, location.pathname + location.search + location.hash)
-  kaydirma.set(b, scrollY)
+  kaydirmaSakla(b)
 }
 
-/** Bölüm gösterildikten sonra sayfa o bölümde bırakılan kaydırma konumuna getirilir. */
-export const kaydirmaGeriYukle = (b: Bolum) => scrollTo(0, kaydirma.get(b) ?? 0)
+/** Bölüm gösterildikten sonra içerik o bölümde bırakılan kaydırma konumuna getirilir. */
+export const kaydirmaGeriYukle = (b: Bolum) => govde(b)?.scrollTo(0, kaydirma.get(b) ?? 0)
 
 /** Geçiş önceliğinde bölüm değişir: yeni bölüm hazır olana kadar eskisi ekranda kalır. */
 const bolumDegisti = (b: Bolum) => startTransition(() => degisti(b))
@@ -88,7 +92,7 @@ let oncekiBolum = simdikiBolum()
 function gecmis() {
   const b = simdikiBolum()
   if (b === oncekiBolum) return
-  kaydirma.set(oncekiBolum, scrollY)
+  kaydirmaSakla(oncekiBolum)
   bolumDegisti(b)
 }
 

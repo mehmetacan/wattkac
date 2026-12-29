@@ -206,9 +206,9 @@ export function PlanEkrani({ genis, harita, ust, acik, children }: Ozellik) {
       )}
       {!genis && k === "tam" && (
         <Button
-          variant="secondary"
+          variant="outline"
           size="icon"
-          className="absolute top-[max(12px,var(--ust-bosluk))] right-3 z-[600] size-10 rounded-full bg-card shadow-md"
+          className="absolute top-[max(12px,var(--ust-bosluk))] right-3 z-[600] size-10"
           aria-label="Paneli küçült"
           onClick={() => setK("yari")}
         >

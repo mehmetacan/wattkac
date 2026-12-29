@@ -27,9 +27,9 @@ export function Yoldayim({ calistir }: { calistir: (sarj: number) => Promise<str
     <>
       {/* Telefonda üst satıra sığmaz: Tercihler düğmesinin altında durur */}
       <Button
-        variant="secondary"
+        variant="outline"
         size="icon"
-        className="size-10 shrink-0 rounded-full bg-card shadow-md max-md:absolute max-md:top-full max-md:right-3 max-md:mt-2"
+        className="size-10 shrink-0 max-md:absolute max-md:top-full max-md:right-3 max-md:mt-2"
         aria-label={AD}
         title={AD}
         aria-haspopup="dialog"
@@ -43,7 +43,7 @@ export function Yoldayim({ calistir }: { calistir: (sarj: number) => Promise<str
         baslik="Yoldayım"
         aciklama="Bulunduğun yerden aynı varışa yeniden planlanır; geçtiğin ara duraklar çıkarılır, çıkış saati şimdi olur."
         alt={
-          <Button size="lg" className="h-12 w-full rounded-full text-[15px] font-bold" disabled={yuk} onClick={planla}>
+          <Button size="lg" className="h-12 w-full text-[15px]" disabled={yuk} onClick={planla}>
             {yuk && <U id="c-bekle" className="animate-spin" />}
             {yuk ? "Hesaplanıyor…" : "Kalan yolu planla"}
           </Button>

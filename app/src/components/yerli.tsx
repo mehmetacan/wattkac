@@ -150,7 +150,7 @@ export function Aralik({
   return (
     <div className="space-y-1">
       <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="text-[13.5px] font-medium whitespace-nowrap">
+        <label htmlFor={id} className="text-[13px] font-medium whitespace-nowrap">
           {ad}
         </label>
         <output htmlFor={id} className="text-sm font-extrabold text-gold">
@@ -203,7 +203,7 @@ export function Anahtar({ ad, deger, degis }: { ad: ReactNode; deger: boolean; d
   const id = useId()
   return (
     <div className="flex min-h-11 items-center justify-between gap-4 rounded-xl bg-secondary px-3 py-2">
-      <label htmlFor={id} className="text-[13.5px] leading-snug">
+      <label htmlFor={id} className="text-sm leading-snug">
         {ad}
       </label>
       <AnahtarKutusu id={id} deger={deger} degis={degis} />
@@ -234,7 +234,7 @@ export function SecimGrubu<T extends string | number>({
   const ad2 = useId()
   return (
     <fieldset className={cn("min-w-0", !hap && "space-y-2", className)}>
-      <legend className={cn("mb-2 text-[13.5px] font-medium", gizliBaslik && "sr-only")}>{ad}</legend>
+      <legend className={cn("mb-2 text-sm font-medium", gizliBaslik && "sr-only")}>{ad}</legend>
       <div className={cn("wk-secim", hap && "hap")}>
         {l.map(v => (
           <label key={String(v)}>

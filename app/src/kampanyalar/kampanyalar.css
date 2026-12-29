@@ -76,13 +76,9 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--ctl);
       color: var(--txt);
-      border: 1px solid var(--line2);
       padding: 0 14px;
-      font-weight: 700;
       font-size: 15px;
-      border-radius: var(--r-md);
       min-width: 48px;
       justify-content: center;
     }
@@ -182,11 +178,8 @@
       flex: none;
       width: 44px;
       height: 44px;
-      border-radius: 14px;
       display: grid;
       place-items: center;
-      background: var(--card2);
-      border: 1px solid var(--line);
       text-decoration: none;
     }
 
@@ -264,7 +257,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--mut);
     }
@@ -287,12 +280,9 @@
       margin-left: auto;
       font-size: 13px;
       text-decoration: none;
-      border-radius: 999px;
       padding: 7px 13px;
       white-space: nowrap;
-      background: var(--pri-soft);
       color: var(--pri-strong);
-      font-weight: 600;
     }
 
     .empty {
@@ -313,7 +303,7 @@
       border-top: 1px solid var(--line);
       padding: 20px 0 28px;
       color: var(--mut);
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     .search,
@@ -366,12 +356,9 @@
 }
 
 :where(.b-kampanya, .b-profil, .b-geri) {
-  /* Telefonda alt bölüm çubuğu sayfanın sonunu örtmesin (ana sitede body padding-bottom: var(--nav)) */
-  @media (width <= 899.98px) {
-    .kamp-sayfa,
-    .profil-sayfa {
-      padding-bottom: calc(56px + var(--alt-bosluk, 0px) + 8px);
-    }
+  .kamp-sayfa,
+  .profil-sayfa {
+    padding-bottom: 8px;
   }
 }
 
@@ -426,19 +413,10 @@
     gap: 6px;
     min-height: 48px;
     padding: 0 6px;
-    border: 1px solid var(--line2);
-    border-radius: 14px;
-    background: var(--card);
-    box-shadow:
-      0 2px 0 var(--line2),
-      0 4px 10px rgb(33 30 25 / 8%);
     color: var(--txt);
     font: 600 14px var(--font);
     white-space: nowrap;
     cursor: pointer;
-    transition:
-      transform 0.1s,
-      box-shadow 0.1s;
   }
 
   .ksek svg {
@@ -452,46 +430,11 @@
     stroke-linejoin: round;
   }
 
-  /* Arama ve altındaki satır sekmelerle aynı beyaz, kabarık görünümde (kullanıcı kararı, 25 Aralık 2026) */
-  .search,
-  .fbtn,
-  .bar .chip,
-  .bar .sira {
-    border-color: var(--line2);
-    border-radius: 14px;
-    background-color: var(--card);
-  }
-
+  /* Arama düğmelerle aynı beyaz yüzeyde (kullanıcı kararı, 25 Aralık 2026) */
   .search {
+    border-color: var(--line2);
+    background-color: var(--card);
     box-shadow: 0 4px 10px rgb(33 30 25 / 8%);
-  }
-
-  .fbtn,
-  .bar .chip,
-  .bar .sira {
-    box-shadow:
-      0 2px 0 var(--line2),
-      0 4px 10px rgb(33 30 25 / 8%);
-    transition:
-      transform 0.1s,
-      box-shadow 0.1s;
-  }
-
-  .bar .chip[aria-pressed="true"],
-  .ksek button[aria-pressed="true"] {
-    border-color: var(--fill-d);
-    background-color: var(--fill);
-    box-shadow:
-      0 2px 0 var(--fill-d),
-      0 4px 10px rgb(245 180 0 / 25%);
-    color: var(--on-fill);
-  }
-
-  .fbtn:active,
-  .bar .chip:active,
-  .ksek button:active {
-    transform: translateY(2px);
-    box-shadow: 0 0 0 var(--line2);
   }
 
   .ksek button:focus-visible,
@@ -507,17 +450,13 @@
 
   .bar .chip {
     padding-block: 0;
-    border-style: solid;
     line-height: 42px;
-    font-weight: 600;
   }
 
   .bar .sira {
     min-width: 0;
     flex: 0 1 auto;
     color: var(--txt);
-    font-size: 14px;
-    font-weight: 600;
     text-overflow: ellipsis;
   }
 
@@ -552,7 +491,7 @@
     border: 0;
     background: none;
     color: var(--pri-strong);
-    font: 600 14.5px var(--font);
+    font: 600 15px var(--font);
     cursor: pointer;
   }
 
@@ -671,7 +610,7 @@
     background: none;
     color: var(--txt);
     text-align: start;
-    font: 400 13.5px var(--font);
+    font: 400 14px var(--font);
     cursor: pointer;
   }
 

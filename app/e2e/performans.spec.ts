@@ -68,6 +68,14 @@ async function karelerUygun(page: Page) {
   expect(l.length).toBeLessThanOrEqual(EN_COK_UZUN_KARE)
 }
 
+// Kesirli yükseklik pencere kayarken bir 48 bir 49 okunur: ölçü her karede yeniden yazılır, bütün sayfa yeniden hesaplanır
+test("alt pencerenin başlık satırı tam piksel yüksekliktedir", async ({ page }) => {
+  await haritaAc(page)
+  const y = await page.locator("#handle .sh-h").evaluate(e => e.getBoundingClientRect().height)
+  expect(y).toBeGreaterThan(0)
+  expect(y % 1).toBe(0)
+})
+
 test("alt pencere yavaş telefonda takılmadan sürüklenir", async ({ page }) => {
   await haritaAc(page)
   await yavaslat(page)

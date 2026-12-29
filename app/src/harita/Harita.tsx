@@ -102,14 +102,15 @@ function YardimDugmesi() {
 }
 
 /** Haritanın görünen bölümü: harita, üstteki denetimler ve alt pencere. */
-/** Harita ve istasyon verisinin kaynakları ve istasyon verisinin günü: köşede küçük atıf (OSM'nin ODbL'i ve Open Charge Map'in CC BY'ı adla atıf ister). */
+/** Harita ve istasyon verisinin kaynakları ve istasyon verisinin günü: köşede küçük atıf (OSM'nin ODbL'i, OpenMapTiles'ın CC BY'ı ve Open Charge Map'in CC BY'ı adla atıf ister). */
 function Atif() {
   const guncelleme = useHarita(() => veri.statik?.guncelleme)
   const gun = useMemo(() => tarih(guncelleme), [guncelleme])
   return (
     <p className="atif">
       © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·{" "}
-      <a href="https://openchargemap.org">Open Charge Map</a> · EPDK{gun && ` · ${gun}`}
+      <a href="https://www.openmaptiles.org">OpenMapTiles</a> · <a href="https://openchargemap.org">Open Charge Map</a>{" "}
+      · EPDK{gun && ` · ${gun}`}
     </p>
   )
 }

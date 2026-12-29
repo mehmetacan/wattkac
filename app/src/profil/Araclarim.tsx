@@ -36,6 +36,7 @@ function AracSatiri({ a, i, cok, K, degisti, duzenle }: Oz & { a: ProfilArac; i:
         {i > 0 && (
           <button
             type="button"
+            className="wk-dg"
             onClick={() => {
               aracVarsayilan(K.profil, i)
               degisti()
@@ -44,10 +45,10 @@ function AracSatiri({ a, i, cok, K, degisti, duzenle }: Oz & { a: ProfilArac; i:
             Varsayılan
           </button>
         )}
-        <button type="button" aria-haspopup="dialog" onClick={odaklaVe(() => duzenle(i))}>
+        <button type="button" className="wk-dg" aria-haspopup="dialog" onClick={odaklaVe(() => duzenle(i))}>
           Düzenle
         </button>
-        <button type="button" aria-label={`${aracAd(a)} aracını sil`} onClick={sil}>
+        <button type="button" className="wk-dg" aria-label={`${aracAd(a)} aracını sil`} onClick={sil}>
           Sil
         </button>
       </div>

@@ -75,7 +75,7 @@ function NoktaIcerik(p: {
   const { s } = p
   return (
     <div className="wk-nokta w-56 space-y-1 font-sans">
-      <div className="text-[13.5px] leading-tight font-bold">
+      <div className="text-sm leading-tight font-bold">
         {pretty(s.brand)} · {s.name}
       </div>
       <div className="text-xs text-muted-foreground">
@@ -86,7 +86,7 @@ function NoktaIcerik(p: {
       ) : (
         <Button
           size="sm"
-          className="mt-1.5 w-full rounded-full font-bold"
+          className="mt-1.5 w-full"
           onClick={() => {
             p.ekle(s.id)
             p.kapat()
@@ -103,7 +103,7 @@ function AltIcerik(p: { o: Alt; eski: string; acik: number; t0: number; sec: (es
   const { o, eski, acik, t0, sec } = p
   return (
     <div className="w-56 space-y-1 font-sans">
-      <div className="text-[13.5px] leading-tight font-bold">
+      <div className="text-sm leading-tight font-bold">
         {pretty(o.x.s.brand)} · {o.x.s.name}
       </div>
       <div className="text-xs text-muted-foreground">
@@ -112,7 +112,7 @@ function AltIcerik(p: { o: Alt; eski: string; acik: number; t0: number; sec: (es
       <div className="text-xs text-muted-foreground">
         Varış ≈ {saat(o.t, t0)}, <b className="text-foreground">%{Math.round(o.v)}</b> şarjla · {farkYazisi(o.fark)}
       </div>
-      <Button size="sm" className="mt-1.5 w-full rounded-full font-bold" onClick={() => sec(eski, o.x.s.id)}>
+      <Button size="sm" className="mt-1.5 w-full" onClick={() => sec(eski, o.x.s.id)}>
         {acik + 1}. durak yerine bunu seç
       </Button>
     </div>

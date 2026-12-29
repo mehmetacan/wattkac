@@ -73,9 +73,9 @@ function Ozet({ yol, plan, t0 }: { yol: Yol; plan: Plan; t0: number }) {
   return (
     <div className="grid grid-cols-4 gap-1.5">
       {l.map(([b, t]) => (
-        <Card key={t} className="gap-0 rounded-2xl bg-secondary px-1.5 py-2 text-center shadow-none ring-0">
-          <b className="text-[14px] leading-tight font-extrabold whitespace-nowrap">{b}</b>
-          <span className="text-[11.5px] leading-tight text-muted-foreground">{t}</span>
+        <Card key={t} className="gap-0 rounded-2xl bg-secondary px-1.5 py-[7px] text-center shadow-none ring-0">
+          <b className="text-sm leading-tight font-extrabold whitespace-nowrap">{b}</b>
+          <span className="text-xs leading-tight text-muted-foreground">{t}</span>
         </Card>
       ))}
     </div>
@@ -164,7 +164,7 @@ function PlanYok({ s0, ulasmaz, agSuz, tercihAc, sifirla }: YokOz) {
       <h3 className="font-bold">Bu ayarlarla plan bulunamadı</h3>
       <p className="text-sm text-muted-foreground">{neden}</p>
       <div className="flex gap-2">
-        <Button variant="secondary" onClick={acan(tercihAc)}>
+        <Button variant="outline" onClick={acan(tercihAc)}>
           Tercihleri aç
         </Button>
         {sifirla && (
@@ -233,13 +233,7 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
 
 /** Özetin hemen altında: durak listesi kaydırılmadan, panel küçükken de görünür (26 Aralık 2026, kullanıcı isteği). */
 const Baslat = ({ yol, plan }: { yol: Yol; plan: Plan }) => (
-  <ButtonLink
-    size="lg"
-    className="h-11 w-full rounded-full text-[15px] font-bold"
-    href={googleUrl(yol, plan)}
-    target="_blank"
-    rel="noopener"
-  >
+  <ButtonLink size="lg" className="h-11 w-full text-[15px]" href={googleUrl(yol, plan)} target="_blank" rel="noopener">
     <U id="c-git" />
     Google Haritalar'da başlat
   </ButtonLink>
@@ -307,7 +301,7 @@ export function PlanPanel(p: Oz) {
         <PlanYok s0={ay.s0} ulasmaz={p.ulasmaz} agSuz={p.agSuz} tercihAc={p.tercihAc} sifirla={p.sifirla} />
       )}
       {plan && p.sifirla && (
-        <Button size="lg" variant="outline" className="mb-2 h-11 rounded-full" onClick={p.sifirla}>
+        <Button size="lg" variant="outline" className="mb-2 h-11" onClick={p.sifirla}>
           <U id="c-onerilen" />
           Önerilen duraklara dön
         </Button>

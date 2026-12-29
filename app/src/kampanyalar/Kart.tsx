@@ -136,7 +136,7 @@ function Ayrinti({ c, K }: { c: Kamp; K: Motor }) {
         </>
       )}
       <a
-        className="src"
+        className="src wk-dg"
         href={safeUrl(c.link)}
         target="_blank"
         rel="noopener nofollow"

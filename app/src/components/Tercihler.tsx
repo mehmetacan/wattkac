@@ -14,7 +14,7 @@ function Tuketim({ ay, set }: Oz) {
   const ip = useId()
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="text-[13.5px] font-medium">
+      <label htmlFor={id} className="text-sm font-medium">
         Ortalama tüketim <span className="font-normal text-muted-foreground">(isteğe bağlı)</span>
       </label>
       <Input
@@ -25,7 +25,7 @@ function Tuketim({ ay, set }: Oz) {
         autoComplete="off"
         aria-describedby={ip}
         placeholder="ör. 17,5"
-        className="h-11 rounded-xl"
+        className="h-11"
         defaultValue={ay.tk ? String(ay.tk).replace(".", ",") : ""}
         onBlur={e => {
           const v = parseFloat(e.target.value.replace(",", "."))
@@ -76,7 +76,7 @@ export function Tercihler({
       baslik="Tercihler"
       aciklama="Değişiklik planı hemen yeniden hesaplar."
       alt={
-        <Button size="lg" className="h-12 w-full rounded-full text-[15px] font-bold" onClick={kapat}>
+        <Button size="lg" className="h-12 w-full text-[15px]" onClick={kapat}>
           Tamam
         </Button>
       }

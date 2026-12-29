@@ -3,7 +3,7 @@
 import { Suspense, lazy, useState } from "react"
 import { U } from "@/components/simge"
 import { acan } from "@/components/yerli"
-import { asistanPencere, useAsistanAcik, useAsistanPencere } from "@/lib/asistanAc"
+import { ASISTAN_AD, asistanPencere, useAsistanAcik, useAsistanPencere } from "@/lib/asistanAc"
 import { kapatHepsi } from "../cekirdek/depo"
 
 const Asistan = lazy(() => import("./Asistan"))
@@ -21,7 +21,7 @@ export function AsistanDugmesi() {
         type="button"
         className="mbtn asbtn"
         aria-label="Asistan: ne istediğini söyle"
-        title="Asistan"
+        title={ASISTAN_AD}
         aria-haspopup="dialog"
         onClick={acan(() => {
           kapatHepsi()

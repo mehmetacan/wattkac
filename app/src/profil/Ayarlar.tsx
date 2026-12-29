@@ -86,9 +86,6 @@ export function Sifirla({ K, degisti, mesaj }: Oz) {
   }
   return (
     <div className="row plinks">
-      <a className="linkbtn" href="/geri/">
-        Geri bildirim gönder
-      </a>
       <button type="button" className="linkbtn danger" id="p-reset" onClick={sifirla}>
         Seçimlerimi sıfırla
       </button>

@@ -192,10 +192,10 @@ function SecimIcerigi({ k, K, degisti }: IcerikOz) {
         </label>
         {k === "ag" && (
           <div className="ps-seg" id="ps-seg">
-            <button type="button" aria-pressed={!yalnizSecili} onClick={() => setYalnizSecili(false)}>
+            <button type="button" className="wk-dg" aria-pressed={!yalnizSecili} onClick={() => setYalnizSecili(false)}>
               Tümü
             </button>
-            <button type="button" aria-pressed={yalnizSecili} onClick={() => setYalnizSecili(true)}>
+            <button type="button" className="wk-dg" aria-pressed={yalnizSecili} onClick={() => setYalnizSecili(true)}>
               Yalnızca seçili
             </button>
           </div>
@@ -223,7 +223,7 @@ export function SecimPenceresi({ k, K, kapat, degisti }: Omit<IcerikOz, "k"> & {
     <Pencere acik={!!k} kapat={kapat} className="fsheet ps" labelledby="ps-t">
       <div className="fs-h">
         <span id="ps-t">{son ? BASLIK[son] : ""}</span>
-        <button type="button" className="ps-ok" id="ps-x" onClick={kapat}>
+        <button type="button" className="ps-ok wk-dg" id="ps-x" onClick={kapat}>
           Tamam
         </button>
       </div>

@@ -1,0 +1,274 @@
+/* Hareketli Faz. Duruşu özgün çizimdir (sağ göz kırpık); hareketler yalnızca "hareketi azalt" kapalıyken çalışır,
+   birkaç saniye sonra biter: ekran açık kaldıkça pil harcamaz. */
+.faz {
+  position: relative;
+  aspect-ratio: 1;
+  transform-origin: 32% 96%;
+
+  & i,
+  & .w-bas {
+    position: absolute;
+    inset: 0;
+  }
+
+  & i {
+    background: url("./faz-parca.webp") 0 0 / 400% 300% no-repeat;
+  }
+
+  & .w-bas {
+    transform-origin: 33.7% 54.9%;
+  }
+
+  & .w-kuyruk {
+    transform-origin: 56.4% 70.5%;
+  }
+
+  & .w-govde {
+    background-position: 33.333% 0;
+  }
+
+  & .w-kulak-sol {
+    background-position: 66.667% 0;
+    transform-origin: 25% 22%;
+  }
+
+  & .w-kulak-sag {
+    background-position: 100% 0;
+    transform-origin: 47.2% 24.1%;
+  }
+
+  & .w-yuz {
+    background-position: 0 50%;
+  }
+
+  & .w-goz-sol {
+    background-position: 33.333% 50%;
+  }
+
+  & .w-kapak-sol {
+    background-position: 66.667% 50%;
+    opacity: 0;
+  }
+
+  & .w-kirpik-sag {
+    background-position: 100% 50%;
+  }
+
+  & .w-goz-sag {
+    background-position: 0 100%;
+    opacity: 0;
+  }
+
+  & .w-agiz {
+    background-position: 33.333% 100%;
+  }
+
+  & .w-konus {
+    background-position: 66.667% 100%;
+    opacity: 0;
+  }
+
+  & .w-eller {
+    background-position: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pencere açılınca: zıplayarak gelir, iki gözü açık konuşur, sonra göz kırpar. */
+  .faz {
+    animation: w-gel 0.75s 0.1s cubic-bezier(0.3, 0.9, 0.4, 1) backwards;
+
+    & .w-bas {
+      animation: w-bas 3.2s 0.85s ease-in-out 4;
+    }
+
+    & .w-eller {
+      animation: w-nefes 3.2s 0.85s ease-in-out 4;
+    }
+
+    & .w-kuyruk {
+      animation:
+        w-salla 0.42s 0.55s ease-in-out 4,
+        w-parla 0.7s 2.1s ease-out;
+    }
+
+    & .w-kulak-sol {
+      animation: w-kulak-sol 4.1s 0.4s ease-in-out 3;
+    }
+
+    & .w-kulak-sag {
+      animation: w-kulak-sag 3.7s 0.5s ease-in-out 3;
+    }
+
+    & .w-goz-sag {
+      animation: w-gorun 2.1s step-end;
+    }
+
+    & .w-kirpik-sag {
+      animation: w-gizle 2.1s step-end;
+    }
+
+    & .w-konus {
+      animation: w-konus 0.26s 0.8s step-end 5;
+    }
+
+    & .w-agiz {
+      animation: w-sus 0.26s 0.8s step-end 5;
+    }
+
+    & .w-kapak-sol {
+      animation: w-kapa 3.4s 1.4s step-end 4;
+    }
+
+    & .w-goz-sol {
+      animation: w-ac 3.4s 1.4s step-end 4;
+    }
+
+    /* Yanıt hazırlanırken */
+    &[data-dusun] .w-kuyruk {
+      animation: w-salla 0.42s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes w-gel {
+  0% {
+    opacity: 0;
+    transform: translateY(35%) scale(0.7);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(-3%) scale(0.97, 1.03);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.06, 0.93);
+  }
+
+  85% {
+    transform: translateY(-2%) scale(0.99, 1.02);
+  }
+}
+
+@keyframes w-bas {
+  25% {
+    transform: translateY(-0.6%) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(0.5%);
+  }
+
+  75% {
+    transform: translateY(-0.6%) rotate(1.5deg);
+  }
+}
+
+@keyframes w-nefes {
+  25%,
+  75% {
+    transform: translateY(-0.7%);
+  }
+}
+
+@keyframes w-salla {
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes w-parla {
+  30% {
+    filter: brightness(1.35) drop-shadow(0 0 6px #ffd21f);
+  }
+}
+
+@keyframes w-kulak-sol {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+
+  5% {
+    transform: rotate(-7deg);
+  }
+
+  10% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes w-kulak-sag {
+  0%,
+  22%,
+  100% {
+    transform: none;
+  }
+
+  7% {
+    transform: rotate(-9deg);
+  }
+
+  14% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes w-gorun {
+  0% {
+    opacity: 1;
+  }
+}
+
+@keyframes w-gizle {
+  0% {
+    opacity: 0;
+  }
+}
+
+/* Döngünün yalnızca bir bölümünde: ağız yarısında açılır, göz kısa süre kapanır. */
+@keyframes w-konus {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes w-sus {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes w-kapa {
+  50% {
+    opacity: 1;
+  }
+
+  54% {
+    opacity: 0;
+  }
+}
+
+@keyframes w-ac {
+  50% {
+    opacity: 0;
+  }
+
+  54% {
+    opacity: 1;
+  }
+}

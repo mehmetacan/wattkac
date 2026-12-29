@@ -1,5 +1,5 @@
 // Rota: haritadan rota planlama, ara durak araması ve plan haritasındaki yol yakını istasyonlar.
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import { kesin, plan, planla, profilliAc, yerSec } from "./yardimci"
 
 /** Photon yanıtında bir havalimanı sonucu. */
@@ -32,6 +32,17 @@ function yesilNokta() {
       if (yesil((y * c.width + x) * 4) && bos(px, py)) return { x: px, y: py }
     }
   return null
+}
+
+/** Yeşil noktalardan birine dokunur; açılan istasyon balonunu döndürür. */
+async function noktayaDokun(page: Page) {
+  const pop = page.locator(".wk-nokta")
+  await expect(async () => {
+    const n = kesin(await page.evaluate(yesilNokta), "nokta")
+    await page.mouse.click(n.x, n.y)
+    await expect(pop).toBeVisible({ timeout: 1500 })
+  }).toPass({ timeout: 12000 })
+  return pop
 }
 
 test.describe("Haritadan rota ve yol boyu arama", () => {
@@ -97,22 +108,55 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
     ).toBeVisible()
   })
 
+  test("plan haritasında kaynak yazısı görünür, panelin altında kalmaz", async ({ page }) => {
+    await profilliAc(page)
+    await planla(page)
+    const atif = page.locator(".maplibregl-ctrl-attrib")
+    await expect(atif).toBeVisible()
+    const ustte = () =>
+      atif.evaluate(e => {
+        const r = e.getBoundingClientRect()
+        return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+      })
+    await expect.poll(ustte).toBe(true)
+  })
+
   test("plan haritasında yol yakınındaki istasyonlar küçük nokta; dokununca durak olarak eklenir", async ({ page }) => {
     await profilliAc(page)
     await planla(page)
     const tuval = page.locator(".maplibregl-canvas")
     await expect(tuval).toHaveCount(1)
     // Tuvaldeki yeşil noktalardan, üstünde başka öğe olmayan birine dokun (harita sığdırma kaydırması bitmeden tıklama boşa gidebilir: yeniden dene)
-    const pop = page.locator(".wk-nokta")
-    await expect(async () => {
-      const p = await page.evaluate(yesilNokta)
-      const n = kesin(p, "nokta")
-      await page.mouse.click(n.x, n.y)
-      await expect(pop).toBeVisible({ timeout: 1500 })
-    }).toPass({ timeout: 20000 })
+    const pop = await noktayaDokun(page)
     const ad = (await pop.locator("div").first().innerText()).split(" · ").slice(1).join(" · ")
     await pop.getByRole("button", { name: "Durak olarak ekle" }).click()
     await expect(pop).toHaveCount(0)
     await expect(plan(page)).toContainText(ad)
+  })
+
+  test("plan türü değişince ve harita yeniden yüklenince de küçük noktalara dokunulur", async ({ page }) => {
+    await profilliAc(page)
+    await planla(page)
+    const pop = await noktayaDokun(page)
+    await page.keyboard.press("Escape")
+    // Boş yere dokunma dinleyicisi noktalarınkinden sonra kurulur: açılan balonu kapatmamalı
+    await page.getByRole("radio", { name: "En hızlı" }).check({ force: true })
+    await noktayaDokun(page)
+    await page.locator(".maplibregl-popup-close-button").click()
+    await expect(pop).toHaveCount(0)
+    // İnternet gidip gelince harita stili yeniden yüklenir: noktalar geri gelmeli, dokunma iki kez sayılmamalı
+    const uyari = page.locator(".wk-harita-hata")
+    await page.context().setOffline(true)
+    const { x, y } = kesin(await page.evaluate(yesilNokta), "nokta")
+    await page.mouse.move(x, y)
+    // Bellekteki döşemeler bitene dek yaklaşılır
+    await expect(async () => {
+      await page.mouse.wheel(0, -900)
+      await expect(uyari).toBeVisible({ timeout: 1500 })
+    }).toPass({ timeout: 20000 })
+    await page.context().setOffline(false)
+    await expect(uyari).toBeHidden({ timeout: 15000 })
+    await page.mouse.wheel(0, 2500)
+    await noktayaDokun(page)
   })
 })

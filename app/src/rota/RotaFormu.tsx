@@ -66,7 +66,7 @@ function CikisZamani({ t0, degis }: { t0: number; degis: (t: number) => void }) 
         id={id}
         name="cikis"
         type="datetime-local"
-        className="h-11 rounded-xl"
+        className="h-11"
         value={yerelZaman(t0)}
         onChange={e => {
           const t = new Date(e.target.value).getTime()
@@ -93,7 +93,7 @@ function FormKarti({ veri, g, arac, benim, aracSec, ay, set, agOzet, ...kosul }:
     <Card className="gap-3 rounded-3xl p-4">
       <Noktalar g={g} yerler={veri?.yerler ?? []} />
       {g.ara.l.length < ARA_EN_COK && (
-        <Button variant="ghost" size="sm" className="w-fit rounded-full text-gold" onClick={g.ara.ekle}>
+        <Button variant="ghost" size="sm" className="w-fit text-gold" onClick={g.ara.ekle}>
           <U id="c-arti" />
           Ara durak ekle
         </Button>
@@ -156,7 +156,7 @@ export function RotaFormu({ hata, mesaj, yuk, gizli, planla, ...kart }: Oz) {
           type="submit"
           size="lg"
           aria-describedby={mesajId}
-          className="h-13 shrink-0 rounded-full text-base font-extrabold shadow-sm"
+          className="h-13 shrink-0 text-base"
           disabled={!kart.veri || yuk}
         >
           {(yuk || yukleniyor) && <U id="c-bekle" className="animate-spin" />}

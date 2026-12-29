@@ -10,7 +10,8 @@
   "kopyaEnAzToken": 60,
   "kopyaYuzde": 0,
   "paketBoyutuKB": {
-    "parcaGzip": 280,
-    "toplamGzip": 640
+    "parcaGzip": 80,
+    "toplamGzip": 260,
+    "haritaMotoruGzip": 410
   }
 }

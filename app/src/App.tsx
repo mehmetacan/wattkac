@@ -245,7 +245,7 @@ function PlanUst({
 }) {
   return (
     <>
-      <Button variant="secondary" className="h-10 rounded-full bg-card shadow-md" onClick={kapat}>
+      <Button variant="outline" className="h-10" onClick={kapat}>
         <U id="c-duzenle" />
         Düzenle
       </Button>
@@ -260,9 +260,9 @@ function PlanUst({
         hap
       />
       <Button
-        variant="secondary"
+        variant="outline"
         size="icon"
-        className="size-10 shrink-0 rounded-full bg-card shadow-md"
+        className="size-10 shrink-0"
         aria-label="Tercihler"
         aria-haspopup="dialog"
         onClick={acan(tercihAc)}

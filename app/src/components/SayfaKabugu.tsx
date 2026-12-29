@@ -58,20 +58,27 @@ type Oz = {
   ad: string
   sinif: string
   rehber: RehberSatiri[]
+  /** Üstteki geri bildirim düğmesi; geri bildirim sayfasının kendisinde yoktur. */
+  geri?: boolean
   children: ReactNode
 }
 
-export function SayfaKabugu({ ad, sinif, rehber, children }: Oz) {
+export function SayfaKabugu({ ad, sinif, rehber, geri = true, children }: Oz) {
   const [yardim, setYardim] = useState(false)
   const kapat = useCallback(() => setYardim(false), [])
   return (
-    <div className="min-h-full bg-background text-foreground">
+    <div className="wk-sayfa bg-background text-foreground">
       <UstCubuk
         sag={
-          <>
+          <div className="ml-auto flex items-center">
+            {geri && (
+              <a href="/geri/" className="wk-ikon" aria-label="Geri bildirim gönder" title="Geri bildirim gönder">
+                <U id="c-mesaj" />
+              </a>
+            )}
             <button
               type="button"
-              className="wk-ikon ml-auto"
+              className="wk-ikon"
               aria-label="Yardım: bu ekranda ne var?"
               title="Yardım"
               aria-haspopup="dialog"
@@ -82,12 +89,14 @@ export function SayfaKabugu({ ad, sinif, rehber, children }: Oz) {
               </span>
             </button>
             <ProfilBaglantisi sinif="wk-pfl" />
-          </>
+          </div>
         }
       />
-      <main className={"view wrap " + sinif} aria-label={ad}>
-        {children}
-      </main>
+      <div className="wk-govde">
+        <main className={"view wrap " + sinif} aria-label={ad}>
+          {children}
+        </main>
+      </div>
       <YardimPenceresi acik={yardim} kapat={kapat} rehber={rehber} />
     </div>
   )

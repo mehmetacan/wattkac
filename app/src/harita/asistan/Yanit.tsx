@@ -8,6 +8,7 @@ import { oneriUygula } from "../cekirdek/eylem"
 import { selectStation } from "../cekirdek/secim"
 import { IstasyonSatiri } from "../bilesen/IstasyonSatiri"
 import type { Sonuc } from "./calistir"
+import { FazYuz } from "./Faz"
 import { devret } from "./yolUstu"
 
 type Oz = { r: Sonuc | null; soyle: (m: string) => void; kapat: () => void }
@@ -87,7 +88,10 @@ export function Yanit({ r, soyle, kapat }: Oz) {
     <div className="as-yanit" role="status">
       {r && (
         <>
-          <p>{r.yazi}</p>
+          <div className="as-soz">
+            <FazYuz />
+            <p>{r.yazi}</p>
+          </div>
           <Satirlar l={r.l} kapat={kapat} />
           <div className="as-adim">
             {r.metin && <Haritada r={r} metin={r.metin} kapat={kapat} />}

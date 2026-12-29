@@ -217,7 +217,7 @@ function YerAlani({ baslik, ad, yerTutucu, deger, temizle, ac }: AlanOz) {
         type="button"
         aria-label={basliklaAd(baslik, ad || "seçilmedi")}
         onClick={acan(ac)}
-        className="flex h-12 min-w-0 flex-1 items-center gap-2 rounded-xl border border-input bg-secondary px-3.5 text-left text-[15px]"
+        className="wk-alan flex h-12 min-w-0 flex-1 items-center gap-2 px-3.5 text-left text-[15px]"
       >
         {ad ? (
           <span className="truncate font-medium">{ad}</span>

@@ -66,6 +66,8 @@ export default defineConfig({
         // Ortak: beş sayfanın hepsinin yüklediği küçük modüller tek parçada (ayrı parçalar daha kötü sıkışır).
         codeSplitting: {
           groups: [
+            // Başta durur: onu yükleyen parçanın içine alınmasın
+            { name: "harita-motor", test: MAPLIBRE },
             { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: "ortak", minShareCount: 5, test: ORTAK },
             { name: "kucuk", minShareCount: 2, test: KUCUK },
@@ -73,7 +75,6 @@ export default defineConfig({
             { name: "stil", test: /harita[\\/]harita\.css$/ },
             { name: "plan", minShareCount: 2, test: PLAN },
             { name: "motor", minShareCount: 2, test: MOTOR },
-            { name: "harita-motor", test: MAPLIBRE },
             { name: "harita", test: HARITA },
           ],
         },

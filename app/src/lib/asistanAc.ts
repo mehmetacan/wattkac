@@ -2,6 +2,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react"
 import { oku, yaz } from "./depo"
 
+/** Asistanın adı: başlıkta, karşılamada ve düğme ipucunda. */
+export const ASISTAN_AD = "Faz"
 export const ASISTAN_UC = "/api/asistan"
 
 let pencere = false

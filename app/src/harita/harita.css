@@ -79,7 +79,7 @@
     --map-halo: #fff;
     --dot-ring: rgb(33 30 25 / 14%);
     --r-sm: 10px;
-    --r-md: 16px;
+    --r-md: 14px;
     --r-lg: 22px;
     --r-xl: 30px;
     --sh-1: 0 1px 2px rgb(33 30 25 / 4%), 0 2px 8px rgb(33 30 25 / 5%);
@@ -150,7 +150,7 @@
 
   .install p b {
     display: block;
-    font-size: 14.5px;
+    font-size: 15px;
   }
 
   .install .x {
@@ -219,7 +219,7 @@
 
   .ozel {
     color: var(--r);
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     margin-top: 3px;
   }
@@ -437,15 +437,9 @@
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 0;
-    border-radius: var(--r-md);
-    background: var(--glass);
     color: var(--on-glass);
     display: grid;
     place-items: center;
-    box-shadow:
-      inset 0 0 0 1px var(--glass-line),
-      var(--sh-ctl);
   }
 
   .mbtn svg,
@@ -454,27 +448,13 @@
     height: 22px;
   }
 
-  @media (hover: hover) {
-    .mbtn:hover {
-      background: var(--glass-h);
-    }
-  }
-
   .mbtn:disabled {
     opacity: 0.45;
     cursor: default;
-    box-shadow: none;
   }
 
   .mbtn:disabled:active {
     transform: none;
-  }
-
-  .mbtn[aria-pressed="true"],
-  .mbtn.on {
-    background: var(--fill);
-    color: var(--on-fill);
-    box-shadow: 0 2px 10px var(--pri-sh);
   }
 
   .mbtn:focus-visible {
@@ -613,9 +593,6 @@
   .gbtn {
     width: 42px;
     height: 42px;
-    border-radius: 13px;
-    background: var(--glass);
-    box-shadow: inset 0 0 0 1px var(--glass-line);
     color: var(--on-glass);
     display: grid;
     place-items: center;
@@ -649,22 +626,7 @@
   .ob .alab select {
     display: block;
     width: 100%;
-    height: 48px;
     margin-top: 6px;
-    padding: 0 40px 0 14px;
-    border: 1px solid var(--line2);
-    border-radius: 12px;
-    background: var(--ctl)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-      no-repeat right 14px center / 16px;
-    color: var(--txt);
-    font: 600 16px var(--font);
-    text-overflow: ellipsis;
-    appearance: none;
-  }
-
-  .ob .alab select:disabled {
-    opacity: 0.55;
   }
 
   .ob .alab select[aria-invalid="true"] {
@@ -957,9 +919,6 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: var(--ctl);
     color: var(--txt);
     display: grid;
     place-items: center;
@@ -977,18 +936,6 @@
 
   .dhb.fbk {
     color: var(--r);
-    background: var(--rbg);
-    border-color: var(--rline);
-  }
-
-  .dhb.fbk:hover {
-    border-color: var(--r);
-  }
-
-  @media (hover: hover) {
-    .dhb:hover {
-      background: var(--card2);
-    }
   }
 
   .dhb:focus-visible {
@@ -999,7 +946,7 @@
 
   .dhead .dds {
     margin-left: auto;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--mut);
   }
@@ -1497,7 +1444,7 @@
     background: var(--map-halo);
     color: var(--map-ink);
     border-radius: 999px;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 800;
     padding: 1px 5px;
     box-shadow: 0 1px 3px rgb(15 23 42 / 35%);
@@ -1628,7 +1575,7 @@
 
   .cmp .cb {
     padding: 4px 14px 14px;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--txt);
   }
 
@@ -1637,7 +1584,7 @@
   }
 
   .cmp .cb h4 {
-    font-size: 11.5px;
+    font-size: 12px;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--mut);
@@ -1766,7 +1713,7 @@
   .yol a small {
     display: block;
     font-weight: 500;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--mut, #64748b);
   }
 
@@ -1785,7 +1732,7 @@
     border-radius: var(--r-md);
     box-shadow: var(--sh-pop);
     padding: 10px 12px;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -1818,7 +1765,7 @@
     background: none;
     color: var(--txt);
     text-align: left;
-    font: 600 14.5px var(--font);
+    font: 600 15px var(--font);
   }
 
   .nl:first-child {
@@ -1866,7 +1813,7 @@
 
   /* Anlık durum satırı (anlık durumu alınabilen ağlar): renkli nokta + kısa sayılar; bilinmeyen / yükleniyor / hata soluk */
   .durum {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 20px;
     color: var(--txt);
@@ -1905,7 +1852,7 @@
   }
 
   .stn .sub {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--mut);
     font-weight: 500;
     margin-top: 2px;
@@ -1957,7 +1904,7 @@
   }
 
   .tag {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     border-radius: 7px;
     padding: 2px 7px;
@@ -2080,7 +2027,7 @@
 
   .bkay {
     margin: 12px 0 4px;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--mut);
   }
 
@@ -2328,28 +2275,15 @@
     border-radius: 6px;
   }
 
-  /* dokunma geri bildirimi: yerleşimi kaydırmadan hafif küçülme */
-  .btn,
-  .chip,
-  .mbtn,
-  .dhb,
+  /* dokunma geri bildirimi: yerleşimi kaydırmadan hafif küçülme (düğmeler: index.css → Ortak düğme çizimi) */
   .nav button,
-  .stn,
-  .fbtn {
+  .stn {
     transition:
       transform 0.12s ease,
       background-color 0.15s ease,
       border-color 0.15s ease,
       color 0.15s ease,
       box-shadow 0.15s ease;
-  }
-
-  .btn:active,
-  .chip:active,
-  .mbtn:active,
-  .dhb:active,
-  .fbtn:active {
-    transform: scale(0.96);
   }
 
   .stn:active {
@@ -2371,25 +2305,10 @@
 
   /* düğmeler */
   .btn {
-    border-radius: var(--r-md);
     min-height: 48px;
     padding: 12px 18px;
-    font: 700 14.5px var(--font);
-    border: 1px solid var(--line2);
-    background: var(--ctl);
+    font: 600 15px var(--font);
     color: var(--txt);
-  }
-
-  .btn.primary {
-    background: var(--fill);
-    border-color: var(--fill);
-    color: var(--on-fill);
-    box-shadow: 0 1px 2px var(--pri-sh);
-  }
-
-  .btn.primary:active {
-    background: var(--fill-d);
-    border-color: var(--fill-d);
   }
 
   .btn:disabled {
@@ -2406,30 +2325,11 @@
     color: var(--txt);
     min-height: 44px;
     padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--line2);
     font: 600 14px var(--font);
-    background: var(--ctl);
-  }
-
-  .chip.on,
-  .chip[aria-pressed="true"] {
-    background: var(--fill);
-    border-color: var(--fill);
-    color: var(--on-fill);
-  }
-
-  .chip.ag[aria-pressed="true"] {
-    background: var(--g-fill);
-    border-color: var(--g-fill);
-    color: var(--on-g);
   }
 
   .chip.setup {
-    border-style: dashed;
     color: var(--pri);
-    border-color: var(--pri-line);
-    background: var(--pri-soft);
   }
 
   /* giriş alanları */
@@ -2458,7 +2358,10 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 13.5px;
+    font-size: 14px;
+
+    /* Tam sayı satır: kesirli yükseklik pencere kayarken bir 48 bir 49 okunur, her seferinde bütün sayfa yeniden hesaplanır */
+    line-height: 18px;
     color: var(--mut);
     font-weight: 600;
   }
@@ -2539,7 +2442,7 @@
   }
 
   .cmp .cn {
-    font-size: 14.5px;
+    font-size: 15px;
     flex: 1;
     min-width: 0;
     font-weight: 700;
@@ -2554,14 +2457,9 @@
   }
 
   .install .ok {
-    border: 0;
-    border-radius: 10px;
-    font: 800 14px var(--font);
+    font: 600 14px var(--font);
     padding: 9px 12px;
     white-space: nowrap;
-    background: var(--fill);
-    color: var(--on-fill);
-    font-family: var(--font);
   }
 
   /* telefonda pencere tam açıkken hızlı filtreler gizlenir; arama kutusu üst sırada tek başına (akım düğmeleri altta) */
@@ -2600,10 +2498,17 @@
     color: var(--pri);
   }
 
+  /* Rota planı: telefonda alt köşe panelin altında kalır; kaynak yazısı üstteki düğmelerin altında, solda durur */
+  @media (width < 768px) {
+    .maplibregl-map .maplibregl-ctrl-bottom-right {
+      inset: calc(max(12px, var(--ust-bosluk)) + 50px) auto auto 0;
+    }
+  }
+
   .maplibregl-ctrl-group {
-    border: 0;
+    border: 1px solid var(--line2);
     box-shadow:
-      inset 0 0 0 1px var(--glass-line),
+      0 2px 0 var(--line2),
       var(--sh-ctl);
     border-radius: var(--r-md);
     overflow: hidden;
@@ -2635,7 +2540,7 @@
     background: var(--glass);
     color: var(--on-glass);
     box-shadow:
-      inset 0 0 0 1px var(--glass-line),
+      inset 0 0 0 1px var(--line2),
       var(--sh-ctl);
   }
 
@@ -2767,7 +2672,7 @@
 
   .mqi .t2 {
     display: block;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--mut);
     font-weight: 500;
     line-height: 1.35;
@@ -2818,10 +2723,6 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    border-radius: var(--r-md);
-    background: var(--fill);
-    color: var(--on-fill);
-    box-shadow: 0 2px 10px var(--pri-sh);
   }
 
   .fchip .fl {
@@ -2832,7 +2733,7 @@
     color: inherit;
     text-align: left;
     padding: 6px 2px 6px 12px;
-    font: 700 13.5px/1.3 var(--font);
+    font: 700 14px/1.3 var(--font);
     display: flex;
     align-items: center;
     gap: 7px;
@@ -2946,7 +2847,7 @@
     border: 0;
     background: none;
     color: var(--txt);
-    font: 600 14.5px/1.25 var(--font);
+    font: 600 15px/1.25 var(--font);
     text-align: left;
     cursor: pointer;
     position: relative;
@@ -3210,7 +3111,7 @@
 
   .ysm {
     margin: 6px 0 0;
-    font-size: 13.5px;
+    font-size: 14px;
     color: var(--mut);
     font-weight: 600;
   }
@@ -3311,7 +3212,7 @@
     align-items: center;
     flex-wrap: wrap;
     margin-top: 6px;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--mut);
     font-weight: 600;
   }
@@ -3469,7 +3370,7 @@
   /* Arama sonuçları: yerler (il / ilçe) ve istasyonlar ayrı başlıkla */
   .mqs {
     padding: 10px 14px 4px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.7px;
     text-transform: uppercase;
@@ -3540,12 +3441,6 @@
       width: min(460px, calc(100% - 424px));
     }
   }
-}
-
-/* Harita bölümü tam ekran, gövde kaymaz. Bölüme bağlıdır (yol.ts → data-bolum): tek sayfa geçişinde diğer
-   bölümlere taşınmaz */
-html[data-bolum="harita"] body {
-  overflow: hidden;
 }
 
 .mapview {
@@ -3731,7 +3626,7 @@ dialog.ob .chip svg {
 }
 
 .dfy .v small {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--mut);
 }
@@ -3775,7 +3670,7 @@ dialog.ob .chip svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   min-width: 0;
   line-height: 1.25;
@@ -3924,7 +3819,7 @@ dialog.ob .chip svg {
 }
 
 .stn .fy s {
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.1;
 }
 
@@ -4065,8 +3960,6 @@ dialog.ob .chip svg {
   justify-content: center;
   gap: 8px;
   min-height: 52px;
-  border-radius: 14px;
-  font-weight: 800;
   font-size: 15px;
 }
 
@@ -4090,11 +3983,8 @@ dialog.ob .chip svg {
   gap: 4px;
   min-height: 64px;
   padding: 6px 2px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--ctl);
   color: var(--txt);
-  font: 700 13px/1.2 var(--font, inherit);
+  font: 600 13px/1.2 var(--font, inherit);
   cursor: pointer;
 }
 
@@ -4107,8 +3997,8 @@ dialog.ob .chip svg {
 .nk-tk:hover,
 .nk-tk:focus-visible,
 .nk-tk[aria-pressed="true"] {
-  border-color: var(--gold, #f5b700);
-  background: #fef3c7;
+  --dg-z: var(--pri-soft);
+  --dg-c: var(--fill-d);
 }
 
 .nk-a {
@@ -4229,7 +4119,7 @@ dialog.ob .chip svg {
 .yol button.dir small {
   display: block;
   font-weight: 500;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--mut, #64748b);
 }
 
@@ -4316,7 +4206,7 @@ dialog.ob .chip svg {
   display: flex;
   gap: 5px;
   margin: -2px -12px -4px;
-  padding: 4px 12px;
+  padding: 4px 12px 8px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-padding-inline: var(--solma);
@@ -4361,8 +4251,8 @@ dialog.ob .chip svg {
 
 .sbcevre .chip {
   min-height: 44px;
-  padding: 5px 8px;
-  font-size: 12.5px;
+  padding: 5px 9px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -4404,7 +4294,7 @@ dialog.ob .chip svg {
   display: flex;
   align-items: center;
   padding: 0 4px 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--mut);
 }
@@ -4420,12 +4310,11 @@ dialog.ob .chip svg {
   flex: none;
   min-height: 44px;
   padding: 0 30px 0 14px;
-  border: 1px solid var(--line2);
-  border-radius: 999px;
-  background: var(--ctl)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 10px center / 14px;
-  font: 700 13px var(--font);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  font: 600 14px var(--font);
   appearance: none;
 }
 
@@ -4442,12 +4331,6 @@ dialog.ob .chip svg {
   white-space: nowrap;
 }
 
-.uygb.on {
-  border-color: transparent;
-  background-color: var(--fill);
-  color: var(--on-fill);
-}
-
 @media (width >= 900px) {
   .uygb {
     margin-left: 0;
@@ -4457,6 +4340,7 @@ dialog.ob .chip svg {
 /* Sağ üstte profil resmi (girişsiz: boş) */
 .mbtn.pfl {
   margin-left: auto;
+  border: 0;
   border-radius: 50%;
   background: #e4e0d8;
   color: #6f685e;
@@ -4531,9 +4415,6 @@ dialog.ob .chip svg {
   position: relative;
   height: 40px;
   min-block-size: 40px;
-  border: 1px solid #dadce0;
-  border-radius: 20px;
-  background: #fff;
   color: #3c4043;
   font: 600 14px var(--font);
 }
@@ -4557,7 +4438,7 @@ dialog.ob .chip svg {
 
 .hs-k {
   margin: 10px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--mut);
 }
 
@@ -4708,16 +4589,6 @@ dialog.ob .chip svg {
   .sbind .mbtn {
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line2);
-    border-radius: 50%;
-    background: var(--ctl);
-    box-shadow: none;
-  }
-
-  .sbind .mbtn[aria-pressed="true"] {
-    border-color: transparent;
-    background: var(--fill);
-    color: var(--on-fill);
   }
 
   .sbind .mbtn svg {
@@ -4735,9 +4606,6 @@ dialog.ob .chip svg {
     display: flex;
     flex: none;
     gap: 0;
-    border: 1px solid var(--line2);
-    border-radius: 999px;
-    background: var(--ctl);
   }
 
   .sortbar .seg .mbtn {
@@ -4747,15 +4615,6 @@ dialog.ob .chip svg {
     min-width: 44px;
     height: 42px;
     padding: 0 12px;
-    border-radius: 999px;
-    background: none;
-    color: var(--txt);
-    box-shadow: none;
-  }
-
-  .sortbar .seg .mbtn[aria-pressed="true"] {
-    background: var(--fill);
-    color: var(--on-fill);
   }
 
   .sortbar .seg svg {
@@ -4763,7 +4622,7 @@ dialog.ob .chip svg {
   }
 
   .sortbar .seg .mbtn i {
-    font: 700 12.5px var(--font);
+    font: 600 14px var(--font);
     opacity: 1;
   }
 }
@@ -4808,9 +4667,6 @@ dialog.ob .chip svg {
 
 .dust .dyon {
   margin-left: auto;
-  background: var(--fill);
-  border-color: var(--fill);
-  color: var(--on-fill);
 }
 
 .dust .dyon svg {
@@ -4916,7 +4772,6 @@ dialog.krs {
   width: 100%;
   height: 44px;
   min-block-size: 44px;
-  border-radius: 22px;
 }
 
 .krs .btn {

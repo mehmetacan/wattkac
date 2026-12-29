@@ -5,9 +5,11 @@ import {
   Piksel,
   Sinir,
   guvenliBosluk,
+  kesikli,
   konum,
   merProj,
   merUnproj,
+  turkceAd,
   type CizgiAyar,
   type DaireAyar,
   type EnBoy,
@@ -74,7 +76,6 @@ export class VektorHarita {
     el.classList.add("wk-harita-yukleniyor")
     this.map = new maplibregl.Map({
       container: el,
-      style: LIBERTY_STIL,
       center: [a.merkez[1], a.merkez[0]],
       zoom: a.zoom - 1,
       minZoom: (a.minZoom ?? 3) - 1,
@@ -89,6 +90,7 @@ export class VektorHarita {
     this.map.scrollZoom.setWheelZoomRate(1 / 120)
     if (a.zoomDugmesi) this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left")
     this.olaylariKur(el)
+    this.stilYukle()
     this.klavye = (e: KeyboardEvent) => {
       const yon: Record<string, [number, number]> = {
         ArrowRight: [80, 0],
@@ -105,6 +107,12 @@ export class VektorHarita {
     el.addEventListener("keydown", this.klavye)
   }
 
+  private stilYukle() {
+    this.map.setStyle(LIBERTY_STIL, {
+      transformStyle: (_, s) => ({ ...s, layers: s.layers.map(turkceAd) }),
+    })
+  }
+
   private olaylariKur(el: HTMLElement) {
     const bitir = () => el.classList.remove("wk-harita-yukleniyor")
     const sure = window.setTimeout(bitir, YUKLEME_EN_COK_MS)
@@ -112,7 +120,7 @@ export class VektorHarita {
       this.hataGizle()
       el.classList.add("wk-harita-yukleniyor")
       this.stilHazir = false
-      this.map.setStyle(LIBERTY_STIL)
+      this.stilYukle()
     }
     const hataGoster = (yazi: string) => this.hataYaz(el, yazi, tekrarDene)
     this.map.on("load", () => {
@@ -239,11 +247,14 @@ export class VektorHarita {
     )
   }
   on(olaylar: string, f: Dinleyici) {
-    const sarmal = (e: { lngLat?: maplibregl.LngLat; originalEvent?: Event }) =>
+    const sarmal = (e: { lngLat?: maplibregl.LngLat; originalEvent?: Event; defaultPrevented?: boolean }) => {
+      // Dokunulan nokta işini gördü: aynı dokunuş "boş yere dokunuldu" sayılmaz (dinleyicilerin sırası değişebilir)
+      if (e.defaultPrevented) return
       f({
         latlng: e.lngLat ? { lat: e.lngLat.lat, lng: e.lngLat.lng } : this.getCenter(),
         originalEvent: e.originalEvent ?? new Event("map"),
       })
+    }
     for (const ad of olaylar.split(" ")) this.map.on(ad as "click", sarmal)
     return () => {
       for (const ad of olaylar.split(" ")) this.map.off(ad as "click", sarmal)
@@ -300,7 +311,7 @@ export class VektorHarita {
           },
         },
       })
-      const dash = a.dashArray ? a.dashArray.split(/\s+/).map(Number) : undefined
+      const dash = a.dashArray ? kesikli(a.dashArray, a.weight) : undefined
       this.map.addLayer({
         id,
         type: "line",
@@ -331,7 +342,7 @@ export class VektorHarita {
     const tik = (e: maplibregl.MapLayerMouseEvent) => {
       const kimlik = e.features?.[0]?.properties?.id
       if (typeof kimlik === "string") {
-        e.originalEvent.stopPropagation()
+        e.preventDefault()
         sec(kimlik)
       }
     }
@@ -359,8 +370,9 @@ export class VektorHarita {
           "circle-stroke-width": 1.2,
         },
       })
-      this.map.on("click", id, tik)
     }
+    // Stil yeniden yüklenince katman yeniden kurulur, dinleyici bir kez kalır
+    this.map.on("click", id, tik)
     this.katmanlar.add(kur)
     if (this.stilHazir || this.map.isStyleLoaded()) kur()
     return {

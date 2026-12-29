@@ -11,7 +11,7 @@ export function AgSecimi({ ay, set, ozet }: { ay: Ayar; set: (p: Partial<Ayar>) 
   return (
     <div className="rounded-xl bg-secondary px-3 py-2">
       <div className="flex min-h-11 items-center justify-between gap-4">
-        <label htmlFor={id} className="text-[13.5px] leading-snug">
+        <label htmlFor={id} className="text-sm leading-snug">
           Yalnızca kullandığım şarj ağları ve uygulamalar
         </label>
         <AnahtarKutusu

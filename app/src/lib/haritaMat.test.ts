@@ -1,6 +1,6 @@
 // Harita matematiği ve kamera sığdırma regresyon testleri: uzun rotalar (Antalya → Van vb.) ve 9 ekran boyutu.
 import { describe, expect, test } from "vitest"
-import { guvenliBosluk, merProj, merUnproj, sinirKutusu, sinirZoom } from "./haritaMat"
+import { guvenliBosluk, kesikli, merProj, merUnproj, sinirKutusu, sinirZoom, turkceAd } from "./haritaMat"
 
 const EKRANLAR: [number, number][] = [
   [320, 568],
@@ -79,5 +79,29 @@ describe("haritaMat — uzun rota sığdırma ve izdüşüm doğruluğu", () => 
       expect(Math.abs(geri.lat - lat)).toBeLessThan(1e-6)
       expect(Math.abs(geri.lng - lng)).toBeLessThan(1e-6)
     }
+  })
+})
+
+test("kesikli çizgi: piksel deseni çizgi kalınlığına bölünür", () => {
+  expect(kesikli("8 10", 5)).toEqual([1.6, 2])
+})
+
+describe("yer adları", () => {
+  test("yer adı yazan katman önce Türkçe adı kullanır", () => {
+    const k = turkceAd({ id: "yer", layout: { "text-size": 12, "text-field": ["coalesce", ["get", "name_en"]] } })
+    expect(k).toEqual({
+      id: "yer",
+      layout: {
+        "text-size": 12,
+        "text-field": ["coalesce", ["get", "name:tr"], ["get", "name:latin"], ["get", "name"]],
+      },
+    })
+  })
+
+  test("yol numarası ve yazısız katman değişmez", () => {
+    const yol = { id: "yol", layout: { "text-field": ["to-string", ["get", "ref"]] } }
+    expect(turkceAd(yol)).toBe(yol)
+    const su = { id: "su" }
+    expect(turkceAd(su)).toBe(su)
   })
 })

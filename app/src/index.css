@@ -705,6 +705,116 @@ input.wk-anahtar:focus-visible {
   outline-offset: 3px;
 }
 
+/* ---- Ortak düğme çizimi: Kampanyalar'daki altı gölgeli düğme bütün uygulamada (kullanıcı kararı, 29 Aralık 2026) ----
+   Çizim (köşe, kenar, gölge, basılınca çökme) tek yerdedir; düğmeler yalnızca renkleriyle ayrılır:
+   --dg-z zemin, --dg-c kenar ve alt çizgi. Boyut ve yerleşim düğmenin kendi kuralındadır. */
+.wk-dg,
+.btn,
+.chip,
+.fbtn,
+.uygb,
+.dhb,
+.mapgo,
+.nk-tk,
+.hs-p,
+.mbtn,
+.sira,
+.gbtn,
+.fchip,
+.sortbar .seg,
+.wk-secim:not(.hap) span,
+.wk-secim.hap {
+  border: 1px solid var(--dg-c, #bdb6a4);
+  border-radius: 14px;
+  background-color: var(--dg-z, var(--card));
+  box-shadow:
+    0 2px 0 var(--dg-c, #bdb6a4),
+    0 4px 10px color-mix(in srgb, var(--dg-c, #bdb6a4) 28%, transparent);
+  font-weight: 600;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+/* Seçiciler tek tek yazılır: :is(…):active her dokunuşta bütün sayfanın biçimini yeniden hesaplatır, çekmece takılır */
+.wk-dg:active,
+.btn:active,
+.chip:active,
+.fbtn:active,
+.uygb:active,
+.dhb:active,
+.mapgo:active,
+.nk-tk:active,
+.hs-p:active,
+.mbtn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Birincil ya da seçili: logo sarısı */
+.wk-dg.dolu,
+.btn.primary,
+.dhb.dyon,
+.fchip,
+.chip.on,
+.uygb.on,
+.mbtn.on,
+.wk-dg[aria-pressed="true"],
+.chip[aria-pressed="true"],
+.mbtn[aria-pressed="true"],
+.wk-secim input:checked + span {
+  --dg-z: var(--primary);
+  --dg-c: var(--fill-strong);
+
+  color: var(--primary-foreground);
+}
+
+.chip.ag[aria-pressed="true"] {
+  --dg-z: #047857;
+  --dg-c: #035f45;
+
+  color: #fff;
+}
+
+/* Hata bildir */
+.dhb.fbk {
+  --dg-z: #f6e4e4;
+  --dg-c: #dfa5a5;
+}
+
+/* Tek parça seçici (AC | DC | DC+, En ucuz | En hızlı): çizim dıştaki kutudadır */
+.sortbar .seg .mbtn,
+.wk-secim.hap span {
+  border: 0;
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+/* Açılır listeler ve alan düğmeleri: düğmelerle aynı köşe ve kenar, gölgesiz */
+.wk-alan,
+select:not(.sira) {
+  border: 1px solid #bdb6a4;
+  border-radius: 14px;
+  background-color: var(--secondary);
+}
+
+select:not(.sira) {
+  block-size: 48px;
+  padding: 0 40px 0 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  color: var(--foreground);
+  font: 500 16px var(--font-sans);
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+select:disabled {
+  opacity: 0.55;
+}
+
 /* ---- Tek seçim çipleri: radyo düğmeleri ---- */
 .wk-secim {
   display: flex;
@@ -730,21 +840,8 @@ input.wk-anahtar:focus-visible {
   place-items: center;
   min-block-size: max(var(--hedef), 2.5rem);
   padding: 0 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--input);
-  background: var(--card);
   font-size: 0.875rem;
-  font-weight: 600;
   white-space: nowrap;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
-}
-
-.wk-secim input:checked + span {
-  background: var(--primary);
-  border-color: var(--fill-strong);
-  color: var(--primary-foreground);
 }
 
 .wk-secim input:focus-visible + span {
@@ -752,29 +849,44 @@ input.wk-anahtar:focus-visible {
   outline-offset: 2px;
 }
 
-.wk-secim label:hover input:not(:checked) + span {
-  background: var(--secondary);
-}
-
 /* Bölüm seçici (En ucuz / En hızlı): aynı radyo grubu, tek satır, hap görünümü */
 .wk-secim.hap {
   flex-wrap: nowrap;
   gap: 0;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: 0 2px 10px rgb(33 30 25 / 12%);
+  padding: 3px;
 }
 
 .wk-secim.hap span {
-  border: 0;
-  background: transparent;
+  background-color: var(--dg-z, transparent);
   min-block-size: 2.25rem;
 }
 
 /* Uygulama kabuğundaki bölüm sarmalayıcısı: yerleşime katılmaz, yalnızca bölüm stillerinin kapsamını belirler. */
 .bolum {
   display: contents;
+}
+
+/* Gövde kaymaz: üst ve alt çubuk yerinde durur, yalnızca aradaki içerik kayar. Gövde kayarsa Android sayfayı sonunda
+   esnetir ve sabit çubuktaki simgeleri de bozar (kullanıcı bildirimi, 29 Aralık 2026). Rota kendi düzenini kurar. */
+html:not([data-bolum="rota"]) body {
+  overflow: hidden;
+}
+
+.wk-sayfa {
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+}
+
+.wk-govde {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+
+  @media (width < 900px) {
+    margin-block-end: calc(56px + var(--alt-bosluk));
+  }
 }
 
 /* ---- Alt sekme çubuğu (ana siteyle aynı: telefonda altta, masaüstünde üstte sağda) ---- */
@@ -791,12 +903,18 @@ input.wk-anahtar:focus-visible {
   block-size: calc(56px + var(--alt-bosluk));
 }
 
-.wk-nav a {
+.wk-nav a,
+.wk-as {
   flex: 1;
   display: grid;
   place-items: center;
   color: #958f86;
   position: relative;
+}
+
+.wk-as {
+  border: 0;
+  background: none;
 }
 
 .wk-nav a::before {
@@ -822,21 +940,6 @@ input.wk-anahtar:focus-visible {
   position: relative;
 }
 
-/* Asistan: çubuğun ortasında, çubuğun içinde kalan yuvarlak düğme (üstündeki alt pencereye taşmaz). */
-.wk-as {
-  flex: none;
-  align-self: center;
-  display: grid;
-  place-items: center;
-  inline-size: 48px;
-  block-size: 48px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--fill);
-  color: var(--on-fill);
-  box-shadow: 0 2px 8px rgb(33 30 25 / 18%);
-}
-
 /* Haritada alt pencere sekme çubuğuyla tek yüzey olur: aradaki çizgi yok. */
 [data-bolum="harita"] .wk-nav {
   border-block-start: 0;
@@ -845,7 +948,7 @@ input.wk-anahtar:focus-visible {
 @media (width >= 900px) {
   .wk-nav {
     inset-block: var(--ust-bosluk) auto;
-    inset-inline: auto 104px;
+    inset-inline: auto 148px;
     block-size: 54px;
     background: none;
     border: 0;

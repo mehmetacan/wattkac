@@ -34,7 +34,12 @@ export function YukleOneri() {
         )}
       </p>
       {!ios && (
-        <button type="button" className="ok" id="install-ok" onClick={() => void kur().then(k => setKapandi(k))}>
+        <button
+          type="button"
+          className="ok wk-dg dolu"
+          id="install-ok"
+          onClick={() => void kur().then(k => setKapandi(k))}
+        >
           Ekle
         </button>
       )}

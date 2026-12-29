@@ -60,7 +60,7 @@ export function AracSec({
         variant="outline"
         aria-haspopup="dialog"
         aria-label={`Araç: ${ad}`}
-        className="h-12 w-full justify-between rounded-xl bg-card px-3.5 text-[15px] font-semibold"
+        className="h-12 w-full justify-between px-3.5 text-[15px]"
         onClick={acan(() => setAcik(true))}
       >
         <span className="flex min-w-0 flex-1 items-center gap-2">

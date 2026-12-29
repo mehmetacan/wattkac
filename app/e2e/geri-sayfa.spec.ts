@@ -201,9 +201,9 @@ test.describe("Ana siteden geri bildirime", () => {
     await page.goto("/#gb=7")
     await expect(page).toHaveURL(/\/harita\/#gb=7$/)
   })
-  test("Kampanyalar'daki Hata mı gördün? Bildir geri bildirim sayfasını açar", async ({ page }) => {
+  test("Kampanyalar'ın üst çubuğundaki düğme geri bildirim sayfasını açar", async ({ page }) => {
     await page.goto("/kampanya/")
-    await page.getByRole("link", { name: "Hata mı gördün? Bildir" }).click()
+    await page.getByRole("link", { name: "Geri bildirim gönder" }).click()
     await expect(page).toHaveURL(/\/geri\/$/)
   })
 })

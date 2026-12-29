@@ -35,8 +35,8 @@ export function Kosullar({ kosul, kosulSec }: KosulOz) {
       {l.map(({ ad, kalan }) => (
         <li key={ad}>
           <Button
-            variant="secondary"
-            className="h-11 rounded-full px-4 text-[13px] font-semibold"
+            variant="outline"
+            className="h-11 px-4 text-[13px]"
             aria-label={`${ad}. Koşulu kaldır`}
             onClick={() => kosulSec(kalan)}
           >
