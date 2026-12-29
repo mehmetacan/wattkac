@@ -308,6 +308,36 @@
   z-index: 5000;
 }
 
+.wk-harita-hata {
+  position: absolute;
+  top: max(68px, calc(var(--ust-bosluk, 0px) + 58px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 450;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(360px, calc(100% - 24px));
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--card, #fff);
+  color: var(--foreground, #211e19);
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 4px 16px rgb(33 30 25 / 16%);
+}
+
+.wk-harita-hata button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary, #facc15);
+  color: var(--primary-foreground, #211e19);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
 .maplibregl-popup-content {
   border-radius: 16px;
   padding: 12px;

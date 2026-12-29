@@ -2,12 +2,16 @@
 import { IC } from "@/components/simge"
 import { pretty } from "@/lib/metin"
 import { useHarita } from "../cekirdek/depo"
+import { mesafeKaynagi } from "../cekirdek/hesap"
 import type { HIst } from "../cekirdek/tipler"
 import { istUzaklik } from "../cekirdek/yolHesap"
 import { hataLink } from "./detayMetin"
 
 export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
-  const uz = useHarita(() => istUzaklik(s))
+  const { uz, kaynak } = useHarita(() => ({
+    uz: istUzaklik(s),
+    kaynak: mesafeKaynagi(),
+  }))
   const alt = s.brand && s.named && s.name !== s.brand ? s.name : ""
   return (
     <>
@@ -18,7 +22,9 @@ export function DetayBaslik({ s, geri }: { s: HIst; geri: () => void }) {
         <h2 className="dn">{pretty(s.brand) || s.name}</h2>
         {alt && <div className="alt">{alt}</div>}
       </div>
-      <span className="dds">{uz}</span>
+      <span className="dds" title={kaynak === "merkez" ? "Harita merkezine uzaklık (konum kapalı)" : undefined}>
+        {uz}
+      </span>
       <a className="dhb fbk" href={hataLink(s)} aria-label="Hata bildir" title="Hata bildir">
         {IC.mesaj}
       </a>

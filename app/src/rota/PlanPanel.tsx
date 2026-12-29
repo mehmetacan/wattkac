@@ -104,6 +104,17 @@ function SinirUyarisi({ si, siG, tercihAc }: { si: number; siG: number; tercihAc
   )
 }
 
+function DusukBaslangic({ plan, si, tercihAc }: { plan: Plan | null; si: number; tercihAc: () => void }) {
+  const ilk = plan?.dur[0]
+  if (!plan || plan.siG != null || !ilk || ilk.var >= si) return null
+  return (
+    <Uyari tercihAc={tercihAc}>
+      Başlangıç şarjın düşük: ilk durağa yaklaşık <b>%{Math.max(0, Math.round(ilk.var))}</b> şarjla varırsın. Yola
+      çıkmadan biraz şarj etmen daha güvenli olur.
+    </Uyari>
+  )
+}
+
 const Not = ({ children }: { children: ReactNode }) => (
   <p role="status" className="rounded-xl bg-secondary px-3 py-2 text-[13px] leading-snug text-muted-foreground">
     {children}
@@ -135,7 +146,13 @@ function KosulUyarisi({ tercihAc }: { tercihAc: () => void }) {
   )
 }
 
-type YokOz = { s0: number; ulasmaz: number | null; agSuz: boolean; tercihAc: () => void; sifirla: (() => void) | null }
+type YokOz = {
+  s0: number
+  ulasmaz: number | null
+  agSuz: boolean
+  tercihAc: () => void
+  sifirla: (() => void) | null
+}
 
 function PlanYok({ s0, ulasmaz, agSuz, tercihAc, sifirla }: YokOz) {
   const neden =
@@ -273,6 +290,7 @@ export function PlanPanel(p: Oz) {
       {!p.sapBek && <KosulNotlari {...p} />}
       <Tuketim ort={en.ort} metin={hesapNotu(plan, en, ay, p.profilBos)} />
       {plan?.siG != null && <SinirUyarisi si={ay.si} siG={plan.siG} tercihAc={p.tercihAc} />}
+      <DusukBaslangic plan={plan} si={ay.si} tercihAc={p.tercihAc} />
       {p.sapBek > 0 && (
         <p
           role="status"

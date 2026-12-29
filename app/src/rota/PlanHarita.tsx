@@ -141,7 +141,13 @@ function useYolKatmani(map: VektorHarita | null, yol: Yol) {
     g.add(map.isaretEkle(yol.p[0], { icon: BAS_IKON }))
     g.add(map.isaretEkle(yol.p[yol.p.length - 1], { icon: SON_IKON }))
     yol.nok.slice(1, -1).forEach(y => {
-      g.add(map.isaretEkle([y.lat, y.lon], { icon: araIkon(y.ad), zIndexOffset: 900, title: `Ara durak: ${y.ad}` }))
+      g.add(
+        map.isaretEkle([y.lat, y.lon], {
+          icon: araIkon(y.ad),
+          zIndexOffset: 900,
+          title: `Ara durak: ${y.ad}`,
+        }),
+      )
     })
     return () => g.remove()
   }, [map, yol])
@@ -185,17 +191,29 @@ function useNoktaKatmani(
 }
 
 function useSigdir(map: VektorHarita | null, sinir: Sinir, pad: Pad) {
-  const son = useRef<{ sinir: Sinir; pad: Pad } | null>(null)
+  const son = useRef<{ sinir: Sinir; pad: Pad; w: number; h: number } | null>(null)
   useEffect(() => {
     if (!map) return
-    const o = son.current
-    if (o && o.sinir.equals(sinir) && ayniPad(o.pad, pad)) return
-    const t = setTimeout(() => {
-      son.current = { sinir, pad }
+    const el = map.getContainer()
+    const uygula = () => {
+      const w = el.clientWidth
+      const h = el.clientHeight
+      const o = son.current
+      if (o && o.sinir.equals(sinir) && ayniPad(o.pad, pad) && o.w === w && o.h === h) return
+      son.current = { sinir, pad, w, h }
       map.invalidateSize()
-      map.fitBounds(sinir, { paddingTopLeft: pad.tl, paddingBottomRight: pad.br })
-    }, 60)
-    return () => clearTimeout(t)
+      map.fitBounds(sinir, {
+        paddingTopLeft: pad.tl,
+        paddingBottomRight: pad.br,
+      })
+    }
+    const t = setTimeout(uygula, 60)
+    const ro = new ResizeObserver(() => uygula())
+    ro.observe(el)
+    return () => {
+      clearTimeout(t)
+      ro.disconnect()
+    }
   }, [map, sinir, pad])
 }
 
@@ -318,7 +336,12 @@ export const PlanHarita = memo(function PlanHarita(p: Oz) {
     const el = kap.current
     if (!el) return
     const [la, lo] = ilkMerkez.current
-    const h = new VektorHarita(el, { merkez: [la, lo], zoom: 8, atif: true })
+    const h = new VektorHarita(el, {
+      merkez: [la, lo],
+      zoom: 8,
+      minZoom: 3,
+      atif: true,
+    })
     setMap(h)
     return () => {
       h.remove()

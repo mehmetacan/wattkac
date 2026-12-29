@@ -58,7 +58,7 @@ export function haritaKur(el: HTMLElement) {
   const map = new VektorHarita(el, {
     merkez: [merkez.lat, merkez.lon],
     zoom: gor?.z || (son ? 13 : 11),
-    minZoom: 6,
+    minZoom: 4,
     maxZoom: 19,
     zoomDugmesi: genis(),
     atif: false,
