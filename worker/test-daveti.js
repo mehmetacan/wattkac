@@ -1,54 +1,12 @@
 // Yönetim panelindeki "Test daveti": kapalı teste gönüllü olanlara Google Play katılım bağlantısını yollar (Resend).
 //   GET  /api/panel/test-daveti                  → ileti metinleri ve bugün gönderilebilecek davet sayısı
 //   POST /api/panel/test-daveti {tur, adresler}  → iletiyi adreslere tek tek yollar (kimse başkasının adresini görmez)
-// Metinler burada sabittir: panel şifresi sızsa bile wattkac.com adına başka ileti yazılamaz. Adresler saklanmaz.
+// Metinler test-daveti-ileti.js'te sabittir: panel şifresi sızsa bile wattkac.com adına başka ileti yazılamaz. Adresler saklanmaz.
 import { adresOku, davetPayi, davetPayiAl, davetPayiIade, resendeYolla } from "./eposta-kod.js"
 import { govdeYaDa, json } from "./ortak.js"
+import { ILETI } from "./test-daveti-ileti.js"
 
 const EN_COK = 25
-const KATIL = "https://play.google.com/apps/testing/com.wattkac.app"
-const MAGAZA = "https://play.google.com/store/apps/details?id=com.wattkac.app"
-const SON = "Bu iletiyi, WattKaç testine katılmak için adresini verdiğin için aldın.\nwattkac.com"
-
-const ILETI = {
-  davet: {
-    konu: "WattKaç Android testine davetlisin",
-    metin: `Merhaba,
-
-WattKaç'ın Android uygulamasını denemeye gönüllü olduğun için teşekkürler!
-
-Android telefonunda, bu iletinin geldiği Google hesabıyla:
-
-1. Bu bağlantıyı aç ve teste katılmayı onayla:
-${KATIL}
-
-2. Uygulamayı Google Play'den kur:
-${MAGAZA}
-
-Uygulamayı herkese açabilmemiz için testte en az 14 gün kesintisiz kalman gerekiyor. Bu sürede testten ayrılma, arada bir açıp kullan. Bir sorun görürsen uygulamadaki geri bildirimden yaz.
-
-${SON}`,
-  },
-  hatirlatma: {
-    konu: "WattKaç testi: küçük bir hatırlatma",
-    metin: `Merhaba,
-
-WattKaç testine katıldıysan teşekkürler! Lütfen 14 gün dolana kadar testten ayrılma ve uygulamayı arada bir kullan.
-
-Henüz katılmadıysan, Android telefonunda bu iletinin geldiği Google hesabıyla:
-
-1. Teste katılmayı onayla:
-${KATIL}
-
-2. Uygulamayı kur:
-${MAGAZA}
-
-Bir sorun görürsen uygulamadaki geri bildirimden yaz.
-
-${SON}`,
-  },
-}
-
 /** Yapıştırılan metindeki adresler (virgül, boşluk ya da satırla ayrılmış), yinelenenler bir kez; okunamayanlar ayrı. */
 function adresleriAyir(v) {
   const parca = String(v ?? "")
@@ -76,12 +34,12 @@ async function yolla(request, env) {
   const { adresler } = ayrilan
   if (!(await davetPayiAl(env, adresler.length)))
     return json({ ok: false, hata: "Bugünkü davet sınırı doldu, yarın tekrar dene." }, 429)
-  const { konu, metin } = ILETI[b.tur]
+  const { konu, metin, html } = ILETI[b.tur]
   // Toplu uç ya hepsini kabul eder ya hiçbirini: yarım kalan gönderim olmaz
   const tamam = await resendeYolla(
     env,
     "/batch",
-    adresler.map(a => ({ to: [a], subject: konu, text: metin })),
+    adresler.map(a => ({ to: [a], subject: konu, text: metin, html })),
   )
   if (!tamam) await davetPayiIade(env, adresler.length)
   return tamam

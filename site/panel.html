@@ -57,7 +57,6 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;c
 .fb .act{display:flex;gap:6px;margin-top:6px}.fb .act .btn{padding:4px 9px;font-size:12.5px}
 .fb .yanit{margin-top:6px}.fb .yanit textarea{width:100%;min-height:64px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit}
 .dvt textarea{width:100%;min-height:84px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;resize:vertical}
-.dvt pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13px;background:var(--bg);border-radius:10px;padding:12px;margin-top:8px}
 .dvt .alt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.dvt .bilgi{color:var(--mut);font-size:12.5px}
 .dvt .tamam{color:var(--g);font-weight:600;font-size:13px;margin-top:8px;word-break:break-word}
 .login{max-width:360px;margin:12vh auto 0}
@@ -112,7 +111,7 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
       <p class="bilgi" style="margin-bottom:8px">Adresleri önce Play Console'daki "Kapalı test" listesine ekle. Bağlantı, Google incelemeyi onayladıktan sonra çalışır.</p>
       <label for="dvt-adres" style="font-weight:600">Gmail adresleri</label>
       <textarea id="dvt-adres" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Virgülle ya da alt alta yaz" required></textarea>
-      <details class="tvw"><summary>Gidecek iletiyi göster</summary><pre id="dvt-metin"></pre></details>
+      <details class="tvw"><summary>Gidecek iletiyi göster</summary><p class="bilgi" id="dvt-konu" style="margin:8px 0"></p><iframe id="dvt-ileti" title="Gidecek ileti" sandbox="" style="width:100%;height:560px;border:1px solid #cbd5e1;border-radius:12px;background:#f1f5f9"></iframe></details>
       <div class="alt"><button type="submit" class="btn pri" id="dvt-yolla">Davetleri gönder</button><span class="bilgi" id="dvt-kalan"></span></div>
       <div id="dvt-sonuc" role="status"></div>
     </form>
@@ -272,7 +271,8 @@ const DVT = { tur: "davet", ileti: null };
 function davetCiz() {
   const i = DVT.ileti[DVT.tur];
   [...$("dvt-tur").children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === DVT.tur)));
-  $("dvt-metin").textContent = "Konu: " + i.konu + "\n\n" + i.metin;
+  $("dvt-konu").textContent = "Konu: " + i.konu;
+  $("dvt-ileti").srcdoc = i.html;
   $("dvt-yolla").textContent = DVT.tur === "davet" ? "Davetleri gönder" : "Hatırlatmaları gönder";
 }
 async function davetYukle() {

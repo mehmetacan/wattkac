@@ -46,6 +46,28 @@ describe("test daveti", () => {
     expect((await oku()).j.kalan).toBe(58)
   })
 
+  test.each(["davet", "hatirlatma"])(
+    "%s hem düz metin hem logolu HTML gider, ikisinde de iki bağlantı var",
+    async tur => {
+      const { oku, yolla, ag } = await girisli()
+      await yolla({ tur, adresler: "a@gmail.com" })
+      const [i] = JSON.parse(ag[0].init.body)
+      for (const url of [
+        "https://play.google.com/apps/testing/com.wattkac.app",
+        "https://play.google.com/store/apps/details?id=com.wattkac.app",
+      ]) {
+        expect(i.text).toContain(url)
+        expect(i.html).toContain(`href="${url}"`)
+      }
+      expect(i.html).toContain('src="https://wattkac.com/logo.png"')
+      for (const govde of [i.text, i.html]) {
+        expect(govde).toContain("“Leave the program” (Programdan çık) düğmesine basma")
+        expect(govde).not.toContain("undefined")
+      }
+      expect((await oku()).j.ileti[tur]).toEqual({ konu: i.subject, metin: i.text, html: i.html })
+    },
+  )
+
   test("hatırlatma kendi metniyle gider; dışarıdan metin alınmaz", async () => {
     const { yolla, ag } = await girisli()
     await yolla({ tur: "hatirlatma", adresler: "a@gmail.com", konu: "x", metin: "y" })
