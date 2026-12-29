@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39955
+   "takipci": 39956
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27437
+   "takipci": 27438
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -197,7 +197,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38051
+   "takipci": 38053
   },
   "varrcomtr": {
    "goruldu": [
@@ -655,7 +655,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232152
+   "takipci": 232151
   },
   "qnb": {
    "goruldu": [],
