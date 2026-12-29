@@ -160,6 +160,8 @@ async function photonTaklit(page: Page, istek: URL[] = []) {
 
 test.describe("Rota: yer seçimi", () => {
   test("il seçilince rota il sınırının ortasına değil şehir merkezine gider (Burdur, İstanbul)", async ({ page }) => {
+    // Şehir, yerel il listesinden seçilir; dış adres araması karışmaz
+    await page.route(/photon\.komoot\.io/, r => r.abort())
     const rota: URL[] = []
     page.on("request", q => {
       if (q.url().includes("/api/rota")) rota.push(new URL(q.url()))

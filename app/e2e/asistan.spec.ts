@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
-import { TOGG, haritaAc, haritalariYakala, listeyiAc, plan, profilAraci } from "./yardimci"
+import { yalnizcaBurada } from "./kosul"
+import { TOGG, haritaAc, haritalariYakala, plan, profilAraci } from "./yardimci"
 
 // Asistan: cümle → rota planı ya da yol üstü (onay ekranı yok). Yapay zekâ yanıtı burada sabittir; dış hizmete gidilmez.
 
@@ -274,8 +275,14 @@ test.describe("iPhone, iOS 27", () => {
   })
 })
 
-test("telefonda asistan alt çubuğun ortasındadır; Kampanyalar'dan da haritada açılır", async ({ page }) => {
-  await page.route("**/api/asistan", r => r.fulfill({ json: { acik: true } }))
+/** Asistan açık; cümleleri yerel komut motoru yanıtlar. */
+const yalnizcaAcik = (page: Page) =>
+  page.route("**/api/asistan", r =>
+    r.request().method() === "GET" ? r.fulfill({ json: { acik: true } }) : r.continue(),
+  )
+
+test("telefonda asistan alt çubuğun ortasındadır; Kampanyalar'da sayfadan çıkmadan açılır", async ({ page }) => {
+  await yalnizcaAcik(page)
   await haritaAc(page)
   const d = page.getByRole("button", { name: DUGME })
   await expect(d).toHaveCount(1)
@@ -285,17 +292,40 @@ test("telefonda asistan alt çubuğun ortasındadır; Kampanyalar'dan da haritad
   if (genis) return
   await page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }).click()
   await expect(page).toHaveURL(/\/kampanya\/$/)
+  const pencere = page.getByRole("dialog", { name: "Asistan" })
   await cubukta.click()
-  await expect(page).toHaveURL(/\/harita\/$/)
-  await expect(page.getByRole("dialog", { name: "Asistan" })).toBeVisible()
+  await expect(pencere).toBeVisible()
+  await expect(page).toHaveURL(/\/kampanya\/$/)
   await page.keyboard.press("Escape")
-  await expect(page.getByRole("dialog", { name: "Asistan" })).toBeHidden()
+  await expect(pencere).toBeHidden()
+  await expect(page).toHaveURL(/\/kampanya\/$/)
+  // Cümle gönderilince haritaya geçilir ve orada çalışır
+  await cubukta.click()
+  await pencere.getByRole("button", { name: "Yakınımdaki müsait istasyonlar" }).click()
+  await expect(page).toHaveURL(/\/harita\//)
+  await expect(pencere).toBeHidden()
+  // Sonuç gelince çekmece kendiliğinden yarım açılır
+  await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "half")
   // İstasyon tam açıkken haritanın üst çubuğu gizlidir; pencere yine görünür
-  await listeyiAc(page)
+  await page.getByRole("button", { name: /istasyonu listele$/ }).click()
   await page.locator(".stn").first().click()
   await expect(page.locator(".dhead")).toBeVisible()
   await page.getByRole("button", { name: "Kampanyaları göster" }).click()
   await expect(page.locator("#v-harita")).toHaveAttribute("data-s", "full")
   await cubukta.click()
   await expect(page.getByRole("dialog", { name: "Asistan" })).toBeVisible()
+})
+
+test("harita hiç açılmadan Kampanyalar'da söylenen cümle haritada çalışır", async ({ page }) => {
+  yalnizcaBurada((page.viewportSize()?.width ?? 0) >= 900, "yalnizcaTelefon")
+  await yalnizcaAcik(page)
+  await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
+  await page.goto("/kampanya/")
+  await page.getByRole("button", { name: DUGME }).click()
+  const pencere = page.getByRole("dialog", { name: "Asistan" })
+  await pencere.getByRole("textbox", { name: "Ne istiyorsun?" }).fill("Ankara'daki istasyonları göster")
+  await pencere.getByRole("button", { name: "Gönder" }).click()
+  await expect(page).toHaveURL(/\/harita\//)
+  await expect(pencere).toBeHidden()
+  await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon · Ankara/)
 })

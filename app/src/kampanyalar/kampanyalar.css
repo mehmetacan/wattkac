@@ -33,12 +33,6 @@
       background: currentcolor;
     }
 
-    .upd.stale {
-      color: var(--amber-fg);
-      background: var(--amber-bg);
-      border-color: var(--amber-line);
-    }
-
     .hero {
       display: flex;
       align-items: center;
@@ -467,8 +461,10 @@
     color: var(--txt);
   }
 
+  /* Son kontrol günüyle birlikte telefonda tek satıra sığar */
   .count {
-    font-size: 14px;
+    font-size: 13px;
+    letter-spacing: -0.01em;
   }
 
   /* Satırlar tek kutuda, ince çizgiyle ayrılır; kapalıyken yalnızca ad, ilk kampanya ve sayı */

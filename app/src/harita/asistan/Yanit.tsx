@@ -8,7 +8,7 @@ import { oneriUygula } from "../cekirdek/eylem"
 import { selectStation } from "../cekirdek/secim"
 import { IstasyonSatiri } from "../bilesen/IstasyonSatiri"
 import type { Sonuc } from "./calistir"
-import { FazYuz } from "./Faz"
+import { FazYuz } from "./FazYuz"
 import { devret } from "./yolUstu"
 
 type Oz = { r: Sonuc | null; soyle: (m: string) => void; kapat: () => void }

@@ -13,7 +13,8 @@ import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Onay } from "./Onay"
 import { haritaya, planKomut } from "./planKomut"
-import { Karsilama, FazYuz } from "./Faz"
+import { Karsilama } from "./Faz"
+import { FazYuz } from "./FazYuz"
 import { Yanit } from "./Yanit"
 import type { Taslak } from "./taslak"
 import { devirVar, devral } from "./yolUstu"
@@ -69,14 +70,8 @@ async function cevapla(s: Soz) {
   return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI) }
 }
 
-function useAsistan(kapat: () => void, plan?: PlanHali) {
-  const [metin, setMetin] = useState("")
-  const [hata, setHata] = useState("")
-  /** Eksik bilgi sorulduysa önceki cümle ve sorunun dokunulabilir yanıtları. */
-  const [once, setOnce] = useState<{ m: string; l?: string[] } | null>(null)
-  const [bek, setBek] = useState(false)
-  const [taslak, setTaslak] = useState<Taslak | null>(null)
-  const [sonuc, setSonuc] = useState<Sonuc | null>(null)
+/** Yanıt geldiğinde pencere ve plan hâlâ soruldukları gibi mi. */
+function useGecerlilik(plan?: PlanHali) {
   /** Pencere kapanınca artar: geç gelen yanıt haritayı değiştirmez. */
   const tur = useRef(0)
   /** Güncel plan örneği: asenkron sorgu sürerken rota/plan değişirse geç gelen yanıt eski plana yazılmaz. */
@@ -84,6 +79,29 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
   useEffect(() => {
     planRef.current = plan
   }, [plan])
+  const gecerliKur = () => {
+    const t = tur.current
+    const basPlan = plan?.plan
+    const basYol = plan?.D.y
+    return () => t === tur.current && (!plan || (planRef.current?.D.y === basYol && planRef.current?.plan === basPlan))
+  }
+  const iptal = () => {
+    tur.current++
+  }
+  return { gecerliKur, iptal }
+}
+
+type Devret = (metin: string) => void
+
+function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
+  const [metin, setMetin] = useState("")
+  const [hata, setHata] = useState("")
+  /** Eksik bilgi sorulduysa önceki cümle ve sorunun dokunulabilir yanıtları. */
+  const [once, setOnce] = useState<{ m: string; l?: string[] } | null>(null)
+  const [bek, setBek] = useState(false)
+  const [taslak, setTaslak] = useState<Taslak | null>(null)
+  const [sonuc, setSonuc] = useState<Sonuc | null>(null)
+  const { gecerliKur, iptal } = useGecerlilik(plan)
   const isle = (r: Awaited<ReturnType<typeof calistir>>) => {
     if (typeof r === "string") return setHata(r)
     if ("tur" in r) return setTaslak(r)
@@ -95,15 +113,15 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
     if (bek) return
     const tam = [once?.m, m.trim()].filter(Boolean).join(" · ").slice(0, EN_COK)
     if (!m.trim() || tam.length < 3) return setHata("Ne istediğini yaz ya da mikrofona basıp söyle.")
+    if (devret) {
+      setMetin("")
+      return devret(tam)
+    }
     an("filtre", "asistan")
     setHata("")
     setSonuc(null)
     setBek(true)
-    const t = tur.current
-    const basPlan = plan?.plan
-    const basYol = plan?.D.y
-    const gecerli = () =>
-      t === tur.current && (!plan || (planRef.current?.D.y === basYol && planRef.current?.plan === basPlan))
+    const gecerli = gecerliKur()
     const c = await cevapla({ metin: tam, gecerli, plan })
     setBek(false)
     if (!gecerli()) return
@@ -120,7 +138,7 @@ function useAsistan(kapat: () => void, plan?: PlanHali) {
     void gonder(m)
   }
   const birak = () => {
-    tur.current++
+    iptal()
     setTaslak(null)
     setSonuc(null)
     setOnce(null)
@@ -221,20 +239,26 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
 const BILGI =
   "Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; konumun, aracın ve hesabın gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın."
 
-type Oz = { acik: boolean; kapat: () => void; plan?: PlanHali }
+type Oz = {
+  acik: boolean
+  kapat: () => void
+  plan?: PlanHali
+  /** Harita dışındaki bölümde (Kampanyalar): cümle burada çalışmaz, haritadaki pencereye bırakılır. */
+  devret?: Devret
+}
 
-export default function Asistan({ acik, kapat, plan }: Oz) {
-  const h = useAsistan(kapat, plan)
+export default function Asistan({ acik, kapat, plan, devret }: Oz) {
+  const h = useAsistan(kapat, plan, devret)
   const bekleyen = useEffectEvent(() => {
     const m = asistanCumlesi()
     if (m) h.soyle(m)
   })
   // Plan ekranından haritaya bırakılan cümle, pencere haritada açılınca çalışır
   useEffect(() => {
-    if (!acik || plan) return
+    if (!acik || plan || devret) return
     const t = setTimeout(bekleyen)
     return () => clearTimeout(t)
-  }, [acik, plan])
+  }, [acik, plan, devret])
   const bitir = () => {
     kapat()
     h.birak()

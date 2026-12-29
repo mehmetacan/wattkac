@@ -21,6 +21,7 @@ async function surus(page: Page, km = 0) {
   if (km) {
     await olc(page, yer(km))
     await expect.poll(() => kalan(page)).toBe(144 - km)
+    await expect(satir(page)).toBeAttached()
   }
   return d
 }

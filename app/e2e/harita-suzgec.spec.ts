@@ -57,6 +57,13 @@ test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listel
     seg = await kutu(page.locator(".sortbar .seg")),
     uyg = await kutu(uygulama(page))
   expect(Math.abs(ind.x - (seg.x + seg.width) - (uyg.x - ind.x - ind.width))).toBeLessThan(2)
+  // AC · DC · DC+ aynı boyda ayrı düğmelerdir, yazıları düğmeden taşmaz
+  const akimlar = await page
+    .locator(".sortbar .seg button")
+    .evaluateAll(l =>
+      l.map(b => [b.getBoundingClientRect().width, b.getBoundingClientRect().height, +(b.scrollWidth > b.clientWidth)]),
+    )
+  expect(akimlar).toEqual(Array.from({ length: 3 }, () => [akimlar[0]?.[0], akimlar[0]?.[1], 0]))
 
   await listele.click()
   await expect(gorunum(page)).toHaveAttribute("data-s", "full")

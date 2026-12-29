@@ -70,7 +70,7 @@ export function degistir(s: Set<string>, v: string) {
 }
 
 /** Bugünden verilen güne kalan gün (İstanbul saatiyle). */
-export const kalanGun = (gun: string) =>
+const kalanGun = (gun: string) =>
   Math.round((+new Date(gun + "T00:00:00Z") - +new Date(todayIst() + "T00:00:00Z")) / 864e5)
 
 /** Son 7 günde eklenen (ya da başlayan) kampanya "Yeni" etiketi alır. */

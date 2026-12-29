@@ -73,6 +73,12 @@ async function haritayiAc(page: Page) {
 
 /** Konum noktasının ekrandaki merkezi. */
 async function konumNoktasi(page: Page) {
+  // Açılışta harita konuma gider; oynarken basılı tutma bilerek iptal olur. Nokta yarım saniye yerinde kalınca basılır
+  await expect(async () => {
+    const once = await kutu(page.locator(".mek"))
+    await page.waitForTimeout(500)
+    expect(await kutu(page.locator(".mek"))).toEqual(once)
+  }).toPass()
   const k = await kutu(page.locator(".mek"))
   return { x: k.x + k.width / 2, y: k.y + k.height / 2 }
 }

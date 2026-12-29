@@ -1,4 +1,5 @@
 // Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar); Profilim sağ üstteki profil resmindedir.
+import { Suspense, lazy, useCallback, useState } from "react"
 import { U } from "@/components/simge"
 import { acan } from "@/components/yerli"
 import { asistanPencere, useAsistanAcik } from "@/lib/asistanAc"
@@ -43,8 +44,33 @@ export function UstCubuk({ sag }: { sag?: React.ReactNode } = {}) {
   )
 }
 
-/** Telefonda alt çubuğun ortasındaki asistan düğmesi: başka bölümdeyken önce haritaya geçilir. */
-function AsistanOrta() {
+const Asistan = lazy(() => import("@/harita/asistan/Asistan"))
+
+/** Haritaya geçilir; cümle orada açılan pencerede çalışır (sonuç haritada görünür). */
+function haritadaCalistir(metin: string) {
+  git("/harita/")
+  asistanPencere(true, metin)
+}
+
+/** Haritadaki pencere haritanın kendisinindir; başka bölümde (Kampanyalar, Profilim) pencere o sayfanın üstünde açılır. */
+function useYerinde(secili: string) {
+  const [acik, setAcik] = useState(false)
+  const [yuklu, setYuklu] = useState(false)
+  const ac = () => {
+    if (secili === "harita") return asistanPencere(true)
+    setYuklu(true)
+    setAcik(true)
+  }
+  const kapat = () => setAcik(false)
+  const devret = useCallback((metin: string) => {
+    setAcik(false)
+    haritadaCalistir(metin)
+  }, [])
+  return { ac, pencere: yuklu && <Asistan acik={acik} kapat={kapat} devret={devret} /> }
+}
+
+/** Telefonda alt çubuğun ortasındaki asistan düğmesi: çubuktan taşan beyaz daire içinde Faz'ın yüzü. */
+function AsistanOrta({ ac }: { ac: () => void }) {
   if (!useAsistanAcik()) return null
   return (
     <button
@@ -52,12 +78,9 @@ function AsistanOrta() {
       className="wk-as"
       aria-label="Asistan: ne istediğini söyle"
       aria-haspopup="dialog"
-      onClick={acan(() => {
-        git("/harita/")
-        asistanPencere(true)
-      })}
+      onClick={acan(ac)}
     >
-      <U id="s-asistan" />
+      <U id="s-faz" />
     </button>
   )
 }
@@ -79,11 +102,15 @@ function BolumBagi({ b: { id, ad, ikon }, secili }: { b: (typeof BOLUM)[number];
 
 export function BolumCubugu({ secili }: { secili: string }) {
   const [harita, kampanya] = BOLUM
+  const { ac, pencere } = useYerinde(secili)
   return (
-    <nav className="wk-nav" aria-label="Bölümler">
-      <BolumBagi b={harita} secili={secili} />
-      <AsistanOrta />
-      <BolumBagi b={kampanya} secili={secili} />
-    </nav>
+    <>
+      <nav className="wk-nav" aria-label="Bölümler">
+        <BolumBagi b={harita} secili={secili} />
+        <AsistanOrta ac={ac} />
+        <BolumBagi b={kampanya} secili={secili} />
+      </nav>
+      <Suspense fallback={null}>{pencere}</Suspense>
+    </>
   )
 }

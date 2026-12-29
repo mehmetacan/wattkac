@@ -700,15 +700,16 @@
     bottom: 68px;
   }
 
-  /* Üstte, arama kutusu ile profil arasında */
-  .asbtn {
-    color: var(--pri);
-  }
-
-  /* Telefonda asistan alt çubuğun ortasındadır (Kabuk.tsx) */
+  /* Asistan üstte, arama kutusu ile profil arasında; telefonda alt çubuğun ortasındadır (Kabuk.tsx) */
   @media (width < 900px) {
     .asbtn {
       display: none;
+    }
+  }
+
+  @media (width >= 900px) {
+    .asbtn {
+      display: grid;
     }
   }
 
@@ -4531,6 +4532,9 @@ dialog.ob .chip svg {
     --ust: var(--sat);
 
     height: calc(100dvh - var(--nav));
+
+    /* Alt pencere, alt çubuktan taşan Faz dairesinin altında kalır */
+    isolation: isolate;
   }
 
   .mapview::before {
@@ -4600,21 +4604,20 @@ dialog.ob .chip svg {
     margin-left: 0;
   }
 
-  /* Akım: tek parça küçük anahtar (AC | DC | DC+); haritadaki düğmelerin yazısı, simgesiz */
+  /* Akım: yan yana üç eşit düğme (AC · DC · DC+); haritadaki düğmelerin yazısı, simgesiz */
   .sortbar .seg {
     position: static;
     display: flex;
     flex: none;
-    gap: 0;
+    gap: 3px;
   }
 
   .sortbar .seg .mbtn {
     display: grid;
     place-items: center;
-    width: auto;
-    min-width: 44px;
-    height: 42px;
-    padding: 0 12px;
+    width: 46px;
+    height: 44px;
+    padding: 0;
   }
 
   .sortbar .seg svg {

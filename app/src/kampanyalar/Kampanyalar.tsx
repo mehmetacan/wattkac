@@ -11,7 +11,6 @@ import {
   gorulenAnahtari,
   hashOku,
   hashYaz,
-  kalanGun,
   kartKid,
   kontrolYazisi,
   SEKMELER,
@@ -124,18 +123,6 @@ function Yukleniyor({ hata }: { hata: boolean }) {
   )
 }
 
-function Ust({ D }: { D: KampanyaDosyasi }) {
-  const sk = D.son_kontrol || D.guncelleme || ""
-  return (
-    <div className="hero">
-      <h1>Şarj kampanyaları</h1>
-      <div className={"upd" + (sk && -kalanGun(sk) > 2 ? " stale" : "")} id="upd">
-        {kontrolYazisi(sk)}
-      </div>
-    </div>
-  )
-}
-
 type Degis = (f: (s: Durum) => Partial<Durum>) => void
 type CipOz = { secili: boolean; sec: () => void; children: ReactNode }
 
@@ -231,8 +218,8 @@ function UstSatir({ K, S, degis }: { K: Motor; S: Durum; degis: Degis }) {
 const ACIKLAMA =
   "Kampanyalar her sabah bankaların ve şarj ağlarının resmi sayfalarından kontrol edilir. Koşullar değişebilir; katılmadan önce resmi sayfaya bak. WattKaç hiçbir banka veya şarj ağıyla bağlantılı değildir."
 
-/** Sayfanın sonu: kampanya sayısı ve açıklama (bilgi düğmesinde). */
-function Alt({ S, n, satir }: { S: Durum; n: number; satir: number }) {
+/** Sayfanın sonu: kampanya sayısı, son kontrol günü ve açıklama (bilgi düğmesinde). */
+function Alt({ S, n, satir, kontrol }: { S: Durum; n: number; satir: number; kontrol: string }) {
   return (
     <footer>
       <div className="kalt">
@@ -243,6 +230,7 @@ function Alt({ S, n, satir }: { S: Durum; n: number; satir: number }) {
               · {satir} {SATIR_ADI[S.sekme]}
             </span>
           )}
+          {kontrol && <span> · {kontrol}</span>}
         </div>
         <TipDugme cls="rp-ib" tip={ACIKLAMA} label="Kampanyalar hakkında">
           {IC.bilgi}
@@ -270,14 +258,21 @@ function Icerik({ K, D }: { K: Motor; D: KampanyaDosyasi }) {
   )
   return (
     <>
-      <Ust D={D} />
+      <div className="hero">
+        <h1>Şarj kampanyaları</h1>
+      </div>
       <Sekmeler S={S} degis={degis} />
       <Arama S={S} degis={degis} n={S.banka.size + S.ag.size} filtreAc={() => setFiltre(true)} />
       <UstSatir K={K} S={S} degis={degis} />
       <div className="list" id="list">
         <Liste key={S.sekme + S.q} l={l} K={K} kid={kid} sifirla={sifirla} />
       </div>
-      <Alt S={S} n={new Set(l.flatMap(g => g.l)).size} satir={l.filter(g => !ortakSatir(g)).length} />
+      <Alt
+        S={S}
+        n={new Set(l.flatMap(g => g.l)).size}
+        satir={l.filter(g => !ortakSatir(g)).length}
+        kontrol={kontrolYazisi(D.son_kontrol || D.guncelleme || "")}
+      />
       <FiltrePenceresi
         acik={filtre}
         kapat={kapat}

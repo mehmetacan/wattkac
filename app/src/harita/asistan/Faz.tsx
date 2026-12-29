@@ -1,15 +1,12 @@
-// Asistanın yüzü: pencere boşken karşılama ve örnek cümleler, yanıtın ve sorunun yanında küçük resim.
+// Pencere boşken Faz'ın karşılaması ve örnek cümleler.
 import { ASISTAN_AD } from "@/lib/asistanAc"
 import { FazCanli } from "./FazCanli"
-import yuz from "./faz-yuz.webp"
 
 /** Örnekler sunucudaki yerel komutlarla çalışır; yapay zekâ hakkı harcamaz. */
 const ORNEK = {
   harita: ["Bana en uygun istasyonu bul", "Yakınımdaki müsait istasyonlar", "Antalya'ya rota planla"],
   plan: ["İlk durağı değiştir", "Varışta %40 kalsın"],
 }
-
-export const FazYuz = () => <img className="as-yuz" src={yuz} alt="" width={44} height={44} />
 
 type Oz = { plan: boolean; bek: boolean; soyle: (m: string) => void }
 

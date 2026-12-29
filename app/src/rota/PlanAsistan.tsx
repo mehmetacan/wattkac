@@ -1,9 +1,8 @@
 // Plan ekranındaki asistan düğmesi: haritadakiyle aynı pencere, komutlar açık plana uygulanır.
 import { Suspense, lazy, useState } from "react"
-import { U } from "@/components/simge"
-import { Button } from "@/components/ui/button"
 import { acan } from "@/components/yerli"
 import { ASISTAN_AD, useAsistanAcik } from "@/lib/asistanAc"
+import { U } from "@/components/simge"
 import type { PlanHali } from "@/lib/planHali"
 
 const Asistan = lazy(() => import("@/harita/asistan/Asistan"))
@@ -15,9 +14,9 @@ export function PlanAsistan({ hal }: { hal: PlanHali }) {
   if (!var_) return null
   return (
     <>
-      <Button
-        size="icon"
-        className="size-10 shrink-0 max-md:absolute max-md:top-full max-md:right-3 max-md:mt-14"
+      <button
+        type="button"
+        className="wk-faz max-md:absolute max-md:top-full max-md:right-3 max-md:mt-16"
         aria-label="Asistan: ne istediğini söyle"
         title={ASISTAN_AD}
         aria-haspopup="dialog"
@@ -26,8 +25,8 @@ export function PlanAsistan({ hal }: { hal: PlanHali }) {
           setAcik(true)
         })}
       >
-        <U id="s-asistan" />
-      </Button>
+        <U id="s-faz" />
+      </button>
       {yuklu && (
         <Suspense fallback={null}>
           <Asistan acik={acik} kapat={() => setAcik(false)} plan={hal} />

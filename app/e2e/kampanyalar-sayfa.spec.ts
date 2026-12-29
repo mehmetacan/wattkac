@@ -81,11 +81,14 @@ test.describe("Kampanyalar sayfası", () => {
 
   test("bütün kampanyalar sayılır, bölüm çubuğunda Kampanyalar seçilidir", async ({ page }) => {
     const hatalar = await ac(page)
-    await expect(page.locator("#count")).toHaveText(/^\d+ kampanya · \d+ ağ ve uygulama$/)
+    await expect(page.locator("#count")).toHaveText(
+      /^\d+ kampanya · \d+ ağ ve uygulama · (Bugün kontrol edildi|Dün kontrol edildi|Son kontrol: \d+ \S+)$/,
+    )
     await expect(
       page.getByRole("navigation", { name: "Bölümler" }).getByRole("link", { name: "Kampanyalar" }),
     ).toHaveAttribute("aria-current", "page")
-    await expect(page.locator("#upd")).toHaveText(/kontrol/)
+    // Son kontrol günü yalnızca en alttaki satırdadır; başlığın yanında ayrı etiket yoktur
+    await expect(page.getByText(/kontrol edildi|Son kontrol/)).toHaveCount(1)
     await expect(page.getByRole("link", { name: "+ Kartlarını seç" })).toHaveAttribute("href", "/profil/")
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem("wk.gorulen") || "[]").length)).toBe(
       await sayi(page),
@@ -148,7 +151,7 @@ test.describe("Kampanyalar sayfası", () => {
     await ac(page)
     await sekme(page, "Diğer").click()
     await expect(page).toHaveURL(/#tip=diger$/)
-    await expect(page.locator("#count")).toHaveText(/^\d+ kampanya · \d+ marka$/)
+    await expect(page.locator("#count")).toHaveText(/^\d+ kampanya · \d+ marka · /)
     await satir(page, "Vodafone").getByRole("button").click()
     await expect(satir(page, "Vodafone").locator(".card").first()).toContainText("ZES istasyonlarında")
     await expect(satir(page, "TokenFlex")).toBeVisible()

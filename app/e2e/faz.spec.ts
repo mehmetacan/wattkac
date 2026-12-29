@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import { ac, soyle } from "./asistanYardim"
 import { yalnizcaBurada } from "./kosul"
+import { dursun, kutu } from "./yardimci"
 
 // Faz: asistan karşılamayla açılır, örnek cümle dokununca çalışır, yanıtta yüzü görünür.
 
@@ -25,26 +26,34 @@ test("rota örneği eksik bilgiyi sorar, karşılama kapanır", async ({ page })
   await d.getByRole("button", { name: "Antalya'ya rota planla" }).click()
   await expect(d.getByRole("alert")).toContainText(/şarj/i)
   await expect(d.getByText("Merhaba, ben Faz.")).toHaveCount(0)
-  await expect(d.locator(".as-yuz")).toBeVisible()
+  await expect(d.locator(".faz-yuz")).toBeVisible()
 })
 
 test("yanıtın yanında Faz'ın yüzü durur", async ({ page }) => {
   const d = await ac(page)
   await soyle(d, "şarjım yüzde 40 kaç km giderim")
-  await expect(d.getByRole("status").filter({ hasText: "km" }).locator(".as-yuz")).toBeVisible()
+  await expect(d.getByRole("status").filter({ hasText: "km" }).locator(".faz-yuz")).toBeVisible()
 })
 
-test("alt çubukta asistan simgesi öbür simgelerle aynı boyda ve renktedir", async ({ page }) => {
+test("alt çubukta asistan ortada, çubuktan taşan dairededir; süzgeçlerin düğmesini örtmez", async ({ page }) => {
   yalnizcaBurada((page.viewportSize()?.width ?? 0) >= 900, "yalnizcaTelefon")
   await ac(page)
   const cubuk = page.getByRole("navigation", { name: "Bölümler" })
-  const bicim = (ad: "button" | "link", n: string) =>
-    cubuk.getByRole(ad, { name: n }).evaluate(e => {
-      const { width, height } = (e.querySelector("svg") ?? e).getBoundingClientRect()
-      const s = getComputedStyle(e)
-      return { width, height, renk: s.color, zemin: s.backgroundColor }
-    })
-  expect(await bicim("button", DUGME)).toEqual(await bicim("link", "Kampanyalar"))
+  const c = await kutu(cubuk)
+  const f = await kutu(cubuk.getByRole("button", { name: DUGME }))
+  expect(f.width).toBeCloseTo(f.height, 0)
+  expect(f.width).toBeGreaterThan(56)
+  expect(f.y).toBeLessThan(c.y)
+  expect(Math.abs(f.x + f.width / 2 - c.x - c.width / 2)).toBeLessThan(1)
+  // Yüzü dairenin içine sığar
+  const simge = await kutu(cubuk.getByRole("button", { name: DUGME }).locator("svg"))
+  expect(simge.width).toBeLessThan(f.width * 0.8)
+  expect(Math.abs(simge.y + simge.height / 2 - f.y - f.height / 2)).toBeLessThan(1)
+  await page.locator("#handle .sh-y").click()
+  const listele = page.getByRole("button", { name: /istasyonu listele$/ })
+  await dursun(listele)
+  const l = await kutu(listele)
+  expect(l.y + l.height).toBeLessThanOrEqual(f.y)
 })
 
 test("küçük telefonda karşılama açıkken yazı kutusu da ekrana sığar", async ({ page }) => {
@@ -93,7 +102,7 @@ test("yanıt beklenirken Faz kuyruğunu sallar", async ({ page }) => {
   await expect(d.getByText("Hemen bakıyorum…")).toBeVisible()
   await expect(d.locator(".faz")).toHaveAttribute("data-dusun", "true")
   kapi.resolve()
-  await expect(d.locator(".as-yuz")).toBeVisible()
+  await expect(d.locator(".faz-yuz")).toBeVisible()
   await expect(d.locator(".faz")).toHaveCount(0)
 })
 

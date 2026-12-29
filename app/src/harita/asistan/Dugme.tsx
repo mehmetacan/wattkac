@@ -19,7 +19,7 @@ export function AsistanDugmesi() {
     <>
       <button
         type="button"
-        className="mbtn asbtn"
+        className="asbtn"
         aria-label="Asistan: ne istediğini söyle"
         title={ASISTAN_AD}
         aria-haspopup="dialog"
@@ -28,7 +28,7 @@ export function AsistanDugmesi() {
           asistanPencere(true)
         })}
       >
-        <U id="s-asistan" />
+        <U id="s-faz" />
       </button>
       {yuklu && (
         <Suspense fallback={null}>

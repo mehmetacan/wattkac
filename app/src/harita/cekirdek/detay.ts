@@ -9,7 +9,6 @@ import {
   gunOk,
   hazir,
   saatli,
-  seciliKamp,
   type Akim,
   type IstasyonUygulamasi,
   type Kamp,
@@ -40,24 +39,20 @@ function uygSecimi(list: IstasyonUygulamasi[], s: HIst) {
   return ok.find(x => x.app.id === DUYG.v) || ok.find(x => x.app.id === veren) || ok.find(profilde) || list[0]
 }
 
-const yerKosul = (c: Kamp) => /istasyon/i.test([c.kisa, c.big].join(" "))
 const stUygAd = (c: Kamp, a: Uygulama) =>
   c.st.some(x => /uygulama/i.test(x) && new RegExp("\\b" + reEsc(fold(a.ad)) + "\\b").test(fold(x)))
 
-/** Uygulamanın şirketi olan ağın herkese, her istasyonda geçen kendi indirimi mi. */
-function agIndirimiGecer(c: Kamp, s: HIst, ag: string) {
-  const K = motor.K
-  return K.agEsit(c.kurum, ag) && !K.conditional(c) && !seciliKamp(c) && !yerKosul(c) && !K.listeDisi(c, s)
-}
-
-/** Başka bir uygulamayla ödenen şarjda geçerli kampanyalar (ödemeyi alan, uygulamanın şirketidir). */
+/**
+ * Başka bir uygulamayla ödenen şarjda geçerli kart ve uygulama kampanyaları (ödemeyi alan, uygulamanın
+ * şirketidir). Ağın kendi indirimi (ör. Trugo'nun Togg'a, WAT'ın salı indirimi) yalnızca kendi istasyonlarındadır: taşınmaz.
+ */
 function uygKampanyalari(s: HIst, x: IstasyonUygulamasi) {
   const K = motor.K
   const a = x.app
   const ag = x.tip === "ortak" ? a.ag || null : null
   const agda = (n: string) => !!ag && K.agEsit(n, ag)
   const gecer = (c: Kamp) => {
-    if (c.tip === "ag") return !!ag && agIndirimiGecer(c, s, ag)
+    if (c.tip === "ag") return false
     if (c.tip === "banka") return c.st.includes(ALL) || c.st.some(agda) || stUygAd(c, a)
     return c.kid === a.id && (c.st.includes(ALL) || c.st.some(n => K.agEsit(n, s.brand) || agda(n)))
   }

@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { dursun, kampanyaliAc, kesin, kutu, mobil } from "./yardimci"
+import { dursun, haritaAc, kampanyaliAc, kesin, kutu, mobil } from "./yardimci"
 
 // İstasyon detayı (kullanıcı kararı, 20 Aralık 2026): yol tarifi sağda hata bildirin altında; "Kampanyaları göster"
 // pencereyi tam açar ve kampanyaları "Kampanyalar" başlığıyla başa getirir. Telefonda yarım pencere bu düğmenin altında biter (yarım öğe yok).
@@ -80,4 +80,52 @@ test("telefonda yarım detay Kampanyaları göster düğmesinin altında biter",
     ])
     expect(alt).toBeGreaterThanOrEqual(ekran - 0.5)
   }).toPass()
+})
+
+/** Ağın kendi indirimi: süresi dolmaz; bugünkü kampanya verisine bağlı değildir. */
+const agIndirimi = (id: string, name: string, own: Record<string, unknown>) => ({
+  id,
+  name,
+  own: [{ big: "%20 indirim", det: "DC şarjda", link: "https://ornek.com.tr/", bit: "2099-12-31", ...own }],
+})
+const TOGG_ICIN = agIndirimi("trugo", "Trugo", { kisa: "Togg'a özel", arac: ["Togg"] })
+const SHELL = { id: "shell", name: "Shell Recharge", own: [] }
+const HERKESE = agIndirimi("wat", "WAT Mobilite", { kisa: "Herkese indirim", herkese: true })
+
+/** Profili Togg olan kullanıcıyla markanın ilk DC istasyonunu açar; yalnızca verilen ağ indirimleri vardır. */
+async function istasyonAc(page: Page, marka: string) {
+  await page.addInitScript(() => localStorage.setItem("wattkac.profil.v1", JSON.stringify({ v: 1, arac: "Togg" })))
+  await page.route("**/kampanyalar.json*", r => r.fulfill({ json: { istasyonlar: [TOGG_ICIN, HERKESE, SHELL] } }))
+  type Kayit = { i: string; b?: string; n?: string; dc?: number; pasif?: number }
+  const { istasyonlar }: { istasyonlar: Kayit[] } = await (await page.request.get("/istasyonlar.json")).json()
+  // Shell sahasındaki Trugo Shell kampanyalarını da alır: burada sade istasyon aranır
+  const ist = istasyonlar.find(
+    s => s.b === marka && s.dc && !s.pasif && (marka === "SHELL" || !/shell/i.test(s.n ?? "")),
+  )
+  await haritaAc(page)
+  await page.goto("/harita/#ist=" + kesin(ist, marka + " DC istasyonu").i)
+  await expect(page.locator(".dhead")).toBeVisible()
+}
+const uygulama = (page: Page, ad: string) =>
+  page.getByRole("group", { name: "Hangi uygulamayla?" }).getByRole("button", { name: new RegExp("^" + ad) })
+
+// Kullanıcı ekran görüntüsü (29 Aralık 2026): Shell Recharge'da Trugo seçilince "Togg'a 11,19 TL/kWh" yazıyordu
+for (const [marka, app, indirim] of [
+  ["SHELL", "Trugo", "Togg'a özel"],
+  ["ZES", "WAT", "Herkese indirim"],
+] as const)
+  test(`${app} uygulamasıyla ${marka} istasyonunda ${app} ağının kendi indirimi görünmez`, async ({ page }) => {
+    await istasyonAc(page, marka)
+    await uygulama(page, app).click()
+    await expect(uygulama(page, app)).toHaveAttribute("aria-pressed", "true")
+    await expect(page.locator(".sh-b")).toContainText("bu istasyonda bilinen kampanya yok")
+    await expect(page.locator(".sh-b")).not.toContainText(indirim)
+  })
+
+test("Togg indirimi Trugo'nun kendi istasyonunda geçerli kalır", async ({ page }) => {
+  await istasyonAc(page, "Trugo")
+  // Liste fiyatının yanında indirimlisi yazar: ikincisi birincinin %20 eksiğidir
+  const fiyatlar = (await page.locator(".sh-b").innerText()).match(/\d+,\d\d/g) ?? []
+  const [liste = 0, indirimli = 0] = fiyatlar.map(x => Number(x.replace(",", ".")))
+  expect(indirimli).toBeCloseTo(liste * 0.8, 1)
 })
