@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39956
+   "takipci": 39958
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27438
+   "takipci": 27445
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -89,7 +89,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9641
+   "takipci": 9642
   },
   "astorsarj": {
    "goruldu": [
@@ -260,7 +260,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4152
+   "takipci": 4153
   },
   "zes_net": {
    "goruldu": [],
@@ -293,7 +293,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12206
+   "takipci": 12209
   },
   "otopriz": {
    "goruldu": [
@@ -354,7 +354,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189426
+   "takipci": 189433
   },
   "aksasarj": {
    "goruldu": [
@@ -524,7 +524,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6916
+   "takipci": 6915
   },
   "gioevcharger": {
    "goruldu": [
@@ -567,7 +567,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6000
+   "takipci": 6001
   },
   "asplussarj": {
    "goruldu": [
@@ -655,7 +655,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232151
+   "takipci": 232150
   },
   "qnb": {
    "goruldu": [],
