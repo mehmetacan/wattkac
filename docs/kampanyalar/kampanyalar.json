@@ -1,6 +1,6 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-29",
+  "guncelleme": "2026-12-30",
   "son_kontrol": "2026-12-28",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
@@ -1671,8 +1671,7 @@
           "bit": "2027-01-03",
           "join": "Şarjdan hemen önce Ovolt uygulamasında “Kupon ve İndirimler” alanına Ovolt27 kodunu gir",
           "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kaynak: @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026); ovolt.com.tr sitesinde henüz doğrulanmadı.",
-          "eklendi": "2026-12-29",
-          "kontrol": true
+          "eklendi": "2026-12-29"
         },
         {
           "big": "50 TL VoltPuan",
@@ -1743,8 +1742,7 @@
           "bas": "2026-12-31",
           "bit": "2027-01-01",
           "kosul": "Tüm Varr istasyonlarında 31.12.2026 – 01.01.2027 23.59 arasında AC fiyatına DC şarj (9,90 TL/kWh; standart DC tarifesi 14,90 TL/kWh). Kaynak: @varrcomtr resmi Instagram duyurusu (29 Aralık 2026); varr.com.tr sitesinde henüz doğrulanmadı.",
-          "eklendi": "2026-12-29",
-          "kontrol": true
+          "eklendi": "2026-12-29"
         },
         {
           "big": "DC 9,90 TL/kWh",
@@ -1770,21 +1768,6 @@
       "id": "wat",
       "name": "WAT Mobilite",
       "own": [
-        {
-          "big": "Her salı %10 indirim",
-          "kisa": "Her salı",
-          "det": "Salı günleri tüm AC ve DC tarifelerde · kod gerekmez, otomatik",
-          "son": "29 Aralık",
-          "link": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on",
-          "bas": "2026-11-17",
-          "bit": "2026-12-29",
-          "gunler": [
-            "sali"
-          ],
-          "kosul": "17 Kasım–29 Aralık 2026 arasındaki salı günleri 00.00–23.59; yalnızca WAT Mobilite'nin kendi şarj ünitelerinde, WAT Mobilite Şarj uygulamasına kayıtlı bireysel kullanıcılar ve uygulamaya kayıtlı kredi kartıyla ödenen şarjlarda. Salı başlayan şarj ertesi güne uzasa da indirimli. Roaming istasyonları, kurumsal ve filo hesapları hariç; başka kampanya veya indirimle birleşmez.",
-          "herkese": true,
-          "eklendi": "2026-11-16"
-        },
         {
           "big": "Ford'a %4 indirim",
           "kisa": "Ford'a",
@@ -1866,7 +1849,6 @@
           "bas": "2026-12-25",
           "bit": "2027-01-15",
           "kosul": "25 Aralık 2026 – 15 Ocak 2027 arasında 850 kWh'lik Yeni Yıl Enerjisi paketi 9.990 TL (duyuruda \"850 kW'lık\" yazıyor). Karşılaştırma enyakit.com.tr liste fiyatıyla (14,90 TL/kWh, 25 Aralık 2026) hesaplandı. Paketin kullanım süresi, geçerli istasyonlar ve iade koşulu görülen duyuruda belirtilmiyor; satın almadan önce En Yakıt'tan kontrol edin. Kaynak: En Yakıt resmi Instagram hesabı (@en_yakit, 25 Aralık 2026); resmi sitede henüz yok.",
-          "kontrol": true,
           "eklendi": "2026-12-25"
         },
         {
@@ -1983,7 +1965,7 @@
         {
           "big": "%25 indirim",
           "kisa": "31 Aralık'ta",
-          "herkese": true,
+          "herkese": false,
           "det": "Halka açık Aksa Şarj istasyonlarında (AC 9,90–10,90 → 7,43–8,18 · DC 11,99–13,99 → 8,99–10,49) · uygulamada “Kampanya Seç”ten seçilerek",
           "son": "31 Aralık",
           "link": "https://www.instagram.com/p/Dhhcixfx108/",
@@ -1991,8 +1973,7 @@
           "bit": "2026-12-31",
           "join": "Aksa Şarj uygulamasında “Şarj Başlatma” > “Kampanya Seç” bölümünden kampanyayı seç",
           "kosul": "31 Aralık 2026 günü halka açık Aksa Şarj istasyonlarında %25 indirim. Yararlanmak için Aksa Şarj mobil uygulamasında “Şarj Başlatma” ekranındaki “Kampanya Seç” bölümünden kampanya seçilerek şarj başlatılmalıdır. Liste tarifesi (aksasarj.com.tr): AC 9,90–10,90 TL/kWh, DC 11,99–13,99 TL/kWh. Kaynak: @aksasarj resmi Instagram duyurusu (29 Aralık 2026); aksasarj.com.tr sitesinde henüz doğrulanmadı.",
-          "eklendi": "2026-12-29",
-          "kontrol": true
+          "eklendi": "2026-12-29"
         },
         {
           "big": "%15 indirim",
@@ -2106,7 +2087,6 @@
           "bas": "2026-12-27",
           "bit": "2027-01-03",
           "kosul": "27 Aralık 2026 – 3 Ocak 2027 arasında As Plus Şarj istasyonlarında %15 yılbaşı indirimi. İndirimli fiyatlar asplussarj.com liste fiyatına (25 Aralık 2026) %15 uygulanarak hesaplandı. Duyuruda istasyon, soket ya da kod koşulu belirtilmiyor. Kaynak: As Plus Şarj resmi Instagram gönderisi (@asplussarj, 24 Aralık 2026) ve hikâyesi; asplussarj.com'da henüz yayımlanmadı.",
-          "kontrol": true,
           "eklendi": "2026-12-25"
         }
       ],
@@ -2155,7 +2135,6 @@
           "bas": "2026-12-28",
           "bit": "2026-12-31",
           "kosul": "28 Aralık 00.00 – 31 Aralık 2026 arasında K-Şarj'da DC 9,90, AC 8,15 TL/kWh. Liste fiyatı DC 11,65, AC 9,15 TL/kWh (ksarj.com/fiyatlandirma, 27 Aralık 2026). Duyuruda istasyon sınırı ya da başka koşul belirtilmiyor. Kaynak: K-Şarj resmi Instagram hikâyesi ve gönderisi (@ksarj.tr, 27 Aralık 2026).",
-          "kontrol": true,
           "eklendi": "2026-12-28"
         }
       ],
