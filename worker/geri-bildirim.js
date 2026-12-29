@@ -5,10 +5,11 @@
 // - Sitede: tarayıcı rastgele bir kod üretip kendi depolamasında saklar, sunucuda yalnızca SHA-256 özeti durur. Site açılınca
 //   {id, kod} sorulur; çözüldüyse yanıt metniyle teşekkür kartı gösterilir.
 // - Bildirimle: tarayıcının push aboneliği varsa adresi gb_takip'e yazılır; panelde "Çözüldü" yapılınca bir kez içeriksiz push
-//   gider, metni service worker /api/bildirim/icerik'ten alır.
+//   gider, metni service worker /api/bildirim/icerik'ten alır. Android uygulamasına metin bildirimin içinde gider.
 // gb_takip.push: null (gönderilmedi) | "gonderildi" (metin bekliyor) | "okundu" (metin alındı) | "yok" (abonelik geçersiz)
-import { endpointGecerli, abonelikBitti, kabulEdildi, pushGonder, vapid, bildirimTablo } from "./push.js"
+import { endpointGecerli, abonelikBitti, kabulEdildi, bildirimTablo } from "./push.js"
 import { esit, govdeYaDa, gunTR, json, ozetle, temiz } from "./ortak.js"
+import { gonderici } from "./uygulama-push.js"
 
 const TURLER = new Set(["hata", "istasyon", "fiyat", "kampanya", "oneri", "diger"])
 const KOD = /^[A-Za-z0-9_-]{20,64}$/
@@ -106,6 +107,14 @@ export async function gbDurum(request, url, env) {
   return json({ ok: true, sonuc })
 }
 
+/** "Çözüldü" bildiriminin metni; dokununca yanıt kartı açılır. */
+const yanitMetni = (id, yanit) => ({
+  baslik: "WattKaç: geri bildirimin çözüldü ✅",
+  metin: temiz(yanit || GB_YANIT, 140),
+  url: "./harita/#gb=" + id,
+  tag: "wk-gb",
+})
+
 /** Push hizmetinin yanıtından gb_takip.push değeri; geçici hata "hata". */
 function pushSonucu(durum) {
   if (kabulEdildi(durum)) return "gonderildi"
@@ -126,7 +135,8 @@ export async function gbCozuldu(env, id, yanit) {
   if (!t.endpoint) return "yok"
   if (t.push === "gonderildi" || t.push === "okundu") return t.push
   await bildirimTablo(env)
-  const sonuc = pushSonucu(await pushGonder(await vapid(env), t.endpoint, PUSH_TTL))
+  const gonder = await gonderici(env, [t.endpoint])
+  const sonuc = pushSonucu(await gonder(t.endpoint, yanitMetni(id, yanit), PUSH_TTL))
   if (sonuc !== "hata") await env.DB.prepare("UPDATE gb_takip SET push = ? WHERE gb_id = ?").bind(sonuc, id).run()
   return sonuc
 }
@@ -141,10 +151,5 @@ export async function gbBekleyenYanit(env, endpoint) {
     .first()
   if (!y) return null
   await env.DB.prepare("UPDATE gb_takip SET push = 'okundu' WHERE gb_id = ?").bind(y.gb_id).run()
-  return {
-    baslik: "WattKaç: geri bildirimin çözüldü ✅",
-    metin: temiz(y.yanit || GB_YANIT, 140),
-    url: "./harita/#gb=" + y.gb_id,
-    tag: "wk-gb",
-  }
+  return yanitMetni(y.gb_id, y.yanit)
 }

@@ -45,7 +45,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
       <li><b>E-posta ile giriş (isteğe bağlı):</b> Yazdığın e-posta adresi; Profilim'deki seçimlerin; hesabın açılış ve son giriş tarihleri. Adresine tek kullanımlık giriş kodu gönderilir, şifre yoktur. Kodun kendisi değil, özeti 10 dakika geçerli olacak şekilde tutulur. Kötüye kullanımı önlemek için adresinin ve IP adresinin özeti (SHA-256) sayaç olarak kısa süre tutulur.</li>
       <li><b>Profil fotoğrafı (isteğe bağlı):</b> Profilim'de fotoğraf eklersen cihazında küçültülür ve yalnızca küçük hâli hesabında saklanır; çekim yeri gibi ek bilgiler gönderilmez. Fotoğrafını yalnızca sen görürsün; "Kaldır" ile istediğin an silebilirsin.</li>
       <li><b>Kampanya e-postası (isteğe bağlı, varsayılan kapalı):</b> "Kampanyaları e-posta ile almak istiyorum" kutusunu işaretlersen e-posta adresine şarj kampanyalarıyla ilgili ileti gönderilebilir; onayın ve tarihi saklanır. Onayını Profilim'den istediğin zaman geri alabilirsin.</li>
-      <li><b>Bildirimler (isteğe bağlı):</b> Bildirimleri açarsan tarayıcının bildirim adresi ve Profilim seçimlerin; amaç sana uyan yeni kampanyayı bildirmek.</li>
+      <li><b>Bildirimler (isteğe bağlı):</b> Bildirimleri açarsan tarayıcının ya da Android uygulamasının bildirim adresi ve Profilim seçimlerin; amaç sana uyan yeni kampanyayı bildirmek.</li>
       <li><b>Geri bildirim formu:</b> Yazdığın mesaj ve isteğe bağlı bıraktığın iletişim bilgisi; amaç bildirdiğin sorunu çözmek ve sana dönmek.</li>
       <li><b>Harita görüntüsü:</b> Harita resimlerini cihazın doğrudan OpenStreetMap Vakfı'nın sunucusundan (tile.openstreetmap.org) alır. Bu sunucu IP adresini, tarayıcı bilgini ve haritada baktığın bölgeyi görür.</li>
       <li><b>Yer arama:</b> Yazdığın arama metni ve sonuçları yakınından sıralamak için yaklaşık konumun (10 km kadar yuvarlanmış) cihazından doğrudan Photon'a (photon.komoot.io, OpenStreetMap tabanlı arama) gönderilir. Haritada bir noktaya basılı tutarsan ya da bulunduğun yeri kaydedersen, adresini bulmak için o noktanın tam konumu da gönderilir. Photon IP adresini görür. Sesle aramada mikrofona bastığında sesini yazıya tarayıcının kendi hizmeti (ör. Google ya da Apple) çevirir; ses bize gelmez, saklanmaz.</li>
@@ -63,6 +63,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
     <ul>
       <li><b>Konum:</b> Yakınındaki istasyonları göstermek ve rota çizmek için, yalnızca uygulama açıkken ve sen izin verirsen kullanılır. Arka planda konum alınmaz. İzin vermezsen haritayı ve aramayı yine kullanabilirsin.</li>
       <li><b>Mikrofon:</b> Yalnızca mikrofon düğmesine bastığında, sesle arama ve asistan için kullanılır. Sesini telefonundaki ses tanıma hizmeti (ör. Google) yazıya çevirir; ses bize gelmez, saklanmaz.</li>
+      <li><b>Bildirim:</b> Yalnızca Profilim'den kampanya bildirimlerini ya da geri bildirim formunda "Çözülünce bildirim gönder"i seçersen istenir. Bildirimler Google'ın Firebase Cloud Messaging hizmetiyle iletilir; bunun için telefonuna bir bildirim kimliği verilir ve bildirimin metni bu hizmetten geçer. Bildirimleri açmadığın sürece bu kimlik oluşturulmaz.</li>
     </ul>
     <p>İzinleri telefonunun ayarlarından istediğin an kapatabilirsin.</p>
   </section>
@@ -74,7 +75,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
 
   <section>
     <h2>4. Aktarım</h2>
-    <p>Site ve veritabanı Cloudflare, Inc. altyapısında barındırılır; bu nedenle veriler yurt dışındaki sunucularda işlenebilir. Google ile girişte kimlik doğrulaması Google LLC tarafından yapılır. E-posta ile girişte kodu ulaştırmak için e-posta adresin ABD merkezli gönderim hizmeti Resend'e iletilir; gönderim Resend'in İrlanda bölgesinden yapılır. Yurt dışına aktarım KVKK m. 9'daki şartlara uygun olarak yapılır. Harita, yer arama, rota ve anlık durum hizmetlerine (OpenStreetMap Vakfı, Photon, OSRM, electroop) giden bilgiler 2. bölümde yazılıdır. Veriler bunun dışında kimseyle paylaşılmaz, satılmaz; yalnızca kanunen yetkili kurumların talebi hâlinde aktarılabilir.</p>
+    <p>Site ve veritabanı Cloudflare, Inc. altyapısında barındırılır; bu nedenle veriler yurt dışındaki sunucularda işlenebilir. Google ile girişte kimlik doğrulaması Google LLC tarafından yapılır. E-posta ile girişte kodu ulaştırmak için e-posta adresin ABD merkezli gönderim hizmeti Resend'e iletilir; gönderim Resend'in İrlanda bölgesinden yapılır. Android uygulamasında bildirimleri açarsan bildirim kimliğin ve bildirimin metni Google LLC'nin Firebase Cloud Messaging hizmetine iletilir. Yurt dışına aktarım KVKK m. 9'daki şartlara uygun olarak yapılır. Harita, yer arama, rota ve anlık durum hizmetlerine (OpenStreetMap Vakfı, Photon, OSRM, electroop) giden bilgiler 2. bölümde yazılıdır. Veriler bunun dışında kimseyle paylaşılmaz, satılmaz; yalnızca kanunen yetkili kurumların talebi hâlinde aktarılabilir.</p>
   </section>
 
   <section>

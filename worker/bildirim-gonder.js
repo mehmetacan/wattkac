@@ -3,7 +3,8 @@
 // - yalnızca abonelikten SONRA eklenen kampanyalar (eski kampanyalar için bildirim yağmaz)
 // - "kontrol": true (doğrulanmamış) kampanyalar bildirilmez
 import { ANA, gunTR, temiz } from "./ortak.js"
-import { abonelikBitti, bildirimTablo, kabulEdildi, pushGonder, vapid } from "./push.js"
+import { abonelikBitti, bildirimTablo, kabulEdildi } from "./push.js"
+import { gonderici } from "./uygulama-push.js"
 
 const ALL = "Tüm şarj istasyonları"
 /** Çalışma başına en çok bu kadar abone: ücretsiz planda çağrı başına 50 dış istek sınırı var. */
@@ -97,6 +98,13 @@ function kampanyaSec(C, a, eski) {
   )
 }
 
+/** Kampanyanın bildirim metni. */
+const kampanyaMetni = c => ({
+  baslik: temiz(`${c.kurum}: ${c.big}`, 80),
+  metin: temiz(c.det, 140),
+  url: "./kampanya/#bana=1",
+})
+
 /** Tek abonenin sonucu için D1 işlemleri; geçici push hatasında boş (sonraki çalışmada yeniden denenir). */
 function aboneIslemleri(env, { a, c, durum }, gun) {
   const db = env.DB
@@ -110,11 +118,7 @@ function aboneIslemleri(env, { a, c, durum }, gun) {
     return durum >= 400 && durum < 500 && durum !== 429
       ? [db.prepare("UPDATE abone SET bakildi = ? WHERE id = ?").bind(gun, a.id)]
       : []
-  const icerik = JSON.stringify({
-    baslik: temiz(`${c.kurum}: ${c.big}`, 80),
-    metin: temiz(c.det, 140),
-    url: "./kampanya/#bana=1",
-  })
+  const icerik = JSON.stringify(kampanyaMetni(c))
   return [
     db.prepare("INSERT OR IGNORE INTO gonderim (abone_id, kampanya, gun) VALUES (?, ?, ?)").bind(a.id, c.anahtar, gun),
     db.prepare("UPDATE abone SET son_gun = ?1, bakildi = ?1, bekleyen = ?2 WHERE id = ?3").bind(gun, icerik, a.id),
@@ -127,11 +131,18 @@ export async function bildirimGonder(env) {
   const gun = gunTR()
   const aboneler = await siradakiAboneler(env, gun)
   if (!aboneler.length) return { bakilan: 0, giden: 0 }
-  const [C, v, gitmis] = await Promise.all([kampanyalar(env), vapid(env), gidenler(env, aboneler)])
+  const [C, gonder, gitmis] = await Promise.all([
+    kampanyalar(env),
+    gonderici(
+      env,
+      aboneler.map(a => a.endpoint),
+    ),
+    gidenler(env, aboneler),
+  ])
   const sonuclar = await Promise.all(
     aboneler.map(async a => {
       const c = kampanyaSec(C, a, gitmis.get(a.id) || [])
-      return { a, c, durum: c ? await pushGonder(v, a.endpoint, PUSH_TTL) : 0 }
+      return { a, c, durum: c ? await gonder(a.endpoint, kampanyaMetni(c), PUSH_TTL) : 0 }
     }),
   )
   const islemler = sonuclar.flatMap(s => aboneIslemleri(env, s, gun))

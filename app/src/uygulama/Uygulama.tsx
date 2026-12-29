@@ -40,6 +40,7 @@ function useBolum() {
     // Alt çubuktaki bölümler tarayıcı boştayken indirilir: ilk geçişte de beklenmez
     const t = setTimeout(() => {
       for (const b of KALICI) void YUKLE[b]()
+      void import("@/lib/bildirim").then(m => m.pushTazele())
     }, ONCEDEN_YUKLE_MS)
     return () => clearTimeout(t)
   }, [])

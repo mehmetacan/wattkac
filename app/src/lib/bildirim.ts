@@ -1,9 +1,13 @@
-// Kampanya bildirimleri (web push): abonelik, profil eşitleme, aç / kapat.
+// Kampanya bildirimleri (web push): abonelik, profil eşitleme, aç / kapat. Android uygulaması aynı arayüzü telefonun bildirim
+// hizmetiyle doldurur (wattkac-android → res/raw/bildirim.js); burada ayrıca bir şey yapmak gerekmez.
 import type { Motor } from "@/motor/kampanya"
-import { oku, yaz } from "./depo"
+import { jsonOku, oku, yaz } from "./depo"
+import { UYGULAMA } from "./kurulum"
 import { an } from "./olay"
 
 const ANAHTAR = "wk.bildirim"
+/** Sunucuya son gönderilen abonelik kaydı (JSON). */
+const KAYIT = "wk.bildirim.kayit"
 
 /** Tarayıcı web push destekliyor mu. */
 export const PUSH_OK =
@@ -34,6 +38,13 @@ const pushPost = (yol: string, body: string) =>
     body,
   })
 
+/** Aboneliği sunucuya yazar; olmazsa hata fırlatır. */
+async function aboneYaz(body: string) {
+  const r = await (await pushPost("abone", body)).json()
+  if (!r.ok) throw new Error(r.hata || "kayıt")
+  yaz(KAYIT, body)
+}
+
 /** Bu tarayıcının mevcut push aboneliği; yoksa null. */
 export async function pushSub() {
   try {
@@ -47,7 +58,15 @@ export async function pushSub() {
 export async function pushSync(K: Motor) {
   if (!PUSH_OK || !pushOn() || location.protocol !== "https:") return
   const s = await pushSub()
-  if (s) pushPost("abone", pushBody(s, K)).catch(() => {})
+  if (s) aboneYaz(pushBody(s, K)).catch(() => {})
+}
+
+/** Açılışta: abonelik adresi değiştiyse (telefon ya da tarayıcı yenileyebilir) son kayıt yeni adresle gönderilir. */
+export async function pushTazele() {
+  const kayit = pushAcik() ? (jsonOku(KAYIT) as { abonelik?: { endpoint?: string } } | null) : null
+  const s = kayit && (await pushSub())
+  if (!s || s.endpoint === kayit.abonelik?.endpoint) return
+  await aboneYaz(JSON.stringify({ ...kayit, abonelik: s.toJSON() })).catch(() => {})
 }
 
 const anahtarBaytlari = (b64: string) =>
@@ -79,9 +98,9 @@ async function ac(K: Motor) {
   if (K.profileEmpty() && !K.profil.arac)
     return "Önce yukarıdan kartını, şarj uygulamanı ya da aracını seç; bildirimler bu seçimlere göre gelir."
   const s = await pushAbonelik()
-  if (!s) return "Bildirim izni verilmedi. Tarayıcı ayarlarından WattKaç için bildirimlere izin verebilirsin."
-  const r = await (await pushPost("abone", pushBody(s, K))).json()
-  if (!r.ok) throw new Error(r.hata || "kayıt")
+  if (!s)
+    return `Bildirim izni verilmedi. ${UYGULAMA ? "Telefonun" : "Tarayıcı"} ayarlarından WattKaç için bildirimlere izin verebilirsin.`
+  await aboneYaz(pushBody(s, K))
   yaz(ANAHTAR, "1")
   an("filtre", "bildirim aç")
   return ""
@@ -90,7 +109,7 @@ async function ac(K: Motor) {
 /** Bildirimleri açar ya da kapatır; kullanıcıya gösterilecek iletiyi (sorun yoksa boş) döndürür. */
 export async function pushDegistir(K: Motor): Promise<string> {
   try {
-    return await (pushOn() ? kapat() : ac(K))
+    return await (pushAcik() ? kapat() : ac(K))
   } catch {
     return "Bildirimler açılamadı. Biraz sonra tekrar dene."
   }

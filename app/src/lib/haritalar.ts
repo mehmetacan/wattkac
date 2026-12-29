@@ -1,4 +1,5 @@
 // Google Haritalar: yol tarifi adresi ve kişi isteyince (asistan) kendiliğinden açılması.
+import { UYGULAMA } from "./kurulum"
 
 /** Bulunulan yerden bir noktaya yol tarifi. */
 export const tarifUrl = (h: { lat: number; lon: number }) =>
@@ -6,5 +7,5 @@ export const tarifUrl = (h: { lat: number; lon: number }) =>
 
 /** Yeni sekmede açılır; tarayıcı dokunuş olmadan izin vermiyorsa ya da Android uygulamasındaysa (sistem devralır) bu sekmede. */
 export function haritalarAc(url: string) {
-  if (/WattKacAndroid/.test(navigator.userAgent) || !open(url)) location.href = url
+  if (UYGULAMA || !open(url)) location.href = url
 }

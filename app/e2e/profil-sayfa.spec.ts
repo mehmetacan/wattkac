@@ -29,6 +29,40 @@ const satirDeger = (page: Page, ad: string) =>
     .filter({ has: page.getByRole("button", { name: ad, exact: true }) })
     .locator(".pv")
 
+/** Android uygulamasının sayfaya eklediği bildirim arayüzünün (wattkac-android → res/raw/bildirim.js) sahtesi. */
+const uygulamaBildirimi = (page: Page, sonuc = "granted") =>
+  page.addInitScript(yanit => {
+    const depo = localStorage
+    const kayitli = () => depo.getItem("deneme.abone") === "1"
+    const unsubscribe = async () => {
+      depo.setItem("deneme.abone", "0")
+      return true
+    }
+    const abonelik = () => {
+      const endpoint = "https://fcm.googleapis.com/wattkac-android/" + (depo.getItem("deneme.adres") ?? "bir")
+      return { endpoint, unsubscribe, toJSON: () => ({ endpoint }) }
+    }
+    const pushManager = {
+      getSubscription: async () => (kayitli() ? abonelik() : null),
+      subscribe: async () => {
+        depo.setItem("deneme.abone", "1")
+        return abonelik()
+      },
+    }
+    const izin = {
+      permission: kayitli() ? "granted" : "default",
+      requestPermission: async () => (izin.permission = yanit),
+    }
+    const hizmet = Object.assign(new EventTarget(), {
+      ready: Promise.resolve({ pushManager }),
+      register: async () => new EventTarget(),
+      controller: null,
+    })
+    Object.defineProperty(window, "Notification", { value: izin, configurable: true })
+    Object.defineProperty(window, "PushManager", { value: pushManager, configurable: true })
+    Object.defineProperty(navigator, "serviceWorker", { value: hizmet, configurable: true })
+  }, sonuc)
+
 test.describe("Profilim", () => {
   test("boş profil: seçilmedi, uyan kampanya sayısı yok, hesap kapalı", async ({ page }) => {
     const hatalar = await ac(page)
@@ -163,6 +197,45 @@ test.describe("Profilim", () => {
     yalnizcaBurada(!(await b.count()), "webPushYok")
     await b.click()
     await expect(page.locator("#p-bil-t")).toContainText("Önce yukarıdan kartını")
+  })
+
+  test("bildirim: Android uygulamasının verdiği arayüzle açılır, adres değişince kayıt yenilenir, kapanır", async ({
+    page,
+  }) => {
+    const istekler: { yol: string; govde: string }[] = []
+    await page.route("**/api/bildirim/**", r => {
+      const yol = new URL(r.request().url()).pathname.split("/").pop() ?? ""
+      if (yol !== "anahtar") istekler.push({ yol, govde: r.request().postData() ?? "" })
+      return r.fulfill({ json: { ok: true, anahtar: "AAAA" } })
+    })
+    await uygulamaBildirimi(page)
+    await ac(page, { banka: ["garanti"] })
+    await page.locator("#p-bil").getByRole("button", { name: "Aç", exact: true }).click()
+    await expect(page.locator("#p-bil-t")).toHaveText("Bildirimler açık")
+    expect(istekler.map(x => x.yol)).toEqual(["abone"])
+    expect(JSON.parse(istekler[0].govde)).toMatchObject({
+      abonelik: { endpoint: "https://fcm.googleapis.com/wattkac-android/bir" },
+      profil: { banka: ["garanti"] },
+    })
+    // Telefon bildirim adresini yeniledi: sonraki açılışta aynı profil yeni adresle gider
+    await page.evaluate(() => localStorage.setItem("deneme.adres", "iki"))
+    await page.reload()
+    await expect.poll(() => istekler.length).toBe(2)
+    expect(JSON.parse(istekler[1].govde)).toMatchObject({
+      abonelik: { endpoint: "https://fcm.googleapis.com/wattkac-android/iki" },
+      profil: { banka: ["garanti"] },
+    })
+    await page.locator("#p-bil").getByRole("button", { name: "Kapat", exact: true }).click()
+    await expect(page.locator("#p-bil-t")).toHaveText("Kampanya bildirimleri")
+    expect(istekler[2].yol).toBe("cik")
+  })
+
+  test("bildirim: izin sonradan kapatıldıysa Aç yeniden izin ister, sessiz kalmaz", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("wk.bildirim", "1"))
+    await uygulamaBildirimi(page, "denied")
+    await ac(page, { banka: ["garanti"] })
+    await page.locator("#p-bil").getByRole("button", { name: "Aç", exact: true }).click()
+    await expect(page.locator("#p-bil-t")).toContainText("Bildirim izni verilmedi")
   })
 
   test("Google hesabıyla girişli: e-posta görünür, çıkış yapılır", async ({ page }) => {

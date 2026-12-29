@@ -2,11 +2,12 @@
 import { useState } from "react"
 import type { Motor } from "@/motor/kampanya"
 import { PUSH_OK, pushAcik, pushDegistir } from "@/lib/bildirim"
-import { IOS, kuruluAcik } from "@/lib/kurulum"
+import { IOS, UYGULAMA, kuruluAcik } from "@/lib/kurulum"
 import { bosProfil, profilAta } from "./kayit"
 import { Bilgi, type Mesaj } from "./ortak"
 
 function bildirimBilgisi(acik: boolean) {
+  if (!PUSH_OK && UYGULAMA) return "Uygulamanın bu sürümünde bildirim yok."
   if (!PUSH_OK)
     return IOS && !kuruluAcik()
       ? "Bildirim almak için Safari'de Paylaş → «Ana Ekrana Ekle» ile WattKaç'ı ekle, sonra oradan bu ekranı aç."

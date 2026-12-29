@@ -11,6 +11,8 @@ type KurulumIstegi = Event & {
 const ANAHTAR = "wk.install"
 export const IOS =
   /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+/** Android uygulamasının içinde mi (wattkac-android). */
+export const UYGULAMA = /WattKacAndroid/.test(navigator.userAgent)
 /** Ana ekrandan (kurulu uygulama olarak) açıldı mı. */
 export const kuruluAcik = () =>
   matchMedia("(display-mode: standalone)").matches ||
