@@ -284,19 +284,30 @@ export function molaDisi(dur: Durak[], { bir = 0, zincir }: Pick<Durum, "bir" | 
 const kapaliAvm = (D: Durum, pl: Plan) =>
   pl.dur.find(z => avmMi(z.x.s) && !D.zorla.has(z.x.s.id) && !avmAcik(z.var_t, z.cik_t))
 
-/** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur (en çok 8 kez). */
+const AVM_DENEME = 8
+/** Denemeler yetmediyse hiçbir AVM'ye uğramayan plan; istenen yer yalnızca kapalı AVM'deyse plan yoktur, değilse eldeki kalır. */
+function avmsiz(D: Durum, tur: Tur, pl: Plan) {
+  const avm = D.ad.filter(x => avmMi(x.s) && !D.zorla.has(x.s.id)).map(x => x.s.id)
+  return saatliCoz(D, tur, new Set(avm)) ?? (gereken(D) ? null : pl)
+}
+
+/** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur. */
 export function coz(D: Durum, tur: Tur): Plan | null {
   const ex = new Set<string>()
-  let pl: Plan | null = null
-  for (let k = 0; k < 8; k++) {
-    pl = saatliCoz(D, tur, ex)
-    const kot = pl && kapaliAvm(D, pl)
-    if (!kot) break
+  let pl = saatliCoz(D, tur, ex)
+  let kot = pl && kapaliAvm(D, pl)
+  while (kot && ex.size < AVM_DENEME) {
     ex.add(kot.x.s.id)
+    pl = saatliCoz(D, tur, ex)
+    kot = pl && kapaliAvm(D, pl)
   }
+  if (pl && kot) pl = avmsiz(D, tur, pl)
   if (pl) pl.avmCikan = ex.size
   return pl
 }
+
+/** coz plan bulamadığında: engel yalnızca AVM'lerin kapalı saati mi (AVM'ler hep açık olsa plan çıkıyor mu). */
+export const avmEngeli = (D: Durum, tur: Tur) => saatliCoz(D, tur, new Set()) !== null
 
 /** i. durağın yerini alabilecek istasyonların aralığı ve önceki duraktan (ya da başlangıçtan) çıkış hali. */
 function pencere(D: Durum, i: number, pl: Plan) {

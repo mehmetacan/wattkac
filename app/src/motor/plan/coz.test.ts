@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest"
 import type { Arac } from "../veri"
 import { sapmaAl } from "./aday"
-import { coz, molaDisi } from "./coz"
+import { avmEngeli, coz, molaDisi } from "./coz"
 import { enerji } from "./enerji"
 import { testIstasyon, testYol } from "./testYardimci"
 import type { Aday, Ayar, Durum, Yol } from "./tipler"
@@ -211,4 +211,29 @@ describe("sapmaAl", () => {
     }
     expect(sapC.get("s1")).toEqual([1.2, 2])
   })
+})
+
+test("istenen yer yalnızca kapalı AVM'deyse nedeni ayırt edilir", () => {
+  const avm = yerli("a", 200, 10, 1)
+  const ad = [{ ...avm, s: { ...avm.s, name: "Forum AVM" } }]
+  const at = (saat: string) => {
+    const ay = { ...AYAR, t0: new Date(`2026-05-15T${saat}:00+03:00`).getTime() }
+    return durum(400, ad, { ay, bir: 1 })
+  }
+  expect(coz(at("12:00"), "ucuz")?.dur.map(z => z.x.s.id)).toEqual(["a"])
+  expect(coz(at("21:00"), "ucuz")).toBeNull()
+  expect(avmEngeli(at("21:00"), "ucuz")).toBe(true)
+  // Koşula uyan istasyon hiç yoksa engel saat değildir
+  expect(avmEngeli(durum(400, [aday("b", 200, 10)], { bir: 1 }), "ucuz")).toBe(false)
+})
+
+test("yolda çok sayıda kapalı AVM varken de kapalı AVM'de durulmaz", () => {
+  const avm = Array.from({ length: 12 }, (_, i) => {
+    const x = yerli(`avm${i}`, 190 + i, 10, 1)
+    return { ...x, s: { ...x.s, name: "Forum AVM" } }
+  })
+  const ay = { ...AYAR, t0: new Date("2026-05-15T21:00:00+03:00").getTime() }
+  const ad = [...avm, aday("petrol", 210, 20)]
+  expect(coz(durum(400, ad, { ay }), "ucuz")?.dur.map(z => z.x.s.id)).toEqual(["petrol"])
+  expect(coz(durum(400, ad, { ay, bir: 1 }), "ucuz")).toBeNull()
 })

@@ -9,6 +9,7 @@ import { adet, saat, sure, tl, vg } from "@/lib/bicim"
 import { yerAdlari, yerMaskesi } from "@/lib/cevre"
 import type { Kosul } from "@/lib/rotaIstegi"
 import { MOLA, molaDisi, type Ayar, type Alt, type Enerji, type Plan, type Yol } from "@/motor/plan"
+import type { Kosulsuz } from "./usePlan"
 import type { Arac } from "@/motor/veri"
 import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
 import { Kosullar, type KosulOz } from "./Kosullar"
@@ -147,6 +148,17 @@ function KosulUyarisi({ tercihAc, kosul }: { tercihAc: () => void; kosul: Kosul 
         {ilk && ` Faz'a “yolda ${ilk[1]} nerede var” diye de sorabilirsin.`}
       </Uyari>
     </div>
+  )
+}
+
+/** Uyan istasyonlar yolda var ama oraya AVM kapalıyken varılıyor: çözüm çıkış saatidir. */
+function AvmUyarisi({ kosul }: { kosul: Kosul }) {
+  const adlar = yerAdlari(kosul.bir | kosul.her, kosul.zincir).map(([, ad]) => ad)
+  return (
+    <Not>
+      <b>{adlar.join(", ") || "İstediğin yer"} plana alınamadı:</b> uygun istasyonlar AVM'de ve oraya AVM kapalıyken
+      varıyorsun. Üstteki “Düzenle” ile çıkış saatini değiştirirsen eklenebilir.
+    </Not>
   )
 }
 
@@ -293,7 +305,7 @@ type Oz = KosulOz & {
   agSuz: boolean
   ulasmaz: number | null
   /** Durak koşullarıyla plan çıkmadı, koşulsuz plan gösteriliyor. */
-  kosulsuz: boolean
+  kosulsuz: Kosulsuz
   /** Sapması beklenen grup sayısı. */
   sapBek: number
   takip: PlanTakip
@@ -302,7 +314,8 @@ type Oz = KosulOz & {
 /** Gerçek sapmalar gelince: karşılanamayan koşullar. */
 const KosulNotlari = ({ plan, kosul, kosulsuz, tercihAc }: Oz) => (
   <>
-    {kosulsuz && <KosulUyarisi tercihAc={tercihAc} kosul={kosul} />}
+    {kosulsuz === "yok" && <KosulUyarisi tercihAc={tercihAc} kosul={kosul} />}
+    {kosulsuz === "avm" && <AvmUyarisi kosul={kosul} />}
     {plan?.saatsiz && <Not>Mola istediğin saate denk getirilemedi.</Not>}
     <MolaNotu plan={plan} kosul={kosul} />
   </>

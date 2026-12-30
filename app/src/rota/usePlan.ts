@@ -1,7 +1,7 @@
 // Planın durumu: yol, aday istasyonlar, gerçek sapmalar, kullanıcının durak değişiklikleri ve en iyi plan.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { durumIste } from "@/motor/durum"
-import { adaylar, genisYerler, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
+import { adaylar, genisYerler, alternatif, at, avmEngeli, coz, enerji, net, sapmaAl } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
 import { yerMaskesi } from "@/lib/cevre"
@@ -118,11 +118,17 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   return { D, agOzet, agSuz }
 }
 
-/** En iyi plan; durak koşullarıyla plan çıkmıyorsa koşulsuz plan (`kosulsuz` true olur, panel bunu yazar). */
+/** Koşullu plan neden çıkmadı: uyan istasyonlara AVM kapalıyken varılıyor ya da uyan yok. Çıktıysa null. */
+export type Kosulsuz = "avm" | "yok" | null
+
+/** En iyi plan; durak koşullarıyla plan çıkmıyorsa koşulsuz plan (`kosulsuz` nedenini söyler, panel bunu yazar). */
 function useEnIyi(g: Girdi, tur: Tur) {
   const kosullu = useDurum(g)
   const p1 = useMemo<Plan | null>(() => (kosullu.D ? coz(kosullu.D, tur) : null), [kosullu.D, tur])
-  const kosulsuz = !p1 && !!kosullu.D && !!(g.kosul.bir || g.kosul.her || g.kosul.yer)
+  const kosulsuz = useMemo<Kosulsuz>(() => {
+    if (p1 || !kosullu.D || !(g.kosul.bir || g.kosul.her || g.kosul.yer)) return null
+    return avmEngeli(kosullu.D, tur) ? "avm" : "yok"
+  }, [p1, kosullu.D, g.kosul, tur])
   const yedek = useDurum({ ...g, veri: kosulsuz ? g.veri : null, kosul: KOSULSUZ })
   const p2 = useMemo<Plan | null>(() => (yedek.D ? coz(yedek.D, tur) : null), [yedek.D, tur])
   return kosulsuz ? { ...kosullu, D: yedek.D, plan: p2, kosulsuz } : { ...kosullu, plan: p1, kosulsuz }

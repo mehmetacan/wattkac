@@ -24,6 +24,20 @@ test("Domino's istenince plan onu taşıyan bir durakla kurulur ve durakta yazar
   await expect(uyari.or(duraklar(page).getByText(/Yakınında .*Domino's \(/)).first()).toBeVisible()
 })
 
+test("istenen yer AVM'deyse ve kapalıyken varılıyorsa gerçek neden yazılır", async ({ page }) => {
+  // Günlük veriden bağımsız: Domino's yakınındaki bütün istasyonlar AVM'dedir
+  type Kayit = { n?: string; z?: [string, number][] }
+  await page.route("**/istasyonlar.json*", async r => {
+    const v: { istasyonlar: Kayit[] } = await (await r.fetch()).json()
+    for (const s of v.istasyonlar) if (s.z?.some(([k]) => k === "dominos")) s.n = `${s.n ?? ""} AVM`
+    await r.fulfill({ json: v })
+  })
+  await page.clock.setFixedTime(new Date("2026-12-30T21:00:00+03:00"))
+  await planAc(page, "İstanbul'a giderken Domino's'ta pizza yemek istiyorum, şarjım %80")
+  await expect(plan(page).getByText(/^Domino's plana alınamadı:.*AVM kapalıyken/)).toBeVisible()
+  await expect(plan(page).getByText(/Yoldan sapma sınırını büyütürsen/)).toHaveCount(0)
+})
+
 test("plan açıkken yer sorulunca yolun üstünde aranır, haritaya gidilmez; seçilen durak olarak eklenir", async ({
   page,
 }) => {
