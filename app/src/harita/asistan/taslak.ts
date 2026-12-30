@@ -1,7 +1,6 @@
 // Anlaşılan isteğin sitedeki karşılığı: yerler aranır, şarj kilometreye çevrilir. Çalıştırılması: yolculuk.ts.
-import { cevreBit } from "@/lib/cevre"
 import { jsonAl } from "@/lib/veri"
-import type { Kosul, RotaIstegi } from "@/lib/rotaIstegi"
+import { KOSULSUZ, kosulKat, type Kosul, type RotaIstegi } from "@/lib/rotaIstegi"
 import type { Ayar, Tur } from "@/motor/plan/tipler"
 import type { Arac } from "@/motor/veri"
 import { ayarOku, kayitliArac } from "@/rota/ayar"
@@ -42,8 +41,6 @@ export const bulunamadi = (ad: string) =>
 /** İstasyona varış şarjının üst sınırı, söylenen alt sınırın en az bu kadar üstündedir, %. */
 const SI_PAYI = 15
 
-export const maske = (l: string[]) => l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0)
-
 export async function aracAl() {
   if (!motor.K.profil.araclar.length) return null
   const j = (await jsonAl("/araclar.json")) as { araclar?: Arac[] } | null
@@ -76,8 +73,7 @@ export function planAyari(i: Komut, arac: Arac | null, ay: Ayar): RotaIstegi["ay
 }
 
 const kosulu = (i: Komut, ara: Yer[]): Kosul => ({
-  bir: maske(i.birDurakta),
-  her: maske(i.herDurakta),
+  ...kosulKat(KOSULSUZ, i.birDurakta, i.herDurakta),
   yer: ara[i.ara.indexOf(i.molaYeri ?? "")],
   ...(i.molaSaat !== null && { saat: i.molaSaat }),
 })

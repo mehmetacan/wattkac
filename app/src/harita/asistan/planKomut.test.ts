@@ -111,6 +111,10 @@ function halKur(s: ReturnType<typeof senaryoKur>, ek: Partial<PlanHali> = {}): P
   return {
     st: s.ad.map(a => a.s),
     K: s.K,
+    fiyat: () => null,
+    ilk: null,
+    durakEkle: vi.fn(),
+    durakAc: vi.fn(),
     D: s.D,
     plan: s.ilkPlan,
     tur: "hizli",

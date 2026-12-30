@@ -1,7 +1,7 @@
 // Komutun tek biçimi ve denetimi. Yerel motorun da yapay zekânın da çıktısı buradan geçer: bilinen alanlar, izin verilen
 // değerler, aralıklar. Sığmayan değer kırpılmaz, atılır. Koordinat, istasyon, fiyat ve kampanya bu biçimde yer almaz.
 import { temiz } from "../ortak.js"
-import { AGLAR, BANKALAR, CEVRE, YERLER, anahtar } from "./sozluk.js"
+import { AGLAR, BANKALAR, CEVRE, anahtar } from "./sozluk.js"
 
 export const NIYETLER = [
   "SEARCH_NEARBY",
@@ -120,7 +120,7 @@ function akimTemizle(v) {
 /** Süzgeç alanları. */
 function suzgecTemizle(o) {
   const agHaric = agAdlari(o.agHaric)
-  const her = secili(o.herDurakta, YERLER)
+  const her = secili(o.herDurakta, CEVRE)
   return {
     akim: akimTemizle(o.akim),
     guc: gucTemizle(o.guc),
@@ -135,7 +135,7 @@ function suzgecTemizle(o) {
     sapmaKm: kmSayi(o.sapmaKm, 50),
     sapmaDk: sayi(o.sapmaDk, 1, 120),
     cevre: secili(o.cevre, CEVRE),
-    birDurakta: secili(o.birDurakta, YERLER).filter(y => !her.includes(y)),
+    birDurakta: secili(o.birDurakta, CEVRE).filter(y => !her.includes(y)),
     herDurakta: her,
   }
 }

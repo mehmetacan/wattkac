@@ -6,12 +6,14 @@ import { IC, U } from "@/components/simge"
 import { acan } from "@/components/yerli"
 import { aracAd } from "@/lib/aracAra"
 import { adet, saat, sure, tl, vg } from "@/lib/bicim"
-import { cevre } from "@/lib/cevre"
+import { yerAdlari, yerMaskesi } from "@/lib/cevre"
+import type { Kosul } from "@/lib/rotaIstegi"
 import { MOLA, molaDisi, type Ayar, type Alt, type Enerji, type Plan, type Yol } from "@/motor/plan"
 import type { Arac } from "@/motor/veri"
 import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
 import { Kosullar, type KosulOz } from "./Kosullar"
 import { googleUrl } from "./metin"
+import { TakipKarti, type TakipOz } from "./TakipKarti"
 import { YukseklikProfili } from "./YukseklikProfili"
 
 function sicaklik(en: Enerji) {
@@ -122,10 +124,10 @@ const Not = ({ children }: { children: ReactNode }) => (
 )
 
 /** Yolda bir kez istenen yere şarjın dolmasına uygun olmayan dolulukla varılıyorsa söylenir. */
-function MolaNotu({ plan, bir }: { plan: Plan | null; bir: number }) {
-  const z = plan && molaDisi(plan.dur, bir)
+function MolaNotu({ plan, kosul }: { plan: Plan | null; kosul: Kosul }) {
+  const z = plan && molaDisi(plan.dur, kosul)
   if (!z) return null
-  const yer = cevre(z.x.s.y & bir).map(([, , ad]) => ad)
+  const yer = yerAdlari(yerMaskesi(z.x.s, kosul.zincir) & kosul.bir, kosul.zincir).map(([, ad]) => ad)
   return (
     <Not>
       Bu yolda {yer.join(", ")} durağına %{MOLA[0]}–{MOLA[1]} şarjla denk gelinmiyor; %{Math.round(z.var)} ile
@@ -135,12 +137,14 @@ function MolaNotu({ plan, bir }: { plan: Plan | null; bir: number }) {
 }
 
 /** Durak koşullarına uyan plan çıkmadı: gösterilen plan koşulsuz. */
-function KosulUyarisi({ tercihAc }: { tercihAc: () => void }) {
+function KosulUyarisi({ tercihAc, kosul }: { tercihAc: () => void; kosul: Kosul }) {
+  const [ilk] = yerAdlari(kosul.bir | kosul.her, kosul.zincir)
   return (
     <div role="status">
       <Uyari tercihAc={tercihAc}>
         <b>İstediğin yer koşuluna uyan plan bulunamadı;</b> bu plan koşulsuz. Yoldan sapma sınırını büyütürsen ya da
         istasyonun en düşük gücünü azaltırsan bulunabilir.
+        {ilk && ` Faz'a “yolda ${ilk[1]} nerede var” diye de sorabilirsin.`}
       </Uyari>
     </div>
   )
@@ -187,10 +191,13 @@ type DuraklarOz = {
   acik: number
   alts: Alt[]
   eylem: DurakEylem
+  kosul: Kosul
+  /** Takipte geride kalan durak sayısı. */
+  gecilen: number
 }
 
 /** Başlangıç, şarj durakları ve varış, yol sırasıyla. */
-function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
+function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem, kosul, gecilen }: DuraklarOz) {
   const son = plan.dur.at(-1)
   return (
     <ol className="relative space-y-3 before:absolute before:top-4 before:bottom-4 before:left-[13px] before:w-0.5 before:bg-border">
@@ -215,6 +222,8 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
           t0={ay.t0}
           sm={ay.sm}
           eylem={eylem}
+          istenen={kosul.zincir ?? []}
+          gecildi={i < gecilen}
         />
       ))}
       <li className="relative pl-10">
@@ -232,12 +241,39 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem }: DuraklarOz) {
 }
 
 /** Özetin hemen altında: durak listesi kaydırılmadan, panel küçükken de görünür (26 Aralık 2026, kullanıcı isteği). */
-const Baslat = ({ yol, plan }: { yol: Yol; plan: Plan }) => (
-  <ButtonLink size="lg" className="h-11 w-full text-[15px]" href={googleUrl(yol, plan)} target="_blank" rel="noopener">
-    <U id="c-git" />
-    Google Haritalar'da başlat
-  </ButtonLink>
+const Baslat = ({ yol, plan, takip }: { yol: Yol; plan: Plan; takip: PlanTakip }) => (
+  <div className="flex gap-2">
+    <ButtonLink
+      size="lg"
+      className="h-11 min-w-0 flex-1 px-2 text-[15px]"
+      href={googleUrl(yol, plan)}
+      target="_blank"
+      rel="noopener"
+    >
+      <U id="c-git" />
+      Google Haritalar'da başlat
+    </ButtonLink>
+    <Button size="lg" variant="outline" className="h-11 px-3 text-[15px]" onClick={() => takip.sec(!takip.acik)}>
+      {!takip.acik && <U id="c-konumum" />}
+      {takip.acik ? "Takibi bitir" : "Takip et"}
+    </Button>
+  </div>
 )
+
+export type PlanTakip = TakipOz & { acik: boolean; sec: (a: boolean) => void }
+
+/** Planın özeti; yol takip edilirken onun yerine sıradaki durak. */
+function Bas({ yol, plan, t0, takip }: { yol: Yol; plan: Plan; t0: number; takip: PlanTakip }) {
+  return (
+    <>
+      {takip.acik ? <TakipKarti {...{ yol, plan, t0 }} {...takip} /> : <Ozet yol={yol} plan={plan} t0={t0} />}
+      <Baslat yol={yol} plan={plan} takip={takip} />
+    </>
+  )
+}
+
+const gecilenSay = ({ hal, konum }: PlanTakip, plan: Plan) =>
+  hal && konum && !konum.disari ? (hal.siradaki?.i ?? plan.dur.length) : 0
 
 type Oz = KosulOz & {
   /** Asistanın notu. */
@@ -260,14 +296,15 @@ type Oz = KosulOz & {
   kosulsuz: boolean
   /** Sapması beklenen grup sayısı. */
   sapBek: number
+  takip: PlanTakip
 }
 
 /** Gerçek sapmalar gelince: karşılanamayan koşullar. */
 const KosulNotlari = ({ plan, kosul, kosulsuz, tercihAc }: Oz) => (
   <>
-    {kosulsuz && <KosulUyarisi tercihAc={tercihAc} />}
+    {kosulsuz && <KosulUyarisi tercihAc={tercihAc} kosul={kosul} />}
     {plan?.saatsiz && <Not>Mola istediğin saate denk getirilemedi.</Not>}
-    <MolaNotu plan={plan} bir={kosul.bir} />
+    <MolaNotu plan={plan} kosul={kosul} />
   </>
 )
 
@@ -277,8 +314,7 @@ export function PlanPanel(p: Oz) {
     <div className="space-y-3">
       <div data-bas className="space-y-3">
         {p.not}
-        {plan && <Ozet yol={yol} plan={plan} t0={ay.t0} />}
-        {plan && <Baslat yol={yol} plan={plan} />}
+        {plan && <Bas yol={yol} plan={plan} t0={ay.t0} takip={p.takip} />}
       </div>
       <Kosullar kosul={p.kosul} kosulSec={p.kosulSec} />
       {!p.sapBek && <KosulNotlari {...p} />}
@@ -296,7 +332,7 @@ export function PlanPanel(p: Oz) {
       )}
       <YukseklikProfili yol={yol} plan={plan} />
       {plan ? (
-        <Duraklar yol={yol} plan={plan} en={en} arac={p.arac} ay={ay} acik={p.acik} alts={p.alts} eylem={p.eylem} />
+        <Duraklar {...p} plan={plan} gecilen={gecilenSay(p.takip, plan)} />
       ) : (
         <PlanYok s0={ay.s0} ulasmaz={p.ulasmaz} agSuz={p.agSuz} tercihAc={p.tercihAc} sifirla={p.sifirla} />
       )}

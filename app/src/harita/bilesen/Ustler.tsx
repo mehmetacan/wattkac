@@ -1,9 +1,10 @@
 // Haritanın üstündeki denetimler: etkin filtre çipleri, hızlı filtreler, akım türü düğmeleri, konum düğmesi ve iletiler.
-import type { ReactNode } from "react"
+import { useSyncExternalStore, type ReactNode } from "react"
 import { IC, U } from "@/components/simge"
 import { ZINCIR, cevre } from "@/lib/cevre"
 import { adet } from "@/lib/bicim"
 import { INAPP } from "@/lib/olay"
+import { sonRotaDinle, surenYolculuk, varisAdi } from "@/lib/sonRota"
 import type { Kamp } from "@/motor/kampanya"
 import {
   E,
@@ -107,6 +108,23 @@ const Onizleme = () => (
     </button>
   </div>
 )
+
+/** Takip açıkken bırakılan yolculuk: rota planı kaldığı yerden açılır. */
+function YolculukCipi() {
+  const r = useSyncExternalStore(sonRotaDinle, surenYolculuk)
+  if (!r) return null
+  return (
+    <a className="fchip" href="/rota/">
+      <span className="fl">
+        <U id="s-yol" />
+        <span className="ft">
+          <b>{varisAdi(r)} yolculuğun sürüyor</b>
+          <span>Kaldığın yerden devam et</span>
+        </span>
+      </span>
+    </a>
+  )
+}
 
 /** Harita kişiyi izlerken bütün yolu görmek için. */
 const TumYol = () => (
@@ -221,6 +239,7 @@ export function FiltreCipleri() {
   }))
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
+      <YolculukCipi />
       {x.yol && <YolCipi n={x.n} />}
       {x.bas && <Onizleme />}
       {x.yol && x.takip && <TumYol />}

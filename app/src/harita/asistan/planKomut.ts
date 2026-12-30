@@ -1,5 +1,6 @@
 // Rota planı açıkken söylenenler: durağı değiştirme ve çıkarma, "yoldayım", bu planın tercihleri ve geri alma.
 import type { PlanHali } from "@/lib/planHali"
+import { kosulKat } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
 import { alternatif, coz, type Alt, type Durak } from "@/motor/plan"
 import { farkYazisi } from "@/rota/metin"
@@ -7,7 +8,8 @@ import { tamAd } from "./baska"
 import { PROFIL_BOS, type Sonuc } from "./calistir"
 import type { Komut } from "./istek"
 import { durumBekle, rotaDisi } from "./komutSuz"
-import { maske, planAyari } from "./taslak"
+import { bilgi, durakGoster, yoldaAra, yoldanEkle } from "./planSoru"
+import { planAyari } from "./taslak"
 import type { Devir } from "./yolUstu"
 
 const KAPAT: Sonuc = { yazi: "", kapat: true }
@@ -85,10 +87,8 @@ function geri(_: Komut, p: PlanHali): Cevap {
 function degisen(k: Komut, p: PlanHali) {
   const { s0, ...ayar } = planAyari(k, null, p.ay)
   if (k.cikis) Object.assign(ayar, { s0 })
-  const bir = maske(k.birDurakta)
-  const her = maske(k.herDurakta)
-  const o = { ayar, bir, her, haric: rotaDisi(k, p), tur: turu(k) }
-  const var_ = bir || her || o.haric.length || o.tur || k.molaSaat !== null || Object.keys(ayar).length
+  const o = { ayar, yer: k.birDurakta.length + k.herDurakta.length > 0, haric: rotaDisi(k, p), tur: turu(k) }
+  const var_ = o.yer || o.haric.length || o.tur || k.molaSaat !== null || Object.keys(ayar).length
   return var_ ? o : null
 }
 
@@ -131,9 +131,7 @@ function isle(k: Komut, p: PlanHali, d: Degisen) {
   if (agli(k)) agDisi = d.haric
   if (d.tur) p.turSec(d.tur)
   p.kosulSec(o => ({
-    ...o,
-    bir: o.bir | d.bir,
-    her: o.her | d.her,
+    ...kosulKat(o, k.birDurakta, k.herDurakta),
     saat: k.molaSaat ?? o.saat,
   }))
 }
@@ -174,6 +172,10 @@ const ISLEV: Record<string, (k: Komut, p: PlanHali, gecerli: () => boolean, olcu
     FILTER_STATIONS: ayarla,
     SORT_STATIONS: ayarla,
     FIND_NEARBY_POI: ayarla,
+    PLAN_INFO: bilgi,
+    LIST_ON_ROUTE: yoldaAra,
+    ADD_STOP: yoldanEkle,
+    STATION_DETAILS: durakGoster,
   }
 
 /** Komutu açık planda çalıştırır; plan ekranının işi değilse (başka yolculuk, fiyat sorusu) null. */

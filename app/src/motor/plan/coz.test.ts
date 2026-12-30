@@ -124,7 +124,7 @@ describe("coz", () => {
     const z = pl?.dur.find(d => d.x.s.y & 256 && d.x.s.id === "uygun")
     expect(z?.var).toBeGreaterThanOrEqual(10)
     expect(z?.var).toBeLessThanOrEqual(40)
-    expect(molaDisi(pl?.dur ?? [], 256)).toBeUndefined()
+    expect(molaDisi(pl?.dur ?? [], { bir: 256 })).toBeUndefined()
   })
 
   test("mola söylenen yerde olur: daha ucuz ve aynı koşula uyan başka durak onun yerine geçmez", () => {
@@ -144,7 +144,7 @@ describe("coz", () => {
   test("aralıkta denk gelinmiyorsa yine uğranır ve bildirilir", () => {
     const pl = coz(durum(100, [yerli("yakin", 40, 9, 256)], { bir: 256 }), "ucuz")
     expect(pl?.dur.map(d => d.x.s.id)).toEqual(["yakin"])
-    expect(molaDisi(pl?.dur ?? [], 256)?.x.s.id).toBe("yakin")
+    expect(molaDisi(pl?.dur ?? [], { bir: 256 })?.x.s.id).toBe("yakin")
   })
 
   test("plandan çıkarılan istasyon kullanılmaz", () => {
@@ -197,7 +197,7 @@ describe("sapmaAl", () => {
     try {
       await sapmaAl(yol, [istasyon("s1")], {
         sap: 5,
-        bir: 0,
+        istenen: {},
         sapC,
         haber: () => {},
         sinyal: new AbortController().signal,

@@ -13,6 +13,8 @@ import { useBalonlar, useGriGuzergahlar } from "./Guzergahlar"
 import { BAS_IKON, SON_IKON, adIkon, altIkon, araIkon, durakIkon } from "./ikonlar"
 import { farkYazisi, gucYazisi } from "./metin"
 import { PlanPad, type Pad } from "./PlanEkrani"
+import type { TakipKonum } from "./useTakip"
+import { useTakipHaritasi } from "./useTakipHaritasi"
 
 type HaritaEylem = {
   durakAc: (i: number) => void
@@ -190,10 +192,11 @@ function useNoktaKatmani(
   }, [map, g, noktalar, duraklar, sec])
 }
 
-function useSigdir(map: VektorHarita | null, sinir: Sinir, pad: Pad) {
+/** sinir null ise (takipte) harita sığdırılmaz. */
+function useSigdir(map: VektorHarita | null, sinir: Sinir | null, pad: Pad) {
   const son = useRef<{ sinir: Sinir; pad: Pad; w: number; h: number } | null>(null)
   useEffect(() => {
-    if (!map) return
+    if (!map || !sinir) return
     const el = map.getContainer()
     const uygula = () => {
       const w = el.clientWidth
@@ -273,6 +276,8 @@ type Oz = {
   fiyat: (s: Istasyon) => Fiyat | null
   eylem: HaritaEylem
   guzergahSec: (i: number) => void
+  /** Yol takip ediliyorsa bulunulan yer. */
+  konum: TakipKonum | null
 }
 
 function PlanAcilirlar(p: {
@@ -321,7 +326,7 @@ function PlanAcilirlar(p: {
 }
 
 export const PlanHarita = memo(function PlanHarita(p: Oz) {
-  const { yol, plan, acik, alts, t0, noktalar, fiyat, eylem, guzergahSec } = p
+  const { yol, plan, acik, alts, t0, noktalar, fiyat, eylem, guzergahSec, konum } = p
   const kap = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<VektorHarita | null>(null)
   const [secNokta, setSecNokta] = useState<Istasyon | null>(null)
@@ -365,7 +370,9 @@ export const PlanHarita = memo(function PlanHarita(p: Oz) {
     eylem.durakAc(-1)
   }, [eylem])
   useNoktaKatmani(map, noktalar, duraklar, noktaTik)
-  useSigdir(map, sinir, pad)
+  const izle = konum !== null && !konum.disari && acik < 0
+  useSigdir(map, izle ? null : sinir, pad)
+  useTakipHaritasi(map, konum, { pad, izle })
   useDurakVeAltlar(map, { plan, acik, eski, alts }, eylem.durakAc, altTik)
   useHaritaTik(map, yol, guzergahSec, bosTik)
   const noktaKapat = useCallback(() => setSecNokta(null), [])

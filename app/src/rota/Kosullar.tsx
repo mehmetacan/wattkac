@@ -1,7 +1,7 @@
 // Asistanla istenen durak koşulları ("her durakta restoran", "yolda Köfteci Yusuf"): dokununca kaldırılır.
 import { IC } from "@/components/simge"
 import { Button } from "@/components/ui/button"
-import { CEVRE } from "@/lib/cevre"
+import { yerAdlari } from "@/lib/cevre"
 import type { Kosul } from "@/lib/rotaIstegi"
 
 export type KosulOz = { kosul: Kosul; kosulSec: (k: Kosul) => void }
@@ -17,7 +17,7 @@ const saatYaz = (dk: number) => `${Math.floor(dk / 60)}.${String(dk % 60).padSta
 function satirlar(kosul: Kosul) {
   const { yer, saat } = kosul
   const l = GRUP.flatMap(([k, on]) =>
-    CEVRE.filter(([bit]) => kosul[k] & bit).map(([bit, , ad]) => ({
+    yerAdlari(kosul[k], kosul.zincir).map(([bit, ad]) => ({
       ad: `${yer ? "Bu molada" : on}: ${ad}`,
       kalan: { ...kosul, [k]: kosul[k] & ~bit },
     })),

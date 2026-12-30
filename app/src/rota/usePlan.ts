@@ -4,6 +4,7 @@ import { durumIste } from "@/motor/durum"
 import { adaylar, genisYerler, alternatif, at, coz, enerji, net, sapmaAl } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
+import { yerMaskesi } from "@/lib/cevre"
 import { KOSULSUZ, rotaIstegiOku, type Kosul } from "@/lib/rotaIstegi"
 
 /** Haritadan eklenen (zorla) ve plandan çıkarılan (haric) istasyonlar. */
@@ -52,8 +53,10 @@ function yolYakini(st: Istasyon[], yol: Yol) {
   })
 }
 
+/** Sapma sınırı, km ve onu genişleten yerler. */
+type Genis = { sap: number; istenen: ReturnType<typeof genisYerler> }
 /** Adayların gerçek sapmasını ister; sapma sınırı büyüyünce yeni adaylar için de. Yeni yolda önbellek sıfırlanır. */
-function useSapma(veri: Veri | null, yol: Yol | null, sap: number, bir: number) {
+function useSapma(veri: Veri | null, yol: Yol | null, { sap, istenen }: Genis) {
   const [sapma, setSapma] = useState(yeniSapma)
   const [bek, setBek] = useState(0)
   const c = sapma.c
@@ -65,11 +68,11 @@ function useSapma(veri: Veri | null, yol: Yol | null, sap: number, bir: number) 
       setBek(k)
       setSapma(s => ({ c: s.c, n: s.n + 1 }))
     }
-    sapmaAl(yol, veri.st, { sap, bir, sapC: c, haber, sinyal: ac.signal }).finally(() => {
+    sapmaAl(yol, veri.st, { sap, istenen, sapC: c, haber, sinyal: ac.signal }).finally(() => {
       if (!ac.signal.aborted) setBek(0)
     })
     return () => ac.abort()
-  }, [veri, yol, sap, bir, c])
+  }, [veri, yol, sap, istenen, c])
   const sifirla = useCallback(() => setSapma(yeniSapma()), [])
   return { sapma, bek, sifirla }
 }
@@ -86,9 +89,9 @@ type Girdi = {
 }
 
 /** Ağ süzgeci ve "her durakta" koşulu birlikte; ikisi de yoksa null. */
-function suzgec(ag: ((s: Istasyon) => boolean) | null, her: number) {
+function suzgec(ag: ((s: Istasyon) => boolean) | null, { her, zincir }: Kosul) {
   if (!her) return ag
-  return (s: Istasyon) => (s.y & her) === her && (!ag || ag(s))
+  return (s: Istasyon) => (yerMaskesi(s, zincir) & her) === her && (!ag || ag(s))
 }
 
 const GUN_MS = 86_400_000
@@ -106,10 +109,11 @@ function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
     const { zorla, haric } = secim
-    const { bir, her, yer: mola } = kosul
+    const { bir, zincir, yer: mola } = kosul
     const saat = molaAni(kosul.saat, ay.t0)
-    const ad = adaylar(yol, veri.st, { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, her), zor: zorla, bir })
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, mola, saat }
+    const secim_ = { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, kosul), zor: zorla, bir, zincir }
+    const ad = adaylar(yol, veri.st, secim_)
+    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, zincir, mola, saat }
   }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
   return { D, agOzet, agSuz }
 }
@@ -133,7 +137,11 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
   const [acik, setAcik] = useState(-1)
   const [secim, setSecim] = useState(ilkSecim)
   const ilkYol = useRef(true)
-  const { sapma, bek: sapBek, sifirla: sapmaSifirla } = useSapma(veri, yol, ay.sap, genisYerler(ay, kosul.bir))
+  const {
+    sapma,
+    bek: sapBek,
+    sifirla: sapmaSifirla,
+  } = useSapma(veri, yol, { sap: ay.sap, istenen: genisYerler(ay, kosul) })
   const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
   const alts = useMemo(

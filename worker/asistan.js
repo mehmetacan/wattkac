@@ -1,4 +1,4 @@
-// POST /api/asistan {metin, s: 2, yol?, plan?} → {ok, komut, kaynak} ya da {ok, sayfa} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
+// POST /api/asistan {metin, s: 2 | 3, yol?, plan?} → {ok, komut, kaynak} ya da {ok, sayfa} · {metin} (önceki sürüm) → {ok, istek} · GET → {ok, acik}
 // Sürücünün cümlesini ("Ankara'ya gidiyorum, şarjım %10, Trugo olmasın") komuta çevirir. Önce yerel motor (asistan/yerel.js,
 // yapay zekâ harcamaz); emin değilse Cloudflare Workers AI (asistan/yz.js). İkisi de yalnızca cümleyi alanlara ayırır:
 // istasyon, fiyat, kampanya, rota ve menzil hesabı sitededir. Her alan asistan/sema.js'te denetlenir.
@@ -12,6 +12,7 @@ import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, bilmez, planSiniri, sozler } from "./asistan/sozler.js"
 import { sayfaBul } from "./asistan/sayfa.js"
 import { acikYola, listeye, olcut } from "./asistan/liste.js"
+import { planBilgisi, planaUygula } from "./asistan/plan-soru.js"
 import { tamamla } from "./asistan/tamamla.js"
 import { yanitiBirlestir, yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
@@ -85,6 +86,17 @@ function sayfaYaniti(metin, env, ctx, bas) {
   return json({ ok: true, sayfa: sayfa.yol, ileti: `${sayfa.ad} sayfasını menüden açabilirsin.` })
 }
 
+/** Plan soruları ve planda arama (s: 3): önceki istemci bu niyetleri tanımaz. */
+const PLAN_SURUM = 3
+
+/** Plana dair bilgi sorusu: yanıtı plan ekranındaki sayılardan verilir. */
+function bilgiYaniti(metin, env, ctx, { b, bas }) {
+  const komut = b.plan === true && b.s >= PLAN_SURUM ? planBilgisi(metin) : null
+  if (!komut) return null
+  say(env, ctx, { kaynak: "yerel", komut }, bas)
+  return json({ ok: true, komut, kaynak: "yerel" })
+}
+
 async function komutYaniti(request, env, ctx, { metin: soz, b, bas }) {
   // Ekranda açık olan: haritada yol üstü ya da rota planı; plan açıkken yol da vardır
   const plan = b.plan === true
@@ -94,8 +106,9 @@ async function komutYaniti(request, env, ctx, { metin: soz, b, bas }) {
   const y = await anla(request, env, ctx, { metin, acik })
   say(env, ctx, y, bas)
   if (y.hata) return hataYaz(y.hata, y.durum)
-  const komut = acikYola(listeye(komutTemizle(y.komut), metin), acik, metin)
-  if (b.s !== 2) return json({ ok: true, istek: eskiBicim(komut) })
+  const yolda = acikYola(listeye(komutTemizle(y.komut), metin), acik, metin)
+  const komut = plan && b.s >= PLAN_SURUM ? planaUygula(yolda, metin) : yolda
+  if (!(b.s >= 2)) return json({ ok: true, istek: eskiBicim(komut) })
   if (komut.niyet === "UNKNOWN") return hataYaz("anlasilmadi", 200)
   return json({
     ok: true,
@@ -116,5 +129,6 @@ export async function asistanIstek(request, _url, env, ctx) {
   const metin = temiz(b?.metin, METIN_EN_COK)
   if (metin.length < 3) return json({ ok: false, hata: "metin" }, 400)
   if (await kisiSiniriAsildi(env.OLAY_KISI, request, "asistan-yerel")) return hataYaz("sinir", 429)
-  return (b.s === 2 && sayfaYaniti(metin, env, ctx, bas)) || komutYaniti(request, env, ctx, { metin, b, bas })
+  const hazir = b.s >= 2 && (sayfaYaniti(metin, env, ctx, bas) ?? bilgiYaniti(metin, env, ctx, { b, bas }))
+  return hazir || komutYaniti(request, env, ctx, { metin, b, bas })
 }

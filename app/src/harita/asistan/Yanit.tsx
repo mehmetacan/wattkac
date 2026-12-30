@@ -33,6 +33,31 @@ function Satirlar({ l, kapat }: { l: Sonuc["l"]; kapat: () => void }) {
   ))
 }
 
+/** Açık planın yolundaki istasyonlar: planda olan açılır, olmayan durak olarak eklenir. */
+const Yoldakiler = ({ l, kapat }: { l: Sonuc["yolda"]; kapat: () => void }) =>
+  l && (
+    <ul className="as-yolda">
+      {l.map(s => (
+        <li key={s.id}>
+          <b>{s.baslik}</b>
+          <span>{s.bilgi}</span>
+          <small>{s.ek}</small>
+          <button
+            type="button"
+            aria-label={`${s.baslik}: ${s.planda ? `planda ${s.dugme}` : "durak olarak ekle"}`}
+            data-planda={s.planda || undefined}
+            onClick={() => {
+              kapat()
+              s.sec()
+            }}
+          >
+            {s.dugme}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+
 /** İstek yalnızca bağlantıya dokununca bırakılır: vazgeçilen plan rota sayfasına taşınmaz. */
 const Planla = ({ rota, kapat }: { rota: NonNullable<Sonuc["rota"]>; kapat: () => void }) => (
   <a
@@ -93,6 +118,7 @@ export function Yanit({ r, soyle, kapat }: Oz) {
             <p>{r.yazi}</p>
           </div>
           <Satirlar l={r.l} kapat={kapat} />
+          <Yoldakiler l={r.yolda} kapat={kapat} />
           <div className="as-adim">
             {r.metin && <Haritada r={r} metin={r.metin} kapat={kapat} />}
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}

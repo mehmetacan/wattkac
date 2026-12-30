@@ -1,5 +1,6 @@
 // Durak seçimi: yol üzerindeki adaylar ve varış şarjları (%5 adımlı) üzerinde en düşük maliyetli yol (dinamik programlama).
 // "ucuz" planda maliyet TL ağırlıklı, "hızlı" planda dakika ağırlıklı.
+import { yerMaskesi } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { avmAcik, avmMi } from "./avm"
 import { at, net, sure, tepe, tt } from "./enerji"
@@ -18,9 +19,10 @@ const cap = (tur?: string) => (tur === "İl" ? 25_000 : 10_000)
 /** Uğranması gereken yerlerin maskesi: mola yeri ya da yalnızca saati söylendiyse tek koşul, o yerdeki ya da saatteki durak. */
 const gereken = (D: Durum) => (D.mola ? 1 : D.bir || Number(D.saat !== undefined))
 /** İstasyonun karşıladığı koşullar (gereken ile aynı maske). */
-function karsilar({ mola, saat, bir = 0 }: Durum, s: Aday["s"]) {
-  if (!mola) return bir ? s.y & bir : Number(saat !== undefined)
-  return (s.y & bir) === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
+function karsilar({ mola, saat, bir = 0, zincir }: Durum, s: Aday["s"]) {
+  const var_ = yerMaskesi(s, zincir) & bir
+  if (!mola) return bir ? var_ : Number(saat !== undefined)
+  return var_ === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
 }
 const molada = (v: number) => v >= MOLA[0] && v <= MOLA[1]
 
@@ -273,9 +275,9 @@ function saatliCoz(D: Durum, tur: Tur, ex: Set<string>) {
 }
 
 /** İstenen yere mola aralığı dışında varılan ilk durak; o yer başka bir durakta aralıkta karşılanıyorsa yoktur. */
-export function molaDisi(dur: Durak[], bir: number): Durak | undefined {
-  const tamam = dur.reduce((m, z) => (molada(z.var) ? m | z.x.s.y : m), 0)
-  return dur.find(z => z.x.s.y & bir & ~tamam)
+export function molaDisi(dur: Durak[], { bir = 0, zincir }: Pick<Durum, "bir" | "zincir">): Durak | undefined {
+  const tamam = dur.reduce((m, z) => (molada(z.var) ? m | yerMaskesi(z.x.s, zincir) : m), 0)
+  return dur.find(z => yerMaskesi(z.x.s, zincir) & bir & ~tamam)
 }
 
 /** Kapalı saatte varılan (zorlanmamış) AVM durağı. */

@@ -3,7 +3,7 @@
 // hizmet eklenirse aynı biçimi döndürmesi yeter; model çıktısı her durumda sema.js'ten ve cümleye dayanma denetiminden geçer.
 import { hazirla } from "./metin.js"
 import { NIYETLER, komutTemizle } from "./sema.js"
-import { AGLAR, BANKALAR, CEVRE, YERLER, sade } from "./sozluk.js"
+import { AGLAR, BANKALAR, CEVRE, sade } from "./sozluk.js"
 
 /**
  * İlki yanıt vermezse ya da yanıtı okunamazsa ikincisi denenir. sure: en çok ms (toplamı sitenin beklediğinden kısa);
@@ -26,7 +26,7 @@ niyet: PLAN_ROUTE = yolculuk planı istiyor. SEARCH_ALONG_ROUTE = şu an yolda (
 - uygulama: "Trugo uygulamamla" → ["Trugo"]. yeter: true = yalnızca şarjının yeteceği istasyonlar.
 - ag: istenen şarj ağları; agHaric: istenmeyenler; agTercih: "mümkünse" denilenler. musait: true = boş soket istiyor.
 - yakinKm: en çok uzaklık. sapmaKm, sapmaDk: yoldan en çok sapma.
-- birDurakta: yolda bir kez istenen yer; herDurakta: bütün duraklarda istenen; cevre: rota yokken istasyonun yanında istenen. Değerler: ${YERLER.join(", ")}. cevre ayrıca: ${CEVRE.filter(x => !YERLER.includes(x)).join(", ")}.
+- birDurakta: yolda bir kez istenen yer; herDurakta: bütün duraklarda istenen; cevre: rota yokken istasyonun yanında istenen. Değerler: ${CEVRE.join(", ")}.
 - banka: ${BANKALAR.join(", ")}. sira: yakin, ucuz, pahali, guc, kamp (kişinin kartına ya da profiline göre en uygun). tercih (yalnızca rota): ucuz, hizli. siraNo: "ikinciyi" → 2.
 - yapilamayan: bu alanlara sığmayan istekler, kişinin sözcükleriyle ve kısa ("saat 5'te orada olmak").
 Yanıtın yalnızca bir JSON nesnesidir, başka hiçbir şey yazma. Örnek:

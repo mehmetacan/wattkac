@@ -65,8 +65,10 @@
   border-radius: 1.75rem;
   background: var(--secondary);
 
-  /* Kayan içerik kutuya değmeden kesilir */
-  box-shadow: 0 0 0 0.5rem var(--card);
+  /* Kayan içerik kutuya değmeden kesilir, altından da görünmez */
+  box-shadow:
+    0 0 0 0.5rem var(--card),
+    0 2.5rem 0 var(--card);
 }
 
 .as-kutu:focus-within {
@@ -280,6 +282,51 @@
   margin-block-end: 0.75rem;
   font-size: 0.95rem;
   line-height: 1.45;
+}
+
+/* Planın yolundaki istasyonlar: solda ad ve bilgisi, sağda düğmesi. */
+.as-yolda {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+
+  & > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 0.75rem;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--secondary);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  & b {
+    font-size: 0.92rem;
+  }
+
+  & small {
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+  }
+
+  & button {
+    grid-area: 1 / 2 / span 3;
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  & [data-planda] {
+    background: var(--card);
+    color: var(--foreground);
+  }
 }
 
 .as-adim {

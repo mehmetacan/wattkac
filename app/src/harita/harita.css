@@ -2761,6 +2761,10 @@
     min-height: 44px;
   }
 
+  .fchip .fl:last-child {
+    padding-right: 14px;
+  }
+
   .fchip .fl svg {
     flex: none;
     width: 17px;

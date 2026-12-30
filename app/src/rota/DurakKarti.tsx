@@ -4,8 +4,8 @@ import { U } from "@/components/simge"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { adet, saat, sayi, tl, vg } from "@/lib/bicim"
-import { cevre, cevreEmoji, logoMu } from "@/lib/cevre"
+import { adet, saat, sayi, tl, uzaklik, vg } from "@/lib/bicim"
+import { ZINCIR, cevreEmoji } from "@/lib/cevre"
 import { pretty } from "@/lib/metin"
 import { cn } from "@/lib/utils"
 import { DURUM_YAZI, durum, durumAg, durumDinle, durumSurumu } from "@/motor/durum"
@@ -163,15 +163,21 @@ function Eylemler({ id, alts, t0, eylem }: { id: string; alts: Alt[]; t0: number
   )
 }
 
-/** Yakındaki zincirler adıyla (Köfteci Yusuf, Starbucks): asistandan istenen molanın hangi durakta olduğu görünsün. */
-function Zincirler({ y }: { y: number }) {
-  return cevre(y)
-    .filter(([, simge]) => logoMu(simge))
-    .map(([bit, , ad]) => (
-      <Badge key={bit} variant="secondary" className="w-fit">
-        Yakınında {ad}
-      </Badge>
-    ))
+const ZINCIR_EN_COK = 4
+/** Yakındaki zincirler adıyla ve uzaklığıyla: istenenler (koşulda olanlar) önce, sonra en yakınlar. */
+function Zincirler({ s, istenen }: { s: Istasyon; istenen: readonly string[] }) {
+  const once = (k: string) => (istenen.includes(k) ? 0 : 1)
+  const l = (s.z ?? []).filter(([k]) => ZINCIR[k]).toSorted((a, b) => once(a[0]) - once(b[0]) || a[1] - b[1])
+  if (!l.length) return null
+  return (
+    <p className="text-[13px] leading-snug">
+      Yakınında{" "}
+      {l
+        .slice(0, ZINCIR_EN_COK)
+        .map(([k, m]) => `${ZINCIR[k][1]} (${uzaklik(m)})`)
+        .join(", ")}
+    </p>
+  )
 }
 
 /** Yakındaki olanakların simgeleri. */
@@ -201,10 +207,14 @@ type Oz = {
   /** Durakta en fazla şarj tercihi. */
   sm: number
   eylem: DurakEylem
+  /** Takipte geride kaldı. */
+  gecildi: boolean
+  /** Koşulda istenen zincirler. */
+  istenen: readonly string[]
 }
 
 /** Karta dokununca açılan bölüm: yol, güç, saatler, ücret, anlık durum ve eylemler. */
-function Ayrinti({ z, m0, alts, en, t0, sm, eylem }: Omit<Oz, "i" | "acik">) {
+function Ayrinti({ z, m0, alts, en, t0, sm, eylem }: Omit<Oz, "i" | "acik" | "istenen" | "gecildi">) {
   return (
     <div className="space-y-2.5 border-t border-border pt-2.5">
       <div>
@@ -227,10 +237,10 @@ function Ayrinti({ z, m0, alts, en, t0, sm, eylem }: Omit<Oz, "i" | "acik">) {
   )
 }
 
-export function DurakKarti({ i, acik, ...o }: Oz) {
+export function DurakKarti({ i, acik, istenen, gecildi, ...o }: Oz) {
   const s = o.z.x.s
   return (
-    <li data-durak={i} className="relative pl-10">
+    <li data-durak={i} className={cn("relative pl-10", gecildi && "opacity-55")}>
       <span
         className={cn(
           "absolute top-3 left-0 grid size-7 place-items-center rounded-full text-[13px] font-extrabold ring-4 ring-card",
@@ -250,10 +260,11 @@ export function DurakKarti({ i, acik, ...o }: Oz) {
               onClick={() => o.eylem.durakAc(i)}
             >
               {pretty(s.brand)} · {s.name}
+              {gecildi && " (geçildi)"}
             </button>
           </h3>
           <SarjCubugu z={o.z} />
-          <Zincirler y={s.y} />
+          <Zincirler s={s} istenen={istenen} />
           <Olanaklar y={s.y} />
         </div>
         {acik && <Ayrinti {...o} />}

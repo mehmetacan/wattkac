@@ -103,9 +103,9 @@ const BANKA = {
 }
 export const BANKALAR = Object.keys(BANKA)
 
-/** Rota planının tanıdığı yerler (app/src/lib/cevre.ts → CEVRE_AD ile aynı). */
-export const YERLER = ["market", "restoran", "kafe", "starbucks", "kofteciyusuf", "akaryakit", "avm", "mescit"]
-/** Yalnızca haritada süzülebilen zincirler (cevre.ts → ZINCIR): söyleyişleri. */
+/** Tesisler ve kısayolu olan zincirler (app/src/lib/cevre.ts → CEVRE_AD ile aynı). */
+const YERLER = ["market", "restoran", "kafe", "starbucks", "kofteciyusuf", "akaryakit", "avm", "mescit"]
+/** Öbür zincirler (cevre.ts → ZINCIR): söyleyişleri. */
 const ZINCIR = {
   burgerking: ["burger king", "burgerking"],
   mcdonalds: ["mc donalds", "mcdonalds", "mcdonald", "mekdonalds"],
@@ -121,6 +121,13 @@ const ZINCIR = {
   bigchefs: ["big chefs"],
   dominos: ["dominos", "domino s"],
   pizzahut: ["pizza hut"],
+  littlecaesars: ["little caesars", "littlecaesars"],
+  sbarro: ["sbarro"],
+  komagene: ["komagene"],
+  ustadonerci: ["usta donerci"],
+  bereketdoner: ["bereket doner"],
+  dunkin: ["dunkin donuts", "dunkin"],
+  coffy: ["coffy"],
   subway: ["subway"],
   arbys: ["arbys"],
   baydoner: ["baydoner", "bay doner"],
@@ -165,7 +172,7 @@ export const DOLGU = new Set(
   soyler hey wattkac asistan arac aracim araba arabam arabami elektrikli almak alayim alabilirim alacagim olayim
   fiyat fiyati fiyata fiyatli gore guc gucu gucunde siralasana kadar daha cok en bul onume onumde onumdeki kart karti
   kartim kartimla kartla kartlarim kartlari kartli ederim ettir durak duragi duraklar yolda yolum yolumu yolumun
-  yol yolu yolun yoldan kullanmaliyim kullanayim kullansam konumuna konumunu konumu beni detayac acar gonder gonderir baslat tanesine tanesini noktasi noktasina noktasini hadi haydi yiyeyim yiyelim sectigim secili actigim kaydettigim kayitli kullanabildigim kullandigim kullanabilecegim yerine molasi molam mola ver verelim vereyim verip vermek verecegim oraya karta kartta kartin kartimin kartimda kartimdaki kartimi bankam bankama bankamin bankaya profil profilim profilime profilimdeki profildeki profilimde kayitli gelir etsem uygulamasi uygulamasinda uygulamasindaki uygulamasiyla uygulama uygulamada uygulamayla uygulamam uygulamalarim uygulamalarima uygulamalarimla oner onerir onerin onerisi oneri tavsiye karli avantajli kazandiran uygun gecerli gecen direk direkt dogrudan birine`.split(
+  yol yolu yolun yoldan kullanmaliyim kullanayim kullansam konumuna konumunu konumu beni detayac acar gonder gonderir baslat tanesine tanesini noktasi noktasina noktasini hadi haydi yiyeyim yiyelim sectigim secili actigim kaydettigim kayitli kullanabildigim kullandigim kullanabilecegim yerine molasi molam mola ver verelim vereyim verip vermek verecegim oraya karta kartta kartin kartimin kartimda kartimdaki kartimi bankam bankama bankamin bankaya profil profilim profilime profilimdeki profildeki profilimde kayitli gelir etsem uygulamasi uygulamasinda uygulamasindaki uygulamasiyla uygulama uygulamada uygulamayla uygulamam uygulamalarim uygulamalarima uygulamalarimla oner onerir onerin onerisi oneri tavsiye karli avantajli kazandiran uygun durmak durayim duralim yiyebilirim yiyebiliriz icebilirim gecerli gecen direk direkt dogrudan birine`.split(
     /\s+/,
   ),
 )

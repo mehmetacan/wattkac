@@ -17,13 +17,15 @@ type Girdi = {
   kosulSec: (k: Kosul | ((k: Kosul) => Kosul)) => void
   yoldayim: (sarj: number) => Promise<string>
   not: (yazi: string) => void
+  /** Yol takip ediliyorsa ilerlenen metre. */
+  ilk: number | null
 }
 
-export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not }: Girdi): PlanHali | null {
+export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not, ilk }: Girdi): PlanHali | null {
   const onceki = useRef<(() => void) | null>(null)
   const { yol, secim, tur, D, plan, acik, eylem } = P
   if (!veri || !D || !yol) return null
-  const { degistir, durakCikar: cikar, haric, turSec } = eylem
+  const { degistir, durakCikar: cikar, haric, turSec, durakEkle, durakAc } = eylem
   const sakla = () => {
     const ara = g.ara.l.flatMap(o => o.y ?? [])
     onceki.current = () => {
@@ -43,6 +45,19 @@ export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim,
     f?.()
     return !!f
   }
-  const islem = { degistir, cikar, haric, turSec, ayar: gecici, kosulSec, yoldayim, sakla, geri, not }
-  return { st: veri.st, K: veri.motor, D, plan, tur, ay, kosul, acik, ...islem }
+  const islem = {
+    degistir,
+    cikar,
+    durakEkle,
+    durakAc,
+    haric,
+    turSec,
+    ayar: gecici,
+    kosulSec,
+    yoldayim,
+    sakla,
+    geri,
+    not,
+  }
+  return { st: veri.st, K: veri.motor, fiyat: veri.fiyat, ilk, D, plan, tur, ay, kosul, acik, ...islem }
 }

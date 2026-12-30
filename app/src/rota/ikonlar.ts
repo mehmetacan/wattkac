@@ -58,3 +58,11 @@ export const altIkon = (o: Alt) => alt([o.x.s.brand, Math.round(o.v), o.v < 15 ?
 
 /** Yol üstü istasyonun yakınlaşınca gösterilen adı. */
 export const adIkon = onbellekli(brand => html(pin(brand, " wk-nad", "")))
+
+/** Takipte bulunulan yer; içindeki ok gidiş yönüne döner. */
+export const KONUM_IKON: IkonAyar = {
+  className: "",
+  html: `<div class="wk-ben"><i></i></div>`,
+  iconSize: [28, 28],
+  iconAnchor: [14, 14],
+}

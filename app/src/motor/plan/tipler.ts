@@ -134,6 +134,8 @@ export type Durum = {
   haric: Set<string>
   /** Duraklardan en az birinin yakınında olması istenen yerler (cevre bit maskesi; her bit ayrı durakta olabilir). */
   bir?: number
+  /** Maskedeki zincirler (Kosul.zincir). */
+  zincir?: readonly string[]
   /** Molanın verileceği yer: "bir" yerleri bu çevredeki tek durakta aranır. */
   mola?: Yer
   /** Molanın istendiği an, ms ve kabul edilen fark, dk. */

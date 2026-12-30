@@ -54,6 +54,9 @@ export type Komut = {
   /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
   git: boolean
   tek: boolean
+  /** Açık plana dair soru (PLAN_INFO) ve istasyonun planın kendi duraklarında aranması (LIST_ON_ROUTE). */
+  bilgi?: "sonraki" | "varis" | "maliyet" | "durak" | "ozet"
+  durakta?: boolean
   /** Karşılanamayan istekler, kişinin sözcükleriyle. */
   yapilamayan: string[]
 }
@@ -77,8 +80,19 @@ export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean })
   fetch(UC, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ metin, s: 2, ...acik }),
+    body: JSON.stringify({ metin, s: 3, ...acik }),
     signal: AbortSignal.timeout(SURE_MS),
   })
     .then(r => r.json())
     .catch(() => ({}))
+
+/** Planın yolundaki istasyon; sec: planda olanın durağını açar, olmayanı durak olarak ekler. */
+export type YoldakiSatir = {
+  id: string
+  baslik: string
+  bilgi: string
+  ek: string
+  dugme: string
+  planda: boolean
+  sec: () => void
+}

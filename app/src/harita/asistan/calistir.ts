@@ -21,7 +21,7 @@ import { yolKaldir, yolSapma } from "../cekirdek/yol"
 import { istUzaklik, menzilKoy } from "../cekirdek/yolHesap"
 import { menzilOdak } from "../cekirdek/yolMenzil"
 import { ad, baskaBul, baskaYazi, kapaliMi, tamAd } from "./baska"
-import type { Komut } from "./istek"
+import type { Komut, YoldakiSatir } from "./istek"
 import { durumBekle, kartVar, markalar, musaitSuz, siraSec, suz } from "./komutSuz"
 import { maliyetYaz } from "./maliyet"
 import { menzilBul } from "./menzil"
@@ -40,6 +40,8 @@ export type Sonuc = {
   metin?: string
   devir?: Devir
   kal?: boolean
+  /** Açık planın yolundaki istasyonlar. */
+  yolda?: YoldakiSatir[]
   /** Profilde ağ seçilmemiş: seçim sayfasına bağlantı. */
   profil?: boolean
 }

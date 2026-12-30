@@ -276,6 +276,26 @@
   box-sizing: border-box;
 }
 
+.wk-ben {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 6px rgb(37 99 235 / 22%),
+    0 2px 6px rgb(15 23 42 / 45%);
+}
+
+/* Gidiş yönü: beyaz ok */
+.wk-ben > i {
+  position: absolute;
+  inset: 3px;
+  background: #fff;
+  clip-path: polygon(50% 0, 92% 100%, 50% 76%, 8% 100%);
+}
+
 .wk-uc {
   width: 18px;
   height: 18px;
