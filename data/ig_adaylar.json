@@ -2337,8 +2337,9 @@
       "medya": [
         "media/ig_adaylar/18085225997732411_1.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "islendi",
+      "sonuc": "Otopriz resmi Instagram duyurusu (31 Aralık DC %26, 1 Ocak DC %27; Adana %27/%28) → kampanyalar.json otopriz own (doğrulandı), gönderi queue/2026-12-31-otopriz.json.",
+      "isleme": "2026-12-30T22:28:00+03:00"
     },
     {
       "id": "18477414262187824",
@@ -2355,8 +2356,9 @@
         "media/ig_adaylar/18477414262187824_2.jpg",
         "media/ig_adaylar/18477414262187824_3.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "mevcut",
+      "sonuc": "Keşif paylaşımı; aynı Otopriz yılbaşı kampanyası @otopriz resmi hesabından (18085225997732411) işlendi.",
+      "isleme": "2026-12-30T22:28:00+03:00"
     }
   ]
 }
