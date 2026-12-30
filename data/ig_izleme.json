@@ -28,13 +28,14 @@
     "18106537952428626",
     "18454364026178006",
     "18411573322206217",
-    "17925438534245463"
+    "17925438534245463",
+    "18477414262187824"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40044
+   "takipci": 40049
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -63,7 +64,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27561
+   "takipci": 27569
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -92,7 +93,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9667
+   "takipci": 9668
   },
   "astorsarj": {
    "goruldu": [
@@ -115,7 +116,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11114
+   "takipci": 11115
   },
   "ovolt.tr": {
    "goruldu": [
@@ -203,7 +204,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38064
+   "takipci": 38068
   },
   "varrcomtr": {
    "goruldu": [
@@ -268,7 +269,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4176
+   "takipci": 4177
   },
   "zes_net": {
    "goruldu": [],
@@ -302,7 +303,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12272
+   "takipci": 12276
   },
   "otopriz": {
    "goruldu": [
@@ -366,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189687
+   "takipci": 189697
   },
   "aksasarj": {
    "goruldu": [
@@ -392,7 +393,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2191
+   "takipci": 2192
   },
   "zeplinenerji": {
    "goruldu": [
@@ -454,7 +455,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32274
+   "takipci": 32277
   },
   "esarj": {
    "goruldu": [
@@ -475,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23702
+   "takipci": 23705
   },
   "voltrunnet": {
    "goruldu": [
@@ -519,7 +520,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1921
+   "takipci": 1923
   },
   "5_bessarj": {
    "goruldu": [
@@ -606,7 +607,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9085
+   "takipci": 9086
   },
   "ksarj.tr": {
    "goruldu": [
@@ -676,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232169
+   "takipci": 232171
   },
   "qnb": {
    "goruldu": [],
