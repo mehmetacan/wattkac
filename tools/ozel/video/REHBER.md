@@ -1,0 +1,71 @@
+# WattKaç video rehberi
+
+Yalnızca video hazırlanan Claude sohbetleri için. Önce `CLAUDE.md`, sonra bu dosya okunur. Kullanıcıyla Türkçe, kısa ve sade konuşulur.
+
+## Kapsam
+- İş: @wattkac için Instagram Reels videosu yazmak, çizmek, seslendirmek ve istenince onay paneline koymak.
+- `app/`, `site/`, `worker/` ve kampanya verisi değiştirilmez. `onaylar/` klasörüne yazılmaz, paylaşım yapılmaz.
+
+## Akış
+1. **Fikir:** 3–5 kısa fikir önerilir; her birinin ilk 2 saniyesi (kanca) yazılır. `queue/` ve `docs/reels/` taranır, yapılmış fikir tekrarlanmaz. `stats/rapor.json`'dan hangi videoların izlendiğine bakılır.
+2. **Metin:** Senaryo ve seslendirme metni kullanıcıya gösterilir. Kullanıcı "sen karar ver" demediyse onay beklenir; seslendirme kredi harcar.
+3. **Seslendirme**, sonra **görüntü**, sonra kontrol.
+4. **Video kullanıcıya izletilir** (SendUserFile). "Panele koy" ya da benzerini demeden kuyruğa konmaz.
+
+## Kullanıcının beğendiği ve beğenmediği
+| Beğeniyor | Beğenmiyor |
+|---|---|
+| Karı koca ya da iki arkadaşın esprili atışması | Tek kişinin reklam gibi anlattığı düz tanıtım |
+| Farklı kişilerin seslerinin bir arada olması | Uzun video (30 sn'yi geçmesin, 15–20 sn en iyisi) |
+| Doğal, günlük konuşma dili | Çok hızlı akan, ne olduğu anlaşılmayan ekranlar |
+| Yaratıcı, göz alıcı canlandırma (3B karakter, bıyıklı robot) | Araba sürme çizimi: "bu konuda iyi değil" |
+| Uygulamanın gerçek ekranını görmek | Kafa karıştıran ters kanca ("Sakın yoruma TEST yazma") |
+| Senaryoyla boşluksuz örtüşen ses | Konuşmalar arasında uzun sessizlik |
+
+- "Menzil" tek başına yanlış anlaşılıyor; aracın kalan şarjıyla gidebileceği km olduğu açıkça söylenir.
+- Fiyat, istasyon sayısı ve özellikler canlı siteden ya da `site/*.json`'dan alınır; uydurulmaz.
+
+## Seslendirme (SpeechGenAI bağlantısı)
+- Motor `fast`, dil `tr`, `timings: true`. Önce `get_account` ile kredi görülür; harcanan ve kalan kredi kullanıcıya yazılır.
+- Kullanılan sesler: `sg-tr-celal` (tanıtım, güven veren erkek), `sg-tr-asli` (eş, enerjik kadın), `sg-tr-sarp` (inatçı, esprili koca), `sg-tr-kaya` (kalın, otoriter), `sg-tr-ozge` (sevimli karakter), `sg-tr-nihat` (belgesel anlatıcısı), `sg-tr-nadide` (anne).
+- `direction` alanına karakter, duygu ve her repliğin tonu yazılır; "her cümle ayrı replik, aralarında kısa dur" eklenir. Bir kişinin bütün replikleri tek kayıtta üretilir, sonra cümle cümle kesilir.
+- **Okunuş:** Ses metnine WattKaç "vat kaç", Google Play "Gugıl Pley" yazılır; sayılar yazıyla yazılır ("yüzde seksen"). Ekrandaki altyazıda doğru yazım kullanılır.
+- Kayıt `dinle.py` ile yazıya dökülür: yanlış okunan sözcük varsa yeniden üretilir, saniyeler sahne yerleşiminde kullanılır.
+
+## Görüntü
+- 1080×1920, h264 + aac, açık tema (beyaz/açık gri zemin; `#0F1B3D` lacivert yazı, `#FFCC14` sarı, `#0E7490` turkuaz), Plus Jakarta Sans (`site/fonts/`), logo `media/logo/wattkac-yazi-acik-zemin.png`.
+- Yazılar üstten 110 px, alttan yaklaşık 300 px içeride durur (Instagram düğmeleri). Altyazı konuşanın renginde kutuda, en çok iki satır.
+- Sonda 2–3 saniyelik kapanış: büyük logo, tek çağrı, wattkac.com.
+- Ses düzeyi yaklaşık −15 LUFS, tepe en çok −1,5 dBFS; müzik konuşurken kısılır.
+- Ekran kaydında `**/api/olay` isteği engellenir (ziyaret sayılmasın) ve kişisel bilgi görünmez.
+
+| Dosya | Ne işe yarar |
+|---|---|
+| `tanitim_20sn.cjs` | Gerçek uygulama ekranını kaydeden motor ve ortak stiller |
+| `kancali.cjs` + `kanca_cizim.js` | Çizgi film kanca + ekran kaydı + çağrı (en çok kullanılan düzen) |
+| `yol_arkadasi.cjs` | Yolda atışan iki kişi |
+| `kapida.cjs` + `kapida_sahne.js` + `kapida_ses.py` | Üç boyutlu çizgi film (three.js), ağız hareketi, müzik ve efekt |
+| `robot_testci.cjs` | Hazır video parçalarını birleştirme, altyazı, logo, kapanış |
+| `play_test.cjs`, `test_sakin.cjs` | Kısa çağrı videoları, kendi üretilen müzik |
+| `seslendir.py` | Sesi cümlelerinden kesip sessiz videoya yerleştirme |
+| `dinle.py` | Sesi saniyeleriyle yazıya dökme |
+| `varlik/muzik_neseli.mp3` | Betikle üretilmiş, telifsiz neşeli müzik (25 sn) |
+| `kuyruga.py` | Biten videoyu onay kuyruğuna yazma |
+
+- three ve esbuild depoya eklenmez; geçici klasöre kurulur. Ara dosyalar da geçici klasörde kalır.
+- Tüm videoyu çizmeden önce betiklerin `WK_KARE=1,5` seçeneğiyle birkaç kareye bakılır.
+
+## Gemini ile üretilen sahneler
+Kullanıcı sahneleri Gemini'de kendisi üretip sohbete ekleyebilir. O zaman İngilizce, sahne sahne prompt yazılır: karakter tarifi her sahnede aynen tekrarlanır, konuşmalar kısa ve Türkçe olur, "no subtitles, no on-screen text, no logos, no music" eklenir. Altyazı, logo ve müzik montajda konur. Gerçek ya da ünlü birine benzeyen karakter yapılmaz. Açıklamaya "🎬 Sahneler yapay zekâ ile üretildi." yazılır.
+
+## Teslimden önce kontrol
+1. Videodan kareler alınıp bakılır: taşan yazı, birbirini örten kutu, yanlış fiyat.
+2. Son video `dinle.py` ile dinlenir: sözler tam mı, altyazıyla aynı mı?
+3. Süre, ses düzeyi ve görüntü ile sesin aynı uzunlukta olduğu ölçülür.
+
+## Onay paneline koyma
+1. Güncel `origin/main`'den dal açılır; boş saat `queue/`'dan seçilir (varsayılan 19:00, aynı gün aynı konuda iki video olmaz).
+2. Açıklama: ilk satır kanca, kısa metin, çağrı, hashtag'lerden önce `CLAUDE.md`'deki "ℹ️ Reklam veya işbirliği değildir…" satırı.
+3. `python3 tools/ozel/video/kuyruga.py video.mp4 <ad> 2027-01-05T19:00 "Başlık (sesli, 18 sn)" aciklama.txt 1200`
+4. `python3 tools/veri_kontrol.py` 0 hata vermeli. Commit, `git push origin HEAD:main`; reddedilirse fetch + rebase + yeniden push (otomatik işler de main'e yazıyor).
+5. `https://mehmetacan.github.io/wattkac/reels/<dosya>` 200 verince (1–2 dk) kullanıcıya başlık, saat ve açıklama yazılır. Onay ve saat değişikliği kullanıcıdadır.

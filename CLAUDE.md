@@ -80,6 +80,7 @@ Günlük tarama her çalıştığında, değişiklik olmasa bile:
 - Instagram gönderileri, hikâyeler ve videolar açık (beyaz/açık gri) temayla hazırlanır; koyu lacivert tema kullanılmaz. Örnek: geri bildirim teşekkür videosu (açık zemin, koyu lacivert yazı kartları, sarı ve turkuaz marka renkleri, Plus Jakarta Sans).
 - Logo (1 Aralık 2026, kullanıcı kararı): Kampanya sahibinin logosu kapakta büyük ve sayfanın ortasında olur; köşeye konmaz (köşedeki logo Instagram profil ızgarasında görünmüyor). Örnek: `tools/ozel/aralik_2026_12_otopriz.mjs`.
 - Reels ve özel gönderiler (28 Aralık 2026, kullanıcı kararı): Claude aboneliği sona erdiği için günlük tarama, Instagram aday takibi, tekil gönderi, toplu liste/tablo ve Reels video üretiminin tamamı Gemini/Antigravity tarafından yürütülür. Reels videoları `tools/gonderi/reels_uret.mjs` (`tools/gonderi/reels_ses.py` + `ffmpeg` + Playwright) ile açık temada 1080×1920 30 fps H.264/AAC MP4 olarak `docs/reels/` altına üretilir ve `queue/` içine `"durum": "bekliyor"` ile bırakılır.
+- Video sohbeti (30 Aralık 2026, kullanıcı kararı): Kullanıcı ayrı bir Claude sohbetinde de Reels videosu ürettirir; o sohbet `tools/ozel/video/REHBER.md`'ye uyar.
 
 ## Açıklama metni
 - Her gönderi ve Reels açıklamasında hashtag'lerden önce şu satır bulunur: "ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz."
