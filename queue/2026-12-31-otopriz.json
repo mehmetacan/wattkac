@@ -14,9 +14,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18132910754313079",
   "hata": null,
   "id": "otopriz_1231_post",
   "tip": "karusel",
@@ -35,7 +35,8 @@
     "y": 0.23
    }
   ],
-  "aciklama": "🎄 OtoPriz'den yılbaşına özel iki günlük DC indirim!\n\n📅 31 Aralık 2026: tüm DC istasyonlarda %26 indirim → 13,90 yerine 10,29 TL/kWh\n📅 1 Ocak 2027: tüm DC istasyonlarda %27 indirim → 13,90 yerine 10,15 TL/kWh\n📍 Adana'daki DC istasyonlarda bir puan fazla: 31 Aralık %27 (10,15 TL), 1 Ocak %28 (10,01 TL)\n\n💰 Örnek (50 kWh DC şarj): 695 TL yerine 31 Aralık'ta 514,30 TL (≈181 TL cebinde), 1 Ocak'ta 507,35 TL (≈188 TL cebinde).\n\n⚠️ İndirim yalnızca DC şarj istasyonlarında geçerli (standart DC tarife: 13,90 TL/kWh).\n\nOtoPriz istasyonlarını haritada gör: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Adana'daki elektrikli araç sahibi arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+  "aciklama": "🎄 OtoPriz'den yılbaşına özel iki günlük DC indirim!\n\n📅 31 Aralık 2026: tüm DC istasyonlarda %26 indirim → 13,90 yerine 10,29 TL/kWh\n📅 1 Ocak 2027: tüm DC istasyonlarda %27 indirim → 13,90 yerine 10,15 TL/kWh\n📍 Adana'daki DC istasyonlarda bir puan fazla: 31 Aralık %27 (10,15 TL), 1 Ocak %28 (10,01 TL)\n\n💰 Örnek (50 kWh DC şarj): 695 TL yerine 31 Aralık'ta 514,30 TL (≈181 TL cebinde), 1 Ocak'ta 507,35 TL (≈188 TL cebinde).\n\n⚠️ İndirim yalnızca DC şarj istasyonlarında geçerli (standart DC tarife: 13,90 TL/kWh).\n\nOtoPriz istasyonlarını haritada gör: wattkac.com\n\nYılbaşı yolculuğu için kaydet 🔖 Adana'daki elektrikli araç sahibi arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#otopriz #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+  "paylasim_zamani": "2026-12-30T20:30:03+00:00"
  },
  {
   "grup": "2026-12-31-otopriz",
