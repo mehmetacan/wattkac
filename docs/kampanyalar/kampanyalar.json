@@ -1113,6 +1113,30 @@
       "name": "Otopriz",
       "own": [
         {
+          "big": "DC'de %26 indirim",
+          "kisa": "31 Aralık'ta",
+          "herkese": true,
+          "det": "Tüm Otopriz DC istasyonlarında 31 Aralık'ta %26 (13,90 → 10,29 TL/kWh; Adana'da %27 → 10,15)",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+          "bas": "2026-12-31",
+          "bit": "2026-12-31",
+          "kosul": "31 Aralık 2026 günü tüm Otopriz DC şarj istasyonlarında %26 indirim (Adana'daki DC istasyonlarda %27). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+          "eklendi": "2026-12-30"
+        },
+        {
+          "big": "DC'de %27 indirim",
+          "kisa": "1 Ocak'ta",
+          "herkese": true,
+          "det": "Tüm Otopriz DC istasyonlarında 1 Ocak'ta %27 (13,90 → 10,15 TL/kWh; Adana'da %28 → 10,01)",
+          "son": "1 Ocak",
+          "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+          "bas": "2027-01-01",
+          "bit": "2027-01-01",
+          "kosul": "1 Ocak 2027 günü tüm Otopriz DC şarj istasyonlarında %27 indirim (Adana'daki DC istasyonlarda %28). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+          "eklendi": "2026-12-30"
+        },
+        {
           "big": "%30 indirim",
           "kisa": "Seçili istasyonlarda",
           "det": "45 ilde 94 seçili istasyonda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
