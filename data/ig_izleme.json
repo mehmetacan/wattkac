@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40007
+   "takipci": 40010
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27515
+   "takipci": 27516
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11109
+   "takipci": 11110
   },
   "ovolt.tr": {
    "goruldu": [
@@ -156,7 +156,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16098
+   "takipci": 16101
   },
   "chargesquare": {
    "goruldu": [
@@ -263,7 +263,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4167
+   "takipci": 4170
   },
   "zes_net": {
    "goruldu": [],
@@ -297,7 +297,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12224
+   "takipci": 12230
   },
   "otopriz": {
    "goruldu": [
@@ -352,13 +352,14 @@
     "18090209294528026",
     "18114252143623539",
     "18128721055796862",
-    "18145455322659645"
+    "18145455322659645",
+    "18003847467061319"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189612
+   "takipci": 189614
   },
   "aksasarj": {
    "goruldu": [
@@ -443,7 +444,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32254
+   "takipci": 32256
   },
   "esarj": {
    "goruldu": [
@@ -501,7 +502,8 @@
     "17925596613467131",
     "18134103743296312",
     "18057462431596774",
-    "18127118366057606"
+    "18127118366057606",
+    "18120292367129825"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
@@ -655,13 +657,14 @@
     "18226306381348740",
     "18662872543050339",
     "18133148866808120",
-    "18125366902974112"
+    "18125366902974112",
+    "18082592537749597"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232175
+   "takipci": 232178
   },
   "qnb": {
    "goruldu": [],
