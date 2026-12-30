@@ -2096,6 +2096,22 @@
    "durum": "islendi",
    "sonuc": "Varr resmi Instagram duyurusu (31 Aralık 2026 – 1 Ocak 2027 23.59, tüm istasyonlarda AC fiyatına DC 9,90 TL/kWh) → kampanyalar.json varr own (kontrol: true), gönderi queue/2026-12-31-varr.json.",
    "isleme": "2026-12-29T23:25:00+03:00"
+  },
+  {
+   "id": "18127118366057606",
+   "kullanici": "otowattcharging",
+   "kurum": "Otowatt",
+   "tur": "resmi",
+   "zaman": "2026-12-30T07:30:05+00:00",
+   "eklendi": "2026-12-30T07:38:14+00:00",
+   "permalink": "https://www.instagram.com/reel/DhkHpkzOwja/",
+   "medya_turu": "VIDEO",
+   "metin": "2026, Otowatt için yeniliklerle, gelişimle ve birlikte başardığımız birçok adımla dolu bir yıl oldu.\n\nElektrikli mobiliteye değer katmaya, altyapımızı geliştirmeye ve geleceğe doğru ilerlemeye devam ediyoruz.\n\nBirlikte daha nice yeniliklere!\n\n#Otowatt #YeniYılaMerhaba",
+   "medya": [
+    "media/ig_adaylar/18127118366057606_1.jpg"
+   ],
+   "durum": "yeni",
+   "sonuc": null
   }
  ]
 }
