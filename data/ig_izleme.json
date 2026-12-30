@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40079
+   "takipci": 40080
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -64,7 +64,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27593
+   "takipci": 27595
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -93,7 +93,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9674
+   "takipci": 9673
   },
   "astorsarj": {
    "goruldu": [
@@ -116,7 +116,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11119
+   "takipci": 11120
   },
   "ovolt.tr": {
    "goruldu": [
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189761
+   "takipci": 189764
   },
   "aksasarj": {
    "goruldu": [
@@ -455,7 +455,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32281
+   "takipci": 32282
   },
   "esarj": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232180
+   "takipci": 232179
   },
   "qnb": {
    "goruldu": [],
