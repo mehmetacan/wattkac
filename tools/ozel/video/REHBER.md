@@ -47,6 +47,7 @@ Yalnızca video hazırlanan Claude sohbetleri için. Önce `CLAUDE.md`, sonra bu
 | `kapida.cjs` + `kapida_sahne.js` + `kapida_ses.py` | Üç boyutlu çizgi film (three.js), ağız hareketi, müzik ve efekt |
 | `pazar.cjs` + `pazar_sahne.js` + `pazar_ekran.cjs` | "Şarj Pazarı": üç boyutlu pazarcı istasyonlar, Faz, gerçek ekran |
 | `mola.cjs` + `mola_sahne.js` + `mola_ekran.cjs` | "Sen de doy": boş istasyonda bekleyen ile lokantada yiyen; süre karşılaştırması |
+| `cizgi_ses.py` | `pazar` ve `mola` için replikleri dizme, müzik, efekt, ağız ve sahne saatleri (`zaman.json`) |
 | `cizgi_ortak.js` | Yeni üç boyutlu videolar için ortak parçalar: ışık, konuşan istasyon, insan, Faz, araba |
 | `robot_testci.cjs` | Hazır video parçalarını birleştirme, altyazı, logo, kapanış |
 | `play_test.cjs`, `test_sakin.cjs` | Kısa çağrı videoları, kendi üretilen müzik |
