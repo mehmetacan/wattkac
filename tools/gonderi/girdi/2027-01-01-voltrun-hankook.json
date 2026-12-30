@@ -1,0 +1,50 @@
+{
+  "grup": "2027-01-01-voltrun-hankook",
+  "tur": "istasyon",
+  "kurum": "voltrun",
+  "ad": "Voltrun",
+  "logo": "voltrun.svg",
+  "logo_genislik": 620,
+  "chip": "Hankook EV lastiği alana · Voltrun",
+  "baslik": "3.000 TL şarj kuponu",
+  "vurgu": "31 Ocak 2027'ye kadar",
+  "kutular": [
+    [
+      "4 adet EV lastiği",
+      "Hankook iON veya Ventus S1 evo3 EV"
+    ],
+    [
+      "≈215 kWh DC şarj",
+      "13,90 TL/kWh tarife · AC'de ≈275 kWh"
+    ],
+    [
+      "30 gün içinde form",
+      "kod son tanımlama: 28 Şubat 2027"
+    ]
+  ],
+  "metin": "Yetkili satıcıdan tek faturada <b>4 Hankook EV lastiği</b> al, faturayı 30 gün içinde <b>voltrun.com</b>'da yükle; <b>3.000 TL</b> kupon SMS ile gelsin. Yalnızca Voltrun istasyonlarında geçerli.",
+  "kaynak_notu": "voltrun.com resmi kampanya sayfası (30 Aralık 2026) ve Voltrun tarifesi (AC 10,90 · DC 13,90 TL/kWh). Bireysel alımlarda, roaming hariç.",
+  "dogrulandi": true,
+  "kaynaklar": [
+    {
+      "ad": "Voltrun: Lastiğin Hankook'tan, Enerjin Voltrun'dan!",
+      "url": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
+      "tur": "resmi"
+    }
+  ],
+  "instagram": "voltrunnet",
+  "gonderi_zamani": "2027-01-01T10:00:00+03:00",
+  "hikaye_zamani": "2027-01-01T12:00:00+03:00",
+  "kuyruk_basligi": "Voltrun × Hankook: 4 EV lastiğine 3.000 TL şarj kuponu",
+  "alt": "Voltrun logosu ve '3.000 TL şarj kuponu' başlığı. 31 Ocak 2027'ye kadar yetkili satıcıdan tek faturada 4 adet Hankook iON veya Ventus S1 evo3 EV lastiği alanlara Voltrun istasyonlarında geçerli 3.000 TL şarj kuponu. DC 13,90 tarifede yaklaşık 215 kWh, AC 10,90 tarifede yaklaşık 275 kWh şarj.",
+  "aciklama": "🛞 Hankook EV lastiği alana 3.000 TL Voltrun şarj kuponu hediye!\n\n📅 Son alım tarihi: 31 Ocak 2027 (kupon son tanımlama: 28 Şubat 2027)\n🎁 4 adet Hankook iON veya Ventus S1 evo3 EV lastiğine 3.000 TL Voltrun şarj bakiyesi\n⚡ Voltrun tarifesiyle (DC 13,90 · AC 10,90 TL/kWh) yaklaşık 215 kWh DC veya 275 kWh AC şarj!\n\n📲 Nasıl yararlanılır?\n1. Yetkili satıcıdan veya yetkili online kanaldan tek faturada 4 EV lastiği al.\n2. Fatura tarihinden en geç 30 gün içinde voltrun.com'daki kampanya formuna faturanı yükle.\n3. Onaydan sonra en geç 7 iş günü içinde SMS ile gelen kodu Voltrun > Puanlarım&İndirimlerim'den tanımla.\n\n⚠️ Yalnızca bireysel (nihai) kullanıcılar için, Voltrun istasyonlarında geçerlidir (roaming hariç). Stoklarla sınırlıdır.\n\nVoltrun istasyonlarını haritada gör: wattkac.com\n\nLastik değiştirecek arkadaşına gönder 👇 Kaydetmeyi unutma 🔖",
+  "hashtagler": [
+    "voltrun",
+    "hankook",
+    "şarjkampanyası",
+    "elektrikliaraç",
+    "şarj",
+    "şarjistasyonu",
+    "wattkac"
+  ]
+}

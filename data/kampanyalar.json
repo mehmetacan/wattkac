@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
   "guncelleme": "2026-12-30",
-  "son_kontrol": "2026-12-28",
+  "son_kontrol": "2026-12-30",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -1076,6 +1076,20 @@
           "bit": "",
           "kosul": "Yalnızca Voltrun üyeleri; kullanıcı iki istasyon seçer, seçilen istasyonlar 3 ay değiştirilemez; indirim yalnızca seçilen istasyonlarda (AC %15, DC %5); başka kampanyalarla birleşmez. Resmi sayfada bitiş tarihi yok.",
           "eklendi": "2026-12-02"
+        },
+        {
+          "big": "3.000 TL şarj kuponu",
+          "kisa": "Hankook lastik alana",
+          "marka": "Hankook",
+          "herkese": false,
+          "det": "4 adet Hankook EV lastiği alana 3.000 TL Voltrun şarj kuponu (≈215 kWh DC)",
+          "son": "31 Ocak",
+          "link": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
+          "bas": "2026-10-01",
+          "bit": "2027-01-31",
+          "join": "Fatura tarihinden 30 gün içinde voltrun.com kampanya formunu doldur; SMS kodu Voltrun › Puanlarım&İndirimlerim'den tanımlanır",
+          "kosul": "01.10.2026 – 31.01.2027 arasında yetkili satıcı veya yetkili online satış kanallarından tek faturada 4 adet Hankook iON veya Ventus S1 evo3 EV lastiği alan nihai (bireysel) kullanıcılara 3.000 TL Voltrun şarj kuponu. Fatura tarihinden en geç 30 gün içinde katılım formu doldurulur; onaydan en geç 7 iş günü içinde SMS ile kod gönderilir. Son tanımlama tarihi 28.02.2027. Yalnızca Voltrun istasyonlarında geçerlidir, roaming hariç; nakde çevrilemez, devredilemez, başka promosyonla birleştirilemez. Kaynak: voltrun.com resmi kampanya sayfası (30 Aralık 2026).",
+          "eklendi": "2026-12-30"
         }
       ],
       "banks": [
