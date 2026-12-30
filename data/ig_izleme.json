@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40075
+   "takipci": 40079
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -64,7 +64,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27589
+   "takipci": 27593
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -116,7 +116,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11118
+   "takipci": 11119
   },
   "ovolt.tr": {
    "goruldu": [
@@ -325,7 +325,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7092
+   "takipci": 7093
   },
   "voltrun": {
    "goruldu": [],
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189758
+   "takipci": 189761
   },
   "aksasarj": {
    "goruldu": [
@@ -455,7 +455,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32282
+   "takipci": 32281
   },
   "esarj": {
    "goruldu": [
@@ -476,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23711
+   "takipci": 23712
   },
   "voltrunnet": {
    "goruldu": [
@@ -628,7 +628,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1517
+   "takipci": 1518
   },
   "beefullcom": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232182
+   "takipci": 232180
   },
   "qnb": {
    "goruldu": [],
