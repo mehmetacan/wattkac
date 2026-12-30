@@ -2286,8 +2286,9 @@
         "media/ig_adaylar/18257327179309688_1.jpg",
         "media/ig_adaylar/18257327179309688_2.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "dogrulanamadi",
+      "sonuc": "Keşif derleme tablosu: listedeki çoğu kampanya zaten veride; yeni Otopriz 31 Aralık %26 / 1 Ocak %27 (Adana %27/%28) ve Eşarj %20 iddiaları resmi sitede/hesapta doğrulanamadığı için eklenmedi.",
+      "isleme": "2026-12-30T19:25:00+03:00"
     },
     {
       "id": "18424569253088475",
@@ -2302,8 +2303,9 @@
       "medya": [
         "media/ig_adaylar/18424569253088475_1.jpg"
       ],
-      "durum": "yeni",
-      "sonuc": null
+      "durum": "ilgisiz",
+      "sonuc": "Astor Şarj 2027 yeni yıl kutlama videosu; kampanya değil.",
+      "isleme": "2026-12-30T19:25:00+03:00"
     },
     {
       "id": "18476742580189306",
