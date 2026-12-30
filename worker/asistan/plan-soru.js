@@ -34,12 +34,23 @@ const SUZGEC = ["cevre", "ag", "agHaric", "uygulama", "banka", "ara"]
 /** Başka bir istek de taşıyan cümle (yer, ağ, şarj miktarı, varış) yalnızca bilgi sorusu değildir. */
 const yalnizSoru = k => !SUZGEC.some(a => k[a].length) && [k.varis, k.yer, k.kwh, k.sarj].every(v => v === null)
 
-/** Plana dair bilgi sorusunun komutu; değilse null. Yapay zekâya gidilmez. */
-export function planBilgisi(metin) {
+/** "Öbür güzergâhtan gidelim": siraNo 0, seçili olmayan sıradaki güzergâh. */
+const OBUR_YOL =
+  / (?:diger|obur|oteki|baska|farkli|alternatif)(?: bir)? (?:guzergah\w*|rota\w*|yol(?:u|da|dan|a)?)(?= )(?!.* (?:var|varmi)(?= ))/
+/** "Konya'dan geçmeyelim". */
+const KACIN =
+  / (?:(?:gec|gir)me(?:yelim|yeyim|yeyin|den|sin)?|ugrama(?:yalim|yayim|dan|sin)?|(?:gecmek|girmek|ugramak) istemi\w*)(?= )/
+const sehri = k => k.ara[0] ?? k.yer ?? k.varis ?? k.baslangic
+
+/** Yalnızca plana dair söz: bilgi sorusu, öbür güzergâh ya da geçilmek istenmeyen şehir; değilse null. Yapay zekâya gidilmez. */
+export function planSozu(metin) {
   const { s } = hazirla(metin)
+  const k = yerelAnla(metin, { yol: true, plan: true }).komut
   const bilgi = BILGI.find(([, r]) => r.test(s))?.[0]
-  if (!bilgi || !yalnizSoru(yerelAnla(metin, { yol: true, plan: true }).komut)) return null
-  return { ...bosKomut(), niyet: "PLAN_INFO", bilgi }
+  if (bilgi && yalnizSoru(k)) return { ...bosKomut(), niyet: "PLAN_INFO", bilgi }
+  if (OBUR_YOL.test(s) && yalnizSoru(k)) return { ...bosKomut(), niyet: "PLAN_ROUTE", siraNo: 0 }
+  if (KACIN.test(s) && sehri(k) && !k.cevre.length) return { ...bosKomut(), niyet: "REMOVE_STOP", ara: [sehri(k)] }
+  return null
 }
 
 const SORU =
@@ -60,9 +71,47 @@ const kosullu = k => [k.cevre, k.ag, k.agHaric, k.uygulama].some(l => l.length) 
 /** Aranan istasyon mu; "yakınımdaki" yolu değil bulunulan çevreyi, yer adı orayı anlatır. */
 const yoldaMi = (k, s) => ARANAN.has(k.niyet) && k.siraNo === null && !k.varis && !k.yer && !CEVREMDE.test(s)
 
-/** Açık planda arama: istasyonlar yol üstünde aranır, plan değişmez. durakta: önce planın kendi duraklarına bakılır. */
+const YOL_SECIMI = / (?:guzergah\w*|rota\w*|yol(?:u|da|dan|un)?)(?= )/
+/** "İkinci güzergâhta Domino's var mı": yer bütün güzergâhlarda aranır, karşılaştırması plan ekranındadır. */
+const guzergahta = (k, s) => k.cevre.length > 0 && / guzergah\w*(?= )/.test(s)
+/** "İkinci güzergâhı seç": sıra durağın değil yolundur. */
+const guzergahSecimi = (k, s) => k.siraNo !== null && YOL_SECIMI.test(s) && !/ (?:dura[kg]|istasyon)\w*(?= )/.test(s)
+
+const CIKSIN = / (?:cikar\w*|kaldir\w*|sil\w*|iptal\w*|vazgec\w*)(?= )/
+/** "Afyon'dan gidelim": plan açıkken başlangıç değil, geçilecek yer. */
+const YOLUNDAN = / (?:gidelim|gideyim|gitmek|gitsek|gitsem)(?= )/
+const MOLADA = / (?:mola\w*|yemek|yiy\w*|kahve|icel\w*|icmek|dinlen\w*|dur(?:alim|mak|ayim)|sarj (?:ol|ed|et)\w*)(?= )/
+const LISTELE = / (?:istasyonlar\w*|goster\w*|listele\w*|hangi\w*|var)(?= )/
+/** "Afyon'dan gidelim" denen yer; yolculuğun kendisi anlatılıyorsa null. */
+const yolundaki = (k, s) => (!k.varis && k.sarj === null && YOLUNDAN.test(s) ? k.baslangic : null)
+const adiGecen = (k, yolundan) => (k.ara.length ? k.ara : [k.yer ?? k.varis ?? yolundan].filter(Boolean))
+const molaMi = (k, s) => Boolean(k.yer) && MOLADA.test(s) && !LISTELE.test(s)
+
+/** Planda adı geçen şehir: yoldan çıkar, orada mola ver ya da oraya uğra; haritada aranacak yerse null. */
+function sehirli(k, s) {
+  const yolundan = yolundaki(k, s)
+  const ara = adiGecen(k, yolundan)
+  if (!ara.length) return null
+  const o = { ...k, niyet: "ADD_STOP", baslangic: null, varis: null, yer: null, ara, siraNo: null, eksik: [] }
+  if (CIKSIN.test(s)) return { ...o, niyet: "REMOVE_STOP", molaYeri: null, durakta: / dura[kg]\w*(?= )/.test(s) }
+  if (molaMi(k, s)) return { ...o, molaYeri: k.yer, birDurakta: k.cevre, herDurakta: [] }
+  return k.niyet === "ADD_STOP" || yolundan ? o : null
+}
+
+/** Açık planda söylenen: şehir yola eklenir ya da çıkar, istasyon yol üstünde aranır. durakta: önce planın kendi duraklarına bakılır. */
 export function planaUygula(k, metin) {
   const { s } = hazirla(metin)
+  const sehir = sehirli(k, s)
+  if (sehir) return sehir
+  if (!k.varis && !k.yer) {
+    if (guzergahta(k, s)) return { ...k, niyet: "FIND_NEARBY_POI", siraNo: null, birDurakta: k.cevre, herDurakta: [] }
+    if (guzergahSecimi(k, s)) return { ...k, niyet: "PLAN_ROUTE" }
+  }
+  return yoldaAranan(k, s)
+}
+
+/** Planın yolunda arama ya da ekleme; plan değişmesi istenen cümle olduğu gibi kalır. */
+function yoldaAranan(k, s) {
   if (!yoldaMi(k, s) || !kosullu(k)) return k
   if (/ ekle\w*(?= )/.test(s)) return { ...k, niyet: "ADD_STOP" }
   if (!SORU.test(s) || DEGISSIN.test(s)) return k

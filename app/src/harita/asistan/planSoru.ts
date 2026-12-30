@@ -11,17 +11,20 @@ import type { Komut, YoldakiSatir } from "./istek"
 import { rotaDisi, yerSuzgeci } from "./komutSuz"
 
 const KAPAT: Sonuc = { yazi: "", kapat: true }
-const gun = (p: PlanHali, ms: number) => saat(ms, p.ay.t0)
+export const gun = (p: PlanHali, ms: number) => saat(ms, p.ay.t0)
 /** Yol boyunca nerede: takipte kalan, değilse başlangıçtan uzaklık. */
-const nerede = (p: PlanHali, pos: number) =>
+export const nerede = (p: PlanHali, pos: number) =>
   p.ilk === null ? `${adet(pos / 1000)}. km` : `${uzaklik(Math.max(0, pos - p.ilk))} sonra`
 
-type Aranan = ReturnType<typeof yerSuzgeci>
-const yerVar = ({ cevre: bit, zincir }: Aranan, s: Istasyon) =>
+export type Aranan = ReturnType<typeof yerSuzgeci>
+export const yerVar = ({ cevre: bit, zincir }: Aranan, s: Istasyon) =>
   (s.y & bit) === bit && zincir.every(z => s.z?.some(([k]) => k === z))
-const yerAdi = ({ cevre: bit, zincir }: Aranan) => [...cevre(bit).map(c => c[2]), ...zincir.map(z => ZINCIR[z][1])]
+export const yerAdi = ({ cevre: bit, zincir }: Aranan) => [
+  ...cevre(bit).map(c => c[2]),
+  ...zincir.map(z => ZINCIR[z][1]),
+]
 /** "Domino's 170 m". */
-const yerMesafe = ({ zincir }: Aranan, s: Istasyon) =>
+export const yerMesafe = ({ zincir }: Aranan, s: Istasyon) =>
   zincir.map(z => `${ZINCIR[z][1]} ${uzaklik(s.z?.find(([k]) => k === z)?.[1] ?? 0)}`)
 
 /** Yola bu kadar yakın olanlar önce; hiç yoksa yolun çevresindeki bütün istasyonlar (en çok 5,3 km). */

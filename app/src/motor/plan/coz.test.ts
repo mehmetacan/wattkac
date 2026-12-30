@@ -82,6 +82,17 @@ describe("enerji", () => {
   })
 })
 
+/** Köfteci (256) istenen 300 km'lik yolda durulanlar. */
+const molalar = (ad: Aday[], ...zorla: string[]) =>
+  coz(durum(300, ad, { bir: 256, zorla: new Set(zorla) }), "ucuz")?.dur.map(d => d.x.s.id)
+
+test("istenen yer yolun hemen başındaysa mola sayılmaz; kişinin kendi eklediği sayılır", () => {
+  const basta = yerli("basta", 5, 5, 256)
+  expect(molalar([basta, yerli("yolda", 160, 15, 256)])).toEqual(["yolda"])
+  expect(molalar([basta, aday("ara", 160, 9)])).toBeUndefined()
+  expect(molalar([basta, aday("ara", 160, 9)], "basta")).toContain("basta")
+})
+
 describe("coz", () => {
   test("menzil yetiyorsa durak yoktur", () => {
     const pl = coz(durum(100, [aday("a", 50, 10)]), "ucuz")

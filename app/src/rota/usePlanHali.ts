@@ -2,7 +2,7 @@
 import { useRef } from "react"
 import type { Kosul } from "@/lib/rotaIstegi"
 import type { PlanHali } from "@/lib/planHali"
-import type { Ayar } from "@/motor/plan"
+import type { Ayar, Yol } from "@/motor/plan"
 import type { Veri } from "@/motor/veri"
 import type { Guzergah } from "./RotaFormu"
 import type { usePlan } from "./usePlan"
@@ -23,7 +23,7 @@ type Girdi = {
 
 export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not, ilk }: Girdi): PlanHali | null {
   const onceki = useRef<(() => void) | null>(null)
-  const { yol, secim, tur, D, plan, acik, eylem } = P
+  const { yol, secim, tur, D, plan, acik, eylem, suz, dene } = P
   if (!veri || !D || !yol) return null
   const { degistir, durakCikar: cikar, haric, turSec, durakEkle, durakAc } = eylem
   const sakla = () => {
@@ -46,6 +46,9 @@ export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim,
     return !!f
   }
   const islem = {
+    dene,
+    yolKoy: (y: Yol) => eylem.yolKoy(y, true),
+    araKoy: g.ara.koy,
     degistir,
     cikar,
     durakEkle,
@@ -59,5 +62,5 @@ export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim,
     geri,
     not,
   }
-  return { st: veri.st, K: veri.motor, fiyat: veri.fiyat, ilk, D, plan, tur, ay, kosul, acik, ...islem }
+  return { st: veri.st, K: veri.motor, fiyat: veri.fiyat, ilk, D, plan, tur, ay, kosul, acik, suz, ...islem }
 }

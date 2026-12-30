@@ -49,7 +49,7 @@ export type Komut = {
   kampanya: boolean
   sira: "yakin" | "ucuz" | "pahali" | "guc" | "kamp" | null
   tercih: "ucuz" | "hizli" | null
-  /** "ikinciyi" → 2. */
+  /** "ikinciyi" → 2; açık planda 0: öbür güzergâh. */
   siraNo: number | null
   /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
   git: boolean
@@ -86,13 +86,20 @@ export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean })
     .then(r => r.json())
     .catch(() => ({}))
 
+/** Yanıt gelene dek plan yenilendi (gerçek sapmalar geldi, durak değişti). */
+export const PLAN_DEGISTI = "Bu sırada planın güncellendi. Bir daha gönder, yeni plana göre bakayım."
+
 /** Planın yolundaki istasyon; sec: planda olanın durağını açar, olmayanı durak olarak ekler. */
 export type YoldakiSatir = {
   id: string
   baslik: string
   bilgi: string
   ek: string
+  /** Plana etkisi: "yol 4 km uzuyor, 12 dk geç varıyorsun". */
+  fark?: string
   dugme: string
+  /** Düğmenin tam adı; yoksa "durak olarak ekle". */
+  is?: string
   planda: boolean
   sec: () => void
 }

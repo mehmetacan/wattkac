@@ -24,6 +24,11 @@ function karsilar({ mola, saat, bir = 0, zincir }: Durum, s: Aday["s"]) {
   if (!mola) return bir ? var_ : Number(saat !== undefined)
   return var_ === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
 }
+/** Yola çıkar çıkmaz yemek ya da kahve molası verilmez: istenen yer yolun bu kadarından sonra aranır, m. */
+const BAS_M = 30_000
+export const molaBasi = (L: number) => Math.min(BAS_M, L * 0.15)
+/** İstenen yer sayılmayan aday: kişinin eklemediği, yolun başındaki. */
+const erken = (D: Durum, x: Aday) => !!D.bir && !D.mola && !D.zorla.has(x.s.id) && x.pos < molaBasi(D.y.L)
 const molada = (v: number) => v >= MOLA[0] && v <= MOLA[1]
 
 /** her: istenen yere MOLA aralığı dışında varılsa da uğranmış sayılır. */
@@ -91,7 +96,7 @@ function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
     sx: g.gev ? 100 : ay.sx,
     sa: Math.min(ay.sa, ay.sm),
     Ep: ad.map(x => at(en.E, x.pos)),
-    yer: ad.map(x => karsilar(D, x.s)),
+    yer: ad.map(x => (erken(D, x) ? 0 : karsilar(D, x.s))),
     menzil: (kwh / (en.taban * 0.7)) * 1000 * 1.3,
     sureT,
     S,

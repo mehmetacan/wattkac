@@ -12,7 +12,7 @@ import { bosKomut, eskiBicim, komutTemizle } from "./asistan/sema.js"
 import { ILETI, bilmez, planSiniri, sozler } from "./asistan/sozler.js"
 import { sayfaBul } from "./asistan/sayfa.js"
 import { acikYola, listeye, olcut } from "./asistan/liste.js"
-import { planBilgisi, planaUygula } from "./asistan/plan-soru.js"
+import { planSozu, planaUygula } from "./asistan/plan-soru.js"
 import { tamamla } from "./asistan/tamamla.js"
 import { yanitiBirlestir, yerelAnla } from "./asistan/yerel.js"
 import { cloudflareYz } from "./asistan/yz.js"
@@ -89,9 +89,9 @@ function sayfaYaniti(metin, env, ctx, bas) {
 /** Plan soruları ve planda arama (s: 3): önceki istemci bu niyetleri tanımaz. */
 const PLAN_SURUM = 3
 
-/** Plana dair bilgi sorusu: yanıtı plan ekranındaki sayılardan verilir. */
+/** Yalnızca açık plana dair söz: yanıtı plan ekranındaki sayılardan ve yollardan verilir. */
 function bilgiYaniti(metin, env, ctx, { b, bas }) {
-  const komut = b.plan === true && b.s >= PLAN_SURUM ? planBilgisi(metin) : null
+  const komut = b.plan === true && b.s >= PLAN_SURUM ? planSozu(metin) : null
   if (!komut) return null
   say(env, ctx, { kaynak: "yerel", komut }, bas)
   return json({ ok: true, komut, kaynak: "yerel" })

@@ -1,13 +1,16 @@
 // Rota planı açıkken söylenenler: durağı değiştirme ve çıkarma, "yoldayım", bu planın tercihleri ve geri alma.
 import type { PlanHali } from "@/lib/planHali"
+import { fold } from "@/lib/metin"
 import { kosulKat } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
 import { alternatif, coz, type Alt, type Durak } from "@/motor/plan"
 import { farkYazisi } from "@/rota/metin"
 import { tamAd } from "./baska"
 import { PROFIL_BOS, type Sonuc } from "./calistir"
-import type { Komut } from "./istek"
+import { PLAN_DEGISTI, type Komut } from "./istek"
 import { durumBekle, rotaDisi } from "./komutSuz"
+import { molaSec } from "./planMola"
+import { guzergahKoy, sehirCikar, sehirEkle } from "./planYol"
 import { bilgi, durakGoster, yoldaAra, yoldanEkle } from "./planSoru"
 import { planAyari } from "./taslak"
 import type { Devir } from "./yolUstu"
@@ -56,7 +59,7 @@ async function degistir(k: Komut, p: PlanHali, gecerli: () => boolean): Promise<
   const disi = new Set(rotaDisi(k, p))
   const l = alternatif(p.D, b.i, p.plan, turu(k) ?? p.tur).filter(o => !disi.has(o.x.s.id))
   await durumBekle(l.map(o => o.x.s))
-  if (!gecerli()) return KAPAT
+  if (!gecerli()) return PLAN_DEGISTI
   const y = uygunu(p, b.z, l)
   if (!y) return "Bu durağın yakınında plana uyan başka istasyon bulunamadı."
   p.sakla()
@@ -162,25 +165,55 @@ async function ayarla(k: Komut, p: PlanHali, _: () => boolean, olcut = "Bu"): Pr
   return KAPAT
 }
 
+/** Yalnızca "yolda bir kez şurada durayım" dendi: başka tercih de söylendiyse hepsi birlikte plana uygulanır. */
+function yalnizMola(k: Komut, p: PlanHali) {
+  const d = degisen(k, p)
+  // "10 km uzasa da olur" seçeneklerin sınırıdır
+  const { sap: _, kesin: __, ...ayar } = d?.ayar ?? {}
+  const baska = !d || d.haric.length > 0 || !!d.tur || Object.keys(ayar).length > 0
+  return k.birDurakta.length > 0 && !k.herDurakta.length && k.molaSaat === null && k.sarj === null && !baska
+}
+
+/** Yolculuğa dair istek: güzergâh seçimi, istenen yerde mola ya da tercih değişikliği. */
+function yolculuk(k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) {
+  if (k.niyet === "PLAN_ROUTE" && k.siraNo !== null) return guzergahKoy(k, p, gecerli)
+  return yalnizMola(k, p) ? molaSec(k, p, gecerli) : ayarla(k, p, gecerli, olcut)
+}
+
 const ISLEV: Record<string, (k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) => Cevap | Promise<Cevap>> =
   {
     REPLACE_STATION: degistir,
     REMOVE_STOP: cikar,
     FOLLOW_UP: geri,
-    PLAN_ROUTE: ayarla,
-    SEARCH_ALONG_ROUTE: ayarla,
-    FILTER_STATIONS: ayarla,
+    PLAN_ROUTE: yolculuk,
+    SEARCH_ALONG_ROUTE: yolculuk,
+    FILTER_STATIONS: yolculuk,
     SORT_STATIONS: ayarla,
-    FIND_NEARBY_POI: ayarla,
+    FIND_NEARBY_POI: yolculuk,
     PLAN_INFO: bilgi,
     LIST_ON_ROUTE: yoldaAra,
     ADD_STOP: yoldanEkle,
     STATION_DETAILS: durakGoster,
   }
 
+const ayniAd = (ad: string, y: { ad: string }) => fold(ad.split(",")[0]) === fold(y.ad)
+/** "Ankara'ya giderken Afyon'a da uğrayalım", plan zaten Ankara'ya: yeni yolculuk değil, bu planda değişikliktir. */
+export function planaGore(k: Komut, { D }: PlanHali): Komut {
+  const [bas, son] = [D.y.nok[0], D.y.nok[D.y.nok.length - 1]]
+  const buYolculuk = k.varis && ayniAd(k.varis, son) && (!k.baslangic || ayniAd(k.baslangic, bas))
+  if (!buYolculuk || k.sarj !== null || !(k.ara.length || k.birDurakta.length)) return k
+  return { ...k, varis: null, baslangic: null, niyet: k.ara.length ? "ADD_STOP" : "FIND_NEARBY_POI" }
+}
+
+/** Adı geçen şehre dair istekler. */
+const SEHIR: Record<string, typeof sehirEkle | undefined> = { ADD_STOP: sehirEkle, REMOVE_STOP: sehirCikar }
+
 /** Komutu açık planda çalıştırır; plan ekranının işi değilse (başka yolculuk, fiyat sorusu) null. */
-export const planKomut = (k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) =>
-  k.varis || k.yer || k.ara.length ? null : (ISLEV[k.niyet]?.(k, p, gecerli, olcut) ?? null)
+export function planKomut(k: Komut, p: PlanHali, gecerli: () => boolean, olcut?: string) {
+  if (k.varis || k.yer) return null
+  if (k.ara.length) return SEHIR[k.niyet]?.(k, p, gecerli) ?? null
+  return ISLEV[k.niyet]?.(k, p, gecerli, olcut) ?? null
+}
 
 const YOLDA = new Set(["SEARCH_ALONG_ROUTE", "RESET_FILTERS"])
 /** Haritadaki yolun gösteremediği plan koşulu var mı: ara durak, çıkarılan ya da eklenen istasyon, durak koşulu. */

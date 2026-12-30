@@ -306,13 +306,18 @@
     font-size: 0.92rem;
   }
 
+  & em {
+    font-weight: 600;
+    font-style: normal;
+  }
+
   & small {
     color: var(--muted-foreground);
     font-size: 0.78rem;
   }
 
   & button {
-    grid-area: 1 / 2 / span 3;
+    grid-area: 1 / 2 / span 4;
     min-block-size: 2.75rem;
     padding-inline: 1.1rem;
     border-radius: 1rem;

@@ -101,12 +101,12 @@ export function adaylar(y: Yol, st: Istasyon[], o: Secim): Aday[] {
   return l
 }
 
-/** Plana kişinin eklediği istasyon: sapma ve güç sınırına bakılmadan, yol sırasındaki yerine. */
-export function adayEkle(D: Durum, s: Istasyon, fiyat: Secim["fiyat"]): Durum {
+/** Plana kişinin eklediği istasyon: sapma ve güç sınırına bakılmadan, yol sırasındaki yerine. sapC: bilinen gerçek sapmalar. */
+export function adayEkle(D: Durum, s: Istasyon, fiyat: Secim["fiyat"], sapC: SapC = new Map()): Durum {
   const zorla = new Set(D.zorla).add(s.id)
   const haric = new Set([...D.haric].filter(id => id !== s.id))
   if (D.ad.some(x => x.s.id === s.id)) return { ...D, zorla, haric }
-  const yeni = adaylar(D.y, [s], { fiyat, ay: D.ay, sapC: new Map(), suz: null, zor: zorla })
+  const yeni = adaylar(D.y, [s], { fiyat, ay: D.ay, sapC, suz: null, zor: zorla })
   return { ...D, zorla, haric, ad: [...D.ad, ...yeni].toSorted((a, b) => a.pos - b.pos) }
 }
 
@@ -143,6 +143,8 @@ type SapmaIstegi = {
   /** Yoldan en fazla sapma, km. */
   sap: number
   istenen: Istenen
+  /** Kişinin eklediği duraklar: sınıra bakılmadan sorulur. */
+  zor?: Set<string>
   sapC: SapC
   haber: (kalan: number) => void
   sinyal: AbortSignal
@@ -150,7 +152,9 @@ type SapmaIstegi = {
 
 /** Adayların gerçek sapması (40'lık gruplar, aynı anda 3 istek); her grup bitince kalan grup sayısı bildirilir. */
 export async function sapmaAl(y: Yol, st: Istasyon[], o: SapmaIstegi) {
-  const iste = st.filter(s => ilkSuz(y, s, sapmaSiniri(s, o.sap, o.istenen)) && !o.sapC.has(s.id))
+  const sorulur = (s: Istasyon) =>
+    o.zor?.has(s.id) ? y.m.has(s.id) : ilkSuz(y, s, sapmaSiniri(s, o.sap, o.istenen)) !== null
+  const iste = st.filter(s => !o.sapC.has(s.id) && sorulur(s))
   if (!iste.length) return
   const gr: Istasyon[][] = []
   for (let i = 0; i < iste.length; i += SAPMA_GRUP) gr.push(iste.slice(i, i + SAPMA_GRUP))

@@ -1,18 +1,11 @@
 // Planı kuran işlemler: "Planla", güzergâh seçimi ve yolda yeniden planlama ("Yoldayım").
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { KOSULSUZ, rotaIstegiOku, rotaIstegiSil } from "@/lib/rotaIstegi"
-import { guzergahYol, ilerle, profil, yolAl, type Ayar, type Yol } from "@/motor/plan"
+import { guzergahYol, ilerle, profilli, yolHazirla, type Ayar, type Yol } from "@/motor/plan"
 import type { Arac, Veri, Yer } from "@/motor/veri"
 import { konumAl } from "./konum"
 import type { KosulOz } from "./Kosullar"
 import type { Guzergah } from "./RotaFormu"
-
-/** Noktalardan yol ve yükseklik profili; alınamazsa kullanıcıya gösterilecek hata. */
-async function yolHazirla(nok: Yer[], veri: Veri): Promise<Yol | string> {
-  const y0 = await yolAl(nok, veri.st)
-  if (!y0) return "Rota alınamadı. Bağlantını kontrol edip yeniden dene."
-  return { ...y0, pr: await profil(y0) }
-}
 
 const eksikYazisi = (b: Yer | null, arac: Arac | null) => {
   if (!b) return "Nereye gideceğini seç."
@@ -34,7 +27,7 @@ export function usePlanla({ veri, arac, g, yolKoy, ac }: Kurucu) {
   const kur = async (b: Yer, v: Veri) => {
     const bas = g.a ?? (await konumAl())
     if (typeof bas === "string") return bas
-    const y = await yolHazirla([{ ad: "Konumum", ...bas }, ...g.ara.l.flatMap(o => o.y ?? []), b], v)
+    const y = await yolHazirla([{ ad: "Konumum", ...bas }, ...g.ara.l.flatMap(o => o.y ?? []), b], v.st)
     if (typeof y === "string") return y
     yolKoy(y)
     ac()
@@ -75,7 +68,7 @@ export function useGuzergahSec(veri: Veri | null, yol: Yol | null, yolKoy: (y: Y
       if (!y0) return
       bek.current = true
       try {
-        yolKoy({ ...y0, pr: await profil(y0) })
+        yolKoy(await profilli(y0))
       } finally {
         bek.current = false
       }
@@ -101,7 +94,7 @@ export function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec, notTem
     if (typeof me === "string") return "Konumun alınamadı; kalan yol için konum izni gerekiyor."
     const gecti = ilerle(yol, me) ?? 0
     const kalan = yol.nok.slice(1, -1).filter((_, i) => yol.kum[yol.ara[i]] > gecti + 2000)
-    const y = await yolHazirla([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]], veri)
+    const y = await yolHazirla([{ ad: "Konumum", ...me }, ...kalan, yol.nok[yol.nok.length - 1]], veri.st)
     if (typeof y === "string") return y
     yolKoy(y, true)
     notTemizle()

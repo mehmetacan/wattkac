@@ -8,12 +8,12 @@ import type { PlanHali } from "@/lib/planHali"
 import { git } from "@/uygulama/yol"
 import { M } from "../cekirdek/depo"
 import { calistir, type Sonuc } from "./calistir"
-import { ULASILAMADI, asistanSor, type Komut } from "./istek"
+import { PLAN_DEGISTI, ULASILAMADI, asistanSor, type Komut } from "./istek"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Asama } from "./Asama"
 import { Onay } from "./Onay"
-import { haritaya, planKomut } from "./planKomut"
+import { haritaya, planKomut, planaGore } from "./planKomut"
 import { Karsilama } from "./Faz"
 import { FazYuz } from "./FazYuz"
 import { Yanit } from "./Yanit"
@@ -51,10 +51,19 @@ const sonaUygula = (c: Cevap): Cevap => {
   const k = c.komut
   return son && k?.cikis && !k.varis && k.sarj !== null ? { komut: { ...son, sarj: k.sarj, git: k.git } } : c
 }
-const anla = async (metin: string, plan?: PlanHali) =>
-  plan
-    ? asistanSor(metin, { yol: false, plan: true })
-    : sonaUygula(await asistanSor(metin, { yol: !!M.yol, plan: false }))
+async function anla(metin: string, plan?: PlanHali): Promise<Cevap> {
+  if (!plan) return sonaUygula(await asistanSor(metin, { yol: !!M.yol, plan: false }))
+  const c = await asistanSor(metin, { yol: false, plan: true })
+  const komut = c.komut && planaGore(c.komut, plan)
+  // Açık yolculuğa eklenen istekte çıkış şarjı yeniden sorulmaz
+  return komut === c.komut ? c : { ...c, komut, soru: undefined }
+}
+async function calisan(komut: Komut, olcut: string | undefined, s: Soz) {
+  if (!s.gecerli()) return PLAN_DEGISTI
+  s.anlasildi()
+  if (komut.varis) son = komut
+  return yap(komut, olcut, s).catch(() => ULASILAMADI)
+}
 /** Cümle anlaşılır ve çalıştırılır; bilgi eksikse yalnızca sorusu döner. */
 async function cevapla(s: Soz) {
   const { metin, gecerli, plan } = s
@@ -66,10 +75,8 @@ async function cevapla(s: Soz) {
     return { r: { yazi: "", kapat: true } }
   }
   if (yazi) return { r: { yazi } }
-  if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru, secenek }
-  s.anlasildi()
-  if (komut.varis) son = komut
-  return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI) }
+  if (!komut || soru) return { r: soru ?? ileti ?? ULASILAMADI, soru, secenek }
+  return { r: await calisan(komut, olcut, s) }
 }
 
 /** Yanıt geldiğinde pencere ve plan hâlâ soruldukları gibi mi. */
@@ -87,10 +94,15 @@ function useGecerlilik(plan?: PlanHali) {
     const basYol = plan?.D.y
     return () => t === tur.current && (!plan || (planRef.current?.D.y === basYol && planRef.current?.plan === basPlan))
   }
+  /** Pencere kapandı ya da istekten vazgeçildi mi (planın değişmesi bundan ayrıdır). */
+  const vazgecildiKur = () => {
+    const t = tur.current
+    return () => t !== tur.current
+  }
   const iptal = () => {
     tur.current++
   }
-  return { gecerliKur, iptal }
+  return { gecerliKur, vazgecildiKur, iptal }
 }
 
 /** Süren iş: cümle anlaşılıyor ("anla") ya da komut çalışıyor ("yap"). Vazgeçilen işin geç gelen bildirimi yok sayılır. */
@@ -129,7 +141,7 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
   const bek = asama !== null
   const [taslak, setTaslak] = useState<Taslak | null>(null)
   const [sonuc, setSonuc] = useState<Sonuc | null>(null)
-  const { gecerliKur, iptal } = useGecerlilik(plan)
+  const { gecerliKur, vazgecildiKur, iptal } = useGecerlilik(plan)
   const isle = (r: Awaited<ReturnType<typeof calistir>>) => {
     if (typeof r === "string") return setHata(r)
     if ("tur" in r) return setTaslak(r)
@@ -150,9 +162,10 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
     setSonuc(null)
     const { anlasildi, bitti } = basla()
     const gecerli = gecerliKur()
+    const vazgecildi = vazgecildiKur()
     const c = await cevapla({ metin: tam, gecerli, plan, anlasildi })
     bitti(typeof c.r !== "string")
-    if (!gecerli()) return
+    if (vazgecildi()) return
     if (c.soru) {
       setMetin("")
       setOnce({ m: tam, l: c.secenek })

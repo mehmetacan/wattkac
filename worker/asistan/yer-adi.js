@@ -11,7 +11,7 @@ const DIGER_AD = {
 }
 /** Günlük sözcükle aynı ilçe adları; tek başına yer sayılmaz. */
 const BELIRSIZ = new Set(
-  "merkez pazar kale of cay bor ulas saray hani araban dogu mazi ortakoy yenisehir bozkir cat tut eskil gole ova hizan sur pinar derik imranli aralik kas ilic kemer guce orta bahce maden susuz konak kiraz adalar evren selim kumlu hamur ula cine mut ermenek".split(
+  "merkez pazar kale of cay bor ulas saray hani araban dogu mazi ortakoy yenisehir bozkir cat tut eskil gole ova hizan sur pinar derik imranli aralik kas ilic kemer guce orta bahce maden susuz konak kiraz adalar evren selim kumlu hamur ula cine mut ermenek olur".split(
     " ",
   ),
 )
@@ -75,12 +75,15 @@ function birlestir(l) {
   return out
 }
 
+/** Yerin ardındaki sözcük; "Afyon'a da uğra"daki bağlaç atlanır. */
+const ardi = (l, i) => (/^d[ae]$/.test(l[i + 1] ?? "") ? l[i + 2] : l[i + 1]) ?? ""
+
 /** Cümledeki yerler (sırayla) ve yerler çıkarılmış cümle. */
 export function yerleriAl(s, ozgun) {
   const l = s.split(" ").filter(Boolean)
   const bulunan = l.flatMap((w, i) => {
     const y = cozum(w) ?? ozgunYer(w, ozgun)
-    return y ? [{ ...y, i, once: l[i - 1] ?? "", sonra: l[i + 1] ?? "" }] : []
+    return y ? [{ ...y, i, once: l[i - 1] ?? "", sonra: ardi(l, i) }] : []
   })
   const yerde = new Set(bulunan.map(y => y.i))
   return { yerler: birlestir(bulunan), kalan: ` ${l.filter((_, i) => !yerde.has(i)).join(" ")} ` }

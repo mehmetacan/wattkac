@@ -54,9 +54,9 @@ function yolYakini(st: Istasyon[], yol: Yol) {
 }
 
 /** Sapma sınırı, km ve onu genişleten yerler. */
-type Genis = { sap: number; istenen: ReturnType<typeof genisYerler> }
+type Genis = { sap: number; istenen: ReturnType<typeof genisYerler>; zor: Set<string> }
 /** Adayların gerçek sapmasını ister; sapma sınırı büyüyünce yeni adaylar için de. Yeni yolda önbellek sıfırlanır. */
-function useSapma(veri: Veri | null, yol: Yol | null, { sap, istenen }: Genis) {
+function useSapma(veri: Veri | null, yol: Yol | null, { sap, istenen, zor }: Genis) {
   const [sapma, setSapma] = useState(yeniSapma)
   const [bek, setBek] = useState(0)
   const c = sapma.c
@@ -68,11 +68,11 @@ function useSapma(veri: Veri | null, yol: Yol | null, { sap, istenen }: Genis) {
       setBek(k)
       setSapma(s => ({ c: s.c, n: s.n + 1 }))
     }
-    sapmaAl(yol, veri.st, { sap, istenen, sapC: c, haber, sinyal: ac.signal }).finally(() => {
+    sapmaAl(yol, veri.st, { sap, istenen, zor, sapC: c, haber, sinyal: ac.signal }).finally(() => {
       if (!ac.signal.aborted) setBek(0)
     })
     return () => ac.abort()
-  }, [veri, yol, sap, istenen, c])
+  }, [veri, yol, sap, istenen, zor, c])
   const sifirla = useCallback(() => setSapma(yeniSapma()), [])
   return { sapma, bek, sifirla }
 }
@@ -102,20 +102,42 @@ function molaAni(dk: number | undefined, t0: number) {
   return t < t0 ? t + GUN_MS : t
 }
 
+type Kurulum = Pick<Girdi, "ay" | "secim" | "kosul"> & {
+  veri: Veri
+  arac: Arac
+  yol: Yol
+  sapC: SapC
+  suz: ((s: Istasyon) => boolean) | null
+}
+/** Verilen yolun plana hazır durumu. */
+function durumKur({ veri, arac, ay, yol, secim, sapC, kosul, suz }: Kurulum): Durum {
+  const { zorla, haric } = secim
+  const { bir, zincir, yer: mola } = kosul
+  const saat = molaAni(kosul.saat, ay.t0)
+  const ad = adaylar(yol, veri.st, {
+    fiyat: veri.fiyat,
+    ay,
+    sapC,
+    suz: suzgec(suz, kosul),
+    zor: zorla,
+    bir,
+    zincir,
+  })
+  return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, zincir, mola, saat }
+}
+
 function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
   const agOzet = useMemo(() => (veri ? veri.motor.agOzet() : { bos: true, adlar: [], ek: 0 }), [veri])
   const agSuz = ay.ag && !agOzet.bos
   const suz = useMemo(() => (veri && agSuz ? veri.motor.kullandigim() : null), [veri, agSuz])
   const D = useMemo<Durum | null>(() => {
     if (!veri || !yol || !arac) return null
-    const { zorla, haric } = secim
-    const { bir, zincir, yer: mola } = kosul
-    const saat = molaAni(kosul.saat, ay.t0)
-    const secim_ = { fiyat: veri.fiyat, ay, sapC: sapma.c, suz: suzgec(suz, kosul), zor: zorla, bir, zincir }
-    const ad = adaylar(yol, veri.st, secim_)
-    return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, zincir, mola, saat }
+    return durumKur({ veri, arac, ay, yol, secim, sapC: sapma.c, kosul, suz })
   }, [veri, yol, arac, ay, secim, suz, sapma, kosul])
-  return { D, agOzet, agSuz }
+  /** Seçilmemiş bir yol bu planın tercihleriyle nasıl olurdu. */
+  const dene = (y: Yol, k: Kosul) =>
+    veri && arac ? durumKur({ veri, arac, ay, yol: y, secim, sapC: new Map(), kosul: k, suz }) : null
+  return { D, agOzet, agSuz, suz, dene }
 }
 
 /** Koşullu plan neden çıkmadı: uyan istasyonlara AVM kapalıyken varılıyor ya da uyan yok. Çıktıysa null. */
@@ -147,8 +169,8 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
     sapma,
     bek: sapBek,
     sifirla: sapmaSifirla,
-  } = useSapma(veri, yol, { sap: ay.sap, istenen: genisYerler(ay, kosul) })
-  const { D, agOzet, agSuz, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
+  } = useSapma(veri, yol, { sap: ay.sap, istenen: genisYerler(ay, kosul), zor: secim.zorla })
+  const { D, agOzet, agSuz, suz, dene, plan, kosulsuz } = useEnIyi({ veri, arac, ay, yol, secim, sapma, kosul }, tur)
   const acikDurak = plan && acik < plan.dur.length ? acik : -1
   const alts = useMemo(
     () => (D && plan && acikDurak >= 0 ? alternatif(D, acikDurak, plan, tur) : []),
@@ -194,6 +216,6 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
     [sapmaSifirla],
   )
   const degisti = secim.zorla.size > 0 || secim.haric.size > 0
-  const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar }
+  const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar, suz, dene }
   return { ...hal, secim, sapBek, agOzet, agSuz, degisti, eylem }
 }

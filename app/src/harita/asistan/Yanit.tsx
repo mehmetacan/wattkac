@@ -41,10 +41,11 @@ const Yoldakiler = ({ l, kapat }: { l: Sonuc["yolda"]; kapat: () => void }) =>
         <li key={s.id}>
           <b>{s.baslik}</b>
           <span>{s.bilgi}</span>
+          {s.fark && <em>{s.fark}</em>}
           <small>{s.ek}</small>
           <button
             type="button"
-            aria-label={`${s.baslik}: ${s.planda ? `planda ${s.dugme}` : "durak olarak ekle"}`}
+            aria-label={`${s.baslik}: ${s.planda ? `planda ${s.dugme}` : (s.is ?? "durak olarak ekle")}`}
             data-planda={s.planda || undefined}
             onClick={() => {
               kapat()

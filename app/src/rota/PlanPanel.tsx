@@ -1,5 +1,5 @@
 // Plan paneli: özet, yol bilgisi, yükseklik profili, duraklar ve Google Haritalar'a aktarma.
-import { useId, useState, type ReactNode } from "react"
+import { Fragment, useId, useState, type ReactNode } from "react"
 import { Button, ButtonLink } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { IC, U } from "@/components/simge"
@@ -15,6 +15,7 @@ import { Ayak, DurakKarti, type DurakEylem } from "./DurakKarti"
 import { Kosullar, type KosulOz } from "./Kosullar"
 import { googleUrl } from "./metin"
 import { TakipKarti, type TakipOz } from "./TakipKarti"
+import { Ugraklar } from "./Ugraklar"
 import { YukseklikProfili } from "./YukseklikProfili"
 
 function sicaklik(en: Enerji) {
@@ -145,7 +146,8 @@ function KosulUyarisi({ tercihAc, kosul }: { tercihAc: () => void; kosul: Kosul 
       <Uyari tercihAc={tercihAc}>
         <b>İstediğin yer koşuluna uyan plan bulunamadı;</b> bu plan koşulsuz. Yoldan sapma sınırını büyütürsen ya da
         istasyonun en düşük gücünü azaltırsan bulunabilir.
-        {ilk && ` Faz'a “yolda ${ilk[1]} nerede var” diye de sorabilirsin.`}
+        {ilk &&
+          ` Faz'a “${ilk[1]} olan yerde durmak istiyorum” de: öbür güzergâhlara ve 10 km'ye kadar sapmaya da bakar.`}
       </Uyari>
     </div>
   )
@@ -223,21 +225,24 @@ function Duraklar({ yol, plan, en, arac, ay, acik, alts, eylem, kosul, gecilen }
         </div>
       </li>
       {plan.dur.map((z, i) => (
-        <DurakKarti
-          key={z.x.s.id}
-          z={z}
-          i={i}
-          m0={i ? plan.dur[i - 1].x.pos : 0}
-          acik={acik === i}
-          alts={alts}
-          en={en}
-          t0={ay.t0}
-          sm={ay.sm}
-          eylem={eylem}
-          istenen={kosul.zincir ?? []}
-          gecildi={i < gecilen}
-        />
+        <Fragment key={z.x.s.id}>
+          <Ugraklar yol={yol} en={en} t0={ay.t0} onceki={plan.dur[i - 1]} sonraki={z} />
+          <DurakKarti
+            z={z}
+            i={i}
+            m0={i ? plan.dur[i - 1].x.pos : 0}
+            acik={acik === i}
+            alts={alts}
+            en={en}
+            t0={ay.t0}
+            sm={ay.sm}
+            eylem={eylem}
+            istenen={kosul.zincir ?? []}
+            gecildi={i < gecilen}
+          />
+        </Fragment>
       ))}
+      <Ugraklar yol={yol} en={en} t0={ay.t0} onceki={son} />
       <li className="relative pl-10">
         <span className="absolute top-1 left-0 size-7 rounded-lg bg-foreground ring-4 ring-card" />
         <div className="py-1">
