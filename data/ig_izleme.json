@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39988
+   "takipci": 39990
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27495
+   "takipci": 27494
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -89,7 +89,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9648
+   "takipci": 9649
   },
   "astorsarj": {
    "goruldu": [
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11106
+   "takipci": 11107
   },
   "ovolt.tr": {
    "goruldu": [
@@ -294,7 +294,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12220
+   "takipci": 12223
   },
   "otopriz": {
    "goruldu": [
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189539
+   "takipci": 189547
   },
   "aksasarj": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32241
+   "takipci": 32242
   },
   "esarj": {
    "goruldu": [
