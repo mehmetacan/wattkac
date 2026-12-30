@@ -34,7 +34,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40023
+   "takipci": 40024
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -63,7 +63,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27531
+   "takipci": 27532
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -160,7 +160,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16111
+   "takipci": 16112
   },
   "chargesquare": {
    "goruldu": [
@@ -202,7 +202,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38064
+   "takipci": 38065
   },
   "varrcomtr": {
    "goruldu": [
@@ -267,7 +267,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4170
+   "takipci": 4171
   },
   "zes_net": {
    "goruldu": [],
@@ -301,7 +301,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12265
+   "takipci": 12264
   },
   "otopriz": {
    "goruldu": [
@@ -364,7 +364,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189639
+   "takipci": 189638
   },
   "aksasarj": {
    "goruldu": [
@@ -452,7 +452,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32265
+   "takipci": 32266
   },
   "esarj": {
    "goruldu": [
@@ -674,7 +674,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232170
+   "takipci": 232166
   },
   "qnb": {
    "goruldu": [],
