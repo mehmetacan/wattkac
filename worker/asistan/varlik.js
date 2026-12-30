@@ -112,7 +112,7 @@ export function akim(c) {
   return secili
 }
 
-const N = "(\\d{1,4}(?: virgul \\d)?)"
+const N = "(\\d{1,4}(?: virgul \\d{1,2})?)"
 const KW = "(?: (?:kw|kilovat|kilowatt|kilovatt)\\w*)"
 const ALT = "(?:alti\\w*|asagi\\w*|dusuk\\w*|az\\w*)"
 const UST = "(?:uzeri\\w*|ustu\\w*|ust|yukari\\w*|fazla\\w*|yuksek\\w*|buyuk\\w*|guclu\\w*)"
@@ -177,6 +177,18 @@ export function guc(c) {
 
 const KM = "(?:km|kilometre)\\w*"
 const DK = "(?:dk|dakika)\\w*"
+const METRE = "(?:metre\\w*|m(?:yi|den|ye)?)"
+const EN_COK = "(?:en fazla |en cok |maksimum )?"
+/** "sapma sınırı", "sapma mesafesi". */
+const SAPMA_ADI = "(?: (?:sinir|limit|mesafe)\\w*)?"
+const sapmaKaliplari = birim => [
+  new RegExp(
+    ` ${EN_COK}${N} ${birim}(?: (?:dan|den|fazla|uzun|cok|yoldan))*(?: sap\\w*${SAPMA_ADI}| uzat\\w*| uzas\\w*)(?= )`,
+  ),
+  new RegExp(
+    ` ${EN_COK}sapma\\w*${SAPMA_ADI}(?: (?:en|fazla|cok))* ${N} ${birim}(?: (?:gecmesin|olsun|asmasin))?(?= )`,
+  ),
+]
 /** Sayılı koşullar: [alan, kalıp]; ilk uyan geçerlidir. */
 const SAYILI = [
   [
@@ -218,13 +230,8 @@ const SAYILI = [
     new RegExp(` (?:en fazla |en cok |maksimum )?${N} ${DK}(?: (?:dan|den|fazla|uzun|cok))*(?: sap\\w*| uza\\w*)(?= )`),
   ],
   ["sapmaDk", new RegExp(` sapma\\w*(?: (?:en|fazla|cok|suresi))* ${N} ${DK}(?: (?:gecmesin|olsun|asmasin))?(?= )`)],
-  [
-    "sapmaKm",
-    new RegExp(
-      ` (?:en fazla |en cok |maksimum )?${N} ${KM}(?: (?:dan|den|fazla|uzun|cok|yoldan))*(?: sap\\w*| uzat\\w*| uzas\\w*)(?= )`,
-    ),
-  ],
-  ["sapmaKm", new RegExp(` sapma\\w*(?: (?:en|fazla|cok))* ${N} ${KM}(?: (?:gecmesin|olsun|asmasin))?(?= )`)],
+  ...sapmaKaliplari(KM).map(r => ["sapmaKm", r]),
+  ...sapmaKaliplari(METRE).map(r => ["sapmaM", r]),
   [
     "menzilKm",
     new RegExp(
@@ -248,7 +255,7 @@ const SAYILI = [
     "yakinM",
     / (?:en fazla |en cok |maksimum )?(\d{2,4}) (?:m|metre\w*)(?: (?:ic\w*|yakin\w*|cevre\w*|mesafe\w*|civar\w*|cap\w*|uzak\w*|den|dan|gecmesin|yaricap\w*))*(?= (?!sap|uza))/,
   ],
-  ["kwh", / (\d{1,3}(?: virgul \d)?) kwh\w*(?= )/],
+  ["kwh", / (\d{1,3}(?: virgul \d{1,2})?) kwh\w*(?= )/],
 ]
 const ARALIK = {
   menzilKm: 1500,
@@ -256,6 +263,7 @@ const ARALIK = {
   yakinM: 9999,
   yaklasikKm: 300,
   sapmaKm: 50,
+  sapmaM: 9999,
   sapmaDk: 120,
   kwh: 250,
   hiz: 150,

@@ -74,8 +74,10 @@ function araAlanlari(k, { ara, molaYeri, niyet, varis, baslangic, birDurakta, he
 }
 
 /** Cümlenin sözlerinden kesin okunanlar; mola saati yalnızca planda anlamlıdır. */
-const kesinler = ({ sarj, cikis, varisSarj, git, tek, yeter, molaSaat, profil, eksik }) => ({
+const kesinler = ({ sapmaKm, sarj, cikis, varisSarj, git, tek, yeter, molaSaat, profil, eksik }) => ({
   profil,
+  // Söylenen sapma sınırı yapay zekânınkiyle ya da varsayılanla değişmez
+  ...(sapmaKm !== null && { sapmaKm }),
   ...(eksik.includes("anlasma") && { eksik }),
   git,
   tek,
@@ -86,6 +88,13 @@ const kesinler = ({ sarj, cikis, varisSarj, git, tek, yeter, molaSaat, profil, e
   ...(molaSaat !== null && { niyet: "PLAN_ROUTE" }),
 })
 
+/** Modelin karıştırdıkları: sapma sınırı çevre uzaklığı, yolu kapatmak süzgeçleri sıfırlamak sanılabilir. */
+function karisan(k, yerel) {
+  const sapma = yerel.sapmaKm !== null && yerel.yakinKm === null && k.yakinKm === yerel.sapmaKm
+  const kapat = yerel.niyet === "CLEAR_ROUTE" && k.niyet === "RESET_FILTERS"
+  return { ...(sapma && { yakinKm: null }), ...(kapat && { niyet: "CLEAR_ROUTE" }) }
+}
+
 /** k: yapay zekânın denetlenmiş komutu, yerel: yerel motorun aynı cümledeki komutu. */
 export function tamamla(k, yerel, metin) {
   if (k.niyet === "UNKNOWN") return k
@@ -93,7 +102,7 @@ export function tamamla(k, yerel, metin) {
   const olumsuz = OLUMSUZ.test(s)
   const g = gruplar(k, yerel, olumsuz)
   const n = sayilar(k, yerel, olumsuz)
-  const t = { ...k, ...n.alan, ...g.alan, ...kesinler(yerel) }
+  const t = { ...k, ...n.alan, ...g.alan, ...kesinler(yerel), ...karisan(k, yerel) }
   // Yapılacak iş cümlenin kendisinden okunur: istasyona gidişte model rota planı demiş olabilir
   if (yerel.git && !k.varis) t.niyet = k.yer && yerel.niyet === "SEARCH_NEARBY" ? "SEARCH_LOCATION" : yerel.niyet
   Object.assign(t, araAlanlari(k, yerel), gucVeSinif(t, olumsuz ? {} : yerel))

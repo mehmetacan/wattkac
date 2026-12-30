@@ -244,6 +244,17 @@ describe("asistan: yapay zekânın atladıkları", () => {
     expect(s.komut).toMatchObject({ sarj: null, varisSarj: 40, birDurakta: ["kafe"] })
   })
 
+  test("söylenen sapma sınırı ve yolu kapatma isteği modelin yanlışına karşı korunur", async () => {
+    const atlar = await coz("hanımla Van'a kaçıyoruz, en fazla 250 metre sapmayla istasyon baksana bi zahmet", {
+      niyet: "SEARCH_ALONG_ROUTE",
+      varis: "Van",
+      yakinKm: 0.25,
+    })
+    expect(atlar.komut).toMatchObject({ varis: "Van", sapmaKm: 0.25, yakinKm: null })
+    const kapat = await coz("şu yol üstü aramayı kapat gitsin artık yeter bıktım", { niyet: "RESET_FILTERS" })
+    expect(kapat.komut).toMatchObject({ niyet: "CLEAR_ROUTE" })
+  })
+
   test("kampanya sorulup banka söylenmediyse bütün kampanyalar", async () => {
     const k = await coz("bana bugün en kârlı yer neresiymiş söylesene", { niyet: "FIND_CAMPAIGN" })
     expect(k.komut).toMatchObject({ banka: [], kampanya: true })

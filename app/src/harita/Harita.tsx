@@ -110,7 +110,7 @@ function Atif() {
     <p className="atif">
       © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ·{" "}
       <a href="https://www.openmaptiles.org">OpenMapTiles</a> · <a href="https://openchargemap.org">Open Charge Map</a>{" "}
-      · EPDK{gun && ` · ${gun}`}
+      · EPDK{gun && <span> · {gun}</span>}
     </p>
   )
 }

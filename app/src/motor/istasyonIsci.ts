@@ -10,9 +10,8 @@ import type { IsciIstegi, IsciYaniti, IstasyonBilgisi } from "./istasyonAl"
 const PARCA = 1000
 
 /** Marka eşleştirmesi (kampanya motorundaki brandOf ile aynı desenler): yalnızca kampanyalar.json'a bağlıdır. */
-async function markaBulucu() {
-  const r = await fetch("/kampanyalar.json").catch(() => null)
-  const veri = ((r?.ok ? await r.json() : null) as KampanyaDosyasi | null) || {
+async function markaBulucu(kamp: Promise<KampanyaDosyasi | null>) {
+  const veri = (await kamp) || {
     bankalar: [],
     istasyonlar: [],
     uygulamalar: [],
@@ -24,10 +23,10 @@ async function markaBulucu() {
   return (t: Etiketler) => markaBul(desenler, t)
 }
 
-async function oku(yenile: boolean) {
+async function oku(yenile: boolean, kamp: Promise<KampanyaDosyasi | null>) {
   const [r, marka] = await Promise.all([
     fetch("/istasyonlar.json", { cache: yenile ? "reload" : "default" }),
-    markaBulucu(),
+    markaBulucu(kamp),
   ])
   if (!r.ok) throw new Error("HTTP " + r.status)
   const dosya = (await r.json()) as IstasyonDosyasi | null
@@ -44,8 +43,12 @@ const neden = (e: unknown) =>
 async function yanitla(istek: IsciIstegi, kanal: MessagePort) {
   // Kanal (MessagePort) aynı sayfaya bağlıdır: hedef köken yoktur, aktarılacak nesne de yoktur
   const gonder = (y: IsciYaniti) => kanal.postMessage(y, { transfer: [] })
+  const kamp = new Promise<KampanyaDosyasi | null>(ok => {
+    kanal.addEventListener("message", (e: MessageEvent<KampanyaDosyasi | null>) => ok(e.data), { once: true })
+    kanal.start()
+  })
   if (istek.yenile) sonuc = null
-  sonuc ??= oku(istek.yenile)
+  sonuc ??= oku(istek.yenile, kamp)
   try {
     const { st, bilgi } = await sonuc
     for (let i = 0; i < st.length; i += PARCA) gonder({ tur: "parca", st: st.slice(i, i + PARCA) })

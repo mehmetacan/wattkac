@@ -82,6 +82,7 @@ export class VektorHarita {
       maxZoom: (a.maxZoom ?? 19) - 1,
       attributionControl: a.atif ? { compact: true } : false,
       ...(a.atif ? { canvasContextAttributes: { preserveDrawingBuffer: true } } : {}),
+      locale: { "NavigationControl.ZoomIn": "Yaklaştır", "NavigationControl.ZoomOut": "Uzaklaştır" },
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,

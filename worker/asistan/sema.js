@@ -94,7 +94,7 @@ const ad = v => (typeof v === "string" ? temiz(v, 80) : "") || null
 /** Aralıktaki sayı; değilse null (kırpılmaz: "%300" anlaşılmamış sayılır). */
 const sayi = (v, az, cok) => (Number.isFinite(v) && v >= az && v <= cok ? Math.round(v) : null)
 /** "500 metre" ve "1,5 km" yuvarlanmaz. */
-const kmSayi = v => (Number.isFinite(v) && v >= 0.05 && v <= 300 ? Math.round(v * 100) / 100 : null)
+const kmSayi = (v, cok) => (Number.isFinite(v) && v >= 0.05 && v <= cok ? Math.round(v * 100) / 100 : null)
 const kwhSayi = v => (Number.isFinite(v) && v >= 1 && v <= 250 ? Math.round(v * 10) / 10 : null)
 const agAdlari = v => [
   ...new Set(
@@ -131,8 +131,8 @@ function suzgecTemizle(o) {
     uygulama: agAdlari(o.uygulama),
     profil: o.profil === true,
     musait: o.musait === true,
-    yakinKm: kmSayi(o.yakinKm),
-    sapmaKm: sayi(o.sapmaKm, 1, 50),
+    yakinKm: kmSayi(o.yakinKm, 300),
+    sapmaKm: kmSayi(o.sapmaKm, 50),
     sapmaDk: sayi(o.sapmaDk, 1, 120),
     cevre: secili(o.cevre, CEVRE),
     birDurakta: secili(o.birDurakta, YERLER).filter(y => !her.includes(y)),
@@ -169,7 +169,7 @@ export const komutTemizle = o => ({
   kampanya: o.kampanya === true,
   sira: biri(o.sira, SIRA),
   tercih: biri(o.tercih, TERCIH),
-  siraNo: sayi(o.siraNo, 1, 40),
+  siraNo: sayi(o.siraNo, 1, 999),
   git: o.git === true,
   tek: o.tek === true,
   eksik: secili(o.eksik, ["varis", "anlasma", "cikis"]),

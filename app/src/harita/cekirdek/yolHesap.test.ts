@@ -90,6 +90,17 @@ function istasyonluYol() {
 }
 
 describe("yol üstü ilerleme", () => {
+  test.each([
+    [249, true],
+    [250, true],
+    [251, false],
+  ])("250 m sınırında %i m sapma: %s", (m, icinde) => {
+    const y = istasyonluYol()
+    y.kor = 250
+    y.sap.set("s", [m, 10])
+    expect(yolIcinde(y, ISTASYON)).toBe(icinde)
+  })
+
   test("geçilen istasyon öneriden çıkar, gerçek geri dönüşte yeniden gelir", () => {
     const y = istasyonluYol()
     ulas(y, 49.1)

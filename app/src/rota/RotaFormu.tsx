@@ -55,12 +55,16 @@ function Noktalar({ g, yerler }: { g: Guzergah; yerler: Yer[] }) {
   )
 }
 
+/** Tarih kutusunu tarayıcı kendi dilinde çizer ("12/30/2026 AM"); dili Türkçe değilse seçilen zaman Türkçe de yazılır. */
+const TURKCE = navigator.language.startsWith("tr")
+const GUN_SAAT = new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeStyle: "short" })
+
 function CikisZamani({ t0, degis }: { t0: number; degis: (t: number) => void }) {
   const id = useId()
   return (
     <div className="grid gap-1">
       <label htmlFor={id} className="text-xs font-medium text-muted-foreground">
-        Yola çıkış
+        Yola çıkış{TURKCE ? "" : ` · ${GUN_SAAT.format(t0)}`}
       </label>
       <Input
         id={id}
@@ -127,10 +131,15 @@ export function RotaFormu({ hata, mesaj, yuk, gizli, planla, ...kart }: Oz) {
   const yukleniyor = !kart.veri && !hata
   return (
     <main
-      className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col p-4 pb-[calc(72px+var(--alt-bosluk))] md:pb-4"
+      className="mx-auto flex min-h-0 w-full max-w-lg flex-1 flex-col p-4 pb-[calc(72px+var(--alt-bosluk))] [@media(height<520px)]:pt-1 min-[900px]:pb-4"
       hidden={gizli}
     >
-      <form className="flex min-h-0 flex-1 flex-col gap-3" onSubmit={planla} aria-labelledby="rota-baslik" noValidate>
+      <form
+        className="flex min-h-0 flex-1 flex-col gap-3 [@media(height<520px)]:gap-1"
+        onSubmit={planla}
+        aria-labelledby="rota-baslik"
+        noValidate
+      >
         <h1 id="rota-baslik" className="sr-only">
           Rota planla
         </h1>
@@ -148,7 +157,7 @@ export function RotaFormu({ hata, mesaj, yuk, gizli, planla, ...kart }: Oz) {
           id={mesajId}
           role="alert"
           aria-live="assertive"
-          className="min-h-5 text-center text-sm font-semibold text-warn"
+          className="min-h-5 [@media(height<520px)]:min-h-0 text-center text-sm font-semibold text-warn"
         >
           {mesaj}
         </p>
@@ -156,7 +165,7 @@ export function RotaFormu({ hata, mesaj, yuk, gizli, planla, ...kart }: Oz) {
           type="submit"
           size="lg"
           aria-describedby={mesajId}
-          className="h-13 shrink-0 text-base"
+          className="h-13 shrink-0 text-base [@media(height<520px)]:h-11"
           disabled={!kart.veri || yuk}
         >
           {(yuk || yukleniyor) && <U id="c-bekle" className="animate-spin" />}

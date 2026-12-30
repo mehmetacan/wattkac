@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react"
 import { closeTip } from "@/components/ipucu"
 import { IC } from "@/components/simge"
+import { adet } from "@/lib/bicim"
 import { useMedya } from "@/lib/medya"
 import { surukleme } from "@/lib/surukle"
 import { E, M, YMZ, degisti, panelSirasi, useHarita } from "../cekirdek/depo"
@@ -61,14 +62,14 @@ function ListeBaslik() {
           {IC.geri}
           Tüm liste
         </span>
-        <span className="tg grp">Bu noktada {x.grup} istasyon</span>
+        <span className="tg grp">Bu noktada {adet(x.grup)} istasyon</span>
       </>
     )
   if (!x.yuklendi) return <b>Şarj istasyonları</b>
   return (
     <>
       <span className="sh-y">
-        <b>{x.n}</b> istasyon · {x.yer}
+        <b>{adet(x.n)}</b> istasyon · {x.yer}
         {x.ek && <span className="sn">{x.ek}</span>}
       </span>
       <Ok acik={x.acik} iki={x.iki} />

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """EPDK Şarj@TR sayısal kimliklerini istasyonlar.json'a ekler.
 
-Şarj@TR istasyonlarını koordinat eşleşmesiyle (100 m) istasyonlar.json'daki
-kayıtlarla eşleştirir ve eşleşen kayda "eid" yazar. Site bu kimliği
+Şarj@TR istasyonlarını ağ adı ve koordinatla (aynı ağın 100 m içindeki en yakını)
+istasyonlar.json'daki kayıtlarla eşleştirir ve eşleşen kayda "eid" yazar. Kimlik bir
+ağın istasyonuna aittir: yanındaki başka ağın müsaitliği yazılmaz, eşleşme yoksa durum
+bilinmiyor kalır. Site bu kimliği
 /api/durum/epdk?c=<eid> ile canlı müsaitlik sorgulamak için kullanır.
 
 Kaynak sırası: api.wattkac.com (EPDK_API_KEY varsa) → sarjtr → son başarılı
@@ -13,6 +15,7 @@ dosyayı baştan ürettiği için bu betik birleştirmeden sonra çalışmalı.
 import json
 import math
 import pathlib
+import re
 import sys
 import os
 from urllib.request import Request, urlopen
@@ -30,14 +33,16 @@ ESIK_M = 100   # metre
 def indir(url, basliklar):
     with urlopen(Request(url, headers={"Accept": "application/json", **basliklar}), timeout=90) as resp:
         veri = json.loads(resp.read())
-    sonuc = [(s["id"], s["lat"], s["lng"]) for s in veri if s.get("id") and s.get("lat") and s.get("lng")]
+    sonuc = [(s["id"], s["lat"], s["lng"], s.get("brand") or "") for s in veri if s.get("id") and s.get("lat") and s.get("lng")]
     if len(sonuc) < 1000:
         raise ValueError(f"yalnızca {len(sonuc)} istasyon")
+    if sum(1 for s in sonuc if s[3]) < 0.9 * len(sonuc):
+        raise ValueError("ağ adları eksik")
     return sonuc
 
 
 def cek():
-    """(id, lat, lng) listesi; çekilemezse son kopya."""
+    """(id, lat, lng, ağ adı) listesi; çekilemezse son kopya."""
     kaynaklar = []
     if os.environ.get("EPDK_API_KEY"):
         kaynaklar.append(("api.wattkac.com", API, {"X-API-Key": os.environ["EPDK_API_KEY"], "User-Agent": "wattkac-eslestir/1.0"}))
@@ -59,21 +64,36 @@ def cek():
     return None
 
 
+def ag_anahtari(ad, _bellek={}):
+    """Ağın kaynaklarda farklı yazılan adları tek anahtara iner ("ASTORŞARJ" ve "ASTOR Şarj"); adı bilinmiyorsa boş."""
+    if ad not in _bellek:
+        import istasyon_birlestir as b
+        s = b.fold(ad or "").strip()
+        desenler = {**b.RESMI, **b.DOGRULA}
+        _bellek[ad] = next((k for k, r in desenler.items() if re.search(r, s)), re.sub(r"[^a-z0-9]", "", s))
+    return _bellek[ad]
+
+
 def izgara_olustur(liste):
+    """Ağ adı olmayan (eski biçimli) kopya satırları hiçbir istasyonla eşleşmez."""
     grid = {}
-    for sid, lat, lng in liste:
+    for sid, lat, lng, *ag in liste:
         ci, cj = int(lat / HUCRE), int(lng / HUCRE)
-        grid.setdefault((ci, cj), []).append((sid, lat, lng))
+        grid.setdefault((ci, cj), []).append((sid, lat, lng, ag_anahtari(ag[0]) if ag else ""))
     return grid
 
 
-def en_yakin(lat, lng, grid):
+def en_yakin(lat, lng, ag, grid):
+    if not ag:
+        return None
     ci, cj = int(lat / HUCRE), int(lng / HUCRE)
     en_iyi, en_uzak = None, float("inf")
     cos_lat = math.cos(math.radians(lat))
     for di in (-1, 0, 1):
         for dj in (-1, 0, 1):
-            for sid, slat, slng in grid.get((ci + di, cj + dj), []):
+            for sid, slat, slng, sag in grid.get((ci + di, cj + dj), []):
+                if sag != ag:
+                    continue
                 dlat = slat - lat
                 dlng = (slng - lng) * cos_lat
                 d = math.sqrt(dlat * dlat + dlng * dlng) * 111_000
@@ -95,7 +115,8 @@ def kimlik(ist, grid):
     if ist.get("e") in ARIZALI_NO:
         return None  # EPDK "boş" dese de ağın uygulamasında arızalı
     eski = ESKI_KONUM.get(ist.get("e"))
-    return (eski and en_yakin(*eski, grid)) or en_yakin(ist["a"], ist["o"], grid)
+    ag = ag_anahtari(ist.get("b"))
+    return (eski and en_yakin(*eski, ag, grid)) or en_yakin(ist["a"], ist["o"], ag, grid)
 
 
 def main():

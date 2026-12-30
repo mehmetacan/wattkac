@@ -12,6 +12,15 @@ import type { Devir } from "./yolUstu"
 
 const KAPAT: Sonuc = { yazi: "", kapat: true }
 const HANGI = "Hangi durak? Önce durağa dokun ya da “ikinci durağı değiştir” de."
+/** Durak bulunamadığında: olmayan sıra söylendiyse planda kaç durak olduğu yazılır. */
+function hangi({ siraNo }: Komut, { plan }: PlanHali) {
+  const n = plan?.dur.length ?? 0
+  if (!n) return "Planında şarj durağı yok."
+  if (!siraNo) return HANGI
+  if (n === 1) return "Rotanda 1 şarj durağı var. Onun için “ilk durağı değiştir” de."
+  const l = Array.from({ length: n }, (_, i) => i + 1)
+  return `Rotanda ${n} şarj durağı var. ${l.slice(0, -1).join(", ")} ya da ${n}. duraklardan hangisi?`
+}
 type Cevap = Sonuc | string | null
 
 /** Söylenen sıradaki, açık olan ya da tek durak. */
@@ -41,7 +50,7 @@ function uygunu(p: PlanHali, z: Durak, l: Alt[]) {
 
 async function degistir(k: Komut, p: PlanHali, gecerli: () => boolean): Promise<Cevap> {
   const b = durakBul(k, p)
-  if (!b || !p.plan) return HANGI
+  if (!b || !p.plan) return hangi(k, p)
   const disi = new Set(rotaDisi(k, p))
   const l = alternatif(p.D, b.i, p.plan, turu(k) ?? p.tur).filter(o => !disi.has(o.x.s.id))
   await durumBekle(l.map(o => o.x.s))
@@ -59,7 +68,7 @@ async function degistir(k: Komut, p: PlanHali, gecerli: () => boolean): Promise<
 
 function cikar(k: Komut, p: PlanHali): Cevap {
   const b = durakBul(k, p)
-  if (!b) return HANGI
+  if (!b) return hangi(k, p)
   p.sakla()
   p.cikar(b.z.x.s.id)
   p.not(`${tamAd(b.z.x.s)} plandan çıkarıldı.`)

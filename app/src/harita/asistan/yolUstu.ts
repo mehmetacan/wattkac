@@ -70,7 +70,7 @@ export async function yolUstuGoster({ a, menzil, komut: k }: Taslak, y: Yer, not
   M.f = { ...M.f, cevre: 0, zincir: new Set(), ek: null }
   degisti()
   const onceki = M.yol
-  await yolKur(y, { menzil, bas: a ?? undefined, kor: k.sapmaKm ? k.sapmaKm * 1000 : undefined })
+  await yolKur(y, { menzil, bas: a ?? undefined, kor: k.sapmaKm ? Math.round(k.sapmaKm * 1000) : undefined })
   const yol = M.yol
   // Beklerken başka yere yol istendiyse geç gelen yanıt onun süzgeçlerini değiştirmez
   if (!yol || !buYol(yol, onceki, y)) return

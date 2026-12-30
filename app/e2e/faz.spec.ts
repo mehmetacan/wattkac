@@ -23,7 +23,9 @@ test("asistan Faz'ın karşılamasıyla açılır; örnek cümle dokununca çal�
 test("rota örneği eksik bilgiyi sorar, karşılama kapanır", async ({ page }) => {
   const d = await ac(page)
   await page.getByRole("button", { name: DUGME }).click()
-  await d.getByRole("button", { name: "Antalya'ya rota planla" }).click()
+  // Kişi Antalya'da: bulunduğu şehre rota önerilmez
+  await expect(d.getByRole("button", { name: "Antalya'ya rota planla" })).toHaveCount(0)
+  await d.getByRole("button", { name: "Ankara'ya rota planla" }).click()
   await expect(d.getByRole("alert")).toContainText(/şarj/i)
   await expect(d.getByText("Merhaba, ben Faz.")).toHaveCount(0)
   await expect(d.locator(".faz-yuz")).toBeVisible()

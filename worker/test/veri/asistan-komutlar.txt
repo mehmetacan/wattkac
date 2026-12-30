@@ -455,3 +455,33 @@ rotayı Tesla istasyonlarına göre planla|PLAN_ROUTE|{"ag":["Tesla"]}|plan
 Hakkâri'ye giderken sadece anlaşmalı olduğum şarj istasyonlarını göster|SEARCH_ALONG_ROUTE|{"varis":"Hakkari","profil":true}
 Trugo ile şarj edebileceğim istasyonları göster|FILTER_STATIONS|{"uygulama":["Trugo"],"ag":[]}|yol
 yalnızca Trugo'nun işlettiği istasyonlar|FILTER_STATIONS|{"ag":["Trugo"],"uygulama":[]}|yol
+
+## sapma sınırı: birimler (30 Aralık 2026)
+Van'a giderken yol üstünde en fazla 250 metre sapmayla istasyonları göster.|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":0.25,"yakinKm":null}
+Van'a giderken yol üstünde en fazla 250 m sapmayla istasyonları göster|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":0.25,"yakinKm":null}
+Van'a giderken yol üstünde en fazla 0,25 km sapmayla istasyonları göster|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":0.25,"yakinKm":null}
+Van'a giderken yol üstünde en fazla 0.25 km sapmayla istasyonları göster|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":0.25,"yakinKm":null}
+250 metre sapma ile Van yolundaki istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":0.25}
+Van yolunda sapma sınırı 1,25 km olsun istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van","sapmaKm":1.25}
+sapma 250 metreyi geçmesin|FILTER_STATIONS|{"sapmaKm":0.25,"yakinKm":null}
+en fazla sapma yarım km olsun|FILTER_STATIONS|{"sapmaKm":0.5}
+0,5 km içindeki istasyonlar|FILTER_STATIONS|{"yakinKm":0.5,"sapmaKm":null}
+
+## yol üstünü kapatma: süzgeçler kalır (30 Aralık 2026)
+Yol üstü aramayı kapat.|CLEAR_ROUTE|{}|yol
+Yol üstü aramasını sonlandır.|CLEAR_ROUTE|{}|yol
+Güzergâh aramasını kapat.|CLEAR_ROUTE|{}|yol
+Yol üstü modundan çık.|CLEAR_ROUTE|{}|yol
+rotadan çık|CLEAR_ROUTE|{}|yol
+
+## yolun söylenişi (30 Aralık 2026)
+Van yolunda istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van"}
+Van'a giderken istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van"}
+Vana giderken istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van"}
+Van yönünde istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van"}
+Van güzergâhında istasyonlar|SEARCH_ALONG_ROUTE|{"varis":"Van"}
+
+## olmayan durak (30 Aralık 2026)
+99. durağı değiştir.|REPLACE_STATION|{"siraNo":99}|plan
+12'nci durağı çıkar|REMOVE_STOP|{"siraNo":12}|plan
+3'üncü durağı değiştir|REPLACE_STATION|{"siraNo":3}|plan

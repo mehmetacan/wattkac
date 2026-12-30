@@ -1,4 +1,5 @@
 // Haritadaki istasyon işaretleri: ekrandaki istasyonlar yakınlık düzeyine göre gruplanır, değişmeyen işaretlere dokunulmaz.
+import { adet } from "@/lib/bicim"
 import { brandStyle, shortName } from "@/lib/marka"
 import { esc, pretty, siniflar } from "@/lib/metin"
 import type { HaritaIsareti, KatmanGrubu, Piksel, VektorHarita } from "@/lib/vektorHarita"
@@ -94,7 +95,7 @@ function grupHtml(g: Grup, sec: boolean) {
   const renk = [...new Set(g.items.map(s => (brandStyle(s) || ["#9CA3AF"])[0]))].slice(0, 4)
   const sw = renk.map(c => `<i style="background:${c}"></i>`).join("")
   const n = g.items.length > 999 ? "999+" : g.items.length
-  return `<div class="mkw"><div class="mk grp ${sec ? "sel" : ""} ${g.items.length > 99 ? "big" : ""}" title="${g.items.length} istasyon">${n}<span class="sw">${sw}</span></div></div>`
+  return `<div class="mkw"><div class="mk grp ${sec ? "sel" : ""} ${g.items.length > 99 ? "big" : ""}" title="${adet(g.items.length)} istasyon">${n}<span class="sw">${sw}</span></div></div>`
 }
 
 type Isaret = { mk: HaritaIsareti; g: Grup }

@@ -73,9 +73,12 @@ const ONCE = [
   [/sharz\.net/gi, "sharz"],
   [/%\s*(\d)/g, " yuzde $1"],
   [/(\d)\s*%/g, "yuzde $1"],
+  // 1 km'den kısa uzaklık metre olur: "0,25 km" ile "250 metre" aynı komuttur
+  [/(^|[^\d.,])0[.,](\d{1,3})\s*(?:kilometre|km)/gi, (_, on, k) => `${on}${Number(k.padEnd(3, "0"))} metre`],
+  [/yarım\s*(?:kilometre|km)/gi, "500 metre"],
   [/(\d)[.,](\d{3})(?!\d)/g, "$1$2"],
   // Küsurat yalnızca kWh'de korunur; "buçuk" da yarımdır
-  [/(\d)[.,](\d)\d*(?=\s*(?:kwh|km|kilometre))/gi, "$1 virgul $2 "],
+  [/(\d)[.,](\d{1,2})\d*(?=\s*(?:kwh|km|kilometre))/gi, "$1 virgul $2 "],
   [/ buçuk(?=\s*(?:kwh|km|kilometre))/gi, " virgul 5"],
   // Saat: "13.00 civarı", "saat 13:30'da"
   [/(^|\s)(?:saat\s+)?([01]?\d|2[0-3])[.:]([0-5]\d)(?=\s*(?:['’`]|civar|gibi|sular))/gi, "$1saat $2 dakikasi $3 "],
@@ -88,6 +91,7 @@ const ONCE = [
 ]
 /** Rakama bitişik birim ayrılır: "150kw", "20ye". */
 const BITISIK = [
+  [/(\d+)(?:[iu]?nc[iu])[a-z]*/g, "$1 inci "],
   [/(\d+)(kwh|kw|km|dk|tl|inci|dakika|metre|m\b|lik|luk|li|lu)/g, "$1 $2 "],
   [/(\d+)(?:y?l[ae]|nin|nun|in|un|ye|ya|e|a|de|da|den|dan|te|ta|ten|tan|i|u|yi|yu|si)(?= |$)/g, "$1"],
 ]

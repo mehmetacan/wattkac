@@ -128,3 +128,16 @@ test("açılışta sayfa az önce saklanan kopyadan değil sunucudan gelir", asy
   await page.goto("/geri/?eski=1")
   await expect(page.getByRole("heading", { name: "Geri bildirim" })).toBeVisible()
 })
+
+// 30 Aralık 2026, yayından saniyeler sonra: yeni dosya her sunucuya ulaşmadan istenince 404 bir yıl saklanıyor, sayfa bozuk kalıyordu
+test("yayın anında bulunamayan dosya tarayıcıda takılı kalmaz", async ({ page }) => {
+  const dosya = `/app-assets/gec-${crypto.randomUUID()}.css`
+  const durum = () => page.evaluate(async u => (await fetch(u)).status, dosya)
+  // Service worker'ın kurulmadığı ilk ziyaret: "yok" yanıtı tarayıcının önbelleğine girer
+  await page.goto("/manifest.webmanifest")
+  expect(await durum()).toBe(404)
+  expect(await durum()).toBe(404)
+  await page.goto("/harita/")
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBeTruthy()
+  expect(await durum()).toBe(200)
+})

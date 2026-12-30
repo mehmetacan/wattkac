@@ -535,12 +535,13 @@
     min-width: 0;
   }
 
+  /* En çok iki satır */
   .gad b,
   .gad small {
-    display: block;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .gad b {
@@ -559,6 +560,45 @@
     flex: none;
     font-size: 13px;
     color: var(--txt2);
+  }
+
+  /* Dar telefonda sayı adın altına iner, ad ve kampanya bütün satırı kullanır */
+  @media (width < 400px) {
+    .ksatir h2 button {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0 12px;
+    }
+
+    .ksatir h2 .klg,
+    .ksatir h2 svg:last-child {
+      grid-row: 1 / 3;
+    }
+
+    .ksatir h2 .gn {
+      grid-area: 2 / 2;
+    }
+
+    .ksek,
+    .bar {
+      gap: 6px;
+    }
+
+    .bar .chip {
+      padding-inline: 10px;
+      font-size: 13px;
+    }
+
+    .bar .sira {
+      padding: 0 26px 0 10px;
+      font-size: 13px;
+    }
+
+    .ksek button {
+      padding: 0 2px;
+      font-size: 13px;
+      gap: 4px;
+    }
   }
 
   .ksatir h2 svg:last-child {

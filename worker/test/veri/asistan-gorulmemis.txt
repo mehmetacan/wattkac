@@ -37,7 +37,7 @@ Ordu'ya rota yap şarjım elli|PLAN_ROUTE|{"varis":"Ordu","sarj":50}
 Ankara'ya rota planla her durakta kafe olsun|PLAN_ROUTE|{"varis":"Ankara","herDurakta":["kafe"]}
 Van'dan Erzurum'a en kısa sürede|PLAN_ROUTE|{"baslangic":"Van","varis":"Erzurum","tercih":"hizli"}
 navigasyonu kapat|CLEAR_ROUTE|{}
-yol üstü modunu kapat|CLEAR_ROUTE|{}|yz
+yol üstü modunu kapat|CLEAR_ROUTE|{}|yol
 son durağı iptal et|REMOVE_STOP|{}
 dördüncüyü durak olarak ekle|ADD_STOP|{"siraNo":4}
 yol üstünde AC olmasın|SEARCH_ALONG_ROUTE|{"akim":["dc","hpc"]}|yol

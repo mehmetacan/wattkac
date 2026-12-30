@@ -58,7 +58,11 @@ const SIRA_SOZ = [
 /** "ilkini değil ikinciyi" → 2; sıra sayısı söylenmediyse null. */
 function siraNo(c) {
   for (const [, r] of SIRA_SOZ) al(c, new RegExp(`${r.source} degil(?= )`))
-  return SIRA_SOZ.find(([, r]) => al(c, r))?.[0] ?? null
+  const n = SIRA_SOZ.find(([, r]) => al(c, r))?.[0]
+  // "99. durağı": listede olmayan sıra da komutla gider, kaç durak olduğu söylenir
+  return (
+    n ?? (/ \d{1,3} inci (?:dura[kg]|istasyon)/.test(c.ilk) ? Number(al(c, / (\d{1,3}) inci(?= )/)?.[1]) || null : null)
+  )
 }
 
 const R = {
@@ -69,7 +73,7 @@ const R = {
   temizle:
     / (?:(?:butun |tum )?(?:filtre|suzgec)\w*(?: hepsini)? (?:temizle\w*|kaldir\w*|sil\w*|sifirla\w*|iptal\w*|kapat\w*)|(?:hepsini|her seyi) (?:temizle\w*|sifirla\w*|sil\w*)|temizle\w*|sifirla\w*|bastan basla\w*|filtresiz\w*)(?= )/,
   rotaSil:
-    / (?:rota\w*|guzergah\w*|yol ustu\w*|yolculu\w*|navigasyon\w*|yolu) (?:iptal\w*|kaldir\w*|sil\w*|temizle\w*|kapat\w*|bitir\w*|vazgec\w*)(?: et\w*)?(?= )| iptal et\w* rota\w*(?= )/,
+    / (?:rota\w*|guzergah\w*|yol ustu\w*|yolculu\w*|navigasyon\w*|yolu)(?: (?:arama\w*|mod\w*))? (?:iptal\w*|kaldir\w*|sil\w*|temizle\w*|kapat\w*|bitir\w*|sonlandir\w*|durdur\w*|vazgec\w*)(?: et\w*)?(?= )| (?:(?:rota|guzergah|navigasyon)(?:m|mi)?dan|yol ustu(?:nden)?(?: (?:mod|arama)\w*)?) cik(?:alim|mak|ayim)?(?= )| iptal et\w* rota\w*(?= )/,
   durakSil:
     / (?:(?:son|ekledigim|en son)(?: ekle\w*)?(?: durag\w*| istasyon\w*)?|durag\w*) (?:kaldir\w*|sil\w*|cikar\w*|iptal\w*)(?: et\w*)?(?= )| vazgectim(?= )/,
   baska:
@@ -202,6 +206,7 @@ const anlasilmayan = c =>
     .split(" ")
     .filter(w => w && !kokler(w).some(k => DOLGU.has(k)))
 
+const sapma = s => s.sapmaKm ?? (s.sapmaM ? s.sapmaM / 1000 : null)
 function uzaklik(s) {
   if (s.yaklasikKm) return Math.round(s.yaklasikKm * 1.2)
   return s.yakinKm ?? (s.yakinM ? s.yakinM / 1000 : null)
@@ -236,6 +241,7 @@ function doldur(c, b) {
   Object.assign(k, gucSinif(k.akim, aralik ?? guc(c)))
   for (const a of SAYI_ALANLARI) k[a] = s[a] ?? null
   k.yakinKm = uzaklik(s)
+  k.sapmaKm = sapma(s)
   k.banka = bankalar(c)
   k.sira = sirala(c) ?? (banka ? "kamp" : null)
   Object.assign(k, cevre(c))

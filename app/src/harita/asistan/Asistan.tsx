@@ -11,6 +11,7 @@ import { calistir, type Sonuc } from "./calistir"
 import { ULASILAMADI, asistanSor, type Komut } from "./istek"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
+import { Asama } from "./Asama"
 import { Onay } from "./Onay"
 import { haritaya, planKomut } from "./planKomut"
 import { Karsilama } from "./Faz"
@@ -38,7 +39,7 @@ async function yap(k: Komut, olcut: string | undefined, { metin, gecerli, plan }
   return calistir(k, olcut, gecerli)
 }
 
-type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali }
+type Soz = { metin: string; gecerli: () => boolean; plan?: PlanHali; anlasildi: () => void }
 /** Planın haritaya taşıdığı yolculuk, cümle sorulmadan önce kurulur. */
 const hazirlan = async (gecerli: () => boolean, plan?: PlanHali) => {
   if (!plan && devirVar() && (await haritaHazir(gecerli))) await devral()
@@ -66,6 +67,7 @@ async function cevapla(s: Soz) {
   }
   if (yazi) return { r: { yazi } }
   if (!komut || soru || !gecerli()) return { r: soru ?? ileti ?? ULASILAMADI, soru, secenek }
+  s.anlasildi()
   if (komut.varis) son = komut
   return { r: await yap(komut, olcut, s).catch(() => ULASILAMADI) }
 }
@@ -91,6 +93,23 @@ function useGecerlilik(plan?: PlanHali) {
   return { gecerliKur, iptal }
 }
 
+/** Süren iş: cümle anlaşılıyor ("anla") ya da komut çalışıyor ("yap"). Vazgeçilen işin geç gelen bildirimi yok sayılır. */
+function useAsama() {
+  const [asama, setAsama] = useState<"anla" | "yap" | null>(null)
+  const no = useRef(0)
+  const basla = () => {
+    const is = ++no.current
+    const yaz = (a: typeof asama) => is === no.current && setAsama(a)
+    yaz("anla")
+    return { anlasildi: () => void yaz("yap"), bitti: () => void yaz(null) }
+  }
+  const birak = () => {
+    no.current++
+    setAsama(null)
+  }
+  return { asama, basla, birak }
+}
+
 type Devret = (metin: string) => void
 
 function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
@@ -98,7 +117,8 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
   const [hata, setHata] = useState("")
   /** Eksik bilgi sorulduysa önceki cümle ve sorunun dokunulabilir yanıtları. */
   const [once, setOnce] = useState<{ m: string; l?: string[] } | null>(null)
-  const [bek, setBek] = useState(false)
+  const { asama, basla, birak: isiBirak } = useAsama()
+  const bek = asama !== null
   const [taslak, setTaslak] = useState<Taslak | null>(null)
   const [sonuc, setSonuc] = useState<Sonuc | null>(null)
   const { gecerliKur, iptal } = useGecerlilik(plan)
@@ -120,10 +140,10 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
     an("filtre", "asistan")
     setHata("")
     setSonuc(null)
-    setBek(true)
+    const { anlasildi, bitti } = basla()
     const gecerli = gecerliKur()
-    const c = await cevapla({ metin: tam, gecerli, plan })
-    setBek(false)
+    const c = await cevapla({ metin: tam, gecerli, plan, anlasildi })
+    bitti()
     if (!gecerli()) return
     if (c.soru) {
       setMetin("")
@@ -137,8 +157,13 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
     setMetin(m)
     void gonder(m)
   }
-  const birak = () => {
+  /** Süren işten vazgeçilir; geç gelen yanıt haritayı değiştirmez, cümle kutuda kalır. */
+  const vazgec = () => {
     iptal()
+    isiBirak()
+  }
+  const birak = () => {
+    vazgec()
     setTaslak(null)
     setSonuc(null)
     setOnce(null)
@@ -146,7 +171,7 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
   }
   /** Henüz bir şey sorulmadı: karşılama görünür. */
   const bos = !sonuc && !once && !hata
-  return { bos, once, metin, setMetin, hata, bek, taslak, sonuc, gonder, soyle, birak }
+  return { bos, once, metin, setMetin, hata, bek, asama, taslak, sonuc, gonder, soyle, vazgec, birak }
 }
 type Hal = ReturnType<typeof useAsistan>
 
@@ -193,7 +218,16 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
     <form className="as-form" onSubmit={gonder} noValidate>
       {h.bos && <Karsilama plan={plan} bek={h.bek} soyle={h.soyle} />}
       <Yanit r={h.sonuc} soyle={h.soyle} kapat={kapat} />
-      <Mikrofon soyle={h.soyle} kapali={h.bek} />
+      {h.asama ? <Asama ne={h.asama} vazgec={h.vazgec} /> : <Mikrofon soyle={h.soyle} kapali={h.bek} />}
+      {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}
+      <Ileti id={`${id}-h`} hata={h.hata} />
+      <div className="as-adim">
+        {h.once?.l?.map(y => (
+          <button key={y} type="button" disabled={h.bek} onClick={() => h.soyle(y)}>
+            {y}
+          </button>
+        ))}
+      </div>
       <div className="as-kutu">
         <textarea
           id={id}
@@ -205,7 +239,7 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
           aria-label="Ne istiyorsun?"
           aria-describedby={`${id}-h`}
           aria-invalid={!!h.hata}
-          placeholder={`ör. ${plan ? "İkinci durağı değiştir" : "Kartıma en uygun istasyona git"}`}
+          placeholder={`ör. ${plan ? "İkinci durağı değiştir" : "Kartıma uygun istasyon"}`}
           value={h.metin}
           onChange={e => h.setMetin(e.target.value)}
           onKeyDown={e => {
@@ -222,15 +256,6 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
         >
           {h.bek ? <U id="c-bekle" className="animate-spin" /> : <U id="c-gonder" />}
         </button>
-      </div>
-      {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}
-      <Ileti id={`${id}-h`} hata={h.hata} />
-      <div className="as-adim">
-        {h.once?.l?.map(y => (
-          <button key={y} type="button" disabled={h.bek} onClick={() => h.soyle(y)}>
-            {y}
-          </button>
-        ))}
       </div>
     </form>
   )

@@ -26,7 +26,7 @@ import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
 import { seciliAdlar } from "../cekirdek/oneri"
 import { kisaAdlar } from "./filtreSecenek"
-import { konumDugme, korAd, yolKaldir, yolYenile, yuAc } from "../cekirdek/yol"
+import { konumDugme, korAd, yolKaldir, yolTumu, yolYenile, yuAc } from "../cekirdek/yol"
 
 /** Hızlı indirim filtreleri: [filtre, ad, simge]. */
 const INDIRIM: ["kbk" | "kuy", string, string][] = [
@@ -104,6 +104,15 @@ const Onizleme = () => (
     <span>Önizleme</span>
     <button type="button" className="btn" onClick={() => yolYenile()}>
       Konumumdan takip et
+    </button>
+  </div>
+)
+
+/** Harita kişiyi izlerken bütün yolu görmek için. */
+const TumYol = () => (
+  <div className="fchip onz">
+    <button type="button" className="btn" onClick={yolTumu}>
+      Tüm rotayı göster
     </button>
   </div>
 )
@@ -202,6 +211,7 @@ export function FiltreCipleri() {
     ai: M.yol?.ai,
     kor: M.yol?.kor,
     bas: M.yol?.bas,
+    takip: M.takip,
     kamp: kampSecili(),
     uyg: M.f.uyg,
     ag: M.f.brands,
@@ -213,6 +223,7 @@ export function FiltreCipleri() {
     <div className="ov fchips" id="fchips" aria-live="polite">
       {x.yol && <YolCipi n={x.n} />}
       {x.bas && <Onizleme />}
+      {x.yol && x.takip && <TumYol />}
       {x.kamp && <KampanyaCipi c={x.kamp} n={x.n} />}
       <UygulamaCipi n={x.n} />
       <CevreCipi f={x.f} />

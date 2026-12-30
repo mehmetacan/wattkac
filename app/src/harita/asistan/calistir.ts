@@ -108,7 +108,7 @@ async function hazirlan(k: Komut) {
     k.yakinKm = null
   }
   if (k.sapmaKm) {
-    yolSapma(k.sapmaKm * 1000)
+    yolSapma(Math.round(k.sapmaKm * 1000))
     await sapmaBitti(M.yol)
   }
   // Tek istasyon seçilirken harita ortası değil, kişinin yeri gerekir
@@ -172,6 +172,12 @@ async function kampanya(k: Komut) {
 
 /** Söz edilen istasyon: "ikinciyi" → listedeki 2., söylenmediyse açık olan ya da ilki. */
 const hedef = (k: Komut) => (k.siraNo ? kaynak()[k.siraNo - 1] : (M.byId.get(M.sel ?? "") ?? bag.l[0]))
+
+/** İstasyon bulunamadığında: olmayan sıra söylendiyse listede kaç istasyon olduğu yazılır. */
+const hedefYok = (k: Komut) =>
+  k.siraNo && kaynak().length
+    ? { yazi: `Listede ${adet(kaynak().length)} istasyon var; bu sırada istasyon yok.` }
+    : ONCE_ARA
 
 async function sarjMiktari(k: Komut) {
   if (k.kwh) return k.kwh
@@ -285,7 +291,7 @@ function durakEkle(k: Komut) {
   if (yer && k.ara.length) return yolculuk(k, yer)
   const s = hedef(k)
   if (!yer) return { yazi: "Durak eklemek için önce yola çık, ör. “Ankara'ya gidiyorum”." }
-  if (!s) return ONCE_ARA
+  if (!s) return hedefYok(k)
   // Yol yeniden hesaplanınca yer nesnesi yenilenir; varış aynıysa eklenen duraklar kalır
   if (bag.yer?.lat !== yer.lat || bag.yer.lon !== yer.lon) bag.duraklar = []
   bag.yer = yer
@@ -307,7 +313,7 @@ function detay(k: Komut) {
     return KAPAT
   }
   const s = hedef(k)
-  return s ? goster("", [s]) : ONCE_ARA
+  return s ? goster("", [s]) : hedefYok(k)
 }
 
 function geri() {
@@ -339,7 +345,7 @@ async function yolculuk(k: Komut, varis?: Yer): Promise<Cevap> {
 /** Açık istasyonun yerine bir başkası. */
 async function baska(k: Komut, gecerli: () => boolean) {
   const s = hedef(k)
-  if (!s) return ONCE_ARA
+  if (!s) return hedefYok(k)
   const y = await baskaBul(k, s)
   if (!gecerli()) return KAPAT
   if (!y) return { yazi: "Yakınında süzgeçlerine uyan, dolu olmayan başka istasyon bulunamadı." }

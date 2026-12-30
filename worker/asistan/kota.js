@@ -60,7 +60,7 @@ export function devreYaz(basarili) {
 
 const SAKLA_SN = 6 * 3600
 /** Anahtar cümlenin özetidir (cümle adreste ve önbellekte yer almaz); değer yalnızca denetlenmiş komuttur. */
-const anahtar = async s => `https://wattkac.com/api/asistan/onbellek/3/${await ozetle(s)}`
+const anahtar = async s => `https://wattkac.com/api/asistan/onbellek/4/${await ozetle(s)}`
 export async function saklanan(s) {
   const r = await onbellekten(await anahtar(s))
   return r ? r.json().catch(() => null) : null

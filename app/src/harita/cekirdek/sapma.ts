@@ -10,6 +10,20 @@ const SAPMA_GRUP = 40
 const SAPMA_ESZAMANLI = 3
 const yuvarla5 = (v: number) => Math.round(v * 1e5) / 1e5
 
+/** Açık yolun istekleri; yol değişince ya da kapanınca süren istekler bırakılır. */
+let istek: { y: Yol; k: AbortController } | null = null
+export function sapmaBirak() {
+  istek?.k.abort()
+  istek = null
+}
+function istekSinyali(y: Yol) {
+  if (istek?.y !== y) {
+    sapmaBirak()
+    istek = { y, k: new AbortController() }
+  }
+  return istek.k.signal
+}
+
 async function sapmaGrubu(y: Yol, grup: HIst[], yenile: () => void) {
   const l = grup.map(s => {
     const k = y.m.get(s.id)?.[0] ?? 0
@@ -19,6 +33,7 @@ async function sapmaGrubu(y: Yol, grup: HIst[], yenile: () => void) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ l }),
+    signal: istekSinyali(y),
   })
     .then(r => (r.ok ? r.json() : null))
     .catch(() => null)) as { ok?: boolean; l?: unknown[] } | null
@@ -35,6 +50,7 @@ async function sapmaGrubu(y: Yol, grup: HIst[], yenile: () => void) {
 export function sapmaTumu() {
   const y = M.yol
   if (!y || y.duz) return
+  istekSinyali(y)
   const iste = M.all.filter(s => {
     const r = y.m.get(s.id)
     return r && yolAday(r, y.kor) && !y.sap.has(s.id)

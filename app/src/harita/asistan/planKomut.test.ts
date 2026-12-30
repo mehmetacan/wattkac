@@ -157,6 +157,14 @@ describe("planKomut — tek doğruluk kaynağı", () => {
     expect(notYazi).toContain(`%${Math.round(yeniDurak?.var ?? -1)} şarjla varırsın`)
   })
 
+  test("olmayan durak değiştirilmek istenince plan değişmez, kaç durak olduğu yazılır", async () => {
+    const s = senaryoKur()
+    const p = halKur(s)
+    const r = await planKomut(bosKomut({ siraNo: 99 }), p, () => true)
+    expect(p.degistir).not.toHaveBeenCalled()
+    expect(r).toEqual(expect.stringMatching(/^Rotanda \d+ şarj durağı var\./))
+  })
+
   test("asenkron müsaitlik beklemesi sırasında plan geçersiz olursa eski mesaj yeni plana yazılmaz", async () => {
     const s = senaryoKur()
     const p = halKur(s)

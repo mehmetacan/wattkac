@@ -90,11 +90,25 @@ async function sayfa(res, p, kok) {
   return !extname(p) && dosya(res, join(DIST, kok.slice(1), "index.html"))
 }
 
+const istenen = new Set()
+
+/** Yayın anı: /app-assets/gec-….css ilk istekte henüz yoktur (canlıdaki gibi "bir yıl sakla" başlığıyla 404), sonra vardır. */
+function gecGelen(res, p) {
+  const var_ = istenen.has(p)
+  istenen.add(p)
+  res.writeHead(var_ ? 200 : 404, {
+    "content-type": "text/css",
+    "cache-control": "public, max-age=31536000, immutable",
+  })
+  res.end("")
+}
+
 async function yanitla(req, res) {
   const u = new URL(req.url, "http://x")
   const p = decodeURIComponent(u.pathname)
   if (p.startsWith("/api/")) return api(req, res, p, u)
   if (p === "/kampanyalar.json") return dosya(res, join(KOK, "data/kampanyalar.json"))
+  if (p.startsWith("/app-assets/gec-")) return gecGelen(res, p)
   const kok = SAYFALAR.find(x => p === x || p.startsWith(x + "/"))
   if (kok) return sayfa(res, p, kok)
   const f = p.startsWith("/app-assets/") ? guvenli(DIST, p.slice(1)) : guvenli(SITE, p)

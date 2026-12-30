@@ -306,6 +306,11 @@ export const konumTaze = (enCok = KONUM_BEKLE_MS) =>
     )
   })
 
+const ELDEKI_MS = 5 * 60_000
+/** Bu açılışta alınmış, son 5 dakikanın ve en çok 200 m hatalı konumu: yolun önizlemesi GPS beklenmeden onunla kurulabilir. */
+export const konumElde = () => KZ.canli && (M.me?.dog ?? Infinity) <= ELDEKI_HATA_M && Date.now() - KZ.olcum < ELDEKI_MS
+const ELDEKI_HATA_M = 200
+
 const CABUK_MS = 3000
 /** Çevre aramasında kısa beklenir; bu açılışta hiç konum alınmadıysa eldeki eski olabilir, uzun beklenir. */
 export const konumCabuk = () => konumTaze(KZ.canli ? CABUK_MS : KONUM_BEKLE_MS)

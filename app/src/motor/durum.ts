@@ -248,7 +248,7 @@ function epdkTekTek(ss: DIst[]) {
 
 /** EPDK: önce toplu uç (40 istasyona kadar tek istek), olmazsa tek tek. */
 function epdkden(ss: DIst[]) {
-  jsonAl(`/api/durum/epdkt?c=` + kodla(ss.map(s => s.eid ?? "")))
+  jsonAl(`/api/durum/epdkt?c=` + kodla([...new Set(ss.map(s => s.eid ?? ""))]))
     .then(j => {
       const c = j?.ok ? j.cihazlar || {} : null
       if (c) bitir(ss, s => durumOzet(s.eid && c[s.eid] ? [c[s.eid]] : []))

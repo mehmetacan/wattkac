@@ -8,11 +8,11 @@ import { GUZ_ALT, GUZ_KENAR, balonAdi, balonIkon, yakinGuzergah } from "@/lib/gu
 import { an } from "@/lib/olay"
 import { E, M, PAGE, degisti, genis, kapatHepsi, listeBasi, setMsg, sheetDurum } from "./depo"
 import { sigdir, takipBirak, takipMerkez } from "./kamera"
-import { konumDinle, konumTaze, konumYenile, locate } from "./konum"
+import { konumDinle, konumElde, konumTaze, konumYenile, locate } from "./konum"
 import { refresh } from "./suzme"
 import type { Guzergah, Yer, Yol } from "./tipler"
 import { YER, yerKapat, yerYukle, yolSonYaz } from "./yer"
-import { sapmaTumu } from "./sapma"
+import { sapmaBirak, sapmaTumu } from "./sapma"
 import { YOL_KOR, menzilAktar, menzilKalan, menzilKoy, yolHazirla, yolIlerle, yolOnayla } from "./yolHesap"
 import { menzilOdak, sinir } from "./yolMenzil"
 
@@ -25,10 +25,12 @@ function kayitliSapma() {
 }
 M.yolKor = kayitliSapma()
 
-export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${m / 1000} km`)
+export const korAd = (m: number) => (m < 1000 ? `${m} m` : `${String(m / 1000).replace(".", ",")} km`)
 const yol = {
   katman: null as KatmanGrubu | null,
   takipT: 0,
+  /** Yol eldeki konumla kurulurken beklenen taze konum. */
+  taze: null as Promise<boolean> | null,
   yenT: 0,
   onayT: 0,
   /** Son istek: gecikmiş yanıt yeni durumu ezmez. ne: hesaplanan yol (boşsa istek yok). */
@@ -169,7 +171,7 @@ function yolGoster(yeni: Yol, o: KurSecenek) {
 }
 function yolIletisi(yeni: Yol, o: KurSecenek) {
   if (yeni.duz) return "Yol bilgisi şu an alınamadı; istasyonlar düz hat boyunca gösteriliyor."
-  return o.oto ? "Yoldan çıktığın için yol bulunduğun yerden yeniden hesaplandı." : ""
+  return o.oto ? "Yol, bulunduğun yerden yeniden hesaplandı." : ""
 }
 function yolUygula(yeni: Yol, o: KurSecenek) {
   yerKapat()
@@ -197,11 +199,28 @@ const yolOlayi = (o: KurSecenek) => {
   if (o.oto) return "yol ustu oto yenile"
   return o.yenile ? "yol ustu yenile" : "yol ustu"
 }
+const ELDEKI_BEKLE_MS = 1000
 async function baslangicYeri(o: KurSecenek) {
   if (o.bas) return o.bas
   yolMsg("Konumun alınıyor…", false, !o.takip)
-  const canli = await konumTaze()
+  const taze = konumTaze()
+  // Eldeki konum yeterince yeniyse GPS en çok 1 sn beklenir; taze konum sonra gelir ve uzaksa yol yenilenir
+  if (!o.takip && konumElde()) {
+    await Promise.race([taze, new Promise(ok => setTimeout(ok, ELDEKI_BEKLE_MS))])
+    yol.taze = taze
+    return M.me
+  }
+  const canli = await taze
   return canli || !o.takip ? M.me : null
+}
+/** Yol eldeki konumla kurulduktan sonra gelen taze konum yoldan uzaksa yol oradan yeniden hesaplanır. */
+function tazeyeBak() {
+  const y = M.yol
+  const taze = yol.taze
+  yol.taze = null
+  void taze?.then(() => {
+    if (y && M.yol === y && !y.bas && M.me && izdusum(y.p, y.kum, M.me)[1] > YOLDA_M) yolYenile(true)
+  })
 }
 
 /** Önizlemede bulunulan yer yola bu kadar yakınsa yol yeniden istenmez, aynı güzergâh takip edilir. */
@@ -250,8 +269,18 @@ export async function yolKur(y: Yer, o: KurSecenek = {}) {
   try {
     await kurVeUygula(y, o, () => sira === yol.sira && (!o.yenile || M.yol === eski))
   } finally {
-    if (sira === yol.sira) yol.ne = ""
+    if (sira === yol.sira) {
+      yol.ne = ""
+      tazeyeBak()
+    }
   }
+}
+/** Hesaplanan yoldan vazgeçilir: geç gelen yanıt yok sayılır, açık olan yol kalır. */
+export function yolVazgec() {
+  if (!yol.ne) return
+  yol.sira++
+  yol.ne = ""
+  yolMsg("")
 }
 export function yolYenile(oto = false) {
   const y = M.yol
@@ -380,7 +409,13 @@ function yolCiz(sigsin = true) {
   for (const o of balonlar(map, y)) g.add(o)
   menzilOdak(false)
   // Alternatif güzergâhlar da görünsün diye hepsine birden sığdırılır
-  if (sigsin) sigdir(sinir([...y.p, ...(y.alt || []).flatMap(a => a.p)]), 110)
+  if (sigsin) yolaSigdir(y)
+}
+const yolaSigdir = (y: Yol) => sigdir(sinir([...y.p, ...(y.alt || []).flatMap(a => a.p)]), 110)
+/** "Tüm rotayı göster": izleme biter, harita bütün yola sığar; konum düğmesi izlemeyi yeniden başlatır. */
+export function yolTumu() {
+  takipIptal()
+  if (M.yol) yolaSigdir(M.yol)
 }
 
 export function yolKaldir(yenile = true) {
@@ -388,6 +423,7 @@ export function yolKaldir(yenile = true) {
   yol.ne = ""
   if (!M.yol) return
   M.yol = null
+  sapmaBirak()
   if (M.sort === "yol") M.sort = "yakin"
   yol.katman?.remove()
   yol.katman = null

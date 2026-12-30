@@ -225,7 +225,7 @@
   }
 
   .lbl {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.7px;
     color: var(--mut);
@@ -272,7 +272,7 @@
   }
 
   .how h4 {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--mut);
@@ -486,7 +486,7 @@
   .seg {
     position: absolute;
     left: 10px;
-    bottom: 14px;
+    bottom: 18px;
     display: flex;
     gap: 8px;
   }
@@ -515,7 +515,7 @@
     background: none;
     color: inherit;
     display: block;
-    font: 800 10.5px/1 var(--font);
+    font: 800 12px/1 var(--font);
     letter-spacing: 0.02em;
     opacity: 0.85;
   }
@@ -542,6 +542,17 @@
 
   .ykl + .qf {
     top: calc(118px + var(--ust));
+  }
+
+  /* Yatay telefon: süzgeçler yan yana, altındaki konum düğmesine binmez */
+  @container (height < 460px) {
+    .qf {
+      flex-direction: row-reverse;
+    }
+
+    .fchips {
+      top: calc(118px + var(--ust));
+    }
   }
 
   .guide {
@@ -693,11 +704,11 @@
   .yrdbtn.mbtn {
     position: absolute;
     right: 10px;
-    bottom: 14px;
+    bottom: 18px;
   }
 
   .locbtn {
-    bottom: 68px;
+    bottom: 72px;
   }
 
   /* Asistan üstte, arama kutusu ile profil arasında; telefonda alt çubuğun ortasındadır (Kabuk.tsx) */
@@ -1008,7 +1019,7 @@
   }
 
   .uygsec .chip small {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.3px;
     opacity: 0.8;
@@ -1147,13 +1158,18 @@
     border-radius: 6px 6px 0 0;
     background: var(--glass);
     color: var(--txt2);
-    font-size: 9px;
+    font-size: 10.5px;
     line-height: 1.45;
     pointer-events: auto;
   }
 
   .atif a {
     color: var(--pri);
+  }
+
+  /* Telefonda tek satıra sığsın diye verinin günü yazılmaz */
+  .atif span {
+    display: none;
   }
 
   .panel-ust.surukle {
@@ -1380,7 +1396,7 @@
 
   .ucz {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.2px;
     color: #5c4300;
@@ -1445,7 +1461,7 @@
     background: var(--map-halo);
     color: var(--map-ink);
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     padding: 1px 5px;
     box-shadow: 0 1px 3px rgb(15 23 42 / 35%);
@@ -1530,7 +1546,7 @@
 
   .cmp .cn i {
     font-style: normal;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--g);
     background: var(--gbg);
@@ -2210,6 +2226,10 @@
 
     .atif {
       bottom: 0;
+    }
+
+    .atif span {
+      display: inline;
     }
 
     .sh-b {
@@ -3415,7 +3435,7 @@
   }
 
   .mqi .pill {
-    font-size: 11px;
+    font-size: 12px;
     padding: 1px 6px;
   }
 
@@ -3442,6 +3462,29 @@
       width: min(460px, calc(100% - 424px));
     }
   }
+}
+
+/* Yakınlaştırma (yalnızca masaüstü): sağdaki süzgeçlerin altında; solda listenin arkasında kalırdı */
+.mapview .maplibregl-ctrl-top-left {
+  inset: 226px 10px auto auto;
+
+  & > .maplibregl-ctrl {
+    margin: 0;
+  }
+
+  & button {
+    width: 46px;
+    height: 44px;
+  }
+
+  @container (height < 460px) {
+    top: 118px;
+  }
+}
+
+/* Kaynak yazısı tek satırdır: ikinci satır akım düğmelerini örter */
+.mapview .atif {
+  white-space: nowrap;
 }
 
 .mapview {
@@ -3838,7 +3881,7 @@ dialog.ob .chip svg {
 }
 
 .stn .fy small {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--mut);
 }

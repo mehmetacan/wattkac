@@ -1,7 +1,7 @@
 /* WattKaç service worker: uygulamayı hızlı açar ve bağlantı yokken son görülen veriyi gösterir. */
 /* Yalnızca bu sitenin dosyaları saklanır. Harita karoları gibi başka alan adından gelen opak yanıtlar önbelleğe alınmaz:
    tarayıcı her birini kotada birkaç MB sayar (karolar için tarayıcının kendi HTTP önbelleği yeterli). */
-const SURUM = "wk-v119"
+const SURUM = "wk-v120"
 const KABUK = [
   "./",
   "./harita/",
@@ -110,12 +110,20 @@ async function agOnceVeri(req) {
     return h || Response.error()
   }
 }
+/**
+ * Yayın anında henüz ulaşmamış dosyanın 404 yanıtını tarayıcı bir yıl saklar (_headers: immutable).
+ * Bulunamayan dosya, tarayıcının önbelleği atlanarak sunucuya bir kez daha sorulur.
+ */
+async function dosyaAl(req) {
+  const r = await fetch(req)
+  return r.status === 404 ? fetch(new Request(req, { cache: "reload" })) : r
+}
 async function onbellekOnce(req, ad) {
   // derlenmiş dosyalar, simgeler, yazı tipleri (opak yanıt saklanmaz)
   const c = await caches.open(ad),
     h = await c.match(req)
   if (h) return h
-  const r = await fetch(req)
+  const r = await dosyaAl(req)
   if (r.ok && r.type !== "opaque") await c.put(req, r.clone())
   return r
 }

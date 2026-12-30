@@ -5,7 +5,7 @@ import { mesafe } from "@/lib/konum"
 import { M, useHarita } from "../cekirdek/depo"
 import { rotaAc, rotaLink, yerKartKapat } from "../cekirdek/yer"
 import { YOL_KOR } from "../cekirdek/yolHesap"
-import { korAd, korSec } from "../cekirdek/yol"
+import { korAd, korSec, yolVazgec } from "../cekirdek/yol"
 
 function KorSecimi() {
   const kor = useHarita(() => M.yolKor)
@@ -23,6 +23,12 @@ function KorSecimi() {
       </div>
     </>
   )
+}
+
+/** Hesaplanan yoldan da vazgeçilir. */
+const kapat = () => {
+  yolVazgec()
+  yerKartKapat()
 }
 
 /** Aranan yer kartı. */
@@ -45,7 +51,7 @@ export function YerKart() {
           <b>{y.ad}</b>
           {alt && <small>{alt}</small>}
         </span>
-        <button type="button" className="yx" aria-label="Yeri kapat" title="Kapat" onClick={yerKartKapat}>
+        <button type="button" className="yx" aria-label="Yeri kapat" title="Kapat" onClick={kapat}>
           {IC.x}
         </button>
       </div>

@@ -376,6 +376,16 @@ def konum_denetimi():
     if ist and eid < 0.5 * len(ist):
         hata(f"istasyonlar.json: yalnızca {eid}/{len(ist)} istasyonda EPDK anlık durum kimliği (eid) var; "
              "python3 tools/epdk_durum_esle.py çalıştırılmalı")
+    # Kimlik tek bir ağın istasyonunundur: farklı ağlara yazılırsa biri öbürünün müsaitliğini gösterir (30 Aralık 2026).
+    from epdk_durum_esle import ag_anahtari
+    aglar = {}
+    for r in ist:
+        if r.get("eid"):
+            aglar.setdefault(r["eid"], set()).add(ag_anahtari(r.get("b")))
+    ortak = sum(1 for a in aglar.values() if len(a) > 1)
+    if ortak:
+        hata(f"istasyonlar.json: {ortak} EPDK anlık durum kimliği (eid) birden çok ağın istasyonunda; "
+             "python3 tools/epdk_durum_esle.py çalıştırılmalı")
 
 
 def elle_kopyalar(bugun):

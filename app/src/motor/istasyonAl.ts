@@ -1,4 +1,5 @@
 // İstasyonları ayrı iş parçacığından (istasyonIsci.ts) alır: büyük dosyanın çözülmesi ve okunması sayfayı dondurmaz.
+import { motorDosyalari } from "@/lib/veri"
 import type { Istasyon, IstasyonDosyasi } from "./istasyon"
 
 /** Dosyanın istasyon listesi dışındaki bilgileri (resmi kaynakların çekildiği tarih, seçili istasyonlu ağlar). */
@@ -43,5 +44,7 @@ export function istasyonlariAl(yenile = false): Promise<{ st: Istasyon[]; bilgi:
     })
     port1.start()
     w.postMessage({ yenile } satisfies IsciIstegi, [port2])
+    // Kampanya dosyası sayfada zaten iner; iş parçacığı yeniden indirmez, buradan alır
+    void motorDosyalari().then(d => port1.postMessage(d.kamp))
   })
 }

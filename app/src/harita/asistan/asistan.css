@@ -46,8 +46,11 @@
   padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
 }
 
-/* Yazı kutusu: gönder düğmesi içinde, cümle uzadıkça büyür. */
+/* Yazı kutusu: gönder düğmesi içinde, cümle uzadıkça büyür. İçerik uzunsa üstünden kayar, kutu altta görünür kalır. */
 .as-kutu {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
   display: flex;
   align-items: end;
   gap: 0.25rem;
@@ -120,7 +123,7 @@
   }
 }
 
-/* Kısa ekranda örnekler tek sırada yana kayar: yazı kutusu ekranda kalır. */
+/* Kısa ekranda resim ve mikrofon küçülür; örnekler alt satıra geçer, yazı kutusu altta sabit kalır. */
 @media (height < 740px) {
   .as-form {
     gap: 0.75rem;
@@ -128,23 +131,77 @@
 
   .as-karsila {
     grid-template-columns: 5rem 1fr;
-
-    & > .as-adim {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-inline: -1.25rem;
-      padding-inline: 1.25rem;
-
-      & > * {
-        flex: none;
-      }
-    }
   }
 
-  .as-karsila ~ div .as-mik {
+  .as-form .as-mik {
     inline-size: 4.5rem;
     block-size: 4.5rem;
+  }
+}
+
+@media (height < 620px) {
+  .as-form {
+    gap: 0.5rem;
+  }
+
+  .as-karsila {
+    grid-template-columns: 3.5rem 1fr;
+  }
+
+  .as-form .as-mik {
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    margin: 0.4rem;
+    box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--fill-strong) 18%, transparent);
+  }
+}
+
+/* Yatay telefon: mikrofon örneklerin sağında, yazı kutusunun üstünde */
+@media (height < 480px) {
+  .as-form {
+    grid-template-columns: 1fr auto;
+
+    & > * {
+      grid-column: 1 / -1;
+    }
+
+    & > .as-karsila {
+      grid-column: 1;
+    }
+
+    & > .as-karsila ~ :has(> .as-mik) {
+      grid-area: 1 / 2;
+      align-self: center;
+    }
+  }
+}
+
+/* Süren iş: ne yapıldığı ve vazgeçme. */
+.as-asama {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  & > svg {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  & > p {
+    flex: 1;
+  }
+
+  & > button {
+    min-block-size: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 0;
+    border-radius: 99px;
+    background: var(--secondary);
+    color: var(--foreground);
+    font-weight: 600;
   }
 }
 
