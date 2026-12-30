@@ -34,7 +34,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40036
+   "takipci": 40044
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -63,7 +63,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27557
+   "takipci": 27561
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -92,7 +92,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9664
+   "takipci": 9667
   },
   "astorsarj": {
    "goruldu": [
@@ -268,7 +268,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4174
+   "takipci": 4176
   },
   "zes_net": {
    "goruldu": [],
@@ -302,7 +302,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12271
+   "takipci": 12272
   },
   "otopriz": {
    "goruldu": [
@@ -317,7 +317,8 @@
     "18241724548322321",
     "17917397409486650",
     "18128118788319641",
-    "18061544267592462"
+    "18061544267592462",
+    "18085225997732411"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
@@ -365,7 +366,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189682
+   "takipci": 189687
   },
   "aksasarj": {
    "goruldu": [
@@ -391,7 +392,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2190
+   "takipci": 2191
   },
   "zeplinenerji": {
    "goruldu": [
@@ -453,7 +454,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32273
+   "takipci": 32274
   },
   "esarj": {
    "goruldu": [
@@ -518,7 +519,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1919
+   "takipci": 1921
   },
   "5_bessarj": {
    "goruldu": [
@@ -675,7 +676,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232168
+   "takipci": 232169
   },
   "qnb": {
    "goruldu": [],
