@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39979
+   "takipci": 39978
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11104
+   "takipci": 11105
   },
   "ovolt.tr": {
    "goruldu": [
@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4161
+   "takipci": 4162
   },
   "zes_net": {
    "goruldu": [],
@@ -294,7 +294,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12215
+   "takipci": 12216
   },
   "otopriz": {
    "goruldu": [
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189527
+   "takipci": 189528
   },
   "aksasarj": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32237
+   "takipci": 32238
   },
   "esarj": {
    "goruldu": [
@@ -590,7 +590,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9080
+   "takipci": 9081
   },
   "ksarj.tr": {
    "goruldu": [
@@ -656,7 +656,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232148
+   "takipci": 232151
   },
   "qnb": {
    "goruldu": [],
