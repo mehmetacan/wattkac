@@ -34,7 +34,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40024
+   "takipci": 40027
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -63,7 +63,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27532
+   "takipci": 27535
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -92,7 +92,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9659
+   "takipci": 9661
   },
   "astorsarj": {
    "goruldu": [
@@ -196,13 +196,14 @@
     "17912887839550294",
     "18126539884925377",
     "18393638371161233",
-    "17971465119145299"
+    "17971465119145299",
+    "18476742580189306"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38065
+   "takipci": 38063
   },
   "varrcomtr": {
    "goruldu": [
@@ -267,7 +268,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4171
+   "takipci": 4172
   },
   "zes_net": {
    "goruldu": [],
@@ -301,7 +302,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12264
+   "takipci": 12266
   },
   "otopriz": {
    "goruldu": [
@@ -322,7 +323,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7086
+   "takipci": 7088
   },
   "voltrun": {
    "goruldu": [],
@@ -364,7 +365,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189641
+   "takipci": 189656
   },
   "aksasarj": {
    "goruldu": [
@@ -452,7 +453,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32266
+   "takipci": 32267
   },
   "esarj": {
    "goruldu": [
@@ -473,7 +474,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23700
+   "takipci": 23701
   },
   "voltrunnet": {
    "goruldu": [
@@ -625,7 +626,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1513
+   "takipci": 1514
   },
   "beefullcom": {
    "goruldu": [
@@ -674,7 +675,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232167
+   "takipci": 232168
   },
   "qnb": {
    "goruldu": [],
