@@ -46,6 +46,12 @@
   padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
 }
 
+.as-ses {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
 /* Yazı kutusu: gönder düğmesi içinde, cümle uzadıkça büyür. İçerik uzunsa üstünden kayar, kutu altta görünür kalır. */
 .as-kutu {
   position: sticky;
@@ -58,6 +64,9 @@
   border: 1px solid var(--input);
   border-radius: 1.75rem;
   background: var(--secondary);
+
+  /* Kayan içerik kutuya değmeden kesilir */
+  box-shadow: 0 0 0 0.5rem var(--card);
 }
 
 .as-kutu:focus-within {
@@ -139,6 +148,7 @@
   }
 }
 
+/* Klavye açıkken (Android'de pencere klavye kadar kısalır) ve küçük telefonda */
 @media (height < 620px) {
   .as-form {
     gap: 0.5rem;
@@ -146,13 +156,31 @@
 
   .as-karsila {
     grid-template-columns: 3.5rem 1fr;
+    gap: 0.5rem 0.9rem;
+  }
+
+  .as-ses {
+    grid-auto-flow: column;
+    place-content: center;
+    align-items: center;
   }
 
   .as-form .as-mik {
-    inline-size: 3.5rem;
-    block-size: 3.5rem;
+    inline-size: 3rem;
+    block-size: 3rem;
     margin: 0.4rem;
     box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--fill-strong) 18%, transparent);
+  }
+
+  /* Yazarken mikrofon çekilir; klavye kapanınca geri gelir */
+  .as-form:has(.as-metin:focus) .as-ses {
+    display: none;
+  }
+}
+
+@media ((height < 560px) and (width < 600px)) or (height < 340px) {
+  .as-form:not(:has(.as-metin:focus)) .as-karsila button:nth-child(n + 3) {
+    display: none;
   }
 }
 
@@ -169,9 +197,41 @@
       grid-column: 1;
     }
 
-    & > .as-karsila ~ :has(> .as-mik) {
+    & > .as-karsila ~ .as-ses {
       grid-area: 1 / 2;
+      grid-auto-flow: row;
       align-self: center;
+    }
+  }
+
+  /* Klavyeden kalan yer örneklere ve önceki cümleye yetmez; sorunun yanıtları tek sırada yana kayar */
+  .as-form:has(.as-metin:focus) {
+    & > .as-once,
+    & .as-karsila > .as-adim {
+      display: none;
+    }
+
+    & > .as-adim {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    & > .as-adim > * {
+      flex: none;
+    }
+  }
+}
+
+/* Çok kısa yatay ekran: söz yerine örnekler Faz'ın yanında */
+@media (height < 420px) {
+  .as-form:not(:has(.as-metin:focus)) .as-karsila {
+    & > p {
+      display: none;
+    }
+
+    & > .as-adim {
+      grid-column: 2;
     }
   }
 }

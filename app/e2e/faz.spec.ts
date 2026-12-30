@@ -67,6 +67,69 @@ test("küçük telefonda karşılama açıkken yazı kutusu da ekrana sığar", 
   await expect(d.getByRole("textbox", { name: "Ne istiyorsun?" })).toBeInViewport({ ratio: 1 })
 })
 
+const sonlandir = (page: Page) =>
+  page.locator(".faz").evaluate(e => {
+    for (const a of e.getAnimations({ subtree: true })) a.finish()
+  })
+
+/** Yazı kutusunun üstünü örttüğü yazılar ve düğmeler. */
+const ortulen = (d: Locator) =>
+  d.evaluate(e => {
+    const ust = e.querySelector(".as-kutu")?.getBoundingClientRect().top ?? 0
+    return [...e.querySelectorAll(".as-form :is(button, p, a, .faz)")]
+      .filter(x => !x.closest(".as-kutu") && x.getBoundingClientRect().bottom > ust + 1)
+      .map(x => x.textContent || x.getAttribute("aria-label"))
+  })
+/** Klavye açılınca pencere kısalır: telefon boylarının klavyeli hâlleri. */
+const KLAVYELI = [
+  [412, 575],
+  [393, 548],
+  [360, 440],
+  [360, 360],
+  [320, 320],
+]
+const KLAVYESIZ = [
+  [412, 905],
+  [393, 870],
+  [360, 640],
+  [360, 560],
+  [320, 568],
+  [844, 390],
+  [740, 360],
+]
+/** Her boyda örtülenler; boş olması beklenir. */
+async function boylardaOrtulen(page: Page, d: Locator, boylar: number[][]): Promise<string[]> {
+  const [ilk, ...kalan] = boylar
+  if (!ilk) return []
+  const [width, height] = ilk
+  await page.setViewportSize({ width, height })
+  await dursun(d.locator(".as-kutu"))
+  const o = (await ortulen(d)).map(x => `${width}x${height}: ${x}`)
+  return [...o, ...(await boylardaOrtulen(page, d, kalan))]
+}
+
+test("yazı kutusu hiçbir yazıyı ve düğmeyi örtmez: klavye kapalıyken, açıkken ve soru sorulunca", async ({ page }) => {
+  yalnizcaBurada((page.viewportSize()?.width ?? 0) >= 900, "yalnizcaTelefon")
+  const d = await ac(page)
+  await page.getByRole("button", { name: DUGME }).click()
+  const kutusu = d.getByRole("textbox", { name: "Ne istiyorsun?" })
+  await expect(d.locator(".faz")).toBeVisible()
+  await sonlandir(page)
+  expect(await boylardaOrtulen(page, d, KLAVYESIZ)).toEqual([])
+  await expect(d.getByRole("button", { name: "Sesle söyle" })).toBeVisible()
+  await kutusu.click()
+  expect(await boylardaOrtulen(page, d, KLAVYELI)).toEqual([])
+  await expect(kutusu).toBeInViewport({ ratio: 1 })
+  // Klavye kapanınca mikrofon geri gelir
+  await page.setViewportSize({ width: 393, height: 870 })
+  await expect(d.getByRole("button", { name: "Sesle söyle" })).toBeVisible()
+  await kutusu.fill("Ankara'ya rota planla")
+  await d.getByRole("button", { name: "Gönder" }).click()
+  await expect(d.getByRole("alert")).toContainText(/şarj/i)
+  await kutusu.click()
+  expect(await boylardaOrtulen(page, d, KLAVYELI)).toEqual([])
+})
+
 /** Faz'ın süren hareketleri: adları. */
 const hareketler = (page: Page) =>
   page.locator(".faz").evaluate(e => e.getAnimations({ subtree: true }).map(a => (a as CSSAnimation).animationName))
@@ -79,10 +142,6 @@ const goz = (faz: Locator) =>
       .map(u => u.getAttribute("class"))
       .join(),
   )
-const sonlandir = (page: Page) =>
-  page.locator(".faz").evaluate(e => {
-    for (const a of e.getAnimations({ subtree: true })) a.finish()
-  })
 
 test("Faz pencere her açıldığında el sallar, sonra durur", async ({ page }) => {
   const d = await ac(page)

@@ -188,7 +188,7 @@ function Mikrofon({ soyle, kapali }: { soyle: (m: string) => void; kapali: boole
   const ses = useDinle(soyle)
   if (!ses.var) return null
   return (
-    <div className="grid justify-items-center gap-3">
+    <div className="as-ses">
       <button
         type="button"
         className="as-mik"
@@ -227,7 +227,7 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
       {h.bos && <Karsilama plan={plan} bek={h.bek} soyle={h.soyle} />}
       <Yanit r={h.sonuc} soyle={h.soyle} kapat={kapat} />
       {h.asama ? <Asama ne={h.asama} vazgec={h.vazgec} /> : <Mikrofon soyle={h.soyle} kapali={h.bek} />}
-      {h.once && <p className="text-sm text-muted-foreground">{h.once.m}</p>}
+      {h.once && <p className="as-once text-sm text-muted-foreground">{h.once.m}</p>}
       <Ileti id={`${id}-h`} hata={h.hata} />
       <div className="as-adim">
         {h.once?.l?.map(y => (
