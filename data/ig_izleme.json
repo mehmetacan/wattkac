@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40053
+   "takipci": 40059
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -64,7 +64,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27575
+   "takipci": 27577
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -93,7 +93,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9668
+   "takipci": 9670
   },
   "astorsarj": {
    "goruldu": [
@@ -139,7 +139,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
-   "takipci": 5266
+   "takipci": 5267
   },
   "en_yakit": {
    "goruldu": [
@@ -161,7 +161,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16114
+   "takipci": 16116
   },
   "chargesquare": {
    "goruldu": [
@@ -204,7 +204,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38071
+   "takipci": 38072
   },
   "varrcomtr": {
    "goruldu": [
@@ -269,7 +269,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4178
+   "takipci": 4179
   },
   "zes_net": {
    "goruldu": [],
@@ -303,7 +303,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12279
+   "takipci": 12281
   },
   "otopriz": {
    "goruldu": [
@@ -325,7 +325,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7090
+   "takipci": 7093
   },
   "voltrun": {
    "goruldu": [],
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189707
+   "takipci": 189723
   },
   "aksasarj": {
    "goruldu": [
@@ -476,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23707
+   "takipci": 23709
   },
   "voltrunnet": {
    "goruldu": [
@@ -585,7 +585,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6006
+   "takipci": 6005
   },
   "asplussarj": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232174
+   "takipci": 232177
   },
   "qnb": {
    "goruldu": [],
