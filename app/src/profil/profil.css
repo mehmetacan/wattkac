@@ -458,6 +458,10 @@
       padding: 2px 0 4px;
     }
 
+    .arc .ag:empty {
+      display: none;
+    }
+
     .arc .arac-img {
       width: 224px;
       max-width: 100%;

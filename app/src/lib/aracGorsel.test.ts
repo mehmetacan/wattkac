@@ -1,26 +1,67 @@
-// Araç görseli eşleştirme birim testleri: özel modeller ve kasa tipi yedekleri.
+// Araç görseli eşleştirme birim testleri: çizim dosyaları, özel modeller ve kasa tipi yedekleri.
 import { describe, expect, test } from "vitest"
-import { OZEL_ARACLAR, aracGorselYolu, kasaTipi } from "./aracGorsel"
+import { CIZIMLER, OZEL_ARACLAR, aracGorselYolu, kasaTipi } from "./aracGorsel"
+
+const DOSYALAR = Object.keys(import.meta.glob("../../../site/arac-gorsel/*.webp")).map(y =>
+  y.replace(/^.*\/|\.webp$/g, ""),
+)
+const GENEL = ["genel-suv", "genel-sedan", "genel-hatchback", "genel-ticari", "genel-spor", "genel-pikap"]
 
 describe("aracGorsel", () => {
-  test("popüler özel modeller kendi özel webp yoluna eşlenir (Türkçe harf ve büyük/küçük harf duyarsız)", () => {
+  test("çizim listesi klasördeki dosyalarla birebir aynıdır", () => {
+    expect([...CIZIMLER].toSorted()).toEqual(DOSYALAR.toSorted())
+  })
+
+  test("her çizimin adı bir modele ya da kasa tipine bağlıdır", () => {
+    const bilinen = new Set([...Object.values(OZEL_ARACLAR), ...GENEL])
+    expect([...CIZIMLER].filter(x => !bilinen.has(x))).toEqual([])
+  })
+
+  test("çizimi olan model kendi dosyasına eşlenir (Türkçe harf ve büyük/küçük harf duyarsız)", () => {
     expect(aracGorselYolu({ marka: "Togg", model: "T10X" })).toBe("/arac-gorsel/togg-t10x.webp")
-    expect(aracGorselYolu({ marka: "Togg", model: "T10F" })).toBe("/arac-gorsel/togg-t10f.webp")
     expect(aracGorselYolu({ marka: "KGM", model: "Torres EVX" })).toBe("/arac-gorsel/kgm-torres-evx.webp")
     expect(aracGorselYolu({ marka: "Citroën", model: "ë-C3 Aircross" })).toBe("/arac-gorsel/citroen-e-c3-aircross.webp")
     expect(aracGorselYolu({ marka: "Hyundai", model: "IONIQ 3" })).toBe("/arac-gorsel/hyundai-ioniq-3.webp")
-    expect(aracGorselYolu({ marka: "Opel", model: "Frontera Elektrik" })).toBe("/arac-gorsel/opel-frontera.webp")
-    expect(aracGorselYolu({ marka: "Peugeot", model: "e-3008" })).toBe("/arac-gorsel/peugeot-e-3008.webp")
-    expect(aracGorselYolu({ marka: "Fiat", model: "Grande Panda" })).toBe("/arac-gorsel/fiat-grande-panda.webp")
-    expect(aracGorselYolu({ marka: "Mini", model: "Countryman" })).toBe("/arac-gorsel/mini-countryman.webp")
-    expect(Object.keys(OZEL_ARACLAR).length).toBeGreaterThanOrEqual(40)
   })
 
-  test("özel çizimi olmayan modeller kasa tipine göre doğru genel çizime düşer", () => {
-    expect(kasaTipi({ marka: "Ford", model: "E-Transit" })).toBe("genel-ticari")
-    expect(kasaTipi({ marka: "Porsche", model: "Taycan" })).toBe("genel-sedan")
-    expect(kasaTipi({ marka: "Cupra", model: "Born" })).toBe("genel-hatchback")
-    expect(kasaTipi({ marka: "Skoda", model: "Enyaq" })).toBe("genel-suv")
-    expect(aracGorselYolu({ marka: "Skoda", model: "Enyaq" })).toBe("/arac-gorsel/genel-suv.webp")
+  test("çizimi olmayan model kasa tipine düşer; o da hazır değilse dosya istenmez", () => {
+    for (const [marka, model, kasa] of [
+      ["Volvo", "EX30", "genel-suv"],
+      ["Tesla", "Model 3", "genel-sedan"],
+      ["Ford", "E-Transit", "genel-ticari"],
+    ])
+      expect(aracGorselYolu({ marka, model })).toBe(CIZIMLER.has(kasa) ? `/arac-gorsel/${kasa}.webp` : null)
+  })
+
+  test.each([
+    ["genel-pikap", ["KGM Musso EV"]],
+    ["genel-spor", ["Porsche 718 Cayman", "Ferrari 296 GTB", "MG Motor Cyberster"]],
+    ["genel-ticari", ["Ford E-Transit", "Nissan Townstar EV", "Volkswagen ID. Buzz", "Mercedes-Benz eSprinter"]],
+    [
+      "genel-sedan",
+      [
+        "Porsche Taycan",
+        "Lucid Air",
+        "Volkswagen ID.7",
+        "Tesla Model 3",
+        "BYD Seal",
+        "Lexus ES 350e",
+        "DS N°8",
+        "Togg T10F",
+      ],
+    ],
+    [
+      "genel-hatchback",
+      ["Cupra Born", "Renault 5 E-Tech", "Peugeot e-208", "Citroën ë-C3", "Volkswagen ID.3", "Hyundai IONIQ 3"],
+    ],
+    [
+      "genel-suv",
+      ["Škoda Enyaq iV", "BYD Seal U", "Mercedes-Benz EQE SUV", "Mini Countryman", "Citroën ë-C3 Aircross"],
+    ],
+  ])("%s kasası", (kasa, adlar) => {
+    for (const ad of adlar) {
+      const [marka, ...model] = ad.split(" ")
+      expect([ad, kasaTipi({ marka, model: model.join(" ") })]).toEqual([ad, kasa])
+    }
   })
 })

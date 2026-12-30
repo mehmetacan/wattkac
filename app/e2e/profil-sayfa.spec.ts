@@ -241,3 +241,21 @@ test.describe("Ana siteden Profilim'e", () => {
     await expect(page).toHaveURL(/\/profil\/$/)
   })
 })
+
+test("araç çizimi: çizimi olanın resmi yüklenir, olmayan için bulunmayan dosya istenmez", async ({ page }) => {
+  const bulunmayan: string[] = []
+  page.on("response", r => r.url().includes("/arac-gorsel/") && r.status() >= 400 && bulunmayan.push(r.url()))
+  const ortak = { surum: "", kwh: 60, wh: 160, dc: 150 }
+  const araclar = [
+    { ...ortak, id: "a", marka: "Togg", model: "T10X" },
+    { ...ortak, id: "b", marka: "Volvo", model: "EX30" },
+  ]
+  await ac(page, { araclar })
+  const resim = page.locator(".arc").first().locator("img")
+  await resim.scrollIntoViewIfNeeded()
+  await expect.poll(() => resim.evaluate(e => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await page.locator(".arc").last().scrollIntoViewIfNeeded()
+  await page.goto("/rota/")
+  await expect(page.getByRole("button", { name: /^Araç: Togg T10X/ }).locator("img")).toBeVisible()
+  expect(bulunmayan).toEqual([])
+})
