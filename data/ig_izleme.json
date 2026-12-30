@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39990
+   "takipci": 39992
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27494
+   "takipci": 27496
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -197,7 +197,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38054
+   "takipci": 38057
   },
   "varrcomtr": {
    "goruldu": [
@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4163
+   "takipci": 4164
   },
   "zes_net": {
    "goruldu": [],
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189547
+   "takipci": 189555
   },
   "aksasarj": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32242
+   "takipci": 32244
   },
   "esarj": {
    "goruldu": [
@@ -656,7 +656,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232160
+   "takipci": 232161
   },
   "qnb": {
    "goruldu": [],
