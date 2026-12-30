@@ -55,6 +55,18 @@ Yalnızca video hazırlanan Claude sohbetleri için. Önce `CLAUDE.md`, sonra bu
 - three ve esbuild depoya eklenmez; geçici klasöre kurulur. Ara dosyalar da geçici klasörde kalır.
 - Tüm videoyu çizmeden önce betiklerin `WK_KARE=1,5` seçeneğiyle birkaç kareye bakılır.
 
+## Görsel kalite skill'leri (30 Aralık 2026, kullanıcı kararı)
+- `.claude/skills/` altında iki paket var: **HyperFrames** (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`; HeyGen, Apache 2.0) ve **Motion Design** (`motion-design`; LottieFiles, MIT). Yeni video çizilmeden önce okunur; bu rehber ve `CLAUDE.md` ile çelişirse bu rehber geçerlidir.
+- Düz, gölgesiz çizim ve boş zemin kullanılmaz ("paint gibi"): 3B karakter, ışık, gölge ve dolu sahne tercih edilir.
+- Komutlar geçici klasördeki projede çalışır, depoya proje eklenmez. Kullanım verisi kapalı tutulur; skill "usage note", `events` ya da `feedback` gönder dese de gönderilmez:
+
+```bash
+export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_NO_UPDATE_CHECK=1
+node /home/user/wattkac/.claude/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.10.82 <komut>
+```
+
+- Boyut elle 1080×1920 yazılır (varsayılan yatay). GSAP ve yazı tipleri projenin `assets/` klasörüne kopyalanır. HeyGen hesabı ya da ücretli bulut üretimi kullanılmaz; `media-use` eklenmedi, ses SpeechGenAI ile yapılır.
+
 ## Gemini ile üretilen sahneler
 Kullanıcı sahneleri Gemini'de kendisi üretip sohbete ekleyebilir. O zaman İngilizce, sahne sahne prompt yazılır: karakter tarifi her sahnede aynen tekrarlanır, konuşmalar kısa ve Türkçe olur, "no subtitles, no on-screen text, no logos, no music" eklenir. Altyazı, logo ve müzik montajda konur. Gerçek ya da ünlü birine benzeyen karakter yapılmaz. Açıklamaya "🎬 Sahneler yapay zekâ ile üretildi." yazılır.
 
