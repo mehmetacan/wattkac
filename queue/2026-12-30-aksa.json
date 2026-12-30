@@ -53,9 +53,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "paylasildi",
   "deneme": 0,
-  "ig_media_id": null,
+  "ig_media_id": "18025468253734471",
   "hata": null,
   "id": "aksa_1230_hikaye",
   "tip": "hikaye",
@@ -64,6 +64,7 @@
   "gorseller": [
    "media/2026-12-30-aksa/aksa/hikaye.jpg"
   ],
-  "aciklama": "🎄 Aksa Şarj'dan yeni yıla özel %25 indirim!\n\n📅 Yalnızca 31 Aralık 2026\n⚡ DC: 11,99–13,99 yerine 8,99–10,49 TL/kWh\n🔌 AC: 9,90–10,90 yerine 7,43–8,18 TL/kWh\n📍 Halka açık Aksa Şarj istasyonlarında\n\n💰 Örnek: 50 kWh DC şarj (13,99 TL tarifede) 699,50 TL yerine yaklaşık 524,63 TL — yaklaşık 175 TL cebinde.\n\n📲 Nasıl yararlanılır?\nAksa Şarj mobil uygulamasında “Şarj Başlatma” ekranındaki “Kampanya Seç” bölümünden kampanyayı seçerek şarjı başlat. Şarjdan önce fiyatı uygulamadan kontrol et.\n\nAksa Şarj istasyonlarını haritada gör: wattkac.com\n\n31 Aralık için kaydet 🔖 Yılbaşı yoluna çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#aksaşarj #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+  "aciklama": "🎄 Aksa Şarj'dan yeni yıla özel %25 indirim!\n\n📅 Yalnızca 31 Aralık 2026\n⚡ DC: 11,99–13,99 yerine 8,99–10,49 TL/kWh\n🔌 AC: 9,90–10,90 yerine 7,43–8,18 TL/kWh\n📍 Halka açık Aksa Şarj istasyonlarında\n\n💰 Örnek: 50 kWh DC şarj (13,99 TL tarifede) 699,50 TL yerine yaklaşık 524,63 TL — yaklaşık 175 TL cebinde.\n\n📲 Nasıl yararlanılır?\nAksa Şarj mobil uygulamasında “Şarj Başlatma” ekranındaki “Kampanya Seç” bölümünden kampanyayı seçerek şarjı başlat. Şarjdan önce fiyatı uygulamadan kontrol et.\n\nAksa Şarj istasyonlarını haritada gör: wattkac.com\n\n31 Aralık için kaydet 🔖 Yılbaşı yoluna çıkacak arkadaşına gönder 👇\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#aksaşarj #yılbaşı #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac",
+  "paylasim_zamani": "2026-12-30T19:00:05+00:00"
  }
 ]
