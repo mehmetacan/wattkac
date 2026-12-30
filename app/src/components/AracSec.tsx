@@ -109,7 +109,6 @@ const altYazi = (a: Arac) =>
 function Satir({ a, secili, sec }: { a: Arac; secili: Arac | null; sec: (a: Arac) => void }) {
   return (
     <Oge sec={() => sec(a)}>
-      <AracResmi arac={a} className="h-9 w-14 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{aracAd(a)}</span>
         <span className="block truncate text-xs text-muted-foreground">{altYazi(a)}</span>
