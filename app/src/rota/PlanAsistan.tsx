@@ -2,7 +2,7 @@
 import { Suspense, lazy, useState } from "react"
 import { acan } from "@/components/yerli"
 import { ASISTAN_AD, useAsistanAcik } from "@/lib/asistanAc"
-import { U } from "@/components/simge"
+import { FazDugmede } from "@/components/FazSimge"
 import type { PlanHali } from "@/lib/planHali"
 
 const Asistan = lazy(() => import("@/harita/asistan/Asistan"))
@@ -25,7 +25,7 @@ export function PlanAsistan({ hal }: { hal: PlanHali }) {
           setAcik(true)
         })}
       >
-        <U id="s-faz" />
+        <FazDugmede />
       </button>
       {yuklu && (
         <Suspense fallback={null}>

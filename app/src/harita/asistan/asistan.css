@@ -211,7 +211,7 @@
   gap: 0.75rem;
 }
 
-.as-soz:not(:has(img)) {
+.as-soz:not(:has(.faz-yuz)) {
   display: contents;
 }
 

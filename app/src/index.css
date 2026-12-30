@@ -921,7 +921,30 @@ html:not([data-bolum="rota"]) body {
   position: relative;
 }
 
-/* Faz'ın yüzü (yanıtın yanında): resim krem daireden %25 büyüktür, kulaklar taşar, gövde alt kenarda biter */
+/* Faz'ın gözleri: hâline göre yalnızca biri görünür */
+.fz :is(.fz-acik, .fz-kirp, .fz-gozluk) {
+  visibility: hidden;
+}
+
+.fz[data-hal="bos"] .fz-acik,
+.fz[data-hal="hazir"] .fz-kirp,
+.fz[data-hal="is"] .fz-gozluk {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  button:hover > .fz[data-hal="bos"] {
+    & .fz-acik {
+      visibility: hidden;
+    }
+
+    & .fz-kirp {
+      visibility: visible;
+    }
+  }
+}
+
+/* Faz'ın yüzü krem dairede (yanıtın yanında) */
 .faz-yuz {
   flex: none;
   display: grid;
@@ -934,13 +957,12 @@ html:not([data-bolum="rota"]) body {
   background: var(--gold-soft);
 }
 
-.faz-yuz img {
-  inline-size: 125%;
-  max-inline-size: none;
-  block-size: auto;
+.faz-yuz svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-/* Asistan düğmesi: beyaz daire içinde Faz'ın gülen yüzü (s-faz); alt çizgi öbür düğmelerle aynı. Alt çubuğun ortasında
+/* Asistan düğmesi: beyaz daire içinde Faz'ın yüzü (kulakla kenar arasında dairenin %11'i boş); alt çizgi öbür düğmelerle aynı. Alt çubuğun ortasında
    yukarı taşar (kullanıcı kararı, 30 Aralık 2026) */
 .wk-as,
 .wk-faz,
@@ -976,8 +998,8 @@ html:not([data-bolum="rota"]) body {
 }
 
 :is(.wk-faz, .asbtn) svg {
-  inline-size: 35px;
-  block-size: 35px;
+  inline-size: 33px;
+  block-size: 33px;
 }
 
 .wk-as {
@@ -1011,8 +1033,8 @@ html:not([data-bolum="rota"]) body {
 }
 
 .wk-nav .wk-as svg {
-  inline-size: 46px;
-  block-size: 46px;
+  inline-size: 42px;
+  block-size: 42px;
 }
 
 /* Haritada alt pencere sekme çubuğuyla tek yüzey olur: aradaki çizgi yok. */

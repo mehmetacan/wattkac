@@ -1,5 +1,6 @@
 // Bütün sayfalarda ortak üst çubuk ve alttaki bölüm çubuğu (Harita, Kampanyalar); Profilim sağ üstteki profil resmindedir.
 import { Suspense, lazy, useCallback, useState } from "react"
+import { FazDugmede } from "@/components/FazSimge"
 import { U } from "@/components/simge"
 import { acan } from "@/components/yerli"
 import { asistanPencere, useAsistanAcik } from "@/lib/asistanAc"
@@ -80,7 +81,7 @@ function AsistanOrta({ ac }: { ac: () => void }) {
       aria-haspopup="dialog"
       onClick={acan(ac)}
     >
-      <U id="s-faz" />
+      <FazDugmede />
     </button>
   )
 }

@@ -1,7 +1,7 @@
 // Asistan penceresi ve masaüstündeki düğmesi (telefonda düğme alt çubuğun ortasındadır): yalnızca sunucuda asistan açıksa
 // çizilir; pencere ilk açılışta indirilir.
 import { Suspense, lazy, useState } from "react"
-import { U } from "@/components/simge"
+import { FazDugmede } from "@/components/FazSimge"
 import { acan } from "@/components/yerli"
 import { ASISTAN_AD, asistanPencere, useAsistanAcik, useAsistanPencere } from "@/lib/asistanAc"
 import { kapatHepsi } from "../cekirdek/depo"
@@ -28,7 +28,7 @@ export function AsistanDugmesi() {
           asistanPencere(true)
         })}
       >
-        <U id="s-faz" />
+        <FazDugmede />
       </button>
       {yuklu && (
         <Suspense fallback={null}>

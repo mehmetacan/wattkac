@@ -89,7 +89,7 @@ export function Yanit({ r, soyle, kapat }: Oz) {
       {r && (
         <>
           <div className="as-soz">
-            <FazYuz />
+            <FazYuz hazir={r.l?.length !== 0} />
             <p>{r.yazi}</p>
           </div>
           <Satirlar l={r.l} kapat={kapat} />

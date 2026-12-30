@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { ac, soyle } from "./asistanYardim"
 import { yalnizcaBurada } from "./kosul"
 import { dursun, kutu } from "./yardimci"
@@ -71,41 +71,80 @@ test("küçük telefonda karşılama açıkken yazı kutusu da ekrana sığar", 
 const hareketler = (page: Page) =>
   page.locator(".faz").evaluate(e => e.getAnimations({ subtree: true }).map(a => (a as CSSAnimation).animationName))
 
-test("Faz pencere her açıldığında canlanır, sonra durur; parçaları resimden gelir", async ({ page }) => {
-  const parca = page.waitForResponse(/faz-parca.*\.webp$/)
-  const d = await ac(page)
-  await page.getByRole("button", { name: DUGME }).click()
-  expect((await parca).ok()).toBe(true)
-  await expect(d.locator(".faz")).toBeVisible()
-  expect(await hareketler(page)).toEqual(expect.arrayContaining(["w-gel", "w-bas", "w-salla", "w-kapa"]))
-  // Hiçbiri sonsuz değil: bittikten sonra özgün duruşta kalır
-  await page.locator(".faz").evaluate(e => {
+/** Görünen göz: yalnızca biri görünür olmalı. */
+const goz = (faz: Locator) =>
+  faz.evaluate(e =>
+    [...e.querySelectorAll("use[class]")]
+      .filter(u => getComputedStyle(u).visibility === "visible")
+      .map(u => u.getAttribute("class"))
+      .join(),
+  )
+const sonlandir = (page: Page) =>
+  page.locator(".faz").evaluate(e => {
     for (const a of e.getAnimations({ subtree: true })) a.finish()
   })
+
+test("Faz pencere her açıldığında el sallar, sonra durur", async ({ page }) => {
+  const d = await ac(page)
+  await page.getByRole("button", { name: DUGME }).click()
+  await expect(d.locator(".faz")).toBeVisible()
+  expect(await hareketler(page)).toEqual(expect.arrayContaining(["fz-gel", "fz-el", "fz-kafa", "fz-gorun"]))
+  // Hiçbiri sonsuz değil: bittikten sonra gözleri açık durur
+  await sonlandir(page)
   await expect.poll(() => hareketler(page)).toEqual([])
-  await expect(d.locator(".w-goz-sag")).toHaveCSS("opacity", "0")
-  await expect(d.locator(".w-agiz")).toHaveCSS("opacity", "1")
+  expect(await goz(d.locator(".faz"))).toBe("fz-acik")
   await page.keyboard.press("Escape")
   await expect(d).toBeHidden()
   await page.getByRole("button", { name: DUGME }).click()
-  await expect.poll(() => hareketler(page)).toContain("w-gel")
+  await expect.poll(() => hareketler(page)).toContain("fz-gel")
 })
 
-test("yanıt beklenirken Faz kuyruğunu sallar", async ({ page }) => {
-  const d = await ac(page)
+/** Asistan isteği serbest bırakılana dek bekler. */
+async function istekBeklet(page: Page) {
   const kapi = Promise.withResolvers<void>()
   await page.route("**/api/asistan", async r => {
     if (r.request().method() === "POST") await kapi.promise
     return r.fallback()
   })
+  return () => kapi.resolve()
+}
+
+test("yanıt beklenirken Faz gözlük takar, yanıtta göz kırpar; düğmedeki yüz de aynı hâldedir", async ({ page }) => {
+  const d = await ac(page)
+  const birak = await istekBeklet(page)
+  const dugme = page.locator(".wk-as:visible, .asbtn:visible").locator(".fz")
+  await page.mouse.move(0, 0)
+  expect(await goz(dugme)).toBe("fz-acik")
   await page.getByRole("button", { name: DUGME }).click()
   await d.getByRole("textbox", { name: "Ne istiyorsun?" }).fill("şarjım yüzde 40 kaç km giderim")
   await d.getByRole("button", { name: "Gönder" }).click()
   await expect(d.getByText("Hemen bakıyorum…")).toBeVisible()
-  await expect(d.locator(".faz")).toHaveAttribute("data-dusun", "true")
-  kapi.resolve()
+  expect(await goz(d.locator(".faz"))).toBe("fz-gozluk")
+  expect(await goz(dugme)).toBe("fz-gozluk")
+  birak()
   await expect(d.locator(".faz-yuz")).toBeVisible()
   await expect(d.locator(".faz")).toHaveCount(0)
+  expect(await goz(d.locator(".faz-yuz"))).toBe("fz-kirp")
+  // Yazı yüzün yanındadır, altında değil
+  const y = await kutu(d.locator(".faz-yuz"))
+  const m = await kutu(d.locator(".as-soz p").first())
+  expect(m.x).toBeGreaterThanOrEqual(y.x + y.width)
+  // Düğme kısa süre sonra boştaki hâline döner
+  await expect(dugme).toHaveAttribute("data-hal", "bos")
+})
+
+test("vazgeçilince Faz gözlüğünü çıkarır; soru sorarken göz kırpmaz", async ({ page }) => {
+  const d = await ac(page)
+  const birak = await istekBeklet(page)
+  await page.getByRole("button", { name: DUGME }).click()
+  await d.getByRole("button", { name: "Ankara'ya rota planla" }).click()
+  await expect(d.locator(".faz")).toHaveAttribute("data-hal", "is")
+  await d.getByRole("button", { name: "Vazgeç" }).click()
+  await expect(d.locator(".faz")).toHaveAttribute("data-hal", "bos")
+  birak()
+  await d.getByRole("button", { name: "Ankara'ya rota planla" }).click()
+  await expect(d.getByRole("alert")).toContainText(/şarj/i)
+  expect(await goz(d.locator(".faz-yuz"))).toBe("fz-acik")
 })
 
 test("hareketi azalt açıksa Faz kıpırdamaz", async ({ page }) => {

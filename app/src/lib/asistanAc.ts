@@ -27,6 +27,32 @@ export function asistanCumlesi() {
   cumle = ""
   return m
 }
+/** Faz'ın hâli: iş sürerken gözlük takar, iş bitince kısa süre göz kırpar. */
+export type FazHal = "bos" | "is" | "hazir"
+let hal: FazHal = "bos"
+let halT: ReturnType<typeof setTimeout> | undefined
+const suren = new Set<object>()
+const HAZIR_MS = 3000
+function halKoy(v: FazHal) {
+  clearTimeout(halT)
+  hal = v
+  for (const f of dinleyen) f()
+  if (v === "hazir") halT = setTimeout(() => halKoy("bos"), HAZIR_MS)
+}
+/** İş başladı; dönen işlev iş bitince (ya da vazgeçilince) çağrılır: sonuç varsa Faz göz kırpar. Son iş bitene dek gözlük kalır. */
+export function fazIsi() {
+  const is = {}
+  suren.add(is)
+  halKoy("is")
+  return (sonucVar: boolean) => {
+    if (suren.delete(is) && !suren.size) halKoy(sonucVar ? "hazir" : "bos")
+  }
+}
+/** Arka planda süren iş (yol hesabı): bitince sonuç olup olmadığı sorulur. */
+export function fazIzle(is: Promise<unknown>, sonucVar: () => boolean) {
+  void is.then(sonucVar, () => false).then(fazIsi())
+}
+export const useFazHali = () => useSyncExternalStore(abone, () => hal)
 export const useAsistanPencere = () => useSyncExternalStore(abone, () => pencere)
 
 const ANAHTAR = "wk.asistan"

@@ -2,7 +2,7 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react"
 import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
-import { ASISTAN_AD, asistanCumlesi } from "@/lib/asistanAc"
+import { ASISTAN_AD, asistanCumlesi, fazIsi } from "@/lib/asistanAc"
 import { an } from "@/lib/olay"
 import type { PlanHali } from "@/lib/planHali"
 import { git } from "@/uygulama/yol"
@@ -97,14 +97,22 @@ function useGecerlilik(plan?: PlanHali) {
 function useAsama() {
   const [asama, setAsama] = useState<"anla" | "yap" | null>(null)
   const no = useRef(0)
+  const faz = useRef<ReturnType<typeof fazIsi>>(undefined)
   const basla = () => {
     const is = ++no.current
     const yaz = (a: typeof asama) => is === no.current && setAsama(a)
     yaz("anla")
-    return { anlasildi: () => void yaz("yap"), bitti: () => void yaz(null) }
+    const fazBitti = fazIsi()
+    faz.current = fazBitti
+    const bitti = (sonucVar: boolean) => {
+      yaz(null)
+      fazBitti(sonucVar)
+    }
+    return { anlasildi: () => void yaz("yap"), bitti }
   }
   const birak = () => {
     no.current++
+    faz.current?.(false)
     setAsama(null)
   }
   return { asama, basla, birak }
@@ -143,7 +151,7 @@ function useAsistan(kapat: () => void, plan?: PlanHali, devret?: Devret) {
     const { anlasildi, bitti } = basla()
     const gecerli = gecerliKur()
     const c = await cevapla({ metin: tam, gecerli, plan, anlasildi })
-    bitti()
+    bitti(typeof c.r !== "string")
     if (!gecerli()) return
     if (c.soru) {
       setMetin("")

@@ -1,5 +1,6 @@
 // Yol üstü: aranan yere giden karayolu (/api/rota) boyunca, sapması en fazla seçilen sınır kadar olan istasyonlar.
 // Liste yol sırasıyla; yoldan 3 km'den fazla bir dakika çıkılırsa yol bulunulan yerden yeniden hesaplanır.
+import { fazIzle } from "@/lib/asistanAc"
 import { oku, yaz } from "@/lib/depo"
 import { izdusum, mesafe } from "@/lib/konum"
 import { KatmanGrubu, type EnBoy, type VektorHarita } from "@/lib/vektorHarita"
@@ -267,7 +268,9 @@ export async function yolKur(y: Yer, o: KurSecenek = {}) {
   const sira = ++yol.sira
   const eski = M.yol
   try {
-    await kurVeUygula(y, o, () => sira === yol.sira && (!o.yenile || M.yol === eski))
+    const is = kurVeUygula(y, o, () => sira === yol.sira && (!o.yenile || M.yol === eski))
+    if (!o.oto) fazIzle(is, () => sira === yol.sira && M.yol !== eski)
+    await is
   } finally {
     if (sira === yol.sira) {
       yol.ne = ""

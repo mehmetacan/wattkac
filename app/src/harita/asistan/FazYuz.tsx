@@ -1,8 +1,8 @@
-// Faz'ın yüzü: krem daireden çıkan baş, kulakları hafifçe taşar. Yanıtın ve sorunun yanında durur.
-import yuz from "./faz-yuz.webp"
+// Faz'ın yüzü krem dairede: yanıtın yanında göz kırpar, sorunun ve hatanın yanında gözleri açıktır.
+import { FazSimge } from "@/components/FazSimge"
 
-export const FazYuz = () => (
+export const FazYuz = ({ hazir }: { hazir?: boolean }) => (
   <span className="faz-yuz">
-    <img src={yuz} alt="" />
+    <FazSimge hal={hazir ? "hazir" : "bos"} />
   </span>
 )
