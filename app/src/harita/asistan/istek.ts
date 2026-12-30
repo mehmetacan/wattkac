@@ -51,6 +51,8 @@ export type Komut = {
   tercih: "ucuz" | "hizli" | null
   /** "ikinciyi" → 2; açık planda 0: öbür güzergâh. */
   siraNo: number | null
+  /** Son yanıttaki seçeneklerden biri (siraNo; 0: ekranda açık olmayan). */
+  secenek?: boolean
   /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
   git: boolean
   tek: boolean
@@ -75,8 +77,8 @@ type Cozum = {
   olcut?: string
 }
 
-/** Cümlenin komutu ya da neden çalıştırılamayacağı. acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
-export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean }): Promise<Cozum> =>
+/** Cümlenin komutu ya da neden çalıştırılamayacağı. once: konuşmanın önceki sözleri; acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
+export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean; once: string[] }): Promise<Cozum> =>
   fetch(UC, {
     method: "POST",
     headers: { "content-type": "application/json" },

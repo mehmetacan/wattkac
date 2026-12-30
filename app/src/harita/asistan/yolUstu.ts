@@ -13,8 +13,6 @@ const UYARI_MS = 12_000
 /** Bundan kısa bilgi iletisi çabuk kapanır. */
 const KISA = 80
 const KISA_MS = 4000
-/** Düğmeli öneri okunup dokunulabilsin. */
-const ONERI_MS = 20_000
 const sure = (t: string, kotu: boolean) => (kotu || t.length > KISA ? UYARI_MS : KISA_MS)
 
 /** Yolun sapma hesapları bitince true; o arada yol değiştiyse ya da süre dolduysa false. */
@@ -25,16 +23,16 @@ export async function sapmaBitti(y: Yol | null, son = Date.now() + SAPMA_BEKLE_M
   return sapmaBitti(y, son)
 }
 
-/** Haritadaki ileti; kotu: uyarı rengiyle, oneri: düğmeyle açılan istasyon. */
-export function uyar(t: string, kotu = true, oneri?: string) {
+/** Haritadaki ileti; kotu: uyarı rengiyle. */
+export function uyar(t: string, kotu = true) {
   setMsg(t, true)
-  const m = { t, bad: kotu, oneri }
+  const m = { t, bad: kotu }
   M.msg = m
   setTimeout(
     () => {
       if (M.msg === m) setMsg("")
     },
-    oneri ? ONERI_MS : sure(t, kotu),
+    sure(t, kotu),
   )
 }
 

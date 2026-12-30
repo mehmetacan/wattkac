@@ -11,6 +11,8 @@ async function sayi(d: Pencere) {
   await expect(y).toContainText(/\d+ istasyon var/)
   return Number((/([\d.]+) istasyon var/.exec(await y.innerText())?.[1] ?? "").replaceAll(".", ""))
 }
+/** Konuşmadaki son yanıt. */
+const sonYanit = (page: Page) => page.getByRole("dialog", { name: "Asistan" }).locator(".as-son")
 const cip = (page: Page) => page.getByRole("button", { name: /^Asistan koşulları:/ })
 const satirlar = (page: Page) => page.locator("#v-harita .stn")
 
@@ -69,6 +71,8 @@ test("en yakın istasyonu göster: tek istasyon haritada açılır, siteden çı
   const acilan = await haritalariYakala(page)
   const d = await ac(page, false)
   await soyle(d, "en yakın istasyonu göster")
+  await expect(sonYanit(page)).toContainText("En yakını")
+  await d.getByRole("button", { name: /haritada açık, göster$/ }).click()
   await expect(d).toBeHidden()
   await expect(page.locator(".dhead")).toBeVisible()
   expect(await acilan()).toEqual([])
@@ -77,11 +81,10 @@ test("en yakın istasyonu göster: tek istasyon haritada açılır, siteden çı
 test("karta göre en uygun: tek istasyon açılır, fiyatı ve nedeni yazılır; kart yoksa söylenir", async ({ page }) => {
   const d = await ac(page, false)
   await soyle(d, "profilimdeki karta göre bana en uygun istasyonu bul")
+  await expect(sonYanit(page)).toContainText(/Profilinde kart ya da uygulama seçili değil.*[\d,]+ TL\/kWh/)
+  await d.getByRole("button", { name: /haritada açık, göster$/ }).click()
   await expect(d).toBeHidden()
   await expect(page.locator(".dhead")).toBeVisible()
-  await expect(page.locator("#mapmsg")).toContainText(
-    / km: [\d,]+ TL\/kWh.*Profilinde kart ya da uygulama seçili değil/,
-  )
 })
 
 test("açıklama bilgi düğmesinin arkasında; düğme arama kutusu ile profil arasında", async ({ page }) => {
@@ -309,9 +312,8 @@ test("en yakın dolu ise atlanır ve yazılır", async ({ page }) => {
   await durumYanitla(page, "sarj")
   const d = await ac(page, false)
   await soyle(d, "en yakın istasyonu göster")
-  await expect(d).toBeHidden()
-  await expect(page.locator("#mapmsg")).toContainText(/dolu ya da arızalı, atlandı/)
-  await expect(page.locator(".dhead")).toBeVisible()
+  await expect(sonYanit(page)).toContainText(/dolu ya da arızalı, atlandı/)
+  await expect(page.locator(".dhead")).toBeAttached()
 })
 
 /** Cümlenin rota planı; araç kayıtlı olduğundan kendiliğinden kurulur. */
@@ -383,8 +385,8 @@ test("kart ve uygulama seçili değilken: indirim süzgeci açılmaz, eksik söy
   await durumYanitla(page, "bos")
   const d = await ac(page)
   await soyle(d, "Kartlarıma ve şarj uygulamalarıma göre bana en uygun istasyonu bul.")
-  await expect(d).toBeHidden()
-  await expect(page.locator("#mapmsg")).toContainText("Profilinde kart ya da uygulama seçili değil")
+  await expect(sonYanit(page)).toContainText("Profilinde kart ya da uygulama seçili değil")
+  await page.keyboard.press("Escape")
   await expect(page.locator(".dhead")).toBeVisible()
   await expect(page.getByRole("button", { name: /^Kampanya filtresi/ })).toHaveCount(0)
 })

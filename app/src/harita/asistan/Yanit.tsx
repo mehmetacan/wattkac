@@ -3,7 +3,7 @@ import { asistanPencere } from "@/lib/asistanAc"
 import { git } from "@/uygulama/yol"
 import { rotaIstegiKoy } from "@/lib/rotaIstegi"
 import { durum } from "@/motor/durum"
-import { M, sheetDurum } from "../cekirdek/depo"
+import { M, sheetDurum, useHarita } from "../cekirdek/depo"
 import { oneriUygula } from "../cekirdek/eylem"
 import { selectStation } from "../cekirdek/secim"
 import { IstasyonSatiri } from "../bilesen/IstasyonSatiri"
@@ -58,6 +58,36 @@ const Yoldakiler = ({ l, kapat }: { l: Sonuc["yolda"]; kapat: () => void }) =>
       ))}
     </ul>
   )
+
+/** Haritada açık olan seçenek görülür, öbürüne geçilir; pencere yeniden açılınca ikisi de durur. */
+function Oneriler({ l, kapat }: { l: Sonuc["oneri"]; kapat: () => void }) {
+  const acik = useHarita(() => M.sel)
+  return (
+    l && (
+      <ul className="as-yolda" aria-label="Seçenekler">
+        {l.map(o => (
+          <li key={o.id}>
+            <b>{o.baslik}</b>
+            <span>{o.bilgi}</span>
+            {o.fiyat && <em>{o.fiyat}</em>}
+            <button
+              type="button"
+              aria-label={`${o.baslik}: ${o.id === acik ? "haritada açık, göster" : "öneriyi göster"}`}
+              data-planda={o.id === acik || undefined}
+              onClick={() => {
+                kapat()
+                if (o.id !== acik) selectStation(o.id)
+              }}
+            >
+              {o.id === acik ? "Haritada açık" : "Öneriyi göster"}
+            </button>
+            {o.ek && <small>{o.ek}</small>}
+          </li>
+        ))}
+      </ul>
+    )
+  )
+}
 
 /** İstek yalnızca bağlantıya dokununca bırakılır: vazgeçilen plan rota sayfasına taşınmaz. */
 const Planla = ({ rota, kapat }: { rota: NonNullable<Sonuc["rota"]>; kapat: () => void }) => (
@@ -120,6 +150,7 @@ export function Yanit({ r, soyle, kapat }: Oz) {
           </div>
           <Satirlar l={r.l} kapat={kapat} />
           <Yoldakiler l={r.yolda} kapat={kapat} />
+          <Oneriler l={r.oneri} kapat={kapat} />
           <div className="as-adim">
             {r.metin && <Haritada r={r} metin={r.metin} kapat={kapat} />}
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}

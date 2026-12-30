@@ -127,3 +127,24 @@ test("istenmeyen şehirden geçmeyen güzergâha geçilir; bu yolculuğun varı�
   await soyle(pencere(page), "Ankara'ya giderken Afyon'a da uğramak istiyorum")
   await expect(plan(page).getByText(/^Afyonkarahisar yola eklendi: /)).toBeVisible()
 })
+
+test("planda konuşma silinmez: seçenekler durur, plan değişince düğmeleri kalkar; seçenek sözle de eklenir", async ({
+  page,
+}) => {
+  await burgerKing(page, KONYA)
+  await planAc(page)
+  await soyle(pencere(page), "Burger King'de yemek istiyorum")
+  await expect(secenek(page).first()).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(pencere(page)).toBeHidden()
+  await soyle(pencere(page), "ilk seçeneği ekle")
+  await expect(plan(page).getByText(/ durak olarak eklendi: saat /)).toBeVisible()
+  await hazir(page)
+  await soyle(pencere(page), "ikinci seçeneği ekle")
+  await expect(pencere(page).getByRole("alert").last()).toHaveText("Şu an ekranda böyle bir seçenek yok.")
+  await expect(secenek(page)).toHaveCount(0)
+  const once = pencere(page).getByRole("list", { name: "Önceki konuşma" }).getByRole("listitem")
+  await expect(once).toHaveCount(3)
+  await expect(once.nth(0)).toContainText("Antalya'dan Ankara'ya rota planla, şarjım %80")
+  await expect(once.nth(1)).toContainText("Yolunda Burger King için")
+})

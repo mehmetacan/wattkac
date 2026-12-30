@@ -82,8 +82,8 @@ test("rota: şarj ve durak koşulu plana geçer, koşul kaldırılabilir", async
   await sor(page, cumle)
   // Düğmeye basılmadan plan ekranı açılır ve hesaplanır
   await expect(page.getByText(/hesaba katılmadı: Bolu'ya uğramak/)).toBeVisible()
-  // Yalnızca cümle gider: konum, araç ve profil gönderilmez
-  expect(giden).toEqual([{ metin: cumle, s: 3, yol: false, plan: false }])
+  // Yalnızca cümle ve konuşmanın öncesi gider: konum, araç ve profil gönderilmez
+  expect(giden).toEqual([{ metin: cumle, s: 3, yol: false, plan: false, once: [] }])
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   const kosul = plan(page).getByRole("button", { name: "Her durakta: Restoran. Koşulu kaldır" })
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
