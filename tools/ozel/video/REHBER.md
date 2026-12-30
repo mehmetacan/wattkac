@@ -45,6 +45,9 @@ Yalnızca video hazırlanan Claude sohbetleri için. Önce `CLAUDE.md`, sonra bu
 | `kancali.cjs` + `kanca_cizim.js` | Çizgi film kanca + ekran kaydı + çağrı (en çok kullanılan düzen) |
 | `yol_arkadasi.cjs` | Yolda atışan iki kişi |
 | `kapida.cjs` + `kapida_sahne.js` + `kapida_ses.py` | Üç boyutlu çizgi film (three.js), ağız hareketi, müzik ve efekt |
+| `pazar.cjs` + `pazar_sahne.js` + `pazar_ekran.cjs` | "Şarj Pazarı": üç boyutlu pazarcı istasyonlar, Faz, gerçek ekran |
+| `mola.cjs` + `mola_sahne.js` + `mola_ekran.cjs` | "Sen de doy": boş istasyonda bekleyen ile lokantada yiyen; süre karşılaştırması |
+| `cizgi_ortak.js` | Yeni üç boyutlu videolar için ortak parçalar: ışık, konuşan istasyon, insan, Faz, araba |
 | `robot_testci.cjs` | Hazır video parçalarını birleştirme, altyazı, logo, kapanış |
 | `play_test.cjs`, `test_sakin.cjs` | Kısa çağrı videoları, kendi üretilen müzik |
 | `seslendir.py` | Sesi cümlelerinden kesip sessiz videoya yerleştirme |
