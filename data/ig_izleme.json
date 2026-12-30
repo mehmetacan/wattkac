@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39998
+   "takipci": 40002
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -60,7 +60,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27510
+   "takipci": 27512
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -111,7 +111,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11107
+   "takipci": 11109
   },
   "ovolt.tr": {
    "goruldu": [
@@ -177,7 +177,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1237
+   "takipci": 1238
   },
   "trugocharging": {
    "goruldu": [
@@ -198,7 +198,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38060
+   "takipci": 38061
   },
   "varrcomtr": {
    "goruldu": [
@@ -256,13 +256,14 @@
     "18208752661378927",
     "18129275947900815",
     "18115006337631132",
-    "17959168890293314"
+    "17959168890293314",
+    "18186560716434119"
    ],
    "son_kontrol": "2026-12-30",
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4165
+   "takipci": 4166
   },
   "zes_net": {
    "goruldu": [],
@@ -357,7 +358,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189591
+   "takipci": 189601
   },
   "aksasarj": {
    "goruldu": [
@@ -442,7 +443,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32245
+   "takipci": 32252
   },
   "esarj": {
    "goruldu": [
@@ -660,7 +661,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232177
+   "takipci": 232176
   },
   "qnb": {
    "goruldu": [],
