@@ -261,7 +261,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4160
+   "takipci": 4161
   },
   "zes_net": {
    "goruldu": [],
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189525
+   "takipci": 189527
   },
   "aksasarj": {
    "goruldu": [
@@ -546,7 +546,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4543
+   "takipci": 4544
   },
   "token.flex": {
    "goruldu": [
@@ -656,7 +656,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232149
+   "takipci": 232148
   },
   "qnb": {
    "goruldu": [],
