@@ -32,7 +32,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 39990
+   "takipci": 39991
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -355,7 +355,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189562
+   "takipci": 189568
   },
   "aksasarj": {
    "goruldu": [
@@ -440,7 +440,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32245
+   "takipci": 32246
   },
   "esarj": {
    "goruldu": [
@@ -657,7 +657,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232166
+   "takipci": 232167
   },
   "qnb": {
    "goruldu": [],
