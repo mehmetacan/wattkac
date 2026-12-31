@@ -2,6 +2,8 @@
 """Gönderi dosyasını Cloudflare R2 deposuna yükler (worker/medya.js) ve herkese açık adresini yazar.
 
 Kullanım: python3 tools/medya_yukle.py <dosya> <reels|gonderi|aday>/<ad>.<mp4|jpg|png>
+          python3 tools/medya_yukle.py --tasi docs/reels/<ad>.mp4   (depoya koyar, yereldekini siler, kuyruğa yazılacak adresi yazar;
+                                                                     yüklenemezse dosya yerinde kalır ve docs/reels yolu yazılır)
           python3 tools/medya_yukle.py --sil <yol>
 Anahtar: MEDYA_KEY ortam değişkeni (GitHub Actions, bilgisayar). Bulut oturumunda anahtar güvenli formla kaydedilir ve isteğe
 ağ vekili ekler; değişken gerekmez. Anahtar hiçbir dosyaya ya da günlüğe yazılmaz."""
@@ -13,6 +15,7 @@ import urllib.error
 import urllib.request
 
 UC, ADRES = "https://wattkac.com/api/medya/", "https://medya.wattkac.com/"
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TUR = {"mp4": "video/mp4", "jpg": "image/jpeg", "png": "image/png"}
 
 
@@ -47,7 +50,20 @@ def yukle(dosya, yol):
     raise RuntimeError(f"Yüklendi ama dışarıdan doğru açılmıyor: {son}")
 
 
+def tasi(rel):
+    """docs/reels'teki yeni videoyu depoya taşır; olmazsa eski yol (GitHub Pages) kullanılır, paylaşım aksamaz."""
+    yerel = os.path.join(KOK, rel)
+    try:
+        adres = yukle(yerel, f"reels/{os.path.basename(rel)}")
+    except Exception as e:
+        print(f"Uyarı: Cloudflare'e yüklenemedi ({e}); video {rel} olarak GitHub'da kalıyor.", file=sys.stderr)
+        return rel
+    os.remove(yerel)
+    return adres
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    print(istek("DELETE", sys.argv[2]) if sys.argv[1] == "--sil" else yukle(sys.argv[1], sys.argv[2]))
+    secim, ikinci = sys.argv[1:]
+    print(istek("DELETE", ikinci) if secim == "--sil" else tasi(ikinci) if secim == "--tasi" else yukle(secim, ikinci))

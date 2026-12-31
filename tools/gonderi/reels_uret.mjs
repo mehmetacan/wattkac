@@ -438,6 +438,12 @@ if (taslak) {
 
 fs.rmSync(taslakKlasor, { recursive: true, force: true })
 
+// Video Cloudflare deposuna taşınır (MEDYA_KEY gerekir); yüklenemezse docs/reels'te kalır
+const videoYolu = execFileSync(process.platform === "win32" ? "python" : "python3", [path.join(KOK, "tools/medya_yukle.py"), "--tasi", `docs/reels/${veri.dosya}`], {
+  encoding: "utf8",
+  stdio: ["ignore", "pipe", "inherit"],
+}).trim()
+
 const hashtagSatir = veri.hashtagler.map(h => (h.startsWith("#") ? h : `#${h}`)).join(" ")
 const tamAciklama = `${veri.aciklama.trim()}\n\n${REKLAM_NOTU}\n\n${hashtagSatir}`
 const kuyrukOgesi = [
@@ -453,11 +459,11 @@ const kuyrukOgesi = [
     tip: "reels",
     zaman: veri.zaman,
     baslik: veri.kuyruk_basligi,
-    gorseller: [`docs/reels/${veri.dosya}`],
+    gorseller: [videoYolu],
     kapak_ms: veri.kapak_ms ?? 900,
     aciklama: tamAciklama,
   },
 ]
 fs.writeFileSync(path.join(KOK, "queue", `${veri.grup}.json`), JSON.stringify(kuyrukOgesi, null, 1) + "\n", "utf8")
-console.log(`Reels hazır: docs/reels/${veri.dosya} (${TOPLAM_SURE} sn, ${sesModu})`)
+console.log(`Reels hazır: ${videoYolu} (${TOPLAM_SURE} sn, ${sesModu})`)
 console.log(`Kuyruk: queue/${veri.grup}.json (durum: bekliyor)`)
