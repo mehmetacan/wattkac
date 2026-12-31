@@ -12,9 +12,14 @@ def ark(d,rg,p,q,k,kal):
         P=Q; s*=.52
     d.line([tuple(x) for x in P],fill=255,width=kal,joint="curve")
     return P
+CANLI=float(os.environ.get("CANLI","1"))
+def canli(f):
+    """Renk doygunluğu ve koyuluk: CANLI=1 çizildiği gibi, büyüdükçe daha dolgun."""
+    if CANLI==1: return f
+    c=f[...,:3]; l=(c@np.array([.3,.59,.11]))[...,None]; return np.dstack([np.clip(l+(c-l)*CANLI,0,1)**(1+(CANLI-1)*.75),f[...,3]])
 def kare(i):
     t=i/24; bg=np.asarray(Image.open(D+f"kb/{i:04d}.jpg"),float)/255; H,W=bg.shape[:2]; g,do=guc(t),dolu(t); o=W/720
-    f=np.asarray(Image.open(D+f"kf/{i:04d}.png"),float)/255; a=f[...,3]**float(os.environ.get('SAYDAM','1')); ys,xs=np.where(a>.1); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); rg=np.random.default_rng(100+i)
+    f=np.asarray(Image.open(D+f"kf/{i:04d}.png"),float)/255; a=f[...,3]**float(os.environ.get('SAYDAM','1')); f=canli(f); ys,xs=np.where(a>.1); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); rg=np.random.default_rng(100+i)
     vur=any(b<=t<b+d+.05 for b,d,_ in VIZT)
     if do>0:
         P=np.dstack([f[...,:3]*a[...,None],a]); Y=np.arange(H)
