@@ -40,7 +40,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40136
+   "takipci": 40139
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -70,7 +70,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27643
+   "takipci": 27644
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -100,7 +100,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9691
+   "takipci": 9692
   },
   "astorsarj": {
    "goruldu": [
@@ -125,7 +125,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11152
+   "takipci": 11153
   },
   "ovolt.tr": {
    "goruldu": [
@@ -172,7 +172,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16162
+   "takipci": 16165
   },
   "chargesquare": {
    "goruldu": [
@@ -215,7 +215,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38095
+   "takipci": 38099
   },
   "varrcomtr": {
    "goruldu": [
@@ -258,7 +258,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3622
+   "takipci": 3621
   },
   "aostechnologytr": {
    "goruldu": [
@@ -380,7 +380,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190044
+   "takipci": 190057
   },
   "aksasarj": {
    "goruldu": [
@@ -429,7 +429,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
-   "takipci": 2118
+   "takipci": 2119
   },
   "5sarj": {
    "goruldu": [],
@@ -470,7 +470,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32327
+   "takipci": 32329
   },
   "esarj": {
    "goruldu": [
@@ -492,7 +492,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23720
+   "takipci": 23722
   },
   "voltrunnet": {
    "goruldu": [
@@ -581,7 +581,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4546
+   "takipci": 4547
   },
   "token.flex": {
    "goruldu": [
@@ -648,7 +648,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1520
+   "takipci": 1521
   },
   "beefullcom": {
    "goruldu": [
@@ -698,7 +698,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232187
+   "takipci": 232186
   },
   "qnb": {
    "goruldu": [],
