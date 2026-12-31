@@ -108,6 +108,29 @@ test("e-posta ile giriş: kod istenir, yanlış kod uyarır, doğru kod giriş y
   ])
 })
 
+test("kod gönderilemeyince nedeni yazılır: günlük hak dolduysa Google ya da yarın önerilir", async ({ page }) => {
+  await sahteGoogle(page)
+  await page.route("**/api/hesap/ayar", r => r.fulfill({ json: { google: "test-istemci", eposta: true } }))
+  let hata = "günlük"
+  await page.route("**/api/hesap/kod", r => r.fulfill({ status: 429, json: { ok: false, hata } }))
+  await page.goto("/profil/")
+  await kart(page).getByRole("button", { name: "E-posta ile kayıt ol" }).click()
+  const d = page.getByRole("dialog", { name: "E-posta ile kayıt ol" })
+  await d.getByRole("textbox", { name: "E-posta adresin" }).fill("ornek@example.com")
+  const gonder = d.getByRole("button", { name: "Kod gönder" })
+  await gonder.click()
+  const uyari = d.getByRole("alert")
+  await expect(uyari).toHaveText(
+    "Bugünkü giriş e-postası hakkımız doldu. Şimdi Google ile girebilir ya da yarın yeniden deneyebilirsin.",
+  )
+  hata = "sınır"
+  await gonder.click()
+  await expect(uyari).toHaveText("Çok fazla kod istendi. Bir saat sonra yeniden dene.")
+  hata = "gönderilemedi"
+  await gonder.click()
+  await expect(uyari).toHaveText("Kod gönderilemedi. Google ile girebilir ya da biraz sonra yeniden deneyebilirsin.")
+})
+
 test("profil fotoğrafı eklenir, yenilenince kalır, kaldırılınca robot görünür", async ({ page }) => {
   await sahteGoogle(page)
   let resim = ""

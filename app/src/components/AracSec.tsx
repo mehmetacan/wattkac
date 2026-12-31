@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { AramaListesi, Bulunamadi, Grup, Oge } from "@/components/AramaListesi"
+import { AracResmi } from "@/components/AracResmi"
 import { U } from "@/components/simge"
 import { Button } from "@/components/ui/button"
 import { AramaPenceresi, acan } from "@/components/yerli"
@@ -60,14 +61,31 @@ export function AracSec({
         variant="outline"
         aria-haspopup="dialog"
         aria-label={`Araç: ${ad}`}
-        className="h-12 w-full justify-between px-3.5 text-[15px]"
+        className={
+          secili
+            ? "h-auto w-full justify-between rounded-2xl px-3 py-2.5 text-left"
+            : "h-12 w-full justify-between px-3.5 text-[15px]"
+        }
         onClick={acan(() => setAcik(true))}
       >
-        <span className="flex min-w-0 flex-1 items-center gap-2">
-          <U id="c-arac" className="size-4 text-gold" />
-          <span className="truncate">{ad}</span>
-        </span>
-        <U id="c-ac" className="size-4 opacity-50" />
+        {secili ? (
+          <span className="flex min-w-0 flex-1 items-center gap-3">
+            <AracResmi
+              arac={secili}
+              className="h-14 w-24 shrink-0 object-contain drop-shadow-[0_4px_6px_rgba(33,30,25,0.12)]"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[15px] font-bold text-foreground">{aracAd(secili)}</span>
+              <span className="block truncate text-xs font-normal text-muted-foreground">{altYazi(secili)}</span>
+            </span>
+          </span>
+        ) : (
+          <span className="flex min-w-0 flex-1 items-center gap-2">
+            <U id="c-arac" className="size-4 text-gold" />
+            <span className="truncate">{ad}</span>
+          </span>
+        )}
+        <U id="c-ac" className="size-4 shrink-0 opacity-50" />
       </Button>
       <AracListesi
         acik={acik}

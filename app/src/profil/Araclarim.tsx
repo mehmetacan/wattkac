@@ -1,5 +1,6 @@
 // Profilim → Araçlarım ve Bölgem: kayıtlı araçlar (ilki varsayılan), il seçimi ve profile uyan kampanya sayısı.
 import type { Motor, ProfilArac } from "@/motor/kampanya"
+import { AracResmi } from "@/components/AracResmi"
 import { U } from "@/components/simge"
 import { odaklaVe } from "@/components/SayfaKabugu"
 import { kisaOndalik } from "@/lib/bicim"
@@ -25,6 +26,9 @@ function AracSatiri({ a, i, cok, K, degisti, duzenle }: Oz & { a: ProfilArac; i:
   }
   return (
     <div className={"arc" + (vs ? " vs" : "")}>
+      <div className="ag">
+        <AracResmi arac={a} className="arac-img" />
+      </div>
       <div className="ai">
         <div className="an">
           {aracAd(a)}

@@ -96,8 +96,11 @@ function varisSuresi(y: Omit<Yol, "pr">, m: number) {
   return y.t[lo] + (y.t[hi] - y.t[lo]) * t
 }
 
+/** Yükseklik profili eklenmiş yol. */
+export const profilli = async (y: Omit<Yol, "pr">): Promise<Yol> => ({ ...y, pr: await profil(y) })
+
 /** Yolun ADIM metrede bir yükseklik ve süre profili; yükseklik karosu alınamadıysa yk false. */
-export async function profil(y: Omit<Yol, "pr">): Promise<Profil> {
+async function profil(y: Omit<Yol, "pr">): Promise<Profil> {
   const n = Math.max(1, Math.ceil(y.L / ADIM))
   const pos = Array.from({ length: n + 1 }, (_, k) => Math.min(y.L, k * ADIM))
   const nok = pos.map(m => yolNokta(y, m))

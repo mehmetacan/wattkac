@@ -6,6 +6,7 @@ import { agler, profileEmpty } from "./profil"
 import {
   ALL,
   KOSUL,
+  anda,
   birlesir,
   birlesmez,
   campRate,
@@ -45,7 +46,7 @@ const bankCond = (b: Baglam, c: Kamp) => aracDisi(b, c) || metniKosullu(c)
 
 /** Her ağda geçerli, doğrulanmış ve bugün geçerli kart / uygulama kampanyaları. */
 export const generalOffers = (b: VeriBaglami) =>
-  b.kampanyalar.filter(c => (c.tip === "banka" || c.tip === "uygulama") && c.st.includes(ALL) && !c.kontrol && gunOk(c))
+  b.kampanyalar.filter(c => (c.tip === "banka" || c.tip === "uygulama") && c.st.includes(ALL) && hazir(c) && gunOk(c))
 
 const secildi = (liste: string[], id: string) => !liste.length || liste.includes(id)
 function profileUyar(b: Baglam, c: Kamp) {
@@ -166,7 +167,6 @@ export function listeDisi(b: VeriBaglami, c: Kamp, s: { tz?: string[] | null }) 
 /** Ağın kampanyalarının bugünkü ayrımı (istasyona değil güne bağlı): aynı ağın binlerce istasyonunda bir kez hesaplanır. */
 type GunAyrimi = { g: string; disi: Kamp[]; bugun: Set<Kamp> }
 const GUN_AYRIMI = new WeakMap<Kamp[], GunAyrimi>()
-const BOS: Kamp[] = []
 function gunAyrimi(tum: Kamp[]): GunAyrimi {
   const g = todayIst()
   let a = GUN_AYRIMI.get(tum)
@@ -180,7 +180,7 @@ function gunAyrimi(tum: Kamp[]): GunAyrimi {
 
 /** İstasyona bugün geçerli kampanyaları bağlar; Shell sahasındaki Trugo istasyonu Shell kampanyalarını da alır. */
 export function enrich(b: VeriBaglami, s: KIst) {
-  const tum = b.agKampanyalari[s.brand] || BOS
+  const tum = b.agKampanyalari(s.brand)
   const ag = gunAyrimi(tum)
   s.sk = s.sk || []
   s.gunDisi = [...ag.disi]
@@ -189,21 +189,23 @@ export function enrich(b: VeriBaglami, s: KIst) {
   s.viaShell = []
   if (/trugo/i.test(s.brand) && /shell/i.test(fold([s.name, s.addr].join(" ")))) {
     s.shellTrugo = true
-    const shell = b.agKampanyalari["Shell Recharge"] || BOS
+    const shell = b.agKampanyalari("Shell Recharge")
     const sa = gunAyrimi(shell)
     s.viaShell = shell.filter(c => gecerli(sa, c) && !s.camp.includes(c))
     s.camp = [...s.camp, ...s.viaShell]
   }
 }
 
-/** Rota planlamada istasyonun DC fiyatı: liste, ağ indirimi ve profildeki kart / uygulama kampanyası. */
-export function rotaFiyat(b: Baglam, s: KIst) {
-  const x: Hesap = {
-    ...s,
-    mode: "dc",
-    price: stationPrice(b.tarifeBul, s, "dc"),
-  }
+/**
+ * Rota planlamada istasyonun DC fiyatı: liste, ağ indirimi ve profildeki kart / uygulama kampanyası. ms: istasyona varış
+ * anı; gün ve saat kuralları (salı indirimi, gece tarifesi, kampanyanın son günü) o ana göre sayılır.
+ */
+export const rotaFiyat = (b: Baglam, s: KIst, ms: number) => anda(ms, () => andakiFiyat(b, s))
+
+function andakiFiyat(b: Baglam, s: KIst) {
+  const x: Hesap = { ...s, mode: "dc", price: stationPrice(b.tarifeBul, s, "dc") }
   if (!x.price) return null
+  enrich(b, x)
   x.net = netDiscount(b, x)
   const deal = profileEmpty(b) ? null : bestDeal(b, x)
   let v = x.net ? x.net.v : x.price.v
@@ -237,8 +239,8 @@ function aracVeIlUyar(P: Baglam["profil"], c: Kamp) {
 export function kampUyar(b: Baglam, c: Kamp) {
   if (!aracVeIlUyar(b.profil, c)) return false
   if (profileEmpty(b)) return true
-  const aglar = agler(b)
+  const aglar = agler(b).map(b.agAdi)
   if (c.tip === "banka") return bankaUyar(b, c, aglar)
   if (c.tip === "uygulama") return uygulamaUyar(b, c, aglar)
-  return aglar.length ? aglar.includes(c.kurum) : true
+  return aglar.length ? kapsar(c, aglar) : true
 }

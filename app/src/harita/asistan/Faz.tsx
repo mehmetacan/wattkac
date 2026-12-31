@@ -5,7 +5,7 @@ import { M } from "../cekirdek/depo"
 import { FazCanli } from "./FazCanli"
 
 /** Örnekler sunucudaki yerel komutlarla çalışır; yapay zekâ hakkı harcamaz. */
-const PLAN = ["İlk durağı değiştir", "Varışta %40 kalsın"]
+const PLAN = ["Hangi durakta yemek yiyebilirim?", "Yolda Domino's nerede var?", "İlk durağı değiştir"]
 const YOLDA = ["Yol üstündeki en ucuz istasyon", "Sapma en fazla 500 metre olsun", "Yol üstünü kapat"]
 /** Örnek varışlar: kişinin bulunduğu şehre rota önerilmez. */
 const HEDEF = [

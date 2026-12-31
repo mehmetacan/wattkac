@@ -1,6 +1,6 @@
 // Cümledeki şarj ağları, akım türü, sayılı koşullar, bankalar ve yakındaki yerler. Tanınan her parça cümleden çıkarılır;
 // sonunda kalan sözcükler "anlaşılmadı" demektir ve güveni düşürür.
-import { AGLAR, BANKA_SOZ, YER_SOZ, YERLER } from "./sozluk.js"
+import { AGLAR, BANKA_SOZ, YER_SOZ } from "./sozluk.js"
 import { kokler } from "./metin.js"
 
 /** İlk eşleşmeyi cümleden çıkarır ve döndürür. */
@@ -331,13 +331,16 @@ function herMi(s) {
   const ad = SADECE.exec(s)?.[1]
   return HER.test(s) || (!!ad && YER_R.some(([r]) => r.test(` ${ad} `)))
 }
-/** Yakındaki yerler: her durakta ya da bir kez istenen; planın tanımadığı zincirler yalnızca haritada süzülür. */
+/** Zincirde yenecek şey ayrı bir koşul değildir: "Domino's'ta pizza". */
+const YENEN = / (?:pizza|hamburger|burger|tavuk|doner|iskender|dondurma|tatli|simit)\w*(?= )/
+/** Yakındaki yerler: her durakta ya da bir kez istenen. */
 export function cevre(c) {
   const her = herMi(c.s)
   const bulunan = kimlikAl(c, YER_R)
   // "Köfteci Yusuf'ta yemek", "Starbucks'ta kahve": yer adı söylendiyse genel sözcük ayrı bir koşul değildir
-  const l = bulunan.some(x => !GENEL.has(x)) ? bulunan.filter(x => !YEMEK.has(x)) : bulunan
+  const zincirli = bulunan.some(x => !GENEL.has(x))
+  if (zincirli) hepsi(c, YENEN)
+  const l = zincirli ? bulunan.filter(x => !YEMEK.has(x)) : bulunan
   if (l.length) hepsi(c, HER)
-  const plan = l.filter(x => YERLER.includes(x))
-  return { cevre: l, birDurakta: her ? [] : plan, herDurakta: her ? plan : [] }
+  return { cevre: l, birDurakta: her ? [] : l, herDurakta: her ? l : [] }
 }

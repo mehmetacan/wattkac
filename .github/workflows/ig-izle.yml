@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Görsel küçültme aracı
+        run: pip install -q pillow || true   # kurulamazsa görseller küçültülmeden kaydedilir
       - name: Hesapları oku
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}

@@ -1,8 +1,9 @@
 import { expect, type Page } from "@playwright/test"
-import { TOGG, haritaAc, profilAraci } from "./yardimci"
+import { TOGG, haritaAc, profilAraci, uyeOl } from "./yardimci"
 
-/** Asistanı açık haritayı açar; araç kayıtlı gelir. Dönen: asistan penceresi. */
+/** Üye olarak, asistanı açık haritayı açar; araç kayıtlı gelir. Dönen: asistan penceresi. */
 export async function ac(page: Page, arac = true) {
+  await uyeOl(page)
   await page.route("**/api/asistan", r =>
     r.request().method() === "GET" ? r.fulfill({ json: { ok: true, acik: true } }) : r.continue(),
   )

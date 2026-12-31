@@ -40,9 +40,9 @@ test("telefonda pencere ilk açılınca yalnızca süzgeçler görünür, Listel
   expect(kartlar).toBe(0)
   // Yakındaki yerler yana kayan tek sıradır; en sonda pencere açan "Diğer" vardır
   const cipler = page.locator(".sbcevre .chip")
-  const ilk = await kutu(cipler.first())
   const diger = cipler.last()
-  expect((await kutu(diger)).y).toBe(ilk.y)
+  // Pencere yerine otururken de aynı sıradadır: hepsi aynı anda ölçülür
+  expect(await cipler.evaluateAll(l => new Set(l.map(e => e.getBoundingClientRect().y)).size)).toBe(1)
   await expect(diger).toContainText("Diğer")
   await expect(diger).toHaveAttribute("aria-haspopup", "dialog")
   await page.locator(".sbcevre").evaluate(e => e.scrollTo({ left: e.scrollWidth }))

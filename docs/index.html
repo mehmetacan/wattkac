@@ -81,6 +81,8 @@ textarea{min-height:200px;resize:vertical}
 const OWNER = "mehmetacan", REPO = "wattkac", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+// Dosyanın adresi: Cloudflare deposu (tam adres), GitHub Pages (docs/) ya da depodaki dosya
+const medyaAdresi = u => u.startsWith("https://medya.wattkac.com/") ? encodeURI(u) : u.startsWith("docs/") ? "./" + encodeURI(u.slice(5)) : RAW + encodeURI(u);
 const app = document.getElementById("app");
 let token = "", groups = [], approvals = {}, approvalSha = {}, tab = "bekleyen";
 let hesap = { hesaplar: [] }, hesapSha = null, izDurum = {}, adaylar = [];
@@ -196,8 +198,8 @@ function card(g) {
       <div class="when">Paylaşım: ${fmt(zaman)}${s && a.hikaye !== false ? " · hikaye 1 saat sonra" : ""}</div></div>
       <span class="st ${st}">${LABEL[st]}</span></div>
     <div class="imgs">${imgs.map(([u, l]) => /\.mp4$/i.test(u)
-      ? `<figure><video controls playsinline preload="metadata" src="${u.startsWith("docs/") ? "./" + encodeURI(u.slice(5)) : RAW + encodeURI(u)}" style="width:100%;border-radius:10px;background:#000"></video><figcaption>${l}</figcaption></figure>`
-      : `<figure><img loading="lazy" src="${RAW}${encodeURI(u)}" alt="${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>
+      ? `<figure><video controls playsinline preload="metadata" src="${medyaAdresi(u)}" style="width:100%;border-radius:10px;background:#000"></video><figcaption>${l}</figcaption></figure>`
+      : `<figure><img loading="lazy" src="${medyaAdresi(u)}" alt="${l}"><figcaption>${l}</figcaption></figure>`).join("")}</div>
     ${p.durum === "hata" ? `<div class="err">Paylaşım hatası: ${esc(p.hata)}</div>` : ""}
     ${late ? `<div class="warn">Planlanan saat geçti. Onaylarsanız 15 dakika içinde paylaşılacak şekilde ayarlanır (aşağıdan değiştirebilirsiniz).</div>` : ""}
     ${storyOnly ? "" : `<label class="lb">Instagram açıklaması</label>

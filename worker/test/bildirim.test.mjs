@@ -67,6 +67,13 @@ async function kur() {
   await abone(w, env, UC3, { banka: ["ykb"] })
   return { w, env }
 }
+/** Bütün push adresleri bildirimi kabul eder. */
+const hepsiKabul = () =>
+  sahteAg([
+    [/push/, () => new Response(null, { status: 201 })],
+    [UC, () => new Response(null, { status: 201 })],
+  ])
+
 async function calistir(w, env) {
   const b = baglam()
   await w.scheduled({}, env, b)
@@ -76,10 +83,7 @@ async function calistir(w, env) {
 describe("zamanlanmış gönderim", () => {
   test("profile uyan en eski kampanya günde bir kez gider", async () => {
     const { w, env } = await kur()
-    const ag = sahteAg([
-      [/push/, () => new Response(null, { status: 201 })],
-      [UC, () => new Response(null, { status: 201 })],
-    ])
+    const ag = hepsiKabul()
     await calistir(w, env)
     expect(ag.map(x => x.url).toSorted()).toEqual([UC2, UC].toSorted())
     expect(ag[0].init.headers).toMatchObject({ ttl: "86400", "content-length": "0" })
@@ -106,6 +110,27 @@ describe("zamanlanmış gönderim", () => {
     await calistir(w, env)
     expect(ag.map(x => x.url).slice(2)).toEqual([UC])
     expect((await icerik(UC)).j.baslik).toBe(`Zes: %5`)
+  })
+
+  test("kampanyadaki ağ adı profildekinden farklı yazılsa da bildirim gider", async () => {
+    const w = await worker()
+    const offers = [{ big: "%20", det: "iade", link: "https://i", st: ["En Yakıt"], eklendi: bugun() }]
+    const own = [{ big: "%5", det: "indirim", link: "https://e", eklendi: bugun() }]
+    const env = ortam(
+      {},
+      {
+        "/kampanyalar.json": {
+          bankalar: [{ id: "isbank", name: "İş Bankası", offers }],
+          istasyonlar: [{ id: "epsis", name: "EPSIS Emobility", own }],
+        },
+      },
+    )
+    await abone(w, env, UC, { banka: ["isbank"], ag: ["Enyakıt"] })
+    await abone(w, env, UC2, { ag: ["EPSIS"] })
+    await abone(w, env, UC3, { banka: ["isbank"], ag: ["ZES"] })
+    const ag = hepsiKabul()
+    await calistir(w, env)
+    expect(ag.map(x => x.url).toSorted()).toEqual([UC2, UC].toSorted())
   })
 
   test("iptal edilen abonelik silinir, geçici hata yeniden denenir", async () => {

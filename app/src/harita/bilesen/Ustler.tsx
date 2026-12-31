@@ -1,9 +1,10 @@
 // Haritanın üstündeki denetimler: etkin filtre çipleri, hızlı filtreler, akım türü düğmeleri, konum düğmesi ve iletiler.
-import type { ReactNode } from "react"
+import { useSyncExternalStore, type ReactNode } from "react"
 import { IC, U } from "@/components/simge"
 import { ZINCIR, cevre } from "@/lib/cevre"
 import { adet } from "@/lib/bicim"
 import { INAPP } from "@/lib/olay"
+import { sonRotaDinle, surenYolculuk, varisAdi } from "@/lib/sonRota"
 import type { Kamp } from "@/motor/kampanya"
 import {
   E,
@@ -20,7 +21,6 @@ import { akimSec, banaSec, cevreTemizle, ekTemizle, indSec, kampUygula, uygTemiz
 import type { Filtre } from "../cekirdek/tipler"
 import { ekAd } from "../cekirdek/ek"
 import { kampAd, kampNot, kampSecili } from "../cekirdek/kampanya"
-import { selectStation } from "../cekirdek/secim"
 import { kapali } from "../cekirdek/suzme"
 import { loadAll } from "../cekirdek/veri"
 import { aramaKaldir } from "../cekirdek/yer"
@@ -107,6 +107,23 @@ const Onizleme = () => (
     </button>
   </div>
 )
+
+/** Takip açıkken bırakılan yolculuk: rota planı kaldığı yerden açılır. */
+function YolculukCipi() {
+  const r = useSyncExternalStore(sonRotaDinle, surenYolculuk)
+  if (!r) return null
+  return (
+    <a className="fchip" href="/rota/">
+      <span className="fl">
+        <U id="s-yol" />
+        <span className="ft">
+          <b>{varisAdi(r)} yolculuğun sürüyor</b>
+          <span>Kaldığın yerden devam et</span>
+        </span>
+      </span>
+    </a>
+  )
+}
 
 /** Harita kişiyi izlerken bütün yolu görmek için. */
 const TumYol = () => (
@@ -221,6 +238,7 @@ export function FiltreCipleri() {
   }))
   return (
     <div className="ov fchips" id="fchips" aria-live="polite">
+      <YolculukCipi />
       {x.yol && <YolCipi n={x.n} />}
       {x.bas && <Onizleme />}
       {x.yol && x.takip && <TumYol />}
@@ -377,22 +395,6 @@ function KonumMetni({ tur }: { tur: "konum" | "izin" | "bana" }) {
   return "Konumun kullanılamadı. Haritayı kaydırarak yer seçebilirsin."
 }
 
-const OneriAc = ({ id }: { id: string }) => (
-  <>
-    <br />
-    <button
-      type="button"
-      className="btn"
-      onClick={() => {
-        iletiKapat()
-        selectStation(id)
-      }}
-    >
-      Öneriyi göster
-    </button>
-  </>
-)
-
 export function Ileti() {
   const m = useHarita(() => M.msg)
   if (!m) return <div className="mapmsg" id="mapmsg" hidden />
@@ -418,7 +420,6 @@ export function Ileti() {
           </button>
         </>
       )}
-      {m.oneri && <OneriAc id={m.oneri} />}
     </div>
   )
 }

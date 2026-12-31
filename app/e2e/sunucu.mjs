@@ -10,6 +10,9 @@ import { readFile, stat } from "node:fs/promises"
 import { extname, join, normalize, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { asistanIstek } from "../../worker/asistan.js"
+import { hesapTablo } from "../../worker/hesap.js"
+import { ozetle } from "../../worker/ortak.js"
+import { d1 } from "../../worker/test/d1.mjs"
 
 const KOK = resolve(fileURLToPath(import.meta.url), "../../..")
 const DIST = join(KOK, "app/dist"),
@@ -55,13 +58,29 @@ const guvenli = (kok, p) => {
   return y.startsWith(kok) ? y : null
 }
 
+/** Bellekte veritabanı: tek üyenin oturumu açıktır (anahtarı yardimci.ts → OTURUM). */
+async function uyeliDB() {
+  const DB = d1()
+  await hesapTablo({ DB })
+  const t = new Date().toISOString()
+  await DB.prepare("INSERT INTO oturum (ozet, sub, kayit, son) VALUES (?, 'deneme', ?, ?)")
+    .bind(await ozetle("deneme-oturumu-yalnizca-test-sunucusunda-gecer"), t, t)
+    .run()
+  return DB
+}
+const DB = await uyeliDB()
+
 /** Asistan: yalnızca POST yanıtlanır (açık olup olmadığını test kendisi belirler). */
 async function asistan(req, res) {
   const parca = []
   for await (const p of req) parca.push(p)
-  const istek = new Request("http://localhost/api/asistan", { method: "POST", body: Buffer.concat(parca) })
+  const istek = new Request("http://localhost/api/asistan", {
+    method: "POST",
+    headers: { authorization: req.headers.authorization ?? "" },
+    body: Buffer.concat(parca),
+  })
   const AI = { run: () => Promise.reject(new Error("testte yapay zekâ yok")) }
-  const r = await asistanIstek(istek, null, { AI })
+  const r = await asistanIstek(istek, null, { AI, DB })
   json(res, r.status, await r.json())
 }
 

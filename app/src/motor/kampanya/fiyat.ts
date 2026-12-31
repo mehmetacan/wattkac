@@ -13,6 +13,16 @@ export function tarifeDizini(tarifeler: Record<string, Tarife>): TarifeBul {
   return ag => (ag ? tarifeler[ag] || dizin.get(tarKey(ag)) || null : null)
 }
 
+/**
+ * Ağın tek adı: tarifedeki farklı yazımlar ("En Yakıt", "MİGGO") tarifedeki ada, kaydı olmayan ağ kendi adına gider.
+ * Kampanya, harita ve profil aynı ağı farklı yazabildiğinden adlar bununla karşılaştırılır.
+ */
+export function agAdlari(tarifeler: Record<string, Tarife>) {
+  const dizin = new Map<string, string>()
+  for (const [ad, t] of Object.entries(tarifeler)) for (const a of [ad, ...(t.adlar || [])]) dizin.set(tarKey(a), ad)
+  return (ad: string) => dizin.get(tarKey(ad)) ?? ad
+}
+
 const dakika = (t: string) => {
   const [s, d] = t.split(":").map(Number)
   return s * 60 + d

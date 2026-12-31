@@ -47,6 +47,8 @@ async function yolda(page: Page, cumle: string): Promise<Pencere> {
   await expect(page.locator(".stn").first()).toBeAttached()
   return d
 }
+/** Haritadaki süzgeç etiketi (aynı söz konuşmada da geçer). */
+const kosul = (page: Page) => page.getByRole("button", { name: /^Asistan koşulları: .*150 kW ve üstü/ })
 const KOSUL = "yol üstü istasyonları göster, yoldan en fazla 3 km sapayım, sadece kafesi olan 150 kW ve üstü DC olsun."
 
 test("geçilen istasyon listeden ve asistandan çıkar; açık kartta geride yazar", async ({ page }) => {
@@ -56,6 +58,7 @@ test("geçilen istasyon listeden ve asistandan çıkar; açık kartta geride yaz
   const [ilk] = await satirlar(page)
   const yer = 100 + metre(ilk.uz) / 1000
   await soyle(d, "Yol üstünde en yakın istasyonu göster")
+  await page.keyboard.press("Escape")
   const uz = page.locator("#sh-dh .dds")
   const yolda_ = page.getByRole("listitem", { name: "Yolda" })
   await expect(uz).toHaveText(ilk.uz)
@@ -69,6 +72,7 @@ test("geçilen istasyon listeden ve asistandan çıkar; açık kartta geride yaz
   await expect(yolda_).not.toContainText("Yanında")
   await soyle(d, "Önümdeki en yakın şarj istasyonunu göster")
   await expect(uz).not.toContainText("geride")
+  await page.keyboard.press("Escape")
   await page.getByRole("button", { name: "Listeye dön" }).click()
   const sonra = await satirlar(page)
   expect(sonra.map(x => x.id)).not.toContain(ilk.id)
@@ -101,7 +105,7 @@ test("şehirden başlayan yol önizlemedir; takip başlayınca bulunulan yerden 
   await yolda(page, `Antalya'dan Ankara'ya ${KOSUL}`)
   await expect.poll(() => kalan(page)).toBe(535)
   const takip = page.getByRole("button", { name: "Konumumdan takip et" })
-  await expect(page.getByText("150 kW ve üstü")).toBeVisible()
+  await expect(kosul(page)).toBeVisible()
   await listeDurulsun(page)
   const bas = await satirlar(page)
   // Konum düğmesi yalnızca haritayı ortalar; önizleme araçla değişmez
@@ -113,7 +117,7 @@ test("şehirden başlayan yol önizlemedir; takip başlayınca bulunulan yerden 
   await git(page, 0)
   await takip.dblclick()
   await expect(takip).toHaveCount(0)
-  await expect(page.getByText("150 kW ve üstü")).toBeVisible()
+  await expect(kosul(page)).toBeVisible()
 
   const c = await browser.newContext({ geolocation: BASLANGIC, permissions: ["geolocation"], locale: "tr-TR" })
   const b = await c.newPage()
@@ -152,7 +156,7 @@ test("önizleme, yol alınamazsa kalır; uzaktan takipte yol bulunulan yerden ku
   await expect(takip).toHaveCount(0)
   await expect(page.locator("#mapmsg")).toBeHidden()
   await expect(page.locator("#fchips")).toContainText("sapma en fazla 3 km")
-  await expect(page.getByText("150 kW ve üstü")).toBeVisible()
+  await expect(kosul(page)).toBeVisible()
 })
 
 test("seçilen 50 km ilerledikçe azalır, dolunca uyarır; kaldırılınca istasyonlar döner", async ({ page }) => {

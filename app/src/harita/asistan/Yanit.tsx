@@ -33,6 +33,60 @@ function Satirlar({ l, kapat }: { l: Sonuc["l"]; kapat: () => void }) {
   ))
 }
 
+/** Açık planın yolundaki istasyonlar: planda olan açılır, olmayan durak olarak eklenir. */
+const Yoldakiler = ({ l, kapat }: { l: Sonuc["yolda"]; kapat: () => void }) =>
+  l && (
+    <ul className="as-yolda">
+      {l.map(s => (
+        <li key={s.id}>
+          <b>{s.baslik}</b>
+          <span>{s.bilgi}</span>
+          {s.fark && <em>{s.fark}</em>}
+          <small>{s.ek}</small>
+          <button
+            type="button"
+            aria-label={`${s.baslik}: ${s.planda ? `planda ${s.dugme}` : (s.is ?? "durak olarak ekle")}`}
+            data-planda={s.planda || undefined}
+            onClick={() => {
+              kapat()
+              s.sec()
+            }}
+          >
+            {s.dugme}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
+
+/** Her seçeneğin düğmesi aynıdır: pencere kapanır, istasyon haritada görünür. Pencere yeniden açılınca ikisi de durur. */
+function Oneriler({ l, kapat }: { l: Sonuc["oneri"]; kapat: () => void }) {
+  return (
+    l && (
+      <ul className="as-yolda" aria-label="Seçenekler">
+        {l.map(o => (
+          <li key={o.id}>
+            <b>{o.baslik}</b>
+            <span>{o.bilgi}</span>
+            {o.fiyat && <em>{o.fiyat}</em>}
+            <button
+              type="button"
+              aria-label={`${o.baslik}: öneriyi göster`}
+              onClick={() => {
+                kapat()
+                selectStation(o.id)
+              }}
+            >
+              Öneriyi göster
+            </button>
+            {o.ek && <small>{o.ek}</small>}
+          </li>
+        ))}
+      </ul>
+    )
+  )
+}
+
 /** İstek yalnızca bağlantıya dokununca bırakılır: vazgeçilen plan rota sayfasına taşınmaz. */
 const Planla = ({ rota, kapat }: { rota: NonNullable<Sonuc["rota"]>; kapat: () => void }) => (
   <a
@@ -93,6 +147,8 @@ export function Yanit({ r, soyle, kapat }: Oz) {
             <p>{r.yazi}</p>
           </div>
           <Satirlar l={r.l} kapat={kapat} />
+          <Yoldakiler l={r.yolda} kapat={kapat} />
+          <Oneriler l={r.oneri} kapat={kapat} />
           <div className="as-adim">
             {r.metin && <Haritada r={r} metin={r.metin} kapat={kapat} />}
             {r.rota && <Planla rota={r.rota} kapat={kapat} />}

@@ -1,7 +1,10 @@
 // Yeni sürüm: uygulama açılınca ve arka plandan dönünce sunucudaki sayfaya bakar; derlenmiş dosyaların adı değiştiyse bir kez yenilenir.
-// Tek sayfalık uygulama günlerce açık kalabildiği için kendiliğinden yenilenmezse eski sürümde kalır.
+// Tek sayfalık uygulama günlerce açık kalabildiği için kendiliğinden yenilenmezse eski sürümde ve eski kampanyalarda kalır.
+import { trGun } from "./trSaat"
 
 const YENILEME_ARASI_MS = 60_000
+/** Kampanya ve fiyatlar açılışta bir kez alınır: gün değişince ya da bu süre geçince eskimiş sayılır. */
+const VERI_OMRU_MS = 6 * 3600e3
 
 /** Sayfayı yeniler; aynı dakikada ikinci kez yenilemez (döngüye girmez). Yenilenmediyse false. */
 export function birKezYenile() {
@@ -38,6 +41,11 @@ async function denetle(yol: string, eski: Set<string>, birak = () => false) {
   if (yeni.some(d => !eski.has(d)) && !mesgul() && !birak()) birKezYenile()
 }
 
+const veriEski = (acilis: number) => trGun(acilis) !== trGun(Date.now()) || Date.now() - acilis > VERI_OMRU_MS
+
+/** Öne gelen uygulamanın verisi eskidiyse, bağlantı varsa ve bir iş sürmüyorsa sayfa yenilenir; yenilendiyse true. */
+const veriYenile = (acilis: number) => veriEski(acilis) && navigator.onLine && !mesgul() && birKezYenile()
+
 /**
  * Açılıştaki dosyaları saklar, sunucudakiyle karşılaştırır (bağlantı yoksa sessizce geçer): açılışta bir kez, çünkü yavaş
  * bağlantıda service worker eski kopyayı açar; sonra uygulama her öne geldiğinde. Açılışta ekrana dokunulduysa yenilenmez.
@@ -46,10 +54,11 @@ export function surumIzle() {
   const yol = location.pathname
   const eski = dosyalar(document.documentElement.outerHTML)
   if (!eski.size) return
+  const acilis = Date.now()
   let dokundu = false
   addEventListener("pointerdown", () => (dokundu = true), { once: true, passive: true })
   denetle(yol, eski, () => dokundu).catch(() => undefined)
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) denetle(yol, eski).catch(() => undefined)
+    if (!document.hidden && !veriYenile(acilis)) denetle(yol, eski).catch(() => undefined)
   })
 }

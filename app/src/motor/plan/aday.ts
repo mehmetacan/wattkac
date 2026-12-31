@@ -1,7 +1,9 @@
 // Aday istasyonlar: sapma sınırı içinde, çalışan DC istasyonlar. Sapma önce yaklaşık (yola düz uzaklığın ~2,4 katı),
 // /api/sapma yanıtı gelince gerçek.
+import { yerMaskesi } from "@/lib/cevre"
 import type { Fiyat, Istasyon } from "../veri"
-import type { Aday, Ayar, SapC, Yol } from "./tipler"
+import { at } from "./enerji"
+import type { Aday, Ayar, Durum, Enerji, SapC, Yol } from "./tipler"
 import { yolYonlu } from "./yol"
 
 /** Gerçek sapma istenirken istasyondan önceki ve sonraki yol noktası, m. */
@@ -17,10 +19,15 @@ const PARK_DK = 2
 const VARSAYILAN_FIYAT = 12
 /** Yolda bir kez istenen yer için sapma sınırı en az bu kadardır, km: o yerler çoğu kez yolun hemen üstünde değildir. */
 const MOLA_SAPMA = 3
+/** Yolda bir kez istenen yerler (Durum.bir ve maskesindeki zincirler). */
+type Istenen = Pick<Durum, "bir" | "zincir">
+const YOK: Istenen = {}
 /** Sapma sınırını genişleten yerler. */
-export const genisYerler = (ay: Ayar, bir = 0) => (ay.kesin ? 0 : bir)
+export const genisYerler = (ay: Ayar, i: Istenen) => (ay.kesin ? YOK : i)
+/** İstasyonun yakınındaki istenen yerler. */
+const istenen = (s: Istasyon, { bir = 0, zincir }: Istenen) => yerMaskesi(s, zincir) & bir
 /** İstasyonun sapma sınırı, m. */
-const sapmaSiniri = (s: Istasyon, sap: number, bir: number) => (s.y & bir ? Math.max(sap, MOLA_SAPMA) : sap) * 1000
+const sapmaSiniri = (s: Istasyon, sap: number, i: Istenen) => (istenen(s, i) ? Math.max(sap, MOLA_SAPMA) : sap) * 1000
 
 /** Yola yakın (sapma sınırının yarısı + 300 m), çalışan, tanınan DC istasyonun yol üstü yeri; değilse null. */
 const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => {
@@ -28,7 +35,10 @@ const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => {
   return r && r[1] <= sapM / 2 + 300 && s.hasDc && !s.pasif && s.known ? r : null
 }
 
-type Secim = {
+/** İstasyonun yanından duraksız geçiş anı, ms; yolda değilse yola çıkış. */
+export const yoldaAn = (y: Yol, en: Enerji, ay: Ayar, s: Istasyon) => ay.t0 + at(en.T, y.m.get(s.id)?.[0] ?? 0) * 1000
+
+type Secim = Istenen & {
   fiyat: (s: Istasyon) => Fiyat | null
   ay: Ayar
   sapC: SapC
@@ -36,13 +46,11 @@ type Secim = {
   suz: ((s: Istasyon) => boolean) | null
   /** Haritadan "durak olarak ekle" ile seçilenler: sapma, güç ve ağ süzgecine bakılmadan aday olur. */
   zor?: Set<string>
-  /** Yolda bir kez istenen yerler (Durum.bir). */
-  bir?: number
 }
 
 /** Sapma (gerçek ya da yaklaşık), güç ve ağ süzgeci. */
 function uygun(s: Istasyon, off: number, o: Secim) {
-  const sapM = sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o.bir))
+  const sapM = sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o))
   const g = o.sapC.get(s.id)
   if (Array.isArray(g) ? g[0] > sapM : off * YAKLASIK_KAT > sapM) return false
   if ((s.kw || 50) < o.ay.guc) return false
@@ -54,7 +62,7 @@ type Ham = { s: Istasyon; pos: number; off: number }
 /** İstasyonun yol üstü yeri; zorlanan her durumda, diğeri süzgeçlerden geçerse. */
 function yolYeri(y: Yol, s: Istasyon, o: Secim) {
   if (o.zor?.has(s.id)) return y.m.get(s.id)
-  const r = ilkSuz(y, s, sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o.bir)))
+  const r = ilkSuz(y, s, sapmaSiniri(s, o.ay.sap, genisYerler(o.ay, o)))
   return r && uygun(s, r[1], o) ? r : null
 }
 
@@ -66,7 +74,7 @@ function tekillestir(y: Yol, st: Istasyon[], o: Secim) {
     if (!r) continue
     const k = o.zor?.has(s.id)
       ? "z|" + s.id
-      : s.brand + "|" + ((s.lat * 700) | 0) + "|" + ((s.lon * 550) | 0) + "|" + (s.y & (o.bir ?? 0))
+      : s.brand + "|" + ((s.lat * 700) | 0) + "|" + ((s.lon * 550) | 0) + "|" + istenen(s, o)
     const eski = byk.get(k)
     if (!eski || (s.kw || 0) > (eski.s.kw || 0)) byk.set(k, { s, pos: r[0], off: r[1] })
   }
@@ -95,6 +103,15 @@ export function adaylar(y: Yol, st: Istasyon[], o: Secim): Aday[] {
   const orta = ortanca(l)
   for (const x of l) x.v = x.f ? x.f.v : orta
   return l
+}
+
+/** Plana kişinin eklediği istasyon: sapma ve güç sınırına bakılmadan, yol sırasındaki yerine. sapC: bilinen gerçek sapmalar. */
+export function adayEkle(D: Durum, s: Istasyon, fiyat: Secim["fiyat"], sapC: SapC = new Map()): Durum {
+  const zorla = new Set(D.zorla).add(s.id)
+  const haric = new Set([...D.haric].filter(id => id !== s.id))
+  if (D.ad.some(x => x.s.id === s.id)) return { ...D, zorla, haric }
+  const yeni = adaylar(D.y, [s], { fiyat, ay: D.ay, sapC, suz: null, zor: zorla })
+  return { ...D, zorla, haric, ad: [...D.ad, ...yeni].toSorted((a, b) => a.pos - b.pos) }
 }
 
 /** İstek satırı: istasyon, 5 km önceki ve sonraki yol noktası (yönleriyle). */
@@ -129,8 +146,9 @@ async function grupSapmasi(y: Yol, g: Istasyon[], sinyal: AbortSignal) {
 type SapmaIstegi = {
   /** Yoldan en fazla sapma, km. */
   sap: number
-  /** Yolda bir kez istenen yerler (Durum.bir). */
-  bir: number
+  istenen: Istenen
+  /** Kişinin eklediği duraklar: sınıra bakılmadan sorulur. */
+  zor?: Set<string>
   sapC: SapC
   haber: (kalan: number) => void
   sinyal: AbortSignal
@@ -138,7 +156,9 @@ type SapmaIstegi = {
 
 /** Adayların gerçek sapması (40'lık gruplar, aynı anda 3 istek); her grup bitince kalan grup sayısı bildirilir. */
 export async function sapmaAl(y: Yol, st: Istasyon[], o: SapmaIstegi) {
-  const iste = st.filter(s => ilkSuz(y, s, sapmaSiniri(s, o.sap, o.bir)) && !o.sapC.has(s.id))
+  const sorulur = (s: Istasyon) =>
+    o.zor?.has(s.id) ? y.m.has(s.id) : ilkSuz(y, s, sapmaSiniri(s, o.sap, o.istenen)) !== null
+  const iste = st.filter(s => !o.sapC.has(s.id) && sorulur(s))
   if (!iste.length) return
   const gr: Istasyon[][] = []
   for (let i = 0; i < iste.length; i += SAPMA_GRUP) gr.push(iste.slice(i, i + SAPMA_GRUP))

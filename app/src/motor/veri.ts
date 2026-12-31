@@ -43,7 +43,8 @@ export type Yer = {
 }
 export type Veri = {
   st: Istasyon[]
-  fiyat: (s: Istasyon) => Fiyat | null
+  /** İstasyonun, verilen andaki (varış, ms) fiyatı. */
+  fiyat: (s: Istasyon, ms: number) => Fiyat | null
   araclar: Arac[]
   yerler: Yer[]
   motor: Motor

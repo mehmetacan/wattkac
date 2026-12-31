@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { TOGG, haritaAc, haritalariYakala, plan, profilAraci } from "./yardimci"
+import { TOGG, haritaAc, haritalariYakala, plan, profilAraci, uyeOl } from "./yardimci"
 
 // Asistan: cümle → rota planı ya da yol üstü (onay ekranı yok). Yapay zekâ yanıtı burada sabittir; dış hizmete gidilmez.
 
@@ -48,6 +48,7 @@ const BOS = {
 /** Asistanı açık bir sunucu gibi yanıtlar; gönderilen cümleleri toplar. */
 async function asistanKur(page: Page, istek: Record<string, unknown>, arac = true) {
   const giden: unknown[] = []
+  await uyeOl(page)
   await page.route("**/api/asistan", r => {
     if (r.request().method() === "GET") return r.fulfill({ json: { ok: true, acik: true } })
     giden.push(r.request().postDataJSON())
@@ -82,8 +83,8 @@ test("rota: şarj ve durak koşulu plana geçer, koşul kaldırılabilir", async
   await sor(page, cumle)
   // Düğmeye basılmadan plan ekranı açılır ve hesaplanır
   await expect(page.getByText(/hesaba katılmadı: Bolu'ya uğramak/)).toBeVisible()
-  // Yalnızca cümle gider: konum, araç ve profil gönderilmez
-  expect(giden).toEqual([{ metin: cumle, s: 2, yol: false, plan: false }])
+  // Yalnızca cümle ve konuşmanın öncesi gider: konum, araç ve profil gönderilmez
+  expect(giden).toEqual([{ metin: cumle, s: 3, yol: false, plan: false, once: [] }])
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   const kosul = plan(page).getByRole("button", { name: "Her durakta: Restoran. Koşulu kaldır" })
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
@@ -117,7 +118,12 @@ test("yola çıkmışken bir mola istenirse durak seçilir: Köfteci Yusuf'a %10
   await expect(plan(page).getByText(/^Çıkış .* · %60 şarj/)).toBeVisible()
   await expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible()
-  await expect(plan(page).locator("[data-durak]").getByText("Yakınında Köfteci Yusuf").first()).toBeVisible()
+  await expect(
+    plan(page)
+      .locator("[data-durak]")
+      .getByText(/^Yakınında .*Köfteci Yusuf \(/)
+      .first(),
+  ).toBeVisible()
   await expect(plan(page).getByText(/koşuluna uyan plan bulunamadı|şarjla denk gelinmiyor/)).toHaveCount(0)
 })
 
@@ -275,11 +281,13 @@ test.describe("iPhone, iOS 27", () => {
   })
 })
 
-/** Asistan açık; cümleleri yerel komut motoru yanıtlar. */
-const yalnizcaAcik = (page: Page) =>
-  page.route("**/api/asistan", r =>
+/** Üye olarak, asistan açık; cümleleri yerel komut motoru yanıtlar. */
+async function yalnizcaAcik(page: Page) {
+  await uyeOl(page)
+  await page.route("**/api/asistan", r =>
     r.request().method() === "GET" ? r.fulfill({ json: { acik: true } }) : r.continue(),
   )
+}
 
 test("telefonda asistan alt çubuğun ortasındadır; Kampanyalar'da sayfadan çıkmadan açılır", async ({ page }) => {
   await yalnizcaAcik(page)

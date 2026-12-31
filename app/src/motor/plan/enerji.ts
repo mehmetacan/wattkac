@@ -1,4 +1,5 @@
 // Enerji ve süre: hız, sıcaklık ve yükseklik farkına göre yol boyunca biriken tüketim; şarj eğrisi ve süresi.
+import { trAn, trDakika } from "@/lib/trSaat"
 import type { Arac } from "../veri"
 import { ADIM } from "./profil"
 import type { Ayar, Enerji, Yol } from "./tipler"
@@ -61,12 +62,12 @@ export const net = (a: Arac) => (a.brut ? a.kwh * NET : a.kwh)
 
 /** Tahmini hava sıcaklığı: ay ortalaması (ay ortasından uzaklığa göre komşu ayla), yükseklik ve günün saati. */
 function sicaklik(ms: number, h: number) {
-  const d = new Date(ms)
-  const ay = d.getMonth()
-  const g = (d.getDate() - 15) / 30
+  const d = trAn(ms)
+  const ay = d.getUTCMonth()
+  const g = (d.getUTCDate() - 15) / 30
   const yan = g >= 0 ? (ay + 1) % 12 : (ay + 11) % 12
   const deniz = AY[ay] + (AY[yan] - AY[ay]) * Math.abs(g)
-  const saat = d.getHours() + d.getMinutes() / 60
+  const saat = trDakika(ms) / 60
   return deniz - (6.5 * h) / 1000 + 4 * Math.cos(((saat - 15) / 24) * 2 * Math.PI)
 }
 

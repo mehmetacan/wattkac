@@ -123,6 +123,8 @@ export type Alt = { x: Aday; v: number; fark: number; t: number }
 export type SapC = Map<string, [number, number] | false>
 
 export type Durum = {
+  /** İstasyonun verilen andaki fiyatı; plan bitince durakların fiyatı gerçek varış saatine göre yazılır. */
+  andaki?: (s: Istasyon, ms: number) => Fiyat | null
   a: Arac
   y: Yol
   en: Enerji
@@ -134,6 +136,8 @@ export type Durum = {
   haric: Set<string>
   /** Duraklardan en az birinin yakınında olması istenen yerler (cevre bit maskesi; her bit ayrı durakta olabilir). */
   bir?: number
+  /** Maskedeki zincirler (Kosul.zincir). */
+  zincir?: readonly string[]
   /** Molanın verileceği yer: "bir" yerleri bu çevredeki tek durakta aranır. */
   mola?: Yer
   /** Molanın istendiği an, ms ve kabul edilen fark, dk. */

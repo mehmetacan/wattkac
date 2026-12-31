@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
-import { baglam, bugun, istek, ortam, sahteOnbellek, sinirlayici, worker } from "./yardimci.mjs"
+import { asistanaSor, baglam, bugun, istek, ortam, sahteOnbellek, sinirlayici, uye, worker } from "./yardimci.mjs"
 
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}))
 afterEach(() => {
@@ -35,7 +35,7 @@ function ai(...yanitlar) {
   }
 }
 const sor = async (AI, ek = {}, govde = { metin: ZOR, s: 2 }) =>
-  istek(await worker(), ortam({ AI, ...ek }), YOL, { govde })
+  asistanaSor(await worker(), ortam({ AI, ...ek }), govde)
 
 describe("asistan", () => {
   test("bağlantı yoksa kapalıdır", async () => {
@@ -357,7 +357,11 @@ describe("asistan: hakkın korunması", () => {
   })
 
   test("sayılamıyorsa harcanmaz; bütçe ücretsiz hakkı aşamaz", async () => {
-    const DB = { prepare: () => ({ bind: () => ({}) }), batch: async () => Promise.reject(new Error("D1")) }
+    const { DB } = ortam()
+    vi.spyOn(DB, "batch").mockImplementation(async l => {
+      if (l.some(x => x.sql.includes("analiz"))) throw new Error("D1")
+      return Promise.all(l.map(x => x.calistir()))
+    })
     const a = ai(TAM)
     expect((await sor(a, { DB })).j).toMatchObject({ ok: false, hata: "gunluk" })
     expect(a.cagri).toEqual([])
@@ -379,7 +383,7 @@ describe("asistan: hakkın korunması", () => {
     const w = await worker()
     const a = ai(...Array.from({ length: 12 }, () => new Error("x")))
     const e = ortam({ AI: a })
-    const bir = () => istek(w, e, YOL, { govde: { metin: ZOR, s: 2 } })
+    const bir = () => asistanaSor(w, e, { metin: ZOR, s: 2 })
     await bir()
     await bir()
     await bir()
@@ -415,6 +419,7 @@ describe("asistan: hakkın korunması", () => {
     const c = baglam()
     const r = new Request("https://wattkac.com" + YOL, {
       method: "POST",
+      headers: await uye(e),
       body: JSON.stringify({ metin: "Ankara'ya gidiyorum, şarjım 40", s: 2 }),
     })
     await w.fetch(r, e, c)

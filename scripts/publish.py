@@ -49,7 +49,12 @@ def api(method, path, **params):
         raise RuntimeError(f"HTTP {e.code}: {msg}") from None
 
 
+MEDYA_ADRESI = "https://medya.wattkac.com/"  # Cloudflare R2 deposu (worker/medya.js); dosya zaten herkese açık
+
+
 def public_url(rel):
+    if rel.startswith(MEDYA_ADRESI):
+        return rel
     repo = os.environ["GITHUB_REPOSITORY"]
     if rel.startswith("docs/"):  # videolar GitHub Pages'ten (doğru video/mp4 türüyle) sunulur
         owner, name = repo.split("/")

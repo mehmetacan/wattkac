@@ -1,20 +1,9 @@
 // Profil değişikliğinin yayılması: kaydet, hesaba gönder, bildirim kaydını güncelle, sayfayı yeniden çiz.
-import { useSyncExternalStore } from "react"
 import type { Motor } from "@/motor/kampanya"
 import { pushSync } from "@/lib/bildirim"
+import { profilDuyur } from "@/lib/profilSurumu"
 import { hesap, hesapGuncelle, hsDegisti, hsGonder, hsIstek, hsUygun } from "./hesapDeposu"
 import { normalle, profilAta, profilKaydet } from "./kayit"
-
-let surum = 0
-const dinleyen = new Set<() => void>()
-const abone = (f: () => void) => {
-  dinleyen.add(f)
-  return () => {
-    dinleyen.delete(f)
-  }
-}
-/** Profil her değiştiğinde artan sayı; bileşenler bununla yeniden çizilir. */
-export const useProfilSurumu = () => useSyncExternalStore(abone, () => surum)
 
 /** Profil değişti: kaydedilir, bildirim kaydı güncellenir; hesaptan gelmediyse (uzak değilse) hesaba da gönderilir. */
 export function profilDegisti(K: Motor, uzak = false) {
@@ -24,8 +13,7 @@ export function profilDegisti(K: Motor, uzak = false) {
   }
   profilKaydet(K.profil)
   void pushSync(K)
-  surum++
-  for (const f of dinleyen) f()
+  profilDuyur()
 }
 
 const uzaktanAl = (K: Motor, p: unknown) => {

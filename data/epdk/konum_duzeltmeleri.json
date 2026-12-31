@@ -1,9 +1,9 @@
 {
-"guncelleme": "2026-12-30",
+"guncelleme": "2026-12-31",
 "ozet": {
 "denetlenen": {
-"e": 13340,
-"r": 6907,
+"e": 13326,
+"r": 6905,
 "o": 814,
 "c": 2227
 },
@@ -31,10 +31,10 @@
 "yer_degistirme": 23,
 "basamak": 4,
 "rakam_kaymasi": 1,
-"kaynak": 25,
+"kaynak": 24,
 "adres": 1,
 "ilce_merkezi": 5,
-"cikarildi": 10,
+"cikarildi": 11,
 "birakildi": 6
 },
 "korunan": {
@@ -47,7 +47,7 @@
 "gecersiz_yardimci": 13,
 "ilce": {
 "toplam": 762,
-"guvenilir": 475
+"guvenilir": 476
 },
 "esikler": {
 "kiyi_km": 7.0,
@@ -327,6 +327,19 @@
 "neden": "bozuk"
 },
 {
+"id": "ŞRJ/21609",
+"kaynak": "e",
+"ad": "TOGER - HAZRETİ ÜZEYR PEYGAMBER TÜRBESİ",
+"il": "Adıyaman",
+"eski": [
+38.8131,
+37.9258
+],
+"yeni": null,
+"kural": "cikarildi",
+"neden": "il_uzak"
+},
+{
 "id": "ŞRJ/21672",
 "kaynak": "e",
 "ad": "ASTORŞARJ KARAMAN KAZIM KARABEKİR AKARYAKIT",
@@ -430,12 +443,12 @@
 29.308805
 ],
 "yeni": [
-39.7415,
+39.741,
 37.015
 ],
 "kural": "ilce_merkezi",
 "neden": "il_uzak",
-"km": 660.3
+"km": 660.4
 },
 {
 "id": "ŞRJ/10001",
@@ -616,24 +629,6 @@
 "neden": "il_uzak",
 "dayanak": "trugo7669",
 "km": 598.3
-},
-{
-"id": "ŞRJ/21609",
-"kaynak": "e",
-"ad": "TOGER - HAZRETİ ÜZEYR PEYGAMBER TÜRBESİ",
-"il": "Adıyaman",
-"eski": [
-38.8131,
-37.9258
-],
-"yeni": [
-38.02902,
-39.03509
-],
-"kural": "kaynak",
-"neden": "il_uzak",
-"dayanak": "ocm477965",
-"km": 130.2
 },
 {
 "id": "ŞRJ/22140",

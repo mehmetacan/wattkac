@@ -3,9 +3,9 @@
 data/izlenen_hesaplar.json içindeki aktif hesapların son gönderilerini Instagram Graph API'nin
 Business Discovery uç noktasıyla okur (yalnızca işletme/içerik üretici hesapları; hikâyeler okunamaz).
 Kampanya sözcüğü geçen yeni gönderileri data/ig_adaylar.json'a "yeni" olarak ekler ve görsellerini
-media/ig_adaylar/ altına indirir. Hesap durumları data/ig_izleme.json'a yazılır. Token loglanmaz.
+media/ig_adaylar/ altına küçülterek indirir; aday işlenince görselleri silinir (metin, bağlantı ve sonuç kalır). Hesap durumları data/ig_izleme.json'a yazılır. Token loglanmaz.
 """
-import datetime as dt, json, os, re, urllib.error, urllib.parse, urllib.request
+import datetime as dt, io, json, os, re, urllib.error, urllib.parse, urllib.request
 
 TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
 UID = os.environ.get("IG_USER_ID", "")
@@ -26,7 +26,9 @@ SARJ_ANAHTAR = re.compile(
     re.I,
 )
 ILK_GORUS_SAAT = 168  # hesap ilk kez okunduğunda son 7 günün gönderileri aday olur
-SAKLA_GUN = 30  # işlenmiş aday ve görselleri bu kadar gün tutulur
+SAKLA_GUN = 30  # işlenmiş adayın kaydı (metin, bağlantı, sonuç) bu kadar gün tutulur
+DOGRULANAMADI_GUN = 3  # doğrulanamayan adayın görselleri bu kadar gün daha kalır; ötekilerinki işlenince hemen silinir
+EN_UZUN, KALITE = 1200, 72  # görsel okunacak boyutta saklanır (depo şişmesin)
 
 
 def simdi():
@@ -67,10 +69,28 @@ def kesif(kullanici):
         return None, str(e)[:200]
 
 
+def kucult(yol):
+    """Görseli okunacak boyuta indirir; olmazsa (Pillow yok, dosya bozuk) indirildiği gibi bırakır."""
+    try:
+        from PIL import Image
+
+        with Image.open(yol) as g:
+            g = g.convert("RGB")
+        g.thumbnail((EN_UZUN, EN_UZUN))
+        veri = io.BytesIO()
+        g.save(veri, "JPEG", quality=KALITE, optimize=True)
+        if veri.tell() < os.path.getsize(yol):
+            with open(yol, "wb") as f:
+                f.write(veri.getvalue())
+    except Exception as e:
+        print(f"  küçültülemedi: {os.path.basename(yol)}: {e}")
+
+
 def indir(url, hedef):
     try:
         with urllib.request.urlopen(url, timeout=60) as r, open(hedef, "wb") as f:
             f.write(r.read())
+        kucult(hedef)
         return True
     except Exception:
         return False
@@ -92,18 +112,30 @@ def gorseller(m, mid):
     return yollar
 
 
+def an(metin):
+    z = dt.datetime.fromisoformat(metin)
+    return z if z.tzinfo else z.replace(tzinfo=dt.timezone.utc)
+
+
+def gorsel_sil(a):
+    for p in a.get("medya") or []:
+        yol = os.path.normpath(os.path.join(ROOT, p))
+        if yol.startswith(MEDYA + os.sep) and os.path.exists(yol):
+            os.remove(yol)
+    a["medya"] = []
+
+
 def temizle(adaylar):
-    sinir = simdi() - dt.timedelta(days=SAKLA_GUN)
+    """Okunması bekleyen ("yeni") adaya dokunmaz; işlenenin görsellerini, süresi dolanın kaydını da siler."""
     kalan = []
     for a in adaylar:
-        eski = dt.datetime.fromisoformat(a["eklendi"]) < sinir
-        if eski and a.get("durum") != "yeni":
-            for p in a.get("medya", []):
-                try:
-                    os.remove(os.path.join(ROOT, p))
-                except FileNotFoundError:
-                    pass
-            continue
+        if a.get("durum", "yeni") != "yeni":
+            bekle = a["durum"] == "dogrulanamadi" and simdi() - an(a.get("isleme") or a["eklendi"]) < dt.timedelta(days=DOGRULANAMADI_GUN)
+            if not bekle:
+                gorsel_sil(a)
+            if simdi() - an(a["eklendi"]) > dt.timedelta(days=SAKLA_GUN):
+                gorsel_sil(a)
+                continue
         kalan.append(a)
     return kalan
 

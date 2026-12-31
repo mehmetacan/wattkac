@@ -57,6 +57,56 @@ for (const [ad, yer] of yerler)
       await bekle(page, "peek")
     })
 
+/** Çekmecenin ekrandaki yeri, eni ve zemini. */
+const gorunus = (page: Page) =>
+  page.locator("#sheet").evaluate(e => {
+    const r = e.getBoundingClientRect()
+    return { ust: r.top, sol: r.left, en: r.width, zemin: getComputedStyle(e).backgroundColor }
+  })
+/** Parmak basılıyken çekmece parmağı izler: zıplamaz, daralmaz, saydamlaşmaz. */
+async function parmagiIzler(page: Page, y: number, yon: 1 | -1) {
+  const once = await gorunus(page)
+  const cdp = await page.context().newCDPSession(page)
+  const dokun = (type: "touchStart" | "touchMove" | "touchEnd", dy: number) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 200, y: y + dy }] })
+  await dokun("touchStart", 0)
+  for (const dy of [30 * yon, 90 * yon]) {
+    await dokun("touchMove", dy)
+    await expect.poll(async () => Math.abs((await gorunus(page)).ust - once.ust - dy)).toBeLessThan(2)
+    expect(await gorunus(page)).toMatchObject({ sol: once.sol, en: once.en, zemin: once.zemin })
+  }
+  await dokun("touchEnd", 0)
+}
+
+test("çekilen pencere parmağı izler, yamulmaz; aranan ilin kartı varken de", async ({ page }) => {
+  await haritaAc(page)
+  const tutamak = async () => await yerler[0][1](page)
+  await parmagiIzler(page, await tutamak(), -1)
+  await bekle(page, "half")
+  await parmagiIzler(page, await tutamak(), 1)
+  await bekle(page, "peek")
+  await page.locator("#mq").fill("Mardin")
+  await page.locator("#mq").press("Enter")
+  await expect(page.locator(".yerk")).toContainText("Mardin")
+  await dursun(page.locator("#sheet"))
+  await parmagiIzler(page, (await kutu(page.locator(".yerk"))).y + 20, -1)
+  await bekle(page, "full")
+  await expect(page.locator(".yerk")).toHaveCount(0)
+  // İğne açık çekmecenin altında kalır
+  const igne = await kutu(page.locator(".yerpin"))
+  const ustteki = await page.evaluate(
+    ([x, y]) => {
+      for (const e of document.querySelectorAll<HTMLElement>(".yerpin, .yerpin *")) e.style.pointerEvents = "auto"
+      return !!document.elementFromPoint(x, y)?.closest("#sheet")
+    },
+    [igne.x + igne.width / 2, igne.y + igne.height / 2],
+  )
+  expect(ustteki).toBe(true)
+  await parmagiIzler(page, await tutamak(), 1)
+  await bekle(page, "peek")
+  await expect(page.locator(".yerk")).toBeInViewport({ ratio: 1 })
+})
+
 test("çok kısa oynatılan pencere yerinde kalır", async ({ page }) => {
   await haritaAc(page)
   await page.locator("#handle").click()

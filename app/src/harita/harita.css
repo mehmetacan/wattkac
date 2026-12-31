@@ -377,6 +377,9 @@
   #map,
   #map.maplibregl-map {
     position: absolute;
+
+    /* İğneler ve işaretler haritada kalır: açık çekmecenin ve düğmelerin üstüne binmez */
+    isolation: isolate;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -1145,7 +1148,6 @@
     padding: 4px 12px calc(14px + 100cqh - var(--pen));
   }
 
-  .sheet.surukle,
   /* Veri kaynakları: haritanın sağ alt köşesinde sabit küçük yazı; pencereyle kaymaz, kapalı pencerenin hemen üstünde
      görünür, pencere açılınca altında kalır (masaüstünde haritanın köşesinde) */
   .atif {
@@ -1172,6 +1174,7 @@
     display: none;
   }
 
+  .sheet.surukle,
   .panel-ust.surukle {
     transition: none;
   }
@@ -2759,6 +2762,10 @@
     align-items: center;
     gap: 7px;
     min-height: 44px;
+  }
+
+  .fchip .fl:last-child {
+    padding-right: 14px;
   }
 
   .fchip .fl svg {
@@ -4807,10 +4814,6 @@ dialog.krs {
   color: var(--mut);
   font-size: 16px;
   line-height: 1.45;
-}
-
-.krs .wk-alt {
-  text-align: start;
 }
 
 .krs .hs-p,

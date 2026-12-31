@@ -31,6 +31,8 @@ const SORU = {
 
 /** Sorunun kullanıcıya gösterilecek açıklaması; hata kodu eski istemciler için ayrıca döner. */
 export const ILETI = {
+  // Güncel sayfa giriş ekranını açar; bunu yalnızca eski sürümü açık kalan sayfa gösterir
+  giris: "Asistan artık üyelere açık. WattKaç'ı kapatıp yeniden aç, sonra giriş yap.",
   sinir: "Çok sık sordun. Bir dakika sonra tekrar dene.",
   gunluk: "Asistan bugünlük sınırına ulaştı. Kısa komutları, aramayı ve Rota planla'yı kullanabilirsin.",
   kapali: "Asistan şu an kapalı.",

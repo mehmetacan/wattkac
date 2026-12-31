@@ -451,6 +451,25 @@
       min-width: 0;
     }
 
+    .arc .ag {
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+      padding: 2px 0 4px;
+    }
+
+    .arc .ag:empty {
+      display: none;
+    }
+
+    .arc .arac-img {
+      width: 224px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgb(33 30 25 / 12%));
+    }
+
     .arc .an {
       font: 800 14px var(--font);
     }

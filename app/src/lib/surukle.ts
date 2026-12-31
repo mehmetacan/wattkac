@@ -70,16 +70,23 @@ type Surucu = ReturnType<typeof surucuKur>
 
 /** Tutamak: her yöne sürüklenir (fare, kalem, parmak). */
 function tutamakDinle<K extends string>({ sheet, olcu, tutulan }: Pencere<K>, s: Surucu, signal: AbortSignal) {
+  /** Sürüklemeyi tutamak başlattı: gövdeden başlayanı govdeDinle bitirir. */
+  let tuttu = false
   const down = (e: PointerEvent) => {
     const el = olcu() && e.target instanceof Element ? tutulan(e.target) : null
     if (!el) return
+    tuttu = true
     s.basla(e)
     el.setPointerCapture(e.pointerId)
   }
+  const birak = () => {
+    if (tuttu) s.bitir()
+    tuttu = false
+  }
   sheet.addEventListener("pointerdown", down, { signal })
   sheet.addEventListener("pointermove", s.ilerle, { signal })
-  sheet.addEventListener("pointerup", s.bitir, { signal })
-  sheet.addEventListener("pointercancel", s.bitir, { signal })
+  sheet.addEventListener("pointerup", birak, { signal })
+  sheet.addEventListener("pointercancel", birak, { signal })
 }
 
 /** Parmağın yönü bu kadar pikselden sonra belli sayılır. */
@@ -100,12 +107,24 @@ type Parmak = {
 
 const tamAcik = (o: Olcu<string> | null) => !!o && o.k === o.sira.at(-1)
 
+/** Tam açık pencerenin bir altındaki konum; altı kapalıysa (yükseklik 0) yok: başa kaydırmak pencereyi kapatmaz. */
+function altKonum<K extends string>(o: Olcu<K> | null) {
+  const alt = o?.sira.at(-2)
+  return o && alt && tamAcik(o) && o.st[alt] > 0 ? alt : null
+}
+
 /** Yana kayan çip satırları. */
-const YANA_KAYAN = ".sortbar, .sbcevre, .uygsec, .ysk"
+const YANA_KAYAN = ".sortbar, .sbcevre, .uygsec, .ysk, .as-adim"
 /** Parmak yana kayabilen bir satırda mı: başka yerde çapraz başlayan çekiş de pencereyi oynatır. */
 function yanaKayar(hedef: Element) {
   const el = hedef.closest(YANA_KAYAN)
   return !!el && el.scrollWidth > el.clientWidth
+}
+
+/** Parmağı kendi kullanan öğeler: yazı ve kaydırıcı kutuları, pencerenin içinden açılmış başka <dialog>. */
+function kendininMi(hedef: Element, sheet: HTMLElement) {
+  const d = hedef.closest("dialog")
+  return !!hedef.closest("input, textarea") || (d !== null && d !== sheet)
 }
 
 /**
@@ -131,11 +150,22 @@ function govdeDinle<K extends string>({ sheet, ...w }: Pencere<K>, s: Surucu, si
     if (p?.is === "surukle") s.bitir()
     p = null
   }
+  const end = (e: TouchEvent) => {
+    const bas = p?.basta ?? null
+    const cekildi = bas !== null && e.changedTouches[0].clientY - bas > CEKME_PX
+    birakPencere()
+    const alt = altKonum(w.olcu())
+    if (cekildi && alt && basta()) w.birak(alt)
+  }
   const start = (e: TouchEvent) => {
     birakPencere()
     const t = e.touches[0]
-    const hedef = e.target as Element
-    const olur = e.touches.length === 1 && w.olcu() && !w.tutulan(hedef) && !hedef.closest("input, dialog")
+    const hedef = e.target as HTMLElement
+    const olur = e.touches.length === 1 && w.olcu() && !w.tutulan(hedef) && !kendininMi(hedef, sheet)
+    // Sürüklerken dokunulan öğe kaldırılırsa parmağın kalktığı yalnızca o öğeye bildirilir
+    const bir = { signal, once: true }
+    hedef.addEventListener("touchend", end, bir)
+    hedef.addEventListener("touchcancel", birakPencere, bir)
     p = olur ? { x: t.clientX, y: t.clientY, t: e.timeStamp, is: "yok", basta: null } : null
   }
   const move = (e: TouchEvent) => {
@@ -150,18 +180,8 @@ function govdeDinle<K extends string>({ sheet, ...w }: Pencere<K>, s: Surucu, si
     if (e.cancelable) e.preventDefault()
     s.ilerle({ clientY: t.clientY, timeStamp: e.timeStamp })
   }
-  const end = (e: TouchEvent) => {
-    const bas = p?.basta ?? null
-    const cekildi = bas !== null && e.changedTouches[0].clientY - bas > CEKME_PX
-    birakPencere()
-    const o = w.olcu()
-    const alt = o?.sira.at(-2)
-    if (cekildi && alt && tamAcik(o) && basta()) w.birak(alt)
-  }
   sheet.addEventListener("touchstart", start, { signal, passive: true })
   sheet.addEventListener("touchmove", move, { signal, passive: false })
-  sheet.addEventListener("touchend", end, { signal })
-  sheet.addEventListener("touchcancel", birakPencere, { signal })
 }
 
 /** Alt pencereye sürükleme dinleyicilerini bağlar; dönen işlev kaldırır. */

@@ -118,19 +118,25 @@ function agVeUyg(f: Filtre, k: Komut) {
 const yeniFiltre = (k: Komut): Filtre =>
   k.sira === "kamp" ? { ...bosFiltre(), uyg: M.f.uyg, bana: M.f.bana } : bosFiltre()
 
+/** Söylenen yerlerin süzgeci: tesisler maskede, zincirler ayrı. */
+export const yerSuzgeci = (l: string[]) => ({
+  cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), 0),
+  zincir: l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined),
+})
+
 /** Süzgeçler; `yeni` ise öncekiler bırakılır. */
 export function suz(k: Komut, yeni: boolean) {
   const f = yeni ? yeniFiltre(k) : M.f
   // "Kartıma en uygun" sıralamadır; indirimsiz ama daha ucuz istasyonlar gizlenmez
   const indirimli = k.kampanya && !k.banka.length && k.sira !== "kamp"
-  const l = [...k.cevre, ...k.herDurakta]
+  const yer = yerSuzgeci([...k.cevre, ...k.herDurakta])
   M.f = {
     ...f,
     akim: akimSec(f, k),
     ...agVeUyg(f, k),
     bana: f.bana || k.profil,
-    cevre: l.reduce((m, ad) => m | (cevreBit(ad) ?? 0), f.cevre),
-    zincir: new Set([...f.zincir, ...l.filter(ad => ad in ZINCIR && cevreBit(ad) === undefined)]),
+    cevre: f.cevre | yer.cevre,
+    zincir: new Set([...f.zincir, ...yer.zincir]),
     ek: ekKur(f, k),
     kbk: f.kbk || indirimli,
     kuy: f.kuy || indirimli,

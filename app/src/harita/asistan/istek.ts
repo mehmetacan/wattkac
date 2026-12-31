@@ -1,5 +1,6 @@
-// Asistanın sunucu ucu (/api/asistan): cümle gider, alanlara ayrılmış istek gelir. Konum ve profil gönderilmez.
+// Asistanın sunucu ucu (/api/asistan): cümle üyenin oturumuyla gider, alanlara ayrılmış istek gelir. Konum ve profil gönderilmez.
 import { ASISTAN_UC as UC } from "@/lib/asistanAc"
+import { hesap, hsBitir } from "@/profil/hesapDeposu"
 
 /** Cümleden anlaşılanlar (worker/asistan/sema.js → komutTemizle); null ya da boş: söylenmedi. */
 export type Komut = {
@@ -49,11 +50,16 @@ export type Komut = {
   kampanya: boolean
   sira: "yakin" | "ucuz" | "pahali" | "guc" | "kamp" | null
   tercih: "ucuz" | "hizli" | null
-  /** "ikinciyi" → 2. */
+  /** "ikinciyi" → 2; açık planda 0: öbür güzergâh. */
   siraNo: number | null
+  /** Son yanıttaki seçeneklerden biri (siraNo; 0: ekranda açık olmayan). */
+  secenek?: boolean
   /** git: Google Haritalar açılsın; tek: liste değil, en uygun tek istasyon. */
   git: boolean
   tek: boolean
+  /** Açık plana dair soru (PLAN_INFO) ve istasyonun planın kendi duraklarında aranması (LIST_ON_ROUTE). */
+  bilgi?: "sonraki" | "varis" | "maliyet" | "durak" | "ozet"
+  durakta?: boolean
   /** Karşılanamayan istekler, kişinin sözcükleriyle. */
   yapilamayan: string[]
 }
@@ -72,13 +78,35 @@ type Cozum = {
   olcut?: string
 }
 
-/** Cümlenin komutu ya da neden çalıştırılamayacağı. acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
-export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean }): Promise<Cozum> =>
+/** Cümlenin komutu ya da neden çalıştırılamayacağı. once: konuşmanın önceki sözleri; acik: ekranda yol üstü ya da rota planı açık ("sadece hızlılar" ona uygulanır). */
+export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean; once: string[] }): Promise<Cozum> =>
   fetch(UC, {
     method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ metin, s: 2, ...acik }),
+    headers: { "content-type": "application/json", authorization: "Bearer " + hesap().jeton },
+    body: JSON.stringify({ metin, s: 3, ...acik }),
     signal: AbortSignal.timeout(SURE_MS),
   })
-    .then(r => r.json())
+    .then(r => {
+      // Oturum düşmüş: pencerede giriş ekranı açılır, cümle kutuda kalır
+      if (r.status === 401) hsBitir()
+      return r.json()
+    })
     .catch(() => ({}))
+
+/** Yanıt gelene dek plan yenilendi (gerçek sapmalar geldi, durak değişti). */
+export const PLAN_DEGISTI = "Bu sırada planın güncellendi. Bir daha gönder, yeni plana göre bakayım."
+
+/** Planın yolundaki istasyon; sec: planda olanın durağını açar, olmayanı durak olarak ekler. */
+export type YoldakiSatir = {
+  id: string
+  baslik: string
+  bilgi: string
+  ek: string
+  /** Plana etkisi: "yol 4 km uzuyor, 12 dk geç varıyorsun". */
+  fark?: string
+  dugme: string
+  /** Düğmenin tam adı; yoksa "durak olarak ekle". */
+  is?: string
+  planda: boolean
+  sec: () => void
+}

@@ -2,6 +2,7 @@
 // Radix'in div tabanlı Dialog/Sheet/Slider/Switch/ToggleGroup bileşenleri yerine bunlar kullanılır.
 import { useEffect, useEffectEvent, useId, useState, useRef } from "react"
 import type { ComponentProps, ReactNode } from "react"
+import { useAsagiCek } from "@/components/asagiCek"
 import { IC } from "@/components/simge"
 import { cn } from "@/lib/utils"
 
@@ -81,6 +82,7 @@ export function AltPencere({
   alt,
   ilkOdak,
   bilgi,
+  cekilir = false,
 }: {
   acik: boolean
   kapat: () => void
@@ -91,13 +93,17 @@ export function AltPencere({
   ilkOdak?: string
   /** ⓘ düğmesine dokununca başlığın altında açılan açıklama. */
   bilgi?: string
+  /** Telefonda aşağı çekilerek kapanır; üstünde tutamağı olur. */
+  cekilir?: boolean
 }) {
   const ref = usePencere(acik, kapat, { ilkOdak }),
     id = useId()
   const [bilgiAcik, setBilgiAcik] = useState(false)
+  const govde = useAsagiCek(ref, cekilir)
   return (
     <dialog ref={ref} className="wk-alt" aria-labelledby={id} {...({ closedby: "any" } as object)}>
       <div className="wk-alt-ic">
+        {cekilir && <div className="wk-tutamak" data-tutamak aria-hidden="true" />}
         <header className="flex items-start gap-3 px-5 pt-5 pb-3">
           <div className="min-w-0 flex-1">
             <h1 id={id} className="text-lg font-extrabold">
@@ -119,7 +125,9 @@ export function AltPencere({
             {bilgi}
           </p>
         )}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-3">{children}</div>
+        <div ref={govde} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-3">
+          {children}
+        </div>
         {alt && <footer className="px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{alt}</footer>}
       </div>
     </dialog>

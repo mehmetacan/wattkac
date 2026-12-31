@@ -1,7 +1,7 @@
 // Motorun bütün hesaplarda kullandığı, veri dosyalarından bir kez kurulan bağlam.
 import { trSira } from "@/lib/metin"
 import { agDesenleri } from "./eslestirme"
-import { tarifeDizini, type TarifeBul } from "./fiyat"
+import { agAdlari, tarifeDizini, type TarifeBul } from "./fiyat"
 import { ALL, kampanyalariDuzlestir, tumBankalar } from "./kural"
 import type { Kamp, KampanyaDosyasi, Profil, Tarife, TarifeDosyasi, Uygulama, UygulamaDosyasi } from "./tipler"
 
@@ -20,8 +20,10 @@ export type VeriBaglami = {
   bankalar: Kurum[]
   /** Kampanyası olan uygulamalar. */
   uygulamaKurumlari: Kurum[]
-  /** Ağ adı → o ağda geçerli kampanyalar (her yerde geçerli olanlar hariç). */
-  agKampanyalari: Record<string, Kamp[]>
+  /** Ağın farklı yazımlarını tek ada çevirir; kampanyaların "st" adları da bu addadır. */
+  agAdi: (ad: string) => string
+  /** Ağda (yazımı fark etmez) geçerli kampanyalar; her yerde geçerli olanlar hariç. */
+  agKampanyalari: (ad: string) => Kamp[]
   desenler: ReturnType<typeof agDesenleri>
 }
 export type Baglam = VeriBaglami & { profil: Profil }
@@ -29,10 +31,11 @@ export type Baglam = VeriBaglami & { profil: Profil }
 const kurumlar = (l: { id: string; name: string }[] = []) =>
   l.map(b => ({ id: b.id, name: b.name })).toSorted((a, b) => trSira(a.name, b.name))
 
-function agaGore(kampanyalar: Kamp[]) {
-  const sonuc: Record<string, Kamp[]> = {}
-  for (const c of kampanyalar) for (const s of c.st) if (s !== ALL) (sonuc[s] ??= []).push(c)
-  return sonuc
+const BOS: Kamp[] = []
+function agaGore(kampanyalar: Kamp[], agAdi: (ad: string) => string) {
+  const sonuc = new Map<string, Kamp[]>()
+  for (const c of kampanyalar) for (const s of c.st) if (s !== ALL) sonuc.set(s, [...(sonuc.get(s) ?? BOS), c])
+  return (ad: string) => sonuc.get(agAdi(ad)) ?? BOS
 }
 
 export function veriBaglami(
@@ -44,6 +47,10 @@ export function veriBaglami(
   const kampanyalar = kampanyalariDuzlestir(veri)
   const tarifeler = tar?.aglar || {}
   const kampanyaAglari = (veri.istasyonlar || []).map(s => s.name)
+  // Desenler kampanyadaki yazımla kurulur (istasyon işçisiyle aynı); adlar ondan sonra tekleştirilir
+  const desenler = agDesenleri(kampanyaAglari, kampanyalar)
+  const agAdi = agAdlari(tarifeler)
+  for (const c of kampanyalar) c.st = [...new Set(c.st.map(agAdi))]
   return {
     veri,
     kampanyalar,
@@ -53,7 +60,8 @@ export function veriBaglami(
     kampanyaAglari,
     bankalar: kurumlar(tumBankalar(veri)),
     uygulamaKurumlari: kurumlar(veri.uygulamalar),
-    agKampanyalari: agaGore(kampanyalar),
-    desenler: agDesenleri(kampanyaAglari, kampanyalar),
+    agAdi,
+    agKampanyalari: agaGore(kampanyalar, agAdi),
+    desenler,
   }
 }

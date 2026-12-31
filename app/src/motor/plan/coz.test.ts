@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest"
 import type { Arac } from "../veri"
 import { sapmaAl } from "./aday"
-import { coz, molaDisi } from "./coz"
+import { avmEngeli, coz, molaDisi } from "./coz"
 import { enerji } from "./enerji"
 import { testIstasyon, testYol } from "./testYardimci"
 import type { Aday, Ayar, Durum, Yol } from "./tipler"
@@ -82,6 +82,17 @@ describe("enerji", () => {
   })
 })
 
+/** Köfteci (256) istenen 300 km'lik yolda durulanlar. */
+const molalar = (ad: Aday[], ...zorla: string[]) =>
+  coz(durum(300, ad, { bir: 256, zorla: new Set(zorla) }), "ucuz")?.dur.map(d => d.x.s.id)
+
+test("istenen yer yolun hemen başındaysa mola sayılmaz; kişinin kendi eklediği sayılır", () => {
+  const basta = yerli("basta", 5, 5, 256)
+  expect(molalar([basta, yerli("yolda", 160, 15, 256)])).toEqual(["yolda"])
+  expect(molalar([basta, aday("ara", 160, 9)])).toBeUndefined()
+  expect(molalar([basta, aday("ara", 160, 9)], "basta")).toContain("basta")
+})
+
 describe("coz", () => {
   test("menzil yetiyorsa durak yoktur", () => {
     const pl = coz(durum(100, [aday("a", 50, 10)]), "ucuz")
@@ -124,7 +135,7 @@ describe("coz", () => {
     const z = pl?.dur.find(d => d.x.s.y & 256 && d.x.s.id === "uygun")
     expect(z?.var).toBeGreaterThanOrEqual(10)
     expect(z?.var).toBeLessThanOrEqual(40)
-    expect(molaDisi(pl?.dur ?? [], 256)).toBeUndefined()
+    expect(molaDisi(pl?.dur ?? [], { bir: 256 })).toBeUndefined()
   })
 
   test("mola söylenen yerde olur: daha ucuz ve aynı koşula uyan başka durak onun yerine geçmez", () => {
@@ -144,7 +155,7 @@ describe("coz", () => {
   test("aralıkta denk gelinmiyorsa yine uğranır ve bildirilir", () => {
     const pl = coz(durum(100, [yerli("yakin", 40, 9, 256)], { bir: 256 }), "ucuz")
     expect(pl?.dur.map(d => d.x.s.id)).toEqual(["yakin"])
-    expect(molaDisi(pl?.dur ?? [], 256)?.x.s.id).toBe("yakin")
+    expect(molaDisi(pl?.dur ?? [], { bir: 256 })?.x.s.id).toBe("yakin")
   })
 
   test("plandan çıkarılan istasyon kullanılmaz", () => {
@@ -197,7 +208,7 @@ describe("sapmaAl", () => {
     try {
       await sapmaAl(yol, [istasyon("s1")], {
         sap: 5,
-        bir: 0,
+        istenen: {},
         sapC,
         haber: () => {},
         sinyal: new AbortController().signal,
@@ -211,4 +222,38 @@ describe("sapmaAl", () => {
     }
     expect(sapC.get("s1")).toEqual([1.2, 2])
   })
+})
+
+test("istenen yer yalnızca kapalı AVM'deyse nedeni ayırt edilir", () => {
+  const avm = yerli("a", 200, 10, 1)
+  const ad = [{ ...avm, s: { ...avm.s, name: "Forum AVM" } }]
+  const at = (saat: string) => {
+    const ay = { ...AYAR, t0: new Date(`2026-05-15T${saat}:00+03:00`).getTime() }
+    return durum(400, ad, { ay, bir: 1 })
+  }
+  expect(coz(at("12:00"), "ucuz")?.dur.map(z => z.x.s.id)).toEqual(["a"])
+  expect(coz(at("21:00"), "ucuz")).toBeNull()
+  expect(avmEngeli(at("21:00"), "ucuz")).toBe(true)
+  // Koşula uyan istasyon hiç yoksa engel saat değildir
+  expect(avmEngeli(durum(400, [aday("b", 200, 10)], { bir: 1 }), "ucuz")).toBe(false)
+})
+
+test("yolda çok sayıda kapalı AVM varken de kapalı AVM'de durulmaz", () => {
+  const avm = Array.from({ length: 12 }, (_, i) => {
+    const x = yerli(`avm${i}`, 190 + i, 10, 1)
+    return { ...x, s: { ...x.s, name: "Forum AVM" } }
+  })
+  const ay = { ...AYAR, t0: new Date("2026-05-15T21:00:00+03:00").getTime() }
+  const ad = [...avm, aday("petrol", 210, 20)]
+  expect(coz(durum(400, ad, { ay }), "ucuz")?.dur.map(z => z.x.s.id)).toEqual(["petrol"])
+  expect(coz(durum(400, ad, { ay, bir: 1 }), "ucuz")).toBeNull()
+})
+
+test("şarj molasıyla kayan varış saatinde tarife değiştiyse durağın ve planın tutarı o saatin fiyatıyla yazılır", () => {
+  const D = durum(400, [aday("a", 200, 10)])
+  const once = coz(D, "ucuz")
+  const p = coz({ ...D, andaki: () => ({ v: 15, liste: 15, c: null }) }, "ucuz")
+  expect(p?.dur[0].x.f?.v).toBe(15)
+  expect(p?.dur[0].tl).toBeCloseTo((once?.dur[0].kwh ?? 0) * 15)
+  expect(p?.tl).toBeCloseTo((once?.tl ?? 0) * 1.5)
 })

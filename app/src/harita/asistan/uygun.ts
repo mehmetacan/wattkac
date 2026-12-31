@@ -1,20 +1,15 @@
 // "Bana uygun" aramanın iki açıklaması: uyan yoksa hangi koşulun bırakıldığı ve kişide olmayan bir uygulamayla
 // daha ucuza gelecek istasyon (asıl öneri değil, ayrıca sunulur).
-import { sayi, uzaklik } from "@/lib/bicim"
+import { uzaklik } from "@/lib/bicim"
 import { mesafe } from "@/lib/konum"
-import { pretty } from "@/lib/metin"
 import type { Indirim } from "@/motor/kampanya"
 import { M, motor } from "../cekirdek/depo"
 import { ekAd } from "../cekirdek/ek"
 import { gosterilenFiyat, referans } from "../cekirdek/hesap"
-import { kampAraci } from "../cekirdek/kampanya"
 import { seciliAdlar } from "../cekirdek/oneri"
 import { bastan } from "../cekirdek/suzme"
 import type { Ek, Filtre, HIst } from "../cekirdek/tipler"
-import { istUzaklik } from "../cekirdek/yolHesap"
-import { tamAd } from "./baska"
 import type { Komut } from "./istek"
-import { kartVar } from "./komutSuz"
 
 /** Haritada açık seçimlerin adları. */
 const acikAd = (f: Filtre) => [...seciliAdlar(f), f.bana && "Bana özel"].filter(Boolean).join(", ")
@@ -83,7 +78,7 @@ export const yollu = (s: HIst, v = gosterilenFiyat(s) ?? Infinity) => v + (s.d /
 
 /** Bundan az ucuzsa uygulama yüklemeye değmez. */
 const EN_AZ_KAZANC = 0.95
-type Firsat = { s: HIst; d: Indirim }
+export type Firsat = { s: HIst; d: Indirim }
 
 /** Adaylar içinde, kişide olmayan bir uygulamayla seçilenden belirgin ucuza gelen istasyon. */
 export function firsatBul(secilen: HIst, l: HIst[]): Firsat | null {
@@ -98,27 +93,5 @@ export function firsatBul(secilen: HIst, l: HIst[]): Firsat | null {
   return en
 }
 
-/** "Daha ucuzu: Shell Recharge uygulamasını yüklersen Shell Akdeniz Sanayi Sitesi, 960 m: 8,50 TL/kWh (…)". */
-export function firsatYazi({ s, d }: Firsat, secilen: HIst) {
-  // Uygulama ağın kendisininse ağ adı ikinci kez yazılmaz
-  const yalin = motor.K.agEsit(d.c.kurum, s.brand) ? pretty(s.name) : tamAd(s)
-  const nerede = s === secilen ? "burada" : `${yalin}, ${istUzaklik(s)}:`
-  const kart = d.c.kart ? "kartınla " : ""
-  return `\nDaha ucuzu: ${d.c.kurum} uygulamasını yüklersen ${nerede} ${kart}${sayi(d.v)} TL/kWh (${d.c.big}, ${d.c.det}).`
-}
-
 /** Fiyata göre mi sıralanıyor. */
 export const fiyatli = () => M.sort === "ucuz" || M.sort === "kamp"
-
-/** Fiyata göre seçilen istasyonun neden seçildiği: fiyat, uzaklık ve kartlıysa koşulu. */
-export function neden(k: Komut, s: HIst) {
-  const v = gosterilenFiyat(s)
-  if (!fiyatli() || v === null) return ""
-  const yer = `${tamAd(s)}, ${istUzaklik(s)}: `
-  const c = M.sort === "kamp" && s.deal?.c
-  if (c)
-    return `${yer}kartınla ${sayi(v)} TL/kWh (liste fiyatı ${sayi(s.price?.v ?? v)}). ${kampAraci(c)}, ${c.big}: ${c.det}.`
-  const yok =
-    k.sira === "kamp" && !kartVar(k) ? " Profilinde kart ya da uygulama seçili değil, indirimsiz fiyata bakıldı." : ""
-  return `${yer}${sayi(v)} TL/kWh.${yok}`
-}

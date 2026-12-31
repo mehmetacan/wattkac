@@ -1,5 +1,6 @@
 // Durak seçimi: yol üzerindeki adaylar ve varış şarjları (%5 adımlı) üzerinde en düşük maliyetli yol (dinamik programlama).
 // "ucuz" planda maliyet TL ağırlıklı, "hızlı" planda dakika ağırlıklı.
+import { yerMaskesi } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
 import { avmAcik, avmMi } from "./avm"
 import { at, net, sure, tepe, tt } from "./enerji"
@@ -18,10 +19,16 @@ const cap = (tur?: string) => (tur === "İl" ? 25_000 : 10_000)
 /** Uğranması gereken yerlerin maskesi: mola yeri ya da yalnızca saati söylendiyse tek koşul, o yerdeki ya da saatteki durak. */
 const gereken = (D: Durum) => (D.mola ? 1 : D.bir || Number(D.saat !== undefined))
 /** İstasyonun karşıladığı koşullar (gereken ile aynı maske). */
-function karsilar({ mola, saat, bir = 0 }: Durum, s: Aday["s"]) {
-  if (!mola) return bir ? s.y & bir : Number(saat !== undefined)
-  return (s.y & bir) === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
+function karsilar({ mola, saat, bir = 0, zincir }: Durum, s: Aday["s"]) {
+  const var_ = yerMaskesi(s, zincir) & bir
+  if (!mola) return bir ? var_ : Number(saat !== undefined)
+  return var_ === bir && mesafe(mola, s) <= cap(mola.tur) ? 1 : 0
 }
+/** Yola çıkar çıkmaz yemek ya da kahve molası verilmez: istenen yer yolun bu kadarından sonra aranır, m. */
+const BAS_M = 30_000
+export const molaBasi = (L: number) => Math.min(BAS_M, L * 0.15)
+/** İstenen yer sayılmayan aday: kişinin eklemediği, yolun başındaki. */
+const erken = (D: Durum, x: Aday) => !!D.bir && !D.mola && !D.zorla.has(x.s.id) && x.pos < molaBasi(D.y.L)
 const molada = (v: number) => v >= MOLA[0] && v <= MOLA[1]
 
 /** her: istenen yere MOLA aralığı dışında varılsa da uğranmış sayılır. */
@@ -89,7 +96,7 @@ function baglam(D: Durum, tur: Tur, ex: Set<string>, g: Gevseme): Baglam {
     sx: g.gev ? 100 : ay.sx,
     sa: Math.min(ay.sa, ay.sm),
     Ep: ad.map(x => at(en.E, x.pos)),
-    yer: ad.map(x => karsilar(D, x.s)),
+    yer: ad.map(x => (erken(D, x) ? 0 : karsilar(D, x.s))),
     menzil: (kwh / (en.taban * 0.7)) * 1000 * 1.3,
     sureT,
     S,
@@ -273,28 +280,50 @@ function saatliCoz(D: Durum, tur: Tur, ex: Set<string>) {
 }
 
 /** İstenen yere mola aralığı dışında varılan ilk durak; o yer başka bir durakta aralıkta karşılanıyorsa yoktur. */
-export function molaDisi(dur: Durak[], bir: number): Durak | undefined {
-  const tamam = dur.reduce((m, z) => (molada(z.var) ? m | z.x.s.y : m), 0)
-  return dur.find(z => z.x.s.y & bir & ~tamam)
+export function molaDisi(dur: Durak[], { bir = 0, zincir }: Pick<Durum, "bir" | "zincir">): Durak | undefined {
+  const tamam = dur.reduce((m, z) => (molada(z.var) ? m | yerMaskesi(z.x.s, zincir) : m), 0)
+  return dur.find(z => yerMaskesi(z.x.s, zincir) & bir & ~tamam)
 }
 
 /** Kapalı saatte varılan (zorlanmamış) AVM durağı. */
 const kapaliAvm = (D: Durum, pl: Plan) =>
   pl.dur.find(z => avmMi(z.x.s) && !D.zorla.has(z.x.s.id) && !avmAcik(z.var_t, z.cik_t))
 
-/** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur (en çok 8 kez). */
+const AVM_DENEME = 8
+/** Denemeler yetmediyse hiçbir AVM'ye uğramayan plan; istenen yer yalnızca kapalı AVM'deyse plan yoktur, değilse eldeki kalır. */
+function avmsiz(D: Durum, tur: Tur, pl: Plan) {
+  const avm = D.ad.filter(x => avmMi(x.s) && !D.zorla.has(x.s.id)).map(x => x.s.id)
+  return saatliCoz(D, tur, new Set(avm)) ?? (gereken(D) ? null : pl)
+}
+
+/** Aday fiyatı duraksız varış saatine göredir; şarj molalarıyla kayan saatte tarife değiştiyse durağın tutarı düzeltilir. */
+function fiyatlandir(D: Durum, pl: Plan): Plan {
+  const { andaki } = D
+  if (!andaki) return pl
+  const dur = pl.dur.map(z => {
+    const f = andaki(z.x.s, z.var_t)
+    return f && f.v !== z.x.f?.v ? { ...z, x: { ...z.x, f, v: f.v }, tl: z.kwh * f.v } : z
+  })
+  return { ...pl, dur, tl: dur.reduce((t, z) => t + z.tl, 0) }
+}
+
+/** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur. */
 export function coz(D: Durum, tur: Tur): Plan | null {
   const ex = new Set<string>()
-  let pl: Plan | null = null
-  for (let k = 0; k < 8; k++) {
-    pl = saatliCoz(D, tur, ex)
-    const kot = pl && kapaliAvm(D, pl)
-    if (!kot) break
+  let pl = saatliCoz(D, tur, ex)
+  let kot = pl && kapaliAvm(D, pl)
+  while (kot && ex.size < AVM_DENEME) {
     ex.add(kot.x.s.id)
+    pl = saatliCoz(D, tur, ex)
+    kot = pl && kapaliAvm(D, pl)
   }
+  if (pl && kot) pl = avmsiz(D, tur, pl)
   if (pl) pl.avmCikan = ex.size
-  return pl
+  return pl && fiyatlandir(D, pl)
 }
+
+/** coz plan bulamadığında: engel yalnızca AVM'lerin kapalı saati mi (AVM'ler hep açık olsa plan çıkıyor mu). */
+export const avmEngeli = (D: Durum, tur: Tur) => saatliCoz(D, tur, new Set()) !== null
 
 /** i. durağın yerini alabilecek istasyonların aralığı ve önceki duraktan (ya da başlangıçtan) çıkış hali. */
 function pencere(D: Durum, i: number, pl: Plan) {

@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-30",
-  "son_kontrol": "2026-12-30",
+  "guncelleme": "2026-12-31",
+  "son_kontrol": "2026-12-31",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -907,6 +907,18 @@
           "bit": "2026-12-31",
           "kosul": "Astor Şarj mobil uygulamasının güncel sürümüyle başlatılan şarjlarda AC 8,99 / DC 10,90 TL/kWh (liste fiyatı AC 9,89 / DC 13,99); 1 Kasım – 31 Aralık 2026. Kaynak: Astor Şarj resmi Instagram duyurusu (6 Kasım 2026), astorsarj.com.tr fiyatlandırma bölümü ve Astor uygulaması (kullanıcı teyidi, 15 Kasım 2026); 31 Aralık'a uzatma kullanıcı bildirimi (30 Kasım 2026).",
           "herkese": true
+        },
+        {
+          "big": "DC 12,49 TL/kWh",
+          "kisa": "Yeni yıl fiyatı",
+          "herkese": true,
+          "det": "1 Ocak'tan itibaren DC şarjda · 2026 liste fiyatı 13,99",
+          "son": "Süreli değil",
+          "link": "https://www.instagram.com/p/DhnD92QKDeX/",
+          "bas": "2027-01-01",
+          "bit": "",
+          "kosul": "1 Ocak 2027'den itibaren Astor Şarj'da DC 12,49 TL/kWh (2026 tarifesi 13,99), AC 9,89 TL/kWh (liste fiyatı aynı). Bitiş tarihi ya da istasyon sınırı duyurulmadı. Aralık'taki DC 10,90 / AC 8,99 kampanyası 31 Aralık 2026'da bitiyor. Kaynak: Astor Şarj resmi Instagram duyurusu (@astorsarj, 31 Aralık 2026); 1 Ocak başlangıcı kullanıcı bildirimi.",
+          "eklendi": "2026-12-31"
         }
       ],
       "banks": [
@@ -921,7 +933,7 @@
       ],
       "cover": {
         "big": "DC 10,90 TL/kWh",
-        "sub": "AC 8,99 · liste fiyatı DC 13,99 / AC 9,89",
+        "sub": "AC 8,99 · 1 Ocak'tan itibaren DC 12,49 / AC 9,89",
         "son": "31 Aralık"
       }
     },
@@ -1002,20 +1014,6 @@
           "join": "Harcamadan önce Vodafone Pay › Kampanyalar › Kampanyaya Katıl",
           "kosul": "Zes istasyonlarında Vodafone Pay fiziksel veya sanal kartla yapılan harcamaların %15'i nakit iade; kullanıcı başına toplam en fazla 500 TL. Katılım talebinden önceki harcamalar kapsam dışı. İade anında aktif Vodafone Pay Kartı olmalı. Vodafone Pay'deki diğer kart kampanyalarıyla birleşmez.",
           "eklendi": "2026-11-12",
-          "herkese": false
-        },
-        {
-          "big": "1.250 TL şarj desteği",
-          "kisa": "Pirelli lastik alana",
-          "marka": "Pirelli",
-          "det": "4 Pirelli ELECT lastik alana · Zes kampanya kodu",
-          "son": "30 Aralık",
-          "link": "https://zes.net/tr/kampanyalar/pirelli",
-          "bas": "2026-11-02",
-          "bit": "2026-12-30",
-          "join": "pirelli.com.tr'de My Pirelli hesabıyla faturayı yükle; kod SMS/e-postayla gelir, Zes uygulaması › Profil › Kampanyalar › Kampanya Kodu Ekle",
-          "kosul": "2 Kasım – 30 Aralık 2026 arasında katılımcı bayiden tek seferde en az 4 adet Pirelli binek/SUV (4x4) yaz, kış veya dört mevsim \"ELECT\" ibareli lastik alımı; online alımlar hariç. Başvuru pirelli.com.tr'den faturayla; KDV dahil 1.250 TL'lik Zes kodu 3 iş günü içinde gelir, 30 Eylül 2027'ye kadar kullanılır. Bireysel tüketici bir kez katılabilir; 1.250 kodla sınırlı. Zes üyeliği gerekir; Zes'in halka açık istasyonları, roaming hariç. Nakde çevrilemez, devredilemez, başka kampanyalarla birleşmez.",
-          "eklendi": "2026-11-13",
           "herkese": false
         },
         {
@@ -1112,6 +1110,30 @@
       "id": "otopriz",
       "name": "Otopriz",
       "own": [
+        {
+          "big": "DC'de %26 indirim",
+          "kisa": "31 Aralık'ta",
+          "herkese": true,
+          "det": "Tüm Otopriz DC istasyonlarında 31 Aralık'ta %26 (13,90 → 10,29 TL/kWh; Adana'da %27 → 10,15)",
+          "son": "31 Aralık",
+          "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+          "bas": "2026-12-31",
+          "bit": "2026-12-31",
+          "kosul": "31 Aralık 2026 günü tüm Otopriz DC şarj istasyonlarında %26 indirim (Adana'daki DC istasyonlarda %27). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+          "eklendi": "2026-12-30"
+        },
+        {
+          "big": "DC'de %27 indirim",
+          "kisa": "1 Ocak'ta",
+          "herkese": true,
+          "det": "Tüm Otopriz DC istasyonlarında 1 Ocak'ta %27 (13,90 → 10,15 TL/kWh; Adana'da %28 → 10,01)",
+          "son": "1 Ocak",
+          "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+          "bas": "2027-01-01",
+          "bit": "2027-01-01",
+          "kosul": "1 Ocak 2027 günü tüm Otopriz DC şarj istasyonlarında %27 indirim (Adana'daki DC istasyonlarda %28). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+          "eklendi": "2026-12-30"
+        },
         {
           "big": "%30 indirim",
           "kisa": "Seçili istasyonlarda",

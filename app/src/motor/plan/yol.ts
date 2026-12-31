@@ -41,11 +41,14 @@ function birlestir(parca: Secenek[]) {
   return { p, ara, t, km, dk }
 }
 
+/** Yolun çevresindeki istasyonlar: kimlik → [yol üzerindeki yeri, yola uzaklığı], m. */
+export const yolIstasyonlari = (p: Yol["p"], kum: number[], st: Istasyon[]) => cizgiyeYakinlar(p, kum, st, YOL_EN_COK)
+
 /** Parçalardan yol: çizgi, uzunluklar ve istasyonların yola uzaklığı. */
 function yolKur(parca: Secenek[], nok: Yer[], st: Istasyon[]): Omit<Yol, "pr"> {
   const { p, ara, t, km, dk } = birlestir(parca)
   const kum = birikimliUzunluk(p)
-  const m = cizgiyeYakinlar(p, kum, st, YOL_EN_COK)
+  const m = yolIstasyonlari(p, kum, st)
   return { p, km, dk, t, nok, ara, kum, m, L: kum[kum.length - 1] }
 }
 

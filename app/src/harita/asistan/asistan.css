@@ -65,8 +65,10 @@
   border-radius: 1.75rem;
   background: var(--secondary);
 
-  /* Kayan içerik kutuya değmeden kesilir */
-  box-shadow: 0 0 0 0.5rem var(--card);
+  /* Kayan içerik kutuya değmeden kesilir, altından da görünmez */
+  box-shadow:
+    0 0 0 0.5rem var(--card),
+    0 2.5rem 0 var(--card);
 }
 
 .as-kutu:focus-within {
@@ -111,6 +113,35 @@
 .as-gonder:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Misafire giriş ekranı: Faz, neden ve giriş düğmeleri alt alta. */
+.as-giris {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding-block: 0.25rem max(1rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/* Küçük ekranda da giriş düğmeleri görünsün */
+.as-giris .faz {
+  block-size: min(9rem, 20dvh);
+  inline-size: auto;
+}
+
+.as-giris .hs-k {
+  margin: 0;
+}
+
+.as-giris .hs-d {
+  inline-size: 100%;
+}
+
+.as-giris .hs-p {
+  inline-size: 100%;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
 }
 
 /* Faz: karşılama (resim solda, söz ve örnekler sağda) ve yanıtın yanındaki yüz. */
@@ -204,20 +235,21 @@
     }
   }
 
-  /* Klavyeden kalan yer örneklere ve önceki cümleye yetmez; sorunun yanıtları tek sırada yana kayar */
+  /* Klavyeden kalan yer örneklere ve önceki konuşmaya yetmez; sorunun yanıtları tek sırada yana kayar */
   .as-form:has(.as-metin:focus) {
-    & > .as-once,
+    & > .as-gecmis,
+    & .as-sen,
     & .as-karsila > .as-adim {
       display: none;
     }
 
-    & > .as-adim {
+    & .as-son .as-adim {
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    & > .as-adim > * {
+    & .as-adim > * {
       flex: none;
     }
   }
@@ -280,6 +312,111 @@
   margin-block-end: 0.75rem;
   font-size: 0.95rem;
   line-height: 1.45;
+}
+
+/* Planın yolundaki istasyonlar: solda ad ve bilgisi, sağda düğmesi. */
+.as-yolda {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+
+  & > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 0.75rem;
+    align-items: center;
+    padding: 0.65rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--secondary);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  & b {
+    font-size: 0.92rem;
+  }
+
+  & em {
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  & small {
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+  }
+
+  /* Uzun koşul düğmenin altında bütün satırı kullanır */
+  & > li > button ~ small {
+    grid-column: 1 / -1;
+    margin-block-start: 0.25rem;
+  }
+
+  & button {
+    grid-area: 1 / 2 / span 4;
+    min-block-size: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 1rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  & [data-planda] {
+    background: var(--card);
+    color: var(--foreground);
+  }
+}
+
+/* Konuşma: kişinin sözü sağda, Faz'ınki solda. */
+.as-gecmis,
+.as-son {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.as-gecmis > li {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.as-sen,
+.as-faz {
+  max-inline-size: 85%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.as-sen {
+  justify-self: end;
+  border-end-end-radius: 0.25rem;
+  background: var(--gold-soft);
+}
+
+.as-faz {
+  justify-self: start;
+  border-end-start-radius: 0.25rem;
+  background: var(--secondary);
+}
+
+/* Konuşma sürerken mikrofon küçülür: yer yanıtlarındır */
+.as-form[data-sohbet] .as-ses {
+  grid-auto-flow: column;
+  place-content: center;
+  align-items: center;
+}
+
+.as-form[data-sohbet] .as-mik {
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  margin: 0.4rem;
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--fill-strong) 18%, transparent);
 }
 
 .as-adim {

@@ -1,6 +1,7 @@
 // Yol üstü hesapları: istasyonların yola uzaklığı, bulunulan yerin yoldaki konumu, sapma sınırı.
 import { uzaklik } from "@/lib/bicim"
-import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, izdusum, mesafe, type Nokta } from "@/lib/konum"
+import { gerideMi, ilerlemeOnayla, ilerlemeYaz } from "@/lib/ilerleme"
+import { birikimliUzunluk, cizgiNoktasi, cizgiyeYakinlar, mesafe } from "@/lib/konum"
 import { M } from "./depo"
 import type { HIst, Yol } from "./tipler"
 
@@ -9,71 +10,14 @@ export const YOL_KOR = [250, 500, 1000, 2000, 5000, 10000]
 /** Yolun bir yanına izin verilen en büyük dik uzaklık (sınırın yarısı ve pay). */
 const yanUzaklik = (kor: number) => kor / 2 + 300
 const YOL_EN_COK = yanUzaklik(Math.max(...YOL_KOR))
-/** Yoldan bu kadar uzaklaşınca "yoldan çıkıldı" sayılır. */
-const DISARI_M = 3000
-
 /** Sapması hesaplanmaya aday: yola dik uzaklığı sınırın içinde. */
 export const yolAday = (r: [number, number], kor: number) => r[1] <= yanUzaklik(kor)
 
-/** İlerleme önce bilinen yerin bu kadar çevresinde aranır: yol kendi yakınından ikinci kez geçiyorsa öbür parçaya atlanmaz. */
-const CEVRE_M = 2000
-/** Çevredeki parça en yakından bu kadar uzak olsa da seçilir (çizgi 40 m'ye sadeleştirilmiş; paralel yön ayrı çizilir). */
-const PARALEL_M = 50
-function yoldakiYer({ p, kum, ilk }: Yol, me: Nokta) {
-  const tum = izdusum(p, kum, me)
-  if (ilk === undefined || Math.abs(tum[0] - ilk) <= CEVRE_M) return tum
-  const parca = [...p.keys()].filter(i => kum[i] <= ilk + CEVRE_M && (kum[i + 1] ?? 0) >= ilk - CEVRE_M)
-  const yakin = izdusum(p, kum, me, parca)
-  return yakin[1] <= tum[1] + PARALEL_M ? yakin : tum
-}
+/** Bulunulan yerin yoldaki ilerlemesi (ilerlemeYaz); önizlemede konum yolu ilerletmez. İlerleme onay bekliyorsa true. */
+export const yolIlerle = (yol: Yol, simdi = Date.now()) => !!M.me && !yol.bas && ilerlemeYaz(yol, M.me, simdi)
+export const yolOnayla = ilerlemeOnayla
 
-/** Bundan kısa geri kayma GPS oynamasıdır: ilerleme yerinde kalır, liste gidip gelmez. */
-const OYNAMA_M = 30
-/** Doğruluğu bundan kötü konum (baz istasyonu, Wi-Fi) kendi hatası kadar ilerletmez. */
-const KABA_M = 200
-/** Bundan hızlı ilerleme (252 km/sa) ve pay kadar fazlası sıçrama sayılır. */
-const EN_HIZLI_MS = 70
-const SICRAMA_PAYI_M = 200
-
-/** Ani sıçrama ilerletmez, onay bekler (aday); arada eski yerin yakınından konum gelirse unutulur. */
-function ilerlet(yol: Yol, boy: number, t: number, dog: number) {
-  const { ilk = boy, ilkT = 0 } = yol
-  const fark = Math.abs(boy - ilk)
-  const sicradi = fark > SICRAMA_PAYI_M + 2 * dog + (EN_HIZLI_MS * (t - ilkT)) / 1000
-  yol.aday = sicradi ? boy : undefined
-  if (sicradi) return
-  yol.ilkT = t
-  const oynama = boy < ilk || dog > KABA_M ? Math.max(OYNAMA_M, dog) : 0
-  yol.ilk = fark < oynama ? ilk : boy
-}
-
-/**
- * Bulunulan yerin yol üzerindeki karşılığı: ilk = baştan kaç metre ilerlendi, disari = yoldan uzakta. Gerçek geri
- * dönüşte ilk azalır, geçilen istasyonlar yeniden öne düşer. İlerleme onay bekliyorsa true döner.
- */
-export function yolIlerle(yol: Yol, simdi = Date.now()) {
-  if (!M.me || yol.bas) return false
-  const [boy, uzak] = yoldakiYer(yol, M.me)
-  yol.disari = uzak > DISARI_M
-  if (yol.disari) {
-    yol.ilk ??= 0
-    yol.aday = undefined
-  } else ilerlet(yol, boy, simdi, M.me.dog ?? 0)
-  return yol.aday !== undefined
-}
-/** Bekleyen ilerleme, onu yalanlayan konum gelmediyse kabul edilir. */
-export function yolOnayla(yol: Yol, simdi = Date.now()) {
-  yol.ilk = yol.aday ?? yol.ilk
-  yol.ilkT = simdi
-  yol.aday = undefined
-}
-
-/**
- * İstasyonun yoldaki karşılığı bu kadar geride kalınca geçilmiş sayılır: çizgi 40 m'ye sadeleştirilmiş, istasyon noktası
- * da tesisin girişinden ayrı olabilir. Konumun kendi hatası (en çok 200 m) eklenir.
- */
-const GECTI_M = 100
-const gecilen = (m: number) => m < -GECTI_M - Math.min(M.me?.dog ?? 0, KABA_M)
+const gecilen = (m: number) => gerideMi(m, M.me?.dog)
 /** Aracın önündeki istasyona kalan (geçildiyse eksi) yol, metre. */
 const kalan = (y: Yol, boy: number) => boy - (y.ilk ?? 0)
 /** Yoldaki istasyon geçildi mi. */

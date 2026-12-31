@@ -30,7 +30,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
 <main>
   <a class="geri" href="/#g=profil">← WattKaç'a dön</a>
   <h1>Kişisel Verilerin İşlenmesine İlişkin Aydınlatma Metni</h1>
-  <p class="t">Son güncelleme: 29 Aralık 2026</p>
+  <p class="t">Son güncelleme: 31 Aralık 2026</p>
 
   <section>
     <h2>1. Veri sorumlusu</h2>
@@ -49,13 +49,13 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
       <li><b>Geri bildirim formu:</b> Yazdığın mesaj ve isteğe bağlı bıraktığın iletişim bilgisi; amaç bildirdiğin sorunu çözmek ve sana dönmek.</li>
       <li><b>Harita görüntüsü:</b> Haritayı cihazın doğrudan OpenFreeMap'in sunucusundan (tiles.openfreemap.org) alır. Hizmeti Macaristan'daki Hyperknot Software Kft. işletir, Cloudflare üzerinden dağıtır. Bu sunucu IP adresini, tarayıcı bilgini ve haritada baktığın bölgeyi görür.</li>
       <li><b>Yer arama:</b> Yazdığın arama metni ve sonuçları yakınından sıralamak için yaklaşık konumun (10 km kadar yuvarlanmış) cihazından doğrudan Photon'a (photon.komoot.io, OpenStreetMap tabanlı arama) gönderilir. Haritada bir noktaya basılı tutarsan ya da bulunduğun yeri kaydedersen, adresini bulmak için o noktanın tam konumu da gönderilir. Photon IP adresini görür. Sesle aramada mikrofona bastığında sesini yazıya tarayıcının kendi hizmeti (ör. Google ya da Apple) çevirir; ses bize gelmez, saklanmaz.</li>
-      <li><b>Asistan (isteğe bağlı):</b> Asistana yazdığın ya da söylediğin cümle, ne istediğinin anlaşılması için sunucumuzda işlenir; orada anlaşılmazsa Cloudflare'in yapay zekâ hizmetine (Workers AI) gönderilir. Konumun, aracın ve hesabın bu hizmete gönderilmez. Cümle saklanmaz; yapay zekânın çıkardığı alanlar (ör. gidilecek şehir), kişiyle ilişkilendirilmeden en çok 6 saat önbellekte tutulabilir. Cümle, Cloudflare'in açıklamasına göre yapay zekâ eğitiminde kullanılmaz. Yine de cümleye adres, telefon gibi kişisel bilgi yazma.</li>
+      <li><b>Asistan (isteğe bağlı, giriş gerekir):</b> Asistana yazdığın ya da söylediğin cümle, ne istediğinin anlaşılması için konuşmadaki önceki en çok beş cümlenle birlikte sunucumuzda işlenir; orada anlaşılmazsa Cloudflare'in yapay zekâ hizmetine (Workers AI) gönderilir. Konumun, aracın ve hesabın bu hizmete gönderilmez. Kullanımı sınırlı olduğu için hesabında her gün kaç cümle söylediğin, kaçının yapay zekâya gittiği ve ne kadar yapay zekâ hakkı harcadığı saklanır; ne söylediğin saklanmaz. Konuşma yalnızca telefonunda, uygulama açıkken durur; sunucuda saklanmaz. Yapay zekânın çıkardığı alanlar (ör. gidilecek şehir), kişiyle ilişkilendirilmeden en çok 6 saat önbellekte tutulabilir. Cümle, Cloudflare'in açıklamasına göre yapay zekâ eğitiminde kullanılmaz. Yine de cümleye adres, telefon gibi kişisel bilgi yazma.</li>
       <li><b>Rota:</b> Rota çizmek için başlangıç ve varış noktan (yaklaşık 100 metreye yuvarlanmış) ve yol üstündeki istasyonlar sunucumuz aracılığıyla OSRM'e (OpenStreetMap tabanlı rota hizmeti) iletilir; IP adresin OSRM'e gönderilmez. Sonuç, kişiyle ilişkilendirilmeden 7 gün önbellekte tutulur.</li>
       <li><b>Anlık istasyon durumu:</b> Otopriz, Neva, EPSİS, Lumicle, Ecojet ve EKA Enerji istasyonlarında soket durumunu cihazın doğrudan bu ağların kullandığı electroop sisteminden alır; bu sistem IP adresini görür. Diğer ağların durumu sunucumuz aracılığıyla alınır.</li>
       <li><b>Kullanım istatistiği:</b> Çerez kullanılmaz; yalnızca gün bazında sayaçlar (ör. kaç kez harita açıldı) tutulur, kişiyle ilişkilendirilemez. Sayfa görüntüleme ve hız ölçümü için ayrıca Cloudflare Web Analytics kullanılır: açılan sayfanın adresi, geldiğin site, tarayıcı ve cihaz türü ile yüklenme süreleri Cloudflare'e gider.</li>
       <li><b>Kötüye kullanımın önlenmesi:</b> Rota, sayaç ve asistan isteklerinde IP adresin, bir dakikadaki istek sayısını sınırlamak için Cloudflare'de kısa süre kullanılır; veritabanımıza yazılmaz.</li>
     </ul>
-    <p>Giriş yapmazsan Profilim seçimlerin yalnızca kendi cihazında (tarayıcı belleğinde) kalır.</p>
+    <p>Giriş yapmazsan Profilim seçimlerin yalnızca kendi cihazında (tarayıcı belleğinde) kalır. Son rota planın da yalnızca cihazında saklanır, sunucumuza gönderilmez; Rota sayfasındaki "Son rotayı sil" ile silebilirsin. Yolda takip sırasında geçtiğin yerler kaydedilmez.</p>
   </section>
 
   <section id="uygulama">
@@ -81,7 +81,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
   <section>
     <h2>5. Saklama süresi</h2>
     <ul>
-      <li>Hesap bilgileri: hesabını silene kadar (Profilim → Hesabımı sil). Bir cihazdaki oturum 180 gün kullanılmazsa kendiliğinden düşer.</li>
+      <li>Hesap bilgileri ve asistan kullanım sayıları: hesabını silene kadar (Profilim → Hesabımı sil). Bir cihazdaki oturum 180 gün kullanılmazsa kendiliğinden düşer.</li>
       <li>Kampanya e-postası onayı: onayını geri alana ya da hesabını silene kadar.</li>
       <li>Bildirim kaydı: bildirimleri kapatana kadar.</li>
       <li>Geri bildirim: sorun çözüldükten sonra makul bir süre.</li>
@@ -101,7 +101,7 @@ ul,ol{margin:0 0 8px;padding-left:20px}li{margin:4px 0}
       <li><a href="/profil/">Profilim</a>'i aç ve hesabına giriş yap.</li>
       <li>Hesabım bölümünde <b>Hesabımı sil</b>'e dokun ve onayla.</li>
     </ol>
-    <p>Hesabın, e-posta adresin, hesaptaki Profilim seçimlerin, profil fotoğrafın, kampanya e-postası onayın ve bütün oturumların hemen silinir; veritabanının otomatik yedeklerinden de en geç 7 gün içinde kalkar. Bu cihazdaki seçimler sen temizleyene kadar cihazında kalır. Bildirimleri açtıysan ayrıca kapatman gerekir; geri bildirim formundan gönderdiğin mesajlar hesaba bağlı olmadığı için bununla silinmez.</p>
+    <p>Hesabın, e-posta adresin, hesaptaki Profilim seçimlerin, profil fotoğrafın, asistan kullanım sayıların, kampanya e-postası onayın ve bütün oturumların hemen silinir; veritabanının otomatik yedeklerinden de en geç 7 gün içinde kalkar. Bu cihazdaki seçimler sen temizleyene kadar cihazında kalır. Bildirimleri açtıysan ayrıca kapatman gerekir; geri bildirim formundan gönderdiğin mesajlar hesaba bağlı olmadığı için bununla silinmez.</p>
     <p>Giriş yapamıyorsan ya da gönderdiğin bir mesajın silinmesini istiyorsan <a href="mailto:mehmetstkacan@gmail.com?subject=WattKa%C3%A7%20hesap%20silme">mehmetstkacan@gmail.com</a> adresine yaz; en geç 30 gün içinde yanıtlanır.</p>
   </section>
 </main>

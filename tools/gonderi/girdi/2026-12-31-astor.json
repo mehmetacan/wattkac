@@ -1,0 +1,50 @@
+{
+  "grup": "2026-12-31-astor",
+  "tur": "istasyon",
+  "kurum": "astor",
+  "ad": "Astor Şarj",
+  "logo": "astor.webp",
+  "logo_genislik": 560,
+  "chip": "Astor Şarj · 1 Ocak 2027'den itibaren",
+  "baslik": "DC 12,49 TL/kWh",
+  "vurgu": "AC 9,89 TL/kWh",
+  "kutular": [
+    [
+      "13,99 yerine 12,49",
+      "DC, 2026 liste fiyatına göre"
+    ],
+    [
+      "AC 9,89 TL",
+      "liste fiyatı değişmedi"
+    ],
+    [
+      "31 Aralık son gün",
+      "DC 10,90 · AC 8,99 kampanyası"
+    ]
+  ],
+  "metin": "<b>50 kWh DC şarj</b> liste fiyatıyla 699,50 TL'ydi, yeni fiyatla <b>624,50 TL</b>. Aralık kampanyasında ise 545 TL; <b>o fiyat 31 Aralık'ta bitiyor</b>.",
+  "kaynak_notu": "Astor Şarj resmi Instagram duyurusu (@astorsarj, 31 Aralık 2026).",
+  "dogrulandi": true,
+  "kaynaklar": [
+    {
+      "ad": "Astor Şarj resmi Instagram duyurusu",
+      "url": "https://www.instagram.com/p/DhnD92QKDeX/",
+      "tur": "resmi"
+    }
+  ],
+  "instagram": "astorsarj",
+  "gonderi_zamani": "2026-12-31T18:30:00+03:00",
+  "hikaye_zamani": "2026-12-31T20:30:00+03:00",
+  "kuyruk_basligi": "Astor Şarj: 1 Ocak'tan itibaren DC 12,49 · AC 9,89 TL/kWh",
+  "alt": "Astor Şarj logosu ve 'DC 12,49 TL/kWh' başlığı. 1 Ocak 2027'den itibaren; 2026 liste fiyatı 13,99. AC 9,89 TL/kWh. DC 10,90 ve AC 8,99 kampanyası 31 Aralık'ta bitiyor.",
+  "aciklama": "⚡ Astor Şarj'ın 2027 fiyatları belli oldu: DC 12,49 TL/kWh!\n\n📅 1 Ocak 2027'den itibaren\n⚡ DC: 12,49 TL/kWh (2026 liste fiyatı 13,99)\n🔌 AC: 9,89 TL/kWh (liste fiyatı değişmedi)\n\n⏳ Dikkat: Aralık boyunca süren DC 10,90 · AC 8,99 TL/kWh kampanyası 31 Aralık'ta bitiyor. Yani yeni fiyat eski listeden ucuz, ama Aralık kampanyasından yüksek. Şarjın azsa 31 Aralık bitmeden doldur.\n\n💰 50 kWh DC şarj:\n• 31 Aralık'a kadar kampanyayla: 545 TL\n• 1 Ocak'tan itibaren: 624,50 TL\n• 2026 liste fiyatıyla: 699,50 TL\n\nYeni fiyat için bitiş tarihi duyurulmadı. Şarjdan önce fiyatı Astor Şarj uygulamasından kontrol et.\n\nDiğer ağlarla karşılaştır, haritada gör: wattkac.com\n\nKaydet 🔖 Astor'da şarj eden arkadaşına gönder 👇",
+  "hashtagler": [
+    "astorşarj",
+    "şarjfiyatları",
+    "elektrikliaraç",
+    "şarjistasyonu",
+    "togg",
+    "2027",
+    "wattkac"
+  ]
+}
