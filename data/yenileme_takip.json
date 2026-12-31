@@ -1,0 +1,2750 @@
+{
+ "_not": "Süresi dolduğu için yayından kaldırılan, uzatılıp uzatılmadığı izlenen kampanyalar (kullanıcı kararı, 1 Ocak 2027). Kural: tools/otomatik/GOREV.md → A.1b. durum: bekliyor | yenilendi | bitti",
+ "kampanyalar": [
+  {
+   "ilgili": "banka:garanti",
+   "kurum": "Garanti BBVA",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "garanti",
+    "name": "Garanti BBVA",
+    "sub": "Bonus kredi kartları",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "%50'ye varan bonus",
+     "sub": "Ovolt · Shell Recharge",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "75 TL bonus",
+    "det": "Tek seferde 350 TL+ şarjda, günde 1 kez · toplam 750 TL",
+    "st": [
+     "Ovolt"
+    ],
+    "son": "31 Aralık",
+    "join": "BonusFlaş'tan Hemen Katıl",
+    "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyasi",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; Bonus, Bonus Genç, Money Bonus, Bonus Business (şahıs), Paracard, sanal ve ek kartlar; Altın Bonus ve Bonus Flexi hariç; günde 1 bonus; Garanti BBVA POS; bonus 5 Oca–5 Şub 2027 arası kullanılır",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "banka:yapikredi",
+   "kurum": "Yapı Kredi",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "yapikredi",
+    "name": "Yapı Kredi",
+    "sub": "World kredi kartları · TLcard",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "435 TL Worldpuan",
+     "sub": "WAT Mobilite istasyonlarında",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "435 TL Worldpuan",
+    "det": "Farklı günlerde 400 TL+ şarj: 100 + 100 + 100 + 135 TL",
+    "st": [
+     "WAT Mobilite"
+    ],
+    "son": "31 Aralık",
+    "join": "World Mobil'den Hemen Katıl (harcamadan önce)",
+    "link": "https://www.watmobilite.com/kampanyalar/worldun-35-yilina-ozel-wat-mobilitede-400-tl-ve-uzeri-harcamaya-435-tlye-varan-worldpuan",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; aynı gün aynı işyerinde yalnızca ilk 400 TL+ harcama sayılır; Yapı Kredi bireysel kredi kartı ve TLcard; VakıfBank/Albaraka/Anadolubank Worldcard, Business, Eko hariç; WAT uygulamasıyla şarj dahil, Yapı Kredi POS; puan 7 Ocak 2027'de yüklenir",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "banka:halkbank",
+   "kurum": "Halkbank",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "halkbank",
+    "name": "Halkbank",
+    "sub": "Paraf · Paraf Doğal",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "75 TL ParafPara",
+     "sub": "350 TL+ şarjda · + Paraf Doğal %10",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "75 TL ParafPara",
+    "det": "Tek seferde 350 TL+ şarjda · toplam 450 TL",
+    "st": [
+     "Tüm şarj istasyonları"
+    ],
+    "son": "31 Aralık",
+    "join": "Harcamadan önce Paraf Mobil / Halkbank Mobil'den HEMEN KATIL",
+    "link": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara11.html",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; Paraf, Parafly, sanal ve ek kartlar; yurt içi elektrikli araç şarj istasyonları; aynı gün aynı iş yerinde yalnızca ilk 350 TL+ harcama; müşteri başına en fazla 450 TL ParafPara; ParafPara işlemin bankaya ulaşmasından bir gün sonra yüklenir; Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard hariç.",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "banka:ziraat",
+   "kurum": "Ziraat Bankası",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "ziraat",
+    "name": "Ziraat Bankası",
+    "sub": "Bankkart kredi kartları",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "%20 Jest Lira",
+     "sub": "23 şarj ağında · toplam 750 TL",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%20 Jest Lira",
+    "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
+    "st": [
+     "Trugo",
+     "Eşarj",
+     "WAT Mobilite",
+     "ASTOR Şarj",
+     "Petrol Ofisi e-POWER",
+     "Voltrun",
+     "Otopriz",
+     "otojet",
+     "EPSIS Emobility",
+     "Neva Şarj",
+     "En Yakıt",
+     "EFISH",
+     "Beefull",
+     "Porty Tech",
+     "Zeplin",
+     "Tunçmatik",
+     "Checkpoint",
+     "Migen Enerji (Mig-Go)",
+     "Wattarya",
+     "Mercury Şarj",
+     "K-Şarj",
+     "RHG Enertürk",
+     "Konya Elektrikli Araçlar"
+    ],
+    "son": "31 Aralık",
+    "join": "Bankkart Mobil'den ya da bankkart.com.tr'den katıl (ödemeden önce)",
+    "link": "https://www.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; Bankkart Jest, Bankkart Prestij ve Bankkart Genç kredi kartları (asıl kart sahibi); Bankkart Başak, Ticari, Business ve Jest Ücretsiz hariç. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Jest Lira; anında yüklenir. Anlaşmalı istasyonlar Ziraat Katılım listesiyle aynı (kullanıcı bildirimi, 1 Aralık 2026).",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "banka:vakifbank",
+   "kurum": "VakıfBank",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "vakifbank",
+    "name": "VakıfBank",
+    "sub": "Bireysel kredi kartları · Recycle Card",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "%20 indirim",
+     "sub": "Trugo · ZES · CTG · En Yakıt ve diğerleri",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%20 indirim",
+    "det": "Bireysel kredi kartıyla seçili ağlarda · ayda en fazla 300 TL",
+    "st": [
+     "Trugo",
+     "ZES",
+     "CTG Elektrik",
+     "En Yakıt",
+     "MyCharge",
+     "Voltrun"
+    ],
+    "son": "31 Aralık",
+    "join": "VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (alışverişten önce ya da sonra)",
+    "link": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; VakıfBank bireysel kredi kartları, VakıfBank üye iş yerlerinde; aylık en fazla 300 TL; ticari kart, Bankomat Kart ve Recycle Card hariç; Express Card için katılım bedeli 9,99 TL; ekstre indirimi 6 Ocak 2027'de açık ve bireysel statülü karta yansır; 5.000 TL ve üzeri işlemler, mobil temassız ödeme, nakit çekim, yurt dışı, iade, iptal ve puan kullanımı hariç; müşteri bazında; ek ve sanal kart dahil; diğer kampanyalarla birleştirilemez.",
+    "eklendi": "2026-12-02"
+   }
+  },
+  {
+   "ilgili": "banka:vakifbank",
+   "kurum": "VakıfBank",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "vakifbank",
+    "name": "VakıfBank",
+    "sub": "Bireysel kredi kartları · Recycle Card",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "%20 indirim",
+     "sub": "Trugo · ZES · CTG · En Yakıt ve diğerleri",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%20 indirim",
+    "det": "Recycle Card ile 11 ağda · ayda en fazla 500 TL",
+    "st": [
+     "Trugo",
+     "ZES",
+     "CTG Elektrik",
+     "En Yakıt",
+     "MyCharge",
+     "Voltrun",
+     "Eşarj",
+     "Tesla",
+     "Solargize",
+     "RHG Enertürk",
+     "Ovolt"
+    ],
+    "son": "31 Aralık",
+    "join": "VakıfBank Mobil → Kartınla Kazan → Hemen Katıl (alışverişten önce ya da sonra)",
+    "link": "https://www.vakifkart.com.tr/kampanyalar/recycle-card-ile-secili-elektrikli-sarj-istasyonlarindan-harcamalariniza-500-tl-indirim-41256",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; yalnızca VakıfBank Recycle Card; aylık en fazla 500 TL; diğer bireysel kredi kartları, ticari kartlar ve Bankomat Kartlar hariç; ekstre indirimi 6 Ocak 2027'de açık ve bireysel statülü karta yansır; 5.000 TL ve üzeri işlemler, mobil temassız ödeme, nakit çekim, yurt dışı, iade, iptal ve puan kullanımı hariç; müşteri bazında; ek ve sanal kart dahil; diğer kampanyalarla birleştirilemez.",
+    "eklendi": "2026-12-02"
+   }
+  },
+  {
+   "ilgili": "banka:on",
+   "kurum": "ON Dijital",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "on",
+    "name": "ON Dijital",
+    "sub": "ON Kredi Kartı",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "%20 iade",
+     "sub": "Tüm şarj istasyonlarında",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%20 iade",
+    "det": "Şarj harcamalarında · toplam 500 TL",
+    "st": [
+     "Tüm şarj istasyonları"
+    ],
+    "son": "31 Aralık",
+    "join": "ON Dijital'den Hemen Katıl (harcamadan önce)",
+    "link": "https://on.com.tr/on-kredi-karti-elektrikli-arac-sarj-kampanyasi",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026 (01.12 00:01–31.12 23:59); yalnızca ON Dijital müşterileri; ilk harcamadan önce ON Dijital'den 'Hemen Katıl' ile kayıt; fiziki ya da sanal ON Kredi Kartı ile elektrikli araç şarj sektöründeki harcamaların %20'si, müşteri başına en fazla 500 TL iade; şarj firmalarının cüzdan/bakiye yüklemeleri hariç; iade 5 iş gününde karta yansır.",
+    "eklendi": "2026-12-03"
+   }
+  },
+  {
+   "ilgili": "banka:qnb",
+   "kurum": "QNB",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "qnb",
+    "name": "QNB",
+    "sub": "Kredi kartları · Miles&Smiles QNB",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "500 TL ParaPuan",
+     "sub": "+ 1.250 Mil · tüm istasyonlarda",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "50 TL ParaPuan",
+    "det": "Her 750 TL+ şarjda · toplam 500 TL",
+    "st": [
+     "Tüm şarj istasyonları"
+    ],
+    "son": "31 Aralık",
+    "join": "Harcamadan önce QNB Mobil → Kampanyalar, SARJ yazıp 2273'e SMS ya da Çağrı Merkezi",
+    "link": "https://www.qnbcard.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-parapuan-kazanin-43761",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; QNB bireysel kredi kartları; Miles&Smiles ve ticari kartlar hariç; yurt içi şarj istasyonlarında her 750 TL ve üzeri harcamaya 50 TL, toplam 500 TL ParaPuan; aynı gün aynı işyerinde yalnızca ilk işlem; ParaPuan 31 Ocak 2027'ye kadar kullanılır.",
+    "eklendi": "2026-12-04"
+   }
+  },
+  {
+   "ilgili": "banka:qnb",
+   "kurum": "QNB",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "qnb",
+    "name": "QNB",
+    "sub": "Kredi kartları · Miles&Smiles QNB",
+    "tur": "Kredi kartı",
+    "cover": {
+     "big": "500 TL ParaPuan",
+     "sub": "+ 1.250 Mil · tüm istasyonlarda",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "125 mil",
+    "det": "Miles&Smiles QNB ile her 750 TL+ şarjda · toplam 1.250 mil",
+    "st": [
+     "Tüm şarj istasyonları"
+    ],
+    "son": "31 Aralık",
+    "join": "Harcamadan önce MSSARJ yazıp 2273'e SMS, QNB Mobil → Kampanyalar ya da Çağrı Merkezi",
+    "link": "https://milesandsmilesqnb.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-1250ye-varan-mil-2104",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; Miles&Smiles QNB Kredi Kartı ile yurt içi elektrikli araç şarj istasyonlarında tek seferde her 750 TL ve üzeri harcamaya 125 Mil, müşteri başına en fazla 1.250 Mil; aynı gün aynı işyerindeki işlemlerden yalnızca ilki; ek kart harcamaları asıl kart sahibine sayılır; Miller ilk ekstreyle TK hesabına aktarılır.",
+    "eklendi": "2026-12-03"
+   }
+  },
+  {
+   "ilgili": "uygulama:rotawatt",
+   "kurum": "Rotawatt",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "rotawatt",
+    "name": "Rotawatt",
+    "sub": "Ortak şarj ve ödeme uygulaması"
+   },
+   "kayit": {
+    "big": "%20 indirim",
+    "kisa": "Her salı",
+    "det": "Her salı Rotawatt uygulamasından başlatılan şarjda · anlaşmalı ağlarda",
+    "st": [
+     "Zeplin",
+     "Voltgo",
+     "Checkpoint",
+     "Mercury Şarj",
+     "MyCharge",
+     "Tripy",
+     "Acropol Şarj",
+     "As Plus Şarj",
+     "Bölgem Mobilite",
+     "Çelikler Enerji",
+     "Econ",
+     "EvSolt",
+     "Greendrive",
+     "i-Şarj",
+     "KES",
+     "Meis Charge",
+     "Mithra Pod",
+     "MyPower",
+     "Promaster",
+     "Royal Şarj",
+     "Spectrum",
+     "Swapp",
+     "ŞarjPlus",
+     "Tam Şarj",
+     "TR Charge"
+    ],
+    "gunler": [
+     "sali"
+    ],
+    "son": "31 Aralık",
+    "join": "Rotawatt uygulamasından anlaşmalı markanın istasyonunda şarjı başlat, ödemeyi uygulamadan yap",
+    "link": "https://www.instagram.com/rotawatt/",
+    "bas": "2026-11-11",
+    "bit": "2026-12-31",
+    "kosul": "Yalnızca salı günleri, Rotawatt uygulaması üzerinden anlaşmalı markaların istasyonlarında başlatılıp ödenen şarjlarda %20 indirim; 31 Aralık 2026'ya kadar; indirim ödeme adımında otomatik uygulanır. Kaynak: Rotawatt uygulamasındaki kampanya sayfası (15 Kasım 2026, 25 marka) ve Rotawatt'ın resmi Instagram duyurusu. Ağların kendi indirimleriyle birleşip birleşmediği belirtilmemiş.",
+    "eklendi": "2026-11-14",
+    "fiyatlar": {
+     "kaynak": "Rotawatt uygulaması → kampanya sayfası",
+     "tarih": "2026-11-15",
+     "not": "Rotawatt uygulamasından başlatılan şarjda, ödeme adımında otomatik uygulanır",
+     "satirlar": [
+      {
+       "ag": "Acropol Şarj",
+       "ac": null,
+       "dc": [
+        13.88,
+        11.1
+       ]
+      },
+      {
+       "ag": "As Plus Şarj",
+       "ac": [
+        9.49,
+        7.59
+       ],
+       "dc": [
+        12.49,
+        9.99
+       ]
+      },
+      {
+       "ag": "Bölgem Mobilite",
+       "ac": [
+        9.59,
+        7.67
+       ],
+       "dc": [
+        12.39,
+        9.91
+       ]
+      },
+      {
+       "ag": "Checkpoint",
+       "ac": [
+        7.89,
+        6.31
+       ],
+       "dc": [
+        9.49,
+        7.59
+       ]
+      },
+      {
+       "ag": "Çelikler Enerji",
+       "ac": [
+        9.99,
+        7.99
+       ],
+       "dc": [
+        12.79,
+        10.23
+       ]
+      },
+      {
+       "ag": "Econ",
+       "ac": [
+        9.99,
+        7.99
+       ],
+       "dc": [
+        12.49,
+        9.99
+       ]
+      },
+      {
+       "ag": "EvSolt",
+       "ac": [
+        8.99,
+        7.19
+       ],
+       "dc": [
+        11.99,
+        9.59
+       ]
+      },
+      {
+       "ag": "Greendrive",
+       "ac": [
+        8.7,
+        6.96
+       ],
+       "dc": [
+        12.7,
+        10.16
+       ]
+      },
+      {
+       "ag": "i-Şarj",
+       "ac": [
+        9.98,
+        7.98
+       ],
+       "dc": [
+        13.49,
+        10.79
+       ]
+      },
+      {
+       "ag": "KES",
+       "ac": [
+        11,
+        8.8
+       ],
+       "dc": [
+        13,
+        10.4
+       ]
+      },
+      {
+       "ag": "Meis Charge",
+       "ac": [
+        9.5,
+        7.6
+       ],
+       "dc": [
+        12.9,
+        10.32
+       ]
+      },
+      {
+       "ag": "Mercury Şarj",
+       "ac": null,
+       "dc": [
+        13.49,
+        10.79
+       ]
+      },
+      {
+       "ag": "Mithra Pod",
+       "ac": null,
+       "dc": [
+        15.59,
+        12.47
+       ]
+      },
+      {
+       "ag": "MyCharge",
+       "ac": [
+        9.81,
+        7.85
+       ],
+       "dc": [
+        13,
+        10.4
+       ]
+      },
+      {
+       "ag": "MyPower",
+       "ac": [
+        11.5,
+        9.2
+       ],
+       "dc": [
+        13.6,
+        10.88
+       ]
+      },
+      {
+       "ag": "Promaster",
+       "ac": [
+        8.5,
+        6.8
+       ],
+       "dc": [
+        11.5,
+        9.2
+       ]
+      },
+      {
+       "ag": "Royal Şarj",
+       "ac": [
+        9.9,
+        7.92
+       ],
+       "dc": [
+        13.75,
+        11
+       ]
+      },
+      {
+       "ag": "Spectrum",
+       "ac": [
+        9.89,
+        7.91
+       ],
+       "dc": [
+        12.96,
+        10.37
+       ]
+      },
+      {
+       "ag": "Swapp",
+       "ac": [
+        8,
+        6.4
+       ],
+       "dc": [
+        10,
+        8
+       ]
+      },
+      {
+       "ag": "ŞarjPlus",
+       "ac": [
+        9.9,
+        7.92
+       ],
+       "dc": [
+        12.9,
+        10.32
+       ]
+      },
+      {
+       "ag": "Tam Şarj",
+       "ac": [
+        10.49,
+        8.39
+       ],
+       "dc": [
+        13.99,
+        11.19
+       ]
+      },
+      {
+       "ag": "TR Charge",
+       "ac": null,
+       "dc": [
+        13.5,
+        10.8
+       ]
+      },
+      {
+       "ag": "Tripy",
+       "ac": [
+        9.5,
+        7.6
+       ],
+       "dc": [
+        12.99,
+        10.39
+       ]
+      },
+      {
+       "ag": "Voltgo",
+       "ac": [
+        9.5,
+        7.6
+       ],
+       "dc": [
+        12.4,
+        9.92
+       ]
+      },
+      {
+       "ag": "Zeplin",
+       "ac": [
+        9.5,
+        7.6
+       ],
+       "dc": [
+        12,
+        9.6
+       ]
+      }
+     ]
+    },
+    "id": "rotawatt-sali"
+   }
+  },
+  {
+   "ilgili": "uygulama:shellrecharge",
+   "kurum": "Shell Recharge",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "shellrecharge",
+    "name": "Shell Recharge",
+    "sub": "Shell Recharge uygulaması"
+   },
+   "kayit": {
+    "big": "%50 bonus",
+    "kisa": "Garanti kartıyla",
+    "det": "Shell Recharge uygulamasıyla 500 TL+ şarjda (tek seferde ya da farklı günlerde)",
+    "st": [
+     "Shell Recharge"
+    ],
+    "kart": "garanti",
+    "son": "31 Aralık",
+    "join": "BonusFlaş'tan katıl + Shell Recharge uygulamasına kayıt",
+    "link": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-ozel-garanti-bbva-kredi-kartlari-ile-yaptiklari-sarjlamalarda-50-bonus-firsati.html",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026 (Shell'in resmi kampanya sayfası); Garanti BBVA kredi kartlarıyla (Bonus, Bonus Flexi, Bonus Genç, Money Bonus, Bonus Business, sanal ve ek kartlar; Altın Bonus ve Paracard hariç), Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden tek seferde ya da farklı günlerde 500 TL ve üzeri şarj; Garanti BBVA POS; müşteri başına toplam en fazla 750 TL bonus."
+   }
+  },
+  {
+   "ilgili": "uygulama:chargemate",
+   "kurum": "ChargeMate",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "chargemate",
+    "name": "ChargeMate",
+    "sub": "Çok ağlı şarj uygulaması"
+   },
+   "kayit": {
+    "big": "%20 → %25 → %30",
+    "kisa": "İlk 3 şarjda",
+    "det": "Aralık'taki ilk 3 şarjda kademeli indirim · 250 TL ve üzeri şarjlarda",
+    "st": [
+     "Zeplin",
+     "Powerşarj",
+     "Solargize",
+     "Doğuş Dijital Enerji",
+     "D Rect",
+     "Obişarj"
+    ],
+    "son": "31 Aralık",
+    "join": "ChargeMate uygulamasından şarjı başlat; kod gerekmez, indirim ödemede düşer",
+    "link": "https://apps.apple.com/app/id6502308076",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "1–31 Aralık 2026; yalnızca ChargeMate uygulamasından anlaşmalı markalarda (Zeplin Enerji, Powerşarj, Solargize, Doğuş Dijital, D Rect, Obişarj) başlatılan şarjlarda; 250 TL ve üzeri şarjlarda; 1. şarj %20 (en fazla 200 TL), 2. şarj %25 (en fazla 250 TL), 3. şarj %30 (en fazla 300 TL); 250 TL altı şarjlar kademeyi ilerletmez; 4. ve sonraki şarjlarda indirim yok; iade edilen şarj sayılmaz. Kaynak: ChargeMate uygulaması kampanya detayı (4 Aralık 2026).",
+    "eklendi": "2026-12-04"
+   }
+  },
+  {
+   "ilgili": "istasyon:esarj",
+   "kurum": "Eşarj",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "esarj",
+    "name": "Eşarj",
+    "cover": {
+     "big": "%10 Eşarj Puan",
+     "sub": "Allianz kasko sahiplerine",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%10 Eşarj Puan",
+    "kisa": "Allianz kasko",
+    "marka": "Allianz",
+    "det": "Allianz Elektrikli Araç Kasko sahiplerine, 400 TL+ şarjda · toplam 500 puan",
+    "son": "31 Aralık",
+    "link": "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html",
+    "bas": "2026-07-01",
+    "bit": "2026-12-31",
+    "kosul": "Her ay Allianz'ım'dan yeni kod alıp Eşarj Mobil'e tanımla; yalnızca Eşarj istasyonları",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:astor",
+   "kurum": "ASTOR Şarj",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "astor",
+    "name": "ASTOR Şarj",
+    "cover": {
+     "big": "DC 10,90 TL/kWh",
+     "sub": "AC 8,99 · 1 Ocak'tan itibaren DC 12,49 / AC 9,89",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "DC 10,90 TL/kWh",
+    "kisa": "Güncel uygulamada",
+    "det": "AC 8,99 TL/kWh · uygulamayı güncelleyen kullanıcılara, 31 Aralık'a kadar",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/astorsarj/",
+    "bas": "2026-11-01",
+    "bit": "2026-12-31",
+    "kosul": "Astor Şarj mobil uygulamasının güncel sürümüyle başlatılan şarjlarda AC 8,99 / DC 10,90 TL/kWh (liste fiyatı AC 9,89 / DC 13,99); 1 Kasım – 31 Aralık 2026. Kaynak: Astor Şarj resmi Instagram duyurusu (6 Kasım 2026), astorsarj.com.tr fiyatlandırma bölümü ve Astor uygulaması (kullanıcı teyidi, 15 Kasım 2026); 31 Aralık'a uzatma kullanıcı bildirimi (30 Kasım 2026).",
+    "herkese": true
+   }
+  },
+  {
+   "ilgili": "istasyon:trugo",
+   "kurum": "Trugo",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "trugo",
+    "name": "Trugo",
+    "cover": {
+     "big": "%20 indirim",
+     "sub": "Togg sahiplerine · DC",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%20 indirim",
+    "kisa": "Togg'a",
+    "arac": [
+     "Togg"
+    ],
+    "det": "Togg sahiplerine DC şarjda · autocharge ile uygun cihazlarda",
+    "son": "31 Aralık",
+    "join": "Trugo uygulamasında autocharge filtresini seçip uygun DC cihazlarda şarj et",
+    "link": "https://www.instagram.com/trugocharging/",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "Togg kullanıcılarına özel; Trugo istasyonlarında autocharge destekli uygun DC cihazlarda %20; 1–31 Aralık 2026. Kaynak: Trugo ve Togg'un resmi Instagram ortak duyurusu (3 Aralık 2026); Kullanıcı Trugo uygulamasında doğruladı (3 Aralık 2026).",
+    "eklendi": "2026-12-03"
+   }
+  },
+  {
+   "ilgili": "istasyon:zes",
+   "kurum": "ZES",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "zes",
+    "name": "ZES",
+    "cover": {
+     "big": "%15 indirim",
+     "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%15 indirim",
+    "kisa": "Vodafone Red",
+    "marka": "Vodafone",
+    "det": "Vodafone Red Premium ve Elite abonelerine · Happy kodu",
+    "son": "31 Aralık",
+    "link": "https://zes.net/tr/kampanyalar/vodafonered",
+    "bas": "2026-02-16",
+    "bit": "2026-12-31",
+    "kosul": "Yalnızca bireysel Vodafone Red Premium (ayda 2 kez) ve Red Elite (ayda 3 kez) müşterileri, Zes üyesi olmalı (misafir kullanıcı hariç). Kod Vodafone Happy'den alınır; her şarjdan önce Zes uygulamasında Profil > Kampanyalar > Kampanya Kodu Ekle ile tanımlanır; kod tek kullanımlık. Zes'in halka açık AC, DC ve HPC istasyonları; Solarşarj hariç. Taksitli/kredili ödemeyle kullanılamaz, diğer kampanya ve hediye çekleriyle birleşmez; stoklarla sınırlı.",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:zes",
+   "kurum": "ZES",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "zes",
+    "name": "ZES",
+    "cover": {
+     "big": "%15 indirim",
+     "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%15 indirim",
+    "kisa": "TAV Passport",
+    "marka": "TAV Passport",
+    "det": "TAV Passport müşterilerine · ayda 1, TAV Passport kodu",
+    "son": "31 Aralık",
+    "link": "https://zes.net/tr/kampanyalar/tavkampanyasi",
+    "bas": "2026-05-05",
+    "bit": "2026-12-31",
+    "kosul": "TAV Passport müşterileri; Zes üyesi olmalı (misafir ve kurumsal hariç). Kod Zes uygulamasında Profil > Kampanyalar > Kampanya Kodu Ekle ile bir kez tanımlanır, ayda bir kez %15 uygulanır. Zes'in halka açık AC, DC ve HPC istasyonları; Solarşarj hariç. Taksitli/kredili ödemeyle kullanılamaz; diğer kampanya ve hediye çekleriyle birleşmez.",
+    "eklendi": "2026-11-12",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:zes",
+   "kurum": "ZES",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "zes",
+    "name": "ZES",
+    "cover": {
+     "big": "%15 indirim",
+     "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%15 nakit iade",
+    "kisa": "Vodafone Pay",
+    "marka": "Vodafone",
+    "det": "Vodafone Pay kartla ödemede · toplam 500 TL",
+    "son": "31 Aralık",
+    "link": "https://zes.net/tr/kampanyalar/vodafonepay",
+    "bas": "2026-07-24",
+    "bit": "2026-12-31",
+    "join": "Harcamadan önce Vodafone Pay › Kampanyalar › Kampanyaya Katıl",
+    "kosul": "Zes istasyonlarında Vodafone Pay fiziksel veya sanal kartla yapılan harcamaların %15'i nakit iade; kullanıcı başına toplam en fazla 500 TL. Katılım talebinden önceki harcamalar kapsam dışı. İade anında aktif Vodafone Pay Kartı olmalı. Vodafone Pay'deki diğer kart kampanyalarıyla birleşmez.",
+    "eklendi": "2026-11-12",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:zes",
+   "kurum": "ZES",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "zes",
+    "name": "ZES",
+    "cover": {
+     "big": "%15 indirim",
+     "sub": "Vodafone Red, TAV Passport ve Vodafone Pay'e özel",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "30 kWh şarj hediyesi",
+    "kisa": "Metro alışverişine",
+    "marka": "Metro Market",
+    "det": "Seçili Metro Market'lerde 5.000 TL alışverişe · ayda 1 kupon",
+    "son": "31 Aralık",
+    "link": "https://zes.net/tr/kampanyalar/metrokampanyasi",
+    "bas": "2026-10-30",
+    "bit": "2026-12-31",
+    "join": "Kupon kodunu mağazanın kasa şefliğinden al, Zes uygulamasına ekle ve şarj başlatma ekranında seç",
+    "kosul": "Metro Market Nilüfer, Kepez, Mersin, Kozyatağı ve Güneşli mağazalarında alkol ve tütün hariç 5.000 TL alışverişe 30 kWh şarj kuponu; kişi başı ayda en fazla 1 kod (Ekim, Kasım, Aralık ayrı). Kupon şarj başlamadan önce seçilir, tek şarjda geçerli, 31.12.2026'ya kadar kullanılır. Yalnızca Zes'in halka açık istasyonları; ağdaki diğer operatörler, Zes Kart ve Autocharge hariç. Diğer kupon, çek ve puanlarla birleşmez.",
+    "iller": [
+     "Bursa",
+     "Antalya",
+     "Mersin",
+     "İstanbul"
+    ],
+    "eklendi": "2026-11-13",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:otopriz",
+   "kurum": "Otopriz",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "otopriz",
+    "name": "Otopriz",
+    "cover": {
+     "big": "%30 indirim",
+     "sub": "45 ilde 94 seçili istasyonda",
+     "son": "31 Aralık"
+    },
+    "istasyon_listesi": [
+     {
+      "il": "Adana",
+      "yerler": [
+       [
+        "Akkaya Petrol",
+        "Pozantı"
+       ],
+       [
+        "Akün Dinlenme Tesisi",
+        "Pozantı"
+       ],
+       [
+        "Eroğlu Petrol",
+        "Pozantı"
+       ],
+       [
+        "01 OTO AVM",
+        "Sarıçam"
+       ],
+       [
+        "Serine Petrol",
+        "Seyhan"
+       ],
+       [
+        "Yusuf Tunç Petrol",
+        "Seyhan"
+       ],
+       [
+        "Girne Bulvarı",
+        "Yüreğir"
+       ],
+       [
+        "Hamay Tarım",
+        "Yüreğir"
+       ]
+      ]
+     },
+     {
+      "il": "Adıyaman",
+      "yerler": [
+       [
+        "Aryon Altınşehir AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Aksaray",
+      "yerler": [
+       [
+        "Eraltınlar Petrol TP",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Amasya",
+      "yerler": [
+       [
+        "ÇTN Akaryakıt",
+        "Merzifon"
+       ],
+       [
+        "Yolpınar",
+        "Suluova"
+       ],
+       [
+        "Başak Petrol",
+        "Taşova"
+       ]
+      ]
+     },
+     {
+      "il": "Ankara",
+      "yerler": [
+       [
+        "İlci Otel",
+        "Çankaya"
+       ],
+       [
+        "Doğan Buyruk Ankara",
+        "Gölbaşı"
+       ],
+       [
+        "Çıtır Simit",
+        "Yenimahalle"
+       ],
+       [
+        "Mega Bulvar İş Merkezi",
+        "Yenimahalle"
+       ],
+       [
+        "Vega Cadde AVM",
+        "Yenimahalle"
+       ]
+      ]
+     },
+     {
+      "il": "Antalya",
+      "yerler": [
+       [
+        "Termo Petrol",
+        "Döşemealtı"
+       ],
+       [
+        "Gazipark Airport AVM",
+        "Gazipaşa"
+       ]
+      ]
+     },
+     {
+      "il": "Aydın",
+      "yerler": [
+       [
+        "ANG Akaryakıt",
+        "Nazilli"
+       ]
+      ]
+     },
+     {
+      "il": "Balıkesir",
+      "yerler": [
+       [
+        "Highway Otel",
+        "Burhaniye"
+       ],
+       [
+        "Toyota Plaza Kuzen",
+        "Edremit"
+       ],
+       [
+        "Tellioğlu Dinlenme Tesisleri",
+        "Karesi"
+       ]
+      ]
+     },
+     {
+      "il": "Batman",
+      "yerler": [
+       [
+        "HFC Meidan",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bingöl",
+      "yerler": [
+       [
+        "Miliamall AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bitlis",
+      "yerler": [
+       [
+        "Seyr-i Cevaz",
+        "Adilcevaz"
+       ],
+       [
+        "Doğu Pasifik",
+        "Güroymak"
+       ]
+      ]
+     },
+     {
+      "il": "Bursa",
+      "yerler": [
+       [
+        "NGS Dinlenme Tesisi",
+        "M.Kemalpaşa"
+       ],
+       [
+        "Bulvar Özlüce AVM",
+        "Nilüfer"
+       ]
+      ]
+     },
+     {
+      "il": "Diyarbakır",
+      "yerler": [
+       [
+        "Diclekent Petrol",
+        "Kayapınar"
+       ],
+       [
+        "Eryıl Akaryakıt",
+        "Sur"
+       ]
+      ]
+     },
+     {
+      "il": "Düzce",
+      "yerler": [
+       [
+        "Özenler Otomotiv",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Edirne",
+      "yerler": [
+       [
+        "Bendis AVM",
+        "Keşan"
+       ]
+      ]
+     },
+     {
+      "il": "Erzurum",
+      "yerler": [
+       [
+        "Adil Cam",
+        "Yakutiye"
+       ]
+      ]
+     },
+     {
+      "il": "Hakkâri",
+      "yerler": [
+       [
+        "Depin",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Isparta",
+      "yerler": [
+       [
+        "İyaş Bulvar AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "İstanbul",
+      "yerler": [
+       [
+        "Ramada Florya",
+        "Bakırköy"
+       ],
+       [
+        "Közkanat",
+        "Çekmeköy"
+       ],
+       [
+        "Hani Cağ Kebap",
+        "Maltepe"
+       ],
+       [
+        "Meydan Otopark",
+        "Zeytinburnu"
+       ]
+      ]
+     },
+     {
+      "il": "İzmir",
+      "yerler": [
+       [
+        "Chekich Ayakkabı",
+        "Bornova"
+       ]
+      ]
+     },
+     {
+      "il": "Kırşehir",
+      "yerler": [
+       [
+        "Doğan Buyruk",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Kocaeli",
+      "yerler": [
+       [
+        "Akgünler Otomotiv",
+        "İzmit"
+       ]
+      ]
+     },
+     {
+      "il": "Konya",
+      "yerler": [
+       [
+        "AKF Sosyal Tesisleri",
+        "Karatay"
+       ],
+       [
+        "Konya Ticaret Merkezi",
+        "Karatay"
+       ]
+      ]
+     },
+     {
+      "il": "Mersin",
+      "yerler": [
+       [
+        "FN Tarım",
+        "Silifke"
+       ],
+       [
+        "Akdemirler Petrol",
+        "Tarsus"
+       ],
+       [
+        "Şahin Otomotiv",
+        "Tarsus"
+       ]
+      ]
+     },
+     {
+      "il": "Muğla",
+      "yerler": [
+       [
+        "IRZ Akaryakıt",
+        "Ula"
+       ]
+      ]
+     },
+     {
+      "il": "Muş",
+      "yerler": [
+       [
+        "Petlas",
+        "Bulanık"
+       ],
+       [
+        "Diyar Petrol",
+        "Hasköy"
+       ],
+       [
+        "Global Otel",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Samsun",
+      "yerler": [
+       [
+        "Gönül Bahçem",
+        "Terme"
+       ]
+      ]
+     },
+     {
+      "il": "Siirt",
+      "yerler": [
+       [
+        "Palmiyem Otel",
+        "Baykan"
+       ],
+       [
+        "Otogar",
+        "Kurtalan"
+       ],
+       [
+        "Andera Park AVM",
+        "Merkez"
+       ],
+       [
+        "Tillo Belediyesi",
+        "Tillo"
+       ]
+      ]
+     },
+     {
+      "il": "Sinop",
+      "yerler": [
+       [
+        "The Liora Hotel",
+        "Boyabat"
+       ]
+      ]
+     },
+     {
+      "il": "Sivas",
+      "yerler": [
+       [
+        "Ekenler Petrol",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Şanlıurfa",
+      "yerler": [
+       [
+        "Belediye Sosyal Tesisleri",
+        "Suruç"
+       ]
+      ]
+     },
+     {
+      "il": "Tekirdağ",
+      "yerler": [
+       [
+        "Eriş Un Dinlenme Tesisleri",
+        "Çorlu"
+       ]
+      ]
+     },
+     {
+      "il": "Tokat",
+      "yerler": [
+       [
+        "Müşüroğlu Petrol",
+        "Pazar"
+       ],
+       [
+        "Coşaroğulları",
+        "Merkez"
+       ],
+       [
+        "Yeşil Vadi Restaurant",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Van",
+      "yerler": [
+       [
+        "7 Kıta Yanar Petrol",
+        "Erciş"
+       ],
+       [
+        "Akdamar Restaurant",
+        "Gevaş"
+       ],
+       [
+        "Gözegir Petrol",
+        "Gevaş"
+       ],
+       [
+        "Çavuştepe Petrol",
+        "Gürpınar"
+       ],
+       [
+        "Kandahar Petrol",
+        "Muradiye"
+       ],
+       [
+        "Castrol",
+        "Tuşba"
+       ]
+      ]
+     },
+     {
+      "il": "Yozgat",
+      "yerler": [
+       [
+        "Şahan Petrol",
+        "Yerköy"
+       ]
+      ]
+     },
+     {
+      "il": "Zonguldak",
+      "yerler": [
+       [
+        "Coşkunoğlu Kasap",
+        "Ereğli"
+       ]
+      ]
+     }
+    ]
+   },
+   "kayit": {
+    "big": "DC'de %26 indirim",
+    "kisa": "31 Aralık'ta",
+    "herkese": true,
+    "det": "Tüm Otopriz DC istasyonlarında 31 Aralık'ta %26 (13,90 → 10,29 TL/kWh; Adana'da %27 → 10,15)",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+    "bas": "2026-12-31",
+    "bit": "2026-12-31",
+    "kosul": "31 Aralık 2026 günü tüm Otopriz DC şarj istasyonlarında %26 indirim (Adana'daki DC istasyonlarda %27). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+    "eklendi": "2026-12-30"
+   }
+  },
+  {
+   "ilgili": "istasyon:otopriz",
+   "kurum": "Otopriz",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "otopriz",
+    "name": "Otopriz",
+    "cover": {
+     "big": "%30 indirim",
+     "sub": "45 ilde 94 seçili istasyonda",
+     "son": "31 Aralık"
+    },
+    "istasyon_listesi": [
+     {
+      "il": "Adana",
+      "yerler": [
+       [
+        "Akkaya Petrol",
+        "Pozantı"
+       ],
+       [
+        "Akün Dinlenme Tesisi",
+        "Pozantı"
+       ],
+       [
+        "Eroğlu Petrol",
+        "Pozantı"
+       ],
+       [
+        "01 OTO AVM",
+        "Sarıçam"
+       ],
+       [
+        "Serine Petrol",
+        "Seyhan"
+       ],
+       [
+        "Yusuf Tunç Petrol",
+        "Seyhan"
+       ],
+       [
+        "Girne Bulvarı",
+        "Yüreğir"
+       ],
+       [
+        "Hamay Tarım",
+        "Yüreğir"
+       ]
+      ]
+     },
+     {
+      "il": "Adıyaman",
+      "yerler": [
+       [
+        "Aryon Altınşehir AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Aksaray",
+      "yerler": [
+       [
+        "Eraltınlar Petrol TP",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Amasya",
+      "yerler": [
+       [
+        "ÇTN Akaryakıt",
+        "Merzifon"
+       ],
+       [
+        "Yolpınar",
+        "Suluova"
+       ],
+       [
+        "Başak Petrol",
+        "Taşova"
+       ]
+      ]
+     },
+     {
+      "il": "Ankara",
+      "yerler": [
+       [
+        "İlci Otel",
+        "Çankaya"
+       ],
+       [
+        "Doğan Buyruk Ankara",
+        "Gölbaşı"
+       ],
+       [
+        "Çıtır Simit",
+        "Yenimahalle"
+       ],
+       [
+        "Mega Bulvar İş Merkezi",
+        "Yenimahalle"
+       ],
+       [
+        "Vega Cadde AVM",
+        "Yenimahalle"
+       ]
+      ]
+     },
+     {
+      "il": "Antalya",
+      "yerler": [
+       [
+        "Termo Petrol",
+        "Döşemealtı"
+       ],
+       [
+        "Gazipark Airport AVM",
+        "Gazipaşa"
+       ]
+      ]
+     },
+     {
+      "il": "Aydın",
+      "yerler": [
+       [
+        "ANG Akaryakıt",
+        "Nazilli"
+       ]
+      ]
+     },
+     {
+      "il": "Balıkesir",
+      "yerler": [
+       [
+        "Highway Otel",
+        "Burhaniye"
+       ],
+       [
+        "Toyota Plaza Kuzen",
+        "Edremit"
+       ],
+       [
+        "Tellioğlu Dinlenme Tesisleri",
+        "Karesi"
+       ]
+      ]
+     },
+     {
+      "il": "Batman",
+      "yerler": [
+       [
+        "HFC Meidan",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bingöl",
+      "yerler": [
+       [
+        "Miliamall AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bitlis",
+      "yerler": [
+       [
+        "Seyr-i Cevaz",
+        "Adilcevaz"
+       ],
+       [
+        "Doğu Pasifik",
+        "Güroymak"
+       ]
+      ]
+     },
+     {
+      "il": "Bursa",
+      "yerler": [
+       [
+        "NGS Dinlenme Tesisi",
+        "M.Kemalpaşa"
+       ],
+       [
+        "Bulvar Özlüce AVM",
+        "Nilüfer"
+       ]
+      ]
+     },
+     {
+      "il": "Diyarbakır",
+      "yerler": [
+       [
+        "Diclekent Petrol",
+        "Kayapınar"
+       ],
+       [
+        "Eryıl Akaryakıt",
+        "Sur"
+       ]
+      ]
+     },
+     {
+      "il": "Düzce",
+      "yerler": [
+       [
+        "Özenler Otomotiv",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Edirne",
+      "yerler": [
+       [
+        "Bendis AVM",
+        "Keşan"
+       ]
+      ]
+     },
+     {
+      "il": "Erzurum",
+      "yerler": [
+       [
+        "Adil Cam",
+        "Yakutiye"
+       ]
+      ]
+     },
+     {
+      "il": "Hakkâri",
+      "yerler": [
+       [
+        "Depin",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Isparta",
+      "yerler": [
+       [
+        "İyaş Bulvar AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "İstanbul",
+      "yerler": [
+       [
+        "Ramada Florya",
+        "Bakırköy"
+       ],
+       [
+        "Közkanat",
+        "Çekmeköy"
+       ],
+       [
+        "Hani Cağ Kebap",
+        "Maltepe"
+       ],
+       [
+        "Meydan Otopark",
+        "Zeytinburnu"
+       ]
+      ]
+     },
+     {
+      "il": "İzmir",
+      "yerler": [
+       [
+        "Chekich Ayakkabı",
+        "Bornova"
+       ]
+      ]
+     },
+     {
+      "il": "Kırşehir",
+      "yerler": [
+       [
+        "Doğan Buyruk",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Kocaeli",
+      "yerler": [
+       [
+        "Akgünler Otomotiv",
+        "İzmit"
+       ]
+      ]
+     },
+     {
+      "il": "Konya",
+      "yerler": [
+       [
+        "AKF Sosyal Tesisleri",
+        "Karatay"
+       ],
+       [
+        "Konya Ticaret Merkezi",
+        "Karatay"
+       ]
+      ]
+     },
+     {
+      "il": "Mersin",
+      "yerler": [
+       [
+        "FN Tarım",
+        "Silifke"
+       ],
+       [
+        "Akdemirler Petrol",
+        "Tarsus"
+       ],
+       [
+        "Şahin Otomotiv",
+        "Tarsus"
+       ]
+      ]
+     },
+     {
+      "il": "Muğla",
+      "yerler": [
+       [
+        "IRZ Akaryakıt",
+        "Ula"
+       ]
+      ]
+     },
+     {
+      "il": "Muş",
+      "yerler": [
+       [
+        "Petlas",
+        "Bulanık"
+       ],
+       [
+        "Diyar Petrol",
+        "Hasköy"
+       ],
+       [
+        "Global Otel",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Samsun",
+      "yerler": [
+       [
+        "Gönül Bahçem",
+        "Terme"
+       ]
+      ]
+     },
+     {
+      "il": "Siirt",
+      "yerler": [
+       [
+        "Palmiyem Otel",
+        "Baykan"
+       ],
+       [
+        "Otogar",
+        "Kurtalan"
+       ],
+       [
+        "Andera Park AVM",
+        "Merkez"
+       ],
+       [
+        "Tillo Belediyesi",
+        "Tillo"
+       ]
+      ]
+     },
+     {
+      "il": "Sinop",
+      "yerler": [
+       [
+        "The Liora Hotel",
+        "Boyabat"
+       ]
+      ]
+     },
+     {
+      "il": "Sivas",
+      "yerler": [
+       [
+        "Ekenler Petrol",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Şanlıurfa",
+      "yerler": [
+       [
+        "Belediye Sosyal Tesisleri",
+        "Suruç"
+       ]
+      ]
+     },
+     {
+      "il": "Tekirdağ",
+      "yerler": [
+       [
+        "Eriş Un Dinlenme Tesisleri",
+        "Çorlu"
+       ]
+      ]
+     },
+     {
+      "il": "Tokat",
+      "yerler": [
+       [
+        "Müşüroğlu Petrol",
+        "Pazar"
+       ],
+       [
+        "Coşaroğulları",
+        "Merkez"
+       ],
+       [
+        "Yeşil Vadi Restaurant",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Van",
+      "yerler": [
+       [
+        "7 Kıta Yanar Petrol",
+        "Erciş"
+       ],
+       [
+        "Akdamar Restaurant",
+        "Gevaş"
+       ],
+       [
+        "Gözegir Petrol",
+        "Gevaş"
+       ],
+       [
+        "Çavuştepe Petrol",
+        "Gürpınar"
+       ],
+       [
+        "Kandahar Petrol",
+        "Muradiye"
+       ],
+       [
+        "Castrol",
+        "Tuşba"
+       ]
+      ]
+     },
+     {
+      "il": "Yozgat",
+      "yerler": [
+       [
+        "Şahan Petrol",
+        "Yerköy"
+       ]
+      ]
+     },
+     {
+      "il": "Zonguldak",
+      "yerler": [
+       [
+        "Coşkunoğlu Kasap",
+        "Ereğli"
+       ]
+      ]
+     }
+    ]
+   },
+   "kayit": {
+    "big": "%30 indirim",
+    "kisa": "Seçili istasyonlarda",
+    "det": "45 ilde 94 seçili istasyonda · AC ve DC · kod gerekmez, faturaya otomatik yansır",
+    "son": "31 Aralık",
+    "link": "https://otopriz.com.tr/kampanyalar/indirimli-istasyonlar/kampanya-detaylari",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "Yalnızca Otopriz'in listesindeki 94 istasyonda (45 il); AC ve DC; bireysel ve kurumsal işlemler; 31 Aralık 2026 23:59'a kadar, sonra standart tarife. Otopriz'e göre diğer kampanya ve indirimlerle birleştirilemez. Aralık listesi data/secili_istasyonlar.json'da (1 Aralık 2026'da resmi sayfayla karşılaştırıldı).",
+    "herkese": true,
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "istasyon:otopriz",
+   "kurum": "Otopriz",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "otopriz",
+    "name": "Otopriz",
+    "cover": {
+     "big": "%30 indirim",
+     "sub": "45 ilde 94 seçili istasyonda",
+     "son": "31 Aralık"
+    },
+    "istasyon_listesi": [
+     {
+      "il": "Adana",
+      "yerler": [
+       [
+        "Akkaya Petrol",
+        "Pozantı"
+       ],
+       [
+        "Akün Dinlenme Tesisi",
+        "Pozantı"
+       ],
+       [
+        "Eroğlu Petrol",
+        "Pozantı"
+       ],
+       [
+        "01 OTO AVM",
+        "Sarıçam"
+       ],
+       [
+        "Serine Petrol",
+        "Seyhan"
+       ],
+       [
+        "Yusuf Tunç Petrol",
+        "Seyhan"
+       ],
+       [
+        "Girne Bulvarı",
+        "Yüreğir"
+       ],
+       [
+        "Hamay Tarım",
+        "Yüreğir"
+       ]
+      ]
+     },
+     {
+      "il": "Adıyaman",
+      "yerler": [
+       [
+        "Aryon Altınşehir AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Aksaray",
+      "yerler": [
+       [
+        "Eraltınlar Petrol TP",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Amasya",
+      "yerler": [
+       [
+        "ÇTN Akaryakıt",
+        "Merzifon"
+       ],
+       [
+        "Yolpınar",
+        "Suluova"
+       ],
+       [
+        "Başak Petrol",
+        "Taşova"
+       ]
+      ]
+     },
+     {
+      "il": "Ankara",
+      "yerler": [
+       [
+        "İlci Otel",
+        "Çankaya"
+       ],
+       [
+        "Doğan Buyruk Ankara",
+        "Gölbaşı"
+       ],
+       [
+        "Çıtır Simit",
+        "Yenimahalle"
+       ],
+       [
+        "Mega Bulvar İş Merkezi",
+        "Yenimahalle"
+       ],
+       [
+        "Vega Cadde AVM",
+        "Yenimahalle"
+       ]
+      ]
+     },
+     {
+      "il": "Antalya",
+      "yerler": [
+       [
+        "Termo Petrol",
+        "Döşemealtı"
+       ],
+       [
+        "Gazipark Airport AVM",
+        "Gazipaşa"
+       ]
+      ]
+     },
+     {
+      "il": "Aydın",
+      "yerler": [
+       [
+        "ANG Akaryakıt",
+        "Nazilli"
+       ]
+      ]
+     },
+     {
+      "il": "Balıkesir",
+      "yerler": [
+       [
+        "Highway Otel",
+        "Burhaniye"
+       ],
+       [
+        "Toyota Plaza Kuzen",
+        "Edremit"
+       ],
+       [
+        "Tellioğlu Dinlenme Tesisleri",
+        "Karesi"
+       ]
+      ]
+     },
+     {
+      "il": "Batman",
+      "yerler": [
+       [
+        "HFC Meidan",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bingöl",
+      "yerler": [
+       [
+        "Miliamall AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Bitlis",
+      "yerler": [
+       [
+        "Seyr-i Cevaz",
+        "Adilcevaz"
+       ],
+       [
+        "Doğu Pasifik",
+        "Güroymak"
+       ]
+      ]
+     },
+     {
+      "il": "Bursa",
+      "yerler": [
+       [
+        "NGS Dinlenme Tesisi",
+        "M.Kemalpaşa"
+       ],
+       [
+        "Bulvar Özlüce AVM",
+        "Nilüfer"
+       ]
+      ]
+     },
+     {
+      "il": "Diyarbakır",
+      "yerler": [
+       [
+        "Diclekent Petrol",
+        "Kayapınar"
+       ],
+       [
+        "Eryıl Akaryakıt",
+        "Sur"
+       ]
+      ]
+     },
+     {
+      "il": "Düzce",
+      "yerler": [
+       [
+        "Özenler Otomotiv",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Edirne",
+      "yerler": [
+       [
+        "Bendis AVM",
+        "Keşan"
+       ]
+      ]
+     },
+     {
+      "il": "Erzurum",
+      "yerler": [
+       [
+        "Adil Cam",
+        "Yakutiye"
+       ]
+      ]
+     },
+     {
+      "il": "Hakkâri",
+      "yerler": [
+       [
+        "Depin",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Isparta",
+      "yerler": [
+       [
+        "İyaş Bulvar AVM",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "İstanbul",
+      "yerler": [
+       [
+        "Ramada Florya",
+        "Bakırköy"
+       ],
+       [
+        "Közkanat",
+        "Çekmeköy"
+       ],
+       [
+        "Hani Cağ Kebap",
+        "Maltepe"
+       ],
+       [
+        "Meydan Otopark",
+        "Zeytinburnu"
+       ]
+      ]
+     },
+     {
+      "il": "İzmir",
+      "yerler": [
+       [
+        "Chekich Ayakkabı",
+        "Bornova"
+       ]
+      ]
+     },
+     {
+      "il": "Kırşehir",
+      "yerler": [
+       [
+        "Doğan Buyruk",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Kocaeli",
+      "yerler": [
+       [
+        "Akgünler Otomotiv",
+        "İzmit"
+       ]
+      ]
+     },
+     {
+      "il": "Konya",
+      "yerler": [
+       [
+        "AKF Sosyal Tesisleri",
+        "Karatay"
+       ],
+       [
+        "Konya Ticaret Merkezi",
+        "Karatay"
+       ]
+      ]
+     },
+     {
+      "il": "Mersin",
+      "yerler": [
+       [
+        "FN Tarım",
+        "Silifke"
+       ],
+       [
+        "Akdemirler Petrol",
+        "Tarsus"
+       ],
+       [
+        "Şahin Otomotiv",
+        "Tarsus"
+       ]
+      ]
+     },
+     {
+      "il": "Muğla",
+      "yerler": [
+       [
+        "IRZ Akaryakıt",
+        "Ula"
+       ]
+      ]
+     },
+     {
+      "il": "Muş",
+      "yerler": [
+       [
+        "Petlas",
+        "Bulanık"
+       ],
+       [
+        "Diyar Petrol",
+        "Hasköy"
+       ],
+       [
+        "Global Otel",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Samsun",
+      "yerler": [
+       [
+        "Gönül Bahçem",
+        "Terme"
+       ]
+      ]
+     },
+     {
+      "il": "Siirt",
+      "yerler": [
+       [
+        "Palmiyem Otel",
+        "Baykan"
+       ],
+       [
+        "Otogar",
+        "Kurtalan"
+       ],
+       [
+        "Andera Park AVM",
+        "Merkez"
+       ],
+       [
+        "Tillo Belediyesi",
+        "Tillo"
+       ]
+      ]
+     },
+     {
+      "il": "Sinop",
+      "yerler": [
+       [
+        "The Liora Hotel",
+        "Boyabat"
+       ]
+      ]
+     },
+     {
+      "il": "Sivas",
+      "yerler": [
+       [
+        "Ekenler Petrol",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Şanlıurfa",
+      "yerler": [
+       [
+        "Belediye Sosyal Tesisleri",
+        "Suruç"
+       ]
+      ]
+     },
+     {
+      "il": "Tekirdağ",
+      "yerler": [
+       [
+        "Eriş Un Dinlenme Tesisleri",
+        "Çorlu"
+       ]
+      ]
+     },
+     {
+      "il": "Tokat",
+      "yerler": [
+       [
+        "Müşüroğlu Petrol",
+        "Pazar"
+       ],
+       [
+        "Coşaroğulları",
+        "Merkez"
+       ],
+       [
+        "Yeşil Vadi Restaurant",
+        "Merkez"
+       ]
+      ]
+     },
+     {
+      "il": "Van",
+      "yerler": [
+       [
+        "7 Kıta Yanar Petrol",
+        "Erciş"
+       ],
+       [
+        "Akdamar Restaurant",
+        "Gevaş"
+       ],
+       [
+        "Gözegir Petrol",
+        "Gevaş"
+       ],
+       [
+        "Çavuştepe Petrol",
+        "Gürpınar"
+       ],
+       [
+        "Kandahar Petrol",
+        "Muradiye"
+       ],
+       [
+        "Castrol",
+        "Tuşba"
+       ]
+      ]
+     },
+     {
+      "il": "Yozgat",
+      "yerler": [
+       [
+        "Şahan Petrol",
+        "Yerköy"
+       ]
+      ]
+     },
+     {
+      "il": "Zonguldak",
+      "yerler": [
+       [
+        "Coşkunoğlu Kasap",
+        "Ereğli"
+       ]
+      ]
+     }
+    ]
+   },
+   "kayit": {
+    "big": "Obilet indirim kodu",
+    "kisa": "500 TL+ şarja",
+    "marka": "Obilet",
+    "herkese": false,
+    "det": "Tek seferde 500 TL+ şarja ertesi gün SMS ile Obilet kodu · uçakta 100 TL, otelde 4.500 TL'ye, araç kiralamada 600 TL'ye varan",
+    "son": "31 Aralık",
+    "join": "Otopriz uygulamasındaki kampanya duyurusundan 'Kampanyaya Katıl', ardından tek seferde 500 TL+ şarj ve aynı gün ödeme",
+    "link": "https://otopriz.com.tr/kampanyalar/otopriz-obilet-kampanyasi/kampanya-detaylari",
+    "bas": "2026-09-18",
+    "bit": "2026-12-31",
+    "kosul": "18 Eylül–31 Aralık 2026; tek seferde 500 TL ve üzeri şarj, ödeme aynı gün; kod ertesi gün SMS ile gelir, 31.12.2026'ya kadar Obilet mobil uygulamasında seçili uçak (alt limitsiz 100 TL), otel (1.500 TL'den itibaren 300–4.500 TL) ve araç kiralama (1.000 TL'den itibaren 250–600 TL) işlemlerinde; tek kullanımlık, başka kampanyayla birleşmez; iptal/iade işlemler hariç.",
+    "eklendi": "2026-12-02"
+   }
+  },
+  {
+   "ilgili": "istasyon:ovolt",
+   "kurum": "Ovolt",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "ovolt",
+    "name": "Ovolt",
+    "cover": {
+     "big": "50 TL VoltPuan",
+     "sub": "Her 400 TL+ şarja · Ovolt27 koduyla",
+     "son": "3 Ocak"
+    }
+   },
+   "kayit": {
+    "big": "50 TL VoltPuan",
+    "kisa": "Yeni üyeye",
+    "det": "Ovolt uygulamasına ilk kez üye olanlara · tek şarjda kullanılır",
+    "son": "31 Aralık",
+    "link": "https://ovolt.com.tr/duyurular/1/8",
+    "bas": "2026-10-15",
+    "bit": "2026-12-31",
+    "join": "Ovolt uygulamasına ilk kez üye ol, puan anında tanımlanır",
+    "kosul": "Her kullanıcı ve telefon numarası bir kez; şarj veya harcama şartı yok. VoltPuan tek şarj işleminde ve tek seferde kullanılır, 50 TL'nin altında kalan bakiye iade edilmez; 31 Ocak 2027 23:59'a kadar geçerli. Yalnızca Ovolt istasyonlarında; diğer kampanya ve puanlarla birleşmez.",
+    "eklendi": "2026-11-12",
+    "herkese": false
+   }
+  },
+  {
+   "ilgili": "istasyon:shell",
+   "kurum": "Shell Recharge",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "shell",
+    "name": "Shell Recharge",
+    "cover": {
+     "big": "Gece %20'ye varan",
+     "sub": "22:00–04:59 · DC 10,99 TL/kWh'den başlayan",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "Gece tarifesi",
+    "kisa": "22:00–04:59",
+    "herkese": true,
+    "det": "Aralık'ta 22:00–04:59 arası 34 ilde 130'dan fazla istasyonda DC'de %20'ye varan indirim; gece fiyatı istasyona göre 10,99–13,99 TL",
+    "son": "31 Aralık",
+    "link": "https://www.shell.com.tr/suruculer/shell-recharge-turkiye/fiyat-tarifesi.html",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "Shell Recharge Aralık 2026 gece tarifesi: 22:00–04:59 arasında başlatılan DC şarjlarda, istasyona göre gündüz fiyatı 13,99–16,99 olan tarife gece 10,99–13,99 TL/kWh. Geçerli istasyonlar ve fiyatları: data/saatli_tarife.json → shell (harita istasyon bazında gösterir). Garanti BBVA kartlarıyla ek %50 bonus kampanyasıyla birleşir. Shell: eklenen ya da çıkarılan istasyonlar olabilir, şarjdan önce uygulamadan kontrol edin. Kaynak: Shell Recharge uygulaması (kullanıcı kontrolü, 14 Aralık 2026).",
+    "eklendi": "2026-12-14"
+   }
+  },
+  {
+   "ilgili": "istasyon:varr",
+   "kurum": "Varr",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "varr",
+    "name": "Varr",
+    "cover": {
+     "big": "DC 9,90 TL/kWh",
+     "sub": "31 Aralık – 1 Ocak · tüm DC istasyonlarında",
+     "son": "1 Ocak"
+    }
+   },
+   "kayit": {
+    "big": "DC 9,90 TL/kWh",
+    "kisa": "Seçili istasyonlarda",
+    "herkese": true,
+    "det": "Seçili 19 istasyonda DC şarj AC fiyatına · yıl sonuna kadar (liste DC 14,90)",
+    "son": "31 Aralık",
+    "link": "https://varr.com.tr/tr/kampanyaniz-varr-92",
+    "bas": "2026-12-01",
+    "bit": "2026-12-31",
+    "kosul": "Yıl sonuna (31 Aralık 2026) kadar yalnızca listedeki istasyonlarda DC şarj 9,90 TL/kWh (AC fiyatı): İzmir: L'aura Garden İAOSB, Büyüksoylu Otomotiv, Sahra Sultan, Altınyunus Otel DC, Oğuzhan Özkaya Eğitim Kurumları, B.Equine Range Hotel & Riding Club; Samsun: Sevgi Cafe, Samulaş Büyük Cami Yeraltı Otoparkı; Aydın: MAIA Luxury Beach Hotel, Aymira Hotel & Spa; Ankara: Yaşar Centre; Bolu: Hampton By Hilton Bolu; Denizli: Hampton By Hilton Denizli; Sakarya: Rest&More by Dedeman Sakarya Erenler; Antalya: Karabelen - Fettahoğlu Ulu Zeytin; Fethiye: Ölüdeniz Manzara Hotel; Akhisar: Bod-Room Petrol Akhisar; Nevşehir: Mustafa Cappadocia Resort; Niğde: Çetin ve Akifoğulları Tarım. Kaynak: varr.com.tr 'Kampanyanız varr!' duyurusu ve kampanya görseli (23 Aralık 2026'da güncellenmiş).",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "istasyon:wat",
+   "kurum": "WAT Mobilite",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "wat",
+    "name": "WAT Mobilite",
+    "cover": {
+     "big": "Her salı %10",
+     "sub": "WAT istasyonlarında AC ve DC · Ford'a ayrıca %4",
+     "son": "29 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "Ford'a %4 indirim",
+    "kisa": "Ford'a",
+    "arac": [
+     "Ford"
+    ],
+    "det": "AC ve DC tarifelerin tamamında · alt/üst sınır yok",
+    "son": "31 Aralık",
+    "link": "https://www.watmobilite.com/kampanyalar/ford-kullanicilarina-ozel-4-indirim",
+    "bas": "2026-11-03",
+    "bit": "2026-12-31",
+    "kosul": "Ford markalı elektrikli araç kullanıcıları ve araç alımında 10.000 TL şarj bakiyesi almış bireysel kullanıcılar; WAT Mobilite Şarj uygulamasındaki WAT istasyonlarında, kredi kartı işlemlerinde. Roaming istasyonları, filo ve kurumsal müşteriler hariç; kampanyalar birleştirilemez.",
+    "eklendi": "2026-11-11"
+   }
+  },
+  {
+   "ilgili": "istasyon:mercury",
+   "kurum": "Mercury Şarj",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "mercury",
+    "name": "Mercury Şarj",
+    "cover": {
+     "big": "10,99 TL/kWh",
+     "sub": "Bursa'da 2 istasyonda · yıl sonuna özel",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "10,99 TL/kWh",
+    "kisa": "2 Bursa istasyonunda",
+    "herkese": false,
+    "det": "Bursa Kent Meydanı AVM ve Metsan Grup istasyonlarında · yıl sonuna özel",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/reel/DfmdPrXOIBe/",
+    "bas": "2026-11-06",
+    "bit": "2026-12-31",
+    "iller": [
+     "Bursa"
+    ],
+    "kosul": "Mercury Şarj'ın Bursa Kent Meydanı AVM ve Metsan Grup istasyonlarında 6 Kasım – 31 Aralık 2026 arasında 10,99 TL/kWh. Kaynak: Mercury Şarj'ın resmi Instagram gönderisi (@mercurysarj, 11 Kasım 2026: \"Metsan Grup ve Kent Meydanı AVM şarj istasyonlarımızda 6 Kasım – 31 Aralık 2026 arasında özel fiyat.\"); resmi sitede henüz doğrulanmadı, AC/DC kapsamı belli değil.",
+    "eklendi": "2026-12-01"
+   }
+  },
+  {
+   "ilgili": "istasyon:aos",
+   "kurum": "AOS Technology",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "aos",
+    "name": "AOS Technology",
+    "cover": {
+     "big": "DC 11,90 TL/kWh",
+     "sub": "AC 9,50 · 15–31 Aralık",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "DC 11,90 TL/kWh",
+    "kisa": "Tüm istasyonlarda",
+    "herkese": true,
+    "det": "AC 9,50 TL/kWh · tüm AOS istasyonlarında, 15–31 Aralık (liste AC 10,90 / DC 14,90)",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/reel/Dg78oIto4Sf/",
+    "bas": "2026-12-15",
+    "bit": "2026-12-31",
+    "kosul": "Yıl Sonu Şarj Kampanyası: 15–31 Aralık 2026 arasında AC 9,50, DC 11,90 TL/kWh (liste fiyatı AC 10,90 / DC 14,90). Kaynak: AOS Technology resmi Instagram duyurusu (@aostechnologytr); resmi sitede henüz doğrulanamadı.",
+    "eklendi": "2026-12-14"
+   }
+  },
+  {
+   "ilgili": "istasyon:aksa",
+   "kurum": "Aksa Şarj",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "aksa",
+    "name": "Aksa Şarj",
+    "cover": {
+     "big": "%25 indirim",
+     "sub": "31 Aralık · halka açık Aksa Şarj istasyonlarında",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "%25 indirim",
+    "kisa": "31 Aralık'ta",
+    "herkese": false,
+    "det": "Halka açık Aksa Şarj istasyonlarında (AC 9,90–10,90 → 7,43–8,18 · DC 11,99–13,99 → 8,99–10,49) · uygulamada “Kampanya Seç”ten seçilerek",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/p/Dhhcixfx108/",
+    "bas": "2026-12-31",
+    "bit": "2026-12-31",
+    "join": "Aksa Şarj uygulamasında “Şarj Başlatma” > “Kampanya Seç” bölümünden kampanyayı seç",
+    "kosul": "31 Aralık 2026 günü halka açık Aksa Şarj istasyonlarında %25 indirim. Yararlanmak için Aksa Şarj mobil uygulamasında “Şarj Başlatma” ekranındaki “Kampanya Seç” bölümünden kampanya seçilerek şarj başlatılmalıdır. Liste tarifesi (aksasarj.com.tr): AC 9,90–10,90 TL/kWh, DC 11,99–13,99 TL/kWh. Kaynak: @aksasarj resmi Instagram duyurusu (29 Aralık 2026); aksasarj.com.tr sitesinde henüz doğrulanmadı.",
+    "eklendi": "2026-12-29"
+   }
+  },
+  {
+   "ilgili": "istasyon:lumicle",
+   "kurum": "Lumicle",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "lumicle",
+    "name": "Lumicle",
+    "cover": {
+     "big": "DC'de %10 indirim",
+     "sub": "Tak-Başlat ile · 31 Aralık'a kadar",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "DC'de %10 indirim",
+    "kisa": "Tak-Başlat ile",
+    "herkese": false,
+    "det": "Lumicle DC istasyonlarında Tak-Başlat özelliğiyle başlatılan şarjda · 31 Aralık'a kadar",
+    "son": "31 Aralık",
+    "link": "https://lumicle.com.tr/kampanyalar/",
+    "bas": "",
+    "bit": "2026-12-31",
+    "kosul": "31 Aralık 2026'ya kadar Lumicle DC şarj istasyonlarında Tak-Başlat özelliğiyle gerçekleştirilen şarj işlemlerinde %10 indirim. Başlangıç tarihi sayfada yazmıyor. Kaynak: lumicle.com.tr Kampanyalar sayfası.",
+    "eklendi": "2026-12-23"
+   }
+  },
+  {
+   "ilgili": "istasyon:gioev",
+   "kurum": "GIOEV",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "gioev",
+    "name": "GIOEV",
+    "cover": {
+     "big": "DC 10,99 TL/kWh",
+     "sub": "Tüm DC istasyonlarında · yılbaşı",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "DC 10,99 TL/kWh",
+    "kisa": "Tüm DC'lerde",
+    "herkese": true,
+    "det": "Tüm GIO EV DC istasyonlarında, 24–31 Aralık (standart DC tarifesi 13,73)",
+    "son": "31 Aralık",
+    "link": "https://gioev.com/fiyatlandirma",
+    "bas": "2026-12-24",
+    "bit": "2026-12-31",
+    "kosul": "Yılbaşı kampanyası: 24–31 Aralık 2026 arasında tüm GIO EV istasyonlarında DC şarj 10,99 TL/kWh. Standart DC tarifesi 13,73 TL/kWh (gioev.com, 23 Aralık 2026); seçili istasyonlardaki 11,99 ve 12,99 TL'lik fiyatların da altında. AC şarj kampanyaya dahil değil. Kaynak: GIO EV uygulaması (24 Aralık 2026'da kontrol edildi) ve gioev.com fiyatlandırma sayfası (25 Aralık 2026: \"Kampanya 24–31 Aralık 2026 tarihleri arasında tüm GIO EV istasyonlarındaki DC soketlerde geçerlidir.\").",
+    "eklendi": "2026-12-24"
+   }
+  },
+  {
+   "ilgili": "istasyon:ksarj",
+   "kurum": "K-Şarj",
+   "bitti": "2026-12-31",
+   "durum": "bekliyor",
+   "son_bakis": null,
+   "sonuc": null,
+   "ust": {
+    "id": "ksarj",
+    "name": "K-Şarj",
+    "cover": {
+     "big": "DC 9,90 · AC 8,15 TL/kWh",
+     "sub": "Yılbaşına özel fiyat",
+     "son": "31 Aralık"
+    }
+   },
+   "kayit": {
+    "big": "DC 9,90 · AC 8,15 TL/kWh",
+    "kisa": "Yılbaşı",
+    "herkese": true,
+    "det": "DC 9,90 TL/kWh (liste 11,65) · AC 8,15 TL/kWh (liste 9,15) · 28–31 Aralık",
+    "son": "31 Aralık",
+    "link": "https://www.instagram.com/p/DhdomOnCudZ/",
+    "bas": "2026-12-28",
+    "bit": "2026-12-31",
+    "kosul": "28 Aralık 00.00 – 31 Aralık 2026 arasında K-Şarj'da DC 9,90, AC 8,15 TL/kWh. Liste fiyatı DC 11,65, AC 9,15 TL/kWh (ksarj.com/fiyatlandirma, 27 Aralık 2026). Duyuruda istasyon sınırı ya da başka koşul belirtilmiyor. Kaynak: K-Şarj resmi Instagram hikâyesi ve gönderisi (@ksarj.tr, 27 Aralık 2026).",
+    "eklendi": "2026-12-28"
+   }
+  }
+ ]
+}

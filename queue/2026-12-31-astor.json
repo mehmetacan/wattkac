@@ -43,10 +43,10 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
+  "durum": "iptal",
   "deneme": 0,
   "ig_media_id": null,
-  "hata": null,
+  "hata": "31 Aralık geçti; '31 Aralık son gün' yazısı eskidi",
   "id": "astor_1231_hikaye",
   "tip": "hikaye",
   "zaman": "2026-12-31T20:30:00+03:00",

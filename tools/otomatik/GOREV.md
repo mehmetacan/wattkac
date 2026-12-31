@@ -29,6 +29,10 @@ WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin
    - Süresi dolanlar çıkarılır.
    - `kontrol: true` olanlar yeniden denenir.
    - Uzatılanlar `CLAUDE.md`'deki uzatma istisnasıyla işlenir.
+   - **Uzatma takibi (A.1b; 1 Ocak 2027, kullanıcı kararı):** Süresi dolan kampanya `data/kampanyalar.json`'dan çıkarılırken tam kaydı `data/yenileme_takip.json`'a `"durum": "bekliyor"` ile eklenir. Listedeki her `bekliyor` kaydın resmi sayfası (`kayit.link`) ve kurumun kampanya listesi her sabah yeniden kontrol edilir; buluttan açılamayan sayfa E biçimiyle bilgisayardan kontrole bırakılır (`ilgili` aynen yazılır, `aranan`: "Yeni dönem (Ocak 2027) duyuruldu mu? Tarih ve oran birebir").
+     - Yeni dönem doğrulanırsa kampanya yeni tarihleriyle (`bas`, `bit`, `eklendi`: bugün) veriye geri eklenir, banka ise ilgili ağların `banks` listesi de tamamlanır, gönderisi C bölümüne göre hazırlanır; kayıt `yenilendi` yapılır. Eski koşullar aynen kopyalanmaz, yeni sayfadan okunur.
+     - Kurum bittiğini açıkça duyurduysa ya da bitişten sonra 21 gün geçtiyse kayıt `bitti` yapılır.
+     - Her bakışta `son_bakis` (tarih) ve `sonuc` yazılır. Raporda kaç kaydın beklediği ve hangilerinin yenilendiği belirtilir.
 2. **Yeni kampanya keşfi** (23 Aralık 2026, kullanıcı kararı). Kaynaklar `data/kesif.json`'dadır; bu adım her sabah, sayfalar buluttan açılamasa da yapılır.
    1. `python3 tools/otomatik/bekleyen_ekle.py temizle` ve ardından `python3 tools/otomatik/bekleyen_ekle.py liste` çalıştırılır. İkincisi bankaların ve ağların kampanya liste sayfalarını (`listeler`) "yeni kampanya ara" diye bilgisayardan kontrole bırakır.
    2. `aramalar`'daki her sorgu WebSearch ile yapılır: `alanlar` doluysa `allowed_domains` olarak verilir, aramalar aynı turda toplu gönderilir. Sorgulara ay ve yıl eklenebilir (ör. "Aralık 2026").

@@ -447,6 +447,7 @@ def main():
     tz_hits = {}
     for ag, d in saatli.items():
         rx = re.compile(SAATLI_AG.get(ag, re.escape(ag)))
+        bitti = bool(d.get("bit")) and d["bit"] < (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).date().isoformat()
         # (ad belirteçleri, il, adında "shell" geçiyor mu, istasyona özel saatli fiyat)
         items = [(toks(i["ad"]) - {"shell"}, toks(i.get("il", "")), "shell" in toks(i["ad"]), i.get("saatli")) for i in d.get("istasyonlar", [])]
         hit = 0
@@ -459,9 +460,14 @@ def main():
             # birden çok ad uyarsa en çok sözcüğü tutan seçilir ("Shell OSB İkitelli Merkez" ≠ "Shell İkitelli OSB")
             uy = [it for it in items if it[0] and it[0] <= nt and (not it[1] or it[1] <= place) and (not it[2] or "shell" in nt)]
             if uy:
-                r.setdefault("tz", []).append(ag); hit += 1
+                hit += 1
+                if not bitti:
+                    r.setdefault("tz", []).append(ag)
                 en = max(uy, key=lambda it: (len(it[0]), -len(nt - it[0])))
-                if en[3]:
+                if en[3] and bitti:
+                    # dönemi biten gece tarifesi: istasyonun gündüz (yüksek) fiyatı bütün gün geçerli sayılır
+                    r["pr"] = {**(r.get("pr") or {}), **{ak: max(z["v"] for z in l) for ak, l in en[3].items()}}
+                elif en[3]:
                     r["ts"] = en[3]   # istasyona özel saatli fiyat: {"dc": [{"bas","bit","etiket","v"}, ...]}
         tz_hits[ag] = hit
     # Site tarifesi (ör. otoWATT konut sitelerinde indirimli fiyat): ağın kaydı + adı desene uyan istasyona "pr" yazılır
