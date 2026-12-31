@@ -64,6 +64,7 @@ WebFetch'in kayıtlı kopyası eski olabilir. Fiyat ve tarih için kopyaya kesin
    - Doğrulanan kampanya `data/kampanyalar.json`'a `CLAUDE.md` kurallarıyla yazılır: `eklendi`, `kisa`, `herkese`, `gunler`, `arac`, `iller`, `st` eşleşmesi.
    - Aday `durum: "islendi"` yapılır; `sonuc`'a ne yapıldığı yazılır.
 5. Her adaya `isleme` alanı eklenir: işlendiği zaman (ISO).
+6. İşlenen adayın görselleri sonraki saatlik izlemede kendiliğinden silinir (doğrulanamayanınki 3 gün sonra; kullanıcı kararı, 31 Aralık 2026). Görselde olup metinde olmayan önemli bilgi (tarih, oran, istasyon) bu yüzden `sonuc`'a yazılır; gerekirse `permalink` açılır.
 
 ## C. Gönderi hazırlama (kullanıcı kararı: siteye işle + gönderi hazırla)
 
