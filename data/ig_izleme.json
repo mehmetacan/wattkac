@@ -40,7 +40,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40135
+   "takipci": 40137
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -99,7 +99,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9687
+   "takipci": 9689
   },
   "astorsarj": {
    "goruldu": [
@@ -124,7 +124,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11149
+   "takipci": 11152
   },
   "ovolt.tr": {
    "goruldu": [
@@ -171,7 +171,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16157
+   "takipci": 16161
   },
   "chargesquare": {
    "goruldu": [
@@ -214,7 +214,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38094
+   "takipci": 38096
   },
   "varrcomtr": {
    "goruldu": [
@@ -336,7 +336,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7108
+   "takipci": 7107
   },
   "voltrun": {
    "goruldu": [],
@@ -379,7 +379,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190023
+   "takipci": 190031
   },
   "aksasarj": {
    "goruldu": [
@@ -469,7 +469,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32318
+   "takipci": 32325
   },
   "esarj": {
    "goruldu": [
@@ -491,7 +491,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23719
+   "takipci": 23720
   },
   "voltrunnet": {
    "goruldu": [
