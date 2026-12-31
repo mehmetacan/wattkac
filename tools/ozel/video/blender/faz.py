@@ -2,6 +2,41 @@ from ort import *
 import bmesh, os, random
 ENERJI=float(os.environ.get("ENERJI",".4")); 
 SIM=((.12,.5),(-.3,-.08),(-.03,-.08),(-.12,-.5),(.3,.1),(.04,.1))
+TARZ=os.environ.get("TARZ","metal")
+def tuy(o,Hi,k=1.0):
+    """Kısa, yatık, gerçek hayvan tüyü (pelüş değil): yüzde kısa, gövdede uzun; göz ve ağız çevresi boş."""
+    me=o.data; src=me.color_attributes["renk"]; bc=me.color_attributes.new("tuyrenk","BYTE_COLOR","CORNER")
+    for l in me.loops: c=src.data[l.vertex_index].color; d=max(0,min(1,(c[0]-c[2])*1.3)); bc.data[l.index].color=(c[0],c[1]*(1-.36*d),c[2]*(1+.0*d)+.012*d,1)
+    yg=o.vertex_groups.new(name="yog"); ug=o.vertex_groups.new(name="uz")
+    for v in me.vertices:
+        g=Hi(v.co); d=min(((g.x-y*.18)/.1)**2+((g.z-.99)/.13)**2 for y in(-1,1)); a=(g.x/.12)**2+((g.z-.755)/.075)**2; b=(g.x/.035)**2+((g.z-.875)/.028)**2; on=g.y<-.15
+        yg.add([v.index],0 if on and min(d,a,b)<1 else 1,"REPLACE"); yuz=max(0,min(1,(-.05-g.y)/.25)) if g.z>.62 else 0; ug.add([v.index],1-.62*yuz,"REPLACE")
+    m=o.modifiers.new("tuy","PARTICLE_SYSTEM"); ps=m.particle_system; p=ps.settings; p.type="HAIR"; p.count=int(os.environ.get("TUY","26000")); p.hair_step=4; p.use_advanced_hair=True; p.normal_factor=.0095*k; p.object_align_factor=(0,.005*k,-.0105*k); p.factor_random=.0025*k
+    ps.vertex_group_density="yog"; ps.vertex_group_length="uz"; p.child_type="INTERPOLATED"; p.child_percent=2; p.rendered_child_count=16; p.child_length=1; p.roughness_1=.004*k; p.roughness_endpoint=.008*k; p.clump_factor=.38; p.root_radius=.0032*100; p.tip_radius=.0; p.radius_scale=.0046*k; p.use_close_tip=True; p.render_step=3; p.display_step=3
+    h=bpy.data.materials.new("TUY"); h.use_nodes=True; nt=h.node_tree; nt.nodes.clear(); ou=nt.nodes.new("ShaderNodeOutputMaterial"); b=nt.nodes.new("ShaderNodeBsdfHairPrincipled"); at=nt.nodes.new("ShaderNodeAttribute"); at.attribute_name="tuyrenk"; b.parametrization="COLOR"; b.inputs["Roughness"].default_value=.32; b.inputs["Radial Roughness"].default_value=.45; b.inputs["Random Roughness"].default_value=.3
+    nt.links.new(at.outputs[0],b.inputs["Color"]); nt.links.new(b.outputs[0],ou.inputs[0]); o.data.materials.append(h); p.material=2
+def metal(o):
+    """Tek parça robot teni: fırçalanmış, eloksallı metal. Ek yeri ya da panel yoktur."""
+    PUR=float(os.environ.get("PUR",".38")); mt=o.data.materials[0]; nt=mt.node_tree; nt.nodes.clear(); n=nt.nodes.new; L=nt.links.new
+    ou=n("ShaderNodeOutputMaterial"); b=n("ShaderNodeBsdfPrincipled"); L(b.outputs[0],ou.inputs[0]); at=n("ShaderNodeVertexColor"); at.layer_name="renk"; tc=n("ShaderNodeTexCoord")
+    def gur(ol,sc,de):
+        m=n("ShaderNodeMapping"); m.inputs["Scale"].default_value=ol; L(tc.outputs["Object"],m.inputs[0]); x=n("ShaderNodeTexNoise"); x.inputs["Scale"].default_value=sc; x.inputs["Detail"].default_value=de; L(m.outputs[0],x.inputs["Vector"]); return x.outputs[0]
+    def ara(a,x0,x1,y0,y1):
+        m=n("ShaderNodeMapRange"); L(a,m.inputs[0])
+        for i,v in enumerate((x0,x1,y0,y1)): m.inputs[i+1].default_value=v
+        return m.outputs[0]
+    fir=gur((1,1,28),7,4); leke=gur((1,1,1),3.2,5); L(ara(fir,.3,.7,PUR-.09,PUR+.12),b.inputs["Roughness"])
+    b.inputs["Metallic"].default_value=1; b.inputs["Anisotropic"].default_value=.55
+    k=n("ShaderNodeMix"); k.data_type="RGBA"; k.blend_type="MULTIPLY"; k.inputs[0].default_value=1; L(at.outputs[0],k.inputs[6]); g=n("ShaderNodeCombineColor"); q=ara(leke,.3,.7,.82,1.12); [L(q,g.inputs[i]) for i in range(3)]; L(g.outputs[0],k.inputs[7]); L(k.outputs[2],b.inputs["Base Color"])
+    bu=n("ShaderNodeBump"); bu.inputs["Strength"].default_value=.12; bu.inputs["Distance"].default_value=.004; L(fir,bu.inputs["Height"]); L(bu.outputs[0],b.inputs["Normal"])
+    d=n("ShaderNodeValue"); d.name="BOS"; z=n("ShaderNodeTexNoise"); z.noise_dimensions="4D"; z.name="ENERJI"
+def holo(o):
+    mt=o.data.materials[0]; nt=mt.node_tree; nt.nodes.clear(); n=nt.nodes.new; L=nt.links.new; ou=n("ShaderNodeOutputMaterial"); at=n("ShaderNodeVertexColor"); at.layer_name="renk"; em=n("ShaderNodeEmission"); tr=n("ShaderNodeBsdfTransparent"); mx=n("ShaderNodeMixShader"); lw=n("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.4; tc=n("ShaderNodeTexCoord"); w=n("ShaderNodeTexWave"); w.bands_direction="Z"; w.inputs["Scale"].default_value=26; L(tc.outputs["Object"],w.inputs[0]); nz=n("ShaderNodeTexNoise"); nz.name="ENERJI"; nz.noise_dimensions="4D"; nz.inputs["Scale"].default_value=3
+    a=n("ShaderNodeMath"); a.operation="MULTIPLY_ADD"; a.inputs[1].default_value=1.0; a.inputs[2].default_value=.02; L(lw.outputs["Facing"],a.inputs[0]); c=n("ShaderNodeMath"); c.operation="MULTIPLY_ADD"; c.inputs[1].default_value=.2; L(w.outputs[1],c.inputs[0]); L(a.outputs[0],c.inputs[2]); L(c.outputs[0],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(at.outputs[0],em.inputs[0]); em.inputs[1].default_value=3.2; L(em.outputs[0],mx.inputs[2]); L(mx.outputs[0],ou.inputs[0])
+def nokta(o):
+    holo(o); m=bpy.data.materials.new("NOKTA"); m.use_nodes=True; nt=m.node_tree; b=nt.nodes["Principled BSDF"]; at=nt.nodes.new("ShaderNodeAttribute"); at.attribute_name="renk"; nt.links.new(at.outputs[0],b.inputs["Base Color"]); nt.links.new(at.outputs[0],b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value=.9; b.inputs["Roughness"].default_value=.4
+    g=bpy.data.node_groups.new("n","GeometryNodeTree"); g.interface.new_socket("G",in_out="INPUT",socket_type="NodeSocketGeometry"); g.interface.new_socket("G",in_out="OUTPUT",socket_type="NodeSocketGeometry"); n=g.nodes.new; L=g.links.new; i=n("NodeGroupInput"); ou=n("NodeGroupOutput"); d=n("GeometryNodeDistributePointsOnFaces"); d.distribute_method="POISSON"; d.inputs["Distance Min"].default_value=.017; d.inputs["Density Max"].default_value=9000
+    ic=n("GeometryNodeMeshIcoSphere"); ic.inputs["Radius"].default_value=.0085; ic.inputs["Subdivisions"].default_value=2; ip=n("GeometryNodeInstanceOnPoints"); re=n("GeometryNodeRealizeInstances"); sm=n("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value=m; j=n("GeometryNodeJoinGeometry"); L(i.outputs[0],d.inputs[0]); L(d.outputs[0],ip.inputs["Points"]); L(ic.outputs[0],ip.inputs["Instance"]); L(ip.outputs[0],re.inputs[0]); L(re.outputs[0],sm.inputs[0]); L(sm.outputs[0],j.inputs[0]); L(i.outputs[0],j.inputs[0]); L(j.outputs[0],ou.inputs[0]); x=o.modifiers.new("n","NODES"); x.node_group=g
 def faz(olc=1.0,egik=9):
     """Tek parça, içten ışıyan Faz. Kafa boyun etrafında eğiktir; yüz parçaları KAFA boşuna bağlıdır."""
     sc=bpy.context.scene.collection; N=Vector((0,0,.64)); Q=Matrix.Rotation(math.radians(egik),3,"Y"); H=lambda p:Q@(Vector(p)-N)+N; Hi=lambda p:Q.transposed()@(p-N)+N
@@ -26,7 +61,7 @@ def faz(olc=1.0,egik=9):
     bpy.ops.object.select_all(action="DESELECT")
     for o in parc: o.select_set(True)
     bpy.context.view_layer.objects.active=parc[0]; bpy.ops.object.join(); o=bpy.context.object; bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    m=o.modifiers.new("r","REMESH"); m.mode="VOXEL"; m.voxel_size=.013; s=o.modifiers.new("s","SMOOTH"); s.iterations=30; s.factor=.5
+    m=o.modifiers.new("r","REMESH"); m.mode="VOXEL"; m.voxel_size=.013; s=o.modifiers.new("s","SMOOTH"); s.iterations=60 if TARZ=='metal' else 30; s.factor=.5
     bpy.ops.object.modifier_apply(modifier="r"); bpy.ops.object.modifier_apply(modifier="s"); bpy.ops.object.shade_smooth()
     me=o.data; ca=me.color_attributes.new("renk","FLOAT_COLOR","POINT"); S,Kr,Y,P,A2=[Vector(lin(c)[:3]) for c in("#FFB000","#FFEFC4","#0B6E68","#FF7F6E","#FF8A00")]
     ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(max(0,min(1,(x-a)/(b-a))))
@@ -61,6 +96,10 @@ def faz(olc=1.0,egik=9):
     ken=is_("POWER",lw.outputs["Facing"],1.6); gu=is_("MULTIPLY_ADD",ken,.75,.16); gu=is_("MULTIPLY_ADD",r.outputs[0],.55*ENERJI,gu); L(gu,b.inputs["Emission Strength"])
     mx=nn("ShaderNodeMix"); mx.data_type="RGBA"; L(is_("MULTIPLY",r.outputs[0],.6),mx.inputs[0]); L(at.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=lin("#FFF0A0"); L(mx.outputs[2],b.inputs["Emission Color"])
     o.data.materials.clear(); o.data.materials.append(mt)
+    if TARZ=='tuy': r.color_ramp.elements[1].color=(0,0,0,1); ken.node.inputs[1].default_value=9; b.inputs['Emission Strength'].default_value=0; nt.links.remove(b.inputs['Emission Strength'].links[0]); govde_tuy=True
+    elif TARZ=='metal': metal(o)
+    elif TARZ=='holo': holo(o)
+    elif TARZ=='nokta': nokta(o)
     E=bpy.data.objects.new("FAZ",None); sc.objects.link(E); o.parent=E; KF=bpy.data.objects.new("KAFA",None); sc.objects.link(KF); KF.parent=E; KF.location=N; KF.rotation_euler=Q.to_euler()
     bey=mat("#FFFFFF",.3,em=1.6); koyu=mat("#0A1024",.15)
     gm=mat("#FFFFFF",.06,coat=1); nt=gm.node_tree; b=nt.nodes["Principled BSDF"]; tc=nt.nodes.new("ShaderNodeTexCoord"); gr=nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"],gr.inputs[0]); r=nt.nodes.new("ShaderNodeValToRGB"); mr=nt.nodes.new("ShaderNodeMapRange"); mr.inputs[1].default_value=-1; mr.inputs[2].default_value=1; nt.links.new(gr.outputs[2],mr.inputs[0]); nt.links.new(mr.outputs[0],r.inputs[0])
@@ -68,7 +107,7 @@ def faz(olc=1.0,egik=9):
     def kure(p,s,m): bpy.ops.mesh.primitive_uv_sphere_add(segments=40,ring_count=24,radius=1); q=ekle(m); q.parent=KF; q.location=Vector(p)-N; q.scale=s; return q
     goz=[]
     for y in(-1,1):
-        for q in(kure((y*.18,-.335,.99),(.085,.05,.115),gm),kure((y*.18+.025,-.386,1.035),(.028,.012,.034),bey),kure((y*.18-.012,-.384,.935),(.012,.008,.014),bey),kure((y*.18,-.362,.99),(.034,.0265,.046),koyu)): goz.append(q)
+        for q in(kure((y*.18,-.335,.99),(.085,.05,.115),gm),kure((y*.18+.025,-.386,1.035),(.028,.012,.034),bey),kure((y*.18-.01,-.372,.94),(.009,.006,.011),bey),kure((y*.18,-.362,.99),(.034,.0265,.046),koyu)): goz.append(q)
     kure((0,-.418,.875),(.028,.018,.019),koyu)
     def egri(ps,kal,m):
         cu=bpy.data.curves.new("g","CURVE"); cu.dimensions="3D"; cu.bevel_depth=kal; cu.bevel_resolution=5; cu.use_fill_caps=True; sp=cu.splines.new("NURBS"); sp.points.add(len(ps)-1); sp.use_endpoint_u=True
@@ -89,6 +128,7 @@ def faz(olc=1.0,egik=9):
     random.seed(4); pm=mat("#FFD33A",.3,em=3); PR=bpy.data.objects.new("PARCACIK",None); sc.objects.link(PR); PR.parent=E; parcacik=[]
     for i in range(26):
         a=random.uniform(0,6.28); R=random.uniform(.6,.95); bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=random.uniform(.007,.017)); q=ekle(pm); q.parent=PR; q.location=(R*math.cos(a),R*.6*math.sin(a)+.1,random.uniform(.1,1.7)); q["z0"]=q.location.z; q["h"]=random.uniform(.12,.4); q["f"]=a; parcacik.append(q)
+    if TARZ=="tuy": tuy(o,Hi,olc)
     E.scale=(olc,)*3; E["govde"]=o.name; E["pn"]=len(parcacik); E["parc"]=",".join(p.name for p in parcacik); E["goz"]=",".join(q.name for q in goz); return E,goz
 def canlan(E,t,kirp=0):
     """Enerjiyi, parçacıkları, kuyruğu ve göz kırpmayı t anına getirir."""
@@ -100,5 +140,5 @@ def canlan(E,t,kirp=0):
 def sokak(D,g=2.3):
     w=bpy.data.worlds.new("w"); bpy.context.scene.world=w; w.use_nodes=True; nt=w.node_tree; e=nt.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(D+"hdr/sokak.hdr"); nt.links.new(e.outputs[0],nt.nodes["Background"].inputs[0]); nt.nodes["Background"].inputs[1].default_value=g
 if __name__=="__main__":
-    bpy.ops.wm.read_factory_settings(use_empty=True); E,_=faz(); canlan(E,float(os.environ.get("T","1"))); sokak(os.environ["KLASOR"]+"/",1.5); alan(90,(-2,-2.6,3),(0,0,.8),1.5,"#FFE9CF"); alan(110,(1,2,3),(0,0,1),1,"#FFD0A0")
-    kamera((float(os.environ.get("AX",".35")),-6,1.3),(-.05,0,.9),72,.5); ciz(os.environ["O"],540,675,16)
+    bpy.ops.wm.read_factory_settings(use_empty=True); E,_=faz(); canlan(E,float(os.environ.get("T","1"))); sokak(os.environ["KLASOR"]+"/",1.5); alan(90,(-2,-2.6,3),(0,0,.8),1.5,"#FFE9CF"); alan(110,(1,2,3),(0,0,1),1,"#FFD0A0"); alan(60,(1.8,-3,1.2),(0,0,.8),2,"#FFF3E0")
+    kamera((float(os.environ.get("AX",".35")),-6,1.3),(-.05,0,.9),72,.5); ciz(os.environ["O"],720,900,12)
