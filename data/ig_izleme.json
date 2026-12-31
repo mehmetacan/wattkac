@@ -126,7 +126,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11158
+   "takipci": 11159
   },
   "ovolt.tr": {
    "goruldu": [
@@ -382,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190088
+   "takipci": 190086
   },
   "aksasarj": {
    "goruldu": [
@@ -494,7 +494,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23723
+   "takipci": 23722
   },
   "voltrunnet": {
    "goruldu": [
@@ -629,7 +629,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9085
+   "takipci": 9084
   },
   "ksarj.tr": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232192
+   "takipci": 232191
   },
   "qnb": {
    "goruldu": [],
