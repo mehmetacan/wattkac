@@ -296,6 +296,17 @@ function avmsiz(D: Durum, tur: Tur, pl: Plan) {
   return saatliCoz(D, tur, new Set(avm)) ?? (gereken(D) ? null : pl)
 }
 
+/** Aday fiyatı duraksız varış saatine göredir; şarj molalarıyla kayan saatte tarife değiştiyse durağın tutarı düzeltilir. */
+function fiyatlandir(D: Durum, pl: Plan): Plan {
+  const { andaki } = D
+  if (!andaki) return pl
+  const dur = pl.dur.map(z => {
+    const f = andaki(z.x.s, z.var_t)
+    return f && f.v !== z.x.f?.v ? { ...z, x: { ...z.x, f, v: f.v }, tl: z.kwh * f.v } : z
+  })
+  return { ...pl, dur, tl: dur.reduce((t, z) => t + z.tl, 0) }
+}
+
 /** Plan; kapalı saatte varılan AVM durağı çıkarılıp yeniden kurulur. */
 export function coz(D: Durum, tur: Tur): Plan | null {
   const ex = new Set<string>()
@@ -308,7 +319,7 @@ export function coz(D: Durum, tur: Tur): Plan | null {
   }
   if (pl && kot) pl = avmsiz(D, tur, pl)
   if (pl) pl.avmCikan = ex.size
-  return pl
+  return pl && fiyatlandir(D, pl)
 }
 
 /** coz plan bulamadığında: engel yalnızca AVM'lerin kapalı saati mi (AVM'ler hep açık olsa plan çıkıyor mu). */

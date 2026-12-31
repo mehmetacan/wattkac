@@ -2,6 +2,8 @@
 // - kampanya başına bir kez, abone başına günde en fazla bir bildirim (aynı gün iki kampanya eklenirse ikincisi ertesi gün gider)
 // - yalnızca abonelikten SONRA eklenen kampanyalar (eski kampanyalar için bildirim yağmaz)
 // - "kontrol": true (doğrulanmamış) kampanyalar bildirilmez
+import tarifeler from "../site/tarifeler.json" with { type: "json" }
+import { anahtar } from "./asistan/sozluk.js"
 import { ANA, gunTR, temiz } from "./ortak.js"
 import { abonelikBitti, bildirimTablo, kabulEdildi } from "./push.js"
 import { gonderici } from "./uygulama-push.js"
@@ -10,6 +12,12 @@ const ALL = "Tüm şarj istasyonları"
 /** Çalışma başına en çok bu kadar abone: ücretsiz planda çağrı başına 50 dış istek sınırı var. */
 const TUR_BASI = 35
 const PUSH_TTL = 86400
+
+/** Ağ adının anahtarı → tarifedeki ad: kampanyadaki "En Yakıt" ile profildeki "Enyakıt" aynı ağdır (sitede agAdlari). */
+const AG_ADI = new Map(
+  Object.entries(tarifeler.aglar).flatMap(([ad, t]) => [ad, ...(t.adlar ?? [])].map(x => [anahtar(x), ad])),
+)
+const agAdi = ad => AG_ADI.get(anahtar(ad)) ?? ad
 
 /** Kurumların kampanyalarını kurum bilgisiyle düz listeye çevirir; st(kampanya, kurum) geçerli ağlardır. */
 const duz = (kurumlar, tip, alan, st) =>
@@ -30,7 +38,11 @@ async function kampanyalar(env) {
   ]
     .filter(c => (!c.bit || c.bit >= bugun) && c.link && !c.kontrol)
     .map(c =>
-      Object.assign(c, { anahtar: temiz(`${c.kid}|${c.big}|${c.bas || ""}`, 120), tarih: c.eklendi || c.bas || "" }),
+      Object.assign(c, {
+        st: c.st.map(agAdi),
+        anahtar: temiz(`${c.kid}|${c.big}|${c.bas || ""}`, 120),
+        tarih: c.eklendi || c.bas || "",
+      }),
     )
 }
 
@@ -56,7 +68,7 @@ function uyar(c, p) {
   if (Array.isArray(c.iller) && c.iller.length && !c.iller.includes(p.il)) return false
   if (c.tip === "banka") return bankaUyar(c, p)
   if (c.tip === "uygulama") return uygulamaUyar(c, p, aracli)
-  return p.ag.includes(c.kurum) || aracli
+  return kesisir(c.st, p.ag) || aracli
 }
 
 /** Bugün bildirim almamış ve bugün bakılmamış abonelerden ilk TUR_BASI tanesi (15 dk'da bir sıra kayar). */
@@ -82,7 +94,8 @@ async function gidenler(env, aboneler) {
 
 function profilOku(metin) {
   try {
-    return { banka: [], ag: [], uyg: [], arac: "", il: "", ...JSON.parse(metin) }
+    const p = { banka: [], ag: [], uyg: [], arac: "", il: "", ...JSON.parse(metin) }
+    return { ...p, ag: p.ag.map(agAdi) }
   } catch {
     return { banka: [], ag: [], uyg: [], arac: "", il: "" }
   }

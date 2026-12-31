@@ -160,7 +160,7 @@ function PlanGorunumu(o: PlanOz) {
       alts={P.alts}
       t0={ay.t0}
       noktalar={P.noktalar}
-      fiyat={veri.fiyat}
+      fiyat={P.fiyat}
       eylem={P.eylem}
       guzergahSec={guzergah}
       konum={takip.konum}

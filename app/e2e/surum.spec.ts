@@ -53,6 +53,19 @@ test.describe("Açık kalan uygulama", () => {
     await expect(eskiSayfa(page)).toHaveCount(1)
   })
 
+  test("gece yarısı geçtiyse öne gelince kampanyalar yenilenir; aynı günde yenilenmez", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-24T18:00:00+03:00") })
+    await haritaAc(page)
+    await isaretle(page)
+    await sunucuda(page, HTML)
+    await page.clock.setSystemTime(new Date("2026-12-24T23:50:00+03:00"))
+    await oneGel(page)
+    await expect(eskiSayfa(page)).toHaveCount(1)
+    await page.clock.setSystemTime(new Date("2026-12-25T00:05:00+03:00"))
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")))
+    await expect(eskiSayfa(page)).toHaveCount(0)
+  })
+
   test("gizli bölümde açık istasyon varken yeni sürüm yenilenir", async ({ page }) => {
     await haritaAc(page)
     await listeyiAc(page)

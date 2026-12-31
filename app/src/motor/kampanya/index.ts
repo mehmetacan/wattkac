@@ -89,7 +89,7 @@ const fiyatApi = (b: Baglam) => ({
   appPrice: (s: Hesap, c: Kamp, r: number) => appPrice(b, s, c, r),
   listeDisi: (c: Kamp, s: { tz?: string[] | null }) => listeDisi(b, c, s),
   enrich: (s: KIst) => enrich(b, s),
-  rotaFiyat: (s: KIst) => rotaFiyat(b, s),
+  rotaFiyat: (s: KIst, ms: number) => rotaFiyat(b, s, ms),
 })
 
 /** Veri dosyaları ve tarayıcıdaki ham profil kaydından motoru kurar. */

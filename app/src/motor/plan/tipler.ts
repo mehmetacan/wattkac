@@ -123,6 +123,8 @@ export type Alt = { x: Aday; v: number; fark: number; t: number }
 export type SapC = Map<string, [number, number] | false>
 
 export type Durum = {
+  /** İstasyonun verilen andaki fiyatı; plan bitince durakların fiyatı gerçek varış saatine göre yazılır. */
+  andaki?: (s: Istasyon, ms: number) => Fiyat | null
   a: Arac
   y: Yol
   en: Enerji

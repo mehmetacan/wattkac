@@ -8,11 +8,25 @@ export const ALL = "Tüm şarj istasyonları"
 /** Derleme siteleri kaynak sayılmaz (CLAUDE.md → Kaynak). */
 const DERLEME = ["sarjharitasi", "sarjevi", "hangikredi", "sarjkampanya", "arabamsarj", "donanimhaber"]
 
+/** Hesabın yapıldığı an: rota planında durağa varış, diğer her yerde şimdi (null). */
+const AN: { ms: number | null } = { ms: null }
+/** f içindeki gün ve saat kurallarını (geçerli gün, saatli tarife) verilen ana göre hesaplar. */
+export function anda<T>(ms: number, f: () => T): T {
+  const onceki = AN.ms
+  AN.ms = ms
+  try {
+    return f()
+  } finally {
+    AN.ms = onceki
+  }
+}
+
 /** Bugünün tarihi binlerce istasyonda defalarca sorulur: dakikada bir hesaplanır. */
 const BUGUN = { t: -Infinity, g: "" }
 const BUGUN_ARALIK_MS = 60_000
-/** Türkiye saatine göre bugünün tarihi (YYYY-AA-GG). */
+/** Türkiye saatine göre bugünün (anda içinde o anın) tarihi (YYYY-AA-GG). */
 export function todayIst() {
+  if (AN.ms !== null) return trGun(AN.ms)
   const simdi = Date.now()
   if (simdi - BUGUN.t >= BUGUN_ARALIK_MS || simdi < BUGUN.t) {
     BUGUN.t = simdi
@@ -20,8 +34,8 @@ export function todayIst() {
   }
   return BUGUN.g
 }
-/** Türkiye saatine göre şu anki dakika (gün içinde). */
-export const dakikaIst = () => trDakika(Date.now())
+/** Türkiye saatine göre şu anki (anda içinde o anın) dakika (gün içinde). */
+export const dakikaIst = () => trDakika(AN.ms ?? Date.now())
 
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"]
 const GUN_AD: Record<string, string> = {
@@ -59,8 +73,10 @@ export function gunTxt(c: Kamp) {
 export const gunOk = (c: Kamp) =>
   !gunlu(c) || (c.ayin_son_gunu === true ? ayinSonGunu() : (c.gunler ?? []).includes(bugunGun()))
 
-/** Kampanya doğrulanmış ve başlamış mı. */
-export const hazir = (c: Kamp) => !c.kontrol && !(c.bas && c.bas > todayIst())
+/** Kampanya sürüyor mu: uygulama gece yarısını geçince de açık kalabildiği için yüklerken değil, sorulurken bakılır. */
+export const bitmedi = (c: Kamp) => !c.bit || c.bit >= todayIst()
+/** Kampanya doğrulanmış, başlamış ve bitmemiş mi. */
+export const hazir = (c: Kamp) => !c.kontrol && !(c.bas && c.bas > todayIst()) && bitmedi(c)
 
 /** Saat bazlı kampanya (ör. "22:00–04:59", gece tarifesi). */
 export const saatli = (c: Kamp) =>

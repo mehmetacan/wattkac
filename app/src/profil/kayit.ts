@@ -49,9 +49,9 @@ export function tersle(l: string[], v: string) {
   else l.push(v)
 }
 
-/** Varsayılan (ilk) aracın markası kampanya eşleşmesinde sayılır. */
+/** Varsayılan (ilk) aracın markası kampanya eşleşmesinde sayılır; araç kalmadıysa marka da kalmaz. */
 const markaGuncelle = (P: Profil) => {
-  if (P.araclar[0]) P.arac = aracMarka(P.araclar[0].marka)
+  P.arac = P.araclar[0] ? aracMarka(P.araclar[0].marka) : ""
 }
 
 /** i. aracı varsayılan yapar (listenin başına alır). */

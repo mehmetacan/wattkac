@@ -23,7 +23,7 @@ type Girdi = {
 
 export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim, not, ilk }: Girdi): PlanHali | null {
   const onceki = useRef<(() => void) | null>(null)
-  const { yol, secim, tur, D, plan, acik, eylem, suz, dene } = P
+  const { yol, secim, tur, D, plan, acik, eylem, suz, dene, fiyat } = P
   if (!veri || !D || !yol) return null
   const { degistir, durakCikar: cikar, haric, turSec, durakEkle, durakAc } = eylem
   const sakla = () => {
@@ -62,5 +62,5 @@ export function usePlanHali({ veri, P, g, ay, gecici, kosul, kosulSec, yoldayim,
     geri,
     not,
   }
-  return { st: veri.st, K: veri.motor, fiyat: veri.fiyat, ilk, D, plan, tur, ay, kosul, acik, suz, ...islem }
+  return { st: veri.st, K: veri.motor, fiyat, ilk, D, plan, tur, ay, kosul, acik, suz, ...islem }
 }

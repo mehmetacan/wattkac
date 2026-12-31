@@ -1,7 +1,7 @@
 // Planın durumu: yol, aday istasyonlar, gerçek sapmalar, kullanıcının durak değişiklikleri ve en iyi plan.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { durumIste } from "@/motor/durum"
-import { adaylar, genisYerler, alternatif, at, avmEngeli, coz, enerji, net, sapmaAl } from "@/motor/plan"
+import { adaylar, genisYerler, alternatif, at, avmEngeli, coz, enerji, net, sapmaAl, yoldaAn } from "@/motor/plan"
 import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
 import { yerMaskesi } from "@/lib/cevre"
@@ -114,8 +114,9 @@ function durumKur({ veri, arac, ay, yol, secim, sapC, kosul, suz }: Kurulum): Du
   const { zorla, haric } = secim
   const { bir, zincir, yer: mola } = kosul
   const saat = molaAni(kosul.saat, ay.t0)
+  const en = enerji(arac, yol, ay)
   const ad = adaylar(yol, veri.st, {
-    fiyat: veri.fiyat,
+    fiyat: s => veri.fiyat(s, yoldaAn(yol, en, ay, s)),
     ay,
     sapC,
     suz: suzgec(suz, kosul),
@@ -123,7 +124,7 @@ function durumKur({ veri, arac, ay, yol, secim, sapC, kosul, suz }: Kurulum): Du
     bir,
     zincir,
   })
-  return { a: arac, y: yol, en: enerji(arac, yol, ay), ad, ay, zorla, haric, bir, zincir, mola, saat }
+  return { andaki: veri.fiyat, a: arac, y: yol, en, ad, ay, zorla, haric, bir, zincir, mola, saat }
 }
 
 function useDurum({ veri, arac, ay, yol, secim, sapma, kosul }: Girdi) {
@@ -177,6 +178,8 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
     [D, plan, acikDurak, tur],
   )
   const ulasmaz = useMemo(() => (D && !plan ? ulasilamayan(D) : null), [D, plan])
+  /** İstasyonun, yolda oradan geçileceği saatteki fiyatı. */
+  const fiyat = useCallback((s: Istasyon) => (veri && D ? veri.fiyat(s, yoldaAn(D.y, D.en, D.ay, s)) : null), [veri, D])
   const noktalar = useMemo(() => (veri && yol ? yolYakini(veri.st, yol) : []), [veri, yol])
   useEffect(() => {
     if (plan) durumIste([...plan.dur.map(z => z.x.s), ...alts.map(o => o.x.s)])
@@ -216,6 +219,6 @@ export function usePlan({ veri, arac, ay, kosul, ilkTur }: PlanGirdisi) {
     [sapmaSifirla],
   )
   const degisti = secim.zorla.size > 0 || secim.haric.size > 0
-  const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar, suz, dene }
+  const hal = { yol, tur, plan, D, kosulsuz, acik: acikDurak, alts, ulasmaz, noktalar, suz, dene, fiyat }
   return { ...hal, secim, sapBek, agOzet, agSuz, degisti, eylem }
 }

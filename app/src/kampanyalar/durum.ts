@@ -1,5 +1,5 @@
 // Kampanyalar sayfasının durumu (adres çubuğunda: #tip=…&banka=…&ag=…&q=…&sirala=…&bana=…), süzme ve sıralama.
-import { ALL, fold, todayIst } from "@/motor/kampanya"
+import { ALL, bitmedi, fold, todayIst } from "@/motor/kampanya"
 import type { Kamp, Motor } from "@/motor/kampanya"
 
 /** Sıralama seçenekleri; ilki varsayılan. */
@@ -78,7 +78,7 @@ export function yeniMi(c: Kamp) {
   const t = c.eklendi || c.bas
   if (!t) return false
   const d = -kalanGun(t)
-  return d >= 0 && d <= 7
+  return d >= 0 && d < 7
 }
 
 /** Kart koşullu uygulama kampanyası (ör. Shell Recharge + Garanti BBVA) banka süzgecinde ve bankanın satırında da görünür. */
@@ -96,9 +96,11 @@ function metinUyar(c: Kamp, kelimeler: string[]) {
 /** Durumdaki süzgeçlere uyan kampanya mı. */
 export function suzgec(K: Motor, S: Durum) {
   const kelimeler = fold(S.q).split(/\s+/).filter(Boolean)
+  const aglar = new Set([...S.ag].map(K.agAdi))
   return (c: Kamp) =>
+    bitmedi(c) &&
     (!S.banka.size || S.banka.has(kartKid(c))) &&
-    (!S.ag.size || c.st.includes(ALL) || c.st.some(s => S.ag.has(s))) &&
+    (!S.ag.size || c.st.includes(ALL) || c.st.some(s => aglar.has(s))) &&
     (!S.bana || K.kampUyar(c)) &&
     metinUyar(c, kelimeler)
 }

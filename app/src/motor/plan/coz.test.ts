@@ -248,3 +248,12 @@ test("yolda çok sayıda kapalı AVM varken de kapalı AVM'de durulmaz", () => {
   expect(coz(durum(400, ad, { ay }), "ucuz")?.dur.map(z => z.x.s.id)).toEqual(["petrol"])
   expect(coz(durum(400, ad, { ay, bir: 1 }), "ucuz")).toBeNull()
 })
+
+test("şarj molasıyla kayan varış saatinde tarife değiştiyse durağın ve planın tutarı o saatin fiyatıyla yazılır", () => {
+  const D = durum(400, [aday("a", 200, 10)])
+  const once = coz(D, "ucuz")
+  const p = coz({ ...D, andaki: () => ({ v: 15, liste: 15, c: null }) }, "ucuz")
+  expect(p?.dur[0].x.f?.v).toBe(15)
+  expect(p?.dur[0].tl).toBeCloseTo((once?.dur[0].kwh ?? 0) * 15)
+  expect(p?.tl).toBeCloseTo((once?.tl ?? 0) * 1.5)
+})

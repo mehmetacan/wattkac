@@ -57,8 +57,8 @@ const agKampanyasiGecer = (c: Kamp, s: HIst) => akimOk(c, s) && (!kampListeli(c)
 export function kampSt(c: Kamp, s: HIst) {
   if (c.st.includes(ALL)) return true
   const K = motor.K
-  if (K.agKampanyalari[s.brand]?.includes(c)) return c.tip !== "ag" || agKampanyasiGecer(c, s)
-  if (s.shellTrugo && c.tip !== "ag" && K.agKampanyalari["Shell Recharge"]?.includes(c)) return true
+  if (K.agKampanyalari(s.brand).includes(c)) return c.tip !== "ag" || agKampanyasiGecer(c, s)
+  if (s.shellTrugo && c.tip !== "ag" && K.agKampanyalari("Shell Recharge").includes(c)) return true
   return kampUyg(c).some(a => (a.aglar || []).some(x => K.agEsit(x.ag, s.brand) && K.desenOk(x.ad_desen, s)))
 }
 

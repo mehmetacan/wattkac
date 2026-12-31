@@ -2,7 +2,8 @@
 // /api/sapma yanıtı gelince gerçek.
 import { yerMaskesi } from "@/lib/cevre"
 import type { Fiyat, Istasyon } from "../veri"
-import type { Aday, Ayar, Durum, SapC, Yol } from "./tipler"
+import { at } from "./enerji"
+import type { Aday, Ayar, Durum, Enerji, SapC, Yol } from "./tipler"
 import { yolYonlu } from "./yol"
 
 /** Gerçek sapma istenirken istasyondan önceki ve sonraki yol noktası, m. */
@@ -33,6 +34,9 @@ const ilkSuz = (y: Yol, s: Istasyon, sapM: number) => {
   const r = y.m.get(s.id)
   return r && r[1] <= sapM / 2 + 300 && s.hasDc && !s.pasif && s.known ? r : null
 }
+
+/** İstasyonun yanından duraksız geçiş anı, ms; yolda değilse yola çıkış. */
+export const yoldaAn = (y: Yol, en: Enerji, ay: Ayar, s: Istasyon) => ay.t0 + at(en.T, y.m.get(s.id)?.[0] ?? 0) * 1000
 
 type Secim = Istenen & {
   fiyat: (s: Istasyon) => Fiyat | null
