@@ -315,7 +315,8 @@
       "kontrol": "2026-12-27",
       "gecerlilik": "2026-02-19",
       "adlar": [
-        "MİGGO"
+        "MİGGO",
+        "Migen Enerji (Mig-Go)"
       ],
       "not": "AC ≤22 kW, DC ≤180 kW."
     },
@@ -1851,7 +1852,8 @@
       "gecerlilik": null,
       "adlar": [
         "porty",
-        "Porty4Car"
+        "Porty4Car",
+        "Porty Tech"
       ],
       "not": "AC 8,40; DC 60 kW'a kadar 8,75, 60 kW ve üstü 9,90 TL/kWh. Sayfada tarih ve KDV bilgisi yok."
     },
