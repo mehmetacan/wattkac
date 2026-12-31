@@ -1,6 +1,6 @@
 import sys; import os; D=os.environ["KLASOR"]+"/"; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import bpy; bpy.ops.wm.open_mainfile(filepath=D+"rain/rain.blend",use_scripts=False)
-from ort import *; from faz import faz
+from ort import *; from faz import faz,canlan
 MOD=sys.argv[1]; rig=bpy.data.objects["RIG-rain"]; pb=rig.pose.bones; up=bpy.context.view_layer.update; R=math.radians; coll=bpy.context.scene.collection
 def cer(y,p): y=Vector(y).normalized(); z=-Vector(p); z=(z-z.dot(y)*y).normalized(); return Matrix((y.cross(z),y,z)).transposed()
 def el(s,yer,q):
@@ -8,14 +8,13 @@ def el(s,yer,q):
 def dirsek(s,p): b=pb["IK-Pole-Forearm."+s]; m=b.matrix.copy(); m.translation=Vector(p); b.matrix=m; up()
 def kivir(s,a):
     for n,v in a.items():
-        for i,x in enumerate(v): pb[f"FK-{n}{i+1}.{s}"].rotation_euler.x=-R(x)
+        for i,x in enumerate(v): pb[f"FK-{n}{i+1}.{s}"].rotation_euler.x=R(x)
 dirsek("R",(-.42,.2,.85)); dirsek("L",(.42,.2,.85))
-kivir("R",{"Index":(50,66,44),"Middle":(52,68,46),"Ring":(56,66,46),"Pinky":(58,64,46),"Thumb":(0,34,30)})
-kivir("L",{"Index":(12,26,16),"Middle":(12,28,16),"Ring":(14,30,18),"Pinky":(16,34,20),"Thumb":(0,22,26)})
-import os
-Z=[float(x) for x in os.environ.get("BP","0,0,28").split(",")]
-for i,q in ((1,Z[0]),(2,Z[1])): pb[f"FK-Thumb{i}.L"].rotation_euler.z=R(q)
-pb["FK-Thumb1.L"].rotation_euler.x=R(Z[2])
+kivir("R",{"Index":(62,80,42),"Middle":(66,82,44),"Ring":(70,82,46),"Pinky":(72,80,46),"Thumb":(34,30,34)})
+kivir("L",{"Index":(6,12,10),"Middle":(8,13,10),"Ring":(10,16,12),"Pinky":(13,22,16),"Thumb":(26,10,14)})
+def kemik(s,n): return [rig.matrix_world@v for v in (pb[f"FK-{n}1.{s}"].head,pb[f"FK-{n}2.{s}"].head,pb[f"FK-{n}3.{s}"].head,pb[f"FK-{n}3.{s}"].tail)]
+def yumruk():
+    m=[sum(kemik("R",n),Vector())/4 for n in("Index","Middle","Ring","Pinky")]; return (m[1]+m[2])/2,(m[0]-m[3]).normalized()
 def bos(n): o=bpy.data.objects.new(n,None); coll.objects.link(o); return o
 def bagla(o,e): o.parent=e
 # fincan: yerel z yukarı, kulp -x yönünde
@@ -38,20 +37,27 @@ def simsek(e,p,s,m):
     for q,(a,b) in zip(sp.points,((.12,.5),(-.3,-.08),(-.03,-.08),(-.12,-.5),(.3,.1),(.04,.1))): q.co=(a,b,0,1)
     o=bpy.data.objects.new("s",cu); cu.materials.append(m); coll.objects.link(o); o.parent=e; o.location=p; o.scale=(s,)*3; o.rotation_euler=(R(90),0,0)
 simsek(I,(0,-.165,1.09),.2,mat("#FFCC14",.3,em=1.6))
-FZ,GZ=faz(.27); FZ.location=(.52,.28,1.3); FZ.rotation_euler=(0,0,R(-12))
+FZ,GZ=faz(.27); FZ.location=(.5,.28,1.3); FZ.rotation_euler=(0,0,R(-12))
 # ışık: gerçek sokak
 w=bpy.data.worlds.new("w"); bpy.context.scene.world=w; w.use_nodes=True; nt=w.node_tree; e=nt.nodes.new("ShaderNodeTexEnvironment"); e.image=bpy.data.images.load(D+"hdr/sokak.hdr"); mp=nt.nodes.new("ShaderNodeMapping"); tc=nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Generated"],mp.inputs[0]); nt.links.new(mp.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],nt.nodes["Background"].inputs[0]); mp.inputs["Rotation"].default_value=(0,0,R(float(sys.argv[2]))); nt.nodes["Background"].inputs[1].default_value=float(sys.argv[3]) if MOD!='s' else 2.3
 alan(38,(-1.5,-2,2.5),(0,0,1.3),1,"#FFE6C6"); alan(40,(.4,1.7,2.4),(0,0,1.4),.8,"#FFD8AA")
-kam=kamera((.13,-4.0,1.4),(.225,0,1.24),62,1.6)
+kam=kamera((.1,-4.25,1.4),(.2,0,1.23),62,1.6)
 qA=cer((.45,-1,.12),(1,.35,0)).to_quaternion(); qB=cer((.12,-.85,.5),(1,.18,.05)).to_quaternion(); pA=Vector((-.19,-.24,1.14)); Zb=Vector((0,.5,.86)).normalized(); pB=Vector((-.004,-.152,1.394))-Zb*.047-Vector((0,.86,-.5))*.034-qB.to_matrix()@Vector((0,.068,-.077))
 qT=cer((-.3,-.3,1),(-.15,1,.32)).to_quaternion(); pT=Vector((.15,-.27,1.10))
+KULP=.0735
 yum=lambda a,b,t:(lambda x:x*x*x*(x*(6*x-15)+10))(max(0,min(1,(t-a)/(b-a))))
 kaf=pb["FK-Head"]; kaf.rotation_mode="QUATERNION"; K0=kaf.bone.matrix_local.to_3x3()
-def poz(t):
+def ayar():
+    global pB
+    for _ in range(3):
+        poz(2.4,0); m=F.matrix_world; Z=m.to_3x3().col[2]; d=Vector((0,1,-.1)); d=(d-d.dot(Z)*Z).normalized(); pB=pB+Vector((-.002,-.158,1.392))-(m.translation+Z*.047+d*.033)
+def poz(t,_=1):
     k=yum(1.0,1.75,t); u=yum(.35,.75,t)
     A=el("R",pA.lerp(pB,k)+Vector((0,-.03*math.sin(k*math.pi),0)),qA.slerp(qB,k)); L=el("L",pT+Vector((0,0,.003*math.sin(t*2.4))),qT); up()
-    c=A@Vector((0,.068,-.077)); X=(c-A@Vector((0,.068,-.03))).normalized(); Z=(A.to_3x3()@Vector((1 if (A.to_3x3()@Vector((1,0,0))).z>0 else -1,0,0))); Z=(Z-Z.dot(X)*X).normalized(); m=Matrix((X,Z.cross(X),Z)).transposed().to_4x4(); m.translation=c; F.matrix_world=m
-    T.matrix_world=L@Matrix.Translation((.012,.088,-.021))
+    # kulp yumruğun boşluğundan geçer; fincan avucun baktığı yöndedir
+    g0,Z=yumruk(); X=-(A.to_3x3()@Vector((0,0,1))); X=(X+A.to_3x3()@Vector((0,.25,0))); X=(X-X.dot(Z)*Z).normalized(); m=Matrix((X,Z.cross(X),Z)).transposed().to_4x4(); m.translation=g0+X*KULP; F.matrix_world=m
+    # telefon avuç içi ile parmak uçlarına yaslanır
+    i3,o3,p0=kemik("L","Index"),kemik("L","Ring"),L@Vector((0,.045,-.012)); Yt=((i3[3]+o3[3])/2-p0).normalized(); Nt=(L.to_3x3()@Vector((0,0,1))); Nt=(Nt-Nt.dot(Yt)*Yt).normalized(); Xt=Yt.cross(Nt); m=Matrix((Xt,Yt,Nt)).transposed().to_4x4(); m.translation=p0+Yt*.052-Nt*.0125+Xt*.004; T.matrix_world=m
     # baş: önce telefona, sonra Faz'a, sonra yuduma
     b=yum(.95,1.3,t); don=Euler((R(9*(1-u)+(-3)*u-3*b),R(3*math.sin(t*1.5)),R(7*(1-u)+16*u*(1-b))),"XYZ").to_matrix(); kaf.rotation_quaternion=(K0.inverted()@don@K0).to_quaternion()
     g=pb["TGT-Eyes"]; h=Vector((.12,-.75,1.05)).lerp(Vector((.75,-1.5,1.5)),u).lerp(Vector((-.05,-2.5,1.38)),b); m=g.bone.matrix_local.copy(); m.translation=h; g.matrix=m
@@ -59,7 +65,8 @@ def poz(t):
     for s in "LR":
         pb["ACT-Lips_Corner."+s].location=((.004 if s=="L" else -.004)*gu,.013*gu,0); pb["MSTR-Eyebrow."+s].location.y=.007*u*(1-b); pb["ACT-Eyelid_Upper."+s].location.y=-.03*bl-.004*k
     pb["MSTR-Jaw"].rotation_mode="XYZ"
-    z=abs(math.sin((t-.3)*5.2)) if .3<t<1.5 else 0; FZ.location.z=1.3+.035*z; FZ.scale=(.27*(1+.03*(1-z)),.27,.27*(1-.03*(1-z)+.03*z)); FZ.rotation_euler=(0,R(4*math.sin(t*3)),R(-12-10*u)); up()
+    z=abs(math.sin((t-.3)*5.2)) if .3<t<1.5 else 0; FZ.location.z=1.3+.035*z; FZ.scale=(.27*(1+.03*(1-z)),.27,.27*(1-.03*(1-z)+.03*z)); canlan(FZ,t,math.exp(-((t-.9)/.05)**2)); FZ.rotation_euler=(0,R(4*math.sin(t*3)),R(-12-10*u)); up()
+ayar()
 if MOD=="k":
     poz(float(sys.argv[4])); ciz(D+sys.argv[5]+".jpg",450,800,8)
 elif MOD=="y":
