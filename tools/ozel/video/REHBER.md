@@ -49,7 +49,7 @@ Yalnızca video hazırlanan Claude sohbetleri için. Önce `CLAUDE.md`, sonra bu
 | `mola.cjs` + `mola_sahne.js` + `mola_ekran.cjs` | "Sen de doy": boş istasyonda bekleyen ile lokantada yiyen; süre karşılaştırması |
 | `cizgi_ses.py` | `pazar` ve `mola` için replikleri dizme, müzik, efekt, ağız ve sahne saatleri (`zaman.json`) |
 | `cizgi_ortak.js` | Yeni üç boyutlu videolar için ortak parçalar: ışık, konuşan istasyon, insan, Faz, araba |
-| `blender/` (`ort.py`, `faz.py`, `parca.py`) | Blender (`pip install bpy==5.2.6`) denemesi: gerçek elli, eklemli hazır karakter (Blender Studio "Rain"), tek parça Faz (`TARZ`: `metal` robot teni, `tuy`, `holo`), gerçek sokak görüntüsü. `KLASOR` içinde `rain/rain.blend` (studio.blender.org/characters/rain) ve `hdr/sokak.hdr` (Poly Haven `urban_street_01`, CC0) ister. Bu karakter kullanılan gönderinin açıklamasına "Karakter: Rain © Blender Foundation, studio.blender.org (CC BY 4.0)" yazılır |
+| `blender/` (`ort.py`, `faz.py`, `parca.py`) | Blender (`pip install bpy==5.2.6`) denemesi: gerçek elli, eklemli hazır karakter (Blender Studio "Rain"), tek parça Faz (`TARZ`: `esnek` mat silikon ten (varsayılan), `metal`, `tuy`, `holo`), gerçek sokak görüntüsü. `KLASOR` içinde `rain/rain.blend` (studio.blender.org/characters/rain) ve `hdr/sokak.hdr` (Poly Haven `urban_street_01`, CC0) ister. Bu karakter kullanılan gönderinin açıklamasına "Karakter: Rain © Blender Foundation, studio.blender.org (CC BY 4.0)" yazılır |
 | `robot_testci.cjs` | Hazır video parçalarını birleştirme, altyazı, logo, kapanış |
 | `play_test.cjs`, `test_sakin.cjs` | Kısa çağrı videoları, kendi üretilen müzik |
 | `seslendir.py` | Sesi cümlelerinden kesip sessiz videoya yerleştirme |
