@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40081
+   "takipci": 40082
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -325,7 +325,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7092
+   "takipci": 7091
   },
   "voltrun": {
    "goruldu": [],
@@ -476,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23712
+   "takipci": 23713
   },
   "voltrunnet": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232181
+   "takipci": 232182
   },
   "qnb": {
    "goruldu": [],
