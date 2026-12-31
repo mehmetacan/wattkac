@@ -2,12 +2,13 @@
 import sys; ARG=sys.argv[:]
 from park import *
 from belir_zaman import guc
-SAAT={"A":2.1,"B":1.9,"C":1.7,"D":2.2,"S":1.0,"E":2.8}   # plan süreleri (sn)
-KON={"A":(.12,1.75),"B":(.3,1.55),"C":(.1,1.4),"D":(.35,1.75),"S":(9,9),"E":(9,9)}   # konuşma aralığı
+import json; SV=json.load(open(D+"film/agiz.json")); SAAT=SV["SAAT"]   # park_ses.py yazar
 yum=lambda a,b,t:(lambda x:x*x*x*(x*(6*x-15)+10))(max(0,min(1,(t-a)/(b-a))))
 def yay(a,t,s=7,f=15): u=t-a; return 0 if u<=0 else 1-math.exp(-s*u)*math.cos(f*u)
 def konus(t,p):
-    a,b=KON[p]; z=yum(a-.06,a+.06,t)*(1-yum(b-.08,b+.05,t)); return z*(3+12*abs(math.sin(t*9.7))*(.55+.45*math.sin(t*4.1+1)))
+    a=SV["agiz"].get(p)
+    if not a: return 0
+    x=min(len(a)-1.001,t*24); k=int(x); return 1.5+15*(a[k]+(a[k+1]-a[k])*(x-k)) if max(a[max(0,k-2):k+4])>.08 else 0
 kirp=lambda t,*L: max(math.exp(-((t-x)/.05)**2) for x in L)
 def el2(k,y,A,B,u):
     a,b=(cer(X[1],X[2]).to_quaternion() for X in(A,B)); q=a.slerp(b,max(0,min(1,u))).to_matrix(); p=Vector(A[0]).lerp(Vector(B[0]),u); k.el(y,p,q.col[1],-q.col[2]); return q,p
@@ -38,7 +39,7 @@ if __name__=="__main__":
     p=ARG[1]; W,H,N=map(int,ARG[2:5]); L=[int(x) for x in ARG[5].split(",")] if "," in ARG[5] else range(int(ARG[5]),int(ARG[6])); KAT=ARG[-1] if ARG[-1]=="faz" else "arka"; T.location=(0,0,-9); P["C" if p=="S" else p](); sc=bpy.context.scene; up()
     if p=="A": sc.camera.location.y-=.75
     if p=="B": K.location.x=-2.5
-    if p=="E": sc.camera.location.x+=.05; AR.location.x=1.75; Y.location.x=1.2
+    if p=="E": sc.camera.location.x-=.03; AR.location.x=1.75; Y.location.x=1.2
     if p=="S": sc.camera.location+=Vector((0,.35,.03)); sc.camera.data.lens=66
     if p in "ABCDS": K.location.z=E.location.z=0
     ff={FZ,*FZ.children_recursive}

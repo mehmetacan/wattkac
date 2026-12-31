@@ -2,9 +2,10 @@
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path"), { spawn } = require("child_process");
 const D = path.resolve(process.env.KLASOR) + "/", KOK = process.env.KOK || path.resolve(__dirname, "../../../.."), FPS = 24;
 const b64 = (f, t) => `data:${t};base64,` + fs.readFileSync(f).toString("base64");
-const PLAN = [["A", 2.1], ["B", 1.9], ["C", 1.7], ["D", 2.2], ["S", 1.0], ["E", 2.8]]; let s = 0; const BAS = {}; for (const [p, d] of PLAN) { BAS[p] = s; s += d; }
-const EK = s, SON = EK + 3.3, TOPLAM = SON + 2.6;
-const ALT = [["A", .1, 2, "k", "Abi, burası<br>şarj yeri!"], ["B", .25, 1.85, "e", "Beş dakika<br>duracağım."], ["C", .08, 1.65, "k", "Araban<br>elektrikli mi?"], ["D", .3, 2.15, "e", "Camları<br>elektrikli."], ["E", 1.05, 2.8, "f", "Yakında boş<br>soket var, gel!"]].map(([p, a, b, k, y]) => ({ a: BAS[p] + a, b: BAS[p] + b, k, y }));
+const SV = JSON.parse(fs.readFileSync(D + "film/agiz.json")), PLAN = Object.entries(SV.SAAT); let s = 0; const BAS = {}; for (const [p, d] of PLAN) { BAS[p] = s; s += d; }
+const EK = s, SON = EK + 3.3, TOPLAM = SON + 2.5;
+const YZ = { A: ["k", "Abi, burası<br>şarj yeri!"], B: ["e", "Beş dakika<br>duracağım."], C: ["k", "Araban<br>elektrikli mi?"], D: ["e", "Camları<br>elektrikli."], E: ["f", "Yakında boş<br>soket var, gel!"] };
+const ALT = SV.SOZ.filter(([p]) => YZ[p]).map(([p, a, b]) => ({ a: BAS[p] + a - .04, b: BAS[p] + Math.min(SV.SAAT[p], b + .3), k: YZ[p][0], y: YZ[p][1] }));
 const F = ["latin", "latin-ext"].map((a, i) => `@font-face{font-family:P;font-weight:200 800;src:url(${b64(`${KOK}/site/fonts/plus-jakarta-sans-${a}-wght-normal.woff2`, "font/woff2")});unicode-range:${i ? "U+0100-02BA,U+1E00-1E9F" : "U+0000-00FF,U+0131,U+2000-206F"}}`).join("");
 const CSS = `${F}*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:P;font-weight:800;color:#0F1B3D;letter-spacing:-.025em;text-align:center;background:#EEF4F8}
 #film{position:absolute;inset:0;width:1080px;height:1920px}#alt{position:absolute;left:60px;right:60px;top:1345px;height:240px;display:grid;place-content:center;font-size:76px;line-height:1.16}#alt span{color:#fff;padding:20px 46px 30px;border-radius:40px;box-shadow:0 16px 44px #0f1b3d55}.k span{background:#5049C4}.e span{background:#2F3A4F}.f span{background:#0F5B57}

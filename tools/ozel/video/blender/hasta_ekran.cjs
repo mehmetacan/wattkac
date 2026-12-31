@@ -1,0 +1,7 @@
+// Anlık durum ekranı: çevredeki istasyon listesi ve çalışan bir istasyonun ayrıntısı (gerçek uygulama). KLASOR=… node hasta_ekran.cjs
+const { chromium } = require("playwright"); const D = process.env.KLASOR + "/ekran/";
+(async () => { const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "tr-TR", timezoneId: "Europe/Istanbul", geolocation: { latitude: 41.0082, longitude: 29.0184 }, permissions: ["geolocation"], serviceWorkers: "block" });
+  await c.route("**/api/olay**", r => r.abort()); const p = await c.newPage(); p.setDefaultTimeout(9000); const cek = a => p.screenshot({ path: `${D}${a}.jpg`, type: "jpeg", quality: 92 });
+  await p.goto("https://wattkac.com/harita/", { waitUntil: "domcontentloaded" }); await p.getByRole("button", { name: "Atla" }).first().tap({ timeout: 25000 }).catch(() => console.log("atla yok")); await p.waitForTimeout(4000); await cek("r0");
+  await p.getByRole("button", { name: /Filtrele/ }).first().tap(); await p.waitForTimeout(1500); await p.getByRole("button", { name: /istasyonu listele/ }).first().tap(); await p.waitForTimeout(3500); await cek("r1");
+  const l = p.getByRole("button", { name: new RegExp(process.env.WK_IST || "Opet Selimiye") }).first(); console.log(await l.boundingBox()); await l.tap(); await p.waitForTimeout(6000); await cek("r2"); console.log((await p.locator("body").innerText()).slice(-1500)); await b.close(); })().catch(e => { console.log("HATA", e.message.slice(0, 300)); process.exit(1); });
