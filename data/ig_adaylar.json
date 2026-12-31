@@ -2600,8 +2600,9 @@
    "medya": [
     "media/ig_adaylar/18004852674030774_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "islendi",
+   "sonuc": "1 Ocak 2027'den itibaren DC 12,49 / AC 9,89 TL/kWh; kampanyalar.json → astor own'a eklendi, gönderisi 2026-12-31-astor kuyruğunda.",
+   "isleme": "2026-12-31T15:30:00+03:00"
   }
  ]
 }
