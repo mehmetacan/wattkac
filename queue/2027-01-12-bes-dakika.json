@@ -1,0 +1,26 @@
+[
+ {
+  "id": "bes_dakika_reels",
+  "grup": "2027-01-12-bes-dakika",
+  "tip": "reels",
+  "tur": "reels",
+  "zaman": "2027-01-12T19:00:00+03:00",
+  "baslik": "Reels · Beş dakikalık park (sesli, 17 sn)",
+  "kaynaklar": [
+   {
+    "ad": "WattKaç",
+    "url": "https://wattkac.com/",
+    "tur": "resmi"
+   }
+  ],
+  "gorseller": [
+   "docs/reels/2027-01-12_bes_dakika.mp4"
+  ],
+  "kapak_ms": 6900,
+  "aciklama": "\"Beş dakika duracağım.\" 🙃\nŞarj yerine park eden benzinli araç… Hangimiz yaşamadık?\n\nTartışma, boş olanı bul! ⚡\nFaz'a şöyle söyle:\n🎙️ \"Yakınımda şu an boş olan hızlı şarj istasyonlarını göster\"\n👉 wattkac.com → Harita → Faz\n\n💬 Sana söylenen en komik bahane neydi? Yorumlara yaz.\n📌 Bunu şarj yerine park eden o arkadaşına gönder.\n\nUygulama ekranı 31 Aralık 2026 tarihlidir. Anlık durum, bu bilgiyi veren ağlarda görünür.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\nKarakterler: Rain, Snow © Blender Foundation, studio.blender.org (CC BY 4.0)\n\n#elektrikliaraç #şarjistasyonu #elektrikliotomobil #şarjyeri #wattkac",
+  "durum": "bekliyor",
+  "deneme": 0,
+  "ig_media_id": null,
+  "hata": null
+ }
+]
