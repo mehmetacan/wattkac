@@ -41,7 +41,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40144
+   "takipci": 40147
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -126,7 +126,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11154
+   "takipci": 11155
   },
   "ovolt.tr": {
    "goruldu": [
@@ -216,7 +216,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38101
+   "takipci": 38103
   },
   "varrcomtr": {
    "goruldu": [
@@ -382,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190064
+   "takipci": 190077
   },
   "aksasarj": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232189
+   "takipci": 232186
   },
   "qnb": {
    "goruldu": [],
