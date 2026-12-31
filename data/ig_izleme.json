@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40080
+   "takipci": 40081
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -161,7 +161,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16123
+   "takipci": 16122
   },
   "chargesquare": {
    "goruldu": [
@@ -204,7 +204,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38072
+   "takipci": 38071
   },
   "varrcomtr": {
    "goruldu": [
@@ -325,7 +325,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7093
+   "takipci": 7092
   },
   "voltrun": {
    "goruldu": [],
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189764
+   "takipci": 189767
   },
   "aksasarj": {
    "goruldu": [
@@ -649,7 +649,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Beefull",
-   "takipci": 6913
+   "takipci": 6912
   },
   "garantibbva": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232179
+   "takipci": 232182
   },
   "qnb": {
    "goruldu": [],
