@@ -1,5 +1,6 @@
 // Kampanya metninden çıkarılan kurallar: geçerlilik günleri, oran, sabit fiyat, koşul ve birleşme.
 import { fold } from "@/lib/metin"
+import { trDakika, trGun } from "@/lib/trSaat"
 import type { Akim, Hesap, Kamp, KampanyaDosyasi } from "./tipler"
 
 /** Bütün ağlarda geçerli kampanyanın "st" değeri. */
@@ -7,7 +8,6 @@ export const ALL = "Tüm şarj istasyonları"
 /** Derleme siteleri kaynak sayılmaz (CLAUDE.md → Kaynak). */
 const DERLEME = ["sarjharitasi", "sarjevi", "hangikredi", "sarjkampanya", "arabamsarj", "donanimhaber"]
 
-const TR_SAAT_FARKI_MS = 3 * 3600e3
 /** Bugünün tarihi binlerce istasyonda defalarca sorulur: dakikada bir hesaplanır. */
 const BUGUN = { t: -Infinity, g: "" }
 const BUGUN_ARALIK_MS = 60_000
@@ -16,15 +16,12 @@ export function todayIst() {
   const simdi = Date.now()
   if (simdi - BUGUN.t >= BUGUN_ARALIK_MS || simdi < BUGUN.t) {
     BUGUN.t = simdi
-    BUGUN.g = new Date(simdi + TR_SAAT_FARKI_MS).toISOString().slice(0, 10)
+    BUGUN.g = trGun(simdi)
   }
   return BUGUN.g
 }
 /** Türkiye saatine göre şu anki dakika (gün içinde). */
-export const dakikaIst = () => {
-  const simdi = new Date(Date.now() + TR_SAAT_FARKI_MS)
-  return simdi.getUTCHours() * 60 + simdi.getUTCMinutes()
-}
+export const dakikaIst = () => trDakika(Date.now())
 
 const GUNLER = ["pazar", "pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi"]
 const GUN_AD: Record<string, string> = {
