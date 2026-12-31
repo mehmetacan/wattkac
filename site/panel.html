@@ -56,6 +56,7 @@ h2{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;c
 .fb a.konum{display:inline-block;margin-top:4px;padding:4px 9px;font-size:12.5px;color:var(--txt,inherit);text-decoration:none}
 .fb .act{display:flex;gap:6px;margin-top:6px}.fb .act .btn{padding:4px 9px;font-size:12.5px}
 .fb .yanit{margin-top:6px}.fb .yanit textarea{width:100%;min-height:64px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:inherit;color:inherit}
+.kul .m{font-weight:600;margin:0}.kul li{padding:9px 0}
 .dvt textarea{width:100%;min-height:84px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;resize:vertical}
 .dvt .alt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.dvt .bilgi{color:var(--mut);font-size:12.5px}
 .dvt .tamam{color:var(--g);font-weight:600;font-size:13px;margin-top:8px;word-break:break-word}
@@ -116,6 +117,15 @@ details.tvw summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:6
       <div id="dvt-sonuc" role="status"></div>
     </form>
 
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 style="margin:0">Kullanıcılar</h2><span class="sp"></span>
+        <div class="seg" id="kulf" role="group" aria-label="Kullanıcı süzgeci"><button type="button" data-i="" aria-pressed="true">Tümü</button><button type="button" data-i="1" aria-pressed="false">E-posta izni olanlar</button></div></div>
+      <p style="color:var(--mut);font-size:12.5px" id="kul-t" role="status"></p>
+      <ul class="fb kul" id="kul"></ul>
+      <button type="button" class="btn" id="kul-d" hidden>Daha fazla göster</button>
+      <p class="note">Hesap açanların listesi. Kampanya ya da tanıtım e-postası yalnızca "E-posta izni var" yazanlara gönderilebilir.</p>
+    </div>
+
     <div class="card lim" id="lim"></div>
     <p class="note">Analiz çerezsizdir: kimlik, IP ya da konum kaydedilmez; yalnızca gün başına olay sayaçları tutulur. "Tekil ziyaretçi" her gün o cihazdan ilk açılıştır; dönem toplamı aynı kişiyi her gün yeniden sayar.</p>
   </main>
@@ -140,7 +150,7 @@ async function api(path, opt) {
   if (!r.ok || !j.ok) throw new Error(j.hata || r.status);
   return j;
 }
-function showLogin(msg) { $("app").hidden = true; $("out").hidden = true; $("login").hidden = false; $("lerr").textContent = msg || ""; $("pw").focus(); }
+function showLogin(msg) { $("app").hidden = true; $("out").hidden = true; $("login").hidden = false; $("kul").textContent = ""; $("lerr").textContent = msg || ""; $("pw").focus(); }
 function showApp() { $("login").hidden = true; $("app").hidden = false; $("out").hidden = false; }
 
 $("login").onsubmit = async e => {
@@ -211,7 +221,7 @@ function render(d) {
 }
 
 async function load() {
-  try { const d = await api("ozet?gun=" + ST.gun); showApp(); render(d); loadFb(); davetYukle(); } catch (e) { if (e.message !== "giriş") $("kpis").innerHTML = `<div class="card err">Veri alınamadı (${esc(e.message)}).</div>`; }
+  try { const d = await api("ozet?gun=" + ST.gun); showApp(); render(d); loadFb(); kulYukle(); davetYukle(); } catch (e) { if (e.message !== "giriş") $("kpis").innerHTML = `<div class="card err">Veri alınamadı (${esc(e.message)}).</div>`; }
 }
 /* Geri bildirimdeki istasyon: "Ağ · Ad · Adres [id] @enlem,boylam". Koordinat yoksa (eski kayıtlar) istasyonlar.json'dan id ile bulunur. */
 let IST = null;
@@ -266,6 +276,25 @@ $("fb").onclick = async e => {
     loadFb(); load();
   } catch { btn.disabled = false; }
 };
+/* Kullanıcılar: hesap açanlar, en yeni üstte (worker/panel-kullanici.js). */
+const KUL = { izin: "", sira: 0 };
+const kulGun = t => t ? new Date(t).toLocaleDateString("tr-TR", { dateStyle: "medium", timeZone: "Europe/Istanbul" }) : "—";
+const kulSatir = k => `<li><div class="m">${esc(k.eposta)}</div><div class="meta"><span>${k.google ? "Google" : "E-posta kodu"} ile</span><span>Kayıt: ${esc(kulGun(k.kayit))}</span><span>Son giriş: ${esc(kulGun(k.son))}</span>${k.izin ? `<span class="tag cozuldu">E-posta izni var</span>` : ""}</div></li>`;
+async function kulYukle(atla = 0) {
+  const sira = ++KUL.sira;
+  $("kul-d").disabled = true;
+  try {
+    const d = await api(`kullanicilar?atla=${atla}&izin=${KUL.izin}`);
+    if (sira !== KUL.sira) return;
+    $("kul-t").textContent = `Toplam ${fmt(d.toplam)} kullanıcı · ${fmt(d.google)} Google, ${fmt(d.toplam - d.google)} e-posta kodu · ${fmt(d.izinli)} kişi e-posta izni verdi`;
+    if (!atla) $("kul").textContent = "";
+    $("kul").insertAdjacentHTML("beforeend", d.liste.map(kulSatir).join("") || (atla ? "" : `<li class="empty">${KUL.izin ? "E-posta izni veren kullanıcı yok." : "Henüz hesap açan yok."}</li>`));
+    $("kul-d").hidden = !d.devam;
+  } catch (e) { if (sira === KUL.sira) $("kul-t").textContent = `Kullanıcılar alınamadı (${e.message}).`; }
+  $("kul-d").disabled = false;
+}
+$("kulf").onclick = e => { const b = e.target.closest("button"); if (!b) return; KUL.izin = b.dataset.i; [...$("kulf").children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); kulYukle(); };
+$("kul-d").onclick = () => kulYukle($("kul").children.length);
 /* Test daveti: metinler sunucudan gelir (worker/test-daveti.js); adresler saklanmaz. */
 const DVT = { tur: "davet", ileti: null };
 function davetCiz() {

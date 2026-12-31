@@ -5,9 +5,11 @@
 //   GET  /api/panel/geri-bildirim?durum=acik|tum
 //   POST /api/panel/geri-bildirim {id, durum, yanit?} → "cozuldu"da yanıt kaydedilir, kişi bildirime açıksa push gider
 //   GET, POST /api/panel/test-daveti → test-daveti.js
+//   GET  /api/panel/kullanicilar → panel-kullanici.js
 import { AYRINTI_SINIRI, YAZIM } from "./analiz.js"
 import { gbCozuldu, gbTablo } from "./geri-bildirim.js"
 import { b64u, enc, esit, govdeYaDa, gunTR, json } from "./ortak.js"
+import { kullanicilar } from "./panel-kullanici.js"
 import { testDaveti } from "./test-daveti.js"
 
 const DURUMLAR = new Set(["yeni", "okundu", "cozuldu", "cop"])
@@ -127,6 +129,7 @@ export async function panel(request, url, env) {
   if (!(await oturumVar(request, env))) return json({ ok: false, hata: "giriş gerekli" }, 401)
   if (yol === "ozet") return ozet(url, env)
   if (yol === "test-daveti") return testDaveti(request, env)
+  if (yol === "kullanicilar") return kullanicilar(url, env)
   if (yol !== "geri-bildirim") return json({ ok: false }, 404)
   return request.method === "POST" ? durumYaz(request, env) : gbListe(url, env)
 }

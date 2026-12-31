@@ -18,7 +18,7 @@ const OTURUM_GUN = 180
 const eskiOturum = () => new Date(Date.now() - OTURUM_GUN * 864e5).toISOString()
 let tabloHazir = false
 
-async function hesapTablo(env) {
+export async function hesapTablo(env) {
   if (tabloHazir) return
   await env.DB.batch([
     env.DB.prepare(
