@@ -25,11 +25,13 @@ describe("aracGorsel", () => {
     expect(aracGorselYolu({ marka: "Hyundai", model: "IONIQ 3" })).toBe("/arac-gorsel/hyundai-ioniq-3.webp")
   })
 
-  test("katalogdaki her model kendi çizimine gider ve sürümleri aynı çizimi paylaşır", () => {
+  test("katalogdaki her model ve farklı kasa nesli kendi çizimine gider", () => {
     const modeller = new Map<string, string>()
     for (const arac of katalog.araclar) {
       const yol = aracGorselYolu(arac)
-      const anahtar = [arac.marka, arac.model].join("|")
+      let nesil = arac.surum?.includes("Juniper") ? "Juniper" : ""
+      if (arac.model === "IONIQ 6" && arac.yil[0] >= 2026) nesil = "2026"
+      const anahtar = [arac.marka, arac.model, nesil].join("|")
       if (!yol || yol.startsWith("/arac-gorsel/genel-")) throw new Error(anahtar)
       expect(modeller.get(anahtar) ?? yol).toBe(yol)
       modeller.set(anahtar, yol)
@@ -50,6 +52,35 @@ describe("aracGorsel", () => {
       ["Örnek", "Van", "genel-ticari"],
     ])
       expect(aracGorselYolu({ marka, model })).toBe(CIZIMLER.has(kasa) ? `/arac-gorsel/${kasa}.webp` : null)
+  })
+})
+
+describe("araç nesilleri", () => {
+  test("Model Y Juniper ayrı çizilir, Legacy ve nesli belirsiz sürümler korunur", () => {
+    const tesla = { marka: "Tesla", model: "Model Y" }
+    const yeni = "/arac-gorsel/tesla-model-y-juniper.webp"
+    const eski = "/arac-gorsel/tesla-model-y.webp"
+    expect(aracGorselYolu({ ...tesla, surum: "Standart Menzil (Juniper)" })).toBe(yeni)
+    expect(aracGorselYolu({ ...tesla, surum: "JUNIPER" })).toBe(yeni)
+    expect(aracGorselYolu({ ...tesla, surum: "Standart Menzil (2024, Legacy)" })).toBe(eski)
+    expect(aracGorselYolu({ ...tesla, surum: "Long Range AWD" })).toBe(eski)
+    expect(aracGorselYolu(tesla)).toBe(eski)
+  })
+
+  test("IONIQ 6 makyajlı kasa yalnızca 63 ve 84 kWh sürümlerinde gösterilir", () => {
+    const model = { marka: "Hyundai", model: "IONIQ 6" }
+    for (const kwh of [63, 84]) {
+      expect(aracGorselYolu({ ...model, kwh })).toBe("/arac-gorsel/hyundai-ioniq-6-2026.webp")
+    }
+    for (const kwh of [50, 53, 72.6, 77.4, undefined]) {
+      expect(aracGorselYolu({ ...model, kwh })).toBe("/arac-gorsel/hyundai-ioniq-6.webp")
+    }
+    expect(aracGorselYolu({ ...model, model: "IONIQ 5", kwh: 84 })).toBe("/arac-gorsel/hyundai-ioniq-5.webp")
+  })
+
+  test("IONIQ 3 ve 5 farklı dosyalar kullanır", () => {
+    expect(aracGorselYolu({ marka: "Hyundai", model: "IONIQ 5" })).toBe("/arac-gorsel/hyundai-ioniq-5.webp")
+    expect(aracGorselYolu({ marka: "Hyundai", model: "IONIQ 3" })).toBe("/arac-gorsel/hyundai-ioniq-3.webp")
   })
 })
 
