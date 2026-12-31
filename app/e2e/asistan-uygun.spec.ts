@@ -54,7 +54,8 @@ test("kampanyanın uygulaması seçili değilse istasyon önerilmez, daha ucuz s
   await expect(page.locator("#mapmsg")).toBeHidden()
   await expect(baslik(page)).not.toContainText("Shell")
   await expect(secenek(page)).toHaveCount(2)
-  await expect(secenek(page).first().getByRole("button")).toHaveText("Haritada açık")
+  // Haritada açılmış olan da öbürü gibi görünür (kullanıcı isteği, 31 Aralık 2026: "Haritada açık" düğme sanılmıyordu)
+  await expect(secenek(page).getByRole("button")).toHaveText(["Öneriyi göster", "Öneriyi göster"])
   await expect(secenek(page).nth(1)).toContainText(/Shell Recharge uygulamas\S+ yüklersen/)
   await secenek(page)
     .nth(1)
@@ -62,11 +63,10 @@ test("kampanyanın uygulaması seçili değilse istasyon önerilmez, daha ucuz s
     .click()
   await expect(d).toBeHidden()
   await expect(baslik(page)).toContainText("Shell")
-  // Konuşma silinmez; düğme artık öbür seçenektedir
+  // Konuşma silinmez; iki öneri de yerinde durur
   await page.getByRole("button", { name: DUGME }).first().click()
   await expect(ileti(page)).toContainText(CUMLE)
-  await expect(secenek(page).first().getByRole("button")).toHaveText("Öneriyi göster")
-  await expect(secenek(page).nth(1).getByRole("button")).toHaveText("Haritada açık")
+  await expect(secenek(page).getByRole("button")).toHaveText(["Öneriyi göster", "Öneriyi göster"])
   await soyle(d, "diğerini göster")
   await expect(d).toBeHidden()
   await expect(baslik(page)).not.toContainText("Shell")

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
+import { cek } from "./parmak"
 import { dursun, kampanyaliAc, kutu, mobil } from "./yardimci"
 
 // Tam ekran istasyon detayı çentiğin (durum çubuğu) altında kalır ve herhangi bir yerinden aşağı çekilerek küçülür
@@ -16,22 +17,6 @@ const UST = CENTIK + 14
 const durum = (page: Page) => page.locator("#v-harita")
 const icerik = (page: Page) => page.locator("#sh-b")
 const kaydirma = (page: Page) => icerik(page).evaluate(e => e.scrollTop)
-
-/** Gerçek parmak hareketi: (x, y0) noktasından y1'e adım adım. */
-async function cek(page: Page, x: number, y0: number, y1: number) {
-  const cdp = await page.context().newCDPSession(page)
-  const nokta = (y: number) => [{ x, y }]
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: nokta(y0) })
-  const ADIM = 12
-  for (let i = 1; i <= ADIM; i++) {
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: nokta(y0 + ((y1 - y0) * i) / ADIM) })
-    await page.waitForTimeout(20)
-  }
-  // Fırlatma sayılmasın: bırakmadan önce parmak durur
-  await page.waitForTimeout(100)
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: nokta(y1 + 1) })
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
-}
 
 async function tamAc(page: Page) {
   const cdp = await page.context().newCDPSession(page)

@@ -563,7 +563,7 @@ dialog.wk-alt {
   overscroll-behavior: contain;
   opacity: 0;
   translate: 0 0;
-  transition-property: opacity, translate, display, overlay;
+  transition-property: opacity, translate, transform, display, overlay;
   transition-duration: 0.28s;
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
   transition-behavior: allow-discrete;
@@ -608,6 +608,34 @@ dialog.wk-alt[open]::backdrop {
   dialog.wk-alt,
   dialog.wk-alt::backdrop {
     transition-duration: 0.1s;
+  }
+}
+
+/* Aşağı çekerken pencere parmağı izler */
+dialog.wk-alt.surukle {
+  transition: none;
+}
+
+/* Çekilebilen pencerenin tutamağı; altındaki başlık boşluğuna taşar, pencereyi uzatmaz */
+.wk-tutamak {
+  flex: none;
+  display: grid;
+  place-items: center;
+  block-size: 1.75rem;
+  margin-block-end: -1rem;
+  touch-action: none;
+  cursor: grab;
+
+  &::before {
+    content: "";
+    inline-size: 2.75rem;
+    block-size: 0.375rem;
+    border-radius: 99px;
+    background: var(--border);
+  }
+
+  @media (width >= 768px) {
+    display: none;
   }
 }
 

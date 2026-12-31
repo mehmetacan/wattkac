@@ -121,7 +121,7 @@ export default function Asistan({ acik, kapat, plan, devret }: Oz) {
     return () => removeEventListener("resize", git)
   }, [acik, sonHal])
   return (
-    <AltPencere acik={acik} kapat={bitir} baslik={`${ASISTAN_AD}, şarj asistanın`} bilgi={BILGI}>
+    <AltPencere acik={acik} kapat={bitir} baslik={`${ASISTAN_AD}, şarj asistanın`} bilgi={BILGI} cekilir>
       {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} plan={!!plan} />}
     </AltPencere>
   )

@@ -100,12 +100,24 @@ type Parmak = {
 
 const tamAcik = (o: Olcu<string> | null) => !!o && o.k === o.sira.at(-1)
 
+/** Tam açık pencerenin bir altındaki konum; altı kapalıysa (yükseklik 0) yok: başa kaydırmak pencereyi kapatmaz. */
+function altKonum<K extends string>(o: Olcu<K> | null) {
+  const alt = o?.sira.at(-2)
+  return o && alt && tamAcik(o) && o.st[alt] > 0 ? alt : null
+}
+
 /** Yana kayan çip satırları. */
-const YANA_KAYAN = ".sortbar, .sbcevre, .uygsec, .ysk"
+const YANA_KAYAN = ".sortbar, .sbcevre, .uygsec, .ysk, .as-adim"
 /** Parmak yana kayabilen bir satırda mı: başka yerde çapraz başlayan çekiş de pencereyi oynatır. */
 function yanaKayar(hedef: Element) {
   const el = hedef.closest(YANA_KAYAN)
   return !!el && el.scrollWidth > el.clientWidth
+}
+
+/** Parmağı kendi kullanan öğeler: yazı ve kaydırıcı kutuları, pencerenin içinden açılmış başka <dialog>. */
+function kendininMi(hedef: Element, sheet: HTMLElement) {
+  const d = hedef.closest("dialog")
+  return !!hedef.closest("input, textarea") || (d !== null && d !== sheet)
 }
 
 /**
@@ -135,7 +147,7 @@ function govdeDinle<K extends string>({ sheet, ...w }: Pencere<K>, s: Surucu, si
     birakPencere()
     const t = e.touches[0]
     const hedef = e.target as Element
-    const olur = e.touches.length === 1 && w.olcu() && !w.tutulan(hedef) && !hedef.closest("input, dialog")
+    const olur = e.touches.length === 1 && w.olcu() && !w.tutulan(hedef) && !kendininMi(hedef, sheet)
     p = olur ? { x: t.clientX, y: t.clientY, t: e.timeStamp, is: "yok", basta: null } : null
   }
   const move = (e: TouchEvent) => {
@@ -154,9 +166,8 @@ function govdeDinle<K extends string>({ sheet, ...w }: Pencere<K>, s: Surucu, si
     const bas = p?.basta ?? null
     const cekildi = bas !== null && e.changedTouches[0].clientY - bas > CEKME_PX
     birakPencere()
-    const o = w.olcu()
-    const alt = o?.sira.at(-2)
-    if (cekildi && alt && tamAcik(o) && basta()) w.birak(alt)
+    const alt = altKonum(w.olcu())
+    if (cekildi && alt && basta()) w.birak(alt)
   }
   sheet.addEventListener("touchstart", start, { signal, passive: true })
   sheet.addEventListener("touchmove", move, { signal, passive: false })

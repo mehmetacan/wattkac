@@ -72,7 +72,10 @@ test("en yakın istasyonu göster: tek istasyon haritada açılır, siteden çı
   const d = await ac(page, false)
   await soyle(d, "en yakın istasyonu göster")
   await expect(sonYanit(page)).toContainText("En yakını")
-  await d.getByRole("button", { name: /haritada açık, göster$/ }).click()
+  await d
+    .getByRole("button", { name: /öneriyi göster$/ })
+    .first()
+    .click()
   await expect(d).toBeHidden()
   await expect(page.locator(".dhead")).toBeVisible()
   expect(await acilan()).toEqual([])
@@ -82,7 +85,10 @@ test("karta göre en uygun: tek istasyon açılır, fiyatı ve nedeni yazılır;
   const d = await ac(page, false)
   await soyle(d, "profilimdeki karta göre bana en uygun istasyonu bul")
   await expect(sonYanit(page)).toContainText(/Profilinde kart ya da uygulama seçili değil.*[\d,]+ TL\/kWh/)
-  await d.getByRole("button", { name: /haritada açık, göster$/ }).click()
+  await d
+    .getByRole("button", { name: /öneriyi göster$/ })
+    .first()
+    .click()
   await expect(d).toBeHidden()
   await expect(page.locator(".dhead")).toBeVisible()
 })
