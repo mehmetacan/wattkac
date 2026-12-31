@@ -1,5 +1,6 @@
 // Araç görseli eşleştirme birim testleri: çizim dosyaları, özel modeller ve kasa tipi yedekleri.
 import { describe, expect, test } from "vitest"
+import katalog from "../../../site/araclar.json"
 import { CIZIMLER, OZEL_ARACLAR, aracGorselYolu, kasaTipi } from "./aracGorsel"
 
 const DOSYALAR = Object.keys(import.meta.glob("../../../site/arac-gorsel/*.webp")).map(y =>
@@ -24,15 +25,35 @@ describe("aracGorsel", () => {
     expect(aracGorselYolu({ marka: "Hyundai", model: "IONIQ 3" })).toBe("/arac-gorsel/hyundai-ioniq-3.webp")
   })
 
+  test("katalogdaki her model kendi çizimine gider ve sürümleri aynı çizimi paylaşır", () => {
+    const modeller = new Map<string, string>()
+    for (const arac of katalog.araclar) {
+      const yol = aracGorselYolu(arac)
+      const anahtar = [arac.marka, arac.model].join("|")
+      if (!yol || yol.startsWith("/arac-gorsel/genel-")) throw new Error(anahtar)
+      expect(modeller.get(anahtar) ?? yol).toBe(yol)
+      modeller.set(anahtar, yol)
+    }
+    expect(new Set(modeller.values()).size).toBe(modeller.size)
+  })
+
+  test("önceden yedek kullanan araçlar kendi çizimlerini gösterir", () => {
+    expect(aracGorselYolu({ marka: "Volvo", model: "EX30" })).toBe("/arac-gorsel/volvo-ex30.webp")
+    expect(aracGorselYolu({ marka: "Tesla", model: "Model 3" })).toBe("/arac-gorsel/tesla-model-3.webp")
+    expect(aracGorselYolu({ marka: "Ford", model: "E-Transit" })).toBe("/arac-gorsel/ford-e-transit.webp")
+  })
+
   test("çizimi olmayan model kasa tipine düşer; o da hazır değilse dosya istenmez", () => {
     for (const [marka, model, kasa] of [
-      ["Volvo", "EX30", "genel-suv"],
-      ["Tesla", "Model 3", "genel-sedan"],
-      ["Ford", "E-Transit", "genel-ticari"],
+      ["Örnek", "SUV", "genel-suv"],
+      ["Örnek", "Sedan", "genel-sedan"],
+      ["Örnek", "Van", "genel-ticari"],
     ])
       expect(aracGorselYolu({ marka, model })).toBe(CIZIMLER.has(kasa) ? `/arac-gorsel/${kasa}.webp` : null)
   })
+})
 
+describe("kasaTipi", () => {
   test.each([
     ["genel-pikap", ["KGM Musso EV"]],
     ["genel-spor", ["Porsche 718 Cayman", "Ferrari 296 GTB", "MG Motor Cyberster"]],
