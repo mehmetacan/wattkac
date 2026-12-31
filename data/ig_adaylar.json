@@ -2375,8 +2375,9 @@
     "media/ig_adaylar/18121322807026990_2.jpg",
     "media/ig_adaylar/18121322807026990_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "dogrulanamadi",
+   "sonuc": "Derleme hesabı yıl sonu özet tablosu; tablodaki 15 kampanyadan 13'ü zaten veride, Eşarj %20 (kişiye özel) ve CTG Elektrik Ömerli 9,99 TL için resmi kaynak bulunamadı.",
+   "isleme": "2026-12-31T09:20:00+03:00"
   },
   {
    "id": "17874641940659638",
@@ -2391,8 +2392,9 @@
    "medya": [
     "media/ig_adaylar/17874641940659638_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama paylaşımı; kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T09:20:00+03:00"
   },
   {
    "id": "18118714388135527",
@@ -2407,8 +2409,9 @@
    "medya": [
     "media/ig_adaylar/18118714388135527_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18123686054046235",
@@ -2423,8 +2426,9 @@
    "medya": [
     "media/ig_adaylar/18123686054046235_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18103716791479386",
@@ -2439,8 +2443,9 @@
    "medya": [
     "media/ig_adaylar/18103716791479386_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18023606990967813",
@@ -2455,8 +2460,9 @@
    "medya": [
     "media/ig_adaylar/18023606990967813_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18086867846753155",
@@ -2471,8 +2477,9 @@
    "medya": [
     "media/ig_adaylar/18086867846753155_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18137907085833320",
@@ -2490,8 +2497,9 @@
     "media/ig_adaylar/18137907085833320_3.jpg",
     "media/ig_adaylar/18137907085833320_4.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   },
   {
    "id": "18113463377651847",
@@ -2506,8 +2514,9 @@
    "medya": [
     "media/ig_adaylar/18113463377651847_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama/tanıtım paylaşımı; metinde ve görsellerde kampanya veya indirim bilgisi yok.",
+   "isleme": "2026-12-31T11:46:00+03:00"
   }
  ]
 }
