@@ -269,7 +269,7 @@
    "durum": "ok",
    "hata": null,
    "ad": null,
-   "takipci": 4179
+   "takipci": 4178
   },
   "zes_net": {
    "goruldu": [],
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189767
+   "takipci": 189771
   },
   "aksasarj": {
    "goruldu": [
@@ -520,7 +520,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1926
+   "takipci": 1927
   },
   "5_bessarj": {
    "goruldu": [
@@ -677,7 +677,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232182
+   "takipci": 232181
   },
   "qnb": {
    "goruldu": [],
