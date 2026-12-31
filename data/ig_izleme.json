@@ -40,7 +40,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40137
+   "takipci": 40136
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -70,7 +70,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27642
+   "takipci": 27643
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -93,13 +93,14 @@
     "17943010284399696",
     "17941656612125306",
     "18664678216020612",
-    "18007833701796054"
+    "18007833701796054",
+    "18666833182002557"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9689
+   "takipci": 9691
   },
   "astorsarj": {
    "goruldu": [
@@ -171,7 +172,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16161
+   "takipci": 16162
   },
   "chargesquare": {
    "goruldu": [
@@ -214,7 +215,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38096
+   "takipci": 38095
   },
   "varrcomtr": {
    "goruldu": [
@@ -314,7 +315,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12310
+   "takipci": 12312
   },
   "otopriz": {
    "goruldu": [
@@ -336,7 +337,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7107
+   "takipci": 7108
   },
   "voltrun": {
    "goruldu": [],
@@ -379,7 +380,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190031
+   "takipci": 190044
   },
   "aksasarj": {
    "goruldu": [
@@ -469,7 +470,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32325
+   "takipci": 32327
   },
   "esarj": {
    "goruldu": [
@@ -536,7 +537,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1936
+   "takipci": 1937
   },
   "5_bessarj": {
    "goruldu": [
@@ -697,7 +698,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232185
+   "takipci": 232187
   },
   "qnb": {
    "goruldu": [],
