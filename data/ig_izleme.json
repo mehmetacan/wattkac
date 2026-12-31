@@ -66,7 +66,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27608
+   "takipci": 27610
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -119,7 +119,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11126
+   "takipci": 11128
   },
   "ovolt.tr": {
    "goruldu": [
@@ -142,7 +142,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Ovolt",
-   "takipci": 5267
+   "takipci": 5268
   },
   "en_yakit": {
    "goruldu": [
@@ -207,7 +207,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38086
+   "takipci": 38087
   },
   "varrcomtr": {
    "goruldu": [
@@ -372,7 +372,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189822
+   "takipci": 189832
   },
   "aksasarj": {
    "goruldu": [
@@ -414,7 +414,8 @@
     "17883779691563488",
     "18125349400969174",
     "18132483598893102",
-    "18132671053924254"
+    "18132671053924254",
+    "18113463377651847"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
@@ -461,7 +462,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32292
+   "takipci": 32293
   },
   "esarj": {
    "goruldu": [
@@ -476,7 +477,8 @@
     "18041016620902513",
     "18108282062433380",
     "18102676043662544",
-    "17974408491197447"
+    "17974408491197447",
+    "18137907085833320"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
