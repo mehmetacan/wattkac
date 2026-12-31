@@ -35,7 +35,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40081
+   "takipci": 40082
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -64,7 +64,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27595
+   "takipci": 27596
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -367,7 +367,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189771
+   "takipci": 189772
   },
   "aksasarj": {
    "goruldu": [
@@ -455,7 +455,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32282
+   "takipci": 32281
   },
   "esarj": {
    "goruldu": [
