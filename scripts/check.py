@@ -29,6 +29,24 @@ def call(method, base, path, **p):
             return False, f"HTTP {e.code}"
 
 
+def video_dene(base, adres):
+    """Instagram videoyu bu adresten alabiliyor mu: taslak hazırlatır, YAYINLAMAZ (media_publish hiç çağrılmaz)."""
+    print(f"\nVideo çekme testi (YAYINLANMAZ): {adres}")
+    ok, r = call("POST", base, f"{UID}/media", media_type="REELS", video_url=adres, caption="deneme", share_to_feed="false")
+    if not ok:
+        print(f"✗ Video taslağı oluşturulamadı: {str(r)[:300]}")
+        return False
+    st, s = None, {}
+    for _ in range(60):
+        ok, s = call("GET", base, r["id"], fields="status_code,status")
+        st = s.get("status_code") if ok else str(s)[:200]
+        if st in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        time.sleep(5)
+    print(f"{'✓' if st == 'FINISHED' else '✗'} Video taslağı: {st} {s.get('status', '') if isinstance(s, dict) else ''} (yayınlanmadı)")
+    return st == "FINISHED"
+
+
 def main():
     if not TOKEN or not UID:
         print("✗ IG_ACCESS_TOKEN veya IG_USER_ID secret'ı eksik.")
@@ -65,6 +83,8 @@ def main():
         print(f"{'✓' if st == 'FINISHED' else '✗'} Taslak durumu: {st} (yayınlanmadı)")
         if st != "FINISHED":
             return 1
+    if os.environ.get("DENEME_VIDEO") and not video_dene(works, os.environ["DENEME_VIDEO"]):
+        return 1
     print(f"\nSONUÇ: Her şey hazır. Çalışan adres = {works}")
     return 0
 
