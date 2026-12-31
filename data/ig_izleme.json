@@ -29,13 +29,14 @@
     "18454364026178006",
     "18411573322206217",
     "17925438534245463",
-    "18477414262187824"
+    "18477414262187824",
+    "18121322807026990"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40082
+   "takipci": 40084
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -325,7 +326,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7091
+   "takipci": 7092
   },
   "voltrun": {
    "goruldu": [],
@@ -367,7 +368,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189774
+   "takipci": 189775
   },
   "aksasarj": {
    "goruldu": [
@@ -455,7 +456,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32281
+   "takipci": 32282
   },
   "esarj": {
    "goruldu": [
@@ -677,7 +678,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232181
+   "takipci": 232182
   },
   "qnb": {
    "goruldu": [],
