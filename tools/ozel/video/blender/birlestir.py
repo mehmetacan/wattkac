@@ -14,7 +14,7 @@ def ark(d,rg,p,q,k,kal):
     return P
 def kare(i):
     t=i/24; bg=np.asarray(Image.open(D+f"kb/{i:04d}.jpg"),float)/255; H,W=bg.shape[:2]; g,do=guc(t),dolu(t); o=W/720
-    f=np.asarray(Image.open(D+f"kf/{i:04d}.png"),float)/255; a=f[...,3]; ys,xs=np.where(a>.1); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); rg=np.random.default_rng(100+i)
+    f=np.asarray(Image.open(D+f"kf/{i:04d}.png"),float)/255; a=f[...,3]**float(os.environ.get('SAYDAM','1')); ys,xs=np.where(a>.1); y0,y1,x0,x1=ys.min(),ys.max(),xs.min(),xs.max(); rg=np.random.default_rng(100+i)
     vur=any(b<=t<b+d+.05 for b,d,_ in VIZT)
     if do>0:
         P=np.dstack([f[...,:3]*a[...,None],a]); Y=np.arange(H)
@@ -30,7 +30,7 @@ def kare(i):
             k=int((3+9*g)*o); P=np.dstack([np.roll(P[...,0],k,1),P[...,1],np.roll(P[...,2],-k,1),np.maximum(P[...,3],.6*np.maximum(np.roll(P[...,3],k,1),np.roll(P[...,3],-k,1)))])
             P*=(.72+.28*(rg.random((H//3+1,1))>.35).repeat(3,0)[:H])[...,None]
         ek=1+.12*g; al=np.clip(P[...,3:],0,1); out=bg*(1-al)+P[...,:3]*ek
-        out+=gaussian_filter(P[...,:3],(26*o,26*o,0))*(.07+.22*g)
+        out+=gaussian_filter(P[...,:3],(26*o,26*o,0))*(.07+.22*g)*float(os.environ.get('PARLAMA','1'))
         kb=ke*(np.abs(np.arange(W)-(x0+x1)/2)<(x1-x0)*.5)*np.where(bl>.35,1,.2); out+=kb[...,None]*np.array([.55,.95,1.])*.9
     else: out=bg.copy()
     if vur and g>.12:

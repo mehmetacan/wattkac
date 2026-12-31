@@ -1,7 +1,7 @@
 """Belirme zamanlaması: görüntü, ışık ve ses aynı değerleri kullanır (saniye, süre, şiddet)."""
-import math
+import math,os
 VIZT=[(.55,.26,1.0)]  # tek vızt (kullanıcı kararı); çıkışta vızıltı yok
-SURE=3.42; ACIK=.86; KAPAN=2.95
+SURE=3.42; ACIK=.86; KAPAN=float(os.environ.get('KAPAN','2.95'))
 def guc(t):
     s=0
     for a,d,g in VIZT:
