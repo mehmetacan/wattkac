@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
-import { dursun, ornekKampanya } from "./yardimci"
+import { ARALIK, aralikKampanyalari, dursun, ornekKampanya } from "./yardimci"
 
 // Kampanyalar sayfası (/kampanya/): "Şarj ağları" / "Bankalar" sekmeleri, kapanan satırlar, süzgeç ve profil kuralları
+
+test.beforeEach(({ page }) => aralikKampanyalari(page))
 
 const satirlar = (page: Page) => page.locator("#list .ksatir")
 const satir = (page: Page, ad: string) =>
@@ -53,7 +55,7 @@ test.describe("Kampanyalar sayfası", () => {
   test("birçok ağda geçen banka kampanyası bir kez, ortak satırda görünür; tek ağa özel olan ağın satırındadır", async ({
     page,
   }) => {
-    await ornekKampanya(page)
+    await ornekKampanya(page, {}, ARALIK)
     await ac(page)
     await page.getByRole("button", { name: /^Diğer \d+ ağı göster$/ }).click()
     for (const b of await satirlar(page).getByRole("heading").getByRole("button").all()) await b.click()
@@ -113,7 +115,7 @@ test.describe("Kampanyalar sayfası", () => {
   })
 
   test("filtre penceresinde kart seçilir, Esc ile kapanır", async ({ page }) => {
-    await ornekKampanya(page)
+    await ornekKampanya(page, {}, ARALIK)
     await ac(page)
     await page.getByRole("button", { name: "Filtre" }).click()
     const d = page.getByRole("dialog", { name: "Filtreler" })
@@ -176,7 +178,7 @@ test.describe("Kampanyalar sayfası", () => {
     })
 
   test("Bana uyanlar kapalı gelir; seçilince profildeki karta uyanlar kalır, kart rozeti görünür", async ({ page }) => {
-    await ornekKampanya(page)
+    await ornekKampanya(page, {}, ARALIK)
     await ac(page, "/kampanya/", { banka: ["ornekbank"] })
     const bana = page.getByRole("button", { name: "Bana uyanlar" })
     await expect(bana).toHaveAttribute("aria-pressed", "false")

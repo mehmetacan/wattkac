@@ -136,7 +136,10 @@ export async function listeDurulsun(page: Page) {
   return imza
 }
 
-const KAMP = JSON.parse(readFileSync(new URL("../../data/kampanyalar.json", import.meta.url), "utf8"))
+const jsonAl = (yol: string) => JSON.parse(readFileSync(new URL(yol, import.meta.url), "utf8"))
+const KAMP = jsonAl("../../data/kampanyalar.json")
+/** Aralık 2026 kampanyaları: ay dönünce değişmeyen örnek veri. */
+export const ARALIK = jsonAl("./veri/kampanyalar.json")
 const ORNEK_BANKA = {
   id: "ornekbank",
   name: "Örnek Bank",
@@ -154,10 +157,16 @@ const ORNEK_BANKA = {
   ],
 }
 
-/** Gerçek kampanya verisine her istasyonda geçerli, süresi dolmayan bir test kart kampanyası ekler. */
-export const ornekKampanya = (page: Page, banka: { id?: string; name?: string } = {}) =>
+/** Kampanyalar ve tarih sabittir: testler o gün hangi kampanyaların sürdüğünden etkilenmez. */
+export async function aralikKampanyalari(page: Page) {
+  await page.clock.setFixedTime(new Date("2026-12-29T12:00:00+03:00"))
+  await page.route("**/kampanyalar.json", r => r.fulfill({ json: ARALIK }))
+}
+
+/** Kampanya verisine (verilmezse günün gerçek verisi) her istasyonda geçerli, süresi dolmayan bir test kart kampanyası ekler. */
+export const ornekKampanya = (page: Page, banka: { id?: string; name?: string } = {}, kamp = KAMP) =>
   page.route("**/kampanyalar.json", r =>
-    r.fulfill({ json: { ...KAMP, bankalar: [...KAMP.bankalar, { ...ORNEK_BANKA, ...banka }] } }),
+    r.fulfill({ json: { ...kamp, bankalar: [...kamp.bankalar, { ...ORNEK_BANKA, ...banka }] } }),
   )
 
 /** Anlık durum isteklerini (/api/durum/*) yanıtlar: istenen her cihaz verilen durumdadır. */

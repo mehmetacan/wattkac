@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { ac, soyle } from "./asistanYardim"
-import { durumYanitla, mobil } from "./yardimci"
+import { ARALIK, durumYanitla, mobil } from "./yardimci"
 
 // "Bana uygun en ucuz" kişinin seçili kartına ve uygulamasına göredir; uygulaması olmayan kampanya ayrı bir öneridir.
 // Haritada açık kalan seçim aramayı sessizce boşaltmaz (kullanıcı ekran görüntüleri, 27 Aralık 2026).
@@ -13,9 +13,8 @@ const CUMLE = "1 km içinde bana uygun en ucuz DC istasyon göster"
 /** Kampanyanın tarihi geçse de sınama aynı kalır. */
 async function kur(page: Page, profil: Record<string, unknown>) {
   await page.addInitScript(p => localStorage.setItem("wattkac.profil.v1", p), JSON.stringify({ v: 1, ...profil }))
-  await page.route("**/kampanyalar.json*", async r => {
-    const y = await r.fetch()
-    const j = await y.json()
+  await page.route("**/kampanyalar.json*", r => {
+    const j = structuredClone(ARALIK)
     const u = j.uygulamalar.find((a: { id: string }) => a.id === "shellrecharge")
     u.offers = [
       {
@@ -26,7 +25,7 @@ async function kur(page: Page, profil: Record<string, unknown>) {
         link: "https://www.shell.com.tr/",
       },
     ]
-    await r.fulfill({ response: y, json: j })
+    return r.fulfill({ json: j })
   })
   await durumYanitla(page, "bos")
   return ac(page, false)
