@@ -15,11 +15,15 @@
   },
   // Google ile giriş (worker/index.js → "Hesap"): Google Cloud'daki OAuth "Web uygulaması" istemci kimliği (gizli değildir).
   // Boşken sitede giriş kartı görünmez. Bu dosyada tanımlanır; panelden eklenen değer her yayında silinir.
-  "vars": { "GOOGLE_CLIENT_ID": "43977889759-t9t566ub1vanc82us25qqc5p3vgsj6sl.apps.googleusercontent.com" },
+  "vars": { "GOOGLE_CLIENT_ID": "43977889759-t9t566ub1vanc82us25qqc5p3vgsj6sl.apps.googleusercontent.com",
+    // Medya yükleme anahtarının SHA-256 özeti (worker/medya.js); anahtarın kendisi hiçbir dosyaya yazılmaz. Boşken yükleme kapalıdır.
+    "MEDYA_OZET": "" },
   // Geri bildirim formu kayıtları (worker/index.js → /api/geri-bildirim)
   "d1_databases": [
     { "binding": "DB", "database_name": "wattkac-geri-bildirim", "database_id": "d33da3c0-3f38-4200-8bfc-78ab66f7385d" }
   ]
+  // Gönderi videoları ve görselleri: https://medya.wattkac.com/ (worker/medya.js)
+  ,"r2_buckets": [{ "binding": "MEDYA", "bucket_name": "wattkac-medya" }]
   // İstek sınırları (dakikada, her Cloudflare konumunda ayrı ve yaklaşık): OSRM uçları (/api/rota, /api/sapma; uzun bir rota
   // ~12 istek) ve kullanım sayacı (/api/olay). namespace_id hesapta benzersiz olmalı.
   ,"ratelimits": [
