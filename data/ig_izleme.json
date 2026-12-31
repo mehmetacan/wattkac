@@ -31,13 +31,14 @@
     "17925438534245463",
     "18477414262187824",
     "18121322807026990",
-    "18123686054046235"
+    "18123686054046235",
+    "17925761352244476"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40101
+   "takipci": 40104
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -67,7 +68,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27616
+   "takipci": 27618
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -96,7 +97,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9676
+   "takipci": 9677
   },
   "astorsarj": {
    "goruldu": [
@@ -120,7 +121,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11131
+   "takipci": 11133
   },
   "ovolt.tr": {
    "goruldu": [
@@ -137,7 +138,8 @@
     "18190186969427196",
     "18100929779099078",
     "18147046573712612",
-    "17947598958402706"
+    "17947598958402706",
+    "18357166519257652"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
@@ -165,7 +167,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16129
+   "takipci": 16133
   },
   "chargesquare": {
    "goruldu": [
@@ -208,7 +210,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38087
+   "takipci": 38088
   },
   "varrcomtr": {
    "goruldu": [
@@ -308,7 +310,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12292
+   "takipci": 12294
   },
   "otopriz": {
    "goruldu": [
@@ -373,7 +375,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189863
+   "takipci": 189868
   },
   "aksasarj": {
    "goruldu": [
@@ -463,7 +465,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32298
+   "takipci": 32301
   },
   "esarj": {
    "goruldu": [
@@ -485,7 +487,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23716
+   "takipci": 23718
   },
   "voltrunnet": {
    "goruldu": [
@@ -530,7 +532,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1932
+   "takipci": 1933
   },
   "5_bessarj": {
    "goruldu": [
@@ -574,7 +576,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4543
+   "takipci": 4544
   },
   "token.flex": {
    "goruldu": [
@@ -620,7 +622,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9086
+   "takipci": 9085
   },
   "ksarj.tr": {
    "goruldu": [
