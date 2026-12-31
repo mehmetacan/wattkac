@@ -15,6 +15,8 @@ def dunya(c,g):
     w=bpy.data.worlds.new("w"); bpy.context.scene.world=w; w.use_nodes=True; n=w.node_tree.nodes["Background"]; n.inputs[0].default_value=lin(c); n.inputs[1].default_value=g
 def kamera(loc,hedef,mm,fs=2.8,odak=None):
     c=bpy.data.cameras.new("c"); o=bpy.data.objects.new("c",c); s=bpy.context.scene; s.collection.objects.link(o); s.camera=o; o.location=loc; d=Vector(hedef)-Vector(loc); o.rotation_euler=d.to_track_quat("-Z","Y").to_euler(); c.lens=mm; c.sensor_fit="VERTICAL"; c.dof.use_dof=True; c.dof.focus_distance=odak or d.length; c.dof.aperture_fstop=fs; return o
-def ciz(out,w,h,s):
-    sc=bpy.context.scene; r=sc.render; r.engine="CYCLES"; sc.cycles.device="CPU"; sc.cycles.samples=s; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; r.use_simplify=True; r.simplify_subdivision_render=1; r.resolution_x,r.resolution_y,r.resolution_percentage=w,h,100; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; r.image_settings.file_format="JPEG"; r.filepath=out; r.use_compositing=False; r.use_sequencer=False
+def ciz(out,w,h,s,png=False):
+    sc=bpy.context.scene; r=sc.render; r.engine="CYCLES"; sc.cycles.device="CPU"; sc.cycles.samples=s; sc.cycles.use_denoising=True; sc.cycles.max_bounces=6; r.use_simplify=True; r.simplify_subdivision_render=1; r.resolution_x,r.resolution_y,r.resolution_percentage=w,h,100; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; r.image_settings.file_format="PNG" if png else "JPEG"; r.image_settings.color_mode="RGBA" if png else "RGB"; r.filepath=out; r.use_compositing=False; r.use_sequencer=False
     t=time.time(); bpy.ops.render.render(write_still=True); print("SURE",out,round(time.time()-t,1))
+
+def ciz_png(o,w,h,s): ciz(o,w,h,s,True)

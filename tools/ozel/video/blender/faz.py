@@ -2,7 +2,7 @@ from ort import *
 import bmesh, os, random
 ENERJI=float(os.environ.get("ENERJI",".4")); 
 SIM=((.12,.5),(-.3,-.08),(-.03,-.08),(-.12,-.5),(.3,.1),(.04,.1))
-TARZ=os.environ.get("TARZ","esnek")
+TARZ=os.environ.get("TARZ","holo")
 def tuy(o,Hi,k=1.0):
     """Kısa, yatık, gerçek hayvan tüyü (pelüş değil): yüzde kısa, gövdede uzun; göz ve ağız çevresi boş."""
     me=o.data; src=me.color_attributes["renk"]; bc=me.color_attributes.new("tuyrenk","BYTE_COLOR","CORNER")
@@ -60,7 +60,7 @@ def esnek(o):
     e=n("ShaderNodeTexNoise"); e.noise_dimensions="4D"; e.name="ENERJI"
 def holo(o):
     mt=o.data.materials[0]; nt=mt.node_tree; nt.nodes.clear(); n=nt.nodes.new; L=nt.links.new; ou=n("ShaderNodeOutputMaterial"); at=n("ShaderNodeVertexColor"); at.layer_name="renk"; em=n("ShaderNodeEmission"); tr=n("ShaderNodeBsdfTransparent"); mx=n("ShaderNodeMixShader"); lw=n("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.4; tc=n("ShaderNodeTexCoord"); w=n("ShaderNodeTexWave"); w.bands_direction="Z"; w.inputs["Scale"].default_value=26; L(tc.outputs["Object"],w.inputs[0]); nz=n("ShaderNodeTexNoise"); nz.name="ENERJI"; nz.noise_dimensions="4D"; nz.inputs["Scale"].default_value=3
-    a=n("ShaderNodeMath"); a.operation="MULTIPLY_ADD"; a.inputs[1].default_value=1.0; a.inputs[2].default_value=.02; L(lw.outputs["Facing"],a.inputs[0]); c=n("ShaderNodeMath"); c.operation="MULTIPLY_ADD"; c.inputs[1].default_value=.2; L(w.outputs[1],c.inputs[0]); L(a.outputs[0],c.inputs[2]); L(c.outputs[0],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(at.outputs[0],em.inputs[0]); em.inputs[1].default_value=3.2; L(em.outputs[0],mx.inputs[2]); L(mx.outputs[0],ou.inputs[0])
+    a=n("ShaderNodeMath"); a.operation="MULTIPLY_ADD"; a.inputs[1].default_value=.62; a.inputs[2].default_value=.46; L(lw.outputs["Facing"],a.inputs[0]); c=n("ShaderNodeMath"); c.operation="MULTIPLY_ADD"; c.inputs[1].default_value=.2; L(w.outputs[1],c.inputs[0]); L(a.outputs[0],c.inputs[2]); L(c.outputs[0],mx.inputs[0]); ge=n('ShaderNodeNewGeometry'); bk=n('ShaderNodeMath'); bk.operation='SUBTRACT'; bk.inputs[0].default_value=1; L(ge.outputs['Backfacing'],bk.inputs[1]); fr=n('ShaderNodeMath'); fr.operation='MULTIPLY'; L(c.outputs[0],fr.inputs[0]); L(bk.outputs[0],fr.inputs[1]); L(fr.outputs[0],mx.inputs[0]); L(tr.outputs[0],mx.inputs[1]); L(at.outputs[0],em.inputs[0]); em.inputs[1].default_value=2.5; L(em.outputs[0],mx.inputs[2]); L(mx.outputs[0],ou.inputs[0])
 def nokta(o):
     holo(o); m=bpy.data.materials.new("NOKTA"); m.use_nodes=True; nt=m.node_tree; b=nt.nodes["Principled BSDF"]; at=nt.nodes.new("ShaderNodeAttribute"); at.attribute_name="renk"; nt.links.new(at.outputs[0],b.inputs["Base Color"]); nt.links.new(at.outputs[0],b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value=.9; b.inputs["Roughness"].default_value=.4
     g=bpy.data.node_groups.new("n","GeometryNodeTree"); g.interface.new_socket("G",in_out="INPUT",socket_type="NodeSocketGeometry"); g.interface.new_socket("G",in_out="OUTPUT",socket_type="NodeSocketGeometry"); n=g.nodes.new; L=g.links.new; i=n("NodeGroupInput"); ou=n("NodeGroupOutput"); d=n("GeometryNodeDistributePointsOnFaces"); d.distribute_method="POISSON"; d.inputs["Distance Min"].default_value=.017; d.inputs["Density Max"].default_value=9000
@@ -110,6 +110,10 @@ def faz(olc=1.0,egik=9):
         p=v.co
         if p.y>.1 and p.x<-.2 and not ((p.x/.5)**2+((p.z-.94)/.44)**2<1):
             a=.16*ss(.22,.75,-p.x); sk.data[v.index].co=Matrix.Rotation(a,3,"Y")@(p-Vector((-.2,.22,.25)))+Vector((-.2,.22,.25))
+    ko=o.shape_key_add(name="kol"); ko.slider_min=-1; om=Vector((.24,-.03,.52))
+    for v in me.vertices:
+        p=v.co; d=p-om; t=d.dot(Vector((.72,-.25,.64)).normalized()); yan=(d-Vector((.72,-.25,.64)).normalized()*t).length
+        if t>.03 and yan<.17 and Hi(p).y>-.9 and not ((Hi(p).x/.47)**2+((Hi(p).z-.94)/.41)**2+(Hi(p).y/.41)**2<1.03): ko.data[v.index].co=Matrix.Rotation(-.30*ss(.03,.2,t),3,"Y")@d+om
     # yumuşak, içten ışıyan yüzey + içinde dolaşan enerji
     mt=mat("#FFFFFF",.5); mt.name="FAZ_YUZEY"; nt=mt.node_tree; b=nt.nodes["Principled BSDF"]; L=nt.links.new; nn=nt.nodes.new
     at=nn("ShaderNodeVertexColor"); at.layer_name="renk"; L(at.outputs[0],b.inputs["Base Color"]); b.inputs["Subsurface Weight"].default_value=.55; b.inputs["Subsurface Radius"].default_value=(.16,.08,.03); b.inputs["Specular IOR Level"].default_value=.25
@@ -158,12 +162,19 @@ def faz(olc=1.0,egik=9):
     random.seed(4); pm=mat("#FFD33A",.3,em=3); PR=bpy.data.objects.new("PARCACIK",None); sc.objects.link(PR); PR.parent=E; parcacik=[]
     for i in range(1 if TARZ=='esnek' else 26):
         a=random.uniform(0,6.28); R=random.uniform(.6,.95); bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,radius=(random.uniform(.007,.017) if TARZ!='esnek' else .00001)); q=ekle(pm); q.parent=PR; q.location=(R*math.cos(a),R*.6*math.sin(a)+.1,random.uniform(.1,1.7)); q["z0"]=q.location.z; q["h"]=random.uniform(.12,.4); q["f"]=a; parcacik.append(q)
+    if TARZ=="holo":
+        from mathutils.bvhtree import BVHTree
+        bpy.context.view_layer.update(); bv=BVHTree.FromPolygons([v.co for v in me.vertices],[p.vertices for p in me.polygons]); bas=Matrix.Translation(N)@Q.to_4x4()
+        for q in KF.children:
+            if q.type!="MESH" or q.modifiers: continue
+            M=bas@q.matrix_basis; bm=bmesh.new(); bm.from_mesh(q.data)
+            bmesh.ops.delete(bm,geom=[v for v in bm.verts if (lambda w,h:h[0] is not None and w.y>h[0].y+.012)(M@v.co,bv.ray_cast(Vector(((M@v.co).x,-2,(M@v.co).z)),Vector((0,1,0))))],context="VERTS"); bm.to_mesh(q.data); bm.free()
     if TARZ=="tuy": tuy(o,Hi,olc)
     E.scale=(olc,)*3; E["govde"]=o.name; E["pn"]=len(parcacik); E["parc"]=",".join(p.name for p in parcacik); E["goz"]=",".join(q.name for q in goz); return E,goz
 def canlan(E,t,kirp=0):
     """Enerjiyi, parçacıkları, kuyruğu ve göz kırpmayı t anına getirir."""
     bpy.data.materials["FAZ_YUZEY"].node_tree.nodes["ENERJI"].inputs["W"].default_value=t*.45
-    bpy.data.objects[E["govde"]].data.shape_keys.key_blocks["kuyruk"].value=math.sin(t*7)
+    bpy.data.objects[E["govde"]].data.shape_keys.key_blocks["kuyruk"].value=math.sin(t*7); bpy.data.objects[E["govde"]].data.shape_keys.key_blocks["kol"].value=math.sin(t*11)
     for n in E["parc"].split(","): q=bpy.data.objects[n]; q.location.z=(q["z0"]+q["h"]*t)%1.8; s=math.sin(q["f"]*3+t*5)*.3+.8; q.scale=(s,)*3
     g=E["goz"].split(",")
     for i,n in enumerate(g): bpy.data.objects[n].scale.z=(.115,.026,.011,.046)[i%4]*max(.06,1-kirp)
