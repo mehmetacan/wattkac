@@ -2532,8 +2532,9 @@
     "media/ig_adaylar/18124817915602250_1.jpg",
     "media/ig_adaylar/18124817915602250_2.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Keşif paylaşımı; Otopriz 31 Aralık %26 / 1 Ocak %27 (Adana %27/%28) zaten veride, @otopriz resmi hesabından işlendi.",
+   "isleme": "2026-12-31T13:56:00+03:00"
   },
   {
    "id": "17923177809555534",
@@ -2548,8 +2549,9 @@
    "medya": [
     "media/ig_adaylar/17923177809555534_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama paylaşımı; kampanya bilgisi yok.",
+   "isleme": "2026-12-31T13:56:00+03:00"
   },
   {
    "id": "17925761352244476",
@@ -2564,8 +2566,9 @@
    "medya": [
     "media/ig_adaylar/17925761352244476_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın 2026 şarj karnesi videosu; kampanya bilgisi yok.",
+   "isleme": "2026-12-31T13:56:00+03:00"
   },
   {
    "id": "18357166519257652",
@@ -2580,8 +2583,9 @@
    "medya": [
     "media/ig_adaylar/18357166519257652_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama paylaşımı; kampanya bilgisi yok.",
+   "isleme": "2026-12-31T13:56:00+03:00"
   }
  ]
 }
