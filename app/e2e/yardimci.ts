@@ -87,6 +87,10 @@ export async function durakAc(page: Page, i = 0) {
 }
 export const mobil = (page: Page) => (page.viewportSize()?.width ?? 1000) < 768
 
+/** Test sunucusunun tanıdığı oturum (sunucu.mjs → uyeliDB): asistan yalnızca üyeye açıktır. */
+const OTURUM = "deneme-oturumu-yalnizca-test-sunucusunda-gecer"
+export const uyeOl = (page: Page) => page.addInitScript(j => localStorage.setItem("wk.oturum", j), OTURUM)
+
 /** Haritayı döşemesiz açar ve istasyonlar yüklenene dek bekler; kurulum false ise ilk ziyaret (hızlı kurulum açılır). */
 export async function haritaAc(page: Page, yol = "/harita/", kurulum = true) {
   await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))

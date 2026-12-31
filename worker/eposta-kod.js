@@ -1,7 +1,7 @@
 // E-posta ile giriş: adrese 6 haneli, tek kullanımlık kod gönderilir (Resend). Şifre yoktur.
 // Anahtar Cloudflare panelinde "RESEND_API_KEY" gizli değişkenidir; yoksa e-posta ile giriş sitede görünmez.
 // Kodun yalnızca özeti saklanır; KOD_DK dakika geçerlidir, DENEME yanlış denemede düşer.
-import { govdeYaDa, gunTR, json, ozetle } from "./ortak.js"
+import { esit, govdeYaDa, gunTR, json, ozetle } from "./ortak.js"
 
 const KOD_DK = 10
 const DENEME = 5
@@ -22,6 +22,18 @@ export function adresOku(v) {
     .trim()
     .toLowerCase()
   return a.length <= 200 && /^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:.]{2,}$/.test(a) ? a : ""
+}
+
+/**
+ * Uygulamayı deneyenlerin (yapay zekâ araçları, mağaza incelemesi) ortak hesabı: posta kutusu yoktur, ileti gönderilmez.
+ * Kodu Cloudflare panelindeki "TEST_KODU" gizli değişkenidir (6 rakam); tanımlı değilse bu hesap açılamaz.
+ */
+const TEST_ADRES = "test@wattkac.com"
+/** Test koduyla saatte en çok deneme (doğru olanlar da sayılır): sabit kod denenerek bulunamasın. */
+const TEST_DENEME = 20
+async function testKoduDogru(env, kod) {
+  if (!/^\d{6}$/.test(env.TEST_KODU ?? "")) return false
+  return (await sinirda(env, "test", SAAT, TEST_DENEME)) && esit(String(kod), env.TEST_KODU)
 }
 
 /** 000000–999999 arası, eşit olasılıklı kod. */
@@ -70,13 +82,14 @@ export async function davetPayiIade(env, adet) {
     .run()
 }
 
-async function gonderilebilir(request, env, adres) {
+/** Kod gönderilmeyecekse nedeni: "sınır" (kişi saatlik sınırda) ya da "günlük" (sitenin günlük e-posta hakkı bitti). */
+async function gonderimEngeli(request, env, adres) {
   const ip = request.headers.get("cf-connecting-ip") || ""
-  return (
+  const kisi =
     (await sinirda(env, "b" + (await ozetle(gunTR() + ip)), SAAT, SINIR.baglanti)) &&
-    (await sinirda(env, "a" + (await ozetle(adres)), SAAT, SINIR.adres)) &&
-    (await sinirda(env, "g" + gunTR(), 24 * SAAT, SINIR.gun))
-  )
+    (await sinirda(env, "a" + (await ozetle(adres)), SAAT, SINIR.adres))
+  if (!kisi) return "sınır"
+  return (await sinirda(env, "g" + gunTR(), 24 * SAAT, SINIR.gun)) ? "" : "günlük"
 }
 
 const GONDEREN = { from: "WattKaç <giris@wattkac.com>" }
@@ -103,7 +116,9 @@ export async function kodGonder(request, env) {
   if (!env.RESEND_API_KEY) return json({ ok: false, hata: "kapalı" }, 503)
   const adres = adresOku((await govdeYaDa(request, 1000))?.eposta)
   if (!adres) return json({ ok: false, hata: "adres" }, 400)
-  if (!(await gonderilebilir(request, env, adres))) return json({ ok: false, hata: "sınır" }, 429)
+  if (adres === TEST_ADRES) return json({ ok: true })
+  const hata = await gonderimEngeli(request, env, adres)
+  if (hata) return json({ ok: false, hata }, 429)
   const kod = kodUret()
   const t = Date.now()
   await env.DB.batch([
@@ -118,6 +133,7 @@ export async function kodGonder(request, env) {
 
 /** Kod doğruysa kullanılmış sayılır ve true döner; her deneme sayılır. */
 export async function kodDogru(env, adres, kod) {
+  if (adres === TEST_ADRES) return testKoduDogru(env, kod)
   const k = await env.DB.prepare(
     "UPDATE giris_kodu SET deneme = deneme + 1 WHERE adres = ? AND bitis > ? AND deneme < ? RETURNING ozet",
   )

@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, test, vi } from "vitest"
-import { istek, ortam, worker } from "./yardimci.mjs"
+import { asistanaSor, ortam, worker } from "./yardimci.mjs"
 
 // Konuşmanın devamı önceki en çok beş cümleyle anlaşılır (30 Aralık 2026, kullanıcı bildirimi: "önceki yazılanı baz almıyor").
 beforeEach(() => vi.spyOn(console, "error").mockImplementation(() => {}))
@@ -7,7 +7,7 @@ afterEach(() => vi.restoreAllMocks())
 
 const yzYok = { run: async () => ({}) }
 const sor = async (metin, once, ek = {}, AI = yzYok) =>
-  (await istek(await worker(), ortam({ AI }), "/api/asistan", { govde: { metin, s: 3, once, ...ek } })).j
+  (await asistanaSor(await worker(), ortam({ AI }), { metin, s: 3, once, ...ek })).j
 const UYGUN = "bana uygun en ucuz DC istasyonu bul"
 const DC = ["dc", "hpc"]
 

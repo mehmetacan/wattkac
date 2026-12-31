@@ -1,11 +1,17 @@
 // Rota planı açıkken sorular ve yol üstünde arama (istemci sürümü 3); önceki sürüm bilmediği niyeti almaz.
 import { describe, expect, test } from "vitest"
 import { asistanIstek } from "../asistan.js"
+import { ortam, uye } from "./yardimci.mjs"
 
 const AI = { run: () => Promise.reject(new Error("testte yapay zekâ yok")) }
+const env = ortam({ AI })
 async function sor(metin, s = 3, plan = true) {
-  const r = new Request("http://localhost/api/asistan", { method: "POST", body: JSON.stringify({ metin, s, plan }) })
-  return (await (await asistanIstek(r, null, { AI })).json()).komut
+  const r = new Request("http://localhost/api/asistan", {
+    method: "POST",
+    headers: await uye(env),
+    body: JSON.stringify({ metin, s, plan }),
+  })
+  return (await (await asistanIstek(r, null, env)).json()).komut
 }
 
 describe("plan açıkken", () => {

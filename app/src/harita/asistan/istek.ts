@@ -1,5 +1,6 @@
-// Asistanın sunucu ucu (/api/asistan): cümle gider, alanlara ayrılmış istek gelir. Konum ve profil gönderilmez.
+// Asistanın sunucu ucu (/api/asistan): cümle üyenin oturumuyla gider, alanlara ayrılmış istek gelir. Konum ve profil gönderilmez.
 import { ASISTAN_UC as UC } from "@/lib/asistanAc"
+import { hesap, hsBitir } from "@/profil/hesapDeposu"
 
 /** Cümleden anlaşılanlar (worker/asistan/sema.js → komutTemizle); null ya da boş: söylenmedi. */
 export type Komut = {
@@ -81,11 +82,15 @@ type Cozum = {
 export const asistanSor = (metin: string, acik: { yol: boolean; plan: boolean; once: string[] }): Promise<Cozum> =>
   fetch(UC, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", authorization: "Bearer " + hesap().jeton },
     body: JSON.stringify({ metin, s: 3, ...acik }),
     signal: AbortSignal.timeout(SURE_MS),
   })
-    .then(r => r.json())
+    .then(r => {
+      // Oturum düşmüş: pencerede giriş ekranı açılır, cümle kutuda kalır
+      if (r.status === 401) hsBitir()
+      return r.json()
+    })
     .catch(() => ({}))
 
 /** Yanıt gelene dek plan yenilendi (gerçek sapmalar geldi, durak değişti). */

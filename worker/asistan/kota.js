@@ -39,6 +39,14 @@ export async function butceDoldu(env) {
   }
 }
 
+/** Bütün sitenin bugün (UTC) harcadığı nöron. */
+export async function bugunkuNoron(env) {
+  const r = await env.DB.prepare("SELECT sayi FROM analiz WHERE gun = ? AND olay = 'asistan_noron' AND deger = ''")
+    .bind(gunUTC())
+    .first()
+  return r?.sayi ?? 0
+}
+
 /** Harcanan nöronu günün (UTC) toplamına ekler. */
 export async function noronYaz(env, n) {
   if (!env.DB || !n) return

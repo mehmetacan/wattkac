@@ -1,5 +1,6 @@
 // Google ile ya da e-postaya gelen kodla giriş düğmeleri: Profilim'deki hesap bölümü ve uygulamanın karşılama ekranı kullanır.
 import { useCallback, useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import type { FormEvent } from "react"
 import type { Motor } from "@/motor/kampanya"
 import { U } from "@/components/simge"
@@ -75,6 +76,8 @@ const OLMADI = "Giriş yapılamadı. Biraz sonra yeniden dene."
 const HATA: Record<string, string> = {
   kimlik: "Kod yanlış ya da süresi dolmuş.",
   sınır: "Çok fazla kod istendi. Bir saat sonra yeniden dene.",
+  günlük: "Bugünkü giriş e-postası hakkımız doldu. Şimdi Google ile girebilir ya da yarın yeniden deneyebilirsin.",
+  gönderilemedi: "Kod gönderilemedi. Google ile girebilir ya da biraz sonra yeniden deneyebilirsin.",
 }
 
 const ADRES = { type: "email", autoComplete: "username", maxLength: 200 }
@@ -166,15 +169,19 @@ export function GirisYollari({ K, mesaj, girdi, devam }: YolOz) {
           </button>
         )}
       </div>
-      <AltPencere
-        acik={acik}
-        kapat={kapat}
-        baslik={posta}
-        aciklama="Şifre gerekmez, adresine kod göndeririz. Hesabın varsa aynı yolla giriş yaparsın."
-        ilkOdak="#hs-in"
-      >
-        <EpostaFormu giris={giris} />
-      </AltPencere>
+      {/* Açıldığı pencerenin dışında durur: orada kaydırmak alttaki pencereyi çekmez */}
+      {createPortal(
+        <AltPencere
+          acik={acik}
+          kapat={kapat}
+          baslik={posta}
+          aciklama="Şifre gerekmez, adresine kod göndeririz. Hesabın varsa aynı yolla giriş yaparsın."
+          ilkOdak="#hs-in"
+        >
+          <EpostaFormu giris={giris} />
+        </AltPencere>,
+        document.body,
+      )}
     </>
   )
 }

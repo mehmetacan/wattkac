@@ -116,7 +116,9 @@ describe("e-posta kodu", () => {
     env.DB.db.prepare("UPDATE kod_sinir SET bitis = 1").run()
     expect(await iste("a@b.co")).toBe(200)
     env.DB.db.prepare("UPDATE kod_sinir SET n = 95 WHERE anahtar LIKE 'g%'").run()
-    expect(await iste("son@b.co")).toBe(429)
+    // Günlük hak dolunca ayrı yanıt: kişiye "bir saat sonra" değil "yarın" denir
+    const dolu = await istek(w, env, "/api/hesap/kod", { govde: { eposta: "son@b.co" } })
+    expect(dolu).toMatchObject({ durum: 429, j: { hata: "günlük" } })
     env.DB.db.prepare("DELETE FROM kod_sinir").run()
     boz()
     expect(await iste("son@b.co")).toBe(502)

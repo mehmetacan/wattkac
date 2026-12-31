@@ -52,6 +52,24 @@ export async function istek(w, env, yol, { govde, yontem, baslik } = {}) {
   return { durum: r.status, j, baslik: r.headers }
 }
 
+/** Üyenin oturumunu açar; isteğe konacak başlığı döndürür. */
+export async function uye(env, sub = "e:uye@ornek.com") {
+  const { hesapTablo } = await import("../hesap.js")
+  const { ozetle } = await import("../ortak.js")
+  await hesapTablo(env)
+  const jeton = "deneme-oturumu-".padEnd(43, "0") + sub.replace(/[^a-z0-9]/g, "")
+  const t = new Date().toISOString()
+  await env.DB.prepare("INSERT OR IGNORE INTO oturum (ozet, sub, kayit, son) VALUES (?, ?, ?, ?)")
+    .bind(await ozetle(jeton), sub, t, t)
+    .run()
+  return { authorization: "Bearer " + jeton }
+}
+
+/** Üyenin asistana söylediği söz. */
+export async function asistanaSor(w, env, govde) {
+  return istek(w, env, "/api/asistan", { govde, baslik: await uye(env) })
+}
+
 /** Genel fetch'i sahtesiyle değiştirir. kurallar: [önek | RegExp, (url, init) => Response]. Çağrılar döner. */
 export function sahteAg(kurallar) {
   const cagri = []

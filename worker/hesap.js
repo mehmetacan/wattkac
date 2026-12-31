@@ -8,8 +8,9 @@
 //   POST /api/hesap/foto {foto}      → kişinin eklediği küçük profil fotoğrafı (data: JPEG); boşsa kaldırılır
 //   POST /api/hesap/cikis            → bu cihazın oturumu silinir
 //   POST /api/hesap/sil              → hesap ve bütün oturumları silinir
-// Saklanan: hesap kimliği (Google sub ya da "e:<adres>"), e-posta, profil seçimleri, eklenen profil fotoğrafı, tarih alanları. Oturum anahtarının yalnızca SHA-256 özeti
+// Saklanan: hesap kimliği (Google sub ya da "e:<adres>"), e-posta, profil seçimleri, eklenen profil fotoğrafı, günlük asistan kullanım sayıları, tarih alanları. Oturum anahtarının yalnızca SHA-256 özeti
 // saklanır; OTURUM_GUN gün kullanılmayan oturum düşer.
+import { KULLANIM_TABLO } from "./asistan/kullanim.js"
 import { adresOku, KOD_TABLOLARI, kodDogru, kodGonder } from "./eposta-kod.js"
 import { googleDogrula } from "./google.js"
 import { b64u, govdeYaDa, gunTR, json, ozetle, temiz } from "./ortak.js"
@@ -29,6 +30,7 @@ export async function hesapTablo(env) {
     ),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS hesap_foto (sub TEXT PRIMARY KEY, resim TEXT NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS oturum_sub ON oturum (sub)"),
+    env.DB.prepare(KULLANIM_TABLO),
     ...KOD_TABLOLARI.map(t => env.DB.prepare(t)),
   ])
   tabloHazir = true
@@ -61,6 +63,12 @@ async function oturumBul(request, env) {
   if (gunTR(Date.parse(o.son)) !== gunTR())
     await env.DB.prepare("UPDATE oturum SET son = ? WHERE ozet = ?").bind(new Date().toISOString(), ozet).run()
   return { sub: o.sub, ozet }
+}
+
+/** İsteği gönderen üyenin hesap kimliği; giriş yapılmamışsa ya da oturum düştüyse undefined. */
+export async function oturumdakiUye(request, env) {
+  await hesapTablo(env)
+  return (await oturumBul(request, env))?.sub
 }
 
 /** Google'ın e-posta sahipliğini kendisinin bildiği hesap: Gmail ya da Workspace. */
@@ -167,6 +175,7 @@ async function hesapSil(request, env, o) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM oturum WHERE sub = ?").bind(o.sub),
     env.DB.prepare("DELETE FROM hesap_foto WHERE sub = ?").bind(o.sub),
+    env.DB.prepare("DELETE FROM asistan_kullanim WHERE sub = ?").bind(o.sub),
     env.DB.prepare("DELETE FROM hesap WHERE sub = ?").bind(o.sub),
   ])
   return json({ ok: true })

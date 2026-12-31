@@ -12,7 +12,7 @@ function Disarida({ K, mesaj }: { K: Motor; mesaj: Mesaj }) {
       <div className="ph">
         <h2>WattKaç hesabın</h2>
         <Bilgi
-          tip="Giriş yaparsan telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelir. Zorunlu değil; giriş yapmadan da her şeyi kullanabilirsin. Giriş yaparak Aydınlatma Metni'ni okuduğunu kabul edersin."
+          tip="Giriş yaparsan telefonunu değiştirsen de kart, uygulama ve araç seçimlerin geri gelir. Zorunlu değil; giriş yapmadan da asistan dışında her şeyi kullanabilirsin. Giriş yaparak Aydınlatma Metni'ni okuduğunu kabul edersin."
           label="Hesap hakkında"
           link="/gizlilik.html"
           linkAd="Aydınlatma Metni"

@@ -51,6 +51,8 @@ export function mesajEkle(m: Omit<Mesaj, "no">) {
   return no
 }
 export const mesajYaz = (n: number, m: Partial<Mesaj>) => koy(l.map(x => (x.no === n ? { ...x, ...m } : x)))
+/** Konuşma başkasına kalmasın diye oturum kapanınca silinir. */
+export const sohbetiSil = () => l.length > 0 && koy([])
 /** Yanıtı gelmeden vazgeçilen söz konuşmada kalmaz. */
 export const bekleyeniSil = () => l.some(m => !cevapli(m)) && koy(l.filter(cevapli))
 export const cevapli = (m: Mesaj) => !!m.r || m.hata !== undefined

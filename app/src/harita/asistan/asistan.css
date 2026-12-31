@@ -115,6 +115,35 @@
   outline-offset: 2px;
 }
 
+/* Misafire giriş ekranı: Faz, neden ve giriş düğmeleri alt alta. */
+.as-giris {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding-block: 0.25rem max(1rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/* Küçük ekranda da giriş düğmeleri görünsün */
+.as-giris .faz {
+  block-size: min(9rem, 20dvh);
+  inline-size: auto;
+}
+
+.as-giris .hs-k {
+  margin: 0;
+}
+
+.as-giris .hs-d {
+  inline-size: 100%;
+}
+
+.as-giris .hs-p {
+  inline-size: 100%;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
 /* Faz: karşılama (resim solda, söz ve örnekler sağda) ve yanıtın yanındaki yüz. */
 .as-karsila {
   display: grid;

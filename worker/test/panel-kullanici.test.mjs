@@ -4,6 +4,9 @@ import { istek, ortam, worker } from "./yardimci.mjs"
 const YOL = "/api/panel/kullanicilar"
 const SIFRE = "deneme-sifresi"
 
+/** Türkiye saatine göre n gün önce. */
+const gun = n => new Date(Date.now() + 3 * 36e5 - n * 864e5).toISOString().slice(0, 10)
+
 /** Panele girmiş istemci ve hesap ekleyen yardımcı. */
 async function girisli() {
   const w = await worker()
@@ -27,7 +30,15 @@ describe("panel: kullanıcılar", () => {
 
   test("hiç hesap yokken sayılar sıfırdır", async () => {
     const { oku } = await girisli()
-    expect((await oku()).j).toEqual({ ok: true, toplam: 0, google: 0, izinli: 0, liste: [], devam: false })
+    expect((await oku()).j).toEqual({
+      ok: true,
+      toplam: 0,
+      google: 0,
+      izinli: 0,
+      noron: { harcanan: 0, butce: 9000 },
+      liste: [],
+      devam: false,
+    })
   })
 
   test("en yeni üstte gelir; kimlik ve profil seçimleri gönderilmez", async () => {
@@ -44,11 +55,27 @@ describe("panel: kullanıcılar", () => {
       kayit: "2026-12-02T10:00:00.000Z",
       son: "2026-12-02T10:00:00.000Z",
       izin: false,
+      asistan: { bugun: 0, soz: 0, yz: 0 },
     })
     expect(eski).toMatchObject({ eposta: "eski@gmail.com", google: true, izin: true })
     expect(JSON.stringify(j)).not.toMatch(/1234567|gizli/)
     expect(baslik.get("cache-control")).toContain("no-store")
     expect((await oku("?izin=1")).j.liste.map(k => k.eposta)).toEqual(["eski@gmail.com"])
+  })
+
+  test("kişinin bugünkü ve 30 günlük asistan kullanımı ile sitenin bugünkü nöronu gelir", async () => {
+    const { env, oku, ekle } = await girisli()
+    await oku()
+    await ekle("1", "a@gmail.com", "2026-12-01T10:00:00.000Z")
+    const yaz = (g, soz, yz) =>
+      env.DB.prepare("INSERT INTO asistan_kullanim (sub, gun, soz, yz) VALUES ('1', ?, ?, ?)").bind(g, soz, yz).run()
+    await Promise.all([yaz(gun(0), 3, 1), yaz(gun(29), 10, 4), yaz(gun(30), 100, 50)])
+    await env.DB.prepare("INSERT INTO analiz VALUES (?, 'asistan_noron', '', 40)")
+      .bind(new Date().toISOString().slice(0, 10))
+      .run()
+    const { j } = await oku()
+    expect(j.liste[0].asistan).toEqual({ bugun: 3, soz: 13, yz: 5 })
+    expect(j.noron).toEqual({ harcanan: 40, butce: 9000 })
   })
 
   test("100 kişiden sonrası devamında gelir, geçersiz sayfa reddedilir", async () => {

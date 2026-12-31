@@ -8,6 +8,7 @@ import {
   type TarifeDosyasi,
   type UygulamaDosyasi,
 } from "@/motor/kampanya"
+import { profilDinle } from "./profilSurumu"
 
 /** JSON dosyası; alınamazsa null. */
 export const jsonAl = (url: string, init?: RequestInit): Promise<unknown> =>
@@ -42,23 +43,27 @@ export type MotorDurumu = {
 }
 /**
  * Kampanya motoru; kampanya dosyası alınamazsa hata. Bölüm her göründüğünde denetlenir: profil başka bölümde
- * değiştiyse motor yeniden kurulur.
+ * ya da asistandaki girişte değiştiyse motor yeniden kurulur.
  */
 export function useMotor(): MotorDurumu {
   const [v, setV] = useState<MotorDurumu>({ K: null, kamp: null, hata: false })
   useEffect(() => {
-    if (v.K && !v.K.profilEsitle()) return
-    void motorDosyalari().then(d =>
-      setV(
-        d.kamp
-          ? {
-              K: motorKur(d.kamp, d.tar, d.uyg, profilOku()),
-              kamp: d.kamp,
-              hata: false,
-            }
-          : { K: null, kamp: null, hata: true },
-      ),
-    )
+    const denetle = () => {
+      if (v.K && !v.K.profilEsitle()) return
+      void motorDosyalari().then(d =>
+        setV(
+          d.kamp
+            ? {
+                K: motorKur(d.kamp, d.tar, d.uyg, profilOku()),
+                kamp: d.kamp,
+                hata: false,
+              }
+            : { K: null, kamp: null, hata: true },
+        ),
+      )
+    }
+    denetle()
+    return profilDinle(denetle)
   }, [v.K])
   return v
 }

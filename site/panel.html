@@ -279,14 +279,14 @@ $("fb").onclick = async e => {
 /* Kullanıcılar: hesap açanlar, en yeni üstte (worker/panel-kullanici.js). */
 const KUL = { izin: "", sira: 0 };
 const kulGun = t => t ? new Date(t).toLocaleDateString("tr-TR", { dateStyle: "medium", timeZone: "Europe/Istanbul" }) : "—";
-const kulSatir = k => `<li><div class="m">${esc(k.eposta)}</div><div class="meta"><span>${k.google ? "Google" : "E-posta kodu"} ile</span><span>Kayıt: ${esc(kulGun(k.kayit))}</span><span>Son giriş: ${esc(kulGun(k.son))}</span>${k.izin ? `<span class="tag cozuldu">E-posta izni var</span>` : ""}</div></li>`;
+const kulSatir = k => `<li><div class="m">${esc(k.eposta)}</div><div class="meta"><span>${k.google ? "Google" : "E-posta kodu"} ile</span><span>Kayıt: ${esc(kulGun(k.kayit))}</span><span>Son giriş: ${esc(kulGun(k.son))}</span><span>Faz: bugün ${fmt(k.asistan.bugun)}, 30 günde ${fmt(k.asistan.soz)} soru (${fmt(k.asistan.yz)} yapay zekâ)</span>${k.izin ? `<span class="tag cozuldu">E-posta izni var</span>` : ""}</div></li>`;
 async function kulYukle(atla = 0) {
   const sira = ++KUL.sira;
   $("kul-d").disabled = true;
   try {
     const d = await api(`kullanicilar?atla=${atla}&izin=${KUL.izin}`);
     if (sira !== KUL.sira) return;
-    $("kul-t").textContent = `Toplam ${fmt(d.toplam)} kullanıcı · ${fmt(d.google)} Google, ${fmt(d.toplam - d.google)} e-posta kodu · ${fmt(d.izinli)} kişi e-posta izni verdi`;
+    $("kul-t").textContent = `Toplam ${fmt(d.toplam)} kullanıcı · ${fmt(d.google)} Google, ${fmt(d.toplam - d.google)} e-posta kodu · ${fmt(d.izinli)} kişi e-posta izni verdi · Faz bugün ${fmt(d.noron.harcanan)} / ${fmt(d.noron.butce)} yapay zekâ birimi harcadı`;
     if (!atla) $("kul").textContent = "";
     $("kul").insertAdjacentHTML("beforeend", d.liste.map(kulSatir).join("") || (atla ? "" : `<li class="empty">${KUL.izin ? "E-posta izni veren kullanıcı yok." : "Henüz hesap açan yok."}</li>`));
     $("kul-d").hidden = !d.devam;

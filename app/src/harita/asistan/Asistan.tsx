@@ -4,12 +4,14 @@ import { U } from "@/components/simge"
 import { AltPencere } from "@/components/yerli"
 import { ASISTAN_AD, asistanCumlesi } from "@/lib/asistanAc"
 import type { PlanHali } from "@/lib/planHali"
+import { useHesap } from "@/profil/hesapDeposu"
 import "./asistan.css"
 import { useDinle } from "./useDinle"
 import { Asama } from "./Asama"
 import { Ileti, Konusma } from "./Konusma"
 import { Onay } from "./Onay"
 import { Karsilama } from "./Faz"
+import { GirisGerekli } from "./GirisGerekli"
 import { cevapli } from "./sohbet"
 import { EN_COK, useAsistan, type Devret, type Hal } from "./useAsistan"
 
@@ -82,8 +84,14 @@ function Soru({ h, kapat, plan }: { h: Hal; kapat: () => void; plan: boolean }) 
   )
 }
 
+type IcerikOz = { h: Hal; uye: boolean; plan?: PlanHali; bitir: () => void }
+function Icerik({ h, uye, plan, bitir }: IcerikOz) {
+  if (!uye) return <GirisGerekli plan={plan} />
+  return h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} plan={!!plan} />
+}
+
 const BILGI =
-  "Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; bağlam için önceki en çok 5 cümlen de gönderilir. Konumun, aracın ve hesabın gönderilmez. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın."
+  "Cümlen sunucumuzda anlaşılır, gerekirse Cloudflare'in yapay zekâsına gönderilir; bağlam için önceki en çok 5 cümlen de gönderilir. Konumun ve aracın gönderilmez; hesabına yalnızca ne kadar kullandığın yazılır, ne söylediğin yazılmaz. Cümleye kişisel bilgi yazma. Araç kullanırken yanındaki kişi kullansın."
 
 type Oz = {
   acik: boolean
@@ -95,6 +103,7 @@ type Oz = {
 
 export default function Asistan({ acik, kapat, plan, devret }: Oz) {
   const h = useAsistan(kapat, plan, devret)
+  const uye = !!useHesap().jeton
   const bekleyen = useEffectEvent(() => {
     const m = asistanCumlesi()
     if (m) h.soyle(m)
@@ -122,7 +131,7 @@ export default function Asistan({ acik, kapat, plan, devret }: Oz) {
   }, [acik, sonHal])
   return (
     <AltPencere acik={acik} kapat={bitir} baslik={`${ASISTAN_AD}, şarj asistanın`} bilgi={BILGI} cekilir>
-      {h.taslak ? <Onay t={h.taslak} bitir={bitir} /> : <Soru h={h} kapat={bitir} plan={!!plan} />}
+      <Icerik {...{ h, uye, plan, bitir }} />
     </AltPencere>
   )
 }
