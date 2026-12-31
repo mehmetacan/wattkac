@@ -37,7 +37,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40099
+   "takipci": 40101
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -67,7 +67,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27614
+   "takipci": 27616
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -96,7 +96,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9675
+   "takipci": 9676
   },
   "astorsarj": {
    "goruldu": [
@@ -120,7 +120,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11129
+   "takipci": 11131
   },
   "ovolt.tr": {
    "goruldu": [
@@ -165,7 +165,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16128
+   "takipci": 16129
   },
   "chargesquare": {
    "goruldu": [
@@ -330,7 +330,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7093
+   "takipci": 7094
   },
   "voltrun": {
    "goruldu": [],
@@ -373,7 +373,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189858
+   "takipci": 189863
   },
   "aksasarj": {
    "goruldu": [
@@ -530,7 +530,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1931
+   "takipci": 1932
   },
   "5_bessarj": {
    "goruldu": [
@@ -574,7 +574,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4544
+   "takipci": 4543
   },
   "token.flex": {
    "goruldu": [
@@ -691,7 +691,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232182
+   "takipci": 232184
   },
   "qnb": {
    "goruldu": [],
