@@ -1,7 +1,7 @@
 // Araç marka ve modeline göre şeffaf 2D çizim yolu (/arac-gorsel/<slug>.webp); özel çizimi olmayanlar kasa tipine düşer, o da yoksa resim gösterilmez.
 import { fold } from "./metin"
 
-type AracKimlik = { marka: string; model: string; surum?: string }
+type AracKimlik = { marka: string; model: string; surum?: string; kwh?: number }
 
 /** Normalleştirilmiş marka ve model anahtarından çizimin dosya adına geçiş. */
 export const OZEL_ARACLAR: Record<string, string> = {
@@ -79,6 +79,7 @@ export const OZEL_ARACLAR: Record<string, string> = {
   "hyundai|inster": "hyundai-inster",
   "hyundai|ioniq 3": "hyundai-ioniq-3",
   "hyundai|ioniq 5": "hyundai-ioniq-5",
+  "hyundai|ioniq 6|2026": "hyundai-ioniq-6-2026",
   "hyundai|ioniq 6": "hyundai-ioniq-6",
   "hyundai|ioniq 9": "hyundai-ioniq-9",
   "hyundai|kona electric": "hyundai-kona-electric",
@@ -248,8 +249,9 @@ export function kasaTipi(a: AracKimlik): Kasa {
 /** Verilen aracın çizimi: kendi çizimi, yoksa kasa tipinin genel çizimi; ikisi de hazır değilse null. */
 export function aracGorselYolu(a: AracKimlik): string | null {
   const k = `${norm(a.marka)}|${norm(a.model)}`
-  const nesil =
-    k === "tesla|model y" && /\bjuniper\b/.test(norm(a.surum ?? "")) ? OZEL_ARACLAR["tesla|model y|juniper"] : undefined
+  let nesil: string | undefined
+  if (k === "tesla|model y" && /\bjuniper\b/.test(norm(a.surum ?? ""))) nesil = OZEL_ARACLAR["tesla|model y|juniper"]
+  if (k === "hyundai|ioniq 6" && (a.kwh === 63 || a.kwh === 84)) nesil = OZEL_ARACLAR["hyundai|ioniq 6|2026"]
   const ad = [nesil, OZEL_ARACLAR[k], kasaTipi(a)].find(x => x && CIZIMLER.has(x))
   return ad ? `/arac-gorsel/${ad}.webp` : null
 }
