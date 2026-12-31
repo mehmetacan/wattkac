@@ -4,7 +4,7 @@
 //   /api/olay → analiz.js · /api/panel/* → panel.js · /api/hesap* → hesap.js
 //   /api/bildirim/* → bildirim.js; zamanlanmış görev (wrangler.jsonc → triggers.crons) → bildirim-gonder.js, ig-tetik.js
 //   /api/durum/<ağ>, /api/durum/epdk → durum/ · /api/rota → rota.js · /api/sapma → sapma.js · /api/yer → yer.js
-//   /api/asistan → asistan.js (cümleden rota isteği)
+//   /api/asistan → asistan.js (cümleden rota isteği) · /api/medya/* → medya.js (gönderi dosyalarını R2'ye yükleme)
 import { olay } from "./analiz.js"
 import { asistanIstek } from "./asistan.js"
 import { bildirimGonder } from "./bildirim-gonder.js"
@@ -13,6 +13,7 @@ import { DURUM_AGLAR, durumIstek, epdkIstek } from "./durum/index.js"
 import { gbDurum, geriBildirim } from "./geri-bildirim.js"
 import { hesap } from "./hesap.js"
 import { IG_CRON, igTetikle } from "./ig-tetik.js"
+import { medyaIstek } from "./medya.js"
 import { ANA, json } from "./ortak.js"
 import { panel } from "./panel.js"
 import { rotaIstek } from "./rota.js"
@@ -44,6 +45,7 @@ const DB_UCLARI = [
 /** Veritabanı gerektirmeyen uç; yoksa undefined. */
 function disUc(yol) {
   if (Object.hasOwn(DIS_UCLAR, yol)) return DIS_UCLAR[yol]
+  if (yol.startsWith("/api/medya/")) return medyaIstek
   const ag = /^\/api\/durum\/([a-z]{1,20})$/.exec(yol)?.[1]
   return ag && Object.hasOwn(DURUM_AGLAR, ag) ? durumIstek : undefined
 }
