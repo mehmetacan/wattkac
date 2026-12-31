@@ -2603,6 +2603,27 @@
    "durum": "islendi",
    "sonuc": "1 Ocak 2027'den itibaren DC 12,49 / AC 9,89 TL/kWh; kampanyalar.json → astor own'a eklendi, gönderisi 2026-12-31-astor kuyruğunda.",
    "isleme": "2026-12-31T15:30:00+03:00"
+  },
+  {
+   "id": "18234754264327827",
+   "kullanici": "sarjkampanyalari",
+   "kurum": "Şarj kampanyaları (derleme)",
+   "tur": "kesif",
+   "zaman": "2026-12-31T16:00:03+00:00",
+   "eklendi": "2026-12-31T16:07:57+00:00",
+   "permalink": "https://www.instagram.com/p/Dhnm3sLIxcd/",
+   "medya_turu": "CAROUSEL_ALBUM",
+   "metin": "⚡ 2026 Kasım ayı şarj şirketlerinin AC ve DC şarj fiyatları!\n\n📊 Sıralama ve pay oranları EPDK'nın Kasım ayı şarj istasyonu elektrik tüketim verilerine göre hazırlandı.\n\n💰 Fiyatlar şirketlerin resmi web siteleri Kasım 2026 itibarıyla güncel tarifeleri gösteriyor.\n\n⚠️ FİYAT ARALIKLARINA DİKKAT!\nBirçok şirkette tek bir fiyat yok, fiyat aralığı vardır.\nSoldaki fiyat lokasyona ve o günkü kampanyalara göre değişiyor. ‼️\nSağdaki fiyatı asıl güncel fiyatı📣\n\n Şarja başlamadan önce şirketin uygulamasından o istasyonun ve o günün fiyatını mutlaka kontrol et.\n\nℹ️ Diğer notlar:\n• DC renk skalası, aralığın üst değerine göre verildi.\n• Tesla ve En Yakıt ağları yalnızca DC olduğu için AC fiyatı yok.\n📣 Tesla, Tesla marka araçlara %20 indirim uygulamaktadır.\n\nŞarj kampanyalarını  kaçırmamak için sarjkampanyalari'nı takip et.\n\nGörmesini istediğin arkadaşına gönder 📨\n\n#elektrikliaraç #şarj #şarjistasyonu #dcşarj #acşarj",
+   "medya": [
+    "media/ig_adaylar/18234754264327827_1.jpg",
+    "media/ig_adaylar/18234754264327827_2.jpg",
+    "media/ig_adaylar/18234754264327827_3.jpg",
+    "media/ig_adaylar/18234754264327827_4.jpg",
+    "media/ig_adaylar/18234754264327827_5.jpg",
+    "media/ig_adaylar/18234754264327827_6.jpg"
+   ],
+   "durum": "yeni",
+   "sonuc": null
   }
  ]
 }

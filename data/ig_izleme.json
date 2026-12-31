@@ -32,13 +32,14 @@
     "18477414262187824",
     "18121322807026990",
     "18123686054046235",
-    "17925761352244476"
+    "17925761352244476",
+    "18234754264327827"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40124
+   "takipci": 40125
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -68,7 +69,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27634
+   "takipci": 27635
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -168,7 +169,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16150
+   "takipci": 16151
   },
   "chargesquare": {
    "goruldu": [
@@ -211,7 +212,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38092
+   "takipci": 38094
   },
   "varrcomtr": {
    "goruldu": [
@@ -254,7 +255,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Powerşarj",
-   "takipci": 3621
+   "takipci": 3622
   },
   "aostechnologytr": {
    "goruldu": [
@@ -311,7 +312,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12305
+   "takipci": 12306
   },
   "otopriz": {
    "goruldu": [
@@ -376,7 +377,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189958
+   "takipci": 189964
   },
   "aksasarj": {
    "goruldu": [
@@ -488,7 +489,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23717
+   "takipci": 23718
   },
   "voltrunnet": {
    "goruldu": [
@@ -510,7 +511,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10259
+   "takipci": 10260
   },
   "otowattcharging": {
    "goruldu": [
@@ -694,7 +695,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232185
+   "takipci": 232183
   },
   "qnb": {
    "goruldu": [],
