@@ -30,13 +30,14 @@
     "18411573322206217",
     "17925438534245463",
     "18477414262187824",
-    "18121322807026990"
+    "18121322807026990",
+    "18123686054046235"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40090
+   "takipci": 40091
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -94,7 +95,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9674
+   "takipci": 9673
   },
   "astorsarj": {
    "goruldu": [
@@ -117,7 +118,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11122
+   "takipci": 11124
   },
   "ovolt.tr": {
    "goruldu": [
@@ -327,7 +328,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7090
+   "takipci": 7091
   },
   "voltrun": {
    "goruldu": [],
@@ -370,7 +371,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 189802
+   "takipci": 189810
   },
   "aksasarj": {
    "goruldu": [
@@ -458,7 +459,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32286
+   "takipci": 32287
   },
   "esarj": {
    "goruldu": [
@@ -494,7 +495,8 @@
     "18671236147004744",
     "18112606460344756",
     "17947853787372229",
-    "18658776238059007"
+    "18658776238059007",
+    "18103716791479386"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
@@ -589,7 +591,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "TokenFlex",
-   "takipci": 6005
+   "takipci": 6004
   },
   "asplussarj": {
    "goruldu": [
@@ -632,7 +634,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1518
+   "takipci": 1519
   },
   "beefullcom": {
    "goruldu": [
@@ -675,13 +677,14 @@
     "18125366902974112",
     "18082592537749597",
     "18151416052586214",
-    "18142546153764443"
+    "18142546153764443",
+    "18479500636191896"
    ],
    "son_kontrol": "2026-12-31",
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232181
+   "takipci": 232180
   },
   "qnb": {
    "goruldu": [],
