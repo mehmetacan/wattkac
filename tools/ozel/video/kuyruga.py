@@ -2,7 +2,7 @@
 """Biten Reels videosunu onay kuyruğuna yazar: docs/reels/<gün>_<ad>.mp4 + queue/<gün>-<ad>.json (durum "bekliyor").
 
 Kullanım: python3 tools/ozel/video/kuyruga.py <video.mp4> <ad> <YYYY-AA-GGTSS:DD> "<başlık>" <açıklama.txt> [kapak_ms]
---depo verilirse video depoya değil Cloudflare'e (https://medya.wattkac.com/reels/…) yüklenir (tools/medya_yukle.py).
+Video Cloudflare'e (https://medya.wattkac.com/reels/…) yüklenir; yüklenemezse docs/reels'te kalır (tools/medya_yukle.py).
 Commit ve push yapmaz. Paylaşım yalnızca kullanıcının panelden onayıyla olur."""
 import json
 import re
@@ -16,8 +16,6 @@ ZORUNLU = "ℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız o
 
 
 def main():
-    depo = "--depo" in sys.argv
-    sys.argv = [a for a in sys.argv if a != "--depo"]
     if len(sys.argv) < 6:
         sys.exit(__doc__)
     video, ad, zaman, baslik, metin = sys.argv[1:6]
@@ -37,14 +35,11 @@ def main():
     for f in sorted((KOK / "queue").glob(f"{gun}*.json")):
         for o in json.loads(f.read_text(encoding="utf-8")):
             print(f"Aynı gün: {o['zaman'][11:16]} {o['durum']} {o['baslik']}")
-    if depo:
-        sys.path.insert(0, str(KOK / "tools"))
-        from medya_yukle import yukle
+    shutil.copy(video, mp4)
+    sys.path.insert(0, str(KOK / "tools"))
+    from medya_yukle import tasi
 
-        dosya = yukle(video, f"reels/{mp4.name}")
-    else:
-        shutil.copy(video, mp4)
-        dosya = str(mp4.relative_to(KOK))
+    dosya = tasi(str(mp4.relative_to(KOK)))
     oge = {"id": f"{ad}_reels", "grup": kuyruk.stem, "tip": "reels", "tur": "reels", "zaman": f"{zaman}:00+03:00", "baslik": f"Reels · {baslik}",
            "kaynaklar": [{"ad": "WattKaç", "url": "https://wattkac.com/", "tur": "resmi"}], "gorseller": [dosya], "kapak_ms": kapak,
            "aciklama": aciklama, "durum": "bekliyor", "deneme": 0, "ig_media_id": None, "hata": None}

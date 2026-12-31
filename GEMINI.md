@@ -73,7 +73,8 @@ Claude üyeliği sona erdiği için **Reels videoları, toplu listeler ve tablol
 1. **Reels videosu:** `tools/gonderi/reels_ornek.json` dosyasını `tools/gonderi/girdi/<YYYY-AA-GG>-<konu>-reels.json` olarak kopyala ve sahneleri doldur.
 2. `ffmpeg` kurulu değilse `sudo apt-get update && sudo apt-get install -y ffmpeg` ile kur (Playwright + Chromium da kurulu olmalı).
 3. Taslak: `node tools/gonderi/reels_uret.mjs tools/gonderi/girdi/<dosya>.json --taslak`
-4. `media/<grup>/sahne_*.jpg` kontrol karelerini açıp metin taşması, logo, fiyat ve tarihleri denetle; sorun yoksa `--taslak` olmadan çalıştır (`docs/reels/<dosya>.mp4` ve `queue/<grup>.json` üretilir).
+4. `media/<grup>/sahne_*.jpg` kontrol karelerini açıp metin taşması, logo, fiyat ve tarihleri denetle; sorun yoksa `--taslak` olmadan çalıştır (`queue/<grup>.json` üretilir; video `https://medya.wattkac.com/reels/` deposuna yüklenir).
+   - Yükleme için `MEDYA_KEY` ortam değişkeni gerekir (kullanıcının şifre yöneticisindeki "WattKaç medya anahtarı"; sohbete, dosyaya ya da commit'e yazılmaz). Yoksa betik uyarır ve video eskisi gibi `docs/reels/`te kalır; paylaşım aksamaz.
 5. **Toplu liste / tablo gönderisi:** `tools/ozel/` altındaki güncel açık tema betiklerini (ör. `aralik_2026_12_yilbasi_tablo.mjs`, `aralik_2026_12_sali_22.mjs`) şablon alarak aynı açık tema kurallarıyla üret.
 
 ## 4. Kaydet ve bildir

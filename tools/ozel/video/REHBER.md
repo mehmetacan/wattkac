@@ -68,4 +68,4 @@ Kullanıcı sahneleri Gemini'de kendisi üretip sohbete ekleyebilir. O zaman İn
 2. Açıklama: ilk satır kanca, kısa metin, çağrı, hashtag'lerden önce `CLAUDE.md`'deki "ℹ️ Reklam veya işbirliği değildir…" satırı.
 3. `python3 tools/ozel/video/kuyruga.py video.mp4 <ad> 2027-01-05T19:00 "Başlık (sesli, 18 sn)" aciklama.txt 1200`
 4. `python3 tools/veri_kontrol.py` 0 hata vermeli. Commit, `git push origin HEAD:main`; reddedilirse fetch + rebase + yeniden push (otomatik işler de main'e yazıyor).
-5. `https://mehmetacan.github.io/wattkac/reels/<dosya>` 200 verince (1–2 dk) kullanıcıya başlık, saat ve açıklama yazılır. Onay ve saat değişikliği kullanıcıdadır.
+5. Video `https://medya.wattkac.com/reels/` deposuna yüklenir (31 Aralık 2026, depo şişmesin; `tools/medya_yukle.py`), `docs/reels/`e yalnızca yükleme olmazsa konur. Aynı adla ikinci kez yüklenmez: düzeltilen video yeni adla konur. Kuyruktaki adres 200 verince kullanıcıya başlık, saat ve açıklama yazılır. Onay ve saat değişikliği kullanıcıdadır.
