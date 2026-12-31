@@ -1,7 +1,7 @@
 {
   "donem": "Aralık 2026",
-  "guncelleme": "2026-12-30",
-  "son_kontrol": "2026-12-30",
+  "guncelleme": "2026-12-31",
+  "son_kontrol": "2026-12-31",
   "genel_kartlar": "Paraf Doğal",
   "kampanyasiz_bankalar": [
     "Akbank (Axess · Wings · Free)",
@@ -1002,20 +1002,6 @@
           "join": "Harcamadan önce Vodafone Pay › Kampanyalar › Kampanyaya Katıl",
           "kosul": "Zes istasyonlarında Vodafone Pay fiziksel veya sanal kartla yapılan harcamaların %15'i nakit iade; kullanıcı başına toplam en fazla 500 TL. Katılım talebinden önceki harcamalar kapsam dışı. İade anında aktif Vodafone Pay Kartı olmalı. Vodafone Pay'deki diğer kart kampanyalarıyla birleşmez.",
           "eklendi": "2026-11-12",
-          "herkese": false
-        },
-        {
-          "big": "1.250 TL şarj desteği",
-          "kisa": "Pirelli lastik alana",
-          "marka": "Pirelli",
-          "det": "4 Pirelli ELECT lastik alana · Zes kampanya kodu",
-          "son": "30 Aralık",
-          "link": "https://zes.net/tr/kampanyalar/pirelli",
-          "bas": "2026-11-02",
-          "bit": "2026-12-30",
-          "join": "pirelli.com.tr'de My Pirelli hesabıyla faturayı yükle; kod SMS/e-postayla gelir, Zes uygulaması › Profil › Kampanyalar › Kampanya Kodu Ekle",
-          "kosul": "2 Kasım – 30 Aralık 2026 arasında katılımcı bayiden tek seferde en az 4 adet Pirelli binek/SUV (4x4) yaz, kış veya dört mevsim \"ELECT\" ibareli lastik alımı; online alımlar hariç. Başvuru pirelli.com.tr'den faturayla; KDV dahil 1.250 TL'lik Zes kodu 3 iş günü içinde gelir, 30 Eylül 2027'ye kadar kullanılır. Bireysel tüketici bir kez katılabilir; 1.250 kodla sınırlı. Zes üyeliği gerekir; Zes'in halka açık istasyonları, roaming hariç. Nakde çevrilemez, devredilemez, başka kampanyalarla birleşmez.",
-          "eklendi": "2026-11-13",
           "herkese": false
         },
         {
