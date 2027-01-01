@@ -2409,9 +2409,9 @@
    "medya_turu": "CAROUSEL_ALBUM",
    "metin": "💳Kuveyt Türk 2027 Yılı Ocak ayı Elektrikli Araç Şarj Kampanyası.\n\nKampanya Detayları şu şekilde: \n\nKuveyt Türk bireysel kredi kartları, 1-31 Ocak 2027 tarihleri arasında elektrikli araç şarj istasyonlarından yapacağınız 300 TL ve üzeri harcamalarınızda %10, toplamda 750 TL indirim kazandırıyor.\n\n✅ NASIL YARARLANILIR?\n1-31 Ocak 2027 tarihleri arasında elektrikli araç şarj istasyonlarında Kuveyt Türk bireysel kredi kartlarınız ile harcama yaparak kampanyadan yararlanabilirsiniz.\nKampanyadan faydalanmak için işlem yapmadan önce Mobil Şube üzerinden kampanyaya katılım yapılması gerekmektedir.\n💳 KAMPANYA DETAYLARI\nKampanyadan maksimum 750 TL indirim kazanılabilir.\nMiles & Smiles, Sağlam Kart ve Özel Bankacılık World Elite dahil tüm bireysel kredi kartları ile ek ve sanal kartlar kampanyaya dahildir.\nKazanım müşteri bazlıdır.\n📌 ÖNEMLİ BİLGİLER\nKampanya 1-31 Ocak 2027 tarihleri arasında geçerlidir.\nKampanyaya katılım 50.000 müşteri ile sınırlıdır.\nKampanya diğer kampanyalarla birleştirilemez.\nℹ️ DİĞER\nKuveyt Türk kampanya koşullarında değişiklik yapma veya kampanyayı sonlandırma hakkını saklı tutar.\n\n👉Bilgiler bankanın web sitesinden alınmıştır.\n👉Reklam ve işbirliği değildir.\n👉Güncelleme için mutlaka banka uygulamasına ya da web sitesine bakınız.",
    "medya": [],
-   "durum": "bilgisayarda",
-   "sonuc": "Aynı kampanya: Kuveyt Türk Ocak 2027 %10 / toplam 750 TL (Miles & Smiles, Sağlam Kart, Özel Bankacılık World Elite dahil tüm bireysel kredi kartları, ek ve sanal kartlar; kazanım müşteri bazlı). Resmi sayfa buluttan açılamadı; bekleyen_kontroller → 2027-01-01-aday-kuveyt-turk-ocak.",
-   "isleme": "2027-01-01T14:16:21+03:00"
+   "durum": "islendi",
+   "sonuc": "Kuveyt Türk resmi sayfasında doğrulandı (bilgisayardan, 1 Ocak 2027): 1–31 Ocak 2027, 300 TL+ şarjda %10, toplam 750 TL. 'kuveytturk' bankası olarak eklendi, gönderi kuyruğa kondu. Derleme gönderisi kaynak gösterilmedi.",
+   "isleme": "2027-01-01T15:02:03+03:00"
   },
   {
    "id": "17921178318488201",
@@ -2454,9 +2454,9 @@
    "medya_turu": "CAROUSEL_ALBUM",
    "metin": "Kuveyt Türk, 2027 Ocak Şarj Kampanyası !\n\n1-31 Ocak 2027 tarihleri arasında elektrikli araç şarj istasyonlarından yapacağınız 300 TL ve üzeri harcamalarınızda %10, toplamda 750 TL indirim kazandırıyor.\n\nKatılım:\n-Kampanyadan faydalanmak için işlem yapmadan önce Mobil Şube üzerinden kampanyaya katılım yapılması gerekmektedir.\n\nDiğer tüm detaylar postun 2. sayfasında.\n\nBilgilendirme banka sayfasından alınmıştır.\nReklam ya da işbirliği değildir.\n\nEn doğru bilgiler için resmi hesapları ziyaret etmeniz önerilir.\n\nResmi hesap ve linkler:\nhttps://www.kuveytturk.com.tr/kampanyalar/kendim-icin/kart-kampanyalari/elektrikli-arac-sarjiniza-ozel-750-tlye-varan-indirim\n\n#şarjkampanyası #ElektrikliAraç #sarjkampanyaları #şarjindirimleri #kuveyttürkşarjkampanyası",
    "medya": [],
-   "durum": "bilgisayarda",
-   "sonuc": "Kuveyt Türk Ocak 2027: derleme hesabına göre 1–31 Ocak, 300 TL+ şarj harcamasına %10, toplam 750 TL, Mobil Şube'den katılım, 50.000 müşteri sınırı, diğer kampanyalarla birleşmez. Resmi sayfa (kuveytturk.com.tr) buluttan açılamadı (WebFetch izni yanıtlanmadı); bekleyen_kontroller → 2027-01-01-aday-kuveyt-turk-ocak.",
-   "isleme": "2027-01-01T14:16:21+03:00"
+   "durum": "islendi",
+   "sonuc": "Kuveyt Türk resmi sayfasında doğrulandı (bilgisayardan, 1 Ocak 2027): 1–31 Ocak 2027, 300 TL+ şarjda %10, toplam 750 TL. 'kuveytturk' bankası olarak eklendi, gönderi kuyruğa kondu. Derleme gönderisi kaynak gösterilmedi.",
+   "isleme": "2027-01-01T15:02:03+03:00"
   },
   {
    "id": "18116503970575959",

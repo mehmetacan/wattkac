@@ -5054,9 +5054,9 @@
    "aranan": "Kuveyt Türk Ocak 2027 şarj kampanyası resmi sayfada var mı? Birebir: tarih (derleme hesaplarına göre 1–31 Ocak 2027), oran (%10, 300 TL+ harcama), üst limit (toplam 750 TL), katılım (Mobil Şube), dahil/hariç kartlar, 50.000 müşteri sınırı, birleşmeme koşulu, geçerli istasyonlar. Aynı kampanya iki aday: 18365355097168765 (@sarj.kampanyasi) ve 17877355416643370 (@sarjkampanyalari); ikisi de kesif, kaynak gösterilmez. Doğrulanırsa 'kuveytturk' bankası olarak eklenip kampanyasiz_bankalar'dan çıkarılmalı ve gönderi hazırlanmalı.",
    "eklendi": "2027-01-01T14:16:21+03:00",
    "ekleyen": "ig",
-   "durum": "bekliyor",
-   "sonuc": null,
-   "isleme": null
+   "durum": "tamam",
+   "sonuc": "Resmi sayfa: \"1-31 Ocak 2027 tarihleri arasında elektrikli araç şarj istasyonlarından yapacağınız 300 TL ve üzeri harcamalarınızda %10, toplamda 750 TL indirim\"; Mobil Şube'den katılım, 50.000 müşteri sınırı, diğer kampanyalarla birleştirilemez. 'kuveytturk' bankası eklendi, kampanyasiz_bankalar'dan çıkarıldı, iki aday işlendi, gönderi kuyruğa kondu.",
+   "isleme": "2027-01-01T15:02:03+03:00"
   }
  ]
 }

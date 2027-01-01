@@ -5,8 +5,7 @@
  "genel_kartlar": "Paraf Doğal",
  "kampanyasiz_bankalar": [
   "Akbank (Axess · Wings · Free)",
-  "DenizBank (Bireysel kredi kartları)",
-  "Kuveyt Türk (Bireysel kredi kartları)"
+  "DenizBank (Bireysel kredi kartları)"
  ],
  "banka_listesi": [
   {
@@ -423,6 +422,33 @@
      "bit": "2027-01-31",
      "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
      "eklendi": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "kuveytturk",
+   "name": "Kuveyt Türk",
+   "sub": "Bireysel kredi kartları",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%10 indirim",
+    "sub": "300 TL+ şarjda · toplam 750 TL",
+    "son": "31 Ocak"
+   },
+   "offers": [
+    {
+     "big": "%10 indirim",
+     "det": "Tek seferde 300 TL+ şarjda · toplam 750 TL",
+     "st": [
+      "Tüm şarj istasyonları"
+     ],
+     "son": "31 Ocak",
+     "join": "Harcamadan önce Mobil Şube'den kampanyaya katıl",
+     "link": "https://www.kuveytturk.com.tr/kampanyalar/kendim-icin/kart-kampanyalari/elektrikli-arac-sarjiniza-ozel-750-tlye-varan-indirim",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027; Kuveyt Türk bireysel kredi kartlarıyla elektrikli araç şarj istasyonlarındaki 300 TL ve üzeri harcamalarda %10 indirim, müşteri başına toplam en fazla 750 TL; Miles & Smiles, Sağlam Kart ve Özel Bankacılık World Elite dahil tüm bireysel kredi kartları ile ek ve sanal kartlar dahil; işlemden önce Mobil Şube'den katılım gerekir; katılım 50.000 müşteriyle sınırlı; diğer kampanyalarla birleştirilemez.",
+     "eklendi": "2027-01-01"
     }
    ]
   }
