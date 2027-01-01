@@ -164,6 +164,33 @@
  ],
  "bankalar": [
   {
+   "id": "garanti",
+   "name": "Garanti BBVA",
+   "sub": "Bonus kredi kartları",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%50'ye varan bonus",
+    "sub": "Ovolt · Shell Recharge",
+    "son": "31 Ocak"
+   },
+   "offers": [
+    {
+     "big": "75 TL bonus",
+     "det": "Tek seferde 350 TL+ şarjda, günde 1 kez · toplam 750 TL",
+     "st": [
+      "Ovolt"
+     ],
+     "son": "31 Ocak",
+     "join": "BonusFlaş'tan Hemen Katıl (ilk harcamadan önce)",
+     "link": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyalari",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027; Ovolt şarj istasyonlarında ve Ovolt uygulamasıyla tek seferde 350 TL ve üzeri şarja 75 TL bonus, günde yalnızca ilk işlem, müşteri başına toplam en fazla 750 TL; Garanti BBVA Bonus, Bonus Genç, Money Bonus, Bonus Business (yalnızca şahıs şirketi), Paracard, sanal ve ek kartlar; Altın Bonus ve Bonus Flexi hariç; Garanti BBVA POS; bonus 5 Şubat–5 Mart 2027 arası kullanılır, kullanılmayan 6 Mart 2027'de geri alınır.",
+     "eklendi": "2027-01-01"
+    }
+   ]
+  },
+  {
    "id": "halkbank",
    "name": "Halkbank",
    "sub": "Paraf · Paraf Doğal",
@@ -386,6 +413,29 @@
      ],
      "kosul": "16 Aralık 2026 – 31 Ocak 2027 arasında her pazar, ChargeSquare uygulamasından şarj edilebilen tüm Zeplin Enerji istasyonlarında %25 indirim. Şarja başlamadan önce kupon aktif edilmeli; kullanım sayısı ve indirim tutarı için üst sınır yok. Zeplin liste fiyatı (zeplinenerji.com, 18 Aralık 2026) AC 9,50 / DC 12,00 TL/kWh; %25 indirimle AC 7,13 / DC 9,00 TL/kWh. Kaynak: ChargeSquare resmi Instagram hikâyesi (@chargesquare, 18 Aralık 2026); chargesquare.com'da henüz yayımlanmadı.",
      "eklendi": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "shellrecharge",
+   "name": "Shell Recharge",
+   "sub": "Shell Recharge uygulaması",
+   "offers": [
+    {
+     "big": "%50 bonus",
+     "kisa": "Garanti kartıyla",
+     "det": "Shell Recharge uygulamasıyla tek seferde 600 TL+ şarjda, günde 1 kez · toplam 500 TL",
+     "st": [
+      "Shell Recharge"
+     ],
+     "kart": "garanti",
+     "son": "31 Ocak",
+     "join": "BonusFlaş'tan Hemen Katıl + Shell Recharge uygulamasına kayıt",
+     "link": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-ozel-garanti-bbva-kredi-kartlari-ile-yaptiklari-sarjlamalarda-50-bonus-firsati.html",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027 (Shell ve Garanti BBVA resmi kampanya sayfaları); Shell Recharge uygulamasına kayıtlı olarak uygulama üzerinden Garanti BBVA kredi kartıyla tek seferde 600 TL ve üzeri şarja %50 bonus; bonus.com.tr'ye göre bir takvim gününde yalnızca 1 kez; müşteri başına toplam en fazla 500 TL; Bonus, Bonus Genç, Money Bonus, Bonus Business (yalnızca şahıs şirketi), sanal ve ek kartlar; Altın Bonus, Paracard ve Bonus Flexi hariç; BonusFlaş'tan katılım ve Garanti BBVA POS gerekir; bonus 5 Şubat–5 Mart 2027 arası kullanılır.",
+     "eklendi": "2027-01-01"
     }
    ]
   }
@@ -1075,15 +1125,20 @@
      "herkese": false,
      "det": "Kampanyaya dahil Ovolt istasyonlarında tek seferde 400 TL+ şarja 50 TL VoltPuan · Ovolt27 koduyla (29 Aralık – 3 Ocak)",
      "son": "3 Ocak",
-     "link": "https://www.instagram.com/p/DhhmZFWHpwX/",
+     "link": "https://ovolt.com.tr/duyurular/1/16",
      "bas": "2026-12-29",
      "bit": "2027-01-03",
      "join": "Şarjdan hemen önce Ovolt uygulamasında “Kupon ve İndirimler” alanına Ovolt27 kodunu gir",
-     "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kaynak: @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026); ovolt.com.tr sitesinde henüz doğrulanmadı.",
+     "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kampanya yalnızca Ovolt'un işlettiği kampanya kapsamındaki istasyonlarda geçerli, roaming hariç; Voltpuan yalnızca ilgili şarjda kullanılır. Kaynak: ovolt.com.tr duyurusu “Yeni Yıla Özel 5OTL Voltpuan!” (1 Ocak 2027'de doğrulandı) ve @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026).",
      "eklendi": "2026-12-29"
     }
    ],
-   "banks": [],
+   "banks": [
+    [
+     "Garanti BBVA Bonus",
+     "75 TL bonus (350 TL+)"
+    ]
+   ],
    "cover": {
     "big": "50 TL VoltPuan",
     "sub": "Her 400 TL+ şarja · Ovolt27 koduyla",

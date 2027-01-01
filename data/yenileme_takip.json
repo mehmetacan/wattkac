@@ -5,9 +5,9 @@
    "ilgili": "banka:garanti",
    "kurum": "Garanti BBVA",
    "bitti": "2026-12-31",
-   "durum": "bekliyor",
+   "durum": "yenilendi",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Eski sayfa: 'Bu Kampanyanın Süresi Dolmuştur' (1–31 Aralık 2026). Yeni dönem bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyalari: 'KAMPANYA BAŞLANGIÇ VE BİTİŞ 1 - 31 Ocak 2027', 350 TL+ şarja 75 TL, toplam 750 TL. Veriye geri eklendi, gönderi 3 Ocak kuyruğunda.",
    "ust": {
     "id": "garanti",
     "name": "Garanti BBVA",
@@ -40,7 +40,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: sayfa hâlâ 'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerli olacaktır.'; WAT kampanya listesinde Ocak dönemi yok.",
    "ust": {
     "id": "yapikredi",
     "name": "Yapı Kredi",
@@ -73,7 +73,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.' Ocak dönemi yok.",
    "ust": {
     "id": "halkbank",
     "name": "Halkbank",
@@ -106,7 +106,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bulutta yalnızca 31 Ara kayıtlı kopyası okundu (Aralık dönemi). Derleme hesabı 1–31 Ocak 2027 %20 / 750 TL Jest Lira dönemini bildirdi; resmi sayfa bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: sayfa kaldırılmış, akaryakıt kategorisine yönleniyor ('Bu kategoride şu an için bir kampanyamız bulunmamaktadır.'); Bankkart kampanya listesinde şarj kampanyası yok. Derleme hesabındaki Ocak ipucu resmi sitede doğrulanmadı.",
    "ust": {
     "id": "ziraat",
     "name": "Ziraat Bankası",
@@ -161,7 +161,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: sayfa hâlâ '1-31 Aralık 2026'; Ocak dönemi yok.",
    "ust": {
     "id": "vakifbank",
     "name": "VakıfBank",
@@ -199,7 +199,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: sayfa hâlâ '1-31 Aralık 2026'; Ocak dönemi yok.",
    "ust": {
     "id": "vakifbank",
     "name": "VakıfBank",
@@ -275,7 +275,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: '1-31 Aralık 2026' ve 'Bu kampanya sona ermiştir.'; QNB listesinde (ilk 40 kampanya) şarj kampanyası yok.",
    "ust": {
     "id": "qnb",
     "name": "QNB",
@@ -308,7 +308,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'Kampanya 1 – 31 Aralık 2026 tarihleri arasında geçerlidir. Bu kampanya sona ermiştir.'",
    "ust": {
     "id": "qnb",
     "name": "QNB",
@@ -665,9 +665,9 @@
    "ilgili": "uygulama:shellrecharge",
    "kurum": "Shell Recharge",
    "bitti": "2026-12-31",
-   "durum": "bekliyor",
+   "durum": "yenilendi",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "shell.com.tr: '01 Ocak – 31 Ocak 2027 ... Garanti BBVA kredi kartları ile 600 TL ve üzeri ... %50 bonus', 'en fazla 500 TL bonus' (eşik 500→600 TL, limit 750→500 TL). Veriye geri eklendi, gönderi 3 Ocak kuyruğunda (Garanti ile birlikte).",
    "ust": {
     "id": "shellrecharge",
     "name": "Shell Recharge",
@@ -695,7 +695,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: App Store sayfasında kampanya bilgisi yok (sürüm 3.6.1, 16 Kasım 2026).",
    "ust": {
     "id": "chargemate",
     "name": "ChargeMate",
@@ -817,7 +817,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: '16 Şubat 2026 – 31 Aralık 2026'; Ocak dönemi yok.",
    "ust": {
     "id": "zes",
     "name": "ZES",
@@ -846,7 +846,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: ZES listesinde '05 Mayıs 2026 - 31 Aralık 2026'; uzatma yok.",
    "ust": {
     "id": "zes",
     "name": "ZES",
@@ -876,7 +876,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: ZES listesinde '24 Temmuz 2026 - 31 Aralık 2026'; uzatma yok.",
    "ust": {
     "id": "zes",
     "name": "ZES",
@@ -907,7 +907,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: kupon '31.12.2026 tarihine kadar' kullanılabilir; uzatma yok.",
    "ust": {
     "id": "zes",
     "name": "ZES",
@@ -1447,7 +1447,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'Kampanya 31 Aralık 2026 saat 23:59'da sona erer.' Ocak dönemi yok (liste sayfasında da yok).",
    "ust": {
     "id": "otopriz",
     "name": "Otopriz",
@@ -1950,7 +1950,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'Kampanya 18 Eylül – 31 Aralık 2026 tarihleri arasında geçerlidir.' Uzatma yok.",
    "ust": {
     "id": "otopriz",
     "name": "Otopriz",
@@ -2455,7 +2455,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: '15 Ekim 2026 – 31 Aralık 2026 ... 1 Ocak 2027 ve sonrasında gerçekleştirilen yeni üyelikler kampanyaya dahil edilmeyecektir.'",
    "ust": {
     "id": "ovolt",
     "name": "Ovolt",
@@ -2485,7 +2485,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: sayfada fiyat ya da tarih yok (yalnızca başlık); Ocak gece tarifesi resmi sayfada doğrulanamadı.",
    "ust": {
     "id": "shell",
     "name": "Shell Recharge",
@@ -2514,7 +2514,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: kampanya görseli 'YIL SONUNA KADAR KAMPANYAMIZ VARR · AC FİYATINA DC 9.90 TL'; Ocak dönemi yok.",
    "ust": {
     "id": "varr",
     "name": "Varr",
@@ -2543,7 +2543,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'Kampanya 3.11.2026 – 31.12.2026 tarihine kadar geçerlidir.' Uzatma yok.",
    "ust": {
     "id": "wat",
     "name": "WAT Mobilite",
@@ -2665,7 +2665,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: '31 Aralık 2026’ya kadar ... Tak-Başlat ... %10 indirim'; Ocak dönemi yok.",
    "ust": {
     "id": "lumicle",
     "name": "Lumicle",
@@ -2694,7 +2694,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Buluttan açılamadı (izin/erişim); bilgisayardan kontrole bırakıldı.",
+   "sonuc": "Bilgisayardan: 'DC yılbaşı fiyatı 24–31 Aralık 2026 tarihleri arasında geçerlidir.' Uzatma yok.",
    "ust": {
     "id": "gioev",
     "name": "GIOEV",

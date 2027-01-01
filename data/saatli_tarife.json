@@ -146,10 +146,10 @@
   },
   "mypower": {
     "ag": "MyPower",
-    "baslik": "Gündüz tarifesi (07:00–16:58 arası AC 9,99 / DC 10,99 TL/kWh)",
-    "kaynak": "Rotawatt uygulaması, MyPower saat bazlı fiyatlar (kullanıcı uygulamadan aldı, 15 Kasım 2026)",
+    "baslik": "Gün ortası tarifesi (11:00–14:59 arası AC 9,99 / DC 10,99 TL/kWh)",
+    "kaynak": "mypower.net.tr/fiyatlar (gün ortası 11:00–14:59, güncelleme 15.12.2026; 1 Ocak 2027'de okundu); istasyon listesi Rotawatt uygulamasından (15 Kasım 2026)",
     "eklendi": "2026-11-15",
-    "not": "Gece (16:59–06:59) AC 11,50 / DC 13,60.",
+    "not": "Diğer saatler (15:00–10:59) AC 11,50 / DC 13,60.",
     "istasyonlar": [
       {"il": "Bursa", "ad": "Pera Balkan"},
       {"il": "Konya", "ad": "Kaysan Batıkent"},
