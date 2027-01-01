@@ -5,14 +5,14 @@ export type Olcum = { latitude: number; longitude: number; accuracy: number; hea
 
 declare global {
   interface Window {
-    __gps: { ver: (o: Olcum, yasMs?: number) => void; dinleyen: () => number }
+    __gps: { ver: (o: Olcum, yasMs?: number) => void; kes: () => void; dinleyen: () => number }
   }
 }
 
 /** Sayfa açılmadan çağrılır; bas ilk konumdur. */
 export const gpsKur = (page: Page, bas: Olcum) =>
   page.addInitScript(ilk => {
-    const izleyen = new Map<number, PositionCallback>()
+    const izleyen = new Map<number, [PositionCallback, PositionErrorCallback?]>()
     let no = 0
     const konum = (o: typeof ilk, yasMs: number) =>
       ({
@@ -22,8 +22,8 @@ export const gpsKur = (page: Page, bas: Olcum) =>
     let son = konum(ilk, 0)
     const g = navigator.geolocation
     g.getCurrentPosition = ok => void setTimeout(() => ok(son), 5)
-    g.watchPosition = ok => {
-      izleyen.set(++no, ok)
+    g.watchPosition = (ok, hata) => {
+      izleyen.set(++no, [ok, hata ?? undefined])
       setTimeout(() => ok(son), 5)
       return no
     }
@@ -31,7 +31,11 @@ export const gpsKur = (page: Page, bas: Olcum) =>
     window.__gps = {
       ver: (o, yasMs = 0) => {
         son = konum(o, yasMs)
-        for (const f of izleyen.values()) f(son)
+        for (const [f] of izleyen.values()) f(son)
+      },
+      kes: () => {
+        const e = { code: 2, message: "", PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3 } as const
+        for (const [, hata] of izleyen.values()) hata?.(e)
       },
       dinleyen: () => izleyen.size,
     }
@@ -40,4 +44,6 @@ export const gpsKur = (page: Page, bas: Olcum) =>
 /** Yeni ölçüm gelir; yasMs: ölçümün yaşı (eski zaman damgası). */
 export const olc = (page: Page, o: Olcum, yasMs = 0) =>
   page.evaluate(([x, y]) => window.__gps.ver(x, y), [o, yasMs] as const)
+/** Konum kesilir: dinleyenler "konum alınamıyor" hatası alır. */
+export const gpsKes = (page: Page) => page.evaluate(() => window.__gps.kes())
 export const dinleyen = (page: Page) => page.evaluate(() => window.__gps.dinleyen())

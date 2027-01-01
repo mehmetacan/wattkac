@@ -197,3 +197,17 @@ test("açık pencere başka bölüme geçince kapanır", async ({ page }) => {
   await expect(page).toHaveURL(/\/harita\/$/)
   expect(await page.evaluate(() => document.querySelectorAll("dialog[open]").length)).toBe(0)
 })
+
+test("başka sayfaya geçilirken yarıda kesilen parça, geçişi iptal eden yenileme yapmaz", async ({ page }) => {
+  await haritaAc(page)
+  await page.route("**/gizlilik.html", async r => {
+    await new Promise(t => setTimeout(t, 800))
+    await r.continue()
+  })
+  await page.evaluate(() => {
+    location.href = "/gizlilik.html"
+    // Safari ve Firefox, sayfa değişirken süren indirmeleri keser; Vite bunu parça hatası diye bildirir
+    setTimeout(() => dispatchEvent(new Event("vite:preloadError", { cancelable: true })), 100)
+  })
+  await expect(page).toHaveURL(/gizlilik/)
+})

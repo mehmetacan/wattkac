@@ -16,6 +16,7 @@ import {
   uygCipi,
   yolda,
 } from "./doguYardim"
+import { gpsKes, gpsKur, olc } from "./sahteGps"
 import { TOGG, plan, profilAraci } from "./yardimci"
 
 // Doğu rotaları (27 Aralık 2026, sürüş simülasyonu raporu): filtre temizliği yolu kapatmaz, sonuç yoksa aynı yolda tek
@@ -257,11 +258,12 @@ test.describe("anlaşmalı ağlar", () => {
 })
 
 test("konum kesilip dönünce ilerleme ve seçilen filtre kalır; kart ile liste aynı mesafeyi yazar", async ({ page }) => {
+  await gpsKur(page, AGRI.bas)
   const d = await basla(page, AGRI)
   await yolda(page, d, "Iğdır'a", 4)
-  await page.context().setGeolocation(null)
+  await gpsKes(page)
   await soyle(d, "Trugo uygulamasıyla şarj")
-  await page.context().setGeolocation(AGRI.nokta(50))
+  await olc(page, AGRI.nokta(50))
   await expect(menzil(page)).toHaveText("Varışa kadar · 94 km")
   await expect(satir(page)).toContainText("43 km")
   expect(await kimlikler(page)).toHaveLength(2)
