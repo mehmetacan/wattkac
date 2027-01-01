@@ -4158,7 +4158,7 @@
    "eklendi": "2026-12-30T07:33:33+03:00",
    "ekleyen": "gunluk",
    "durum": "tamam",
-   "sonuc": "Bulut (WebFetch) 1 Oca: 'Bu kategoride şu an için bir kampanyamız bulunmamaktadır.' Yeni kampanya yok.",
+   "sonuc": "Bulut (WebFetch) 1 Oca: 'Bu kategoride şu an için bir kampanyamız bulunmamaktadır.' Yeni kampanya yok. (Not: kayıtlı kopya olabilir; Ocak dönemi ayrıca kontrole bırakıldı.)",
    "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
@@ -5014,6 +5014,19 @@
    "ilgili": "istasyon:powersarj",
    "aranan": "Anket %15 indirimi güncel mi? Tarih ve koşul (birebir) (bulunduğu yer: WebSearch: şarj kampanya indirim Ocak 2027)",
    "eklendi": "2027-01-01T07:16:40+03:00",
+   "ekleyen": "gunluk",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
+  },
+  {
+   "id": "2027-01-01-ziraat-bankasi-kampanya",
+   "url": "https://www.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira",
+   "amac": "kampanya_dogrula",
+   "kurum": "Ziraat Bankası",
+   "ilgili": "banka:ziraat",
+   "aranan": "Yeni dönem (Ocak 2027) duyuruldu mu? Tarih ve oran birebir (ipucu: derleme hesabı '1-31 Ocak 2027 … %20, toplam 750 TL Jest Lira' yazdı; ig aday 18406199557161879)",
+   "eklendi": "2027-01-01T08:05:00+03:00",
    "ekleyen": "gunluk",
    "durum": "bekliyor",
    "sonuc": null,
