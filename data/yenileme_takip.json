@@ -2745,6 +2745,93 @@
     "kosul": "28 Aralık 00.00 – 31 Aralık 2026 arasında K-Şarj'da DC 9,90, AC 8,15 TL/kWh. Liste fiyatı DC 11,65, AC 9,15 TL/kWh (ksarj.com/fiyatlandirma, 27 Aralık 2026). Duyuruda istasyon sınırı ya da başka koşul belirtilmiyor. Kaynak: K-Şarj resmi Instagram hikâyesi ve gönderisi (@ksarj.tr, 27 Aralık 2026).",
     "eklendi": "2026-12-28"
    }
+  },
+  {
+   "ilgili": "istasyon:otopriz",
+   "kurum": "Otopriz",
+   "bitti": "2027-01-01",
+   "durum": "bekliyor",
+   "son_bakis": "2027-01-02",
+   "sonuc": "1 Ocak 2027'de bitti; yayından kaldırıldı, yeni dönem henüz aranmadı.",
+   "ust": {
+    "id": "otopriz",
+    "name": "Otopriz",
+    "cover": {
+     "big": "DC'de %30 indirim",
+     "sub": "Her ayın son günü",
+     "son": "Her ayın son günü"
+    }
+   },
+   "kayit": {
+    "big": "DC'de %27 indirim",
+    "kisa": "1 Ocak'ta",
+    "herkese": true,
+    "det": "Tüm Otopriz DC istasyonlarında 1 Ocak'ta %27 (13,90 → 10,15 TL/kWh; Adana'da %28 → 10,01)",
+    "son": "1 Ocak",
+    "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+    "bas": "2027-01-01",
+    "bit": "2027-01-01",
+    "kosul": "1 Ocak 2027 günü tüm Otopriz DC şarj istasyonlarında %27 indirim (Adana'daki DC istasyonlarda %28). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+    "eklendi": "2026-12-30"
+   }
+  },
+  {
+   "ilgili": "istasyon:varr",
+   "kurum": "Varr",
+   "bitti": "2027-01-01",
+   "durum": "bekliyor",
+   "son_bakis": "2027-01-02",
+   "sonuc": "1 Ocak 2027'de bitti; yayından kaldırıldı, yeni dönem henüz aranmadı.",
+   "ust": {
+    "id": "varr",
+    "name": "Varr",
+    "cover": {
+     "big": "DC 9,90 TL/kWh",
+     "sub": "31 Aralık – 1 Ocak · tüm DC istasyonlarında",
+     "son": "1 Ocak"
+    }
+   },
+   "kayit": {
+    "big": "DC 9,90 TL/kWh",
+    "kisa": "Tüm istasyonlarda",
+    "herkese": true,
+    "det": "Tüm Varr istasyonlarında AC fiyatına DC şarj · 31 Aralık – 1 Ocak 23.59 (standart DC 14,90)",
+    "son": "1 Ocak",
+    "link": "https://www.instagram.com/p/Dhizw6HofR-/",
+    "bas": "2026-12-31",
+    "bit": "2027-01-01",
+    "kosul": "Tüm Varr istasyonlarında 31.12.2026 – 01.01.2027 23.59 arasında AC fiyatına DC şarj (9,90 TL/kWh; standart DC tarifesi 14,90 TL/kWh). Kaynak: @varrcomtr resmi Instagram duyurusu (29 Aralık 2026); varr.com.tr sitesinde henüz doğrulanmadı.",
+    "eklendi": "2026-12-29"
+   }
+  },
+  {
+   "ilgili": "istasyon:powersarj",
+   "kurum": "Powerşarj",
+   "bitti": "2027-01-01",
+   "durum": "bekliyor",
+   "son_bakis": "2027-01-02",
+   "sonuc": "1 Ocak 2027'de bitti; yayından kaldırıldı, yeni dönem henüz aranmadı.",
+   "ust": {
+    "id": "powersarj",
+    "name": "Powerşarj",
+    "cover": {
+     "big": "DC 10,90 TL/kWh",
+     "sub": "AC 9,90 · tüm istasyonlarda",
+     "son": "1 Ocak"
+    }
+   },
+   "kayit": {
+    "big": "DC 10,90 TL/kWh",
+    "kisa": "Tüm istasyonlarda",
+    "herkese": true,
+    "det": "AC 9,90 TL/kWh · tüm Powerşarj istasyonlarında, 1 Ocak'a kadar (liste DC 13,99 / AC 11,19)",
+    "son": "1 Ocak",
+    "link": "https://powersarj.com/fiyatlandirma/",
+    "bas": "2026-12-10",
+    "bit": "2027-01-01",
+    "kosul": "Yıl Sonu Şarj Fırsatı: 10 Aralık 2026 00.00 – 2 Ocak 2027 00.00 arasında tüm Powerşarj lokasyonlarında AC 9,90, DC 10,90 TL/kWh (liste fiyatı AC 11,19 / DC 13,99). Kaynak: Powerşarj resmi Instagram duyurusu (@powersarj.tr, 9 Aralık 2026) ve powersarj.com fiyatlandırma sayfası (10 Aralık 2026'da AC 9,90 / DC 10,90 gösteriyor).",
+    "eklendi": "2026-12-10"
+   }
   }
  ]
 }
