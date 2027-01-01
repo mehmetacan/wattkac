@@ -45,7 +45,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40176
+   "takipci": 40181
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -75,7 +75,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27665
+   "takipci": 27666
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -105,7 +105,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9701
+   "takipci": 9702
   },
   "astorsarj": {
    "goruldu": [
@@ -130,7 +130,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11168
+   "takipci": 11169
   },
   "ovolt.tr": {
    "goruldu": [
@@ -220,7 +220,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38114
+   "takipci": 38113
   },
   "varrcomtr": {
    "goruldu": [
@@ -386,7 +386,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190090
+   "takipci": 190092
   },
   "aksasarj": {
    "goruldu": [
@@ -435,7 +435,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
-   "takipci": 2119
+   "takipci": 2120
   },
   "5sarj": {
    "goruldu": [],
@@ -476,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32342
+   "takipci": 32344
   },
   "esarj": {
    "goruldu": [
@@ -498,7 +498,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23726
+   "takipci": 23727
   },
   "voltrunnet": {
    "goruldu": [
@@ -633,7 +633,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9091
+   "takipci": 9092
   },
   "ksarj.tr": {
    "goruldu": [
@@ -704,7 +704,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232186
+   "takipci": 232184
   },
   "qnb": {
    "goruldu": [],
