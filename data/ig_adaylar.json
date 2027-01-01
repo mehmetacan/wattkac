@@ -2488,8 +2488,9 @@
     "media/ig_adaylar/18096028427244752_2.jpg",
     "media/ig_adaylar/18096028427244752_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Garanti BBVA Bonus × Ovolt Ocak 2027 (1–31 Ocak, 350 TL+ şarja 75 TL bonus, toplam 750 TL) zaten veride; bugün resmi bonus.com.tr sayfasından eklenmiş, gönderisi 3 Ocak kuyruğunda. Derleme gönderisi kaynak gösterilmedi; yeni bilgi yok.",
+   "isleme": "2027-01-01T15:12:00+03:00"
   },
   {
    "id": "18148404691617215",
@@ -2504,8 +2505,9 @@
    "medya": [
     "media/ig_adaylar/18148404691617215_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yeni yıl kutlama görseli ('Yeni yılın ilk günü, enerjin hep yüksek!'); kampanya, oran ya da fiyat yok.",
+   "isleme": "2027-01-01T15:12:00+03:00"
   }
  ]
 }
