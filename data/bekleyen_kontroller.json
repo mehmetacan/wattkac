@@ -5031,6 +5031,19 @@
    "durum": "tamam",
    "sonuc": "bankkart.com.tr sayfası yeniden yayında: 'Kampanya Dönemi 01 - 31 Ocak 2027', her ödemede %20, toplam 750 TL Jest Lira. Bankanın anlaşmalı istasyon belgesi (9 Aralık 2026) 19 ağ: Neva Şarj, En Yakıt, Beefull ve Checkpoint listede yok. Veriye geri eklendi, gönderi 4 Ocak kuyruğunda.",
    "isleme": "2027-01-01T10:00:00+03:00"
+  },
+  {
+   "id": "2027-01-01-gioev-ocak",
+   "url": "https://gioev.com/fiyatlandirma",
+   "amac": "aday",
+   "kurum": "GIOEV",
+   "ilgili": "aday:18024724865740655",
+   "aranan": "Yılbaşı DC 10,99 TL/kWh (%20, liste 13,73) kampanyası 1–7 Ocak 2027'ye uzatıldı mı? Tarih ve fiyatı birebir alıntıla. Uzatıldıysa data/yenileme_takip.json → istasyon:gioev kaydı yeni dönemle (bas 2027-01-01, bit 2027-01-07, eklendi bugün) veriye geri eklenir ve gönderisi hazırlanır. Sitede yoksa GIO EV resmi Instagram (@gioevcharger) duyurusu da kabul (CLAUDE.md). İpucu: derleme hesabı @sarj.kampanyasi, 1 Ocak 08:54 UTC, 'bilgi şarj firması uygulamasından' — kaynak gösterilmez.",
+   "eklendi": "2027-01-01T12:20:00+03:00",
+   "ekleyen": "ig",
+   "durum": "bekliyor",
+   "sonuc": null,
+   "isleme": null
   }
  ]
 }
