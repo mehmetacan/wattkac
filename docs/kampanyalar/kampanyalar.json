@@ -1,1194 +1,1335 @@
 {
-  "donem": "Ocak 2027",
-  "guncelleme": "2027-01-01",
-  "son_kontrol": "2026-12-31",
-  "genel_kartlar": "Paraf Doğal",
-  "kampanyasiz_bankalar": [
-    "Akbank (Axess · Wings · Free)",
-    "DenizBank (Bireysel kredi kartları)",
-    "Kuveyt Türk (Bireysel kredi kartları)"
-  ],
-  "banka_listesi": [
-    {"id": "akbank", "name": "Akbank"},
-    {"id": "albaraka", "name": "Albaraka Türk"},
-    {"id": "alternatifbank", "name": "Alternatif Bank"},
-    {"id": "anadolubank", "name": "Anadolubank"},
-    {"id": "burgan", "name": "Burgan Bank"},
-    {"id": "colendi", "name": "Colendi Bank"},
-    {"id": "denizbank", "name": "DenizBank"},
-    {"id": "dunyakatilim", "name": "Dünya Katılım"},
-    {"id": "emlakkatilim", "name": "Emlak Katılım"},
-    {"id": "enpara", "name": "Enpara"},
-    {"id": "fibabanka", "name": "Fibabanka"},
-    {"id": "freedom", "name": "Freedom Bank"},
-    {"id": "fups", "name": "FUPS Bank"},
-    {"id": "garanti", "name": "Garanti BBVA"},
-    {"id": "hadi", "name": "HADİ (TOM Bank)"},
-    {"id": "halkbank", "name": "Halkbank"},
-    {"id": "hayatfinans", "name": "Hayat Finans"},
-    {"id": "hepsibank", "name": "Hepsi Bank"},
-    {"id": "hsbc", "name": "HSBC"},
-    {"id": "icbc", "name": "ICBC Turkey"},
-    {"id": "ing", "name": "ING"},
-    {"id": "isbank", "name": "İş Bankası"},
-    {"id": "kuveytturk", "name": "Kuveyt Türk"},
-    {"id": "nkolay", "name": "N Kolay (Aktif Bank)"},
-    {"id": "odeabank", "name": "Odeabank"},
-    {"id": "on", "name": "ON Dijital"},
-    {"id": "qnb", "name": "QNB"},
-    {"id": "sekerbank", "name": "Şekerbank"},
-    {"id": "tbank", "name": "T-Bank (Turkland)"},
-    {"id": "teb", "name": "TEB"},
-    {"id": "turkticaret", "name": "Türk Ticaret Bankası"},
-    {"id": "turkiyefinans", "name": "Türkiye Finans"},
-    {"id": "vakifbank", "name": "VakıfBank"},
-    {"id": "vakifkatilim", "name": "Vakıf Katılım"},
-    {"id": "yapikredi", "name": "Yapı Kredi"},
-    {"id": "ziraat", "name": "Ziraat Bankası"},
-    {"id": "ziraatdinamik", "name": "Ziraat Dinamik"},
-    {"id": "ziraatkatilim", "name": "Ziraat Katılım"}
-  ],
-  "bankalar": [
+ "donem": "Ocak 2027",
+ "guncelleme": "2027-01-01",
+ "son_kontrol": "2027-01-01",
+ "genel_kartlar": "Paraf Doğal",
+ "kampanyasiz_bankalar": [
+  "Akbank (Axess · Wings · Free)",
+  "DenizBank (Bireysel kredi kartları)",
+  "Kuveyt Türk (Bireysel kredi kartları)"
+ ],
+ "banka_listesi": [
+  {
+   "id": "akbank",
+   "name": "Akbank"
+  },
+  {
+   "id": "albaraka",
+   "name": "Albaraka Türk"
+  },
+  {
+   "id": "alternatifbank",
+   "name": "Alternatif Bank"
+  },
+  {
+   "id": "anadolubank",
+   "name": "Anadolubank"
+  },
+  {
+   "id": "burgan",
+   "name": "Burgan Bank"
+  },
+  {
+   "id": "colendi",
+   "name": "Colendi Bank"
+  },
+  {
+   "id": "denizbank",
+   "name": "DenizBank"
+  },
+  {
+   "id": "dunyakatilim",
+   "name": "Dünya Katılım"
+  },
+  {
+   "id": "emlakkatilim",
+   "name": "Emlak Katılım"
+  },
+  {
+   "id": "enpara",
+   "name": "Enpara"
+  },
+  {
+   "id": "fibabanka",
+   "name": "Fibabanka"
+  },
+  {
+   "id": "freedom",
+   "name": "Freedom Bank"
+  },
+  {
+   "id": "fups",
+   "name": "FUPS Bank"
+  },
+  {
+   "id": "garanti",
+   "name": "Garanti BBVA"
+  },
+  {
+   "id": "hadi",
+   "name": "HADİ (TOM Bank)"
+  },
+  {
+   "id": "halkbank",
+   "name": "Halkbank"
+  },
+  {
+   "id": "hayatfinans",
+   "name": "Hayat Finans"
+  },
+  {
+   "id": "hepsibank",
+   "name": "Hepsi Bank"
+  },
+  {
+   "id": "hsbc",
+   "name": "HSBC"
+  },
+  {
+   "id": "icbc",
+   "name": "ICBC Turkey"
+  },
+  {
+   "id": "ing",
+   "name": "ING"
+  },
+  {
+   "id": "isbank",
+   "name": "İş Bankası"
+  },
+  {
+   "id": "kuveytturk",
+   "name": "Kuveyt Türk"
+  },
+  {
+   "id": "nkolay",
+   "name": "N Kolay (Aktif Bank)"
+  },
+  {
+   "id": "odeabank",
+   "name": "Odeabank"
+  },
+  {
+   "id": "on",
+   "name": "ON Dijital"
+  },
+  {
+   "id": "qnb",
+   "name": "QNB"
+  },
+  {
+   "id": "sekerbank",
+   "name": "Şekerbank"
+  },
+  {
+   "id": "tbank",
+   "name": "T-Bank (Turkland)"
+  },
+  {
+   "id": "teb",
+   "name": "TEB"
+  },
+  {
+   "id": "turkticaret",
+   "name": "Türk Ticaret Bankası"
+  },
+  {
+   "id": "turkiyefinans",
+   "name": "Türkiye Finans"
+  },
+  {
+   "id": "vakifbank",
+   "name": "VakıfBank"
+  },
+  {
+   "id": "vakifkatilim",
+   "name": "Vakıf Katılım"
+  },
+  {
+   "id": "yapikredi",
+   "name": "Yapı Kredi"
+  },
+  {
+   "id": "ziraat",
+   "name": "Ziraat Bankası"
+  },
+  {
+   "id": "ziraatdinamik",
+   "name": "Ziraat Dinamik"
+  },
+  {
+   "id": "ziraatkatilim",
+   "name": "Ziraat Katılım"
+  }
+ ],
+ "bankalar": [
+  {
+   "id": "halkbank",
+   "name": "Halkbank",
+   "sub": "Paraf · Paraf Doğal",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%10 indirim",
+    "sub": "Paraf Doğal kartla · ayda en fazla 300 TL",
+    "son": "Süreli değil"
+   },
+   "offers": [
     {
-      "id": "halkbank",
-      "name": "Halkbank",
-      "sub": "Paraf · Paraf Doğal",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%10 indirim",
-        "sub": "Paraf Doğal kartla · ayda en fazla 300 TL",
-        "son": "Süreli değil"
-      },
-      "offers": [
-        {
-          "big": "%10 indirim",
-          "det": "Paraf Doğal ile yurt içi şarjda · ayda 300 TL'ye kadar",
-          "st": [
-            "Tüm şarj istasyonları"
-          ],
-          "son": "Süreli değil",
-          "join": "SARJ yazıp 3404'e SMS (katılımdan sonraki harcamalar)",
-          "link": "https://www.paraf.com.tr/tr/parafi-taniyin/elektrikli-arac-sarj-istasyonu-indirimi.html",
-          "bas": "",
-          "bit": "",
-          "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
-        }
-      ]
-    },
-    {
-      "id": "ziraatkatilim",
-      "name": "Ziraat Katılım",
-      "sub": "Bireysel Bankkart kredi kartı",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "%20 Bankkart Lira",
-        "sub": "23 şarj ağında · toplam 750 TL",
-        "son": "7 Ocak"
-      },
-      "offers": [
-        {
-          "big": "%20 Bankkart Lira",
-          "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
-          "st": [
-            "Trugo",
-            "Eşarj",
-            "WAT Mobilite",
-            "ASTOR Şarj",
-            "Petrol Ofisi e-POWER",
-            "Voltrun",
-            "Otopriz",
-            "otojet",
-            "EPSIS Emobility",
-            "Neva Şarj",
-            "En Yakıt",
-            "EFISH",
-            "Beefull",
-            "Porty Tech",
-            "Zeplin",
-            "Tunçmatik",
-            "Checkpoint",
-            "Migen Enerji (Mig-Go)",
-            "Wattarya",
-            "Mercury Şarj",
-            "K-Şarj",
-            "RHG Enertürk",
-            "Konya Elektrikli Araçlar"
-          ],
-          "son": "7 Ocak",
-          "join": "Ziraat Katılım Mobil, internet sitesi ya da İnternet Şubesi'nden katıl (harcamadan önce)",
-          "link": "https://www.ziraatkatilim.com.tr/kart-kampanyalari/elektrikli-arac-sarj-istasyonlarinda-750-tl-bankkart-lira-5",
-          "bas": "2026-12-08",
-          "bit": "2027-01-07",
-          "eklendi": "2026-12-10",
-          "kosul": "Yalnızca Ziraat Katılım Bireysel Bankkart kredi kartı (asıl kart sahibi); ticari ve ücretsiz kartlar hariç; Ziraat Bankası kartları dahil değil. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Bankkart Lira; anında yüklenir. İstasyon listesi bankanın anlaşmalı istasyonlar belgesinden (1 Aralık 2026)."
-        }
-      ]
-    },
-    {
-      "id": "isbank",
-      "name": "İş Bankası",
-      "sub": "TROY logolu bireysel kredi kartları",
-      "tur": "Kredi kartı",
-      "cover": {
-        "big": "500 TL'ye varan MaxiPuan",
-        "sub": "%20 · TROY logolu kartla 400 TL+ şarja",
-        "son": "4 Ocak"
-      },
-      "offers": [
-        {
-          "big": "%20 MaxiPuan",
-          "det": "TROY logolu kartla 400 TL–3.000 TL altı her şarjda · işlem başına 100 TL, toplam 500 TL",
-          "st": [
-            "ZES",
-            "Eşarj",
-            "Trugo",
-            "Voltrun",
-            "Ovolt",
-            "WAT Mobilite",
-            "Beefull",
-            "Zeplin",
-            "ASTOR Şarj",
-            "Oncharge",
-            "5 Şarj",
-            "360 Enerji",
-            "EPSIS Emobility",
-            "G-Charge",
-            "RHG Enertürk",
-            "Uşarj",
-            "VEC",
-            "Voltla",
-            "WattReise",
-            "En Yakıt",
-            "Tesla"
-          ],
-          "son": "4 Ocak",
-          "join": "İşCep / Maximum Mobil › Kampanyalar › KATIL (alışverişten önce ya da sonra)",
-          "link": "https://www.maximum.com.tr/kampanyalar/elektrikli-sarj-istasyonlari-harcamalariniza-maxipuan-kampanyasi",
-          "bas": "2026-12-01",
-          "bit": "2027-01-04",
-          "kosul": "1 Aralık 2026 – 4 Ocak 2027; yalnızca İş Bankası'nın TROY logolu, aidatlı bireysel kredi kartları; ticari kartlar, aidatsız kartlar, Bankamatik, Nays ve MaxiPara kartlar hariç. Kampanyaya dahil şarj firmalarında 400 TL ve üzeri, 3.000 TL altı her ödemenin %20'si kadar MaxiPuan; işlem başına en fazla 100 TL, toplam en fazla 500 TL. Başka şarj kampanyasından yararlanan işlemler hariç. Puanlar kampanya bitiminden sonra 10 iş günü içinde yüklenir, 28 Şubat 2027'ye kadar kullanılır. Firma listesi: sayfanın bağlantı verdiği İş Bankası firma listesi (Kasım 2026).",
-          "eklendi": "2026-12-04"
-        }
-      ]
-    },
-    {
-      "id": "tokenflex",
-      "name": "TokenFlex",
-      "sub": "TokenFlex üyeleri",
-      "tur": "Yan hak kartı",
-      "cover": {
-        "big": "%5 indirim",
-        "sub": "WAT Mobilite istasyonlarında, kodla",
-        "son": "31 Ocak"
-      },
-      "offers": [
-        {
-          "big": "%5 indirim",
-          "marka": "TokenFlex",
-          "det": "Her şarjda, tüm AC ve DC'lerde · ödeme kredi ya da banka kartıyla",
-          "st": [
-            "WAT Mobilite"
-          ],
-          "son": "31 Ocak",
-          "join": "TokenFlex uygulamasından kodu al, WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile bir kez tanımla",
-          "link": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
-          "bas": "2026-12-15",
-          "bit": "2027-01-31",
-          "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
-          "eklendi": "2026-12-22"
-        }
-      ]
+     "big": "%10 indirim",
+     "det": "Paraf Doğal ile yurt içi şarjda · ayda 300 TL'ye kadar",
+     "st": [
+      "Tüm şarj istasyonları"
+     ],
+     "son": "Süreli değil",
+     "join": "SARJ yazıp 3404'e SMS (katılımdan sonraki harcamalar)",
+     "link": "https://www.paraf.com.tr/tr/parafi-taniyin/elektrikli-arac-sarj-istasyonu-indirimi.html",
+     "bas": "",
+     "bit": "",
+     "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
     }
-  ],
-  "uygulamalar": [
+   ]
+  },
+  {
+   "id": "ziraatkatilim",
+   "name": "Ziraat Katılım",
+   "sub": "Bireysel Bankkart kredi kartı",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%20 Bankkart Lira",
+    "sub": "23 şarj ağında · toplam 750 TL",
+    "son": "7 Ocak"
+   },
+   "offers": [
     {
-      "id": "opetmobil",
-      "name": "Opet Mobil · Ultraşarj",
-      "sub": "Opet'in şarj hizmeti",
-      "offers": [
-        {
-          "big": "200 TL market puanı",
-          "kisa": "Ayda 1 kez",
-          "det": "Opet Mobil'den Ultraşarj ile şarj başlatana, ayda 1 kez · Ultramarket'te 350 TL+ alışverişte",
-          "st": [
-            "Opet"
-          ],
-          "son": "31 Ocak",
-          "join": "Opet Mobil'den Ultraşarj ile şarjı başlat; puan Opet Mobil'e kayıtlı numaraya anında yüklenir",
-          "link": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
-          "bas": "2026-09-18",
-          "bit": "2027-01-31",
-          "kosul": "18 Eylül 2026–31 Ocak 2027 (Opet resmi sayfası, 22 Aralık 2026'da 31 Ocak 2027'ye uzatılmış görünüyor); Opet Mobil üzerinden Ultraşarj ile şarj başlatan müşteriye ayda 1 kez 200 TL Opet market puanı; Opet Ultramarket'lerde tek seferde 350 TL ve üzeri market alışverişinde, ödemede cep telefonu numarası verilerek kullanılır. Aralık'ta yüklenen puan 5 Ocak 2027'ye kadar, Ocak'ta yüklenen puan yüklendiği günden itibaren 15 gün geçerli; başka kampanyalarla birleşmez.",
-          "eklendi": "2026-12-02"
-        }
-      ]
-    },
-    {
-      "id": "chargesquare",
-      "name": "ChargeSquare",
-      "sub": "Çok ağlı şarj uygulaması",
-      "offers": [
-        {
-          "big": "Her pazar %25 indirim",
-          "kisa": "Pazar günleri",
-          "det": "Zeplin Enerji istasyonlarında, ChargeSquare uygulamasıyla · AC 9,50 → 7,13, DC 12,00 → 9,00 TL/kWh · kullanım sayısı ve indirim tutarında üst sınır yok",
-          "st": [
-            "Zeplin"
-          ],
-          "son": "31 Ocak 2027",
-          "join": "ChargeSquare uygulamasında şarja başlamadan önce kuponu aktif et",
-          "link": "https://www.instagram.com/chargesquare/",
-          "bas": "2026-12-16",
-          "bit": "2027-01-31",
-          "gunler": [
-            "pazar"
-          ],
-          "kosul": "16 Aralık 2026 – 31 Ocak 2027 arasında her pazar, ChargeSquare uygulamasından şarj edilebilen tüm Zeplin Enerji istasyonlarında %25 indirim. Şarja başlamadan önce kupon aktif edilmeli; kullanım sayısı ve indirim tutarı için üst sınır yok. Zeplin liste fiyatı (zeplinenerji.com, 18 Aralık 2026) AC 9,50 / DC 12,00 TL/kWh; %25 indirimle AC 7,13 / DC 9,00 TL/kWh. Kaynak: ChargeSquare resmi Instagram hikâyesi (@chargesquare, 18 Aralık 2026); chargesquare.com'da henüz yayımlanmadı.",
-          "eklendi": "2026-12-18"
-        }
-      ]
+     "big": "%20 Bankkart Lira",
+     "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
+     "st": [
+      "Trugo",
+      "Eşarj",
+      "WAT Mobilite",
+      "ASTOR Şarj",
+      "Petrol Ofisi e-POWER",
+      "Voltrun",
+      "Otopriz",
+      "otojet",
+      "EPSIS Emobility",
+      "Neva Şarj",
+      "En Yakıt",
+      "EFISH",
+      "Beefull",
+      "Porty Tech",
+      "Zeplin",
+      "Tunçmatik",
+      "Checkpoint",
+      "Migen Enerji (Mig-Go)",
+      "Wattarya",
+      "Mercury Şarj",
+      "K-Şarj",
+      "RHG Enertürk",
+      "Konya Elektrikli Araçlar"
+     ],
+     "son": "7 Ocak",
+     "join": "Ziraat Katılım Mobil, internet sitesi ya da İnternet Şubesi'nden katıl (harcamadan önce)",
+     "link": "https://www.ziraatkatilim.com.tr/kart-kampanyalari/elektrikli-arac-sarj-istasyonlarinda-750-tl-bankkart-lira-5",
+     "bas": "2026-12-08",
+     "bit": "2027-01-07",
+     "eklendi": "2026-12-10",
+     "kosul": "Yalnızca Ziraat Katılım Bireysel Bankkart kredi kartı (asıl kart sahibi); ticari ve ücretsiz kartlar hariç; Ziraat Bankası kartları dahil değil. Anlaşmalı istasyonlarda tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Bankkart Lira; anında yüklenir. İstasyon listesi bankanın anlaşmalı istasyonlar belgesinden (1 Aralık 2026)."
     }
-  ],
-  "istasyonlar": [
+   ]
+  },
+  {
+   "id": "on",
+   "name": "ON Dijital",
+   "sub": "ON Kredi Kartı",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%20 iade",
+    "sub": "Tüm şarj istasyonlarında",
+    "son": "31 Ocak"
+   },
+   "offers": [
     {
-      "id": "esarj",
-      "name": "Eşarj",
-      "own": [],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "%20 Bankkart Lira",
-        "sub": "Ziraat Katılım Bankkart ile",
-        "son": "7 Ocak"
-      }
-    },
-    {
-      "id": "astor",
-      "name": "ASTOR Şarj",
-      "own": [
-        {
-          "big": "DC 12,49 TL/kWh",
-          "kisa": "Yeni yıl fiyatı",
-          "herkese": true,
-          "det": "1 Ocak'tan itibaren DC şarjda · 2026 liste fiyatı 13,99",
-          "son": "Süreli değil",
-          "link": "https://www.instagram.com/p/DhnD92QKDeX/",
-          "bas": "2027-01-01",
-          "bit": "",
-          "kosul": "1 Ocak 2027'den itibaren Astor Şarj'da DC 12,49 TL/kWh (2026 tarifesi 13,99), AC 9,89 TL/kWh (liste fiyatı aynı). Bitiş tarihi ya da istasyon sınırı duyurulmadı. Aralık'taki DC 10,90 / AC 8,99 kampanyası 31 Aralık 2026'da bitiyor. Kaynak: Astor Şarj resmi Instagram duyurusu (@astorsarj, 31 Aralık 2026); 1 Ocak başlangıcı kullanıcı bildirimi.",
-          "eklendi": "2026-12-31"
-        }
-      ],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "DC 12,49 TL/kWh",
-        "sub": "Yeni yıl fiyatı · AC 9,89",
-        "son": "Süreli değil"
-      }
-    },
-    {
-      "id": "trugo",
-      "name": "Trugo",
-      "own": [],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "%20 Bankkart Lira",
-        "sub": "Ziraat Katılım Bankkart ile",
-        "son": "7 Ocak"
-      }
-    },
-    {
-      "id": "zes",
-      "name": "ZES",
-      "own": [
-        {
-          "big": "%10 indirim",
-          "kisa": "Anadolu Sigorta kasko",
-          "marka": "Anadolu Sigorta",
-          "herkese": false,
-          "det": "Anadolu Sigorta kaskolu bireysel müşterilere · ayda 1 kod, AC ve DC",
-          "son": "31 Mart 2027",
-          "join": "Sigortam Cepte → Profil → Kampanyaları Keşfet → 'Zes'te %10 İndirim' → Kampanyaya Katıl; kodu Zes uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle",
-          "link": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
-          "bas": "",
-          "bit": "2027-03-31",
-          "kosul": "Anadolu Sigorta'da yürürlükte kasko sigortası olan bireysel müşteriler; Sigortam Cepte'den ayda bir kez alınan tek kullanımlık kodla Zes'in işlettiği tüm halka açık AC ve DC istasyonlarda güncel tarife üzerinden %10; pazarlama ve iletişim izni gerekir; kurumsal müşteriler hariç; diğer kampanyalarla birleşmez; 31 Mart 2027'ye kadar.",
-          "eklendi": "2026-12-02"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "%10 indirim",
-        "sub": "Anadolu Sigorta kasko müşterilerine",
-        "son": "31 Mart"
-      }
-    },
-    {
-      "id": "voltrun",
-      "name": "Voltrun",
-      "own": [
-        {
-          "big": "AC'de %15 indirim",
-          "kisa": "Evim + İşyerim",
-          "herkese": false,
-          "det": "Seçtiğin 2 istasyonda AC %15 (10,90 → 9,27 TL/kWh), DC %5",
-          "son": "Süreli değil",
-          "join": "Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim'den Evim ve İşyerim istasyonlarını seç",
-          "link": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
-          "bas": "",
-          "bit": "",
-          "kosul": "Yalnızca Voltrun üyeleri; kullanıcı iki istasyon seçer, seçilen istasyonlar 3 ay değiştirilemez; indirim yalnızca seçilen istasyonlarda (AC %15, DC %5); başka kampanyalarla birleşmez. Resmi sayfada bitiş tarihi yok.",
-          "eklendi": "2026-12-02"
-        },
-        {
-          "big": "3.000 TL şarj kuponu",
-          "kisa": "Hankook lastik alana",
-          "marka": "Hankook",
-          "herkese": false,
-          "det": "4 adet Hankook EV lastiği alana 3.000 TL Voltrun şarj kuponu (≈215 kWh DC)",
-          "son": "31 Ocak",
-          "link": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
-          "bas": "2026-10-01",
-          "bit": "2027-01-31",
-          "join": "Fatura tarihinden 30 gün içinde voltrun.com kampanya formunu doldur; SMS kodu Voltrun › Puanlarım&İndirimlerim'den tanımlanır",
-          "kosul": "01.10.2026 – 31.01.2027 arasında yetkili satıcı veya yetkili online satış kanallarından tek faturada 4 adet Hankook iON veya Ventus S1 evo3 EV lastiği alan nihai (bireysel) kullanıcılara 3.000 TL Voltrun şarj kuponu. Fatura tarihinden en geç 30 gün içinde katılım formu doldurulur; onaydan en geç 7 iş günü içinde SMS ile kod gönderilir. Son tanımlama tarihi 28.02.2027. Yalnızca Voltrun istasyonlarında geçerlidir, roaming hariç; nakde çevrilemez, devredilemez, başka promosyonla birleştirilemez. Kaynak: voltrun.com resmi kampanya sayfası (30 Aralık 2026).",
-          "eklendi": "2026-12-30"
-        }
-      ],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "AC'de %15 indirim",
-        "sub": "Evim + İşyerim istasyonlarında · DC'de %5",
-        "son": "Süreli değil"
-      }
-    },
-    {
-      "id": "otopriz",
-      "name": "Otopriz",
-      "own": [
-        {
-          "big": "DC'de %27 indirim",
-          "kisa": "1 Ocak'ta",
-          "herkese": true,
-          "det": "Tüm Otopriz DC istasyonlarında 1 Ocak'ta %27 (13,90 → 10,15 TL/kWh; Adana'da %28 → 10,01)",
-          "son": "1 Ocak",
-          "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
-          "bas": "2027-01-01",
-          "bit": "2027-01-01",
-          "kosul": "1 Ocak 2027 günü tüm Otopriz DC şarj istasyonlarında %27 indirim (Adana'daki DC istasyonlarda %28). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
-          "eklendi": "2026-12-30"
-        },
-        {
-          "big": "DC'de %30 indirim",
-          "kisa": "Ayın son günü",
-          "det": "Ayın Otopriz Günü · her ayın son günü 00:00–23:59, tüm DC istasyonlarda",
-          "son": "Her ayın son günü",
-          "link": "https://otopriz.com.tr/kampanyalar/otopriz-gunu-kampanyasi/kampanya-detaylari",
-          "bas": "2026-11-30",
-          "bit": "",
-          "ayin_son_gunu": true,
-          "kosul": "Her ayın son günü 00:00–23:59; yalnızca DC (hızlı şarj) cihazlarında, AC hariç. Katılım, kod veya aktivasyon gerekmez, indirim otomatik uygulanır; kullanım limiti yok. Diğer kampanya ve indirimlerle birleştirilemez. Otopriz şarjı %90 dolulukta durdurabilir.",
-          "join": "Gerekmez, otomatik",
-          "eklendi": "2026-11-11",
-          "herkese": true
-        },
-        {
-          "big": "DC'de %10 indirim",
-          "kisa": "Favori istasyonunda",
-          "det": "Favori İstasyon · seçtiğin 2 DC istasyonda her şarjda, otomatik",
-          "son": "Süreli değil",
-          "link": "https://otopriz.com.tr/kampanyalar/favori-istasyon-kampanyasi/kampanya-detaylari",
-          "bas": "",
-          "bit": "",
-          "join": "Otopriz uygulaması › Profil › Kampanyalar › Kampanyaya Git › 2 DC istasyon seç",
-          "kosul": "14.09.2026'dan itibaren yalnızca DC (yüksek hızlı) istasyonlarda; yalnızca AC bulunan lokasyonlar kapsam dışı. Haritadaki kalp simgesiyle veya şarj başlatma ekranından eklenen favoriler sayılmaz; seçim kampanya ekranından yapılır. İndirim faturaya otomatik yansır.",
-          "eklendi": "2026-11-12",
-          "herkese": false
-        },
-        {
-          "big": "Doğum gününde %20",
-          "kisa": "Doğum gününde",
-          "det": "Doğum günü ayında 1 şarjda %20 indirim",
-          "son": "Süreli değil",
-          "link": "https://otopriz.com.tr/kampanyalar/dogum-gunu-kampanyasi/kampanya-detay",
-          "bas": "",
-          "bit": "",
-          "join": "Doğum tarihin Otopriz sisteminde kayıtlı olmalı",
-          "kosul": "Doğum günü ayında yapılan bir şarj işleminde %20 indirim; her kullanıcı ayda yalnızca bir kez. Doğum tarihi Otopriz sisteminde kayıtlı olmalı. Başka kampanya ve indirimlerle birleşmez.",
-          "eklendi": "2026-11-12",
-          "herkese": false
-        }
-      ],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "DC'de %30 indirim",
-        "sub": "Her ayın son günü",
-        "son": "Her ayın son günü"
-      },
-      "istasyon_listesi": [
-        {
-          "il": "Adana",
-          "yerler": [
-            [
-              "Akkaya Petrol",
-              "Pozantı"
-            ],
-            [
-              "Akün Dinlenme Tesisi",
-              "Pozantı"
-            ],
-            [
-              "Eroğlu Petrol",
-              "Pozantı"
-            ],
-            [
-              "01 OTO AVM",
-              "Sarıçam"
-            ],
-            [
-              "Serine Petrol",
-              "Seyhan"
-            ],
-            [
-              "Yusuf Tunç Petrol",
-              "Seyhan"
-            ],
-            [
-              "Girne Bulvarı",
-              "Yüreğir"
-            ],
-            [
-              "Hamay Tarım",
-              "Yüreğir"
-            ]
-          ]
-        },
-        {
-          "il": "Adıyaman",
-          "yerler": [
-            [
-              "Aryon Altınşehir AVM",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Aksaray",
-          "yerler": [
-            [
-              "Eraltınlar Petrol TP",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Amasya",
-          "yerler": [
-            [
-              "ÇTN Akaryakıt",
-              "Merzifon"
-            ],
-            [
-              "Yolpınar",
-              "Suluova"
-            ],
-            [
-              "Başak Petrol",
-              "Taşova"
-            ]
-          ]
-        },
-        {
-          "il": "Ankara",
-          "yerler": [
-            [
-              "İlci Otel",
-              "Çankaya"
-            ],
-            [
-              "Doğan Buyruk Ankara",
-              "Gölbaşı"
-            ],
-            [
-              "Çıtır Simit",
-              "Yenimahalle"
-            ],
-            [
-              "Mega Bulvar İş Merkezi",
-              "Yenimahalle"
-            ],
-            [
-              "Vega Cadde AVM",
-              "Yenimahalle"
-            ]
-          ]
-        },
-        {
-          "il": "Antalya",
-          "yerler": [
-            [
-              "Termo Petrol",
-              "Döşemealtı"
-            ],
-            [
-              "Gazipark Airport AVM",
-              "Gazipaşa"
-            ]
-          ]
-        },
-        {
-          "il": "Aydın",
-          "yerler": [
-            [
-              "ANG Akaryakıt",
-              "Nazilli"
-            ]
-          ]
-        },
-        {
-          "il": "Balıkesir",
-          "yerler": [
-            [
-              "Highway Otel",
-              "Burhaniye"
-            ],
-            [
-              "Toyota Plaza Kuzen",
-              "Edremit"
-            ],
-            [
-              "Tellioğlu Dinlenme Tesisleri",
-              "Karesi"
-            ]
-          ]
-        },
-        {
-          "il": "Batman",
-          "yerler": [
-            [
-              "HFC Meidan",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Bingöl",
-          "yerler": [
-            [
-              "Miliamall AVM",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Bitlis",
-          "yerler": [
-            [
-              "Seyr-i Cevaz",
-              "Adilcevaz"
-            ],
-            [
-              "Doğu Pasifik",
-              "Güroymak"
-            ]
-          ]
-        },
-        {
-          "il": "Bursa",
-          "yerler": [
-            [
-              "NGS Dinlenme Tesisi",
-              "M.Kemalpaşa"
-            ],
-            [
-              "Bulvar Özlüce AVM",
-              "Nilüfer"
-            ]
-          ]
-        },
-        {
-          "il": "Diyarbakır",
-          "yerler": [
-            [
-              "Diclekent Petrol",
-              "Kayapınar"
-            ],
-            [
-              "Eryıl Akaryakıt",
-              "Sur"
-            ]
-          ]
-        },
-        {
-          "il": "Düzce",
-          "yerler": [
-            [
-              "Özenler Otomotiv",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Edirne",
-          "yerler": [
-            [
-              "Bendis AVM",
-              "Keşan"
-            ]
-          ]
-        },
-        {
-          "il": "Erzurum",
-          "yerler": [
-            [
-              "Adil Cam",
-              "Yakutiye"
-            ]
-          ]
-        },
-        {
-          "il": "Hakkâri",
-          "yerler": [
-            [
-              "Depin",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Isparta",
-          "yerler": [
-            [
-              "İyaş Bulvar AVM",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "İstanbul",
-          "yerler": [
-            [
-              "Ramada Florya",
-              "Bakırköy"
-            ],
-            [
-              "Közkanat",
-              "Çekmeköy"
-            ],
-            [
-              "Hani Cağ Kebap",
-              "Maltepe"
-            ],
-            [
-              "Meydan Otopark",
-              "Zeytinburnu"
-            ]
-          ]
-        },
-        {
-          "il": "İzmir",
-          "yerler": [
-            [
-              "Chekich Ayakkabı",
-              "Bornova"
-            ]
-          ]
-        },
-        {
-          "il": "Kırşehir",
-          "yerler": [
-            [
-              "Doğan Buyruk",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Kocaeli",
-          "yerler": [
-            [
-              "Akgünler Otomotiv",
-              "İzmit"
-            ]
-          ]
-        },
-        {
-          "il": "Konya",
-          "yerler": [
-            [
-              "AKF Sosyal Tesisleri",
-              "Karatay"
-            ],
-            [
-              "Konya Ticaret Merkezi",
-              "Karatay"
-            ]
-          ]
-        },
-        {
-          "il": "Mersin",
-          "yerler": [
-            [
-              "FN Tarım",
-              "Silifke"
-            ],
-            [
-              "Akdemirler Petrol",
-              "Tarsus"
-            ],
-            [
-              "Şahin Otomotiv",
-              "Tarsus"
-            ]
-          ]
-        },
-        {
-          "il": "Muğla",
-          "yerler": [
-            [
-              "IRZ Akaryakıt",
-              "Ula"
-            ]
-          ]
-        },
-        {
-          "il": "Muş",
-          "yerler": [
-            [
-              "Petlas",
-              "Bulanık"
-            ],
-            [
-              "Diyar Petrol",
-              "Hasköy"
-            ],
-            [
-              "Global Otel",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Samsun",
-          "yerler": [
-            [
-              "Gönül Bahçem",
-              "Terme"
-            ]
-          ]
-        },
-        {
-          "il": "Siirt",
-          "yerler": [
-            [
-              "Palmiyem Otel",
-              "Baykan"
-            ],
-            [
-              "Otogar",
-              "Kurtalan"
-            ],
-            [
-              "Andera Park AVM",
-              "Merkez"
-            ],
-            [
-              "Tillo Belediyesi",
-              "Tillo"
-            ]
-          ]
-        },
-        {
-          "il": "Sinop",
-          "yerler": [
-            [
-              "The Liora Hotel",
-              "Boyabat"
-            ]
-          ]
-        },
-        {
-          "il": "Sivas",
-          "yerler": [
-            [
-              "Ekenler Petrol",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Şanlıurfa",
-          "yerler": [
-            [
-              "Belediye Sosyal Tesisleri",
-              "Suruç"
-            ]
-          ]
-        },
-        {
-          "il": "Tekirdağ",
-          "yerler": [
-            [
-              "Eriş Un Dinlenme Tesisleri",
-              "Çorlu"
-            ]
-          ]
-        },
-        {
-          "il": "Tokat",
-          "yerler": [
-            [
-              "Müşüroğlu Petrol",
-              "Pazar"
-            ],
-            [
-              "Coşaroğulları",
-              "Merkez"
-            ],
-            [
-              "Yeşil Vadi Restaurant",
-              "Merkez"
-            ]
-          ]
-        },
-        {
-          "il": "Van",
-          "yerler": [
-            [
-              "7 Kıta Yanar Petrol",
-              "Erciş"
-            ],
-            [
-              "Akdamar Restaurant",
-              "Gevaş"
-            ],
-            [
-              "Gözegir Petrol",
-              "Gevaş"
-            ],
-            [
-              "Çavuştepe Petrol",
-              "Gürpınar"
-            ],
-            [
-              "Kandahar Petrol",
-              "Muradiye"
-            ],
-            [
-              "Castrol",
-              "Tuşba"
-            ]
-          ]
-        },
-        {
-          "il": "Yozgat",
-          "yerler": [
-            [
-              "Şahan Petrol",
-              "Yerköy"
-            ]
-          ]
-        },
-        {
-          "il": "Zonguldak",
-          "yerler": [
-            [
-              "Coşkunoğlu Kasap",
-              "Ereğli"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ovolt",
-      "name": "Ovolt",
-      "own": [
-        {
-          "big": "50 TL VoltPuan",
-          "kisa": "Ovolt27 koduyla",
-          "herkese": false,
-          "det": "Kampanyaya dahil Ovolt istasyonlarında tek seferde 400 TL+ şarja 50 TL VoltPuan · Ovolt27 koduyla (29 Aralık – 3 Ocak)",
-          "son": "3 Ocak",
-          "link": "https://www.instagram.com/p/DhhmZFWHpwX/",
-          "bas": "2026-12-29",
-          "bit": "2027-01-03",
-          "join": "Şarjdan hemen önce Ovolt uygulamasında “Kupon ve İndirimler” alanına Ovolt27 kodunu gir",
-          "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kaynak: @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026); ovolt.com.tr sitesinde henüz doğrulanmadı.",
-          "eklendi": "2026-12-29"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "50 TL VoltPuan",
-        "sub": "Her 400 TL+ şarja · Ovolt27 koduyla",
-        "son": "3 Ocak"
-      }
-    },
-    {
-      "id": "varr",
-      "name": "Varr",
-      "own": [
-        {
-          "big": "DC 9,90 TL/kWh",
-          "kisa": "Tüm istasyonlarda",
-          "herkese": true,
-          "det": "Tüm Varr istasyonlarında AC fiyatına DC şarj · 31 Aralık – 1 Ocak 23.59 (standart DC 14,90)",
-          "son": "1 Ocak",
-          "link": "https://www.instagram.com/p/Dhizw6HofR-/",
-          "bas": "2026-12-31",
-          "bit": "2027-01-01",
-          "kosul": "Tüm Varr istasyonlarında 31.12.2026 – 01.01.2027 23.59 arasında AC fiyatına DC şarj (9,90 TL/kWh; standart DC tarifesi 14,90 TL/kWh). Kaynak: @varrcomtr resmi Instagram duyurusu (29 Aralık 2026); varr.com.tr sitesinde henüz doğrulanmadı.",
-          "eklendi": "2026-12-29"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "DC 9,90 TL/kWh",
-        "sub": "31 Aralık – 1 Ocak · tüm DC istasyonlarında",
-        "son": "1 Ocak"
-      }
-    },
-    {
-      "id": "wat",
-      "name": "WAT Mobilite",
-      "own": [
-        {
-          "big": "%12 indirim",
-          "kisa": "KoçAilem kodu",
-          "marka": "KoçAilem",
-          "herkese": false,
-          "det": "KoçAilem uygulamasından alınan aylık kodla · tüm AC ve DC şarjlarda, kartla ödemede",
-          "son": "Süreli değil",
-          "link": "https://www.watmobilite.com/kampanyalar/kocailem-kullanicilarina-ozel-indirim",
-          "bas": "",
-          "bit": "",
-          "kosul": "KoçAilem üyeleri; KoçAilem uygulamasından ayda 1 kez alınan kod WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır; kod alındığı ayın son günü 23.59'a kadar geçerli, her ay yeni kod gerekir. Her şarjda güncel tarifeye %12 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir. Resmi sayfada bitiş tarihi yok (duyuru 18 Aralık 2026).",
-          "eklendi": "2026-12-22"
-        }
-      ],
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ],
-        [
-          "TokenFlex",
-          "%5 indirim (kodla)"
-        ]
-      ],
-      "cover": {
-        "big": "%12 indirim",
-        "sub": "KoçAilem koduyla",
-        "son": "Süreli değil"
-      }
-    },
-    {
-      "id": "enyakit",
-      "name": "Enyakıt",
-      "banks": [
-        [
-          "Ziraat Katılım Bankkart",
-          "%20 Bankkart Lira"
-        ]
-      ],
-      "cover": {
-        "big": "850 kWh 9.990 TL",
-        "sub": "Yeni yıl paketi · kWh başına yaklaşık 11,75 TL",
-        "son": "15 Ocak"
-      },
-      "own": [
-        {
-          "big": "850 kWh 9.990 TL",
-          "kisa": "Yeni yıl paketi",
-          "herkese": false,
-          "det": "Yeni Yıl Enerjisi paketi · kWh başına yaklaşık 11,75 TL (liste 14,90) · 12.665 TL yerine 9.990 TL",
-          "son": "15 Ocak",
-          "link": "https://www.instagram.com/en_yakit/",
-          "bas": "2026-12-25",
-          "bit": "2027-01-15",
-          "kosul": "25 Aralık 2026 – 15 Ocak 2027 arasında 850 kWh'lik Yeni Yıl Enerjisi paketi 9.990 TL (duyuruda \"850 kW'lık\" yazıyor). Karşılaştırma enyakit.com.tr liste fiyatıyla (14,90 TL/kWh, 25 Aralık 2026) hesaplandı. Paketin kullanım süresi, geçerli istasyonlar ve iade koşulu görülen duyuruda belirtilmiyor; satın almadan önce En Yakıt'tan kontrol edin. Kaynak: En Yakıt resmi Instagram hesabı (@en_yakit, 25 Aralık 2026); resmi sitede henüz yok.",
-          "eklendi": "2026-12-25"
-        },
-        {
-          "big": "200 kWh'ye 15 Starbucks yıldızı",
-          "kisa": "Starbucks yıldızı",
-          "marka": "Starbucks",
-          "herkese": false,
-          "det": "Aynı plakayla ayda her 200 kWh şarja 1 Stars Code (15 yıldız) · ayda en fazla 10 kod",
-          "son": "30 Nisan",
-          "link": "https://www.enyakit.com.tr/starbucks",
-          "bas": "2026-11-01",
-          "bit": "2027-04-30",
-          "kosul": "Aynı plakaya ait her 200 kWh şarja 1 Starbucks Stars Code (15 yıldız, 30 gün geçerli); plaka başına ayda en fazla 10 kod; hesap dönemi takvim ayı. En Yakıt ve Starbucks üyeliği gerekir; katılımdan önceki ve ödemesi tamamlanmayan şarjlar sayılmaz. Tüm En Yakıt istasyonlarında. Resmi sayfada bitiş tarihi yok; 30 Nisan 2027 En Yakıt'ın duyuru görselinden.",
-          "eklendi": "2026-11-20",
-          "join": "Şarjdan önce En Yakıt uygulamasında Starbucks sekmesinden 'Kampanyaya Katıl'"
-        },
-        {
-          "big": "%5 nakit iade",
-          "kisa": "TKPAY kartla",
-          "marka": "TKPAY",
-          "herkese": false,
-          "det": "TKPAY ön ödemeli kartla ödenen şarjlarda · iade ertesi ayın en geç 15. iş gününde karta",
-          "son": "Süreli değil",
-          "link": "https://www.enyakit.com.tr/tkpay",
-          "bas": "",
-          "bit": "",
-          "join": "En Yakıt uygulamasında TKPAY ön ödemeli kartını “Tanımlı Kartlarım”a ekle",
-          "kosul": "En Yakıt ve Miles&Smiles üyesi olmak gerekir. En Yakıt uygulamasında TKPAY ön ödemeli kart “Tanımlı Kartlarım”a eklenir; uygulamanın en güncel sürümü kullanılmalı. TKPAY kartından tahsil edilen şarj bedelinin %5'i, işlemin yapıldığı ayı izleyen ayın en geç 15. iş günü TKPAY kartına nakit iade olarak yüklenir. Yalnızca TKPAY ön ödemeli kartlar ve Türkiye'deki En Yakıt şarj istasyonları. Türk Hava Yolları ve En Yakıt koşulları değiştirme hakkını saklı tutar. Resmi sayfada bitiş tarihi ve iade üst sınırı yok (28 Aralık 2026).",
-          "eklendi": "2026-12-28"
-        }
-      ]
-    },
-    {
-      "id": "powersarj",
-      "name": "Powerşarj",
-      "own": [
-        {
-          "big": "DC 10,90 TL/kWh",
-          "kisa": "Tüm istasyonlarda",
-          "herkese": true,
-          "det": "AC 9,90 TL/kWh · tüm Powerşarj istasyonlarında, 1 Ocak'a kadar (liste DC 13,99 / AC 11,19)",
-          "son": "1 Ocak",
-          "link": "https://powersarj.com/fiyatlandirma/",
-          "bas": "2026-12-10",
-          "bit": "2027-01-01",
-          "kosul": "Yıl Sonu Şarj Fırsatı: 10 Aralık 2026 00.00 – 2 Ocak 2027 00.00 arasında tüm Powerşarj lokasyonlarında AC 9,90, DC 10,90 TL/kWh (liste fiyatı AC 11,19 / DC 13,99). Kaynak: Powerşarj resmi Instagram duyurusu (@powersarj.tr, 9 Aralık 2026) ve powersarj.com fiyatlandırma sayfası (10 Aralık 2026'da AC 9,90 / DC 10,90 gösteriyor).",
-          "eklendi": "2026-12-10"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "DC 10,90 TL/kWh",
-        "sub": "AC 9,90 · tüm istasyonlarda",
-        "son": "1 Ocak"
-      }
-    },
-    {
-      "id": "aksa",
-      "name": "Aksa Şarj",
-      "own": [
-        {
-          "big": "%15 indirim",
-          "kisa": "Biçen Plaza'da",
-          "herkese": false,
-          "iller": [
-            "Bursa"
-          ],
-          "det": "Bursa Biçen Plaza DC istasyonunda · uygulamada “Kampanya Seç”ten seçilerek",
-          "son": "21 Ocak",
-          "link": "https://www.aksasarj.com.tr/tr/kampanyalar",
-          "bas": "2026-12-21",
-          "bit": "2027-01-21",
-          "kosul": "21.12.2026–21.01.2027 arasında yalnızca Aksa Şarj Biçen Plaza (Bursa, İstanbul Caddesi) istasyonundaki halka açık DC şarj ünitesinde, bireysel müşterilere güncel soket tarifesi üzerinden %15 indirim. Aksa Şarj uygulamasında onaylı hesap gerekir; kampanya şarjdan önce ya da şarj sırasında “Şarj Başlat > Kampanya Seç” (Tak Çalıştır/QR'da “Değişiklik Uygula”) ile seçilmeli; seçilmeyen şarj standart tarifeden ücretlendirilir. Kurumsal anlaşmalar hariç. Kaynak: aksasarj.com.tr Kampanyalar sayfası, kampanya koşulları.",
-          "eklendi": "2026-12-22"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "%15 indirim",
-        "sub": "Bursa Biçen Plaza DC istasyonunda",
-        "son": "21 Ocak"
-      }
-    },
-    {
-      "id": "oncharge",
-      "name": "Oncharge",
-      "own": [
-        {
-          "big": "DC 11,00 TL/kWh",
-          "kisa": "Florentia Village'da",
-          "herkese": false,
-          "iller": [
-            "İstanbul"
-          ],
-          "det": "AC 8,00 TL/kWh · yalnızca Florentia Village (İstanbul) istasyonunda, 15 Aralık – 2 Ocak (genel AC 9,99 / DC 13,50)",
-          "son": "2 Ocak",
-          "link": "https://www.oncharge.com.tr/kampanyalar",
-          "bas": "2026-12-15",
-          "bit": "2027-01-02",
-          "kosul": "Yeni yıl şarj indirimi: 15 Aralık 2026 – 2 Ocak 2027 arasında yalnızca Oncharge Florentia Village (İstanbul) istasyonunda AC 8,00, DC 11,00 TL/kWh (genel fiyat AC 9,99 / DC 13,50; KDV dahil). Kaynak: oncharge.com.tr Fiyatlar ve Kampanyalar sayfaları.",
-          "eklendi": "2026-12-23"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "DC 11,00 TL/kWh",
-        "sub": "AC 8,00 · Florentia Village · 15 Aralık – 2 Ocak",
-        "son": "2 Ocak"
-      }
-    },
-    {
-      "id": "asplus",
-      "name": "As Plus Şarj",
-      "own": [
-        {
-          "big": "%15 indirim",
-          "kisa": "Yılbaşı",
-          "herkese": true,
-          "det": "27 Aralık – 3 Ocak arası şarjlarda · AC 9,49 → 8,07 · DC 13,90 → 11,82 TL/kWh",
-          "son": "3 Ocak",
-          "link": "https://www.instagram.com/reel/DhVdy9KgYGE/",
-          "bas": "2026-12-27",
-          "bit": "2027-01-03",
-          "kosul": "27 Aralık 2026 – 3 Ocak 2027 arasında As Plus Şarj istasyonlarında %15 yılbaşı indirimi. İndirimli fiyatlar asplussarj.com liste fiyatına (25 Aralık 2026) %15 uygulanarak hesaplandı. Duyuruda istasyon, soket ya da kod koşulu belirtilmiyor. Kaynak: As Plus Şarj resmi Instagram gönderisi (@asplussarj, 24 Aralık 2026) ve hikâyesi; asplussarj.com'da henüz yayımlanmadı.",
-          "eklendi": "2026-12-25"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "%15 indirim",
-        "sub": "Yılbaşı indirimi · 27 Aralık'ta başlıyor",
-        "son": "3 Ocak"
-      }
-    },
-    {
-      "id": "otowatt",
-      "name": "otoWATT",
-      "own": [
-        {
-          "big": "DC 10,99 TL/kWh",
-          "kisa": "Tüm DC'lerde",
-          "herkese": true,
-          "det": "Tüm otoWATT DC istasyonlarında, 26 Aralık – 3 Ocak (standart DC tarifesi 13,99)",
-          "son": "3 Ocak",
-          "link": "https://www.otowatt.com.tr/haber/yeni-yila-ozel-tum-dcler-tek-fiyat",
-          "bas": "2026-12-26",
-          "bit": "2027-01-03",
-          "kosul": "26 Aralık 2026 00.00 – 3 Ocak 2027 23.59 arasında otoWATT DC istasyonlarında şarj 10,99 TL/kWh. Standart DC tarifesi 13,99, site lokasyonlarında 11,99 TL/kWh (otowatt.com.tr, 25 Aralık 2026). Duyuru yalnızca DC istasyonlarını kapsıyor; AC fiyatı ve başka indirimlerle birleşme hakkında bilgi yok. Kaynak: otowatt.com.tr haberi (25 Aralık 2026) ve resmi Instagram duyurusu (@otowattcharging).",
-          "eklendi": "2026-12-25"
-        }
-      ],
-      "banks": [],
-      "cover": {
-        "big": "DC 10,99 TL/kWh",
-        "sub": "Tüm DC istasyonlarında · yeni yıl tarifesi",
-        "son": "3 Ocak"
-      }
+     "big": "%20 iade",
+     "det": "Şarj harcamalarında · toplam 500 TL",
+     "st": [
+      "Tüm şarj istasyonları"
+     ],
+     "son": "31 Ocak",
+     "join": "ON Dijital'den Hemen Katıl (harcamadan önce)",
+     "link": "https://on.com.tr/on-kredi-karti-elektrikli-arac-sarj-kampanyasi",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027 (01.01 00:01–31.01 23:59); yalnızca ON Dijital müşterileri; ilk harcamadan önce ON Dijital'den 'Hemen Katıl' ile kayıt; fiziki ya da sanal ON Kredi Kartı ile elektrikli araç şarj sektöründeki harcamaların %20'si, müşteri başına en fazla 500 TL iade; şarj firmalarının kendi cüzdan uygulamalarına yüklemeler hariç; kredi kartı açık statüde olmalı; iade 5 iş gününde karta yansır.",
+     "eklendi": "2027-01-01"
     }
-  ]
+   ]
+  },
+  {
+   "id": "isbank",
+   "name": "İş Bankası",
+   "sub": "TROY logolu bireysel kredi kartları",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "500 TL'ye varan MaxiPuan",
+    "sub": "%20 · TROY logolu kartla 400 TL+ şarja",
+    "son": "4 Ocak"
+   },
+   "offers": [
+    {
+     "big": "%20 MaxiPuan",
+     "det": "TROY logolu kartla 400 TL–3.000 TL altı her şarjda · işlem başına 100 TL, toplam 500 TL",
+     "st": [
+      "ZES",
+      "Eşarj",
+      "Trugo",
+      "Voltrun",
+      "Ovolt",
+      "WAT Mobilite",
+      "Beefull",
+      "Zeplin",
+      "ASTOR Şarj",
+      "Oncharge",
+      "5 Şarj",
+      "360 Enerji",
+      "EPSIS Emobility",
+      "G-Charge",
+      "RHG Enertürk",
+      "Uşarj",
+      "VEC",
+      "Voltla",
+      "WattReise",
+      "En Yakıt",
+      "Tesla"
+     ],
+     "son": "4 Ocak",
+     "join": "İşCep / Maximum Mobil › Kampanyalar › KATIL (alışverişten önce ya da sonra)",
+     "link": "https://www.maximum.com.tr/kampanyalar/elektrikli-sarj-istasyonlari-harcamalariniza-maxipuan-kampanyasi",
+     "bas": "2026-12-01",
+     "bit": "2027-01-04",
+     "kosul": "1 Aralık 2026 – 4 Ocak 2027; yalnızca İş Bankası'nın TROY logolu, aidatlı bireysel kredi kartları; ticari kartlar, aidatsız kartlar, Bankamatik, Nays ve MaxiPara kartlar hariç. Kampanyaya dahil şarj firmalarında 400 TL ve üzeri, 3.000 TL altı her ödemenin %20'si kadar MaxiPuan; işlem başına en fazla 100 TL, toplam en fazla 500 TL. Başka şarj kampanyasından yararlanan işlemler hariç. Puanlar kampanya bitiminden sonra 10 iş günü içinde yüklenir, 28 Şubat 2027'ye kadar kullanılır. Firma listesi: sayfanın bağlantı verdiği İş Bankası firma listesi (Kasım 2026).",
+     "eklendi": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "tokenflex",
+   "name": "TokenFlex",
+   "sub": "TokenFlex üyeleri",
+   "tur": "Yan hak kartı",
+   "cover": {
+    "big": "%5 indirim",
+    "sub": "WAT Mobilite istasyonlarında, kodla",
+    "son": "31 Ocak"
+   },
+   "offers": [
+    {
+     "big": "%5 indirim",
+     "marka": "TokenFlex",
+     "det": "Her şarjda, tüm AC ve DC'lerde · ödeme kredi ya da banka kartıyla",
+     "st": [
+      "WAT Mobilite"
+     ],
+     "son": "31 Ocak",
+     "join": "TokenFlex uygulamasından kodu al, WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile bir kez tanımla",
+     "link": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim",
+     "bas": "2026-12-15",
+     "bit": "2027-01-31",
+     "kosul": "15.12.2026–31.01.2027; TokenFlex üyeleri; TokenFlex uygulamasından alınan kod (üye başına 1) WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır, 31.01.2027 23.59'a kadar geçerli. Her şarjda güncel tarifeye %5 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir.",
+     "eklendi": "2026-12-22"
+    }
+   ]
+  }
+ ],
+ "uygulamalar": [
+  {
+   "id": "opetmobil",
+   "name": "Opet Mobil · Ultraşarj",
+   "sub": "Opet'in şarj hizmeti",
+   "offers": [
+    {
+     "big": "200 TL market puanı",
+     "kisa": "Ayda 1 kez",
+     "det": "Opet Mobil'den Ultraşarj ile şarj başlatana, ayda 1 kez · Ultramarket'te 350 TL+ alışverişte",
+     "st": [
+      "Opet"
+     ],
+     "son": "31 Ocak",
+     "join": "Opet Mobil'den Ultraşarj ile şarjı başlat; puan Opet Mobil'e kayıtlı numaraya anında yüklenir",
+     "link": "https://www.opet.com.tr/kampanyalar/Ultrasarj-200-TL-Market-Puan-Kampanyasi",
+     "bas": "2026-09-18",
+     "bit": "2027-01-31",
+     "kosul": "18 Eylül 2026–31 Ocak 2027 (Opet resmi sayfası, 22 Aralık 2026'da 31 Ocak 2027'ye uzatılmış görünüyor); Opet Mobil üzerinden Ultraşarj ile şarj başlatan müşteriye ayda 1 kez 200 TL Opet market puanı; Opet Ultramarket'lerde tek seferde 350 TL ve üzeri market alışverişinde, ödemede cep telefonu numarası verilerek kullanılır. Aralık'ta yüklenen puan 5 Ocak 2027'ye kadar, Ocak'ta yüklenen puan yüklendiği günden itibaren 15 gün geçerli; başka kampanyalarla birleşmez.",
+     "eklendi": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "id": "chargesquare",
+   "name": "ChargeSquare",
+   "sub": "Çok ağlı şarj uygulaması",
+   "offers": [
+    {
+     "big": "Her pazar %25 indirim",
+     "kisa": "Pazar günleri",
+     "det": "Zeplin Enerji istasyonlarında, ChargeSquare uygulamasıyla · AC 9,50 → 7,13, DC 12,00 → 9,00 TL/kWh · kullanım sayısı ve indirim tutarında üst sınır yok",
+     "st": [
+      "Zeplin"
+     ],
+     "son": "31 Ocak 2027",
+     "join": "ChargeSquare uygulamasında şarja başlamadan önce kuponu aktif et",
+     "link": "https://www.instagram.com/chargesquare/",
+     "bas": "2026-12-16",
+     "bit": "2027-01-31",
+     "gunler": [
+      "pazar"
+     ],
+     "kosul": "16 Aralık 2026 – 31 Ocak 2027 arasında her pazar, ChargeSquare uygulamasından şarj edilebilen tüm Zeplin Enerji istasyonlarında %25 indirim. Şarja başlamadan önce kupon aktif edilmeli; kullanım sayısı ve indirim tutarı için üst sınır yok. Zeplin liste fiyatı (zeplinenerji.com, 18 Aralık 2026) AC 9,50 / DC 12,00 TL/kWh; %25 indirimle AC 7,13 / DC 9,00 TL/kWh. Kaynak: ChargeSquare resmi Instagram hikâyesi (@chargesquare, 18 Aralık 2026); chargesquare.com'da henüz yayımlanmadı.",
+     "eklendi": "2026-12-18"
+    }
+   ]
+  }
+ ],
+ "istasyonlar": [
+  {
+   "id": "esarj",
+   "name": "Eşarj",
+   "own": [],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "%20 Bankkart Lira",
+    "sub": "Ziraat Katılım Bankkart ile",
+    "son": "7 Ocak"
+   }
+  },
+  {
+   "id": "astor",
+   "name": "ASTOR Şarj",
+   "own": [
+    {
+     "big": "DC 12,49 TL/kWh",
+     "kisa": "Yeni yıl fiyatı",
+     "herkese": true,
+     "det": "1 Ocak'tan itibaren DC şarjda · 2026 liste fiyatı 13,99",
+     "son": "Süreli değil",
+     "link": "https://www.instagram.com/p/DhnD92QKDeX/",
+     "bas": "2027-01-01",
+     "bit": "",
+     "kosul": "1 Ocak 2027'den itibaren Astor Şarj'da DC 12,49 TL/kWh (2026 tarifesi 13,99), AC 9,89 TL/kWh (liste fiyatı aynı). Bitiş tarihi ya da istasyon sınırı duyurulmadı. Aralık'taki DC 10,90 / AC 8,99 kampanyası 31 Aralık 2026'da bitiyor. Kaynak: Astor Şarj resmi Instagram duyurusu (@astorsarj, 31 Aralık 2026); 1 Ocak başlangıcı kullanıcı bildirimi.",
+     "eklendi": "2026-12-31"
+    }
+   ],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "DC 12,49 TL/kWh",
+    "sub": "Yeni yıl fiyatı · AC 9,89",
+    "son": "Süreli değil"
+   }
+  },
+  {
+   "id": "trugo",
+   "name": "Trugo",
+   "own": [],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "%20 Bankkart Lira",
+    "sub": "Ziraat Katılım Bankkart ile",
+    "son": "7 Ocak"
+   }
+  },
+  {
+   "id": "zes",
+   "name": "ZES",
+   "own": [
+    {
+     "big": "%10 indirim",
+     "kisa": "Anadolu Sigorta kasko",
+     "marka": "Anadolu Sigorta",
+     "herkese": false,
+     "det": "Anadolu Sigorta kaskolu bireysel müşterilere · ayda 1 kod, AC ve DC",
+     "son": "31 Mart 2027",
+     "join": "Sigortam Cepte → Profil → Kampanyaları Keşfet → 'Zes'te %10 İndirim' → Kampanyaya Katıl; kodu Zes uygulamasında Profil → Kampanyalar → Kampanya Kodu Ekle",
+     "link": "https://www.anadolusigorta.com.tr/kampanyalar-firsatlar/anadolu-sigorta-ve-zes-is-birligi-kazandiriyor",
+     "bas": "",
+     "bit": "2027-03-31",
+     "kosul": "Anadolu Sigorta'da yürürlükte kasko sigortası olan bireysel müşteriler; Sigortam Cepte'den ayda bir kez alınan tek kullanımlık kodla Zes'in işlettiği tüm halka açık AC ve DC istasyonlarda güncel tarife üzerinden %10; pazarlama ve iletişim izni gerekir; kurumsal müşteriler hariç; diğer kampanyalarla birleşmez; 31 Mart 2027'ye kadar.",
+     "eklendi": "2026-12-02"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "%10 indirim",
+    "sub": "Anadolu Sigorta kasko müşterilerine",
+    "son": "31 Mart"
+   }
+  },
+  {
+   "id": "voltrun",
+   "name": "Voltrun",
+   "own": [
+    {
+     "big": "AC'de %15 indirim",
+     "kisa": "Evim + İşyerim",
+     "herkese": false,
+     "det": "Seçtiğin 2 istasyonda AC %15 (10,90 → 9,27 TL/kWh), DC %5",
+     "son": "Süreli değil",
+     "join": "Voltrun uygulaması → Puanlarım & İndirimlerim → İndirimlerim'den Evim ve İşyerim istasyonlarını seç",
+     "link": "https://www.voltrun.com/tr/evim-isyerim-indirimi",
+     "bas": "",
+     "bit": "",
+     "kosul": "Yalnızca Voltrun üyeleri; kullanıcı iki istasyon seçer, seçilen istasyonlar 3 ay değiştirilemez; indirim yalnızca seçilen istasyonlarda (AC %15, DC %5); başka kampanyalarla birleşmez. Resmi sayfada bitiş tarihi yok.",
+     "eklendi": "2026-12-02"
+    },
+    {
+     "big": "3.000 TL şarj kuponu",
+     "kisa": "Hankook lastik alana",
+     "marka": "Hankook",
+     "herkese": false,
+     "det": "4 adet Hankook EV lastiği alana 3.000 TL Voltrun şarj kuponu (≈215 kWh DC)",
+     "son": "31 Ocak",
+     "link": "https://www.voltrun.com/tr/kampanyalar/lastigin-hankooktan-enerjin-voltrundan",
+     "bas": "2026-10-01",
+     "bit": "2027-01-31",
+     "join": "Fatura tarihinden 30 gün içinde voltrun.com kampanya formunu doldur; SMS kodu Voltrun › Puanlarım&İndirimlerim'den tanımlanır",
+     "kosul": "01.10.2026 – 31.01.2027 arasında yetkili satıcı veya yetkili online satış kanallarından tek faturada 4 adet Hankook iON veya Ventus S1 evo3 EV lastiği alan nihai (bireysel) kullanıcılara 3.000 TL Voltrun şarj kuponu. Fatura tarihinden en geç 30 gün içinde katılım formu doldurulur; onaydan en geç 7 iş günü içinde SMS ile kod gönderilir. Son tanımlama tarihi 28.02.2027. Yalnızca Voltrun istasyonlarında geçerlidir, roaming hariç; nakde çevrilemez, devredilemez, başka promosyonla birleştirilemez. Kaynak: voltrun.com resmi kampanya sayfası (30 Aralık 2026).",
+     "eklendi": "2026-12-30"
+    }
+   ],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "AC'de %15 indirim",
+    "sub": "Evim + İşyerim istasyonlarında · DC'de %5",
+    "son": "Süreli değil"
+   }
+  },
+  {
+   "id": "otopriz",
+   "name": "Otopriz",
+   "own": [
+    {
+     "big": "DC'de %27 indirim",
+     "kisa": "1 Ocak'ta",
+     "herkese": true,
+     "det": "Tüm Otopriz DC istasyonlarında 1 Ocak'ta %27 (13,90 → 10,15 TL/kWh; Adana'da %28 → 10,01)",
+     "son": "1 Ocak",
+     "link": "https://www.instagram.com/reel/DhlSMNzRyub/",
+     "bas": "2027-01-01",
+     "bit": "2027-01-01",
+     "kosul": "1 Ocak 2027 günü tüm Otopriz DC şarj istasyonlarında %27 indirim (Adana'daki DC istasyonlarda %28). Standart DC tarifesi 13,90 TL/kWh (otopriz.com.tr). Kaynak: @otopriz resmi Instagram duyurusu (30 Aralık 2026).",
+     "eklendi": "2026-12-30"
+    },
+    {
+     "big": "DC'de %30 indirim",
+     "kisa": "Ayın son günü",
+     "det": "Ayın Otopriz Günü · her ayın son günü 00:00–23:59, tüm DC istasyonlarda",
+     "son": "Her ayın son günü",
+     "link": "https://otopriz.com.tr/kampanyalar/otopriz-gunu-kampanyasi/kampanya-detaylari",
+     "bas": "2026-11-30",
+     "bit": "",
+     "ayin_son_gunu": true,
+     "kosul": "Her ayın son günü 00:00–23:59; yalnızca DC (hızlı şarj) cihazlarında, AC hariç. Katılım, kod veya aktivasyon gerekmez, indirim otomatik uygulanır; kullanım limiti yok. Diğer kampanya ve indirimlerle birleştirilemez. Otopriz şarjı %90 dolulukta durdurabilir.",
+     "join": "Gerekmez, otomatik",
+     "eklendi": "2026-11-11",
+     "herkese": true
+    },
+    {
+     "big": "DC'de %10 indirim",
+     "kisa": "Favori istasyonunda",
+     "det": "Favori İstasyon · seçtiğin 2 DC istasyonda her şarjda, otomatik",
+     "son": "Süreli değil",
+     "link": "https://otopriz.com.tr/kampanyalar/favori-istasyon-kampanyasi/kampanya-detaylari",
+     "bas": "",
+     "bit": "",
+     "join": "Otopriz uygulaması › Profil › Kampanyalar › Kampanyaya Git › 2 DC istasyon seç",
+     "kosul": "14.09.2026'dan itibaren yalnızca DC (yüksek hızlı) istasyonlarda; yalnızca AC bulunan lokasyonlar kapsam dışı. Haritadaki kalp simgesiyle veya şarj başlatma ekranından eklenen favoriler sayılmaz; seçim kampanya ekranından yapılır. İndirim faturaya otomatik yansır.",
+     "eklendi": "2026-11-12",
+     "herkese": false
+    },
+    {
+     "big": "Doğum gününde %20",
+     "kisa": "Doğum gününde",
+     "det": "Doğum günü ayında 1 şarjda %20 indirim",
+     "son": "Süreli değil",
+     "link": "https://otopriz.com.tr/kampanyalar/dogum-gunu-kampanyasi/kampanya-detay",
+     "bas": "",
+     "bit": "",
+     "join": "Doğum tarihin Otopriz sisteminde kayıtlı olmalı",
+     "kosul": "Doğum günü ayında yapılan bir şarj işleminde %20 indirim; her kullanıcı ayda yalnızca bir kez. Doğum tarihi Otopriz sisteminde kayıtlı olmalı. Başka kampanya ve indirimlerle birleşmez.",
+     "eklendi": "2026-11-12",
+     "herkese": false
+    }
+   ],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "DC'de %30 indirim",
+    "sub": "Her ayın son günü",
+    "son": "Her ayın son günü"
+   },
+   "istasyon_listesi": [
+    {
+     "il": "Adana",
+     "yerler": [
+      [
+       "Akkaya Petrol",
+       "Pozantı"
+      ],
+      [
+       "Akün Dinlenme Tesisi",
+       "Pozantı"
+      ],
+      [
+       "Eroğlu Petrol",
+       "Pozantı"
+      ],
+      [
+       "01 OTO AVM",
+       "Sarıçam"
+      ],
+      [
+       "Serine Petrol",
+       "Seyhan"
+      ],
+      [
+       "Yusuf Tunç Petrol",
+       "Seyhan"
+      ],
+      [
+       "Girne Bulvarı",
+       "Yüreğir"
+      ],
+      [
+       "Hamay Tarım",
+       "Yüreğir"
+      ]
+     ]
+    },
+    {
+     "il": "Adıyaman",
+     "yerler": [
+      [
+       "Aryon Altınşehir AVM",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Aksaray",
+     "yerler": [
+      [
+       "Eraltınlar Petrol TP",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Amasya",
+     "yerler": [
+      [
+       "ÇTN Akaryakıt",
+       "Merzifon"
+      ],
+      [
+       "Yolpınar",
+       "Suluova"
+      ],
+      [
+       "Başak Petrol",
+       "Taşova"
+      ]
+     ]
+    },
+    {
+     "il": "Ankara",
+     "yerler": [
+      [
+       "İlci Otel",
+       "Çankaya"
+      ],
+      [
+       "Doğan Buyruk Ankara",
+       "Gölbaşı"
+      ],
+      [
+       "Çıtır Simit",
+       "Yenimahalle"
+      ],
+      [
+       "Mega Bulvar İş Merkezi",
+       "Yenimahalle"
+      ],
+      [
+       "Vega Cadde AVM",
+       "Yenimahalle"
+      ]
+     ]
+    },
+    {
+     "il": "Antalya",
+     "yerler": [
+      [
+       "Termo Petrol",
+       "Döşemealtı"
+      ],
+      [
+       "Gazipark Airport AVM",
+       "Gazipaşa"
+      ]
+     ]
+    },
+    {
+     "il": "Aydın",
+     "yerler": [
+      [
+       "ANG Akaryakıt",
+       "Nazilli"
+      ]
+     ]
+    },
+    {
+     "il": "Balıkesir",
+     "yerler": [
+      [
+       "Highway Otel",
+       "Burhaniye"
+      ],
+      [
+       "Toyota Plaza Kuzen",
+       "Edremit"
+      ],
+      [
+       "Tellioğlu Dinlenme Tesisleri",
+       "Karesi"
+      ]
+     ]
+    },
+    {
+     "il": "Batman",
+     "yerler": [
+      [
+       "HFC Meidan",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Bingöl",
+     "yerler": [
+      [
+       "Miliamall AVM",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Bitlis",
+     "yerler": [
+      [
+       "Seyr-i Cevaz",
+       "Adilcevaz"
+      ],
+      [
+       "Doğu Pasifik",
+       "Güroymak"
+      ]
+     ]
+    },
+    {
+     "il": "Bursa",
+     "yerler": [
+      [
+       "NGS Dinlenme Tesisi",
+       "M.Kemalpaşa"
+      ],
+      [
+       "Bulvar Özlüce AVM",
+       "Nilüfer"
+      ]
+     ]
+    },
+    {
+     "il": "Diyarbakır",
+     "yerler": [
+      [
+       "Diclekent Petrol",
+       "Kayapınar"
+      ],
+      [
+       "Eryıl Akaryakıt",
+       "Sur"
+      ]
+     ]
+    },
+    {
+     "il": "Düzce",
+     "yerler": [
+      [
+       "Özenler Otomotiv",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Edirne",
+     "yerler": [
+      [
+       "Bendis AVM",
+       "Keşan"
+      ]
+     ]
+    },
+    {
+     "il": "Erzurum",
+     "yerler": [
+      [
+       "Adil Cam",
+       "Yakutiye"
+      ]
+     ]
+    },
+    {
+     "il": "Hakkâri",
+     "yerler": [
+      [
+       "Depin",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Isparta",
+     "yerler": [
+      [
+       "İyaş Bulvar AVM",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "İstanbul",
+     "yerler": [
+      [
+       "Ramada Florya",
+       "Bakırköy"
+      ],
+      [
+       "Közkanat",
+       "Çekmeköy"
+      ],
+      [
+       "Hani Cağ Kebap",
+       "Maltepe"
+      ],
+      [
+       "Meydan Otopark",
+       "Zeytinburnu"
+      ]
+     ]
+    },
+    {
+     "il": "İzmir",
+     "yerler": [
+      [
+       "Chekich Ayakkabı",
+       "Bornova"
+      ]
+     ]
+    },
+    {
+     "il": "Kırşehir",
+     "yerler": [
+      [
+       "Doğan Buyruk",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Kocaeli",
+     "yerler": [
+      [
+       "Akgünler Otomotiv",
+       "İzmit"
+      ]
+     ]
+    },
+    {
+     "il": "Konya",
+     "yerler": [
+      [
+       "AKF Sosyal Tesisleri",
+       "Karatay"
+      ],
+      [
+       "Konya Ticaret Merkezi",
+       "Karatay"
+      ]
+     ]
+    },
+    {
+     "il": "Mersin",
+     "yerler": [
+      [
+       "FN Tarım",
+       "Silifke"
+      ],
+      [
+       "Akdemirler Petrol",
+       "Tarsus"
+      ],
+      [
+       "Şahin Otomotiv",
+       "Tarsus"
+      ]
+     ]
+    },
+    {
+     "il": "Muğla",
+     "yerler": [
+      [
+       "IRZ Akaryakıt",
+       "Ula"
+      ]
+     ]
+    },
+    {
+     "il": "Muş",
+     "yerler": [
+      [
+       "Petlas",
+       "Bulanık"
+      ],
+      [
+       "Diyar Petrol",
+       "Hasköy"
+      ],
+      [
+       "Global Otel",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Samsun",
+     "yerler": [
+      [
+       "Gönül Bahçem",
+       "Terme"
+      ]
+     ]
+    },
+    {
+     "il": "Siirt",
+     "yerler": [
+      [
+       "Palmiyem Otel",
+       "Baykan"
+      ],
+      [
+       "Otogar",
+       "Kurtalan"
+      ],
+      [
+       "Andera Park AVM",
+       "Merkez"
+      ],
+      [
+       "Tillo Belediyesi",
+       "Tillo"
+      ]
+     ]
+    },
+    {
+     "il": "Sinop",
+     "yerler": [
+      [
+       "The Liora Hotel",
+       "Boyabat"
+      ]
+     ]
+    },
+    {
+     "il": "Sivas",
+     "yerler": [
+      [
+       "Ekenler Petrol",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Şanlıurfa",
+     "yerler": [
+      [
+       "Belediye Sosyal Tesisleri",
+       "Suruç"
+      ]
+     ]
+    },
+    {
+     "il": "Tekirdağ",
+     "yerler": [
+      [
+       "Eriş Un Dinlenme Tesisleri",
+       "Çorlu"
+      ]
+     ]
+    },
+    {
+     "il": "Tokat",
+     "yerler": [
+      [
+       "Müşüroğlu Petrol",
+       "Pazar"
+      ],
+      [
+       "Coşaroğulları",
+       "Merkez"
+      ],
+      [
+       "Yeşil Vadi Restaurant",
+       "Merkez"
+      ]
+     ]
+    },
+    {
+     "il": "Van",
+     "yerler": [
+      [
+       "7 Kıta Yanar Petrol",
+       "Erciş"
+      ],
+      [
+       "Akdamar Restaurant",
+       "Gevaş"
+      ],
+      [
+       "Gözegir Petrol",
+       "Gevaş"
+      ],
+      [
+       "Çavuştepe Petrol",
+       "Gürpınar"
+      ],
+      [
+       "Kandahar Petrol",
+       "Muradiye"
+      ],
+      [
+       "Castrol",
+       "Tuşba"
+      ]
+     ]
+    },
+    {
+     "il": "Yozgat",
+     "yerler": [
+      [
+       "Şahan Petrol",
+       "Yerköy"
+      ]
+     ]
+    },
+    {
+     "il": "Zonguldak",
+     "yerler": [
+      [
+       "Coşkunoğlu Kasap",
+       "Ereğli"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ovolt",
+   "name": "Ovolt",
+   "own": [
+    {
+     "big": "50 TL VoltPuan",
+     "kisa": "Ovolt27 koduyla",
+     "herkese": false,
+     "det": "Kampanyaya dahil Ovolt istasyonlarında tek seferde 400 TL+ şarja 50 TL VoltPuan · Ovolt27 koduyla (29 Aralık – 3 Ocak)",
+     "son": "3 Ocak",
+     "link": "https://www.instagram.com/p/DhhmZFWHpwX/",
+     "bas": "2026-12-29",
+     "bit": "2027-01-03",
+     "join": "Şarjdan hemen önce Ovolt uygulamasında “Kupon ve İndirimler” alanına Ovolt27 kodunu gir",
+     "kosul": "29 Aralık 2026 – 3 Ocak 2027 arasında kampanyaya dahil Ovolt şarj noktalarında tek seferde yapılan minimum 400 TL ve üzeri her şarj harcamasına 50 TL değerinde VoltPuan anında hediye. Şarj başlatılmadan hemen önce Ovolt uygulamasındaki “Kupon ve İndirimler” alanına Ovolt27 kupon kodu girilmelidir. Kazanılan VoltPuanlar yalnızca kampanya süresince kullanılabilir. Kaynak: @ovolt.tr resmi Instagram duyurusu (29 Aralık 2026); ovolt.com.tr sitesinde henüz doğrulanmadı.",
+     "eklendi": "2026-12-29"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "50 TL VoltPuan",
+    "sub": "Her 400 TL+ şarja · Ovolt27 koduyla",
+    "son": "3 Ocak"
+   }
+  },
+  {
+   "id": "varr",
+   "name": "Varr",
+   "own": [
+    {
+     "big": "DC 9,90 TL/kWh",
+     "kisa": "Tüm istasyonlarda",
+     "herkese": true,
+     "det": "Tüm Varr istasyonlarında AC fiyatına DC şarj · 31 Aralık – 1 Ocak 23.59 (standart DC 14,90)",
+     "son": "1 Ocak",
+     "link": "https://www.instagram.com/p/Dhizw6HofR-/",
+     "bas": "2026-12-31",
+     "bit": "2027-01-01",
+     "kosul": "Tüm Varr istasyonlarında 31.12.2026 – 01.01.2027 23.59 arasında AC fiyatına DC şarj (9,90 TL/kWh; standart DC tarifesi 14,90 TL/kWh). Kaynak: @varrcomtr resmi Instagram duyurusu (29 Aralık 2026); varr.com.tr sitesinde henüz doğrulanmadı.",
+     "eklendi": "2026-12-29"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "DC 9,90 TL/kWh",
+    "sub": "31 Aralık – 1 Ocak · tüm DC istasyonlarında",
+    "son": "1 Ocak"
+   }
+  },
+  {
+   "id": "wat",
+   "name": "WAT Mobilite",
+   "own": [
+    {
+     "big": "%12 indirim",
+     "kisa": "KoçAilem kodu",
+     "marka": "KoçAilem",
+     "herkese": false,
+     "det": "KoçAilem uygulamasından alınan aylık kodla · tüm AC ve DC şarjlarda, kartla ödemede",
+     "son": "Süreli değil",
+     "link": "https://www.watmobilite.com/kampanyalar/kocailem-kullanicilarina-ozel-indirim",
+     "bas": "",
+     "bit": "",
+     "kosul": "KoçAilem üyeleri; KoçAilem uygulamasından ayda 1 kez alınan kod WAT Mobilite Şarj uygulamasında “Kampanya Kodu Kullan” ile tanımlanır; kod alındığı ayın son günü 23.59'a kadar geçerli, her ay yeni kod gerekir. Her şarjda güncel tarifeye %12 indirim; yalnızca kredi/banka kartıyla ödenen şarjlar, WAT Mobilite'nin işlettiği AC ve DC istasyonlar. Roaming, kurumsal/filo hesaplar ve abonelik/paket fiyatları hariç; diğer kampanyalarla birleşmez; bütçe bitince erken sona erebilir. Resmi sayfada bitiş tarihi yok (duyuru 18 Aralık 2026).",
+     "eklendi": "2026-12-22"
+    }
+   ],
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ],
+    [
+     "TokenFlex",
+     "%5 indirim (kodla)"
+    ]
+   ],
+   "cover": {
+    "big": "%12 indirim",
+    "sub": "KoçAilem koduyla",
+    "son": "Süreli değil"
+   }
+  },
+  {
+   "id": "enyakit",
+   "name": "Enyakıt",
+   "banks": [
+    [
+     "Ziraat Katılım Bankkart",
+     "%20 Bankkart Lira"
+    ]
+   ],
+   "cover": {
+    "big": "850 kWh 9.990 TL",
+    "sub": "Yeni yıl paketi · kWh başına yaklaşık 11,75 TL",
+    "son": "15 Ocak"
+   },
+   "own": [
+    {
+     "big": "850 kWh 9.990 TL",
+     "kisa": "Yeni yıl paketi",
+     "herkese": false,
+     "det": "Yeni Yıl Enerjisi paketi · kWh başına yaklaşık 11,75 TL (liste 14,90) · 12.665 TL yerine 9.990 TL",
+     "son": "15 Ocak",
+     "link": "https://www.instagram.com/en_yakit/",
+     "bas": "2026-12-25",
+     "bit": "2027-01-15",
+     "kosul": "25 Aralık 2026 – 15 Ocak 2027 arasında 850 kWh'lik Yeni Yıl Enerjisi paketi 9.990 TL (duyuruda \"850 kW'lık\" yazıyor). Karşılaştırma enyakit.com.tr liste fiyatıyla (14,90 TL/kWh, 25 Aralık 2026) hesaplandı. Paketin kullanım süresi, geçerli istasyonlar ve iade koşulu görülen duyuruda belirtilmiyor; satın almadan önce En Yakıt'tan kontrol edin. Kaynak: En Yakıt resmi Instagram hesabı (@en_yakit, 25 Aralık 2026); resmi sitede henüz yok.",
+     "eklendi": "2026-12-25"
+    },
+    {
+     "big": "200 kWh'ye 15 Starbucks yıldızı",
+     "kisa": "Starbucks yıldızı",
+     "marka": "Starbucks",
+     "herkese": false,
+     "det": "Aynı plakayla ayda her 200 kWh şarja 1 Stars Code (15 yıldız) · ayda en fazla 10 kod",
+     "son": "30 Nisan",
+     "link": "https://www.enyakit.com.tr/starbucks",
+     "bas": "2026-11-01",
+     "bit": "2027-04-30",
+     "kosul": "Aynı plakaya ait her 200 kWh şarja 1 Starbucks Stars Code (15 yıldız, 30 gün geçerli); plaka başına ayda en fazla 10 kod; hesap dönemi takvim ayı. En Yakıt ve Starbucks üyeliği gerekir; katılımdan önceki ve ödemesi tamamlanmayan şarjlar sayılmaz. Tüm En Yakıt istasyonlarında. Resmi sayfada bitiş tarihi yok; 30 Nisan 2027 En Yakıt'ın duyuru görselinden.",
+     "eklendi": "2026-11-20",
+     "join": "Şarjdan önce En Yakıt uygulamasında Starbucks sekmesinden 'Kampanyaya Katıl'"
+    },
+    {
+     "big": "%5 nakit iade",
+     "kisa": "TKPAY kartla",
+     "marka": "TKPAY",
+     "herkese": false,
+     "det": "TKPAY ön ödemeli kartla ödenen şarjlarda · iade ertesi ayın en geç 15. iş gününde karta",
+     "son": "Süreli değil",
+     "link": "https://www.enyakit.com.tr/tkpay",
+     "bas": "",
+     "bit": "",
+     "join": "En Yakıt uygulamasında TKPAY ön ödemeli kartını “Tanımlı Kartlarım”a ekle",
+     "kosul": "En Yakıt ve Miles&Smiles üyesi olmak gerekir. En Yakıt uygulamasında TKPAY ön ödemeli kart “Tanımlı Kartlarım”a eklenir; uygulamanın en güncel sürümü kullanılmalı. TKPAY kartından tahsil edilen şarj bedelinin %5'i, işlemin yapıldığı ayı izleyen ayın en geç 15. iş günü TKPAY kartına nakit iade olarak yüklenir. Yalnızca TKPAY ön ödemeli kartlar ve Türkiye'deki En Yakıt şarj istasyonları. Türk Hava Yolları ve En Yakıt koşulları değiştirme hakkını saklı tutar. Resmi sayfada bitiş tarihi ve iade üst sınırı yok (28 Aralık 2026).",
+     "eklendi": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "powersarj",
+   "name": "Powerşarj",
+   "own": [
+    {
+     "big": "DC 10,90 TL/kWh",
+     "kisa": "Tüm istasyonlarda",
+     "herkese": true,
+     "det": "AC 9,90 TL/kWh · tüm Powerşarj istasyonlarında, 1 Ocak'a kadar (liste DC 13,99 / AC 11,19)",
+     "son": "1 Ocak",
+     "link": "https://powersarj.com/fiyatlandirma/",
+     "bas": "2026-12-10",
+     "bit": "2027-01-01",
+     "kosul": "Yıl Sonu Şarj Fırsatı: 10 Aralık 2026 00.00 – 2 Ocak 2027 00.00 arasında tüm Powerşarj lokasyonlarında AC 9,90, DC 10,90 TL/kWh (liste fiyatı AC 11,19 / DC 13,99). Kaynak: Powerşarj resmi Instagram duyurusu (@powersarj.tr, 9 Aralık 2026) ve powersarj.com fiyatlandırma sayfası (10 Aralık 2026'da AC 9,90 / DC 10,90 gösteriyor).",
+     "eklendi": "2026-12-10"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "DC 10,90 TL/kWh",
+    "sub": "AC 9,90 · tüm istasyonlarda",
+    "son": "1 Ocak"
+   }
+  },
+  {
+   "id": "aksa",
+   "name": "Aksa Şarj",
+   "own": [
+    {
+     "big": "%15 indirim",
+     "kisa": "Biçen Plaza'da",
+     "herkese": false,
+     "iller": [
+      "Bursa"
+     ],
+     "det": "Bursa Biçen Plaza DC istasyonunda · uygulamada “Kampanya Seç”ten seçilerek",
+     "son": "21 Ocak",
+     "link": "https://www.aksasarj.com.tr/tr/kampanyalar",
+     "bas": "2026-12-21",
+     "bit": "2027-01-21",
+     "kosul": "21.12.2026–21.01.2027 arasında yalnızca Aksa Şarj Biçen Plaza (Bursa, İstanbul Caddesi) istasyonundaki halka açık DC şarj ünitesinde, bireysel müşterilere güncel soket tarifesi üzerinden %15 indirim. Aksa Şarj uygulamasında onaylı hesap gerekir; kampanya şarjdan önce ya da şarj sırasında “Şarj Başlat > Kampanya Seç” (Tak Çalıştır/QR'da “Değişiklik Uygula”) ile seçilmeli; seçilmeyen şarj standart tarifeden ücretlendirilir. Kurumsal anlaşmalar hariç. Kaynak: aksasarj.com.tr Kampanyalar sayfası, kampanya koşulları.",
+     "eklendi": "2026-12-22"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "%15 indirim",
+    "sub": "Bursa Biçen Plaza DC istasyonunda",
+    "son": "21 Ocak"
+   }
+  },
+  {
+   "id": "oncharge",
+   "name": "Oncharge",
+   "own": [
+    {
+     "big": "DC 11,00 TL/kWh",
+     "kisa": "Florentia Village'da",
+     "herkese": false,
+     "iller": [
+      "İstanbul"
+     ],
+     "det": "AC 8,00 TL/kWh · yalnızca Florentia Village (İstanbul) istasyonunda, 15 Aralık – 2 Ocak (genel AC 9,99 / DC 13,50)",
+     "son": "2 Ocak",
+     "link": "https://www.oncharge.com.tr/kampanyalar",
+     "bas": "2026-12-15",
+     "bit": "2027-01-02",
+     "kosul": "Yeni yıl şarj indirimi: 15 Aralık 2026 – 2 Ocak 2027 arasında yalnızca Oncharge Florentia Village (İstanbul) istasyonunda AC 8,00, DC 11,00 TL/kWh (genel fiyat AC 9,99 / DC 13,50; KDV dahil). Kaynak: oncharge.com.tr Fiyatlar ve Kampanyalar sayfaları.",
+     "eklendi": "2026-12-23"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "DC 11,00 TL/kWh",
+    "sub": "AC 8,00 · Florentia Village · 15 Aralık – 2 Ocak",
+    "son": "2 Ocak"
+   }
+  },
+  {
+   "id": "asplus",
+   "name": "As Plus Şarj",
+   "own": [
+    {
+     "big": "%15 indirim",
+     "kisa": "Yılbaşı",
+     "herkese": true,
+     "det": "27 Aralık – 3 Ocak arası şarjlarda · AC 9,49 → 8,07 · DC 13,90 → 11,82 TL/kWh",
+     "son": "3 Ocak",
+     "link": "https://www.instagram.com/reel/DhVdy9KgYGE/",
+     "bas": "2026-12-27",
+     "bit": "2027-01-03",
+     "kosul": "27 Aralık 2026 – 3 Ocak 2027 arasında As Plus Şarj istasyonlarında %15 yılbaşı indirimi. İndirimli fiyatlar asplussarj.com liste fiyatına (25 Aralık 2026) %15 uygulanarak hesaplandı. Duyuruda istasyon, soket ya da kod koşulu belirtilmiyor. Kaynak: As Plus Şarj resmi Instagram gönderisi (@asplussarj, 24 Aralık 2026) ve hikâyesi; asplussarj.com'da henüz yayımlanmadı.",
+     "eklendi": "2026-12-25"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "%15 indirim",
+    "sub": "Yılbaşı indirimi · 27 Aralık'ta başlıyor",
+    "son": "3 Ocak"
+   }
+  },
+  {
+   "id": "otowatt",
+   "name": "otoWATT",
+   "own": [
+    {
+     "big": "DC 10,99 TL/kWh",
+     "kisa": "Tüm DC'lerde",
+     "herkese": true,
+     "det": "Tüm otoWATT DC istasyonlarında, 26 Aralık – 3 Ocak (standart DC tarifesi 13,99)",
+     "son": "3 Ocak",
+     "link": "https://www.otowatt.com.tr/haber/yeni-yila-ozel-tum-dcler-tek-fiyat",
+     "bas": "2026-12-26",
+     "bit": "2027-01-03",
+     "kosul": "26 Aralık 2026 00.00 – 3 Ocak 2027 23.59 arasında otoWATT DC istasyonlarında şarj 10,99 TL/kWh. Standart DC tarifesi 13,99, site lokasyonlarında 11,99 TL/kWh (otowatt.com.tr, 25 Aralık 2026). Duyuru yalnızca DC istasyonlarını kapsıyor; AC fiyatı ve başka indirimlerle birleşme hakkında bilgi yok. Kaynak: otowatt.com.tr haberi (25 Aralık 2026) ve resmi Instagram duyurusu (@otowattcharging).",
+     "eklendi": "2026-12-25"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "DC 10,99 TL/kWh",
+    "sub": "Tüm DC istasyonlarında · yeni yıl tarifesi",
+    "son": "3 Ocak"
+   }
+  }
+ ]
 }
