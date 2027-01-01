@@ -75,7 +75,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27657
+   "takipci": 27658
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -105,7 +105,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9699
+   "takipci": 9700
   },
   "astorsarj": {
    "goruldu": [
@@ -130,7 +130,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11165
+   "takipci": 11166
   },
   "ovolt.tr": {
    "goruldu": [
@@ -177,7 +177,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16176
+   "takipci": 16177
   },
   "chargesquare": {
    "goruldu": [
@@ -220,7 +220,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38111
+   "takipci": 38112
   },
   "varrcomtr": {
    "goruldu": [
@@ -343,7 +343,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7108
+   "takipci": 7109
   },
   "voltrun": {
    "goruldu": [],
@@ -633,7 +633,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9089
+   "takipci": 9090
   },
   "ksarj.tr": {
    "goruldu": [
