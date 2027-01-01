@@ -3,7 +3,7 @@
 import { sayi, uzaklik } from "@/lib/bicim"
 import { cevreBit } from "@/lib/cevre"
 import type { PlanHali } from "@/lib/planHali"
-import { adayEkle, avmAcik, avmMi, coz, guzergahYol, molaBasi, profilli, sapmaAl } from "@/motor/plan"
+import { adayEkle, avmKapali, coz, guzergahYol, molaBasi, profilli, sapmaAl } from "@/motor/plan"
 import type { Durak, Plan, SapC } from "@/motor/plan"
 import type { Istasyon } from "@/motor/veri"
 import { mesafe } from "@/lib/konum"
@@ -82,7 +82,7 @@ function denenen(p: PlanHali, g: Guzergah, s: Istasyon, sapC: SapC): Secenek | "
   const plan = coz(D, p.tur)
   const z = plan?.dur.find(d => d.x.s.id === s.id)
   if (!plan || !z || !guvenli(p, plan, z)) return null
-  if (avmMi(s) && !avmAcik(z.var_t, z.cik_t)) return "kapali"
+  if (avmKapali(s, z.var_t, z.cik_t)) return "kapali"
   return { g, s, z, fark: farki(p, { D, plan }) }
 }
 

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { durumYanitla, haritaAc as ac, kutu, listeDurulsun, listeyiAc, mobil } from "./yardimci"
+import { altlikBos, durumYanitla, haritaAc as ac, kutu, listeDurulsun, listeyiAc, mobil } from "./yardimci"
 import { yalnizcaBurada } from "./kosul"
 
 // Harita sayfası (/harita/): konum İstanbul (Beşiktaş). Harita döşemeleri dış sunucudan alınmaz (boş yanıt).
@@ -190,7 +190,7 @@ test("süresi dolmuş kampanya bağlantısı bildirilir", async ({ page }) => {
 })
 
 test("ilk ziyarette hızlı kurulum açılır; seçimler profile yazılır, bir daha açılmaz", async ({ page }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.goto("/")
   await expect(page).toHaveURL(/\/harita\/$/)
   const d = page.getByRole("dialog", { name: "Hızlı kurulum" })
@@ -225,7 +225,7 @@ test("ilk ziyarette hızlı kurulum açılır; seçimler profile yazılır, bir 
 })
 
 test("hızlı kurulum: tek sürümlü modelde sürüm sorulmaz; araç seçilmeden de bitirilir", async ({ page }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.route("**/araclar.json", r =>
     r.fulfill({
       json: {
@@ -335,7 +335,7 @@ test("Shell sahasındaki Trugo istasyonunda Shell Recharge seçilince gece tarif
   // Shell Yeniköy (Antalya, Trugo): Shell Recharge uygulamasıyla açılabiliyor ama gece tarifesi Shell'in istasyon listesinde değil
   const ist = await (await page.request.get("/istasyonlar.json")).json()
   yalnizcaBurada(!ist.istasyonlar.some((x: { i: string }) => x.i === "trugo5659"), "istasyonVerisindeYok")
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.addInitScript(() => {
     try {
       localStorage.setItem("wk.kurulum", "1")

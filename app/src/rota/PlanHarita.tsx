@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { saat, sayi } from "@/lib/bicim"
 import { yakinGuzergah } from "@/lib/guzergahBalon"
 import { pretty } from "@/lib/metin"
-import { KatmanGrubu, VektorHarita, sinirKutusu, type Piksel, type Sinir } from "@/lib/vektorHarita"
+import { haritaOlustur } from "@/lib/haritasiz"
+import { KatmanGrubu, type VektorHarita, sinirKutusu, type Piksel, type Sinir } from "@/lib/vektorHarita"
 import type { Alt, Plan, Yol } from "@/motor/plan"
 import type { Fiyat, Istasyon } from "@/motor/veri"
 import { useBalonlar, useGriGuzergahlar } from "./Guzergahlar"
@@ -341,7 +342,7 @@ export const PlanHarita = memo(function PlanHarita(p: Oz) {
     const el = kap.current
     if (!el) return
     const [la, lo] = ilkMerkez.current
-    const h = new VektorHarita(el, {
+    const h = haritaOlustur(el, {
       merkez: [la, lo],
       zoom: 8,
       minZoom: 3,

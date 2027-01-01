@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
-import { ARALIK, aralikKampanyalari, dursun, ornekKampanya } from "./yardimci"
+import { altlikBos, ARALIK, aralikKampanyalari, dursun, ornekKampanya } from "./yardimci"
 
 // Kampanyalar sayfası (/kampanya/): "Şarj ağları" / "Bankalar" sekmeleri, kapanan satırlar, süzgeç ve profil kuralları
 
@@ -199,7 +199,7 @@ test.describe("Kampanyalar sayfası", () => {
   test("kampanyaya dokununca ayrıntısı açılır (katılım, şartlar, resmi sayfa); harita simgesi kampanyayı haritada süzer", async ({
     page,
   }) => {
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+    await altlikBos(page)
     await page.addInitScript(() => {
       try {
         localStorage.setItem("wk.kurulum", "1")
@@ -223,7 +223,7 @@ test.describe("Kampanyalar sayfası", () => {
 
   test("harita kodu önceden inmişken de haritada gör kampanyayı süzer", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+    await altlikBos(page)
     await ac(page)
     // Bölümler açılıştan 1,5 sn sonra arka planda indirilir
     await page.waitForTimeout(2500)

@@ -117,7 +117,10 @@ test("takip: sıradaki durağa kalan yol azalır, yaklaşınca bir kez seslenir;
     const l: string[] = []
     Object.assign(globalThis, { sozler: l })
     localStorage.setItem("wk.kurulum", "1")
-    speechSynthesis.speak = s => void l.push(s.text)
+    // Safari okuma nesnesini yeniden kurabilir, üstüne yazılan işlev kaybolur: nesnenin tamamı değiştirilir
+    Object.defineProperty(globalThis, "speechSynthesis", {
+      value: { speak: (s: SpeechSynthesisUtterance) => void l.push(s.text), cancel: () => undefined },
+    })
   })
   const sozler = () => page.evaluate(() => Reflect.get(globalThis, "sozler") as string[])
   await yolaCik(page)

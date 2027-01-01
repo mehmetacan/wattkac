@@ -64,8 +64,8 @@ function sinirOku(b: SinirGirdi) {
 }
 
 /** MapLibre GL harita örneği: ilk açılış animasyonu, vektör çizgiler, HTML işaretler, kesinti yönetimi ve temiz koordinat dönüşümleri. */
-export class VektorHarita {
-  readonly map: maplibregl.Map
+export class GlHarita {
+  private readonly map: maplibregl.Map
   private katmanlar = new Set<() => void>()
   private stilHazir = false
   private klavye: (e: KeyboardEvent) => void
@@ -280,7 +280,7 @@ export class VektorHarita {
         mk.setLngLat([c.lng, c.lat])
       },
       getElement: () => el,
-      remove: () => mk.remove(),
+      remove: () => void mk.remove(),
     }
   }
   daireEkle(k: KonumGirdi, a: DaireAyar) {
@@ -405,4 +405,6 @@ export class VektorHarita {
   }
 }
 
+/** Haritanın sayfalara açık yüzü: motorlu hâli GlHarita, motor başlamayınca Haritasiz (haritasiz.ts). */
+export type VektorHarita = Pick<GlHarita, keyof GlHarita>
 export type HaritaIsareti = ReturnType<VektorHarita["isaretEkle"]>

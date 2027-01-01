@@ -1,4 +1,5 @@
 // Türkçe sayı, süre ve saat biçimleri.
+import { trAn, trGunBasi } from "./trSaat"
 export const adet = (n: number) => Math.round(n).toLocaleString("tr-TR")
 export const sayi = (n: number, k = 2) =>
   n.toLocaleString("tr-TR", {
@@ -21,14 +22,14 @@ export function sure(dk: number) {
   return d ? `${s} sa ${d} dk` : `${s} sa`
 }
 
-/** Saati yazar; t0'dan sonraki günlerde "yarın" ya da tarih eklenir. */
+/** Türkiye saatini yazar; t0'dan sonraki günlerde "yarın" ya da tarih eklenir. */
 export function saat(ms: number, t0: number) {
-  const d = new Date(ms)
-  const s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
-  const g = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(t0).setHours(0, 0, 0, 0)) / 864e5)
+  const d = trAn(ms)
+  const s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })
+  const g = Math.round((trGunBasi(ms) - trGunBasi(t0)) / 864e5)
   if (g === 0) return s
   if (g === 1) return `yarın ${s}`
-  return `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })} ${s}`
+  return `${d.toLocaleDateString("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" })} ${s}`
 }
 export const km = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${vg(m / 1000)} km`)
 

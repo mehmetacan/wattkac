@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { kesin, kutu, mobil, planla, profilliAc } from "./yardimci"
+import { altlikBos, kesin, kutu, mobil, planla, profilliAc } from "./yardimci"
 
 // Kayıtlı yerler (Ev, İşyeri, Okul…): yalnızca bu cihazda (localStorage "wk.yerlerim").
 // Photon (OSM) taklit: ters aramada adres, aramada tek bir yer döner.
@@ -59,7 +59,7 @@ async function photon(page: Page) {
 /** Haritayı döşemesiz ve Photon taklidiyle açar; istasyonlar yüklenene dek bekler. */
 async function haritayiAc(page: Page) {
   await photon(page)
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.addInitScript(() => {
     try {
       localStorage.setItem("wk.kurulum", "1")

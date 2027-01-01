@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { haritaAc, listeyiAc, listeDurulsun } from "./yardimci"
+import { altlikBos, haritaAc, listeDurulsun, listeyiAc } from "./yardimci"
 
 // Tek sayfa: bölümler arasında sayfa yenilenmez; alt çubuktaki bölümler bırakıldığı gibi kalır, geri tuşu çalışır.
 
@@ -146,7 +146,7 @@ const isaretler = (page: Page) => page.locator("#map .mk")
 test("istasyonlar başka bölümdeyken yüklenirse dönüşte haritada görünür", async ({ page }) => {
   const izin = Promise.withResolvers<void>()
   await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.route("**/istasyonlar.json*", async r => {
     await izin.promise
     await r.continue()

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Aralik } from "@/components/yerli"
 import type { Ayar } from "@/motor/plan"
 import type { Arac, Veri, Yer } from "@/motor/veri"
-import { yerelZaman } from "./ayar"
+import { trZaman, trZamandan } from "./ayar"
 import { Kosullar, type KosulOz } from "./Kosullar"
 import { ARA_EN_COK, type useAraDuraklar } from "./useAraDuraklar"
 
@@ -57,7 +57,11 @@ function Noktalar({ g, yerler }: { g: Guzergah; yerler: Yer[] }) {
 
 /** Tarih kutusunu tarayıcı kendi dilinde çizer ("12/30/2026 AM"); dili Türkçe değilse seçilen zaman Türkçe de yazılır. */
 const TURKCE = navigator.language.startsWith("tr")
-const GUN_SAAT = new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeStyle: "short" })
+const GUN_SAAT = new Intl.DateTimeFormat("tr-TR", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Europe/Istanbul",
+})
 
 function CikisZamani({ t0, degis }: { t0: number; degis: (t: number) => void }) {
   const id = useId()
@@ -71,9 +75,9 @@ function CikisZamani({ t0, degis }: { t0: number; degis: (t: number) => void }) 
         name="cikis"
         type="datetime-local"
         className="h-11"
-        value={yerelZaman(t0)}
+        value={trZaman(t0)}
         onChange={e => {
-          const t = new Date(e.target.value).getTime()
+          const t = trZamandan(e.target.value)
           if (t) degis(t)
         }}
       />

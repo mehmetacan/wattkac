@@ -31,6 +31,15 @@ test("durak değiştirilir ve geri alınır; ne yapıldığı planda yazar", asy
 })
 
 test("durak değişirken dolu istasyon önerilmez; bilinmeyen müsaitlik yazılır", async ({ page }) => {
+  // İstasyonların yarısı anlık durum bildirmez: yakında hem dolu hem bilinmeyen seçenek olur, günlük veriye bağlı kalınmaz
+  type Kayit = { eid?: number; cih?: unknown }
+  const veri: { istasyonlar: Kayit[] } = await (await page.request.get("/istasyonlar.json")).json()
+  for (const [i, s] of veri.istasyonlar.entries())
+    if (i % 2) {
+      delete s.eid
+      delete s.cih
+    }
+  await page.route("**/istasyonlar.json*", r => r.fulfill({ json: veri }))
   // Tarife ve seçenekler saate göre değişir: gündüz denenir
   await page.clock.setFixedTime(new Date("2026-12-26T12:00:00+03:00"))
   await planAc(page)

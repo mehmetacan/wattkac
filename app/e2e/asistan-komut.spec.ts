@@ -255,7 +255,7 @@ for (const [cumle, not, enAz, enCok] of [
     await gucuUyar(durak.first())
     await gucuUyar(durak.last())
     // Kayıtlı tercih değişmez
-    expect(await page.evaluate(() => Object.values(localStorage).find(v => /"guc":/.test(v)))).toContain('"guc":100')
+    expect(await page.evaluate(() => localStorage.getItem("wk.rota.ayar"))).toContain('"guc":100')
   })
 
 test("şarj bitiyor: istasyon ve bilinmeyen müsaitlik açıkça yazılır", async ({ page }) => {

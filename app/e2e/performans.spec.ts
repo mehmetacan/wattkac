@@ -2,7 +2,7 @@
 // alt pencere tutamaktan defalarca sürüklenir ve uzun animasyon kareleri (Long Animation Frames) ölçülür.
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { plan, planla, profilliAc } from "./yardimci"
+import { altlikGercek, plan, planla, profilliAc } from "./yardimci"
 
 /** İşlemci yavaşlatma katı (Chrome DevTools'taki "4x slowdown"). */
 const YAVASLATMA = 4
@@ -16,10 +16,7 @@ test.beforeEach(({ browserName, isMobile }) => {
   yalnizcaBurada(!isMobile, "yalnizcaTelefon")
 })
 
-const karoYok = (page: Page) => page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-
 async function haritaAc(page: Page) {
-  await karoYok(page)
   await page.addInitScript(() => {
     try {
       localStorage.setItem("wk.kurulum", "1")
@@ -93,8 +90,7 @@ test("alt pencere yavaş telefonda takılmadan sürüklenir", async ({ page }) =
 })
 
 test("rota planı alt penceresi yavaş telefonda takılmadan sürüklenir", async ({ page }) => {
-  await karoYok(page)
-  await profilliAc(page)
+  await profilliAc(page, "/rota/", {}, altlikGercek)
   await planla(page)
   await page.waitForTimeout(1500)
   await yavaslat(page)

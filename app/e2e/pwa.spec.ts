@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { kesin, profilliAc } from "./yardimci"
+import { altlikBos, kesin, profilliAc } from "./yardimci"
 
 // PWA: ana ekrana eklenen uygulama; bağlantı yokken de açılmalı
 test("manifest kurulabilir uygulama için gerekenleri taşır", async ({ page, request }) => {
@@ -44,7 +44,7 @@ test("çevrimdışıyken planlamada anlaşılır hata", async ({ page, context }
 })
 
 test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.addInitScript(() => {
     try {
       localStorage.setItem("wk.kurulum", "1")
@@ -65,7 +65,7 @@ test("harita sayfası çevrimdışı açılır", async ({ page, context }) => {
 
 // 27 Aralık 2026, test paketi: ilk ziyaretin dosyaları service worker kurulmadan iner, ayrıca saklanmaları gerekir
 test("harita ilk ziyaretten hemen sonra, arada yenilenmeden de çevrimdışı açılır", async ({ page, context }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
   await page.goto("/harita/")
   await expect(page.locator("#sh-h")).toContainText(/\d+ istasyon/)

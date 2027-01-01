@@ -2,7 +2,8 @@
 import { ilkAbonelik, ilkIzin } from "@/lib/bildirim"
 import { karsilamaBitince, karsilamaGerekli } from "@/lib/karsilama"
 import { kayitliAbone } from "@/lib/kayitliYer"
-import { KatmanGrubu, VektorHarita } from "@/lib/vektorHarita"
+import { haritaOlustur } from "@/lib/haritasiz"
+import { KatmanGrubu, type VektorHarita } from "@/lib/vektorHarita"
 import { basiliTut } from "./basiliTut"
 import { kayitliIgneler } from "./kayitliIgne"
 import { E, M, VARSAYILAN_MERKEZ, degisti, genis, motor } from "./depo"
@@ -59,7 +60,7 @@ export function haritaKur(el: HTMLElement) {
   acilis.k = son
   acilis.oynadi = !!gor
   const merkez = son ?? VARSAYILAN_MERKEZ
-  const map = new VektorHarita(el, {
+  const map = haritaOlustur(el, {
     merkez: [merkez.lat, merkez.lon],
     zoom: gor?.z || (son ? 13 : 11),
     minZoom: 4,

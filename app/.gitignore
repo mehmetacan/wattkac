@@ -24,5 +24,6 @@ dist-ssr
 *.sw?
 
 # E2E
+e2e-sonuc
 playwright-report
 test-results

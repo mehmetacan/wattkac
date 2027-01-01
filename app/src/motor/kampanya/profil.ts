@@ -113,6 +113,7 @@ export function normProfile(b: VeriBaglami, ham: unknown): Profil {
     const u = appNet(b, n)
     if (u && !uyg.includes(u.id)) uyg.push(u.id)
   }
+  const araclar = aracNorm(j.araclar)
   return {
     banka: secilen(
       j.banka,
@@ -120,9 +121,10 @@ export function normProfile(b: VeriBaglami, ham: unknown): Profil {
     ),
     ag: ag.filter(n => !appNet(b, n)),
     uyg,
-    arac: tek(j.arac, ARACLAR),
+    // Aracı kalmamış eski kayıtta marka da sayılmaz: sahip olunmayan markanın kampanyası eşleşmesin
+    arac: araclar.length ? tek(j.arac, ARACLAR) : "",
     il: metin(j.il, 40),
-    araclar: aracNorm(j.araclar),
+    araclar,
     agx: secilen(j.agx, tum).filter(n => !ag.includes(n)),
   }
 }

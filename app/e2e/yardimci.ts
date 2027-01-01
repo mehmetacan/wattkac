@@ -36,8 +36,29 @@ export function profilAraci(id: string, ad?: string) {
   return o
 }
 
+/** Harita altlığının sunucusu. Testler gerçek sunucuya gitmez. */
+export const ALTLIK = /tiles\.openfreemap\.org/
+/** Boş ama geçerli harita altlığı; kaynak yazısı gerçek altlıktaki gibi görünür. */
+const BOS_ALTLIK = {
+  version: 8,
+  sources: {
+    bos: {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: [] },
+      attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+    },
+  },
+  layers: [{ id: "bos", type: "line", source: "bos" }],
+}
+export async function altlikBos(page: Page) {
+  await page.route(ALTLIK, r => r.fulfill({ json: BOS_ALTLIK }))
+}
+/** Gerçek altlık: çizim süresini ve altlığın kesilmesini sınayan testler için. */
+export const altlikGercek = () => Promise.resolve()
+
 // Ana sitedeki profil kaydı (Araçlarım, kart, ağ, uygulama) ile gelen kullanıcı
-export async function profilliAc(page: Page, yol = "/rota/", ek: Record<string, unknown> = {}) {
+export async function profilliAc(page: Page, yol = "/rota/", ek: Record<string, unknown> = {}, altlik = altlikBos) {
+  await altlik(page)
   const profil = { v: 1, araclar: [profilAraci(TOGG)], ...ek }
   await page.addInitScript(p => {
     try {
@@ -93,8 +114,7 @@ export const uyeOl = (page: Page) => page.addInitScript(j => localStorage.setIte
 
 /** Haritayı döşemesiz açar ve istasyonlar yüklenene dek bekler; kurulum false ise ilk ziyaret (hızlı kurulum açılır). */
 export async function haritaAc(page: Page, yol = "/harita/", kurulum = true) {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
-  await page.route(/tiles\.openfreemap\.org/, r => r.fulfill({ json: { version: 8, sources: {}, layers: [] } }))
+  await altlikBos(page)
   if (kurulum)
     await page.addInitScript(() => {
       try {

@@ -1,6 +1,7 @@
 // Planı kuran işlemler: "Planla", güzergâh seçimi ve yolda yeniden planlama ("Yoldayım").
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { KOSULSUZ, rotaIstegiOku, rotaIstegiSil } from "@/lib/rotaIstegi"
+import { trDakika } from "@/lib/trSaat"
 import { guzergahYol, ilerle, profilli, yolHazirla, type Ayar, type Yol } from "@/motor/plan"
 import type { Arac, Veri, Yer } from "@/motor/veri"
 import { konumAl } from "./konum"
@@ -101,8 +102,7 @@ export function useYoldayim({ veri, yol, g, yolKoy, set, kosul, kosulSec, notTem
     g.setA(null)
     g.ara.koy(kalan)
     // Mola yeri geride kaldıysa ya da saati geçtiyse mola verilmiş sayılır
-    const simdi = new Date()
-    const saatGecti = (kosul.saat ?? Infinity) < simdi.getHours() * 60 + simdi.getMinutes()
+    const saatGecti = (kosul.saat ?? Infinity) < trDakika(Date.now())
     if (saatGecti || (kosul.yer && !kalan.includes(kosul.yer))) kosulSec({ ...KOSULSUZ, her: kosul.her })
     set({ s0: Math.max(5, sarj), t0: Date.now() })
     return ""
