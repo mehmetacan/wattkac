@@ -16,8 +16,9 @@ export function useYarimDetay() {
     const o = ozet.current
     if (!o) return
     const g = new ResizeObserver(() => {
+      // Aşağı yuvarlanır: kampanyaların ilk pikseli altta görünmez
       // Tam açıkken "Kampanyaları göster" gizlidir: yarım yükseklik düğmeyle birlikte ölçülür
-      if (genis() || M.s !== "full") yarimAyarla(Math.ceil(dkampa(E.sheet)))
+      if (genis() || M.s !== "full") yarimAyarla(Math.floor(dkampa(E.sheet)))
     })
     g.observe(o)
     return () => {

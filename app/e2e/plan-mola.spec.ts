@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { ac, soyle } from "./asistanYardim"
-import { durumYanitla, plan } from "./yardimci"
+import { ARALIK, durumYanitla, plan } from "./yardimci"
 
 // Rota planı açıkken Faz: söylenen şehir yola girer, istenen yemek yeri bütün güzergâhlarda aranır ve bedeli söylenir.
 
@@ -10,8 +10,8 @@ const secenek = (page: Page) => pencere(page).locator(".as-yolda li")
 const adlar = (page: Page) => plan(page).locator("[data-durak] h3").allInnerTexts()
 const hazir = (page: Page) => expect(plan(page).getByText("Gerçek sapmalar hesaplanıyor…")).toHaveCount(0)
 
-type Kayit = { a: number; o: number; z?: [string, number][]; n?: string }
-/** Günlük veriden bağımsız: Burger King yalnızca verilen çevredeki istasyonların yanındadır. */
+type Kayit = { a: number; o: number; z?: [string, number][]; n?: string; pr?: { dc: number } }
+/** Günlük veriden bağımsız: Burger King yalnızca verilen çevredeki istasyonların yanındadır; oralar pahalıdır, plan kendiliğinden durmaz. */
 async function burgerKing(page: Page, [lat, lon]: [number, number]) {
   await page.route("**/istasyonlar.json*", async r => {
     const v: { istasyonlar: Kayit[] } = await (await r.fetch()).json()
@@ -19,7 +19,9 @@ async function burgerKing(page: Page, [lat, lon]: [number, number]) {
       const diger = (s.z ?? []).filter(([k]) => k !== "burgerking")
       const orada = Math.hypot(s.a - lat, s.o - lon) < 0.08
       s.z = orada ? [["burgerking", 40], ...diger] : diger
-      if (orada) s.n = (s.n ?? "").replaceAll(/avm|outlet|mall/gi, "Tesis")
+      if (!orada) continue
+      s.n = (s.n ?? "").replaceAll(/avm|outlet|mall/gi, "Tesis")
+      s.pr = { dc: 29.9 }
     }
     await r.fulfill({ json: v })
   })
@@ -29,6 +31,10 @@ const KONYA: [number, number] = [37.89, 32.49]
 async function planAc(page: Page) {
   await page.clock.setFixedTime(new Date("2026-12-30T09:00:00+03:00"))
   await durumYanitla(page, "bos")
+  // Kampanyasız: indirimi olan ağ günden güne değişir, plan da onunla değişirdi
+  await page.route("**/kampanyalar.json*", r =>
+    r.fulfill({ json: { ...ARALIK, istasyonlar: [], bankalar: [], uygulamalar: [] } }),
+  )
   await ac(page)
   await soyle(pencere(page), "Antalya'dan Ankara'ya rota planla, şarjım %80")
   await expect(plan(page).locator("[data-durak]").first()).toBeVisible({ timeout: 20_000 })

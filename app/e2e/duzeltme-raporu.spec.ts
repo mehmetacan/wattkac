@@ -181,7 +181,8 @@ for (const [width, height] of [
     if (width >= 900) expect(await acikta(page, /^Yaklaştır$/)).toBe(true)
     await page.getByRole("button", { name: "Asistan: ne istediğini söyle" }).first().click()
     const metin = pencere(page).getByRole("textbox", { name: "Ne istiyorsun?" })
-    await expect(metin).toBeInViewport({ ratio: 1 })
+    // WebKit öğenin yerini ekran pikselinin altında yuvarlar: 1 yerine 0,9996 ölçülür
+    await expect(metin).toBeInViewport({ ratio: 0.999 })
     const pen = await kutu(pencere(page))
     for (const o of await pencere(page)
       .getByRole("button", { name: /istasyon|planla/ })

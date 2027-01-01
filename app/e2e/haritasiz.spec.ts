@@ -13,6 +13,7 @@ test.beforeEach(({ page }) =>
 test("harita çizilemeyince istasyon listesi ve ayrıntı çalışır", async ({ page }) => {
   const hatalar: string[] = []
   page.on("pageerror", e => hatalar.push(e.message))
+  await page.route(/electroop/, r => r.fulfill({ json: [], headers: { "access-control-allow-origin": "*" } }))
   await haritaAc(page)
   await expect(page.getByText(ILETI)).toBeVisible()
   await listeyiAc(page)
