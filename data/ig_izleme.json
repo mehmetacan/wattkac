@@ -516,7 +516,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "VOLTRUN",
-   "takipci": 10259
+   "takipci": 10260
   },
   "otowattcharging": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232191
+   "takipci": 232190
   },
   "qnb": {
    "goruldu": [],
