@@ -2383,8 +2383,9 @@
     "media/ig_adaylar/18101458652144264_2.jpg",
     "media/ig_adaylar/18101458652144264_3.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "mevcut",
+   "sonuc": "Derleme hesabı (kaynak değil). Astor'un 1 Ocak 2027'den itibaren DC 12,49 (liste 13,99'dan %10) / AC 9,89 TL/kWh fiyatı zaten veride: istasyonlar → astor own (kaynak @astorsarj resmi duyurusu 31 Aralık 2026 + astorsarj.com.tr Fiyatlandırma). Görselde ek bilgi yok (tarife kartı, istasyon haritası); yeni bilgi yok, değişiklik yapılmadı.",
+   "isleme": "2027-01-01T13:15:00+03:00"
   }
  ]
 }
