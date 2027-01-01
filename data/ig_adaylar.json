@@ -2211,8 +2211,9 @@
     "media/ig_adaylar/18234754264327827_5.jpg",
     "media/ig_adaylar/18234754264327827_6.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın şarj fiyatı karşılaştırması; kampanya değil, kaynak olamaz.",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "17910969795350104",
@@ -2227,8 +2228,9 @@
    "medya": [
     "media/ig_adaylar/17910969795350104_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yılbaşı kutlaması; kampanya bilgisi yok (metin ve görsel).",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "18200554579398377",
@@ -2243,8 +2245,9 @@
    "medya": [
     "media/ig_adaylar/18200554579398377_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın şarj fiyatı karşılaştırması; kampanya değil, kaynak olamaz.",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "18666833182002557",
@@ -2259,8 +2262,9 @@
    "medya": [
     "media/ig_adaylar/18666833182002557_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yılbaşı kutlaması; kampanya bilgisi yok (metin ve görsel).",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "17975937789213543",
@@ -2279,8 +2283,9 @@
     "media/ig_adaylar/17975937789213543_4.jpg",
     "media/ig_adaylar/17975937789213543_5.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "dogrulanamadi",
+   "sonuc": "GSM Şarj (gsmcharge) yılbaşı %30 (31.12 22:00 – 01.01 23:59, tüm istasyonlar) derleme hesabında; GSM Şarj resmi sitesi/hesabında duyuru bulunamadı (WebSearch). Kampanya bugün bitiyor; eklenmedi.",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "18117743036270089",
@@ -2295,8 +2300,9 @@
    "medya": [
     "media/ig_adaylar/18117743036270089_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Yılbaşı kutlaması; kampanya bilgisi yok (metin ve görsel).",
+   "isleme": "2027-01-01T07:40:00+03:00"
   },
   {
    "id": "18406199557161879",
