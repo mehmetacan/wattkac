@@ -19,9 +19,9 @@
     "tur": "resmi"
    }
   ],
-  "durum": "bekliyor",
-  "deneme": 0,
-  "hata": null,
+  "durum": "hata",
+  "deneme": 1,
+  "hata": "HTTP 400: The requested resource does not exist",
   "id": "garanti_0103_post",
   "tip": "karusel",
   "zaman": "2027-01-03T10:00:00+03:00",
