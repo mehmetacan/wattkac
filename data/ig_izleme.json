@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40233
+   "takipci": 40236
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -114,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9718
+   "takipci": 9719
   },
   "astorsarj": {
    "goruldu": [
@@ -187,7 +187,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16185
+   "takipci": 16186
   },
   "chargesquare": {
    "goruldu": [
@@ -230,7 +230,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38123
+   "takipci": 38124
   },
   "varrcomtr": {
    "goruldu": [
@@ -396,7 +396,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190107
+   "takipci": 190111
   },
   "aksasarj": {
    "goruldu": [
@@ -488,7 +488,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32377
+   "takipci": 32380
   },
   "esarj": {
    "goruldu": [
@@ -510,7 +510,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23730
+   "takipci": 23729
   },
   "voltrunnet": {
    "goruldu": [
@@ -555,7 +555,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1949
+   "takipci": 1950
   },
   "5_bessarj": {
    "goruldu": [
@@ -645,7 +645,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9093
+   "takipci": 9094
   },
   "ksarj.tr": {
    "goruldu": [
@@ -716,7 +716,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232198
+   "takipci": 232194
   },
   "qnb": {
    "goruldu": [],
