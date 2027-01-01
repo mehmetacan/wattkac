@@ -38,13 +38,14 @@
     "17975937789213543",
     "18406199557161879",
     "18104876120394653",
-    "18354204517255776"
+    "18354204517255776",
+    "17953876287067100"
    ],
    "son_kontrol": "2027-01-01",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40165
+   "takipci": 40166
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -176,7 +177,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16171
+   "takipci": 16173
   },
   "chargesquare": {
    "goruldu": [
@@ -219,7 +220,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38108
+   "takipci": 38109
   },
   "varrcomtr": {
    "goruldu": [
@@ -385,7 +386,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190085
+   "takipci": 190084
   },
   "aksasarj": {
    "goruldu": [
@@ -475,7 +476,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32338
+   "takipci": 32340
   },
   "esarj": {
    "goruldu": [
