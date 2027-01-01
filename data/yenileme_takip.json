@@ -1447,7 +1447,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: 'Kampanya 31 Aralık 2026 saat 23:59'da sona erer.' Ocak dönemi yok (liste sayfasında da yok).",
+   "sonuc": "Kullanıcı 1 Ocak 2027'de Otopriz uygulamasında kontrol etti: görünen kampanyalar doğum günü, Favori İstasyon ve yılbaşı; seçili istasyon %30 yok. Takip sürüyor.",
    "ust": {
     "id": "otopriz",
     "name": "Otopriz",
@@ -1950,7 +1950,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: 'Kampanya 18 Eylül – 31 Aralık 2026 tarihleri arasında geçerlidir.' Uzatma yok.",
+   "sonuc": "Kullanıcı 1 Ocak 2027'de Otopriz uygulamasında kontrol etti: görünen kampanyalar doğum günü, Favori İstasyon ve yılbaşı; Obilet kampanyası sayılmadı. Takip sürüyor.",
    "ust": {
     "id": "otopriz",
     "name": "Otopriz",
