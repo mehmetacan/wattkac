@@ -2483,9 +2483,9 @@
    "ilgili": "istasyon:shell",
    "kurum": "Shell Recharge",
    "bitti": "2026-12-31",
-   "durum": "bekliyor",
+   "durum": "yenilendi",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: sayfada fiyat ya da tarih yok (yalnızca başlık); Ocak gece tarifesi resmi sayfada doğrulanamadı.",
+   "sonuc": "Kullanıcı 1 Ocak 2027'de Shell Recharge uygulamasında kontrol etti: gece tarifesi devam ediyor. Bitiş tarihi ve Ocak fiyat aralığı bildirilmedi; istasyon fiyatları Aralık listesinden. Veriye geri eklendi.",
    "ust": {
     "id": "shell",
     "name": "Shell Recharge",
