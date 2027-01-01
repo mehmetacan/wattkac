@@ -101,7 +101,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9698
+   "takipci": 9697
   },
   "astorsarj": {
    "goruldu": [
@@ -382,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190089
+   "takipci": 190088
   },
   "aksasarj": {
    "goruldu": [
@@ -494,7 +494,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23725
+   "takipci": 23726
   },
   "voltrunnet": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232190
+   "takipci": 232189
   },
   "qnb": {
    "goruldu": [],
