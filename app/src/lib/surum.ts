@@ -6,8 +6,17 @@ const YENILEME_ARASI_MS = 60_000
 /** Kampanya ve fiyatlar açılışta bir kez alınır: gün değişince ya da bu süre geçince eskimiş sayılır. */
 const VERI_OMRU_MS = 6 * 3600e3
 
-/** Sayfayı yeniler; aynı dakikada ikinci kez yenilemez (döngüye girmez). Yenilenmediyse false. */
+/** Başka sayfaya geçiş başladıktan sonra bu süre yenilenmez; navigasyon uygulaması açıldıysa sayfa kalır, süre sonunda normale döner. */
+const GECIS_MS = 10_000
+let gecis = -GECIS_MS
+addEventListener("beforeunload", () => (gecis = performance.now()))
+
+/**
+ * Sayfayı yeniler; aynı dakikada ikinci kez yenilemez (döngüye girmez). Yenilenmediyse false.
+ * Sayfadan çıkılıyorsa yenilemez: Safari ve Firefox süren indirmeleri keser, yenileme de kullanıcının geçişini iptal ederdi.
+ */
 export function birKezYenile() {
+  if (performance.now() - gecis < GECIS_MS) return false
   const ANAHTAR = "wk.parcaYenile"
   try {
     if (Date.now() - (Number(sessionStorage.getItem(ANAHTAR)) || 0) < YENILEME_ARASI_MS) return false
