@@ -40,13 +40,14 @@
     "18104876120394653",
     "18354204517255776",
     "17953876287067100",
-    "17877355416643370"
+    "17877355416643370",
+    "18096028427244752"
    ],
    "son_kontrol": "2027-01-01",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40198
+   "takipci": 40202
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -83,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27679
+   "takipci": 27681
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -113,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9705
+   "takipci": 9707
   },
   "astorsarj": {
    "goruldu": [
@@ -329,7 +330,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12322
+   "takipci": 12323
   },
   "otopriz": {
    "goruldu": [
@@ -351,7 +352,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "OtoPriz",
-   "takipci": 7111
+   "takipci": 7113
   },
   "voltrun": {
    "goruldu": [],
@@ -484,7 +485,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32361
+   "takipci": 32363
   },
   "esarj": {
    "goruldu": [
@@ -551,7 +552,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1947
+   "takipci": 1948
   },
   "5_bessarj": {
    "goruldu": [
@@ -662,7 +663,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1520
+   "takipci": 1521
   },
   "beefullcom": {
    "goruldu": [
@@ -712,7 +713,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232175
+   "takipci": 232174
   },
   "qnb": {
    "goruldu": [],
