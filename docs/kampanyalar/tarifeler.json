@@ -12,7 +12,7 @@
         "max": 14.9
       },
       "kaynak": "https://esarj.com/fiyatlandirma",
-      "kontrol": "2026-12-13",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "not": "KDV dahil. DC fiyatı lokasyona göre değişiyor; güncel fiyat Eşarj uygulamasında."
     },
@@ -26,9 +26,9 @@
         "max": 13.99
       },
       "kaynak": "https://astorsarj.com.tr/",
-      "kontrol": "2026-11-15",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
-      "not": "Liste fiyatı AC 9,89 / DC 13,99 TL/kWh (kullanıcı Astor uygulamasından bildirdi, 15 Kasım 2026). DİKKAT: astorsarj.com.tr 'Fiyatlandırma' bölümündeki AC 8,99 / DC 10,90, uygulamayı güncelleyenlere kampanya fiyatıdır (kampanyalar.json → astor own, 31 Aralık 2026'ya uzatıldı); liste fiyatı olarak yazılmaz."
+      "not": "2026 liste fiyatı AC 9,89 / DC 13,99 TL/kWh. 1 Ocak 2027'den itibaren DC 12,49: astorsarj.com.tr Fiyatlandırma bölümü (AC 9,89 / DC 12,49, 1 Ocak 2027) ve kullanıcının uygulama kontrolü; indirimli fiyat kampanyalar.json → astor own kaydından uygulanır, burada liste fiyatı durur."
     },
     "Trugo": {
       "ac": {
@@ -40,7 +40,7 @@
         "max": 14.98
       },
       "kaynak": "https://trugo.com.tr/price",
-      "kontrol": "2026-12-13",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "not": "AC tüm istasyonlarda 9,95; DC 14,98 TL/kWh. Duyurudaki seçili istasyonlarda DC 12 TL/kWh (https://trugo.com.tr/individual/news/secili-istasyonlarda-12-tl-kwh); istasyon bazlı fiyat haritada gösterilir."
     },
@@ -53,10 +53,10 @@
         "min": 13.9,
         "max": 13.9
       },
-      "kaynak": "https://www.voltrun.com/voltrun-uyelik-tarife/",
-      "kontrol": "2026-12-13",
+      "kaynak": "https://www.voltrun.com/tr/tarifeler",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
-      "not": "Tüm istasyonlarda tek fiyat. Kaynak: Voltrun mobil uygulaması (12 Kasım 2026'da site sahibi kontrol etti). Resmi tarife sayfası bot doğrulaması istediği için otomatik okunamıyor; sayfa açılırsa günlük tarama oradan doğrular."
+      "not": "Tüm istasyonlarda tek fiyat: AC 10,90, DC 13,90 TL/kWh (ağın resmi Tarifeler sayfası, 1 Ocak 2027). İşgaliye AC 1,50, DC 5 TL/dk."
     },
     "Otopriz": {
       "ac": {
@@ -68,7 +68,7 @@
         "max": 13.9
       },
       "kaynak": "https://otopriz.com.tr/uyelik-ve-tarifeler",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-01-20",
       "not": "KDV dahil. İstasyon bazlı güncel fiyat Otopriz uygulamasında."
     },
@@ -82,7 +82,7 @@
         "max": 14.49
       },
       "kaynak": "https://ovolt.com.tr/tarifeler",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "not": "Sayfa geçerlilik tarihi vermiyor; DC fiyat lokasyona göre değişiyor."
     },
@@ -125,7 +125,7 @@
         "max": 14.49
       },
       "kaynak": "https://www.watmobilite.com/cozumler/kamusal-alanlar#guncel-fiyat-ve-tarifeler",
-      "kontrol": "2026-12-13",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-10-08",
       "not": "Fiyat lokasyona göre değişiyor; güncel tarife mobil uygulamada. Sayfanın tarih bilgileri tutarsız olabilir."
     },
@@ -147,7 +147,7 @@
         "max": 16.49
       },
       "kaynak": "https://zes.net/tr/fiyatlandirma",
-      "kontrol": "2026-12-13",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "zes"
@@ -161,7 +161,7 @@
         "max": 14.9
       },
       "kaynak": "https://www.enyakit.com.tr/ucretlendirme",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "EN YAKIT"
@@ -178,7 +178,7 @@
         "max": 13.5
       },
       "kaynak": "https://www.oncharge.com.tr/fiyatlar",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-10-30",
       "adlar": [
         "oncharge"
@@ -195,7 +195,7 @@
         "max": 15.49
       },
       "kaynak": "https://www.oto-jet.com.tr/fiyatlarimiz",
-      "kontrol": "2026-12-28",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Otojet"
@@ -212,7 +212,7 @@
         "max": 14.9
       },
       "kaynak": "https://dcharge.com.tr/tarifeler",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "D-Charge"
@@ -229,7 +229,7 @@
         "max": 12
       },
       "kaynak": "https://www.zeplinenerji.com",
-      "kontrol": "2026-12-18",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ZEPLİN CAR rental"
@@ -245,7 +245,7 @@
         "max": 15.49
       },
       "kaynak": "https://tuncmatikcharge.com/fiyatlar/",
-      "kontrol": "2026-12-28",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "tunçmatik"
@@ -261,7 +261,7 @@
         "max": 13.99
       },
       "kaynak": "https://beefull.com/tarifeler/elektrikli-arac-tarifesi/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "beefull"
@@ -278,7 +278,7 @@
         "max": 13.99
       },
       "kaynak": "https://www.aksasarj.com.tr/ucretler",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-08-07",
       "adlar": [
         "AKSA ŞARJ"
@@ -295,7 +295,7 @@
         "max": 13.99
       },
       "kaynak": "https://mkssarj.com/tarife",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-04-11",
       "adlar": [
         "MKS-ŞARJ"
@@ -312,7 +312,7 @@
         "max": 12.5
       },
       "kaynak": "https://www.mig-go.com",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-02-19",
       "adlar": [
         "MİGGO",
@@ -330,7 +330,7 @@
         "max": 13.9
       },
       "kaynak": "https://nevasarj.com/sayfalar/istasyonlarimiz/arac-sarj-ac-dc-kwh-fiyat-tarifeleri.html",
-      "kontrol": "2026-12-28",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-02-17",
       "adlar": [
         "NEVA ŞARJ"
@@ -347,7 +347,7 @@
         "max": 14.9
       },
       "kaynak": "https://www.varr.com.tr",
-      "kontrol": "2026-12-01",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "varr TM"
@@ -364,7 +364,7 @@
         "max": 13.49
       },
       "kaynak": "https://www.isarj.com/tarifeler/",
-      "kontrol": "2026-12-28",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "i-şarj"
@@ -398,7 +398,7 @@
         "max": 13.99
       },
       "kaynak": "https://sarjon.com.tr/fiyatlar/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ŞARJON"
@@ -415,7 +415,7 @@
         "max": 13.4
       },
       "kaynak": "https://www.adze.com/tr/fiyat-tarifesi",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ADZE"
@@ -432,7 +432,7 @@
         "max": 13.49
       },
       "kaynak": "https://lumicle.com.tr/tarifelerimiz/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "LUMİCLE"
@@ -449,7 +449,7 @@
         "max": 13.49
       },
       "kaynak": "https://torasarj.com/fiyatlar/",
-      "kontrol": "2026-12-28",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "TORA",
@@ -468,7 +468,7 @@
         "max": 15.99
       },
       "kaynak": "https://www.efish.com.tr/tr/fiyatlandirma/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-10-21",
       "adlar": [
         "efish"
@@ -543,7 +543,7 @@
         "max": 13.49
       },
       "kaynak": "https://cv-charging.com/tr/arac-sarj-tarifeleri",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "CV Şarj",
@@ -564,7 +564,7 @@
         "max": 13.88
       },
       "kaynak": "https://acropolsarj.com/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ACROPOL",
@@ -583,7 +583,7 @@
         "max": 11.65
       },
       "kaynak": "https://ksarj.com/fiyatlandirma/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "K-ŞARJ",
@@ -618,7 +618,7 @@
         "max": 13.95
       },
       "kaynak": "https://onizsarj.com/tr/fiyat-tarifesi",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-11-23",
       "adlar": [
         "önizşarj"
@@ -635,7 +635,7 @@
         "max": 13.45
       },
       "kaynak": "https://wattarya.com/tarifeler",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Wattarya"
@@ -669,7 +669,7 @@
         "max": 14.99
       },
       "kaynak": "https://sarjtak.com/fiyat-tarifesi",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ŞARJTAK"
@@ -686,7 +686,7 @@
         "max": 13.9
       },
       "kaynak": "https://getacharge.com.tr/fiyatlar/",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "getacharge",
@@ -721,7 +721,7 @@
         "max": 12.75
       },
       "kaynak": "https://sarjstart.com/Fiyatlandirma",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ŞARJSTART"
@@ -737,7 +737,7 @@
         "max": 12.9
       },
       "kaynak": "https://usarj.com.tr/fiyat-tarifesi",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "U-ŞARJ",
@@ -755,7 +755,7 @@
         "max": 12.9
       },
       "kaynak": "https://www.biogreen.com.tr/tr/ucretlendirme",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "biogreen",
@@ -773,7 +773,7 @@
         "max": 12.9
       },
       "kaynak": "https://www.gotedygo.com/fiyatarifeleri",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "gotedygo",
@@ -792,7 +792,7 @@
         "max": 13.9
       },
       "kaynak": "https://asplussarj.com/fiyatlar",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ASPLUS",
@@ -845,7 +845,7 @@
         "max": 13
       },
       "kaynak": "https://kessarj.com/fiyat-ve-tarifeler",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "KES",
@@ -863,7 +863,7 @@
         "max": 15.99
       },
       "kaynak": "https://www.ronesanscharger.com/#tarifeler",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "RÖNESANS CHARGER",
@@ -881,7 +881,7 @@
         "max": 9.49
       },
       "kaynak": "https://checkpoint.com.tr/fiyatlandirma",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-03-01",
       "adlar": [
         "CheckPoint"
@@ -898,7 +898,7 @@
         "max": 12.9
       },
       "kaynak": "https://sepascharge.com/sarj-ucretleri",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-05-08",
       "adlar": [
         "Sepaş Akıllı Çözümler Anonim",
@@ -917,7 +917,7 @@
         "max": 12.99
       },
       "kaynak": "https://hizzlan.com/ucretlendirme-ve-tarifeler",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "HIZZLAN Charge N'Drive",
@@ -934,7 +934,7 @@
         "max": 15.9
       },
       "kaynak": "https://5sarj.com/tr/fiyatlandirma",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "5 Şarj",
@@ -969,7 +969,7 @@
         "max": 14.9
       },
       "kaynak": "https://aostechnology.com.tr/anasayfa-2/",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-04-18",
       "adlar": [
         "AOSTECHNOLOGY",
@@ -988,7 +988,7 @@
         "max": 12.8
       },
       "kaynak": "https://ekaenerjiteknoloji.com.tr/sarj/fiyat",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-08-27",
       "adlar": [
         "EKA Enerji",
@@ -1028,7 +1028,7 @@
         "max": 13.39
       },
       "kaynak": "https://toger.co/pricing",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "TOGER",
@@ -1048,7 +1048,7 @@
         "max": 12.49
       },
       "kaynak": "https://sarj.360enerji.com.tr/tarifeler/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-12-17",
       "adlar": [
         "360° ENERJİ",
@@ -1068,7 +1068,7 @@
         "max": 12.4
       },
       "kaynak": "https://voltgo.com.tr/voltgo-tarife/",
-      "kontrol": "2026-12-25",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Voltgo",
@@ -1087,7 +1087,7 @@
         "max": 12.5
       },
       "kaynak": "https://www.epsis.net/elektrikli-arac-sarj-tarifeleri",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-03-04",
       "adlar": [
         "EPSIS Emobility",
@@ -1127,7 +1127,7 @@
         "max": 11.99
       },
       "kaynak": "https://www.petrolofisi.com.tr/urun-ve-hizmetler/e-power",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Petrol Ofisi e-POWER",
@@ -1164,7 +1164,7 @@
         "max": 12.99
       },
       "kaynak": "https://pgdenerji.com/fiyatlandirma",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Plug&drive",
@@ -1182,7 +1182,7 @@
         "max": 10
       },
       "kaynak": "https://cnssolarsarj.com/tarife.php",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "CNS Solar ŞARJ",
@@ -1200,7 +1200,7 @@
         "max": 12.99
       },
       "kaynak": "https://tripy.mobi/en/tripy-charge/pricing/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Tripy",
@@ -1218,7 +1218,7 @@
         "max": 14.99
       },
       "kaynak": "https://ekosmobility.com/fiyatlandirma/",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "EKOS",
@@ -1236,7 +1236,7 @@
         "max": 14.98
       },
       "kaynak": "https://qcharge.io/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Q Charge",
@@ -1255,7 +1255,7 @@
         "max": 14.98
       },
       "kaynak": "https://www.fixcharge.io/fiyatlar",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "fixcharge",
@@ -1273,7 +1273,7 @@
         "max": 12.7
       },
       "kaynak": "https://greendrive.com.tr/tarifeler",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Greendrive"
@@ -1290,7 +1290,7 @@
         "max": 12.99
       },
       "kaynak": "https://enhsarj.com/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "CLIXOLAR",
@@ -1308,7 +1308,7 @@
         "max": 15.99
       },
       "kaynak": "https://e4sarj.com.tr/#tarifeler-ve-ucretler",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "E4 ŞARJ"
@@ -1325,7 +1325,7 @@
         "max": 10.99
       },
       "kaynak": "https://avrupasarj.com/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "AVRUPA ŞARJ"
@@ -1342,7 +1342,7 @@
         "max": 13.99
       },
       "kaynak": "https://geldol.com/tarifelerimiz/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-03-18",
       "adlar": [
         "GEL DOL",
@@ -1360,7 +1360,7 @@
         "max": 12.95
       },
       "kaynak": "https://arconasarj.com/tarife",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "AARCONA",
@@ -1426,7 +1426,7 @@
         "max": 13.6
       },
       "kaynak": "https://powerelektronik.com.tr/arac-sarj-fiyat-tarifeleri",
-      "kontrol": "2026-12-22",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "POWER ELEKTRONİK SANAYİ VE T",
@@ -1478,7 +1478,7 @@
         "max": 14.49
       },
       "kaynak": "https://ekosarj.com/sarj-agi-tarifeleri/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-05-24",
       "adlar": [
         "ekoşarj en ekonomik, en ekol",
@@ -1497,7 +1497,7 @@
         "max": 11
       },
       "kaynak": "https://www.electrise.com.tr/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Electrise"
@@ -1514,7 +1514,7 @@
         "max": 13.99
       },
       "kaynak": "https://dogusdijitalenerji.com/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Doğuş Dijital Enerji",
@@ -1549,7 +1549,7 @@
         "max": 12.49
       },
       "kaynak": "https://verdepuntoenerji.com/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ar armaksis ar verdepunto",
@@ -1567,7 +1567,7 @@
         "max": 11.9
       },
       "kaynak": "https://www.ecoboxsarj.com/tarifeler",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ECOBOX"
@@ -1584,7 +1584,7 @@
         "max": 13.79
       },
       "kaynak": "https://evccharge.com/",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "EVC CHARGE"
@@ -1601,12 +1601,12 @@
         "max": 12.98
       },
       "kaynak": "https://www.bladeco.com.tr/tarifeler/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "BLADECO"
       ],
-      "not": "AC 9,98, DC 12,98 TL/kWh (sayfadaki AC/DC fiyat göstergesi, 22 Aralık 2026; önceki 8,98 / 11,98; sayfada geçerlilik tarihi yok). KDV belirtilmemiş."
+      "not": "AC 9,98, DC 12,98 TL/kWh (sayfadaki AC/DC fiyat göstergesi, 1 Ocak 2027; sayfada geçerlilik tarihi yok). KDV belirtilmemiş. 1 Ocak 2027'den itibaren AC'de de şarj bitince işgaliye: ilk 15 dk ücretsiz, sonra 6 TL/dk (en çok 600 TL); DC'de 12 TL/dk (en çok 1.200 TL)."
     },
     "Pilstop": {
       "ac": {
@@ -1618,7 +1618,7 @@
         "max": 14.98
       },
       "kaynak": "https://pilstop.com/fiyatlandirma/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "PİLSTOP"
@@ -1635,7 +1635,7 @@
         "max": 10.95
       },
       "kaynak": "https://3asarj.com/uyelik-ve-tarifeler/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "3a",
@@ -1653,7 +1653,7 @@
         "max": 12.9
       },
       "kaynak": "https://aktifsarj.com/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": "2026-10-08",
       "adlar": [
         "AKTİF ŞARJ"
@@ -1670,7 +1670,7 @@
         "max": 13.5
       },
       "kaynak": "https://www.enerturk.com/sarj/uyelik-tarifeler/",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "RHG Enertürk",
@@ -1689,7 +1689,7 @@
         "max": 14.99
       },
       "kaynak": "https://www.arsimaenerji.com/tarifeler.html",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ARSİMA"
@@ -1706,7 +1706,7 @@
         "max": 11
       },
       "kaynak": "https://karkinenerji.com.tr/guncel-sarj-fiyatlari/",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "ACROBAT",
@@ -1724,7 +1724,7 @@
         "max": 13.99
       },
       "kaynak": "https://tam-sarj.com/tarifeler/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "TAMŞARJ",
@@ -1742,7 +1742,7 @@
         "max": 13.0
       },
       "kaynak": "https://gezcarenerji.com/fiyatlarimiz",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "GezCar",
@@ -1760,7 +1760,7 @@
         "max": 12.9
       },
       "kaynak": "https://sarjed.com/tarifeler",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "şarjed Park",
@@ -1778,7 +1778,7 @@
         "max": 12.9
       },
       "kaynak": "https://www.powerpay.com.tr/",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "powerpay by metropolcard",
@@ -1813,7 +1813,7 @@
         "max": 15.95
       },
       "kaynak": "https://obisarj.com/tarifeler/",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "Obişarj"
@@ -1848,7 +1848,7 @@
         "max": 9.9
       },
       "kaynak": "https://porty.tech/tr/porty-nedir/elektrikli-arac-sarj-istasyonu",
-      "kontrol": "2026-12-26",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "porty",
@@ -1867,7 +1867,7 @@
         "max": 14.98
       },
       "kaynak": "https://kofteciyusufsarj.com/fiyat",
-      "kontrol": "2026-12-24",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "KÖFTECİ YUSUF"
@@ -1884,7 +1884,7 @@
         "max": 13.64
       },
       "kaynak": "https://wattreise.com/tr/fiyatlar",
-      "kontrol": "2026-12-23",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "WATTREISE"
@@ -2149,7 +2149,7 @@
         "max": 11.9
       },
       "kaynak": "https://www.zeyenerji.com.tr/tarifeler.html",
-      "kontrol": "2026-12-27",
+      "kontrol": "2027-01-01",
       "gecerlilik": null,
       "adlar": [
         "GREEN SCIENCE",
