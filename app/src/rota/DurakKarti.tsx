@@ -9,7 +9,7 @@ import { ZINCIR, cevreEmoji } from "@/lib/cevre"
 import { pretty } from "@/lib/metin"
 import { cn } from "@/lib/utils"
 import { DURUM_YAZI, durum, durumAg, durumDinle, durumSurumu } from "@/motor/durum"
-import { at, avmAcik, avmMi, avmTxt } from "@/motor/plan"
+import { at, avmKapali, avmTxt } from "@/motor/plan"
 import type { Alt, Durak, Enerji } from "@/motor/plan"
 import type { Istasyon } from "@/motor/veri"
 import { farkYazisi, gucYazisi, sapmaYazisi } from "./metin"
@@ -122,11 +122,12 @@ function Alternatifler({
 
 function Uyarilar({ z }: { z: Durak }) {
   const s = z.x.s
+  const avm = avmTxt(s, z.var_t)
   return (
     <>
-      {avmMi(s) && (
-        <Badge variant="secondary" className={cn("w-fit", !avmAcik(z.var_t, z.cik_t) && "bg-warn-soft text-warn")}>
-          {avmTxt(z.var_t)}
+      {avm && (
+        <Badge variant="secondary" className={cn("w-fit", avmKapali(s, z.var_t, z.cik_t) && "bg-warn-soft text-warn")}>
+          {avm}
         </Badge>
       )}
       {s.ariza > 0 && (

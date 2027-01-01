@@ -23,6 +23,8 @@ import { oturumdakiUye } from "./hesap.js"
 import { govdeYaDa, json, kisiSiniriAsildi, temiz } from "./ortak.js"
 
 const METIN_EN_COK = 400
+/** Cümle ve önceki beş cümle; Türkçe harfler iki bayt tutar. */
+const GOVDE_EN_COK = 8000
 const hata = (kod, durum) => ({ hata: kod, durum })
 
 /** Yapay zekânın komutu: {komut, kaynak} ya da {hata, durum}. */
@@ -133,7 +135,7 @@ async function komutYaniti(request, env, ctx, { metin: soz, b, bas, uye }) {
 /** Üyenin geçerli sözü: {metin, b, uye}; kabul edilmiyorsa {ret: yanıt}. */
 async function sozAl(request, env) {
   if (!env.AI || !env.DB) return { ret: hataYaz("kapali", 503) }
-  const b = await govdeYaDa(request, 4000)
+  const b = await govdeYaDa(request, GOVDE_EN_COK)
   const metin = temiz(b?.metin, METIN_EN_COK)
   if (metin.length < 3) return { ret: json({ ok: false, hata: "metin" }, 400) }
   if (await kisiSiniriAsildi(env.OLAY_KISI, request, "asistan-yerel")) return { ret: hataYaz("sinir", 429) }

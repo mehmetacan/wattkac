@@ -6,6 +6,7 @@ import type { Ayar, Durum, Plan, SapC, Tur, Yol } from "@/motor/plan"
 import type { Arac, Istasyon, Veri } from "@/motor/veri"
 import { yerMaskesi } from "@/lib/cevre"
 import { KOSULSUZ, rotaIstegiOku, type Kosul } from "@/lib/rotaIstegi"
+import { trGunBasi } from "@/lib/trSaat"
 
 /** Haritadan eklenen (zorla) ve plandan çıkarılan (haric) istasyonlar. */
 export type Secim = { zorla: Set<string>; haric: Set<string> }
@@ -98,7 +99,7 @@ const GUN_MS = 86_400_000
 /** Söylenen mola saatinin bu yolculuktaki anı; geçtiyse ertesi gün. */
 function molaAni(dk: number | undefined, t0: number) {
   if (dk === undefined) return undefined
-  const t = new Date(t0).setHours(0, dk, 0, 0)
+  const t = trGunBasi(t0) + dk * 60_000
   return t < t0 ? t + GUN_MS : t
 }
 

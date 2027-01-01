@@ -5,11 +5,14 @@ import { ortam, uye } from "./yardimci.mjs"
 
 const AI = { run: () => Promise.reject(new Error("testte yapay zekâ yok")) }
 const env = ortam({ AI })
-async function sor(metin, s = 3, plan = true) {
+async function sor(metin, s = 3, plan = true, ek = {}) {
+  const body = JSON.stringify({ metin, s, plan, ...ek })
+  // Tarayıcı gövdenin boyunu bayt olarak bildirir
+  const headers = { ...(await uye(env)), "content-length": String(Buffer.byteLength(body)) }
   const r = new Request("http://localhost/api/asistan", {
     method: "POST",
-    headers: await uye(env),
-    body: JSON.stringify({ metin, s, plan }),
+    headers,
+    body,
   })
   return (await (await asistanIstek(r, null, env)).json()).komut
 }
@@ -51,6 +54,12 @@ describe("plan açıkken", () => {
     expect((await sor("dominosta durmak istiyorum")).birDurakta).toEqual(["dominos"])
     expect((await sor("yakınımdaki DC istasyonlar")).niyet).toBe("SEARCH_NEARBY")
     expect((await sor("ilk durağı değiştir")).niyet).toBe("REPLACE_STATION")
+  })
+
+  test("uzun süren konuşmanın önceki sözleri isteği geçersiz kılmaz", async () => {
+    // Türkçe harf iki bayttır: en uzun beş söz dört bin baytı geçer
+    const once = Array.from({ length: 5 }, () => "ş".repeat(400))
+    expect((await sor("ne zaman varırım", 3, true, { once })).niyet).toBe("PLAN_INFO")
   })
 
   test("önceki istemci ve plansız harita yeni niyetleri almaz", async () => {

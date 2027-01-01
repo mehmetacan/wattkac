@@ -1,6 +1,7 @@
 // Her sayfanın ortak başlangıcı: yakınlaştırma kısıtı, service worker, kullanım sayacı ve React kökü.
 import { StrictMode, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
+import { HataSiniri } from "@/components/HataSiniri"
 import { olayBasla } from "./olay"
 import { birKezYenile, surumIzle } from "./surum"
 
@@ -54,5 +55,10 @@ export function sayfaAc(icerik: ReactNode) {
   surumIzle()
   olayBasla()
   const kok = document.getElementById("root")
-  if (kok) createRoot(kok).render(<StrictMode>{icerik}</StrictMode>)
+  if (kok)
+    createRoot(kok).render(
+      <StrictMode>
+        <HataSiniri>{icerik}</HataSiniri>
+      </StrictMode>,
+    )
 }

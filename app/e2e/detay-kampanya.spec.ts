@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { dursun, haritaAc, kampanyaliAc, kesin, kutu, mobil } from "./yardimci"
+import { altlikBos, dursun, haritaAc, kampanyaliAc, kesin, kutu, mobil } from "./yardimci"
 
 // İstasyon detayı (kullanıcı kararı, 20 Aralık 2026): yol tarifi sağda hata bildirin altında; "Kampanyaları göster"
 // pencereyi tam açar ve kampanyaları "Kampanyalar" başlığıyla başa getirir. Telefonda yarım pencere bu düğmenin altında biter (yarım öğe yok).
@@ -54,7 +54,7 @@ async function kontrast(l: Locator) {
 }
 
 test("yakındaki restoran ve kafelerin mesafesi okunur", async ({ page }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
   type Kayit = { i: string; b?: string; z?: [string, number][] }
   const { istasyonlar }: { istasyonlar: Kayit[] } = await (await page.request.get("/istasyonlar.json")).json()

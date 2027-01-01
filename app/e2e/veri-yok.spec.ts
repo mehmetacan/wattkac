@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import { ac as asistanAc } from "./asistanYardim"
 import { AGRI, basla, yolda } from "./doguYardim"
-import { haritaAc, listeyiAc } from "./yardimci"
+import { ALTLIK, altlikBos, haritaAc, listeyiAc } from "./yardimci"
 
 // Sayfa, veri dosyası ve harita altlığı ayrı ayrı erişilemez olabilir (27 Aralık 2026, test paketi):
 // ağ hatası "istasyon yok" diye okunmaz, altlık yokken liste kullanılır, verinin tarihi görünür.
@@ -15,23 +15,23 @@ const karosuz = async (page: Page) => {
 test("istasyon dosyası alınamazsa hata yazar, “istasyon yok” demez; yeniden deneyince liste gelir", async ({
   page,
 }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.abort())
+  await page.route(ALTLIK, r => r.abort())
   await karosuz(page)
   await expect(page.locator("#mapmsg")).toContainText("İstasyon verisi alınamadı", { timeout: 25_000 })
   await expect(page.locator("#v-harita")).not.toContainText(/istasyon yok|0 istasyon/)
   await page.unroute("**/istasyonlar.json*")
-  await page.getByRole("button", { name: "Tekrar dene" }).click()
+  await page.locator("#mapmsg").getByRole("button", { name: "Tekrar dene" }).click()
   await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
 })
 
 test("açılışta kampanya ve istasyon alınamazsa yeniden deneyince kampanyalar da yüklenir", async ({ page }) => {
-  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+  await altlikBos(page)
   await page.route("**/kampanyalar.json*", r => r.fulfill({ status: 503, body: "" }))
   await karosuz(page)
   await expect(page.locator("#mapmsg")).toContainText("İstasyon verisi alınamadı", { timeout: 25_000 })
   await page.unroute("**/kampanyalar.json*")
   await page.unroute("**/istasyonlar.json*")
-  await page.getByRole("button", { name: "Tekrar dene" }).click()
+  await page.locator("#mapmsg").getByRole("button", { name: "Tekrar dene" }).click()
   await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
   await listeyiAc(page)
   await expect(page.locator('.stn [aria-label*="kampanyası"]').first()).toBeVisible()
@@ -39,8 +39,8 @@ test("açılışta kampanya ve istasyon alınamazsa yeniden deneyince kampanyala
 
 test("harita altlığı gelmezse liste ve istasyon ayrıntısı çalışır, verinin tarihi görünür", async ({ page }) => {
   await haritaAc(page)
-  await page.unroute(/tile\.openstreetmap\.org/)
-  await page.route(/tile\.openstreetmap\.org/, r => r.abort())
+  await page.unroute(ALTLIK)
+  await page.route(ALTLIK, r => r.abort())
   await page.reload()
   await expect(page.locator("#sh-h")).toContainText(/[1-9]\d* istasyon/)
   await expect(page.locator("#v-harita .atif")).toContainText(/\d{1,2} \p{L}+ \d{4}|\d{2}\.\d{2}\.\d{4}/u)

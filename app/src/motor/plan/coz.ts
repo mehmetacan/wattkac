@@ -2,7 +2,7 @@
 // "ucuz" planda maliyet TL ağırlıklı, "hızlı" planda dakika ağırlıklı.
 import { yerMaskesi } from "@/lib/cevre"
 import { mesafe } from "@/lib/konum"
-import { avmAcik, avmMi } from "./avm"
+import { avmKapali, avmSaatli } from "./avm"
 import { at, net, sure, tepe, tt } from "./enerji"
 import { MOLA, type Aday, type Alt, type Durak, type Durum, type Plan, type Tur } from "./tipler"
 
@@ -286,13 +286,12 @@ export function molaDisi(dur: Durak[], { bir = 0, zincir }: Pick<Durum, "bir" | 
 }
 
 /** Kapalı saatte varılan (zorlanmamış) AVM durağı. */
-const kapaliAvm = (D: Durum, pl: Plan) =>
-  pl.dur.find(z => avmMi(z.x.s) && !D.zorla.has(z.x.s.id) && !avmAcik(z.var_t, z.cik_t))
+const kapaliAvm = (D: Durum, pl: Plan) => pl.dur.find(z => !D.zorla.has(z.x.s.id) && avmKapali(z.x.s, z.var_t, z.cik_t))
 
 const AVM_DENEME = 8
 /** Denemeler yetmediyse hiçbir AVM'ye uğramayan plan; istenen yer yalnızca kapalı AVM'deyse plan yoktur, değilse eldeki kalır. */
 function avmsiz(D: Durum, tur: Tur, pl: Plan) {
-  const avm = D.ad.filter(x => avmMi(x.s) && !D.zorla.has(x.s.id)).map(x => x.s.id)
+  const avm = D.ad.filter(x => avmSaatli(x.s) && !D.zorla.has(x.s.id)).map(x => x.s.id)
   return saatliCoz(D, tur, new Set(avm)) ?? (gereken(D) ? null : pl)
 }
 

@@ -27,7 +27,7 @@ jobs:
     outputs:
       var: ${{ steps.b.outputs.var }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 200
       - id: b
@@ -38,18 +38,20 @@ jobs:
           [ "$n" -gt 0 ] && echo "var=1" >> "$GITHUB_OUTPUT" || echo "var=0" >> "$GITHUB_OUTPUT"
 
   test:
-    name: ${{ matrix.ad }}
+    name: ${{ matrix.is.ad }} (${{ matrix.parca }}/4)
     needs: degisti
     if: needs.degisti.outputs.var == '1'
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.is.os }}
     timeout-minutes: 25
     # macOS işinin sonucunu çalıştırma adına macos-sonuc işi verir: sunucu hiç bulunamayınca iptal yok sayılır,
     # testler çalışıp düşerse çalıştırma yine kırmızı olur.
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
+    continue-on-error: ${{ matrix.is.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
+        # Her tarayıcının testleri dört parçaya bölünür: tek işte 25 dakikaya sığmıyor, iş bitmeden iptal oluyordu
+        parca: [1, 2, 3, 4]
+        is:
           - ad: Chrome + Android + PWA
             os: ubuntu-latest
             tarayici: chromium
@@ -70,8 +72,8 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -79,18 +81,26 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Tarayıcıyı kur
-        run: npx playwright install --with-deps ${{ matrix.tarayici }}
+        run: npx playwright install --with-deps ${{ matrix.is.tarayici }}
       - name: Testleri çalıştır
-        run: npx playwright test
+        run: npx playwright test --shard=${{ matrix.parca }}/4 --grep-invert "yavaş telefonda"
         env:
           CI: "1"
-          PW_PROJELER: ${{ matrix.projeler }}
-      - uses: actions/upload-artifact@v4
+          PW_PROJELER: ${{ matrix.is.projeler }}
+      # Kare süresi ölçülür: aynı anda başka test çalışırsa ölçüm bozulur, bu yüzden tek başına çalışır
+      - name: Akıcılık ölçümü
+        if: ${{ !cancelled() && matrix.is.tarayici == 'chromium' && matrix.parca == 1 }}
+        run: npx playwright test performans --workers=1
+        env:
+          CI: "1"
+          PW_PROJELER: android-chrome
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-akicilik
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: rapor-${{ matrix.tarayici }}-${{ matrix.os }}
+          name: rapor-${{ matrix.is.tarayici }}-${{ matrix.is.os }}-${{ matrix.parca }}
           path: |
-            app/playwright-report
+            app/playwright-report*
             app/test-results
           retention-days: 7
 
@@ -104,17 +114,20 @@ jobs:
       - name: macOS işi gerçekten çalıştı mı
         env:
           GH_TOKEN: ${{ github.token }}
-          IS: "Safari + iPhone (WebKit, macOS)"
+          IS: "Safari + iPhone (WebKit, macOS) ("
         run: |
-          is=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
-            --jq ".jobs[] | select(.name == env.IS)")
-          sonuc=$(jq -r '.conclusion' <<<"$is")
-          adim=$(jq '[.steps[]? | select(.conclusion != null and .conclusion != "skipped")] | length' <<<"$is")
-          echo "macOS işi: sonuç=$sonuc, çalışan adım=$adim"
-          if [ "$sonuc" = "success" ]; then exit 0; fi
-          if [ "$sonuc" = "cancelled" ] && [ "$adim" -eq 0 ]; then
-            echo "::warning::macOS sunucusu bulunamadı, iş başlamadan iptal oldu; Safari testleri Linux WebKit'te çalıştı."
-            exit 0
+          isler=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            | jq '[.jobs[] | select(.name | startswith(env.IS))]')
+          jq -r '.[] | "\(.name): \(.conclusion)"' <<<"$isler"
+          if [ "$(jq length <<<"$isler")" -eq 0 ]; then echo "::error::macOS işi bulunamadı."; exit 1; fi
+          # Sunucu hiç bulunamayıp başlamadan iptal olan parça hata sayılmaz; çalışıp bitmeyen ya da düşen sayılır
+          dusen=$(jq '[.[] | select(.conclusion != "success")
+            | select(.conclusion != "cancelled" or ([.steps[]? | select(.conclusion != null and .conclusion != "skipped")] | length) > 0)] | length' <<<"$isler")
+          bos=$(jq '[.[] | select(.conclusion == "cancelled")] | length' <<<"$isler")
+          if [ "$dusen" -gt 0 ]; then
+            echo "::error::macOS Safari testlerinin $dusen parçası başarısız. Rapor: iş akışı ekindeki rapor-webkit-macos-latest."
+            exit 1
           fi
-          echo "::error::macOS Safari testleri başarısız ($sonuc). Rapor: iş akışı ekindeki rapor-webkit-macos-latest."
-          exit 1
+          if [ "$bos" -gt 0 ]; then
+            echo "::warning::macOS sunucusu bulunamadı, $bos parça başlamadan iptal oldu; Safari testleri Linux WebKit'te çalıştı."
+          fi

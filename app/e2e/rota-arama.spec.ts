@@ -1,6 +1,6 @@
 // Rota: haritadan rota planlama, ara durak araması ve plan haritasındaki yol yakını istasyonlar.
 import { expect, test, type Page } from "@playwright/test"
-import { kesin, plan, planla, profilliAc, yerSec } from "./yardimci"
+import { altlikGercek, kesin, plan, planla, profilliAc, yerSec } from "./yardimci"
 
 /** Photon yanıtında bir havalimanı sonucu. */
 const havalimani = (ad: string, lat: number, lon: number, il: string) => ({
@@ -135,7 +135,7 @@ test.describe("Haritadan rota ve yol boyu arama", () => {
   })
 
   test("plan türü değişince ve harita yeniden yüklenince de küçük noktalara dokunulur", async ({ page }) => {
-    await profilliAc(page)
+    await profilliAc(page, "/rota/", {}, altlikGercek)
     await planla(page)
     const pop = await noktayaDokun(page)
     await page.keyboard.press("Escape")

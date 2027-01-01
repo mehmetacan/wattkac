@@ -1,5 +1,6 @@
 // Rota sayfasının kayıtlı tercihleri ve aracı.
 import { jsonOku, jsonYaz } from "@/lib/depo"
+import { trAn } from "@/lib/trSaat"
 import type { Ayar } from "@/motor/plan"
 import type { Arac, Veri } from "@/motor/veri"
 
@@ -83,6 +84,7 @@ export function kayitliArac(v: AracVerisi) {
 
 export const aracYaz = (v: AracVerisi, a: Arac) => jsonYaz(ARAC, { id: a.id, profil: varsayilanArac(v) })
 
-/** datetime-local alanının yerel saatli değeri. */
-export const yerelZaman = (ms: number) =>
-  new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+/** datetime-local alanının Türkiye saatli değeri. */
+export const trZaman = (ms: number) => trAn(ms).toISOString().slice(0, 16)
+/** Çıkış alanındaki Türkiye saatinin anı; alan boşsa NaN. */
+export const trZamandan = (x: string) => Date.parse(`${x}:00+03:00`)

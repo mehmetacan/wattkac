@@ -353,6 +353,32 @@ def uygulamalar(ag_adlari):
                       "sitede bu ağın istasyonlarında uygulama görünmeyebilir")
 
 
+# Haritada başka adla görünen ağlar (app/src/motor/kampanya/eslestirme.ts ile aynı eşleşme)
+BASKA_AD = {"EPSIS Emobility": "epsis", "Migen Enerji (Mig-Go)": "miggo"}
+
+
+def haritada_olmayanlar():
+    """Kampanyada adı geçip haritada hiç istasyonu bulunmayan ağlar: ad yanlış yazılmış ya da EPDK listesinden düşmüş olabilir."""
+    ip = KOK / "site/istasyonlar.json"
+    if not ip.exists():
+        return
+    d = json.loads(ip.read_text(encoding="utf-8"))
+    isl = d.get("isletmeciler") or []
+    adlar = {str(v) for r in d.get("istasyonlar", []) for v in (r.get("b"), r.get("n"), r.get("w")) if v} | {str(x) for x in isl}
+    metin = "|".join(ad_anahtari(a) for a in adlar)
+    kamp = json.loads((KOK / "data/kampanyalar.json").read_text(encoding="utf-8"))
+    st = {}
+    for g in ("bankalar", "uygulamalar"):
+        for x in kamp.get(g, []):
+            for o in x.get("offers") or []:
+                for ad in o.get("st") or []:
+                    if not ad.startswith("Tüm "):
+                        st.setdefault(ad, set()).add(x.get("name"))
+    for ad, kimde in sorted(st.items()):
+        if BASKA_AD.get(ad, ad_anahtari(ad)) not in metin:
+            uyari(f"kampanyalar.json → {ad!r} ({', '.join(sorted(kimde))}): haritada bu adla istasyon yok; kampanya hiçbir istasyonda görünmez")
+
+
 def konum_denetimi():
     """İstasyon konum denetiminin raporu: çıkarılan ya da taşınan kayıt sayısı birden artarsa uyarır (hata değil)."""
     rp, ip = KOK / "data/epdk/konum_duzeltmeleri.json", KOK / "site/istasyonlar.json"
@@ -433,6 +459,7 @@ def main():
         tarifeler(bugun, guncellik, aglar)
         uygulamalar(aglar)
         konum_denetimi()
+        haritada_olmayanlar()
         if guncellik:
             elle_kopyalar(bugun)
     except (OSError, ValueError) as ex:

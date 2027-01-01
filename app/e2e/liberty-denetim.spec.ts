@@ -1,12 +1,12 @@
 // MapLibre Liberty denetimi E2E regresyon testleri: servis kesintisi, konum referansı ve uzun rota sığdırması.
 import { expect, test } from "@playwright/test"
-import { planla, profilliAc } from "./yardimci"
+import { ALTLIK, planla, profilliAc } from "./yardimci"
 
 test.describe("MapLibre Liberty kararlılık ve doğruluk", () => {
   test("OpenFreeMap stil dosyası 503 döndürünce anlaşılır hata ve Tekrar dene çıkar, istasyon listesi çalışır", async ({
     page,
   }) => {
-    await page.route(/tiles\.openfreemap\.org/, r => r.fulfill({ status: 503, body: "Service Unavailable" }))
+    await page.route(ALTLIK, r => r.fulfill({ status: 503, body: "Service Unavailable" }))
     await page.addInitScript(() => localStorage.setItem("wk.kurulum", "1"))
     await page.goto("/harita/")
     const uyari = page.locator(".wk-harita-hata")

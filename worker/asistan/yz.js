@@ -4,6 +4,7 @@
 import { hazirla } from "./metin.js"
 import { NIYETLER, komutTemizle } from "./sema.js"
 import { AGLAR, BANKALAR, CEVRE, sade } from "./sozluk.js"
+import { yerBenzer } from "./yerBenzer.js"
 
 /**
  * İlki yanıt vermezse ya da yanıtı okunamazsa ikincisi denenir. sure: en çok ms (toplamı sitenin beklediğinden kısa);
@@ -77,7 +78,7 @@ function cumleyeDayandir(k, metin) {
   const yerGecer = y => {
     if (!y || KAYITLI_YER.has(y)) return true
     const u = sade(y)
-    return s.includes(` ${u.slice(0, 3)}`) || Boolean(KISA_YER[u] && s.includes(` ${KISA_YER[u]}`))
+    return yerBenzer(s, u) || Boolean(KISA_YER[u] && s.includes(` ${KISA_YER[u]}`))
   }
   const agGecer = ad => bitisik.includes(ilkUc(ad)) || (AG_ADLARI.get(ad)?.some(a => bitisik.includes(a)) ?? false)
   for (const a of SAYILAR) k[a] = sayiGecer(k[a]) ? k[a] : null

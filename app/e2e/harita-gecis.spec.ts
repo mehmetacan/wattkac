@@ -1,6 +1,6 @@
 // Harita sayfası: ana siteden gelen eski bağlantılar, son konum ve bölüm çubuğu. Konum İstanbul (Beşiktaş).
 import { expect, test } from "@playwright/test"
-import { haritaAc as ac, listeDurulsun, listeyiAc } from "./yardimci"
+import { altlikBos, haritaAc as ac, listeDurulsun, listeyiAc } from "./yardimci"
 
 test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
 
@@ -15,7 +15,7 @@ const BAGLANTILAR: [string, RegExp][] = [
 
 test.describe("Ana siteden yönlendirme", () => {
   test.beforeEach(async ({ page }) => {
-    await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 204, body: "" }))
+    await altlikBos(page)
     await page.addInitScript(() => {
       try {
         localStorage.setItem("wk.kurulum", "1")
