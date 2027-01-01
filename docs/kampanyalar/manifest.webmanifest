@@ -19,7 +19,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Yakınımdaki istasyonlar", "short_name": "Harita", "url": "./", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Kampanyalar", "short_name": "Kampanyalar", "url": "./#g=kamp", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Yakınımdaki istasyonlar", "short_name": "Harita", "url": "./harita/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kampanyalar", "short_name": "Kampanyalar", "url": "./kampanya/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
