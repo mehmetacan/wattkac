@@ -101,7 +101,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9696
+   "takipci": 9698
   },
   "astorsarj": {
    "goruldu": [
@@ -126,7 +126,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11160
+   "takipci": 11161
   },
   "ovolt.tr": {
    "goruldu": [
@@ -216,7 +216,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38109
+   "takipci": 38108
   },
   "varrcomtr": {
    "goruldu": [
@@ -382,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190086
+   "takipci": 190087
   },
   "aksasarj": {
    "goruldu": [
@@ -472,7 +472,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32338
+   "takipci": 32337
   },
   "esarj": {
    "goruldu": [
@@ -494,7 +494,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23722
+   "takipci": 23723
   },
   "voltrunnet": {
    "goruldu": [
@@ -562,7 +562,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "5 Şarj",
-   "takipci": 6918
+   "takipci": 6919
   },
   "gioevcharger": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232190
+   "takipci": 232191
   },
   "qnb": {
    "goruldu": [],
