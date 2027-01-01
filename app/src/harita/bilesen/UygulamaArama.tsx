@@ -5,6 +5,30 @@ import { M, degisti, useHarita } from "../cekirdek/depo"
 
 const KAYDIR_BEKLE_MS = 50
 
+/** Aramadan çıkılınca pencere eski boyuna döner. */
+function daralt() {
+  setTimeout(() => {
+    if (document.activeElement?.id === "mfs-mq") return
+    M.mbAra = false
+    degisti()
+  }, 0)
+}
+
+/** Bir satıra basılmışken pencere boy değiştirmez: satır parmağın altından kayar, seçim boşa giderdi. */
+function aramaBitti() {
+  if (!document.querySelector(".mfs :active")) return daralt()
+  const birakildi = new AbortController()
+  for (const olay of ["pointerup", "pointercancel"])
+    addEventListener(
+      olay,
+      () => {
+        birakildi.abort()
+        daralt()
+      },
+      { signal: birakildi.signal },
+    )
+}
+
 export function UygulamaArama({ kutu }: { kutu: RefObject<HTMLDivElement | null> }) {
   const q = useHarita(() => M.mbq)
   return (
@@ -33,13 +57,7 @@ export function UygulamaArama({ kutu }: { kutu: RefObject<HTMLDivElement | null>
             if (kutu.current && sarici) kutu.current.scrollTop = sarici.offsetTop - 2
           }, KAYDIR_BEKLE_MS)
         }}
-        onBlur={() =>
-          setTimeout(() => {
-            if (document.activeElement?.id === "mfs-mq") return
-            M.mbAra = false
-            degisti()
-          }, 0)
-        }
+        onBlur={aramaBitti}
       />
     </div>
   )

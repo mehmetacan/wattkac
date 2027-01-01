@@ -60,6 +60,9 @@ jobs:
             os: ubuntu-latest
             tarayici: firefox
             projeler: masaustu-firefox
+            # Firefox ekransız Linux'ta WebGL açmaz, harita çizilmez: sanal ekranda çalışır
+            calistir: xvfb-run -a
+            ekran: --headed
           - ad: Safari + iPhone + iPad (WebKit, Linux)
             os: ubuntu-latest
             tarayici: webkit
@@ -82,8 +85,25 @@ jobs:
       - run: npm run build
       - name: Tarayıcıyı kur
         run: npx playwright install --with-deps ${{ matrix.is.tarayici }}
+      - name: Firefox haritayı çizebiliyor mu
+        if: ${{ matrix.is.tarayici == 'firefox' }}
+        run: |
+          cat > webgl.mjs <<'JS'
+          import { firefox } from "@playwright/test"
+          const b = await firefox.launch({ headless: false })
+          const p = await b.newPage()
+          const ad = await p.evaluate(() => {
+            const g = document.createElement("canvas").getContext("webgl2")
+            return g ? String(g.getParameter(g.RENDERER)) : ""
+          })
+          await b.close()
+          console.log(`::notice::WebGL2: ${ad || "yok"}`)
+          if (!ad) process.exit(1)
+          JS
+          xvfb-run -a node webgl.mjs
+          rm webgl.mjs
       - name: Testleri çalıştır
-        run: npx playwright test --shard=${{ matrix.parca }}/4 --grep-invert "yavaş telefonda"
+        run: ${{ matrix.is.calistir }} npx playwright test ${{ matrix.is.ekran }} --shard=${{ matrix.parca }}/4 --grep-invert "yavaş telefonda"
         env:
           CI: "1"
           PW_PROJELER: ${{ matrix.is.projeler }}

@@ -110,6 +110,10 @@ async function boylardaOrtulen(page: Page, d: Locator, boylar: number[][]): Prom
 
 test("yazı kutusu hiçbir yazıyı ve düğmeyi örtmez: klavye kapalıyken, açıkken ve soru sorulunca", async ({ page }) => {
   yalnizcaBurada((page.viewportSize()?.width ?? 0) >= 900, "yalnizcaTelefon")
+  // Linux'taki WebKit'te ses tanıma yok: mikrofon düğmesi yine de yerinde denenir
+  await page.addInitScript(() => {
+    if (!("webkitSpeechRecognition" in window)) Object.assign(window, { webkitSpeechRecognition: EventTarget })
+  })
   const d = await ac(page)
   await page.getByRole("button", { name: DUGME }).click()
   const kutusu = d.getByRole("textbox", { name: "Ne istiyorsun?" })

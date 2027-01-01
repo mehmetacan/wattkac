@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { yalnizcaBurada } from "./kosul"
-import { haritaAc as ac, kutu, listeDurulsun, mobil } from "./yardimci"
+import { dursun, haritaAc as ac, kutu, listeDurulsun, mobil } from "./yardimci"
 
 // Süzgeçler alt pencerede: telefonda ilk açılışta yalnızca süzgeçler, "Listele" ile tam liste ve sağ üstte sıralama.
 test.use({ geolocation: { latitude: 41.043, longitude: 29.0 } })
@@ -116,6 +116,25 @@ test("birden fazla uygulama seçilir; en az biriyle şarj edilen istasyonlar kal
   await page.getByRole("button", { name: "Uygulama filtresini kaldır" }).click()
   await expect(uygulama(page)).toHaveText("Uygulama")
   await expect.poll(() => sayi(page)).toBe(hepsi)
+})
+
+test("uygulama aranırken basılı tutulan satır parmağın altından kaymaz, seçilir", async ({ page }) => {
+  await ac(page)
+  if (mobil(page)) await page.locator("#handle .sh-y").click()
+  await uygulama(page).click()
+  const d = page.getByRole("dialog", { name: "Uygulama" })
+  const kutucuk = d.getByRole("searchbox", { name: "Uygulama ara" })
+  await kutucuk.fill("trugo")
+  await expect(kutucuk).toBeFocused()
+  const satir = d.getByRole("button", { name: /^Trugo[^:]*: / })
+  await dursun(satir)
+  const k = await kutu(satir)
+  await page.mouse.move(k.x + k.width / 2, k.y + k.height / 2)
+  await page.mouse.down()
+  // Gerçek dokunuş anlık değildir
+  await page.waitForTimeout(150)
+  await page.mouse.up()
+  await expect(satir).toHaveAttribute("aria-pressed", "true")
 })
 
 test("uygulaması listede olmayan şarj ağı da seçilebilir; tanımsız istasyonlar aynı pencerede", async ({ page }) => {

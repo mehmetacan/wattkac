@@ -4754,7 +4754,7 @@ dialog.ob .chip svg {
 
 /* Kampanyaları göster: kampanyalar başa kayabilsin diye bölüm en az liste boyunda */
 .sheet.det #dkamp {
-  min-height: 100%;
+  min-height: calc(100% + 2px);
 }
 
 /* Telefonda yarım pencere içeriğe göre biter: detayda Kampanyaları göster, listede Listele düğmesinin altında (--yarim) */
