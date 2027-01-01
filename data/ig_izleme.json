@@ -382,7 +382,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190086
+   "takipci": 190084
   },
   "aksasarj": {
    "goruldu": [
@@ -408,7 +408,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2194
+   "takipci": 2195
   },
   "zeplinenerji": {
    "goruldu": [
@@ -700,7 +700,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232190
+   "takipci": 232191
   },
   "qnb": {
    "goruldu": [],
