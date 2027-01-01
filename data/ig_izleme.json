@@ -35,7 +35,8 @@
     "17925761352244476",
     "18234754264327827",
     "18200554579398377",
-    "17975937789213543"
+    "17975937789213543",
+    "18406199557161879"
    ],
    "son_kontrol": "2027-01-01",
    "durum": "ok",
@@ -71,7 +72,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27652
+   "takipci": 27653
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -382,7 +383,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190084
+   "takipci": 190086
   },
   "aksasarj": {
    "goruldu": [
