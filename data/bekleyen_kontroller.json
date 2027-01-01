@@ -4158,8 +4158,8 @@
    "eklendi": "2026-12-30T07:33:33+03:00",
    "ekleyen": "gunluk",
    "durum": "tamam",
-   "sonuc": "Bulut (WebFetch) 1 Oca: 'Bu kategoride şu an için bir kampanyamız bulunmamaktadır.' Yeni kampanya yok. (Not: kayıtlı kopya olabilir; Ocak dönemi ayrıca kontrole bırakıldı.)",
-   "isleme": "2027-01-01T07:40:00+03:00"
+   "sonuc": "Listede 'Elektrikli Şarj İstasyonlarında 750 TL Jest Lira · Son Gün 31.1.2027'; veriye eklendi.",
+   "isleme": "2027-01-01T10:00:00+03:00"
   },
   {
    "id": "2026-12-30-liste-yapi-kredi",
@@ -4353,8 +4353,8 @@
    "eklendi": "2027-01-01T07:40:00+03:00",
    "ekleyen": "gunluk",
    "durum": "tamam",
-   "sonuc": "'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.' Ocak dönemi yok; takip sürüyor.",
-   "isleme": "2027-01-01T08:40:00+03:00"
+   "sonuc": "Yeni dönem ayrı adreste (…parafpara111.html): 'Kampanya 1-31 Ocak 2027 tarihleri arasında geçerlidir', 450 TL+ harcamaya 75 TL, toplam 450 TL ParafPara (eşik 350→450 TL). Veriye geri eklendi, gönderi 5 Ocak kuyruğunda.",
+   "isleme": "2027-01-01T10:00:00+03:00"
   },
   {
    "id": "2027-01-01-vakifbank-kampanya",
@@ -5029,8 +5029,8 @@
    "eklendi": "2027-01-01T08:05:00+03:00",
    "ekleyen": "gunluk",
    "durum": "tamam",
-   "sonuc": "Resmi sayfa kaldırılmış (Akaryakıt kategorisine yönleniyor: 'Bu kategoride şu an için bir kampanyamız bulunmamaktadır.'); Bankkart listesinde şarj kampanyası yok. Derleme hesabının Ocak ipucu doğrulanmadı, veriye yazılmadı.",
-   "isleme": "2027-01-01T08:40:00+03:00"
+   "sonuc": "bankkart.com.tr sayfası yeniden yayında: 'Kampanya Dönemi 01 - 31 Ocak 2027', her ödemede %20, toplam 750 TL Jest Lira. Bankanın anlaşmalı istasyon belgesi (9 Aralık 2026) 19 ağ: Neva Şarj, En Yakıt, Beefull ve Checkpoint listede yok. Veriye geri eklendi, gönderi 4 Ocak kuyruğunda.",
+   "isleme": "2027-01-01T10:00:00+03:00"
   }
  ]
 }

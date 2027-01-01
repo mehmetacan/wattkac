@@ -1,0 +1,69 @@
+[
+ {
+  "grup": "2027-01-06-solarsarj",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Solarşarj Mastercard kampanya sayfası",
+    "url": "https://solarsarj.org/mastercardkampanya/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Mastercard MasterKOBİ kampanya sayfası",
+    "url": "https://www.mastercard.com/masterkobi/tr/offer-details.19611.html",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Solarşarj fiyat sayfası",
+    "url": "https://solarsarj.org/fiyatlar/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "hata": null,
+  "id": "solarsarj_0106_post",
+  "tip": "karusel",
+  "zaman": "2027-01-06T10:00:00+03:00",
+  "baslik": "Solarşarj × Mastercard Ticari Kart: %10 indirim (31 Ocak'a kadar)",
+  "gorseller": [
+   "media/2027-01-06-solarsarj/solarsarj/post.jpg"
+  ],
+  "alt": [
+   "Solarşarj logosu ve 'Solarşarj'da şarja %10 indirim' başlığı. 31 Ocak 2027'ye kadar Mastercard Ticari Kart sahiplerine; AC 9,69–12,99 yerine 8,72–11,69, DC 13,89–16,49 yerine 12,50–14,84 TL/kWh."
+  ],
+  "aciklama": "💼 Mastercard Ticari Kart sahiplerine Solarşarj'da %10 indirim!\n\n📅 31 Ocak 2027'ye kadar\n⚡ AC 9,69–12,99 → 8,72–11,69 TL/kWh\n⚡ DC 13,89–16,49 → 12,50–14,84 TL/kWh (istasyona göre)\n\n📲 Nasıl yararlanılır?\n1. MasterKOBİ'den ticari kartınla kampanya kodunu al.\n2. solarsarj.org'daki kampanya formunu Solarşarj üyeliğine kayıtlı telefonunla doldur.\n3. Onaydan sonraki şarjlarda indirim otomatik uygulanır.\n\n⚠️ Bireysel kartlar dahil değil; başka indirimle birleşmez, geriye dönük uygulanmaz.\n\nHesap: solarsarj.org liste fiyatı × 0,90.\n\nTüm şarj kampanyaları ve istasyon fiyatları: wattkac.com\n\nKaydet 🔖 Ticari kartı olan arkadaşına gönder 👇\n\nKoşullar değişebilir; katılmadan önce kurumun resmi kanallarından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#solarşarj #mastercard #masterkobi #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ },
+ {
+  "grup": "2027-01-06-solarsarj",
+  "tur": "istasyon",
+  "kaynaklar": [
+   {
+    "ad": "Solarşarj Mastercard kampanya sayfası",
+    "url": "https://solarsarj.org/mastercardkampanya/",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Mastercard MasterKOBİ kampanya sayfası",
+    "url": "https://www.mastercard.com/masterkobi/tr/offer-details.19611.html",
+    "tur": "resmi"
+   },
+   {
+    "ad": "Solarşarj fiyat sayfası",
+    "url": "https://solarsarj.org/fiyatlar/",
+    "tur": "resmi"
+   }
+  ],
+  "durum": "bekliyor",
+  "deneme": 0,
+  "hata": null,
+  "id": "solarsarj_0106_hikaye",
+  "tip": "hikaye",
+  "zaman": "2027-01-06T12:00:00+03:00",
+  "baslik": "Solarşarj × Mastercard Ticari Kart: %10 indirim (31 Ocak'a kadar) (hikâye)",
+  "gorseller": [
+   "media/2027-01-06-solarsarj/solarsarj/hikaye.jpg"
+  ],
+  "aciklama": "💼 Mastercard Ticari Kart sahiplerine Solarşarj'da %10 indirim!\n\n📅 31 Ocak 2027'ye kadar\n⚡ AC 9,69–12,99 → 8,72–11,69 TL/kWh\n⚡ DC 13,89–16,49 → 12,50–14,84 TL/kWh (istasyona göre)\n\n📲 Nasıl yararlanılır?\n1. MasterKOBİ'den ticari kartınla kampanya kodunu al.\n2. solarsarj.org'daki kampanya formunu Solarşarj üyeliğine kayıtlı telefonunla doldur.\n3. Onaydan sonraki şarjlarda indirim otomatik uygulanır.\n\n⚠️ Bireysel kartlar dahil değil; başka indirimle birleşmez, geriye dönük uygulanmaz.\n\nHesap: solarsarj.org liste fiyatı × 0,90.\n\nTüm şarj kampanyaları ve istasyon fiyatları: wattkac.com\n\nKaydet 🔖 Ticari kartı olan arkadaşına gönder 👇\n\nKoşullar değişebilir; katılmadan önce kurumun resmi kanallarından kontrol edin.\n\nℹ️ Reklam veya işbirliği değildir. Kampanyaları bağımsız olarak, kurumların resmi kaynaklarından derliyoruz.\n\n#solarşarj #mastercard #masterkobi #şarjkampanyası #elektrikliaraç #şarj #şarjistasyonu #wattkac"
+ }
+]

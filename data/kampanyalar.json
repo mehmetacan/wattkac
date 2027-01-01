@@ -196,11 +196,25 @@
    "sub": "Paraf · Paraf Doğal",
    "tur": "Kredi kartı",
    "cover": {
-    "big": "%10 indirim",
-    "sub": "Paraf Doğal kartla · ayda en fazla 300 TL",
-    "son": "Süreli değil"
+    "big": "75 TL ParafPara",
+    "sub": "450 TL+ şarjda · + Paraf Doğal %10",
+    "son": "31 Ocak"
    },
    "offers": [
+    {
+     "big": "75 TL ParafPara",
+     "det": "Tek seferde 450 TL+ şarjda · toplam 450 TL",
+     "st": [
+      "Tüm şarj istasyonları"
+     ],
+     "son": "31 Ocak",
+     "join": "Harcamadan önce Paraf Mobil / Halkbank Mobil'den HEMEN KATIL",
+     "link": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara111.html",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027; Paraf, Parafly, sanal ve ek kartlar; yurt içi elektrikli araç şarj istasyonları; aynı gün aynı iş yerinde yalnızca ilk 450 TL+ harcama; müşteri başına en fazla 450 TL ParafPara; ParafPara işlemin bankaya ulaşmasından bir gün sonra yüklenir; Paraf Genç/GençİZ, banka ve ticari kartlar, Halkcard hariç.",
+     "eklendi": "2027-01-01"
+    },
     {
      "big": "%10 indirim",
      "det": "Paraf Doğal ile yurt içi şarjda · ayda 300 TL'ye kadar",
@@ -213,6 +227,51 @@
      "bas": "",
      "bit": "",
      "kosul": "Yalnızca Paraf Doğal kredi kartı; ParafPara ile ödemeler, iptal/iade hariç; başka indirimle birleşmez (yüksek olan geçerli). Resmi sayfada bitiş tarihi yok; Halkbank değiştirebilir."
+    }
+   ]
+  },
+  {
+   "id": "ziraat",
+   "name": "Ziraat Bankası",
+   "sub": "Bankkart kredi kartları",
+   "tur": "Kredi kartı",
+   "cover": {
+    "big": "%20 Jest Lira",
+    "sub": "19 şarj ağında · toplam 750 TL",
+    "son": "31 Ocak"
+   },
+   "offers": [
+    {
+     "big": "%20 Jest Lira",
+     "det": "Anlaşmalı istasyonlarda her ödemede %20 · toplam 750 TL",
+     "st": [
+      "Trugo",
+      "Eşarj",
+      "WAT Mobilite",
+      "ASTOR Şarj",
+      "Petrol Ofisi e-POWER",
+      "Voltrun",
+      "Otopriz",
+      "otojet",
+      "EPSIS Emobility",
+      "EFISH",
+      "Porty Tech",
+      "Zeplin",
+      "Tunçmatik",
+      "Migen Enerji (Mig-Go)",
+      "Wattarya",
+      "Mercury Şarj",
+      "K-Şarj",
+      "RHG Enertürk",
+      "Konya Elektrikli Araçlar"
+     ],
+     "son": "31 Ocak",
+     "join": "Bankkart Mobil'den ya da bankkart.com.tr'den katıl (ödemeden önce)",
+     "link": "https://www.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira",
+     "bas": "2027-01-01",
+     "bit": "2027-01-31",
+     "kosul": "1–31 Ocak 2027; Bankkart Jest, Bankkart Prestij ve Bankkart Genç kredi kartları (asıl kart sahibi); Bankkart Başak, Ticari, Business ve Jest Ücretsiz hariç. Anlaşmalı istasyonlarda Bankkart POS'undan tek seferde her ödemeye %20, müşteri başına toplam en fazla 750 TL Jest Lira; anında yüklenir; başka kampanyayla birleşmez. İstasyon listesi bankanın anlaşmalı istasyonlar belgesinden (9 Aralık 2026).",
+     "eklendi": "2027-01-01"
     }
    ]
   },
@@ -449,6 +508,10 @@
     [
      "Ziraat Katılım Bankkart",
      "%20 Bankkart Lira"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -478,6 +541,10 @@
     [
      "Ziraat Katılım Bankkart",
      "%20 Bankkart Lira"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -494,6 +561,10 @@
     [
      "Ziraat Katılım Bankkart",
      "%20 Bankkart Lira"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -564,6 +635,10 @@
     [
      "Ziraat Katılım Bankkart",
      "%20 Bankkart Lira"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -633,6 +708,10 @@
     [
      "Ziraat Katılım Bankkart",
      "%20 Bankkart Lira"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -1195,6 +1274,10 @@
     [
      "TokenFlex",
      "%5 indirim (kodla)"
+    ],
+    [
+     "Ziraat Bankkart",
+     "%20 Jest Lira"
     ]
    ],
    "cover": {
@@ -1384,6 +1467,32 @@
     "big": "DC 10,99 TL/kWh",
     "sub": "Tüm DC istasyonlarında · yeni yıl tarifesi",
     "son": "3 Ocak"
+   }
+  },
+  {
+   "id": "solarsarj",
+   "name": "Solarşarj",
+   "own": [
+    {
+     "big": "%10 indirim",
+     "kisa": "Ticari Mastercard",
+     "marka": "Mastercard",
+     "herkese": false,
+     "det": "Mastercard Ticari Kart sahiplerine, MasterKOBİ koduyla (AC 9,69–12,99 → 8,72–11,69 · DC 13,89–16,49 → 12,50–14,84)",
+     "son": "31 Ocak",
+     "join": "MasterKOBİ'den kodu al, solarsarj.org/mastercardkampanya formuyla Solarşarj üyeliğine tanımlat",
+     "link": "https://solarsarj.org/mastercardkampanya/",
+     "bas": "",
+     "bit": "2027-01-31",
+     "kosul": "31 Ocak 2027'ye kadar; yalnızca Mastercard Ticari Kart sahipleri (bireysel kartlar dahil değil). MasterKOBİ'den kampanya kodu alınır, solarsarj.org/mastercardkampanya formu Solarşarj üyeliğine kayıtlı telefonla doldurulur; onaydan sonra %10 indirim üyeliğe tanımlanır ve sonraki şarjlarda otomatik uygulanır, geriye dönük uygulanmaz; başka kampanya ya da indirimle birleşmez. Başlangıç tarihi sayfada yazmıyor. Kaynak: solarsarj.org ve mastercard.com/masterkobi kampanya sayfaları (1 Ocak 2027).",
+     "eklendi": "2027-01-01"
+    }
+   ],
+   "banks": [],
+   "cover": {
+    "big": "%10 indirim",
+    "sub": "Mastercard Ticari Kart sahiplerine · kodla",
+    "son": "31 Ocak"
    }
   }
  ]

@@ -71,9 +71,9 @@
    "ilgili": "banka:halkbank",
    "kurum": "Halkbank",
    "bitti": "2026-12-31",
-   "durum": "bekliyor",
+   "durum": "yenilendi",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: 'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerlidir.' Ocak dönemi yok.",
+   "sonuc": "Yeni dönem ayrı adreste (…parafpara111.html): 'Kampanya 1-31 Ocak 2027 tarihleri arasında geçerlidir', 450 TL+ harcamaya 75 TL, toplam 450 TL ParafPara (eşik 350→450 TL). Veriye geri eklendi, gönderi 5 Ocak kuyruğunda.",
    "ust": {
     "id": "halkbank",
     "name": "Halkbank",
@@ -104,9 +104,9 @@
    "ilgili": "banka:ziraat",
    "kurum": "Ziraat Bankası",
    "bitti": "2026-12-31",
-   "durum": "bekliyor",
+   "durum": "yenilendi",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: sayfa kaldırılmış, akaryakıt kategorisine yönleniyor ('Bu kategoride şu an için bir kampanyamız bulunmamaktadır.'); Bankkart kampanya listesinde şarj kampanyası yok. Derleme hesabındaki Ocak ipucu resmi sitede doğrulanmadı.",
+   "sonuc": "bankkart.com.tr sayfası yeniden yayında: 'Kampanya Dönemi 01 - 31 Ocak 2027', her ödemede %20, toplam 750 TL Jest Lira. Bankanın anlaşmalı istasyon belgesi (9 Aralık 2026) 19 ağ: Neva Şarj, En Yakıt, Beefull ve Checkpoint listede yok. Veriye geri eklendi, gönderi 4 Ocak kuyruğunda.",
    "ust": {
     "id": "ziraat",
     "name": "Ziraat Bankası",
@@ -161,7 +161,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: sayfa hâlâ '1-31 Aralık 2026'; Ocak dönemi yok.",
+   "sonuc": "Bilgisayardan (1 Ocak, 2. bakış): Vakıfkart kampanya listesinin 3 sayfasında da bu kampanyanın Ocak dönemi yok; takip sürüyor.",
    "ust": {
     "id": "vakifbank",
     "name": "VakıfBank",
@@ -199,7 +199,7 @@
    "bitti": "2026-12-31",
    "durum": "bekliyor",
    "son_bakis": "2027-01-01",
-   "sonuc": "Bilgisayardan: sayfa hâlâ '1-31 Aralık 2026'; Ocak dönemi yok.",
+   "sonuc": "Bilgisayardan (1 Ocak, 2. bakış): Vakıfkart kampanya listesinin 3 sayfasında da bu kampanyanın Ocak dönemi yok; takip sürüyor.",
    "ust": {
     "id": "vakifbank",
     "name": "VakıfBank",
