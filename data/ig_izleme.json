@@ -37,13 +37,14 @@
     "18200554579398377",
     "17975937789213543",
     "18406199557161879",
-    "18104876120394653"
+    "18104876120394653",
+    "18354204517255776"
    ],
    "son_kontrol": "2027-01-01",
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40164
+   "takipci": 40165
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -128,7 +129,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11162
+   "takipci": 11163
   },
   "ovolt.tr": {
    "goruldu": [
@@ -175,7 +176,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16170
+   "takipci": 16171
   },
   "chargesquare": {
    "goruldu": [
@@ -384,7 +385,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190086
+   "takipci": 190085
   },
   "aksasarj": {
    "goruldu": [
@@ -631,7 +632,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9085
+   "takipci": 9087
   },
   "ksarj.tr": {
    "goruldu": [
