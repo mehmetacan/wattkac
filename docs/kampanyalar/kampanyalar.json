@@ -1494,6 +1494,35 @@
     "sub": "Mastercard Ticari Kart sahiplerine · kodla",
     "son": "31 Ocak"
    }
+  },
+  {
+   "id": "shell",
+   "name": "Shell Recharge",
+   "own": [
+    {
+     "big": "Gece tarifesi",
+     "kisa": "22:00–04:59",
+     "herkese": true,
+     "det": "22:00–04:59 arası 34 ilde 130'dan fazla istasyonda DC'de %20'ye varan indirim; gece fiyatı istasyona göre 10,99–13,99 TL (Aralık listesi)",
+     "son": "Bitiş tarihi belirtilmedi",
+     "link": "https://www.shell.com.tr/suruculer/shell-recharge-turkiye/fiyat-tarifesi.html",
+     "bas": "2027-01-01",
+     "bit": "",
+     "kosul": "Shell Recharge gece tarifesi: 22:00–04:59 arasında başlatılan DC şarjlarda geçerli. Tarifenin Ocak 2027'de sürdüğü Shell Recharge uygulamasında kontrol edildi (kullanıcı kontrolü, 1 Ocak 2027); bitiş tarihi bilinmiyor. İstasyon listesi ve fiyatlar Aralık 2026 duyurusundan (gündüz 13,99–16,99, gece 10,99–13,99 TL/kWh): istasyonlar ve fiyatlar değişmiş olabilir, şarjdan önce uygulamadan kontrol edin.",
+     "eklendi": "2027-01-01"
+    }
+   ],
+   "banks": [
+    [
+     "Garanti BBVA",
+     "600 TL+ şarjda %50 bonus"
+    ]
+   ],
+   "cover": {
+    "big": "Gece %20'ye varan",
+    "sub": "22:00–04:59 · DC 10,99 TL/kWh'den başlayan",
+    "son": ""
+   }
   }
  ]
 }
