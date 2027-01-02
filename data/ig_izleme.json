@@ -2,7 +2,6 @@
  "hesaplar": {
   "sarjkampanyalari": {
    "goruldu": [
-    "18077039390785473",
     "17991960992888019",
     "18066305108538150",
     "18080904995758590",
@@ -41,7 +40,8 @@
     "17953876287067100",
     "17877355416643370",
     "18096028427244752",
-    "18187688254429197"
+    "18187688254429197",
+    "17970377160217241"
    ],
    "son_kontrol": "2027-01-02",
    "durum": "ok",
@@ -84,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27726
+   "takipci": 27727
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -231,7 +231,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38160
+   "takipci": 38161
   },
   "varrcomtr": {
    "goruldu": [
@@ -399,7 +399,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190176
+   "takipci": 190178
   },
   "aksasarj": {
    "goruldu": [
@@ -491,7 +491,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32448
+   "takipci": 32449
   },
   "esarj": {
    "goruldu": [
@@ -720,7 +720,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232181
+   "takipci": 232184
   },
   "qnb": {
    "goruldu": [],
