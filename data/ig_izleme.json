@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40273
+   "takipci": 40276
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -84,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27727
+   "takipci": 27730
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -114,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9750
+   "takipci": 9752
   },
   "astorsarj": {
    "goruldu": [
@@ -209,7 +209,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ChargeSquare",
-   "takipci": 1266
+   "takipci": 1270
   },
   "trugocharging": {
    "goruldu": [
@@ -231,7 +231,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38161
+   "takipci": 38163
   },
   "varrcomtr": {
    "goruldu": [
@@ -449,7 +449,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zeplin Enerji",
-   "takipci": 2122
+   "takipci": 2124
   },
   "5sarj": {
    "goruldu": [],
@@ -491,7 +491,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32449
+   "takipci": 32452
   },
   "esarj": {
    "goruldu": [
@@ -558,7 +558,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1972
+   "takipci": 1973
   },
   "5_bessarj": {
    "goruldu": [
