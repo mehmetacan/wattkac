@@ -2549,8 +2549,9 @@
    "medya": [
     "media/ig_adaylar/17986613952141278_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Genel marka tanıtımı (kahve molası); kampanya, oran veya fiyat yok.",
+   "isleme": "2027-01-02T14:51:00+03:00"
   },
   {
    "id": "18124492859147360",
@@ -2565,8 +2566,9 @@
    "medya": [
     "media/ig_adaylar/18124492859147360_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "YouTube Şarj Sohbetleri 3. bölüm duyurusu; kampanya yok.",
+   "isleme": "2027-01-02T14:51:00+03:00"
   },
   {
    "id": "18138756019770483",
@@ -2581,8 +2583,9 @@
    "medya": [
     "media/ig_adaylar/18138756019770483_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "İndirim kampanyası değil, Ocak 2027 standart tarife duyurusu (AC 10,90 / DC 14,90 TL/kWh; tarifeler.json zaten aynı).",
+   "isleme": "2027-01-02T14:51:00+03:00"
   },
   {
    "id": "18514732330101580",
@@ -2597,8 +2600,9 @@
    "medya": [
     "media/ig_adaylar/18514732330101580_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "AOS Technology ağ büyüklüğü tanıtımı (+20 şehir, +200 lokasyon, +400 soket); kampanya yok.",
+   "isleme": "2027-01-02T14:51:00+03:00"
   },
   {
    "id": "17970377160217241",
@@ -2613,8 +2617,9 @@
    "medya": [
     "media/ig_adaylar/17970377160217241_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın kendi mobil uygulama tanıtımı; ekranda görünen ChargeSquare & Zeplin her pazar %25 zaten veride.",
+   "isleme": "2027-01-02T14:51:00+03:00"
   }
  ]
 }
