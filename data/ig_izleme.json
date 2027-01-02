@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40279
+   "takipci": 40282
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -84,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27730
+   "takipci": 27731
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -141,7 +141,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11203
+   "takipci": 11204
   },
   "ovolt.tr": {
    "goruldu": [
@@ -188,7 +188,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16222
+   "takipci": 16223
   },
   "chargesquare": {
    "goruldu": [
@@ -231,7 +231,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38163
+   "takipci": 38164
   },
   "varrcomtr": {
    "goruldu": [
@@ -399,7 +399,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190182
+   "takipci": 190192
   },
   "aksasarj": {
    "goruldu": [
@@ -491,7 +491,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32455
+   "takipci": 32456
   },
   "esarj": {
    "goruldu": [
@@ -513,7 +513,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ESARJ",
-   "takipci": 23731
+   "takipci": 23732
   },
   "voltrunnet": {
    "goruldu": [
@@ -602,7 +602,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4544
+   "takipci": 4543
   },
   "token.flex": {
    "goruldu": [
@@ -649,7 +649,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9095
+   "takipci": 9096
   },
   "ksarj.tr": {
    "goruldu": [
@@ -670,7 +670,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1525
+   "takipci": 1526
   },
   "beefullcom": {
    "goruldu": [
@@ -720,7 +720,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232182
+   "takipci": 232183
   },
   "qnb": {
    "goruldu": [],
