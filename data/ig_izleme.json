@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40258
+   "takipci": 40257
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -84,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27720
+   "takipci": 27719
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -114,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9734
+   "takipci": 9736
   },
   "astorsarj": {
    "goruldu": [
@@ -230,7 +230,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38135
+   "takipci": 38136
   },
   "varrcomtr": {
    "goruldu": [
@@ -396,7 +396,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190162
+   "takipci": 190164
   },
   "aksasarj": {
    "goruldu": [
@@ -555,7 +555,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1964
+   "takipci": 1965
   },
   "5_bessarj": {
    "goruldu": [
