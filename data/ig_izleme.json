@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40298
+   "takipci": 40299
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -115,7 +115,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9757
+   "takipci": 9759
   },
   "astorsarj": {
    "goruldu": [
@@ -142,7 +142,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11212
+   "takipci": 11215
   },
   "ovolt.tr": {
    "goruldu": [
@@ -189,7 +189,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "EN YAKIT",
-   "takipci": 16225
+   "takipci": 16228
   },
   "chargesquare": {
    "goruldu": [
@@ -232,7 +232,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38172
+   "takipci": 38174
   },
   "varrcomtr": {
    "goruldu": [
@@ -400,7 +400,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190208
+   "takipci": 190213
   },
   "aksasarj": {
    "goruldu": [
@@ -492,7 +492,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32472
+   "takipci": 32474
   },
   "esarj": {
    "goruldu": [
@@ -650,7 +650,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "ASPLUS Şarj İstasyonları",
-   "takipci": 9098
+   "takipci": 9097
   },
   "ksarj.tr": {
    "goruldu": [
@@ -721,7 +721,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232172
+   "takipci": 232171
   },
   "qnb": {
    "goruldu": [],
