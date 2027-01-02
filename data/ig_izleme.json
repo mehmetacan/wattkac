@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40284
+   "takipci": 40289
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -84,7 +84,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27732
+   "takipci": 27734
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -231,7 +231,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38164
+   "takipci": 38166
   },
   "varrcomtr": {
    "goruldu": [
@@ -399,7 +399,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190191
+   "takipci": 190196
   },
   "aksasarj": {
    "goruldu": [
@@ -558,7 +558,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1975
+   "takipci": 1976
   },
   "5_bessarj": {
    "goruldu": [
@@ -602,7 +602,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "GİOev Araç Şarj İstasyonları",
-   "takipci": 4544
+   "takipci": 4543
   },
   "token.flex": {
    "goruldu": [
@@ -720,7 +720,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232173
+   "takipci": 232171
   },
   "qnb": {
    "goruldu": [],
