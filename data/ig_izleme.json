@@ -114,7 +114,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9737
+   "takipci": 9736
   },
   "astorsarj": {
    "goruldu": [
@@ -140,7 +140,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11195
+   "takipci": 11196
   },
   "ovolt.tr": {
    "goruldu": [
@@ -396,7 +396,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190161
+   "takipci": 190160
   },
   "aksasarj": {
    "goruldu": [
@@ -555,7 +555,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1965
+   "takipci": 1966
   },
   "5_bessarj": {
    "goruldu": [
@@ -716,7 +716,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232187
+   "takipci": 232189
   },
   "qnb": {
    "goruldu": [],
