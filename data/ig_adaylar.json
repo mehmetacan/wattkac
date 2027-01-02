@@ -2519,8 +2519,9 @@
    "medya": [
     "media/ig_adaylar/18065837453802490_1.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Zeplin Enerji kurumsal altyapı tanıtım reelsi; kampanya, oran veya fiyat bilgisi yok.",
+   "isleme": "2027-01-02T07:35:00+03:00"
   },
   {
    "id": "18187688254429197",
@@ -2540,8 +2541,9 @@
     "media/ig_adaylar/18187688254429197_5.jpg",
     "media/ig_adaylar/18187688254429197_6.jpg"
    ],
-   "durum": "yeni",
-   "sonuc": null
+   "durum": "ilgisiz",
+   "sonuc": "Derleme hesabın 2025→2026 şarj fiyatları karşılaştırma karuseli; kampanya değil, kaynak olamaz.",
+   "isleme": "2027-01-02T07:35:00+03:00"
   }
  ]
 }

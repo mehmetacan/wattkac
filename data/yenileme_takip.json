@@ -39,7 +39,7 @@
    "kurum": "Yapı Kredi",
    "bitti": "2026-12-31",
    "durum": "bekliyor",
-   "son_bakis": "2027-01-01",
+   "son_bakis": "2027-01-02",
    "sonuc": "Bilgisayardan: sayfa hâlâ 'Kampanya 1-31 Aralık 2026 tarihleri arasında geçerli olacaktır.'; WAT kampanya listesinde Ocak dönemi yok.",
    "ust": {
     "id": "yapikredi",
@@ -160,7 +160,7 @@
    "kurum": "VakıfBank",
    "bitti": "2026-12-31",
    "durum": "bekliyor",
-   "son_bakis": "2027-01-01",
+   "son_bakis": "2027-01-02",
    "sonuc": "Bilgisayardan (1 Ocak, 2. bakış): Vakıfkart kampanya listesinin 3 sayfasında da bu kampanyanın Ocak dönemi yok; takip sürüyor.",
    "ust": {
     "id": "vakifbank",
@@ -198,7 +198,7 @@
    "kurum": "VakıfBank",
    "bitti": "2026-12-31",
    "durum": "bekliyor",
-   "son_bakis": "2027-01-01",
+   "son_bakis": "2027-01-02",
    "sonuc": "Bilgisayardan (1 Ocak, 2. bakış): Vakıfkart kampanya listesinin 3 sayfasında da bu kampanyanın Ocak dönemi yok; takip sürüyor.",
    "ust": {
     "id": "vakifbank",
@@ -274,7 +274,7 @@
    "kurum": "QNB",
    "bitti": "2026-12-31",
    "durum": "bekliyor",
-   "son_bakis": "2027-01-01",
+   "son_bakis": "2027-01-02",
    "sonuc": "Bilgisayardan: '1-31 Aralık 2026' ve 'Bu kampanya sona ermiştir.'; QNB listesinde (ilk 40 kampanya) şarj kampanyası yok.",
    "ust": {
     "id": "qnb",
@@ -307,7 +307,7 @@
    "kurum": "QNB",
    "bitti": "2026-12-31",
    "durum": "bekliyor",
-   "son_bakis": "2027-01-01",
+   "son_bakis": "2027-01-02",
    "sonuc": "Bilgisayardan: 'Kampanya 1 – 31 Aralık 2026 tarihleri arasında geçerlidir. Bu kampanya sona ermiştir.'",
    "ust": {
     "id": "qnb",
