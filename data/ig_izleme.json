@@ -47,7 +47,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyaları",
-   "takipci": 40304
+   "takipci": 40305
   },
   "sarj.kampanyasi": {
    "goruldu": [
@@ -85,7 +85,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Şarj Kampanyası",
-   "takipci": 27740
+   "takipci": 27747
   },
   "sarjfirsatlari": {
    "goruldu": [],
@@ -115,7 +115,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Rotawatt",
-   "takipci": 9760
+   "takipci": 9759
   },
   "astorsarj": {
    "goruldu": [
@@ -142,7 +142,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Astor Şarj",
-   "takipci": 11218
+   "takipci": 11219
   },
   "ovolt.tr": {
    "goruldu": [
@@ -232,7 +232,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Trugo",
-   "takipci": 38176
+   "takipci": 38178
   },
   "varrcomtr": {
    "goruldu": [
@@ -335,7 +335,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "WAT Mobilite",
-   "takipci": 12333
+   "takipci": 12334
   },
   "otopriz": {
    "goruldu": [
@@ -400,7 +400,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Shell Türkiye",
-   "takipci": 190223
+   "takipci": 190222
   },
   "aksasarj": {
    "goruldu": [
@@ -426,7 +426,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Aksa Şarj",
-   "takipci": 2194
+   "takipci": 2195
   },
   "zeplinenerji": {
    "goruldu": [
@@ -492,7 +492,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Zes",
-   "takipci": 32479
+   "takipci": 32483
   },
   "esarj": {
    "goruldu": [
@@ -559,7 +559,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Otowatt",
-   "takipci": 1976
+   "takipci": 1977
   },
   "5_bessarj": {
    "goruldu": [
@@ -671,7 +671,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "K-ŞARJ Şarj İstasyonu",
-   "takipci": 1524
+   "takipci": 1526
   },
   "beefullcom": {
    "goruldu": [
@@ -692,7 +692,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Beefull",
-   "takipci": 6913
+   "takipci": 6914
   },
   "garantibbva": {
    "goruldu": [
@@ -721,7 +721,7 @@
    "durum": "ok",
    "hata": null,
    "ad": "Garanti BBVA",
-   "takipci": 232165
+   "takipci": 232167
   },
   "qnb": {
    "goruldu": [],
